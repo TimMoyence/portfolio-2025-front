@@ -10,10 +10,10 @@ import type { NumericQuestionPublique } from './questions/FpNumeric';
 import type { PlotDefinition as PlotDefinitionBrique } from './contenus/FpPlot';
 import type { ProCas } from './activites/FpPro';
 import type { PulseSondage } from './questions/FpPulse';
-import type { SheetPlanPublic as SheetPlanBrique } from './activites/FpSheet';
+import type { SheetPlanPublic as SheetPlanBrique } from './activites/tableur/FpSheet';
 import type { SpacedQuestionPublique as SpacedQuestionBrique } from './questions/FpSpaced';
 import type { StoryRecit } from './contenus/FpStory';
-import type { TableBuildPlanPublic, TableColonne } from './activites/FpTableBuild';
+import type { TableBuildPlanPublic, TableColonne } from './activites/tableur/FpTableBuild';
 import type { WorkedExemple } from './activites/FpWorked';
 import type { OptionPublique } from './rendu/projection';
 

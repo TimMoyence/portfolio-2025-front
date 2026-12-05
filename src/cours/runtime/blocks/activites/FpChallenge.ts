@@ -50,6 +50,30 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
   private formateur: readonly StrategieServie[] = [];
   private interneRevele = false;
   private tentative = '';
+  private garde: string | null = null;
+
+  set tentativeGardee(valeur: string | null) {
+    this.garde = estTexteNonVide(valeur) ? valeur : null;
+    this.reprendreLaGarde();
+    this.refreshSiConnecte();
+  }
+
+  protected override appliquerErreur(valeur: string | null): void {
+    if (estTexteNonVide(valeur)) {
+      this.reprendreLaGarde();
+    }
+    super.appliquerErreur(valeur);
+  }
+
+  private reprendreLaGarde(): void {
+    if (this.garde !== null && !this.enEdition) {
+      this.tentative = this.garde;
+    }
+  }
+
+  get tentativeGardee(): string | null {
+    return this.garde;
+  }
 
   set probleme(valeur: ChallengeProblemePublic | null) {
     this.poserLeContenu(valeur, copierProbleme);
@@ -111,6 +135,7 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
         : safeHtml`<label class="fp-challenge__invite fp-texte-servi" for="${escapeHtml(ID_TENTATIVE)}">${escapeHtml(probleme.invite)}</label>
         <textarea class="fp-challenge__champ" id="${escapeHtml(ID_TENTATIVE)}" data-testid="tentative" rows="4" aria-label="${escapeHtml(this.texte('challenge-reponse'))}">${escapeHtml(this.tentative)}</textarea>
         <button type="button" class="fp-challenge__envoyer" data-testid="envoyer">${escapeHtml(this.texte('envoyer'))}</button>
+        ${this.boutonModifier('challenge-modifier', 'fp-challenge__envoyer')}
         <p class="fp-challenge__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.message)}</p>
         ${this.annonces()}`;
     return safeHtml`
@@ -140,7 +165,7 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
       {
         champ: 'tentative',
         bouton: 'envoyer',
-        verrouille: this.interneRevele || this.verrouille(),
+        verrouille: this.verrouille(),
       },
       {
         saisir: (tentative) => {
@@ -150,6 +175,7 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
         envoyer: (tentative) => this.envoyer(tentative),
       },
     );
+    this.brancherModifier(racine);
   }
 
   private marque(strategie: StrategieServie): EscapedHtml {
@@ -179,6 +205,14 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
   protected effacerLaSaisie(): void {
     this.tentative = '';
     this.servies = [];
+  }
+
+  protected override peutRouvrir(): boolean {
+    return this.servies.length > 0 && super.peutRouvrir();
+  }
+
+  protected override editionFermee(): boolean {
+    return this.interneRevele || super.editionFermee();
   }
 
   protected override verdictRecu(): boolean {

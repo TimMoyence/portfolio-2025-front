@@ -4788,7 +4788,7 @@ export type FormationsStudentControllerFreeResponseErrors = {
    */
   404: unknown;
   /**
-   * Reponse refusee, cause dans le champ code du corps : SEANCE_NON_DEMARREE ou SEANCE_TERMINEE
+   * Reponse refusee, cause dans le champ code du corps : SEANCE_NON_DEMARREE, SEANCE_TERMINEE ou PHASE_FERMEE (correction de l ecran revelee)
    */
   409: unknown;
   /**

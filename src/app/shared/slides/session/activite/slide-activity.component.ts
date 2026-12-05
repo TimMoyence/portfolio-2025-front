@@ -35,8 +35,10 @@ import { aUnePresentation } from '../../visual/presentation-v2';
 import { SlideVisualComponent } from '../../visual/slide-visual.component';
 import type { DirectEcran, EvenementBrique } from '../contrat-hote';
 import { evenementsDe } from './evenements-brique';
+import { cleDeReponseLibre, EnvoisDeSeanceService } from './envois-de-seance.service';
 import {
   ECRAN_VERROUILLE,
+  enoncesDesActivites,
   enteteDeQuestionnaire,
   identifiantsDuMontage,
   type Montage,
@@ -49,6 +51,7 @@ import {
   memeValeur,
   type MontageIdentifie,
   posesDeReinjection,
+  type ReponsesLibresDeLEcran,
 } from '../reprise/reinjection';
 
 type DonneesFormateur = CorrigeEcranPresentateur | ReponsesDuQuestionnaire | null;
@@ -118,6 +121,7 @@ interface MontageActif extends MontageIdentifie {
         [prioritaire]="prioritaire() || papier()"
         [retours]="retours()"
         [debrief]="debrief()"
+        [revele]="revele()"
       />
     }
     @if (unknown()) {
@@ -223,6 +227,31 @@ export class SlideActivityComponent {
   readonly evenement = output<EvenementBrique>();
 
   protected readonly visual = computed(() => aUnePresentation(this.slide()));
+  protected readonly revele = computed(() => this.direct()?.pilotage.revele === true);
+  private readonly envois = inject(EnvoisDeSeanceService);
+  private readonly reponsesLibres = computed<ReponsesLibresDeLEcran>(() => {
+    const sessionId = this.apercu() ? null : this.sessionId();
+    if (sessionId === null) {
+      return { textes: {}, etats: {} };
+    }
+    const ecran = this.slide();
+    const etats = this.envois.etatsDesEnvois();
+    const activites = [...enoncesDesActivites(ecran).keys()];
+    return {
+      textes: Object.fromEntries(
+        activites.flatMap((id) => {
+          const texte = this.envois.texteGarde(sessionId, id);
+          return texte === null ? [] : [[id, texte]];
+        }),
+      ),
+      etats: Object.fromEntries(
+        activites.flatMap((id) => {
+          const etat = etats.get(cleDeReponseLibre(sessionId, ecran.id, id));
+          return etat === undefined ? [] : [[id, etat]];
+        }),
+      ),
+    };
+  });
   protected readonly debrief = computed<ReflexionServie | null>(() => {
     if (this.role() !== 'presentateur') {
       return this.slide().revelation?.reflexion ?? null;
@@ -282,6 +311,7 @@ export class SlideActivityComponent {
       this.direct();
       this.donneesFormateur();
       this.maitrise();
+      this.reponsesLibres();
       untracked(() => this.zone.runOutsideAngular(() => this.reinjecter()));
     });
   }
@@ -445,6 +475,7 @@ export class SlideActivityComponent {
           explications: parQuestion
             ? explications.filter(({ reference }) => actif.identifiants.includes(reference))
             : explications,
+          reponsesLibres: this.reponsesLibres(),
         });
         for (const [propriete, valeur] of poses) {
           this.poser(actif.element, propriete, valeur);

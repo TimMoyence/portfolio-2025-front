@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LIGNES_AVANT_RESSERREMENT } from '../../../../../../cours/runtime/blocks/activites/FpSheet';
+import { LIGNES_AVANT_RESSERREMENT } from '../../../../../../cours/runtime/blocks/activites/tableur/FpSheet';
 import { SlideTableComponent, type TableColumn } from './slide-table.component';
 
 @Component({

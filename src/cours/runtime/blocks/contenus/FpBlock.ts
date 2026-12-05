@@ -249,6 +249,10 @@ export abstract class FpBlock extends HTMLElement {
     this.brouillonRepris = true;
   }
 
+  protected oublierLeBrouillonRepris(): void {
+    this.brouillonRepris = false;
+  }
+
   protected attente(): EscapedHtml {
     return safeHtml`<p data-testid="attente">${escapeHtml(this.texte('chargement'))}</p>`;
   }

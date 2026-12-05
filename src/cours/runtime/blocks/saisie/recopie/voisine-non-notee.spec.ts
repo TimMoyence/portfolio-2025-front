@@ -7,7 +7,7 @@ import {
   saisir,
   TTC_CORRIGE,
 } from '../../../../../testing/briques/feuille';
-import type { FpSheet } from '../../activites/FpSheet';
+import type { FpSheet } from '../../activites/tableur/FpSheet';
 
 const REFUS = 'La cellule voisine n’est pas à reprendre : la recopie s’arrête ici';
 

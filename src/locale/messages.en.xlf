@@ -9235,6 +9235,12 @@
         <target>The session has ended: this reflection was not saved.</target>
       </segment>
     </unit>
+    <unit id="slideReflectionModifier">
+      <segment>
+        <source> Modifier ma réflexion </source>
+        <target> Edit my reflection </target>
+      </segment>
+    </unit>
     <unit id="slideReflectionRelire">
       <notes>
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:85,86</note>
@@ -10458,6 +10464,54 @@
       <segment>
         <source>Répondez à chaque question avant de valider</source>
         <target>Answer every question before submitting</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeProModifier">
+      <segment>
+        <source>Modifier mes réponses</source>
+        <target>Edit my answers</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeChallengeModifier">
+      <segment>
+        <source>Modifier ma tentative</source>
+        <target>Edit my attempt</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeWorkedModifier">
+      <segment>
+        <source>Modifier mes étapes</source>
+        <target>Edit my steps</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeRefusSeanceTerminee">
+      <segment>
+        <source>La séance est terminée : le formateur lit la réponse envoyée.</source>
+        <target>The session has ended: the trainer reads the answer you sent.</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeRefusPhaseFermee">
+      <segment>
+        <source>Correction révélée : le formateur lit la réponse envoyée.</source>
+        <target>Answer revealed: the trainer reads the answer you sent.</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeRefusModification">
+      <segment>
+        <source>Modification refusée : le formateur lit la réponse envoyée.</source>
+        <target>Change refused: the trainer reads the answer you sent.</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeReflexionPhaseFermeeNonEnregistree">
+      <segment>
+        <source>Correction révélée : cette réflexion n’a pas été enregistrée.</source>
+        <target>Answer revealed: this reflection was not saved.</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeProNonEnregistree">
+      <segment>
+        <source>Vos réponses n’ont pas été enregistrées : prévenez votre formateur.</source>
+        <target>Your answers were not saved: let your trainer know.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeConcept4Reglages">

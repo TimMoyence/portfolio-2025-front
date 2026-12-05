@@ -8,7 +8,7 @@ import {
   servirLaRecopie,
   TTC_CORRIGE,
 } from '../../../../../testing/briques/feuille';
-import type { FpSheet } from '../../activites/FpSheet';
+import type { FpSheet } from '../../activites/tableur/FpSheet';
 
 describe('FpSheet · recopie arrivée après la fermeture', () => {
   let hote: FpSheet;

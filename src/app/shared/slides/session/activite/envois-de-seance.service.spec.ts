@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import { createFormationsPortStub } from '../../../../../testing/factories/formations/formations.factory';
 import { setupTestBed } from '../../../../../testing/setup-test-bed';
 import type { FormationsPort } from '../../../../core/ports/formations.port';
@@ -16,6 +16,7 @@ import {
   viderLaFileDEnvois,
 } from '../../../../../testing/factories/formations/queue.factory';
 import { saturationDuStockage } from '../../../../../testing/environnement/sans-stockage';
+import type { AccuseDeReponseLibre as Accuse } from '../../../../../testing/seance/poste-etudiant';
 import { cleDeReponseLibre, EnvoisDeSeanceService } from './envois-de-seance.service';
 
 const cleCourante = (): string => readIdentity()?.studentKey ?? '';
@@ -159,6 +160,79 @@ describe('EnvoisDeSeanceService', () => {
     expect(reponsesLibresEnFile(seance, cleCourante())).toEqual([]);
   }
 
+  describe('OUV-4 · un renvoi refusé garde le texte que lit le formateur et nomme la cause', () => {
+    const ENVOYE = { ...REPONSE, response: 'Je divise par 200.' };
+    const RENVOYE = { ...REPONSE, response: 'Je divise par 400.' };
+
+    const refuserLesEnvois = (refus: unknown): void => {
+      port.enregistrerReponseLibre.and.returnValue(throwError(() => refus));
+    };
+
+    const garderPuisMettreLeRenvoiEnFile = async (seance: string): Promise<void> => {
+      expect(await service.envoyer(seance, JETON, ENVOYE)).toBe('enregistre');
+      refuserLesEnvois(new Error('reseau coupe'));
+      expect(await service.envoyer(seance, JETON, RENVOYE)).toBe('attente_reseau');
+    };
+
+    const REFUS: readonly (readonly [string, unknown, string])[] = [
+      ['une séance terminée', new ReponseLibreRefusee('seance-terminee', 409), 'seance_terminee'],
+      ['un écran révélé', new ReponseLibreRefusee('phase-fermee', 409), 'phase_fermee'],
+      ['une autre cause', new ReponseLibreRefusee('refusee', 400), 'echec'],
+    ];
+
+    for (const [nom, refus, etat] of REFUS) {
+      it(`OUV-4 · un renvoi refusé pour ${nom} garde le texte enregistré et rend ${etat}`, async () => {
+        const seance = `${SESSION}-refus-${etat}`;
+        expect(await service.envoyer(seance, JETON, ENVOYE)).toBe('enregistre');
+        refuserLesEnvois(refus);
+
+        expect(await service.envoyer(seance, JETON, RENVOYE)).toBe(etat);
+        expect(service.texteGarde(seance, REPONSE.activityId)).toBe('Je divise par 200.');
+        expect(reponsesLibresEnFile(seance, cleCourante())).toEqual([]);
+      });
+    }
+
+    it('OUV-4 · un renvoi refusé garde le texte restauré au rechargement', async () => {
+      const seance = `${SESSION}-refus-restaure`;
+      service.restaurer(seance, [
+        { activityId: REPONSE.activityId, response: 'Je divise par 200.' },
+      ]);
+      refuserLesEnvois(new ReponseLibreRefusee('phase-fermee', 409));
+
+      expect(await service.envoyer(seance, JETON, RENVOYE)).toBe('phase_fermee');
+      expect(service.texteGarde(seance, REPONSE.activityId)).toBe('Je divise par 200.');
+    });
+
+    it('OUV-4 · un renvoi en panne réseau garde le nouveau texte en file', async () => {
+      const seance = `${SESSION}-refus-reseau`;
+
+      await garderPuisMettreLeRenvoiEnFile(seance);
+
+      expect(service.texteGarde(seance, REPONSE.activityId)).toBe('Je divise par 400.');
+    });
+
+    it('OUV-4 · un texte en file refusé à la reprise rend le texte que lit le formateur', async () => {
+      const seance = `${SESSION}-refus-reprise`;
+      await garderPuisMettreLeRenvoiEnFile(seance);
+      refuserLesEnvois(new ReponseLibreRefusee('seance-terminee', 409));
+
+      const reprise = await service.reprendre(seance, JETON);
+
+      expect(reprise.get(cleDeReponseLibre(seance, REPONSE.screenId, REPONSE.activityId))).toBe(
+        'seance_terminee',
+      );
+      expect(service.texteGarde(seance, REPONSE.activityId)).toBe('Je divise par 200.');
+    });
+
+    it('OUV-4 · un premier envoi refusé ne garde aucun texte', async () => {
+      const seance = `${SESSION}-refus-premier`;
+      refuserLesEnvois(new ReponseLibreRefusee('seance-terminee', 409));
+
+      expect(await service.envoyer(seance, JETON, ENVOYE)).toBe('seance_terminee');
+      expect(service.texteGarde(seance, REPONSE.activityId)).toBeNull();
+    });
+  });
+
   describe('D-19 · chaque enregistrement reussi se signale au poste', () => {
     const AUTRE_REFLEXION = { ...REPONSE, activityId: 'B-SORTIE-10' };
 
@@ -262,6 +336,93 @@ describe('EnvoisDeSeanceService', () => {
       expect(cleDeB).not.toBe(cleDeA);
       expect(await textesEnFile(seance, cleDeA)).toEqual(['texte de A']);
       expect(await textesEnFile(seance, cleDeB)).toEqual(['texte de B']);
+    });
+  });
+
+  describe('OUV-5 · ordre des envois d une même réponse libre', () => {
+    const LIBRE = { screenId: REPONSE.screenId, activityId: REPONSE.activityId, dureeMs: 1000 };
+    const unTour = (): Promise<void> => new Promise((suite) => setTimeout(suite));
+
+    it('OUV-5 · le dernier texte gardé gagne sur un envoi plus ancien de la file', async () => {
+      const seance = `seance-ordre-${Date.now()}`;
+      port.enregistrerReponseLibre.and.returnValue(throwError(() => new Error('reseau coupe')));
+      expect(await service.envoyer(seance, JETON, { ...LIBRE, response: 'A' })).toBe(
+        'attente_reseau',
+      );
+
+      const ecritesAuServeur: string[] = [];
+      const accuseDeA = new Subject<Accuse>();
+      port.enregistrerReponseLibre.and.callFake((_seance, _jeton, reponse) => {
+        if (reponse.response === 'A') {
+          return new Observable<Accuse>((abonne) =>
+            accuseDeA.subscribe((accuse) => {
+              ecritesAuServeur.push('A');
+              abonne.next(accuse);
+              abonne.complete();
+            }),
+          );
+        }
+        ecritesAuServeur.push(reponse.response);
+        return of({ status: 'enregistre' } as Accuse);
+      });
+
+      const reprise = service.reprendre(seance, JETON);
+      await unTour();
+      const envoiDeB = service.envoyer(seance, JETON, { ...LIBRE, response: 'B' });
+      await unTour();
+      accuseDeA.next({ status: 'enregistre' } as Accuse);
+      await reprise;
+
+      expect(await envoiDeB).toBe('enregistre');
+      expect(ecritesAuServeur).toEqual(['A', 'B']);
+      expect(service.texteGarde(seance, LIBRE.activityId)).toBe('B');
+      expect(reponsesLibresEnFile(seance, cleCourante())).toEqual([]);
+    });
+
+    it('OUV-5 · des gardes directes de la même réponse partent l’une après l’autre, la dernière gagne', async () => {
+      const seance = `seance-directe-${Date.now()}`;
+      const cle = cleDeReponseLibre(seance, LIBRE.screenId, LIBRE.activityId);
+      const accuses = new Map<string, Subject<Accuse>>();
+      const corps: string[] = [];
+      port.enregistrerReponseLibre.and.callFake((_seance, _jeton, reponse) => {
+        corps.push(reponse.response);
+        const accuse = new Subject<Accuse>();
+        accuses.set(reponse.response, accuse);
+        return accuse.asObservable();
+      });
+      const accepter = (texte: string): void => {
+        accuses.get(texte)?.next({ status: 'enregistre' } as Accuse);
+        accuses.get(texte)?.complete();
+      };
+
+      const envoiDeB = service.envoyer(seance, JETON, { ...LIBRE, response: 'B' });
+      const envoiDeC = service.envoyer(seance, JETON, { ...LIBRE, response: 'C' });
+      await unTour();
+
+      expect(corps).toEqual(['B']);
+
+      accepter('B');
+
+      expect(await envoiDeB).toBe('envoi');
+      await unTour();
+      expect(service.etatsDesEnvois().get(cle)).toBe('envoi');
+
+      const envoiDeD = service.envoyer(seance, JETON, { ...LIBRE, response: 'D' });
+      await unTour();
+
+      expect(corps).toEqual(['B', 'C']);
+
+      accepter('C');
+      expect(await envoiDeC).toBe('envoi');
+      await unTour();
+
+      expect(corps).toEqual(['B', 'C', 'D']);
+
+      accepter('D');
+
+      expect(await envoiDeD).toBe('enregistre');
+      expect(service.texteGarde(seance, LIBRE.activityId)).toBe('D');
+      expect(service.etatsDesEnvois().get(cle)).toBe('enregistre');
     });
   });
 });

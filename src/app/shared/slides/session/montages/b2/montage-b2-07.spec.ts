@@ -83,12 +83,12 @@ decrireLeMontageDeLInstantane('B2-07', INSTANTANE_B2_07, {
     },
   ],
   specifiques: () => {
-    it('B207-M2 · sert au poste étudiant chaque écran d’image avec sa règle en notation et ses correspondances image → cours', () => {
+    it('PC-1 · sert au poste étudiant chaque écran d’image avec sa règle en notation, sans correspondances image → cours', () => {
       for (const ecran of ECRANS_D_IMAGE) {
         const texte = texteServiAuPosteEtudiant(INSTANTANE_B2_07, ecran);
 
         expect(texte).toContain('En maths, on écrit');
-        expect(texte).toContain(' → ');
+        expect(texte).not.toContain(' → ');
       }
     });
 

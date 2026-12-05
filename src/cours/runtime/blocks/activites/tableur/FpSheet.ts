@@ -4,8 +4,8 @@ import type {
   RecopieDeCelluleDto,
   SensDeRecopie,
   ValeurFormule,
-} from '../../../content/types';
-import { dansUnDefileur } from '../../core/ecran/defileur';
+} from '../../../../content/types';
+import { dansUnDefileur } from '../../../core/ecran/defileur';
 import {
   DESACTIVE,
   type EscapedHtml,
@@ -13,16 +13,16 @@ import {
   LECTURE_SEULE,
   safeHtml,
   VIDE,
-} from '../../core/texte/html';
-import { bornerEntre, entierBorne, estTexteNonVide } from '../../core/texte/valeurs';
+} from '../../../core/texte/html';
+import { bornerEntre, entierBorne, estTexteNonVide } from '../../../core/texte/valeurs';
 import {
   type DemandeEnAttente,
   FpProductionEvaluee,
   type PlanEtaye,
   copierLEnonce,
   memesSaisies,
-} from '../saisie/production';
-import type { EvaluationDeFeuille } from '../retours';
+} from '../../saisie/production';
+import type { EvaluationDeFeuille } from '../../retours';
 
 export interface SheetPlanPublic extends PlanEtaye {
   readonly lignes: number;

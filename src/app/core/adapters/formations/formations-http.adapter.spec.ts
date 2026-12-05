@@ -559,6 +559,12 @@ describe('FormationsHttpAdapter', () => {
           'ecran-non-servi',
         ],
         [
+          'un 409 PHASE_FERMEE, écran révélé',
+          409,
+          buildProblemeHttp({ code: 'PHASE_FERMEE' }),
+          'phase-fermee',
+        ],
+        [
           'un 404 de seance introuvable, sans code',
           404,
           buildProblemeHttp({ status: 404 }),

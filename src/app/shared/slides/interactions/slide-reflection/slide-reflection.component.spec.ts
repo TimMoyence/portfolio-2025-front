@@ -232,6 +232,50 @@ describe('SlideReflectionComponent', () => {
       attendreFigee(fixture, 'Comparer les bases.');
     });
 
+    function modifier(fixture: ComponentFixture<unknown>): HTMLButtonElement | null {
+      return racine(fixture).querySelector('[data-testid="slide-reflection-modifier"]');
+    }
+
+    it('OUV-1 · « Modifier ma réflexion » rouvre la zone sur le texte envoyé, « Garder cette réflexion » le remplace', async () => {
+      const sessionId = `seance-modifiee-${Date.now()}`;
+      const fixture = monterEnSeance('seance', sessionId);
+      garderLaReflexion(fixture, 'Je divise par 200.');
+      await jusqua(fixture, () => etatDeLaReflexion(fixture) === 'enregistre');
+
+      expect(modifier(fixture)?.textContent?.trim()).toBe('Modifier ma réflexion');
+      modifier(fixture)?.click();
+      fixture.detectChanges();
+
+      expect(zone(fixture)?.readOnly).toBeFalse();
+      expect(zone(fixture)?.value).toBe('Je divise par 200.');
+      expect(modifier(fixture)).toBeNull();
+
+      garderLaReflexion(fixture, '  Je divise par 400.  ');
+      await jusqua(fixture, () => zone(fixture)?.readOnly === true);
+
+      expect(formations.enregistrerReponseLibre.calls.mostRecent().args[2].response).toBe(
+        'Je divise par 400.',
+      );
+      attendreFigee(fixture, 'Je divise par 400.');
+      expect(modifier(fixture)).not.toBeNull();
+    });
+
+    it('OUV-1 · quitter l écran sans garder rend la zone en lecture seule sur le texte gardé', async () => {
+      const sessionId = `seance-abandon-${Date.now()}`;
+      const premiere = monterEnSeance('seance', sessionId);
+      garderLaReflexion(premiere, 'Je divise par 200.');
+      await jusqua(premiere, () => etatDeLaReflexion(premiere) === 'enregistre');
+      modifier(premiere)?.click();
+      premiere.detectChanges();
+      const brouillon = zone(premiere) as HTMLTextAreaElement;
+      brouillon.value = 'Non gardé.';
+      brouillon.dispatchEvent(new Event('input'));
+      premiere.destroy();
+
+      attendreFigee(monterEnSeance('seance', sessionId), 'Je divise par 200.');
+      expect(formations.enregistrerReponseLibre).toHaveBeenCalledTimes(1);
+    });
+
     it('retrouve la réflexion gardée, figée, après un retour sur l écran', async () => {
       const sessionId = `seance-retour-${Date.now()}`;
       const premiere = monterEnSeance('seance', sessionId);

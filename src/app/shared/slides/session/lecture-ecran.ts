@@ -5,7 +5,7 @@ import type {
   EcranDeroule,
 } from '../../../../cours/content/types';
 import { rappelEcritAvantLesOptions } from '../../../../cours/runtime/blocks/questions/FpRecall';
-import type { TableBuildPlanPublic } from '../../../../cours/runtime/blocks/activites/FpTableBuild';
+import type { TableBuildPlanPublic } from '../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import type { CibleRevelee } from '../../../../cours/runtime/blocks/retours';
 import {
   chaineDe,
@@ -17,7 +17,7 @@ import {
   cleDeCellule,
   enonceDeCellule,
   saisiesDuPlan,
-} from '../../../../cours/runtime/blocks/activites/FpTableBuild';
+} from '../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import type { Donnees } from '../visual/presentation-v2';
 import { presentationDe } from '../visual/presentation-v2';
 

@@ -1,5 +1,5 @@
-import type { TableauEvalue, ValeurAffichee } from '../../../content/types';
-import { classesEmises, classesOrphelines } from '../../../../testing/briques/classes-briques';
+import type { TableauEvalue, ValeurAffichee } from '../../../../content/types';
+import { classesEmises, classesOrphelines } from '../../../../../testing/briques/classes-briques';
 import {
   attendreLEnvoiVideRefuse,
   attendreLeRefusEffaceALaFrappe,
@@ -8,18 +8,18 @@ import {
   detailsEmis,
   enregistrerBrique,
   installerBrique,
-} from '../../../../testing/briques/banc-de-brique';
+} from '../../../../../testing/briques/banc-de-brique';
 import {
   buildTableauEvalue,
   buildTableBuildPlan,
   buildTableDeVeritePlan,
   buildVerdictDeProduction,
-} from '../../../../testing/factories/formations/cours.factory';
+} from '../../../../../testing/factories/formations/cours.factory';
 import {
   ecransDuPupitreDe,
   ecransPublicsDe,
-} from '../../../../testing/fixtures/instantane-de-cours';
-import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
+} from '../../../../../testing/fixtures/instantane-de-cours';
+import { INSTANTANES_DES_COURS_SERVIS } from '../../../../../testing/fixtures/instantanes-des-cours';
 import { FpTableBuild, type TableBuildPlanPublic } from './FpTableBuild';
 
 const PLAN = buildTableBuildPlan();

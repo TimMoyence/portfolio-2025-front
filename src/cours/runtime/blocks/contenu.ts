@@ -1,5 +1,6 @@
 import { FpBlock } from './contenus/FpBlock';
-import { estObjet, memeIdentifiant } from '../core/texte/valeurs';
+import { type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../core/texte/html';
+import { estChaineNonVide, estObjet, memeIdentifiant } from '../core/texte/valeurs';
 
 interface CiblesDeSaisie {
   readonly champ: string;
@@ -77,6 +78,8 @@ export abstract class FpContenu<Contenu extends { readonly id: string }> extends
 export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends FpContenu<Contenu> {
   protected message = '';
   protected envoye = false;
+  protected enEdition = false;
+  private brouillonDifere: { readonly valeur: unknown } | null = null;
 
   protected abstract effacerLaSaisie(): void;
 
@@ -84,18 +87,71 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
     return !this.envoye;
   }
 
+  protected override signalerLeBrouillon(valeur: unknown): void {
+    if (this.enEdition) {
+      this.brouillonDifere = { valeur };
+      return;
+    }
+    super.signalerLeBrouillon(valeur);
+  }
+
+  protected override appliquerErreur(valeur: string | null): void {
+    if (estChaineNonVide(valeur)) {
+      this.message = '';
+    }
+    super.appliquerErreur(valeur);
+  }
+
+  protected confierLeBrouillonEnvoye(): void {
+    const difere = this.brouillonDifere;
+    this.brouillonDifere = null;
+    if (difere !== null) {
+      super.signalerLeBrouillon(difere.valeur);
+    }
+  }
+
   protected repartirDeZero(): void {
+    this.brouillonDifere = null;
     this.effacerLaSaisie();
     this.message = '';
     this.envoye = false;
+    this.enEdition = false;
   }
 
   protected verdictRecu(): boolean {
     return false;
   }
 
+  protected editionFermee(): boolean {
+    return this.cloture;
+  }
+
   protected verrouille(): boolean {
-    return this.verrouilleApresEnvoi(this.envoye, this.verdictRecu());
+    if (this.enEdition) {
+      return this.editionFermee();
+    }
+    return this.editionFermee() || this.verrouilleApresEnvoi(this.envoye, this.verdictRecu());
+  }
+
+  protected peutRouvrir(): boolean {
+    return !this.enApercu() && !this.enEdition && !this.editionFermee() && this.verrouille();
+  }
+
+  protected boutonModifier(cle: string, classe: string): EscapedHtml {
+    return this.peutRouvrir()
+      ? safeHtml`<button type="button" class="${escapeHtml(classe)}" data-testid="modifier">${escapeHtml(this.texte(cle))}</button>`
+      : VIDE;
+  }
+
+  protected brancherModifier(racine: ShadowRoot): void {
+    this.brancherLesBoutons(racine, '[data-testid="modifier"]', false, () => this.rouvrir());
+  }
+
+  protected rouvrir(): void {
+    this.enEdition = true;
+    this.envoye = false;
+    this.message = '';
+    this.refresh();
   }
 
   protected brancherLaSaisie(
@@ -119,6 +175,8 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
 
   protected conclureLEnvoi(evenement: string, detail: Readonly<Record<string, unknown>>): void {
     this.envoye = true;
+    this.enEdition = false;
+    this.confierLeBrouillonEnvoye();
     this.message = this.messageApresEnvoi();
     this.emit(evenement, { ...detail, dureeMs: this.depuisAffichage() });
     this.refresh();

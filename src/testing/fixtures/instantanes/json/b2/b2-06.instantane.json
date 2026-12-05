@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "5946832cdd6310963b11dd786e002375428c823bfa91eb64f66072a79dfe43be",
+  "empreinte": "9173a1599da242d9bf9e14952b8ec281740188f99bff989f43ea6a52bff568dc",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -226,10 +226,6 @@
                   {
                     "rubrique": "L’étude de prix",
                     "contenu": "Six prix de gros testés auprès des boutiques nautiques, de 20 € à 45 € le sac, et la demande mensuelle relevée pour chacun."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "À quel rythme croissent les ventes en ligne ? Quand dépasseront-elles la capacité de l’atelier ? Quel modèle décrit la demande des boutiques selon le prix ?"
                   }
                 ]
               }
@@ -533,8 +529,8 @@
                   "enonce": "Quel calcul donne les ventes de juin 2026, V(5) ?",
                   "options": [
                     {
-                      "id": "400-e-0-06-5-soit-400-e-0-3-9f72ad1c",
-                      "libelle": "400 × e^(0,06 × 5), soit 400 × e^0,3"
+                      "id": "400-e-0-06-5-88811fe3",
+                      "libelle": "400 × e^(0,06 × 5)"
                     },
                     {
                       "id": "400-1-06-6271ed4f",
@@ -573,12 +569,12 @@
                   "enonce": "Les ventes en boutique d’un ancien modèle de sac suivent B(x) = 900e^(−0,04x). Comment évoluent-elles ?",
                   "options": [
                     {
-                      "id": "elles-baissent-chaque-mois-car-k-moins-0-4479918d",
-                      "libelle": "Elles baissent chaque mois, car k = −0,04 est négatif"
+                      "id": "elles-baissent-chaque-mois-2b8b2284",
+                      "libelle": "Elles baissent chaque mois"
                     },
                     {
-                      "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                      "libelle": "Elles augmentent : une exponentielle croît toujours"
+                      "id": "elles-augmentent-5ea0f435",
+                      "libelle": "Elles augmentent"
                     }
                   ]
                 }
@@ -1747,8 +1743,8 @@
                       "libelle": "a = 8"
                     },
                     {
-                      "id": "a-e-soit-environ-2-981-3292dad8",
-                      "libelle": "a = e⁸, soit environ 2 981"
+                      "id": "a-e-0903a905",
+                      "libelle": "a = e⁸"
                     },
                     {
                       "id": "a-moins-0-05-3ddc6dc3",
@@ -2290,10 +2286,6 @@
                   {
                     "rubrique": "L’étude de prix",
                     "contenu": "Six prix de gros testés auprès des boutiques nautiques, de 20 € à 45 € le sac, et la demande mensuelle relevée pour chacun."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "À quel rythme croissent les ventes en ligne ? Quand dépasseront-elles la capacité de l’atelier ? Quel modèle décrit la demande des boutiques selon le prix ?"
                   }
                 ]
               }
@@ -2311,7 +2303,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois questions d’Hélène : croître, viser, ajuster.\n• Relier aux notions du jour : une question du dossier par notion.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Relier aux notions du jour : une ligne du dossier par notion.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2646,8 +2638,8 @@
                   "enonce": "Quel calcul donne les ventes de juin 2026, V(5) ?",
                   "options": [
                     {
-                      "id": "400-e-0-06-5-soit-400-e-0-3-9f72ad1c",
-                      "libelle": "400 × e^(0,06 × 5), soit 400 × e^0,3"
+                      "id": "400-e-0-06-5-88811fe3",
+                      "libelle": "400 × e^(0,06 × 5)"
                     },
                     {
                       "id": "400-1-06-6271ed4f",
@@ -2686,12 +2678,12 @@
                   "enonce": "Les ventes en boutique d’un ancien modèle de sac suivent B(x) = 900e^(−0,04x). Comment évoluent-elles ?",
                   "options": [
                     {
-                      "id": "elles-baissent-chaque-mois-car-k-moins-0-4479918d",
-                      "libelle": "Elles baissent chaque mois, car k = −0,04 est négatif"
+                      "id": "elles-baissent-chaque-mois-2b8b2284",
+                      "libelle": "Elles baissent chaque mois"
                     },
                     {
-                      "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                      "libelle": "Elles augmentent : une exponentielle croît toujours"
+                      "id": "elles-augmentent-5ea0f435",
+                      "libelle": "Elles augmentent"
                     }
                   ]
                 }
@@ -2723,8 +2715,8 @@
         "corriges": [
           {
             "questionId": "b2-06-a1-calcul",
-            "bonneReponse": "400 × e^(0,06 × 5), soit 400 × e^0,3",
-            "optionId": "400-e-0-06-5-soit-400-e-0-3-9f72ad1c",
+            "bonneReponse": "400 × e^(0,06 × 5)",
+            "optionId": "400-e-0-06-5-88811fe3",
             "confusions": [
               {
                 "id": "exponentielle-lue-comme-produit",
@@ -2753,8 +2745,8 @@
           },
           {
             "questionId": "b2-06-a1-sens",
-            "bonneReponse": "Elles baissent chaque mois, car k = −0,04 est négatif",
-            "optionId": "elles-baissent-chaque-mois-car-k-moins-0-4479918d",
+            "bonneReponse": "Elles baissent chaque mois",
+            "optionId": "elles-baissent-chaque-mois-2b8b2284",
             "confusions": [
               {
                 "id": "signe-de-k-ignore",
@@ -2784,8 +2776,8 @@
             "enonce": "Quel calcul donne les ventes de juin 2026, V(5) ?",
             "options": [
               {
-                "id": "400-e-0-06-5-soit-400-e-0-3-9f72ad1c",
-                "libelle": "400 × e^(0,06 × 5), soit 400 × e^0,3"
+                "id": "400-e-0-06-5-88811fe3",
+                "libelle": "400 × e^(0,06 × 5)"
               },
               {
                 "id": "400-1-06-6271ed4f",
@@ -2807,12 +2799,12 @@
             "enonce": "Les ventes en boutique d’un ancien modèle de sac suivent B(x) = 900e^(−0,04x). Comment évoluent-elles ?",
             "options": [
               {
-                "id": "elles-baissent-chaque-mois-car-k-moins-0-4479918d",
-                "libelle": "Elles baissent chaque mois, car k = −0,04 est négatif"
+                "id": "elles-baissent-chaque-mois-2b8b2284",
+                "libelle": "Elles baissent chaque mois"
               },
               {
-                "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                "libelle": "Elles augmentent : une exponentielle croît toujours"
+                "id": "elles-augmentent-5ea0f435",
+                "libelle": "Elles augmentent"
               }
             ]
           },
@@ -4825,8 +4817,8 @@
                       "libelle": "a = 8"
                     },
                     {
-                      "id": "a-e-soit-environ-2-981-3292dad8",
-                      "libelle": "a = e⁸, soit environ 2 981"
+                      "id": "a-e-0903a905",
+                      "libelle": "a = e⁸"
                     },
                     {
                       "id": "a-moins-0-05-3ddc6dc3",
@@ -4902,8 +4894,8 @@
         "corriges": [
           {
             "questionId": "b2-06-a3-coefficient",
-            "bonneReponse": "a = e⁸, soit environ 2 981",
-            "optionId": "a-e-soit-environ-2-981-3292dad8",
+            "bonneReponse": "a = e⁸",
+            "optionId": "a-e-0903a905",
             "confusions": [
               {
                 "id": "ordonnee-non-exponentiee",
@@ -4971,8 +4963,8 @@
                 "libelle": "a = 8"
               },
               {
-                "id": "a-e-soit-environ-2-981-3292dad8",
-                "libelle": "a = e⁸, soit environ 2 981"
+                "id": "a-e-0903a905",
+                "libelle": "a = e⁸"
               },
               {
                 "id": "a-moins-0-05-3ddc6dc3",
@@ -5083,14 +5075,14 @@
             }
           }
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (seuil par ln, retour au coefficient a), en plus de leurs points faibles.",
+        "notes": "• Tous reçoivent les deux questions obligatoires (seuil par ln, retour au coefficient a), en plus de leurs points faibles.\n• Correction de « 1 » : comme toute puissance d’exposant nul.\n• Correction de « Elle décroît » : k = −0,2 est négatif.\n• Correction de « Environ 3,05 % » : e^0,03 − 1.\n• Correction de « Environ 442,07 » : 400 × e^0,1.\n• Correction de « Environ 1,95 » : x = ln 7.\n• Correction de « n ≥ ln 3 ÷ ln 1,1 » : environ 11,53.\n• Correction de « a = e³ » : environ 20,09.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-06-r-zero",
-            "bonneReponse": "1, comme toute puissance d’exposant nul",
-            "optionId": "1-comme-toute-puissance-d-exposant-nul-8d2c2051",
+            "bonneReponse": "1",
+            "optionId": "1-6b86b273",
             "confusions": [
               {
                 "id": "exponentielle-lue-comme-produit",
@@ -5100,8 +5092,8 @@
           },
           {
             "questionId": "b2-06-r-sens",
-            "bonneReponse": "Elle décroît, car k = −0,2 est négatif",
-            "optionId": "elle-decroit-car-k-moins-0-2-est-negatif-b411a57a",
+            "bonneReponse": "Elle décroît",
+            "optionId": "elle-decroit-1f71a519",
             "confusions": [
               {
                 "id": "signe-de-k-ignore",
@@ -5111,8 +5103,8 @@
           },
           {
             "questionId": "b2-06-r-taux",
-            "bonneReponse": "e^0,03 − 1, soit environ 3,05 %",
-            "optionId": "e-0-03-moins-1-soit-environ-3-05-pct-702ff124",
+            "bonneReponse": "Environ 3,05 %",
+            "optionId": "environ-3-05-pct-91e2d91c",
             "confusions": [
               {
                 "id": "k-confondu-avec-taux",
@@ -5122,8 +5114,8 @@
           },
           {
             "questionId": "b2-06-r-valeur",
-            "bonneReponse": "Environ 442,07, soit 400 × e^0,1",
-            "optionId": "environ-442-07-soit-400-e-0-1-d7798f30",
+            "bonneReponse": "Environ 442,07",
+            "optionId": "environ-442-07-078b9855",
             "confusions": [
               {
                 "id": "exponentielle-lue-comme-produit",
@@ -5133,8 +5125,8 @@
           },
           {
             "questionId": "b2-06-r-equation",
-            "bonneReponse": "x = ln 7, soit environ 1,95",
-            "optionId": "x-ln-7-soit-environ-1-95-50949ecc",
+            "bonneReponse": "Environ 1,95",
+            "optionId": "environ-1-95-945d1a36",
             "confusions": [
               {
                 "id": "seuil-par-division",
@@ -5166,8 +5158,8 @@
           },
           {
             "questionId": "b2-06-r-seuil",
-            "bonneReponse": "n ≥ ln 3 ÷ ln 1,1, soit environ 11,53",
-            "optionId": "n-ln-3-ln-1-1-soit-environ-11-53-6c149426",
+            "bonneReponse": "n ≥ ln 3 ÷ ln 1,1",
+            "optionId": "n-ln-3-ln-1-1-bf0f60c2",
             "confusions": [
               {
                 "id": "seuil-par-division",
@@ -5210,8 +5202,8 @@
           },
           {
             "questionId": "b2-06-r-retour",
-            "bonneReponse": "a = e³, soit environ 20,09",
-            "optionId": "a-e-soit-environ-20-09-e893df7b",
+            "bonneReponse": "a = e³",
+            "optionId": "a-e-d84016f0",
             "confusions": [
               {
                 "id": "ordonnee-non-exponentiee",
@@ -5226,12 +5218,12 @@
             "enonce": "Que vaut e⁰ ?",
             "options": [
               {
-                "id": "1-comme-toute-puissance-d-exposant-nul-8d2c2051",
-                "libelle": "1, comme toute puissance d’exposant nul"
+                "id": "1-6b86b273",
+                "libelle": "1"
               },
               {
-                "id": "0-puisque-l-exposant-est-nul-584d1212",
-                "libelle": "0, puisque l’exposant est nul"
+                "id": "0-5feceb66",
+                "libelle": "0"
               }
             ]
           },
@@ -5240,12 +5232,12 @@
             "enonce": "Comment évolue f(x) = 50e^(−0,2x) quand x augmente ?",
             "options": [
               {
-                "id": "elle-decroit-car-k-moins-0-2-est-negatif-b411a57a",
-                "libelle": "Elle décroît, car k = −0,2 est négatif"
+                "id": "elle-decroit-1f71a519",
+                "libelle": "Elle décroît"
               },
               {
-                "id": "elle-croit-une-exponentielle-croit-toujo-45c788f3",
-                "libelle": "Elle croît : une exponentielle croît toujours"
+                "id": "elle-croit-08f8942c",
+                "libelle": "Elle croît"
               }
             ]
           },
@@ -5254,12 +5246,12 @@
             "enonce": "Un modèle s’écrit a e^(0,03x). Quel est son taux d’évolution par unité ?",
             "options": [
               {
-                "id": "e-0-03-moins-1-soit-environ-3-05-pct-702ff124",
-                "libelle": "e^0,03 − 1, soit environ 3,05 %"
+                "id": "environ-3-05-pct-91e2d91c",
+                "libelle": "Environ 3,05 %"
               },
               {
-                "id": "exactement-3-pct-la-valeur-de-k-e7e21b6a",
-                "libelle": "Exactement 3 %, la valeur de k"
+                "id": "exactement-3-pct-6fb4b39b",
+                "libelle": "Exactement 3 %"
               }
             ]
           },
@@ -5268,12 +5260,12 @@
             "enonce": "Que vaut 400e^(0,1x) pour x = 1 ?",
             "options": [
               {
-                "id": "environ-108-73-soit-400-e-0-1-fb3913b0",
-                "libelle": "Environ 108,73, soit 400 × e × 0,1"
+                "id": "environ-108-73-6ef6edf1",
+                "libelle": "Environ 108,73"
               },
               {
-                "id": "environ-442-07-soit-400-e-0-1-d7798f30",
-                "libelle": "Environ 442,07, soit 400 × e^0,1"
+                "id": "environ-442-07-078b9855",
+                "libelle": "Environ 442,07"
               }
             ]
           },
@@ -5282,12 +5274,12 @@
             "enonce": "Quelle est la solution de eˣ = 7 ?",
             "options": [
               {
-                "id": "x-7-e-soit-environ-2-58-523acb56",
-                "libelle": "x = 7 ÷ e, soit environ 2,58"
+                "id": "environ-2-58-877357b2",
+                "libelle": "Environ 2,58"
               },
               {
-                "id": "x-ln-7-soit-environ-1-95-50949ecc",
-                "libelle": "x = ln 7, soit environ 1,95"
+                "id": "environ-1-95-945d1a36",
+                "libelle": "Environ 1,95"
               }
             ]
           },
@@ -5324,12 +5316,12 @@
             "enonce": "Quelle inégalité donne le premier rang n tel que 1,1ⁿ ≥ 3 ?",
             "options": [
               {
-                "id": "n-ln-3-ln-1-1-soit-environ-11-53-6c149426",
-                "libelle": "n ≥ ln 3 ÷ ln 1,1, soit environ 11,53"
+                "id": "n-ln-3-ln-1-1-bf0f60c2",
+                "libelle": "n ≥ ln 3 ÷ ln 1,1"
               },
               {
-                "id": "n-3-1-1-soit-environ-2-73-6c85298c",
-                "libelle": "n ≥ 3 ÷ 1,1, soit environ 2,73"
+                "id": "n-3-1-1-6df77b42",
+                "libelle": "n ≥ 3 ÷ 1,1"
               }
             ]
           },
@@ -5380,12 +5372,12 @@
             "enonce": "L’ajustement donne z = −0,3x + 3. Que vaut a dans le modèle y = a e^(kx) ?",
             "options": [
               {
-                "id": "a-3-l-ordonnee-a-l-origine-0b928f57",
-                "libelle": "a = 3, l’ordonnée à l’origine"
+                "id": "a-3-ede465b6",
+                "libelle": "a = 3"
               },
               {
-                "id": "a-e-soit-environ-20-09-e893df7b",
-                "libelle": "a = e³, soit environ 20,09"
+                "id": "a-e-d84016f0",
+                "libelle": "a = e³"
               }
             ]
           }
@@ -5653,10 +5645,6 @@
                   {
                     "rubrique": "L’étude de prix",
                     "contenu": "Six prix de gros testés auprès des boutiques nautiques, de 20 € à 45 € le sac, et la demande mensuelle relevée pour chacun."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "À quel rythme croissent les ventes en ligne ? Quand dépasseront-elles la capacité de l’atelier ? Quel modèle décrit la demande des boutiques selon le prix ?"
                   }
                 ]
               }

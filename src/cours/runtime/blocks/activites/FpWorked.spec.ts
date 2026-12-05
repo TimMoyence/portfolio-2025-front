@@ -1,6 +1,7 @@
 import { ROLES_DE_MONTAGE } from '../../../../testing/briques/briques-montees';
 import { classesEmises, classesOrphelines } from '../../../../testing/briques/classes-briques';
 import {
+  boutonModifier,
   cliquerOmbre,
   creerBrique,
   detailsEmis,
@@ -8,6 +9,7 @@ import {
   lignesDuRappel,
   noeudOmbre,
   noeudsOmbre,
+  saisirLeTexte,
 } from '../../../../testing/briques/banc-de-brique';
 import { buildWorkedExemple } from '../../../../testing/factories/formations/cours.factory';
 import { FpWorked } from './FpWorked';
@@ -24,6 +26,7 @@ const PLEIN = ETAPES.length;
 const DERNIERE = ETAPES[PLEIN - 1];
 const CHARGE_XSS = '<img src=x onerror="alert(1)">';
 const CLASSES_ATTENDUES = 17;
+const VALEUR_ACQUISE = 'la valeur acquise vaut 1 124,86 euros';
 
 function zone(hote: FpWorked, repere: string, etape: string): HTMLTextAreaElement {
   const trouve = noeudsOmbre<HTMLElement>(hote, repere).find(
@@ -36,9 +39,12 @@ function zone(hote: FpWorked, repere: string, etape: string): HTMLTextAreaElemen
 }
 
 function ecrire(hote: FpWorked, repere: string, etape: string, contenu: string): void {
-  const champ = zone(hote, repere, etape);
-  champ.value = contenu;
-  champ.dispatchEvent(new Event('input', { bubbles: true }));
+  saisirLeTexte(zone(hote, repere, etape), contenu);
+}
+
+function validerLaDerniereEtape(hote: FpWorked): void {
+  ecrire(hote, 'saisie', DERNIERE, VALEUR_ACQUISE);
+  cliquerOmbre(hote, 'valider');
 }
 
 function aCompleter(hote: FpWorked): string[] {
@@ -249,11 +255,8 @@ describe('FpWorked', () => {
 
   it('emet la reponse de l etape encore sans correction', () => {
     hote.etayage = PLEIN - 1;
-    ecrire(hote, 'saisie', DERNIERE, 'la valeur acquise vaut 1 124,86 euros');
-    cliquerOmbre(hote, 'valider');
-    expect(dernierEnvoi().redactions).toEqual({
-      [DERNIERE]: 'la valeur acquise vaut 1 124,86 euros',
-    });
+    validerLaDerniereEtape(hote);
+    expect(dernierEnvoi().redactions).toEqual({ [DERNIERE]: VALEUR_ACQUISE });
     expect(dernierEnvoi().exempleId).toBe(EXEMPLE.id);
   });
 
@@ -447,5 +450,106 @@ describe('FpWorked', () => {
     hote.etayage = 1;
     expect(classesEmises(hote).size).toBeGreaterThanOrEqual(CLASSES_ATTENDUES);
     expect(classesOrphelines(hote, 'worked')).toEqual([]);
+  });
+
+  describe('OUV-7 · les étapes validées se modifient tant que leur correction reste cachée', () => {
+    const modifier = (): HTMLButtonElement | null => boutonModifier(hote);
+
+    const attendreLaDerniereFigeeSurLeTexteEnvoye = (): void => {
+      hote.etayage = PLEIN;
+
+      const figee = noeudsOmbre<HTMLElement>(hote, 'saisie-figee').find(
+        (noeud) => noeud.dataset['etape'] === DERNIERE,
+      );
+      expect(figee?.textContent).toBe(`redaction de ${DERNIERE}`);
+    };
+
+    beforeEach(() => {
+      hote.etayage = PLEIN - 2;
+      completerTout(hote);
+      cliquerOmbre(hote, 'valider');
+    });
+
+    it('verrouille les étapes validées et propose « Modifier mes étapes »', () => {
+      expect(zone(hote, 'saisie', DERNIERE).disabled).toBeTrue();
+      expect(modifier()?.textContent?.trim()).toBe('Modifier mes étapes');
+      expect(classesOrphelines(hote, 'worked')).toEqual([]);
+    });
+
+    it('rouvre les étapes non corrigées sur les textes envoyés, puis renvoie les nouveaux', () => {
+      modifier()?.click();
+
+      expect(zone(hote, 'saisie', DERNIERE).disabled).toBeFalse();
+      expect(zone(hote, 'saisie', DERNIERE).value).toBe(`redaction de ${DERNIERE}`);
+      expect(modifier()).toBeNull();
+
+      validerLaDerniereEtape(hote);
+
+      expect(dernierEnvoi().redactions).toEqual({
+        [ETAPES[PLEIN - 2]]: `redaction de ${ETAPES[PLEIN - 2]}`,
+        [DERNIERE]: VALEUR_ACQUISE,
+      });
+      expect(zone(hote, 'saisie', DERNIERE).disabled).toBeTrue();
+    });
+
+    it('fige une étape dévoilée pendant la modification sur le texte envoyé, pas sur la frappe', () => {
+      modifier()?.click();
+      ecrire(hote, 'saisie', DERNIERE, 'texte jamais envoyé');
+
+      attendreLaDerniereFigeeSurLeTexteEnvoye();
+    });
+
+    it('fige une étape dévoilée sur le texte que garde le serveur, quand un renvoi a été refusé', () => {
+      modifier()?.click();
+      ecrire(hote, 'saisie', DERNIERE, 'renvoi refusé');
+      cliquerOmbre(hote, 'valider');
+      hote.textesGardes = { [DERNIERE]: `redaction de ${DERNIERE}` };
+
+      attendreLaDerniereFigeeSurLeTexteEnvoye();
+    });
+
+    it('nomme le refus d une étape renvoyée, sans « Réponse enregistrée » ni Modifier', () => {
+      hote.etatsDesEnvois = { [DERNIERE]: 'phase_fermee' };
+
+      expect(noeudsOmbre(hote, 'retour')[0]?.textContent?.trim()).toBe(
+        'Correction révélée : le formateur lit la réponse envoyée.',
+      );
+      expect(modifier()).toBeNull();
+    });
+
+    it('ne propose plus de modifier une fois toutes les corrections dévoilées', () => {
+      hote.etayage = PLEIN;
+
+      expect(modifier()).toBeNull();
+    });
+
+    it('ne propose pas de modifier un écran clôturé', () => {
+      hote.cloture = true;
+
+      expect(modifier()).toBeNull();
+      expect(zone(hote, 'saisie', DERNIERE).disabled).toBeTrue();
+    });
+
+    it('ne confie au brouillon que les étapes envoyées, jamais la frappe d une modification', () => {
+      const brouillons = detailsEmis(hote, 'fp-brouillon');
+      modifier()?.click();
+      ecrire(hote, 'saisie', DERNIERE, VALEUR_ACQUISE);
+
+      expect(brouillons).toEqual([]);
+
+      cliquerOmbre(hote, 'valider');
+
+      expect(brouillons).toEqual([
+        {
+          id: EXEMPLE.id,
+          valeur: {
+            redactions: {
+              [ETAPES[PLEIN - 2]]: `redaction de ${ETAPES[PLEIN - 2]}`,
+              [DERNIERE]: VALEUR_ACQUISE,
+            },
+          },
+        },
+      ]);
+    });
   });
 });

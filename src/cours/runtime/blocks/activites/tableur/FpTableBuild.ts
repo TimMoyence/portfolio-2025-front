@@ -1,15 +1,21 @@
-import type { AttenduTableauPresentateurResponseDto } from '../../../../../contrat/types.gen';
-import type { TableauEvalue, ValeurAffichee } from '../../../content/types';
-import { dansUnDefileur } from '../../core/ecran/defileur';
-import { type EscapedHtml, escapeHtml, LECTURE_SEULE, safeHtml, VIDE } from '../../core/texte/html';
-import { entierBorne, estMembre, estObjet, estTexteNonVide } from '../../core/texte/valeurs';
+import type { AttenduTableauPresentateurResponseDto } from '../../../../../../contrat/types.gen';
+import type { TableauEvalue, ValeurAffichee } from '../../../../content/types';
+import { dansUnDefileur } from '../../../core/ecran/defileur';
+import {
+  type EscapedHtml,
+  escapeHtml,
+  LECTURE_SEULE,
+  safeHtml,
+  VIDE,
+} from '../../../core/texte/html';
+import { entierBorne, estMembre, estObjet, estTexteNonVide } from '../../../core/texte/valeurs';
 import {
   FpProductionEvaluee,
   type PlanEtaye,
   copierLEnonce,
   memesSaisies,
-} from '../saisie/production';
-import { type DetailDeVerdict, type EvaluationDeTableau, marqueDeCorrection } from '../retours';
+} from '../../saisie/production';
+import { type DetailDeVerdict, type EvaluationDeTableau, marqueDeCorrection } from '../../retours';
 
 export type RoleColonne = 'donnee' | 'saisie' | 'deduite';
 

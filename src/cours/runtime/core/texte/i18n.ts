@@ -32,8 +32,20 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'challenge-reveler': () => $localize`:@@coursRuntimeChallengeReveler:Voir la correction`,
   'challenge-strategies': () => $localize`:@@coursRuntimeChallengeStrategies:Correction`,
   'challenge-fausse': () => $localize`:@@coursRuntimeChallengeFausse:Piste fausse`,
+  'challenge-modifier': () => $localize`:@@coursRuntimeChallengeModifier:Modifier ma tentative`,
   'pro-geste': () => $localize`:@@coursRuntimeProGeste:Le geste professionnel`,
   'pro-consequence': () => $localize`:@@coursRuntimeProConsequence:Sur le terrain :`,
+  'pro-modifier': () => $localize`:@@coursRuntimeProModifier:Modifier mes réponses`,
+  'refus-seance-terminee': () =>
+    $localize`:@@coursRuntimeRefusSeanceTerminee:La séance est terminée : le formateur lit la réponse envoyée.`,
+  'refus-phase-fermee': () =>
+    $localize`:@@coursRuntimeRefusPhaseFermee:Correction révélée : le formateur lit la réponse envoyée.`,
+  'refus-modification': () =>
+    $localize`:@@coursRuntimeRefusModification:Modification refusée : le formateur lit la réponse envoyée.`,
+  'reflexion-phase-fermee-non-enregistree': () =>
+    $localize`:@@coursRuntimeReflexionPhaseFermeeNonEnregistree:Correction révélée : cette réflexion n’a pas été enregistrée.`,
+  'pro-non-enregistree': () =>
+    $localize`:@@coursRuntimeProNonEnregistree:Vos réponses n’ont pas été enregistrées : prévenez votre formateur.`,
   'pro-reponse-vide': () =>
     $localize`:@@coursRuntimeProReponseVide:Répondez à chaque question avant de valider`,
   'concept4-reglages': () =>
@@ -59,6 +71,7 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'worked-consigne-papier': () =>
     $localize`:@@coursRuntimeWorkedConsignePapier:Répondez à la question de chaque étape sur votre copie : la correction viendra après l’exercice.`,
   'worked-correction': () => $localize`:@@coursRuntimeWorkedCorrection:Correction`,
+  'worked-modifier': () => $localize`:@@coursRuntimeWorkedModifier:Modifier mes étapes`,
   'bonne-reponse': () => $localize`:@@coursRuntimeBonneReponse:Bonne réponse :`,
   'worked-etape-vide': () =>
     $localize`:@@coursRuntimeWorkedEtapeVide:Répondez à chaque question encore sans correction avant de valider`,

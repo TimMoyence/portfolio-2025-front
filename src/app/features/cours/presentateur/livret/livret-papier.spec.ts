@@ -99,12 +99,25 @@ function reponsesDuCorrige(corrige: CorrigeEcranPresentateur | null): readonly s
   }
 }
 
+const MOT = /\p{L}{2,}/gu;
+const MOTS_DISTINCTIFS = 3;
+const CHIFFRES_DISTINCTIFS = 3;
+
+function libelleDistinctif(libelle: string): boolean {
+  const chiffres = libelle.replaceAll(/\D/gu, '').replace(/^0+/u, '');
+  return (
+    (libelle.match(MOT) ?? []).length >= MOTS_DISTINCTIFS || chiffres.length >= CHIFFRES_DISTINCTIFS
+  );
+}
+
 function reponsesDe(ecran: EcranDeroule | undefined): readonly string[] {
   if (ecran === undefined) {
     return [];
   }
   return [
-    ...ecran.corriges.map(({ bonneReponse }) => bonneReponse),
+    ...ecran.corriges
+      .filter(({ bonneReponse, optionId }) => optionId === null || libelleDistinctif(bonneReponse))
+      .map(({ bonneReponse }) => bonneReponse),
     ...(ecran.explications ?? []).map(({ texte }) => texte),
     ...reponsesDuCorrige(ecran.corrigeEcran),
   ];
@@ -588,6 +601,28 @@ describe('livret papier des cours servis', () => {
     expect(citationsDesFichesALaSuite(page, INSTANTANE_B2_01.deroule)).toContain(
       'B2-01-A5-02-VOTE-PARADOXE cite « 6 » de B2-01-A3-06-INDICE-ET-TAUX-MOYEN',
     );
+  });
+
+  it('QCM-1 · ne cherche le libellé d un vote que s il est distinctif, comme la garde du back', () => {
+    const tableur = ecranNomme(INSTANTANE_B2_02.deroule.ecrans, 'B2-02-A4-02-TABLEUR-FIBRE');
+    const votes = {
+      ...tableur,
+      corriges: [
+        ['court', 'Oui', 'oui'],
+        ['mots', 'Il gagne un point', 'point'],
+        ['chiffres', '24,3 %', 'part'],
+        ['numerique', '5', null],
+      ].map(([questionId, bonneReponse, optionId]) => ({
+        questionId: questionId ?? '',
+        bonneReponse: bonneReponse ?? '',
+        optionId,
+        confusions: [],
+      })),
+      explications: [],
+      corrigeEcran: null,
+    };
+
+    expect(reponsesDe(votes)).toEqual(['Il gagne un point', '24,3 %', '5']);
   });
 
   it('cherche une réponse sous sa formule, son arrondi, son pourcentage et sa valeur logique', () => {

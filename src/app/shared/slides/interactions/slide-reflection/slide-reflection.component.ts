@@ -21,7 +21,13 @@ import {
 import { suivreLaSaisie } from '../../../../../cours/runtime/core/saisie/zone-de-saisie';
 import { PRESENTATION_PORT } from '../../../../core/ports/presentation.port';
 import { readInputValue } from '../../../utils/dom-event.utils';
-import type { EtatEnvoiLibre } from '../../session/activite/envois-de-seance.service';
+import {
+  causeDuRefusLu,
+  type EtatEnvoiLibre,
+  ETATS_EN_FILE,
+  estUnRefus,
+} from '../../../../../cours/runtime/core/envoi/etat-libre';
+import { texte } from '../../../../../cours/runtime/core/texte/i18n';
 import {
   cleDeReponseLibre,
   EnvoisDeSeanceService,
@@ -43,13 +49,7 @@ export interface ReflectionInteraction {
   nextAction?: string;
 }
 
-type EtatEnvoi = 'repos' | 'envoi' | Exclude<EtatEnvoiLibre, 'vide'>;
-
-const ETATS_GARDES_EN_FILE: readonly EtatEnvoi[] = [
-  'attente_reseau',
-  'attente_limite',
-  'ecran_non_servi',
-];
+type EtatEnvoi = 'repos' | Exclude<EtatEnvoiLibre, 'vide'>;
 
 function etatAffiche(etat: EtatEnvoiLibre): EtatEnvoi {
   return etat === 'vide' ? 'repos' : etat;
@@ -73,6 +73,7 @@ export class SlideReflectionComponent implements OnInit {
   readonly jeton = input<string>('');
   readonly mode = input<ModeInteraction>('apercu');
   readonly debrief = input<ReflexionServie | null>(null);
+  readonly revele = input(false);
 
   protected readonly reflection = signal<ReflectionInteraction | null>(null);
   protected readonly activeReflection = computed(() => this.promptData() ?? this.reflection());
@@ -80,13 +81,30 @@ export class SlideReflectionComponent implements OnInit {
   protected readonly value = signal<string>('');
   protected readonly vide = computed(() => !estTexteNonVide(this.value()));
   protected readonly saveState = signal<EtatEnvoi>('repos');
+  protected readonly bloquee = computed(() => this.vide() || this.saveState() === 'envoi');
   protected readonly garde = computed(() => {
     const sessionId = this.seanceCourante();
     return sessionId === null ? null : this.envois.texteGarde(sessionId, this.activiteCourante());
   });
-  protected readonly etatVisible = computed<EtatEnvoi>(() =>
-    this.saveState() === 'repos' && this.garde() !== null ? 'enregistre' : this.saveState(),
+  protected readonly enEdition = signal(false);
+  private readonly editionInterrompue = computed(() => this.enEdition() && this.revele());
+  protected readonly figee = computed(
+    () => this.garde() !== null && (!this.enEdition() || this.revele()),
   );
+  protected readonly etatVisible = computed<EtatEnvoi>(() => {
+    if (this.editionInterrompue()) {
+      return 'phase_fermee';
+    }
+    return this.saveState() === 'repos' && this.figee() ? 'enregistre' : this.saveState();
+  });
+  protected readonly modifiable = computed(() => !this.revele() && !estUnRefus(this.saveState()));
+  protected readonly refusLu = computed(() => {
+    const etat = this.etatVisible();
+    return this.garde() !== null && estUnRefus(etat) && etat !== 'seance_non_demarree'
+      ? causeDuRefusLu(etat)
+      : null;
+  });
+  protected readonly phaseFermeeNonEnregistree = texte('reflexion-phase-fermee-non-enregistree');
 
   private readonly port = inject(PRESENTATION_PORT, { optional: true });
   private readonly envois = inject(EnvoisDeSeanceService);
@@ -121,7 +139,7 @@ export class SlideReflectionComponent implements OnInit {
 
   protected async save(): Promise<void> {
     const sessionId = this.seanceCourante();
-    if (this.vide() || sessionId === null) {
+    if (this.bloquee() || sessionId === null) {
       return;
     }
     const response = this.value().trim();
@@ -133,6 +151,14 @@ export class SlideReflectionComponent implements OnInit {
       dureeMs: dureeMonotoneDepuis(this.startedAt),
     });
     this.saveState.set(etatAffiche(etat));
+    if (etat !== 'vide') {
+      this.enEdition.set(false);
+    }
+  }
+
+  protected modifier(): void {
+    this.value.set(this.garde() ?? '');
+    this.enEdition.set(true);
   }
 
   private readonly reprendre = async (): Promise<void> => {
@@ -162,7 +188,7 @@ export class SlideReflectionComponent implements OnInit {
 
   protected onInput(evenement: Event): void {
     this.value.set(readInputValue(evenement));
-    if (!ETATS_GARDES_EN_FILE.includes(this.saveState())) {
+    if (!ETATS_EN_FILE.includes(this.saveState())) {
       this.saveState.set('repos');
     }
   }

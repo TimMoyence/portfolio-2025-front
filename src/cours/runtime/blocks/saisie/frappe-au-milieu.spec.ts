@@ -1,5 +1,5 @@
 import { installerLaFeuille } from '../../../../testing/briques/feuille';
-import type { FpSheet } from '../activites/FpSheet';
+import type { FpSheet } from '../activites/tableur/FpSheet';
 
 const FORMULE = '=A3*B3';
 const MILIEU = 4;

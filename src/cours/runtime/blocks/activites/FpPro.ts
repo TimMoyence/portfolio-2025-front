@@ -1,5 +1,6 @@
 import { zSaveFreeResponseRequestDto } from '../../../../../contrat/zod.gen';
 import { type EscapedHtml, enParagraphes, escapeHtml, safeHtml, VIDE } from '../../core/texte/html';
+import { causeDuRefusLu, estLuParLeFormateur } from '../../core/envoi/etat-libre';
 import { estTexteNonVide } from '../../core/texte/valeurs';
 import { type ContenuDeBrique, copierLeSocle } from '../rendu/projection';
 import { FpRedaction } from '../saisie/redaction';
@@ -39,6 +40,23 @@ function copierCas(source: ProCas): ProCas {
 
 export class FpPro extends FpRedaction<ProCas> {
   protected readonly cleDuBrouillon = 'reponses';
+  private ecranRevele = false;
+
+  set revele(valeur: boolean) {
+    this.ecranRevele = valeur;
+    this.refreshSiConnecte();
+  }
+
+  get revele(): boolean {
+    return this.ecranRevele;
+  }
+
+  protected override apresLesGardes(): void {
+    super.apresLesGardes();
+    if (this.validee()) {
+      this.oublierLeBrouillonRepris();
+    }
+  }
 
   set cas(valeur: ProCas | null) {
     this.poserLeContenu(valeur, copierCas);
@@ -65,10 +83,80 @@ export class FpPro extends FpRedaction<ProCas> {
       apresSaisie: () => this.effacerRappel(racine),
     });
     this.brancherLesBoutons(racine, '[data-testid="valider"]', verrouille, () => this.valider());
+    this.brancherLesBoutons(racine, '[data-testid="modifier"]', false, () => this.modifier());
+  }
+
+  protected override accepteLeBrouillon(): boolean {
+    return super.accepteLeBrouillon() && !this.validee();
+  }
+
+  protected override verrouille(): boolean {
+    return super.verrouille() || this.figee();
+  }
+
+  protected override messageApresEnvoi(): string {
+    return this.enApercu() ? super.messageApresEnvoi() : '';
   }
 
   private questions(): readonly QuestionLibre[] {
     return this.interne?.questionsLibres ?? [];
+  }
+
+  private validee(): boolean {
+    const questions = this.questions();
+    return (
+      questions.length > 0 &&
+      questions.every((question) => estTexteNonVide(this.gardes[question.id]))
+    );
+  }
+
+  private figee(): boolean {
+    return !this.enApercu() && this.validee() && (!this.enEdition || this.ecranRevele);
+  }
+
+  private refus(): string | undefined {
+    return this.refusParmi(this.questions().map((question) => question.id));
+  }
+
+  private retour(): string {
+    if (this.enEdition && this.figee()) {
+      return causeDuRefusLu('phase_fermee');
+    }
+    const refus = this.refus();
+    if (this.message.length > 0 || (refus === undefined && !this.figee())) {
+      return this.message;
+    }
+    if (refus !== undefined) {
+      if (!this.validee()) {
+        return this.texte('pro-non-enregistree');
+      }
+      return causeDuRefusLu(refus);
+    }
+    const lus = this.questions().every((question) => {
+      const etat = this.etats[question.id];
+      return etat === undefined || estLuParLeFormateur(etat);
+    });
+    return lus ? this.texte('reponse-enregistree') : '';
+  }
+
+  private texteAffiche(id: string): string {
+    const enVol = this.envoye && this.refus() === undefined;
+    return this.figee() && !enVol ? (this.gardes[id] ?? '') : this.texteDe(id);
+  }
+
+  private modifier(): void {
+    this.repartirDesTextes(this.gardes);
+    this.rouvrir();
+  }
+
+  private boutonDeLaMission(): EscapedHtml {
+    if (!this.figee()) {
+      return safeHtml`<button type="button" class="fp-pro__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>`;
+    }
+    const enVol = this.questions().some((question) => this.etats[question.id] === 'envoi');
+    return this.refus() === undefined && !this.ecranRevele && !enVol
+      ? safeHtml`<button type="button" class="fp-pro__valider" data-testid="modifier">${escapeHtml(this.texte('pro-modifier'))}</button>`
+      : VIDE;
   }
 
   private dossier(suite: EscapedHtml): EscapedHtml {
@@ -126,8 +214,8 @@ export class FpPro extends FpRedaction<ProCas> {
     );
     const envoi = projetees
       ? VIDE
-      : safeHtml`<button type="button" class="fp-pro__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>
-        <p class="fp-pro__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.message)}</p>`;
+      : safeHtml`${this.boutonDeLaMission()}
+        <p class="fp-pro__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.retour())}</p>`;
     return safeHtml`
       <div class="fp-prose fp-pro__reponses">
         <ol class="fp-pro__questions">${lignes}</ol>
@@ -146,7 +234,7 @@ export class FpPro extends FpRedaction<ProCas> {
     return safeHtml`
       <li class="fp-pro__question">
         <label class="fp-pro__libelle fp-texte-servi" for="${escapeHtml(identifiant)}">${escapeHtml(question.question)}</label>
-        <textarea class="fp-pro__champ" id="${escapeHtml(identifiant)}" data-question="${escapeHtml(question.id)}" placeholder="${escapeHtml(question.placeholder ?? '')}" maxlength="${LONGUEUR_MAX_REPONSE_LIBRE}" rows="3">${escapeHtml(this.texteDe(question.id))}</textarea>
+        <textarea class="fp-pro__champ" id="${escapeHtml(identifiant)}" data-question="${escapeHtml(question.id)}" placeholder="${escapeHtml(question.placeholder ?? '')}" maxlength="${LONGUEUR_MAX_REPONSE_LIBRE}" rows="3">${escapeHtml(this.texteAffiche(question.id))}</textarea>
       </li>
     `;
   }
@@ -164,14 +252,14 @@ export class FpPro extends FpRedaction<ProCas> {
 
   private valider(): void {
     const cas = this.interne;
-    if (cas === null || this.verrouille()) {
+    if (cas === null) {
       return;
     }
-    const cles = this.questions().map((question) => question.id);
-    if (this.manqueUnTexte(cles)) {
-      this.refuserLEnvoi(this.texte('pro-reponse-vide'));
-      return;
-    }
-    this.conclureLEnvoi('fp-pro-submit', { casId: cas.id, reponses: this.textesSaisis(cles) });
+    this.envoyerLesTextes(
+      this.questions().map((question) => question.id),
+      'pro-reponse-vide',
+      'fp-pro-submit',
+      (reponses) => ({ casId: cas.id, reponses }),
+    );
   }
 }

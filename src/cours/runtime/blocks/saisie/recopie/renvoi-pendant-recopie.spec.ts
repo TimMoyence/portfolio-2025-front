@@ -9,7 +9,7 @@ import {
   TTC_CORRIGE,
   TTC_RECOPIE,
 } from '../../../../../testing/briques/feuille';
-import type { FpSheet } from '../../activites/FpSheet';
+import type { FpSheet } from '../../activites/tableur/FpSheet';
 
 describe('FpSheet · renvoi pendant une recopie', () => {
   let hote: FpSheet;
