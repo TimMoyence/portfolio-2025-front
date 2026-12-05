@@ -10,8 +10,8 @@ import { buildVerdictDeProduction } from '../../../../testing/factories/formatio
 import { ecransPublicsDe } from '../../../../testing/fixtures/instantane-de-cours';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
 import { FpCardsort } from '../questions/FpCardsort';
-import { FpSheet } from '../activites/FpSheet';
-import { FpTableBuild } from '../activites/FpTableBuild';
+import { FpSheet } from '../activites/tableur/FpSheet';
+import { FpTableBuild } from '../activites/tableur/FpTableBuild';
 import type { VerdictDeProduction } from '../retours';
 
 const BRIQUES_DE_PRODUCTION: Readonly<Record<string, readonly [CustomElementConstructor, string]>> =

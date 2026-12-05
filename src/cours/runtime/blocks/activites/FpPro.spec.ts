@@ -9,6 +9,7 @@ import {
   detailsEmis,
   installerBrique,
   roleAffiche,
+  saisirLeTexte,
 } from '../../../../testing/briques/banc-de-brique';
 import {
   buildProCas,
@@ -225,8 +226,7 @@ describe('FpPro', () => {
       if (champ === undefined) {
         throw new Error(`aucun champ pour ${question}`);
       }
-      champ.value = contenu;
-      champ.dispatchEvent(new Event('input', { bubbles: true }));
+      saisirLeTexte(champ, contenu);
     }
 
     function valider(): void {
@@ -352,6 +352,112 @@ describe('FpPro', () => {
 
       expect(hote.shadowRoot?.querySelector('img')).toBeNull();
       expect(champs()[0].placeholder).toBe(CHARGE_XSS);
+    });
+
+    describe('OUV-2 · mission validée lue des textes gardés', () => {
+      const GARDES = { [MESURE.id]: 'Un montant', [COMPARABLE.id]: 'Non, la base change' };
+
+      function modifier(): HTMLButtonElement | null {
+        return (
+          hote.shadowRoot?.querySelector<HTMLButtonElement>('[data-testid="modifier"]') ?? null
+        );
+      }
+
+      function valeurs(): string[] {
+        return champs().map((champ) => champ.value);
+      }
+
+      it('OUV-2 · une mission dont chaque question est gardée s’affiche validée avec « Modifier mes réponses »', () => {
+        hote.brouillon = { reponses: { [MESURE.id]: 'Brouillon ancien' } };
+        hote.textesGardes = GARDES;
+
+        expect(valeurs()).toEqual(['Un montant', 'Non, la base change']);
+        expect(champs().every((champ) => champ.disabled)).toBeTrue();
+        expect(modifier()?.textContent?.trim()).toBe('Modifier mes réponses');
+        expect(cible(hote, 'valider')).toBeNull();
+        expect(cible(hote, 'brouillon-restaure')).toBeNull();
+      });
+
+      it('OUV-2 · « Modifier mes réponses » rouvre les champs sur les textes envoyés, Valider les renvoie tous', () => {
+        hote.textesGardes = GARDES;
+
+        modifier()?.click();
+
+        expect(valeurs()).toEqual(['Un montant', 'Non, la base change']);
+        expect(champs().every((champ) => !champ.disabled)).toBeTrue();
+        expect(modifier()).toBeNull();
+
+        ecrire(COMPARABLE.id, 'Oui, à périmètre constant');
+        valider();
+
+        expect(envois.map((envoi) => envoi.reponses)).toEqual([
+          { [MESURE.id]: 'Un montant', [COMPARABLE.id]: 'Oui, à périmètre constant' },
+        ]);
+        expect(champs().every((champ) => champ.disabled)).toBeTrue();
+      });
+
+      it('OUV-2 · une question vidée bloque Valider, sans rien envoyer', () => {
+        hote.textesGardes = GARDES;
+        modifier()?.click();
+
+        ecrire(COMPARABLE.id, '   ');
+        valider();
+
+        expect(envoisEmis()).toEqual([]);
+        expect(lu(hote, 'retour')).toBe('Répondez à chaque question avant de valider');
+      });
+
+      it('OUV-2 · une mission gardée en partie reste ouverte, chaque champ gardé prérempli', () => {
+        hote.textesGardes = { [MESURE.id]: 'Un montant' };
+
+        expect(valeurs()).toEqual(['Un montant', '']);
+        expect(champs().every((champ) => !champ.disabled)).toBeTrue();
+        expect(modifier()).toBeNull();
+
+        ecrire(COMPARABLE.id, 'Non');
+        valider();
+
+        expect(envois.map((envoi) => envoi.reponses)).toEqual([
+          { [MESURE.id]: 'Un montant', [COMPARABLE.id]: 'Non' },
+        ]);
+      });
+
+      it('OUV-4 · ne dit « Réponse enregistrée » que lorsque chaque envoi est enregistré ou en file', () => {
+        ecrire(MESURE.id, 'Un montant');
+        ecrire(COMPARABLE.id, 'Non');
+        valider();
+
+        expect(lu(hote, 'retour')).toBe('');
+
+        hote.etatsDesEnvois = { [MESURE.id]: 'enregistre', [COMPARABLE.id]: 'envoi' };
+        expect(lu(hote, 'retour')).toBe('');
+
+        hote.textesGardes = { [MESURE.id]: 'Un montant', [COMPARABLE.id]: 'Non' };
+        hote.etatsDesEnvois = { [MESURE.id]: 'enregistre', [COMPARABLE.id]: 'attente_reseau' };
+        expect(lu(hote, 'retour')).toBe('Réponse enregistrée');
+      });
+
+      const REFUS: readonly (readonly [string, string])[] = [
+        ['seance_terminee', 'La séance est terminée : le formateur lit la réponse envoyée.'],
+        ['phase_fermee', 'Correction révélée : le formateur lit la réponse envoyée.'],
+        ['echec', 'Modification refusée : le formateur lit la réponse envoyée.'],
+      ];
+
+      for (const [etat, message] of REFUS) {
+        it(`OUV-4 · un renvoi refusé (${etat}) laisse les champs sur les textes envoyés et nomme la cause`, () => {
+          hote.textesGardes = GARDES;
+          modifier()?.click();
+          ecrire(COMPARABLE.id, 'Oui, à périmètre constant');
+          valider();
+
+          hote.etatsDesEnvois = { [MESURE.id]: 'enregistre', [COMPARABLE.id]: etat };
+
+          expect(valeurs()).toEqual(['Un montant', 'Non, la base change']);
+          expect(champs().every((champ) => champ.disabled)).toBeTrue();
+          expect(lu(hote, 'retour')).toBe(message);
+          expect(modifier()).toBeNull();
+        });
+      }
     });
   });
 });

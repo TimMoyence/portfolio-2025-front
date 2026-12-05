@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { sommetsDuContour } from '../../../src/app/shared/components/cadre/constellation/formes';
+import { REQUETE_MOUVEMENT_REDUIT } from '../../../src/cours/runtime/core/ecran/mouvement';
 import { sansContenu } from '../ouvrir';
 
 export interface AppelDeDessin {
@@ -100,6 +101,37 @@ export const placer = (page: Page, selecteur: string, haut: number): Promise<voi
     }, haut);
 
 export const TOILE_DE_FOND = 'canvas.asili-field';
+
+export async function passerEnMouvementReduit(page: Page): Promise<void> {
+  const recu = page.evaluate(
+    (requete) =>
+      new Promise<void>((recevoir) =>
+        matchMedia(requete).addEventListener('change', () => recevoir(), { once: true }),
+      ),
+    REQUETE_MOUVEMENT_REDUIT,
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await recu;
+}
+
+export async function redimensionnerLEcran(
+  page: Page,
+  taille: { width: number; height: number },
+): Promise<void> {
+  await page.setViewportSize(taille);
+  await expect
+    .poll(() =>
+      page.evaluate((selecteur) => {
+        const toile = document.querySelector<HTMLCanvasElement>(selecteur);
+        const densite = Math.min(devicePixelRatio || 1, 2);
+        return (
+          toile?.width === Math.floor(innerWidth * densite) &&
+          toile.height === Math.floor(innerHeight * densite)
+        );
+      }, TOILE_DE_FOND),
+    )
+    .toBe(true);
+}
 
 export async function preparerLaToile(page: Page): Promise<void> {
   await sansContenu(page);

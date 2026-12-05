@@ -1,5 +1,6 @@
 import { type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../../core/texte/html';
 import { entierBorne } from '../../core/texte/valeurs';
+import { causeDuRefusLu } from '../../core/envoi/etat-libre';
 import { lignesDeCalculHtml } from '../rendu/calculs';
 import { copierRappel, dossierDeRappel, type LigneDuDossier } from '../dossier';
 import { type ContenuDeBrique, copierLeSocle } from '../rendu/projection';
@@ -96,8 +97,12 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
 
   private envoi(): EscapedHtml {
     return safeHtml`
-      <button type="button" class="fp-worked__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>
-      <p class="fp-worked__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.message)}</p>
+      ${this.boutonDEnvoi(
+        safeHtml`<button type="button" class="fp-worked__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>`,
+        'worked-modifier',
+        'fp-worked__valider',
+      )}
+      <p class="fp-worked__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.retour())}</p>
       ${this.annonces()}
     `;
   }
@@ -116,6 +121,7 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
       verrouille || this.aCompleter().length === 0,
       () => this.valider(),
     );
+    this.brancherModifier(racine);
   }
 
   private etapesPilotees(exemple: WorkedExemple): EscapedHtml {
@@ -205,7 +211,7 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
   private saisieFigee(etape: WorkedEtape): EscapedHtml {
     return safeHtml`
       <p class="fp-worked__invite fp-texte-servi">${escapeHtml(etape.invite)}</p>
-      <p class="fp-worked__reponse" data-testid="saisie-figee" data-etape="${escapeHtml(etape.id)}">${escapeHtml(this.texteDe(etape.id))}</p>
+      <p class="fp-worked__reponse" data-testid="saisie-figee" data-etape="${escapeHtml(etape.id)}">${escapeHtml(this.texteEnvoye(etape.id))}</p>
     `;
   }
 
@@ -215,11 +221,34 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
     if (exemple === null || texte.length === 0 || this.verrouille()) {
       return;
     }
+    this.retenirLEnvoi({ [cle]: texte });
     this.emit('fp-worked-submit', {
       exempleId: exemple.id,
       redactions: { [cle]: texte },
       dureeMs: this.depuisAffichage(),
     });
+    this.confierLeBrouillonEnvoye();
+  }
+
+  private refusDesEtapes(): string | undefined {
+    return this.refusParmi(this.interne?.etapes.map((etape) => etape.id) ?? []);
+  }
+
+  protected override etatsAffiches(): string {
+    return this.refusDesEtapes() ?? '';
+  }
+
+  private retour(): string {
+    const refus = this.refusDesEtapes();
+    return refus === undefined ? this.message : causeDuRefusLu(refus);
+  }
+
+  protected override peutRouvrir(): boolean {
+    return this.refusDesEtapes() === undefined && super.peutRouvrir();
+  }
+
+  protected override editionFermee(): boolean {
+    return this.aCompleter().length === 0 || super.editionFermee();
   }
 
   private aCompleter(): readonly WorkedEtape[] {
@@ -228,19 +257,15 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
 
   private valider(): void {
     const exemple = this.interne;
-    const ouvertes = this.aCompleter();
-    if (exemple === null || ouvertes.length === 0 || this.verrouille()) {
+    if (exemple === null) {
       return;
     }
-    const cles = ouvertes.map((etape) => etape.id);
-    if (this.manqueUnTexte(cles)) {
-      this.refuserLEnvoi(this.texte('worked-etape-vide'));
-      return;
-    }
-    this.conclureLEnvoi('fp-worked-submit', {
-      exempleId: exemple.id,
-      redactions: this.textesSaisis(cles),
-    });
+    this.envoyerLesTextes(
+      this.aCompleter().map((etape) => etape.id),
+      'worked-etape-vide',
+      'fp-worked-submit',
+      (redactions) => ({ exempleId: exemple.id, redactions }),
+    );
   }
 
   protected override effacerLaSaisie(): void {

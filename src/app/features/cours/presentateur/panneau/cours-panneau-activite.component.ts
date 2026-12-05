@@ -9,8 +9,8 @@ import {
   type VotePhase,
 } from '../../../../../cours/content/types';
 import { rappelEcritAvantLesOptions } from '../../../../../cours/runtime/blocks/questions/FpRecall';
-import type { TableBuildPlanPublic } from '../../../../../cours/runtime/blocks/activites/FpTableBuild';
-import { colonnesACorriger } from '../../../../../cours/runtime/blocks/activites/FpTableBuild';
+import type { TableBuildPlanPublic } from '../../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
+import { colonnesACorriger } from '../../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import type { ResultatsDuFlux } from '../../../../../cours/runtime/core/reseau/sync';
 import { enFrancais } from '../../../../../cours/runtime/core/texte/typographie';
 import { objet } from '../../../../../cours/runtime/core/texte/valeurs';

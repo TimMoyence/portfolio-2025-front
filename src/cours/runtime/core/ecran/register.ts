@@ -29,9 +29,12 @@ export const BLOCS: ReadonlyArray<{
   { nom: 'fp-plot', charge: async () => (await import('../../blocks/contenus/FpPlot')).FpPlot },
   {
     nom: 'fp-table-build',
-    charge: async () => (await import('../../blocks/activites/FpTableBuild')).FpTableBuild,
+    charge: async () => (await import('../../blocks/activites/tableur/FpTableBuild')).FpTableBuild,
   },
-  { nom: 'fp-sheet', charge: async () => (await import('../../blocks/activites/FpSheet')).FpSheet },
+  {
+    nom: 'fp-sheet',
+    charge: async () => (await import('../../blocks/activites/tableur/FpSheet')).FpSheet,
+  },
   {
     nom: 'fp-cardsort',
     charge: async () => (await import('../../blocks/questions/FpCardsort')).FpCardsort,

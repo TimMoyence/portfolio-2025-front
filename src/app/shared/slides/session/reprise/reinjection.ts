@@ -30,6 +30,12 @@ export interface ContexteDeReinjection {
   readonly dernierEmetteur: boolean;
   readonly papier: ImpressionDeLEcran | null;
   readonly explications: readonly ExplicationServie[];
+  readonly reponsesLibres: ReponsesLibresDeLEcran;
+}
+
+export interface ReponsesLibresDeLEcran {
+  readonly textes: Readonly<Record<string, string>>;
+  readonly etats: Readonly<Record<string, string>>;
 }
 
 export interface ImpressionDeLEcran {
@@ -65,6 +71,27 @@ function deGenre<K extends RetourBrique['kind']>(
 
 function viseUnIdentifiant(identifiants: readonly string[], identifiant: string): boolean {
   return identifiants.includes(identifiant);
+}
+
+function tentativeGardee(
+  montage: MontageIdentifie,
+  textes: Readonly<Record<string, string>>,
+): string | null {
+  const defiId = montage.identifiants.find((identifiant) => Object.hasOwn(textes, identifiant));
+  return defiId === undefined ? null : textes[defiId];
+}
+
+function parEtape<T>(
+  montage: MontageIdentifie,
+  valeurs: Readonly<Record<string, T>>,
+): Readonly<Record<string, T>> {
+  return Object.fromEntries(
+    montage.identifiants.flatMap((exempleId) =>
+      Object.entries(valeurs)
+        .filter(([cle]) => cle.startsWith(`${exempleId}:`))
+        .map(([cle, valeur]) => [cle.slice(exempleId.length + 1), valeur]),
+    ),
+  );
 }
 
 function questionAffichee(montage: MontageIdentifie, direct: DirectEcran | null): string | null {
@@ -268,15 +295,26 @@ function posesDuPilotage(montage: MontageIdentifie, contexte: ContexteDeReinject
             .at(-1)?.strategies ?? null,
         ],
         ['revele', pilotage?.revele === true],
+        ['tentativeGardee', tentativeGardee(montage, contexte.reponsesLibres.textes)],
       ];
     case 'fp-worked':
-      return [['etayage', etapesDevoilees(contexte)]];
+      return [
+        ['etayage', etapesDevoilees(contexte)],
+        ['textesGardes', parEtape(montage, contexte.reponsesLibres.textes)],
+        ['etatsDesEnvois', parEtape(montage, contexte.reponsesLibres.etats)],
+      ];
     case 'fp-sheet':
       return posesDUneProductionEtayee(montage, contexte, 'feuille-evaluee');
     case 'fp-table-build':
       return posesDUneProductionEtayee(montage, contexte, 'tableau-evalue');
     case 'fp-cardsort':
       return [['saisieFermee', pilotage?.saisieFermee === true]];
+    case 'fp-pro':
+      return [
+        ['textesGardes', contexte.reponsesLibres.textes],
+        ['etatsDesEnvois', contexte.reponsesLibres.etats],
+        ['revele', pilotage?.revele === true],
+      ];
     case 'fp-recall':
       return [['optionsAffichees', pilotage?.optionsAffichees === true]];
     case 'fp-pulse':

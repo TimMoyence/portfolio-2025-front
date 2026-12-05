@@ -9,7 +9,14 @@ import {
   traverse,
   type Boite,
 } from '../../../src/app/shared/components/cadre/constellation/formes';
-import { TOILE_DE_FOND, opaciteAutour, placer, sansMouvement, surLaToile } from './toile';
+import {
+  TOILE_DE_FOND,
+  opaciteAutour,
+  placer,
+  redimensionnerLEcran,
+  sansMouvement,
+  surLaToile,
+} from './toile';
 
 const COUCHE_DE_LA_BANDE = '.cta canvas.couche-de-nuit';
 const TEXTES_DE_LA_BANDE = '.cta .kicker, .cta .cta-title, .cta .cta-lead';
@@ -188,7 +195,7 @@ test('CIEL-07 · un redimensionnement garde la figure du héros, réajustée à 
 }) => {
   await ouvrir(page, '/');
   await page.clock.runFor(200);
-  await page.setViewportSize({ width: 412, height: 823 });
+  await redimensionnerLEcran(page, { width: 412, height: 823 });
   await page.clock.runFor(200);
 
   await exigerLaFigure(page, TOILE_DE_FOND, 'Cassiopée', ecran(page));
@@ -202,7 +209,7 @@ test.describe('CIEL-07 · avec mouvement', () => {
   }) => {
     await ouvrir(page, '/');
     await page.clock.runFor(3000);
-    await page.setViewportSize({ width: 412, height: 823 });
+    await redimensionnerLEcran(page, { width: 412, height: 823 });
     await page.clock.runFor(17);
 
     await exigerLaFigure(page, TOILE_DE_FOND, 'Cassiopée', ecran(page));

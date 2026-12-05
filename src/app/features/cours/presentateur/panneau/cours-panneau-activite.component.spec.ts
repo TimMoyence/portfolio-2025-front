@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { EcranDeroule } from '../../../../../cours/content/types';
 import type { CardsortPlanPublic } from '../../../../../cours/runtime/blocks/questions/FpCardsort';
 import type { EscapeParcoursPublic } from '../../../../../cours/runtime/blocks/activites/FpEscape';
-import type { TableBuildPlanPublic } from '../../../../../cours/runtime/blocks/activites/FpTableBuild';
+import type { TableBuildPlanPublic } from '../../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import { ecransDuPupitreDe } from '../../../../../testing/fixtures/instantane-de-cours';
 import {
   INSTANTANES_DES_COURS_SERVIS,

@@ -190,7 +190,12 @@ export class ReponseRefusee extends RefusDuServeur<MotifRefusReponse> {
 }
 
 export type MotifRefusReponseLibre =
-  'reseau' | 'seance-non-demarree' | 'seance-terminee' | 'ecran-non-servi' | 'refusee';
+  | 'reseau'
+  | 'seance-non-demarree'
+  | 'seance-terminee'
+  | 'ecran-non-servi'
+  | 'phase-fermee'
+  | 'refusee';
 
 export class ReponseLibreRefusee extends RefusDuServeur<MotifRefusReponseLibre> {
   constructor(motif: MotifRefusReponseLibre, statut: number, limite: LimiteDeDebit | null = null) {

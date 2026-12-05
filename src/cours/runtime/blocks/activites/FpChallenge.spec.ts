@@ -1,4 +1,5 @@
 import {
+  boutonModifier,
   detailsEmis,
   installerBrique,
   lignesDuRappel,
@@ -40,6 +41,17 @@ function tenter(element: FpChallenge, frappe: string): void {
   champ.value = frappe;
   champ.dispatchEvent(new Event('input'));
   noeudOmbre<HTMLButtonElement>(element, 'envoyer')?.click();
+}
+
+function attendreLeDefiFerme(element: FpChallenge): void {
+  expect(zoneTentative(element).disabled).toBeTrue();
+  expect(noeudOmbre<HTMLButtonElement>(element, 'envoyer')?.disabled).toBeTrue();
+}
+
+function attendreLaTentativeGardee(element: FpChallenge): void {
+  expect(zoneTentative(element).value).toBe(TENTATIVE);
+  boutonModifier(element)?.click();
+  expect(zoneTentative(element).value).toBe(TENTATIVE);
 }
 
 function strategiesDe(element: FpChallenge): Element[] {
@@ -234,8 +246,7 @@ describe('FpChallenge', () => {
   it('SEC-4 · ferme la zone de tentative une fois le defi revele, meme sans envoi', () => {
     hote.revele = true;
 
-    expect(zoneTentative(hote).disabled).toBeTrue();
-    expect(noeudOmbre<HTMLButtonElement>(hote, 'envoyer')?.disabled).toBeTrue();
+    attendreLeDefiFerme(hote);
   });
 
   it('ne montre pas au presentateur les strategies servies avant la revelation', () => {
@@ -301,5 +312,104 @@ describe('FpChallenge', () => {
     hote.corrige = CORRIGE_DU_DEFI;
     hote.revele = true;
     expect(classesOrphelines(hote, 'challenge')).toEqual([]);
+  });
+
+  it('OUV-6 · ne propose de modifier qu’une tentative dont les stratégies sont servies', () => {
+    tenter(hote, TENTATIVE);
+
+    expect(boutonModifier(hote)).toBeNull();
+
+    hote.strategies = buildStrategiesServies();
+
+    expect(boutonModifier(hote)).not.toBeNull();
+    expect(noeudOmbre(hote, 'envoyer')).toBeNull();
+  });
+
+  it('OUV-6 · un envoi refusé ne dit plus « Réponse enregistrée »', () => {
+    tenter(hote, TENTATIVE);
+    expect(texteOmbre(hote, 'retour')).toBe('Réponse enregistrée');
+
+    hote.erreur = 'Correction révélée : envoi refusé';
+
+    expect(texteOmbre(hote, 'retour')).toBe('');
+    expect(texteOmbre(hote, 'erreur')).toBe('Correction révélée : envoi refusé');
+  });
+
+  it('OUV-6 · au remontage, montre la tentative que garde le serveur plutôt qu un brouillon refusé', () => {
+    hote.brouillon = { tentative: 'Environ 10 ans' };
+    hote.strategies = buildStrategiesServies();
+    hote.tentativeGardee = TENTATIVE;
+
+    attendreLaTentativeGardee(hote);
+  });
+
+  it('OUV-6 · un renvoi refusé remontre la tentative que lit le formateur, et Modifier repart d elle', () => {
+    tenter(hote, TENTATIVE);
+    hote.strategies = buildStrategiesServies();
+    hote.tentativeGardee = TENTATIVE;
+    boutonModifier(hote)?.click();
+    tenter(hote, 'Environ 10 ans');
+
+    hote.erreur = 'Correction révélée : envoi refusé';
+
+    attendreLaTentativeGardee(hote);
+  });
+
+  describe('OUV-6 · la tentative envoyée se modifie jusqu’à la révélation', () => {
+    const modifier = (): HTMLButtonElement | null => boutonModifier(hote);
+
+    beforeEach(() => {
+      tenter(hote, TENTATIVE);
+      hote.strategies = buildStrategiesServies();
+    });
+
+    it('verrouille la tentative servie et propose « Modifier ma tentative »', () => {
+      expect(zoneTentative(hote).disabled).toBeTrue();
+      expect(modifier()?.textContent?.trim()).toBe('Modifier ma tentative');
+      expect(classesOrphelines(hote, 'challenge')).toEqual([]);
+    });
+
+    it('rouvre la zone sur la tentative envoyée, puis émet le nouveau texte', () => {
+      const emises = tentativesEmises(hote);
+      modifier()?.click();
+
+      expect(zoneTentative(hote).disabled).toBeFalse();
+      expect(zoneTentative(hote).value).toBe(TENTATIVE);
+      expect(modifier()).toBeNull();
+
+      tenter(hote, 'Environ 10 ans');
+
+      expect(emises.map(({ tentative }) => tentative)).toEqual(['Environ 10 ans']);
+      expect(zoneTentative(hote).disabled).toBeTrue();
+    });
+
+    const FERMETURES: readonly (readonly [string, (defi: FpChallenge) => void])[] = [
+      ['le défi révélé', (defi) => (defi.revele = true)],
+      ['l écran clôturé', (defi) => (defi.cloture = true)],
+    ];
+
+    for (const [nom, fermer] of FERMETURES) {
+      it(`ne propose plus de modifier ${nom}, même en cours de modification`, () => {
+        modifier()?.click();
+        fermer(hote);
+
+        expect(modifier()).toBeNull();
+        attendreLeDefiFerme(hote);
+      });
+    }
+
+    it('ne confie au brouillon que la tentative envoyée, jamais la frappe d une modification', () => {
+      const brouillons = detailsEmis(hote, 'fp-brouillon');
+      modifier()?.click();
+      const champ = zoneTentative(hote);
+      champ.value = 'Environ 10 ans';
+      champ.dispatchEvent(new Event('input'));
+
+      expect(brouillons).toEqual([]);
+
+      noeudOmbre<HTMLButtonElement>(hote, 'envoyer')?.click();
+
+      expect(brouillons).toEqual([{ id: PROBLEME.id, valeur: { tentative: 'Environ 10 ans' } }]);
+    });
   });
 });

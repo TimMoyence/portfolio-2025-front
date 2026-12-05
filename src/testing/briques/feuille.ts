@@ -1,5 +1,5 @@
 import type { NatureDeCellule } from '../../cours/content/types';
-import { FpSheet } from '../../cours/runtime/blocks/activites/FpSheet';
+import { FpSheet } from '../../cours/runtime/blocks/activites/tableur/FpSheet';
 import type { DetailDeVerdict } from '../../cours/runtime/blocks/retours';
 import {
   buildFeuilleEvaluee,

@@ -19,13 +19,13 @@ import type { PlotDefinition } from '../../../cours/runtime/blocks/contenus/FpPl
 import type { ProCas } from '../../../cours/runtime/blocks/activites/FpPro';
 import type { PulseSondage } from '../../../cours/runtime/blocks/questions/FpPulse';
 import type { RecallQuestionPublique } from '../../../cours/runtime/blocks/questions/FpRecall';
-import type { SheetPlanPublic } from '../../../cours/runtime/blocks/activites/FpSheet';
+import type { SheetPlanPublic } from '../../../cours/runtime/blocks/activites/tableur/FpSheet';
 import type {
   SpacedQuestionPublique,
   SpacedRappel,
 } from '../../../cours/runtime/blocks/questions/FpSpaced';
 import type { StoryRecit } from '../../../cours/runtime/blocks/contenus/FpStory';
-import type { TableBuildPlanPublic } from '../../../cours/runtime/blocks/activites/FpTableBuild';
+import type { TableBuildPlanPublic } from '../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import type { VoteQuestionPublique } from '../../../cours/runtime/blocks/questions/FpVote';
 import type { WorkedExemple } from '../../../cours/runtime/blocks/activites/FpWorked';
 import type { DonneesParBrique } from '../../../cours/runtime/blocks/donnees-publiques';

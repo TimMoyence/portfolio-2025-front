@@ -42,6 +42,7 @@ function contexte(overrides: Partial<ContexteDeReinjection> = {}): ContexteDeRei
     dernierEmetteur: false,
     papier: null,
     explications: [],
+    reponsesLibres: { textes: {}, etats: {} },
     ...overrides,
   };
 }
@@ -481,6 +482,35 @@ describe('posesDeReinjection : retours du serveur poses sur une brique deja mont
         direct: direct({ pilotage: { revele: true } }),
       }),
     ).toBeTrue();
+  });
+
+  it('OUV-6 · pose sur le défi la tentative que garde le serveur', () => {
+    const surcharges = {
+      reponsesLibres: { textes: { 'D-DEFI-07': 'Une dizaine d annees' }, etats: {} },
+    };
+    expect(pose('fp-challenge', ['D-DEFI-07'], 'tentativeGardee', surcharges)).toBe(
+      'Une dizaine d annees',
+    );
+    expect(pose('fp-challenge', ['D-AUTRE'], 'tentativeGardee', surcharges)).toBeNull();
+  });
+
+  it('OUV-7 · pose sur l exemple guidé les textes gardés de ses étapes, sans le préfixe de l exemple', () => {
+    expect(
+      pose('fp-worked', ['E-CAP-01'], 'textesGardes', {
+        reponsesLibres: {
+          textes: { 'E-CAP-01:e3': 'texte gardé', 'AUTRE:e3': 'autre exemple' },
+          etats: {},
+        },
+      }),
+    ).toEqual({ e3: 'texte gardé' });
+    expect(
+      pose('fp-worked', ['E-CAP-01'], 'etatsDesEnvois', {
+        reponsesLibres: {
+          textes: {},
+          etats: { 'E-CAP-01:e3': 'phase_fermee', 'AUTRE:e3': 'enregistre' },
+        },
+      }),
+    ).toEqual({ e3: 'phase_fermee' });
   });
 
   it('pose l etayage pilote sur l exemple guide et les comptes agreges sur le jalon', () => {

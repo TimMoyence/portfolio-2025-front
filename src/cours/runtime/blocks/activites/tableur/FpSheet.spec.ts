@@ -1,4 +1,4 @@
-import { classesEmises, classesOrphelines } from '../../../../testing/briques/classes-briques';
+import { classesEmises, classesOrphelines } from '../../../../../testing/briques/classes-briques';
 import {
   attendreLEnvoiVideRefuse,
   attendreLeRefusEffaceALaFrappe,
@@ -8,7 +8,7 @@ import {
   noeudOmbre,
   noeudsOmbre,
   texteOmbre,
-} from '../../../../testing/briques/banc-de-brique';
+} from '../../../../../testing/briques/banc-de-brique';
 import {
   barre,
   bouton,
@@ -33,9 +33,9 @@ import {
   TTC,
   TTC_CORRIGE,
   TTC_RECOPIE,
-} from '../../../../testing/briques/feuille';
-import { buildSheetPlan } from '../../../../testing/factories/formations/cours.factory';
-import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
+} from '../../../../../testing/briques/feuille';
+import { buildSheetPlan } from '../../../../../testing/factories/formations/cours.factory';
+import { INSTANTANES_DES_COURS_SERVIS } from '../../../../../testing/fixtures/instantanes-des-cours';
 import { FpSheet, type SheetPlanPublic } from './FpSheet';
 
 const CHARGE_XSS = '<img src=x onerror="alert(1)">';

@@ -22,22 +22,17 @@ import {
   purgerLesAutresEnvois,
   retirerLaReponseLibre,
 } from '../../../../../cours/runtime/core/reseau/queue';
-
-export type EtatEnvoiLibre =
-  | 'enregistre'
-  | 'attente_reseau'
-  | 'attente_limite'
-  | 'ecran_non_servi'
-  | 'seance_non_demarree'
-  | 'seance_terminee'
-  | 'echec'
-  | 'vide';
+import {
+  type EtatEnvoiLibre,
+  ETATS_EN_FILE,
+} from '../../../../../cours/runtime/core/envoi/etat-libre';
 
 type MotifDefinitif = Exclude<MotifRefusReponseLibre, 'reseau' | 'ecran-non-servi'>;
 
 const ETAT_APRES_REFUS: Readonly<Record<MotifDefinitif, EtatEnvoiLibre>> = {
   'seance-non-demarree': 'seance_non_demarree',
   'seance-terminee': 'seance_terminee',
+  'phase-fermee': 'phase_fermee',
   refusee: 'echec',
 };
 
@@ -45,13 +40,22 @@ export function cleDeReponseLibre(sessionId: string, screenId: string, activityI
   return `${sessionId}:${screenId}:${activityId}`;
 }
 
-export const ETATS_EN_FILE: readonly EtatEnvoiLibre[] = [
-  'attente_reseau',
-  'attente_limite',
-  'ecran_non_servi',
-];
+interface TexteGarde {
+  readonly lu: string | null;
+  readonly enFile: string | null;
+}
 
-const ETATS_GARDES: readonly EtatEnvoiLibre[] = ['enregistre', ...ETATS_EN_FILE];
+function texteApres(
+  connu: TexteGarde | undefined,
+  texte: string,
+  etat: EtatEnvoiLibre,
+): TexteGarde {
+  const lu = connu?.lu ?? null;
+  if (etat === 'enregistre') {
+    return { lu: texte, enFile: null };
+  }
+  return { lu, enFile: ETATS_EN_FILE.includes(etat) ? texte : null };
+}
 
 type EnvoiEnFile = Omit<EnvoiReponse, 'id' | 'studentKey' | 'horodatage'>;
 
@@ -59,6 +63,10 @@ type ReponseLibreEnFile = Omit<EnvoiReponse, 'id'>;
 
 function cleLogiqueDe(envoi: ReponseLibreEnFile): string {
   return cleDeReponseLibre(envoi.sessionId, envoi.screenId ?? '', envoi.questionId);
+}
+
+function memeReponse(a: ReponseLibreEnFile, b: ReponseLibreEnFile): boolean {
+  return a.studentKey === b.studentKey && cleLogiqueDe(a) === cleLogiqueDe(b);
 }
 
 function texteDe(envoi: ReponseLibreEnFile): string {
@@ -77,19 +85,21 @@ function cleDeTexteGarde(sessionId: string, activityId: string): string {
 export class EnvoisDeSeanceService {
   private readonly port = inject(FORMATIONS_PORT, { optional: true });
   private readonly etats = signal<ReadonlyMap<string, EtatEnvoiLibre>>(new Map());
-  private readonly gardes = signal<ReadonlyMap<string, string>>(new Map());
+  private readonly gardes = signal<ReadonlyMap<string, TexteGarde>>(new Map());
 
   readonly etatsDesEnvois = this.etats.asReadonly();
   private readonly reussites = new Subject<void>();
   readonly envoisReussis: Observable<void> = this.reussites.asObservable();
   private readonly limites = new Subject<LimiteDeDebit>();
   readonly limitesAtteintes: Observable<LimiteDeDebit> = this.limites.asObservable();
-  private readonly reprises = new Map<string, Promise<unknown>>();
+  private readonly series = new Map<string, Promise<unknown>>();
+  private readonly enVol = new Map<string, number>();
   private readonly refus = signal(false);
   readonly fileRefusee = this.refus.asReadonly();
 
   texteGarde(sessionId: string, activityId: string): string | null {
-    return this.gardes().get(cleDeTexteGarde(sessionId, activityId)) ?? null;
+    const garde = this.gardes().get(cleDeTexteGarde(sessionId, activityId));
+    return garde?.enFile ?? garde?.lu ?? null;
   }
 
   restaurer(sessionId: string, reponses: EtatParticipant['reponsesLibres']): void {
@@ -99,7 +109,7 @@ export class EnvoisDeSeanceService {
           ...connus,
           ...reponses.map(
             ({ activityId, response }) =>
-              [cleDeTexteGarde(sessionId, activityId), response] as const,
+              [cleDeTexteGarde(sessionId, activityId), { lu: response, enFile: null }] as const,
           ),
         ]),
     );
@@ -136,15 +146,9 @@ export class EnvoisDeSeanceService {
     const cleLogique = cleLogiqueDe(envoi);
     this.etats.update((connus) => new Map(connus).set(cleLogique, etat));
     const cle = cleDeTexteGarde(envoi.sessionId, envoi.questionId);
-    this.gardes.update((connus) => {
-      const suivants = new Map(connus);
-      if (ETATS_GARDES.includes(etat)) {
-        suivants.set(cle, texteDe(envoi));
-      } else {
-        suivants.delete(cle);
-      }
-      return suivants;
-    });
+    this.gardes.update((connus) =>
+      new Map(connus).set(cle, texteApres(connus.get(cle), texteDe(envoi), etat)),
+    );
     return etat;
   }
 
@@ -167,6 +171,28 @@ export class EnvoisDeSeanceService {
       dureeMs: Math.max(0, reponse.dureeMs),
       horodatage: '',
     };
+    const cle = cleLogiqueDe(envoi);
+    const enVol = this.enVol.get(cle) ?? 0;
+    this.enVol.set(cle, enVol + 1);
+    this.etats.update((connus) => new Map(connus).set(cle, 'envoi'));
+    return this.enSerie(
+      sessionId,
+      async () => {
+        try {
+          return this.apresLEnvoi(cle, await this.transmettreOuGarder(jeton, envoi));
+        } finally {
+          this.liberer(cle);
+        }
+      },
+      enVol > 0 ||
+        pending().some((enFile) => enFile.nature === 'libre' && memeReponse(enFile, envoi)),
+    );
+  }
+
+  private async transmettreOuGarder(
+    jeton: string,
+    envoi: ReponseLibreEnFile,
+  ): Promise<EtatEnvoiLibre> {
     const etat = await this.transmettre(jeton, envoi);
     if (!ETATS_EN_FILE.includes(etat)) {
       return this.retirerOuRefuser(envoi, etat);
@@ -174,18 +200,35 @@ export class EnvoisDeSeanceService {
     return this.mettreEnFile(envoi) ? etat : this.noter(envoi, 'echec');
   }
 
+  private apresLEnvoi(cle: string, etat: EtatEnvoiLibre): EtatEnvoiLibre {
+    if ((this.enVol.get(cle) ?? 0) <= 1) {
+      return etat;
+    }
+    this.etats.update((connus) => new Map(connus).set(cle, 'envoi'));
+    return 'envoi';
+  }
+
+  private liberer(cle: string): void {
+    const reste = (this.enVol.get(cle) ?? 1) - 1;
+    if (reste > 0) {
+      this.enVol.set(cle, reste);
+    } else {
+      this.enVol.delete(cle);
+    }
+  }
+
   reprendre(
     sessionId: string,
     jeton: string,
     renvoyer: Envoyeur = neRenvoiePas,
   ): Promise<ReadonlyMap<string, EtatEnvoiLibre>> {
-    const passe = (this.reprises.get(sessionId) ?? Promise.resolve()).then(() =>
-      this.repasserLaFile(sessionId, jeton, renvoyer),
-    );
-    this.reprises.set(
-      sessionId,
-      passe.catch(() => undefined),
-    );
+    return this.enSerie(sessionId, () => this.repasserLaFile(sessionId, jeton, renvoyer));
+  }
+
+  private enSerie<T>(sessionId: string, travail: () => Promise<T>, attendre = true): Promise<T> {
+    const precedent = this.series.get(sessionId) ?? Promise.resolve();
+    const passe = attendre ? precedent.then(travail) : travail();
+    this.series.set(sessionId, Promise.all([precedent, passe.catch(() => undefined)]));
     return passe;
   }
 

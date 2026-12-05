@@ -76,6 +76,15 @@ export function noeudOmbre<T extends Element = Element>(
   return hote.shadowRoot?.querySelector<T>(`[data-testid="${repere}"]`) ?? null;
 }
 
+export function saisirLeTexte(champ: HTMLTextAreaElement, texte: string): void {
+  champ.value = texte;
+  champ.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export function boutonModifier(hote: HTMLElement): HTMLButtonElement | null {
+  return noeudOmbre<HTMLButtonElement>(hote, 'modifier');
+}
+
 export function noeudsOmbre<T extends Element = Element>(hote: HTMLElement, repere: string): T[] {
   return [...(hote.shadowRoot?.querySelectorAll<T>(`[data-testid="${repere}"]`) ?? [])];
 }

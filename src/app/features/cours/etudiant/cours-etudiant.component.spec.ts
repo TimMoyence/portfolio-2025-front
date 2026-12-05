@@ -2915,6 +2915,20 @@ describe('CoursEtudiantComponent', () => {
       expect(genresDe(fixture)).toEqual(['strategies']);
     });
 
+    it('OUV-6 · garde la tentative de défi acceptée, jamais une tentative refusée', async () => {
+      const fixture = await rattacherALaSeanceEnCours();
+      const envois = TestBed.inject(EnvoisDeSeanceService);
+
+      await emettre(fixture, DEFI_DE_LA_DIZAINE);
+
+      expect(envois.texteGarde(SESSION, 'D-DEFI-07')).toBe('Une dizaine d annees');
+
+      port.envoyerDefi.and.returnValue(throwError(() => new Error('refusée')));
+      await emettre(fixture, { ...DEFI_DE_LA_DIZAINE, texte: 'Environ 10 ans' } as EvenementBrique);
+
+      expect(envois.texteGarde(SESSION, 'D-DEFI-07')).toBe('Une dizaine d annees');
+    });
+
     it('declare un jalon sans duree et envoie un texte libre par le service des reponses libres', async () => {
       const fixture = await rattacherALaSeanceEnCours();
 

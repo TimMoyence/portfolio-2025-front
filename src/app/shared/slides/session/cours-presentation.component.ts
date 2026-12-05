@@ -470,7 +470,11 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       container: toile-compacte / inline-size;
     }
 
-    :host(.cours-presentation--defilante) .cours-cadre,
+    :host(.cours-presentation--defilante) .cours-cadre {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+
     :host(.cours-presentation--defilante) .cours-toile,
     :host(.cours-presentation--defilante) .cours-toile__principal {
       overflow: visible;

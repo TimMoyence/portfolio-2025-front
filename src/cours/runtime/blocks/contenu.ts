@@ -1,5 +1,6 @@
 import { FpBlock } from './contenus/FpBlock';
-import { estObjet, memeIdentifiant } from '../core/texte/valeurs';
+import { type EscapedHtml, escapeHtml, safeHtml } from '../core/texte/html';
+import { estChaineNonVide, estObjet, memeIdentifiant } from '../core/texte/valeurs';
 
 interface CiblesDeSaisie {
   readonly champ: string;
@@ -13,7 +14,7 @@ interface ReactionsDeSaisie {
 
 interface SaisieBranchee {
   readonly champ: HTMLInputElement | HTMLTextAreaElement;
-  readonly bouton: HTMLButtonElement;
+  readonly bouton: HTMLButtonElement | null;
 }
 
 export abstract class FpContenu<Contenu extends { readonly id: string }> extends FpBlock {
@@ -57,11 +58,11 @@ export abstract class FpContenu<Contenu extends { readonly id: string }> extends
       `[data-testid="${cibles.champ}"]`,
     );
     const bouton = racine.querySelector<HTMLButtonElement>(`[data-testid="${cibles.bouton}"]`);
-    if (champ === null || bouton === null) {
+    if (champ === null) {
       return null;
     }
     champ.addEventListener('input', () => reactions.saisir(champ.value));
-    bouton.addEventListener('click', () => reactions.envoyer(champ.value));
+    bouton?.addEventListener('click', () => reactions.envoyer(champ.value));
     if (champ instanceof HTMLInputElement) {
       champ.addEventListener('keydown', (evenement) => {
         if (evenement.key === 'Enter') {
@@ -77,6 +78,8 @@ export abstract class FpContenu<Contenu extends { readonly id: string }> extends
 export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends FpContenu<Contenu> {
   protected message = '';
   protected envoye = false;
+  protected enEdition = false;
+  private brouillonDifere: { readonly valeur: unknown } | null = null;
 
   protected abstract effacerLaSaisie(): void;
 
@@ -84,18 +87,71 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
     return !this.envoye;
   }
 
+  protected override signalerLeBrouillon(valeur: unknown): void {
+    if (this.enEdition) {
+      this.brouillonDifere = { valeur };
+      return;
+    }
+    super.signalerLeBrouillon(valeur);
+  }
+
+  protected override appliquerErreur(valeur: string | null): void {
+    if (estChaineNonVide(valeur)) {
+      this.message = '';
+    }
+    super.appliquerErreur(valeur);
+  }
+
+  protected confierLeBrouillonEnvoye(): void {
+    const difere = this.brouillonDifere;
+    this.brouillonDifere = null;
+    if (difere !== null) {
+      super.signalerLeBrouillon(difere.valeur);
+    }
+  }
+
   protected repartirDeZero(): void {
+    this.brouillonDifere = null;
     this.effacerLaSaisie();
     this.message = '';
     this.envoye = false;
+    this.enEdition = false;
   }
 
   protected verdictRecu(): boolean {
     return false;
   }
 
+  protected editionFermee(): boolean {
+    return this.cloture;
+  }
+
   protected verrouille(): boolean {
-    return this.verrouilleApresEnvoi(this.envoye, this.verdictRecu());
+    if (this.enEdition) {
+      return this.editionFermee();
+    }
+    return this.editionFermee() || this.verrouilleApresEnvoi(this.envoye, this.verdictRecu());
+  }
+
+  protected peutRouvrir(): boolean {
+    return !this.enApercu() && !this.enEdition && !this.editionFermee() && this.verrouille();
+  }
+
+  protected boutonDEnvoi(envoi: EscapedHtml, cle: string, classe: string): EscapedHtml {
+    return this.peutRouvrir()
+      ? safeHtml`<button type="button" class="${escapeHtml(classe)}" data-testid="modifier">${escapeHtml(this.texte(cle))}</button>`
+      : envoi;
+  }
+
+  protected brancherModifier(racine: ShadowRoot): void {
+    this.brancherLesBoutons(racine, '[data-testid="modifier"]', false, () => this.rouvrir());
+  }
+
+  protected rouvrir(): void {
+    this.enEdition = true;
+    this.envoye = false;
+    this.message = '';
+    this.refresh();
   }
 
   protected brancherLaSaisie(
@@ -108,7 +164,9 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
       return false;
     }
     saisie.champ.disabled = cibles.verrouille;
-    saisie.bouton.disabled = cibles.verrouille;
+    if (saisie.bouton !== null) {
+      saisie.bouton.disabled = cibles.verrouille;
+    }
     return true;
   }
 
@@ -119,6 +177,8 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
 
   protected conclureLEnvoi(evenement: string, detail: Readonly<Record<string, unknown>>): void {
     this.envoye = true;
+    this.enEdition = false;
+    this.confierLeBrouillonEnvoye();
     this.message = this.messageApresEnvoi();
     this.emit(evenement, { ...detail, dureeMs: this.depuisAffichage() });
     this.refresh();

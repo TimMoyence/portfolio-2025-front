@@ -94,6 +94,7 @@ const MOTIFS_DE_REFUS_DE_REPONSE_LIBRE: MotifsParCode<MotifRefusReponseLibre> = 
   SEANCE_NON_DEMARREE: 'seance-non-demarree',
   SEANCE_TERMINEE: 'seance-terminee',
   ECRAN_NON_SERVI: 'ecran-non-servi',
+  PHASE_FERMEE: 'phase-fermee',
 };
 
 const MOTIFS_DE_RATTACHEMENT_PAR_CODE: MotifsParCode<MotifRefusRattachement> = {

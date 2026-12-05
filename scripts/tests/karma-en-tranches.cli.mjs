@@ -5,30 +5,19 @@ import reports from 'istanbul-reports';
 
 import { cheminDuDepot } from '../lib/depot.mjs';
 import { executer, sortirEn130ALInterruption } from '../lib/processus.mjs';
-import {
-  bilanDeKarma,
-  fichierDeCouverture,
-  fusionnerLesCouvertures,
-  graineDeLaPasse,
-  lancementsDesTranches,
-  nombreDeTranches,
-  repartitionIncomplete,
-  ressourcesAbsentes,
-  seuilsNonTenus,
-  specsDuFront,
-} from './karma-en-tranches.mjs';
+import * as karma from './karma-en-tranches.mjs';
 
 const DOSSIER_DE_COUVERTURE = cheminDuDepot('coverage/portfolio-app');
 
 const options = process.argv.slice(2);
 const couverture = options.includes('--code-coverage');
-const graine = graineDeLaPasse(process.env['KARMA_GRAINE']);
-const lancements = lancementsDesTranches(
-  nombreDeTranches(process.env['KARMA_TRANCHES']),
+const graine = karma.graineDeLaPasse(process.env['KARMA_GRAINE']);
+const lancements = karma.lancementsDesTranches(
+  karma.nombreDeTranches(process.env['KARMA_TRANCHES']),
   options,
   DOSSIER_DE_COUVERTURE,
   graine,
-  specsDuFront(),
+  karma.specsDuFront(),
 );
 console.log(`graine de l ordre des specs : ${graine} (KARMA_GRAINE=${graine} rejoue cette passe)`);
 
@@ -48,10 +37,10 @@ const sorties = [];
 for (const [rang, verdict] of verdicts.entries()) {
   const sortie = verdict.status === 'fulfilled' ? verdict.value : String(verdict.reason.message);
   sorties.push(sortie);
-  console.log(`tranche ${rang}/${lancements.length} : ${bilanDeKarma(sortie)}`);
+  console.log(`tranche ${rang}/${lancements.length} : ${karma.bilanDeKarma(sortie)}`);
   if (verdict.status === 'rejected') {
     echecs += 1;
-    console.error(sortie);
+    console.error(karma.echecsDeKarma(sortie));
   }
 }
 
@@ -60,13 +49,13 @@ if (echecs > 0) {
   process.exit(1);
 }
 
-const repartition = repartitionIncomplete(sorties);
+const repartition = karma.repartitionIncomplete(sorties);
 if (repartition !== null) {
   console.error(repartition);
   process.exit(1);
 }
 
-const absentes = ressourcesAbsentes(sorties);
+const absentes = karma.ressourcesAbsentes(sorties);
 if (absentes.length > 0) {
   console.error(
     `les specs demandent des fichiers que les tests ne servent pas : ${absentes.join(', ')}`,
@@ -75,12 +64,12 @@ if (absentes.length > 0) {
 }
 
 if (couverture) {
-  const coverageMap = fusionnerLesCouvertures(lancements.map(fichierDeCouverture));
+  const coverageMap = karma.fusionnerLesCouvertures(lancements.map(karma.fichierDeCouverture));
   const contexte = libReport.createContext({ dir: DOSSIER_DE_COUVERTURE, coverageMap });
   for (const rapport of ['html', 'lcovonly', 'text-summary']) {
     reports.create(rapport).execute(contexte);
   }
-  const manques = seuilsNonTenus(coverageMap.getCoverageSummary().toJSON());
+  const manques = karma.seuilsNonTenus(coverageMap.getCoverageSummary().toJSON());
   if (manques.length > 0) {
     console.error(`couverture sous le seuil : ${manques.join(' ; ')}`);
     process.exit(1);

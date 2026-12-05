@@ -144,6 +144,7 @@ export class SlideVisualComponent {
   readonly prioritaire = input(false);
   readonly retours = input<ReadonlyMap<string, readonly RetourBrique[]>>(new Map());
   readonly debrief = input<ReflexionServie | null>(null);
+  readonly revele = input(false);
 
   private readonly presentation = computed(() => presentationDe(this.slide()));
   protected readonly mode = computed<ModeInteraction>(() => {
@@ -173,6 +174,7 @@ export class SlideVisualComponent {
             jeton: this.jeton(),
             mode: this.mode(),
             debrief: this.debrief(),
+            revele: this.revele(),
           }
         : {};
     const reviewInputs =

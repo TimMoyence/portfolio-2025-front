@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { LIGNES_AVANT_RESSERREMENT } from '../../../../../../cours/runtime/blocks/activites/FpSheet';
+import { LIGNES_AVANT_RESSERREMENT } from '../../../../../../cours/runtime/blocks/activites/tableur/FpSheet';
 import { DefileurDeTableauComponent } from '../../../defileur-de-tableau/defileur-de-tableau.component';
 import { TableauDeCellulesComponent } from '../../../defileur-de-tableau/tableau-de-cellules.component';
 import { SlideEnTeteComponent } from '../../texte/slide-en-tete/slide-en-tete.component';

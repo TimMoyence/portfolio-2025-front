@@ -98,11 +98,13 @@ import {
 } from '../../../shared/slides/session/lecture-ecran';
 import { memeValeur } from '../../../shared/slides/session/reprise/reinjection';
 import type { LimiteDeDebit } from '../../../core/models/limite-de-debit';
-import type { EtatEnvoiLibre } from '../../../shared/slides/session/activite/envois-de-seance.service';
+import {
+  type EtatEnvoiLibre,
+  ETATS_EN_FILE,
+} from '../../../../cours/runtime/core/envoi/etat-libre';
 import {
   cleDeReponseLibre,
   EnvoisDeSeanceService,
-  ETATS_EN_FILE,
 } from '../../../shared/slides/session/activite/envois-de-seance.service';
 import {
   CoursPresentationComponent,
@@ -1597,6 +1599,9 @@ export class CoursEtudiantComponent {
             dureeMs: evenement.dureeMs,
           }),
         );
+        this.envois.restaurer(sessionId, [
+          { activityId: evenement.defiId, response: evenement.texte },
+        ]);
         this.ajouter(evenement.screenId, [
           { kind: 'strategies', defiId: evenement.defiId, strategies },
         ]);

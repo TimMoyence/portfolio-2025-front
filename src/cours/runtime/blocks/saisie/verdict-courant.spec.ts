@@ -11,8 +11,8 @@ import { ecransPublicsDe } from '../../../../testing/fixtures/instantane-de-cour
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
 import { FpCardsort } from '../questions/FpCardsort';
 import { FpRecall } from '../questions/FpRecall';
-import { FpSheet } from '../activites/FpSheet';
-import { FpTableBuild } from '../activites/FpTableBuild';
+import { FpSheet } from '../activites/tableur/FpSheet';
+import { FpTableBuild } from '../activites/tableur/FpTableBuild';
 
 interface Contenu {
   readonly id: string;

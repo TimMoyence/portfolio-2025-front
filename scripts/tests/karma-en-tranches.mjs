@@ -71,6 +71,20 @@ export function bilanDeKarma(sortie) {
   return ligne === undefined ? 'aucun test exécuté' : ligne.slice(ligne.indexOf(MARQUE_DU_BILAN));
 }
 
+const ECHAPPEMENTS = /\u001b\[[0-9;]*[A-Za-z]/g;
+const MARQUE_D_ECHEC = ' FAILED';
+const LIGNES_DE_FIN = 200;
+
+export function echecsDeKarma(sortie) {
+  const lignes = sortie.replace(ECHAPPEMENTS, '').split(/\r?\n|\r/);
+  const blocs = lignes.flatMap((ligne, rang) => {
+    if (!ligne.endsWith(MARQUE_D_ECHEC)) return [];
+    const fin = lignes.findIndex((suivante, apres) => apres > rang && !suivante.startsWith('\t'));
+    return [lignes.slice(rang, fin < 0 ? lignes.length : fin).join('\n')];
+  });
+  return blocs.length > 0 ? blocs.join('\n') : lignes.slice(-LIGNES_DE_FIN).join('\n');
+}
+
 const COMPTES_DU_BILAN = /^Executed (\d+) of (\d+)/;
 
 const { marqueDeLEmpreinte } = JSON.parse(

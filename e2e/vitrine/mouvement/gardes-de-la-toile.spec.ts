@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { ouvrir } from '../ouvrir';
-import { contourDeLaPremiereCarteSurvolee, image, sansMouvement, surLaToile } from './toile';
+import {
+  contourDeLaPremiereCarteSurvolee,
+  image,
+  passerEnMouvementReduit,
+  sansMouvement,
+  surLaToile,
+} from './toile';
 
 surLaToile();
 
@@ -39,7 +45,7 @@ test('CON-06 · un navigateur qui refuse le dessin 2D ne lève aucune erreur', a
 test('CON-07 · passer à « réduire » en cours de visite fige l image', async ({ page }) => {
   await ouvrir(page, '/');
   await page.clock.runFor(300);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await passerEnMouvementReduit(page);
   await page.clock.runFor(100);
 
   const figee = await image(page);
