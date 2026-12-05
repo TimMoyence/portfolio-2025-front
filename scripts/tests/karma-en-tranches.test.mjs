@@ -15,6 +15,7 @@ import {
 } from '../lib/dossier-temporaire.mjs';
 import {
   bilanDeKarma,
+  echecsDeKarma,
   fichierDeCouverture,
   fusionnerLesCouvertures,
   graineDeLaPasse,
@@ -191,6 +192,32 @@ test('le bilan d une tranche est la dernière ligne « Executed » de Karma, ou 
 
   assert.equal(bilanDeKarma(sortie), 'Executed 3 of 3 (1 FAILED) (2 secs / 1.9 secs)');
   assert.equal(bilanDeKarma('ERROR [karma-server]: port occupé'), 'aucun test exécuté');
+});
+
+test('une tranche en échec ne donne que ses specs FAILED et leur trace, ou sa fin', () => {
+  const progres = (rang) =>
+    `\u001b[1A\u001b[2KChrome Headless 158 (Linux 0.0.0): Executed ${rang} of 9 SUCCESS (0 secs / 0.1 secs)`;
+  const sortie = [
+    ...Array.from({ length: 5 }, (_, rang) => progres(rang)),
+    'Chrome Headless 158 (Linux 0.0.0) FpChallenge rouvre la zone FAILED',
+    '\tError: Expected true to be false.',
+    '\t    at <Jasmine>',
+    progres(6),
+    'Chrome Headless 158 (Linux 0.0.0): Executed 9 of 9 (1 FAILED) (2 secs / 1.9 secs)',
+  ].join('\r\n');
+
+  assert.equal(
+    echecsDeKarma(sortie),
+    [
+      'Chrome Headless 158 (Linux 0.0.0) FpChallenge rouvre la zone FAILED',
+      '\tError: Expected true to be false.',
+      '\t    at <Jasmine>',
+    ].join('\n'),
+  );
+  assert.equal(
+    echecsDeKarma('npm → muette depuis 600000 ms\nERROR [launcher]'),
+    'npm → muette depuis 600000 ms\nERROR [launcher]',
+  );
 });
 
 test('les tranches réunies jouent toute la suite, chaque spec une seule fois', () => {
