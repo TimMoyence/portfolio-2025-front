@@ -445,47 +445,58 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
   });
 
   it(
-    'QF-5 · un écran à renvoi trop réduit élargit sa colonne, et sa diapositive commentée suit le défilement s il reste trop long',
+    'QF-5 · un écran à renvoi trop réduit élargit sa colonne, et sa diapositive commentée suit le défilement s il reste trop long, barres de défilement classiques comprises',
     async () => {
-      const releves: string[] = [];
-      for (const { ecran, renvoi } of ecransARenvoiDesCours(ecransPublicsDe)) {
-        const monte = await monterDansUnCadre(ecran, 'etudiant', 1280, 720, renvoi);
-        await stabiliser(monte, 2);
-        const commentee = monte.hote.querySelector('[data-testid="cours-renvoi"]');
-        const elargi = monte.hote.classList.contains('cours-presentation--renvoi-reduit');
-        const masque = monte.hote.classList.contains('cours-presentation--renvoi-masque');
-        if (masque) {
-          expect(commentee).withContext(ecran.id).toBeNull();
-        } else if (elargi) {
-          expect(commentee?.getBoundingClientRect().width)
-            .withContext(ecran.id)
-            .toBeCloseTo(monte.cadre.clientWidth * 0.4, 0);
-        }
-        if (defilante(monte) && !masque) {
-          monte.cadre.scrollTop = monte.cadre.scrollHeight;
-          await monte.rafraichir();
-          const ecart =
-            (commentee?.getBoundingClientRect().top ?? Number.NaN) -
-            monte.cadre.getBoundingClientRect().top;
-          expect(elargi).withContext(ecran.id).toBeTrue();
-          expect(monte.cadre.scrollTop).withContext(ecran.id).toBeGreaterThan(0);
-          expect(Math.abs(ecart)).withContext(ecran.id).toBeLessThanOrEqual(2);
-        }
-        releves.push(
-          `${ecran.id} ${masque ? 'masqué, ' : ''}${elargi ? 'élargi' : 'plein'}${defilante(monte) ? ' défilant' : ''}`,
-        );
-        monte.detruire();
+      const barresClassiques = document.createElement('style');
+      barresClassiques.textContent = '::-webkit-scrollbar{width:15px;height:15px}';
+      document.head.appendChild(barresClassiques);
+      try {
+        await constaterLesRenvoisDefilants();
+      } finally {
+        barresClassiques.remove();
       }
-
-      expect(releves.filter((releve) => releve.includes('élargi')).length)
-        .withContext(releves.join(' | '))
-        .toBeGreaterThan(0);
-      expect(releves.filter((releve) => releve.includes('défilant')).length)
-        .withContext(releves.join(' | '))
-        .toBeGreaterThan(0);
     },
     DELAI_DE_MONTAGE_MS,
   );
+
+  async function constaterLesRenvoisDefilants(): Promise<void> {
+    const releves: string[] = [];
+    for (const { ecran, renvoi } of ecransARenvoiDesCours(ecransPublicsDe)) {
+      const monte = await monterDansUnCadre(ecran, 'etudiant', 1280, 720, renvoi);
+      await stabiliser(monte, 2);
+      const commentee = monte.hote.querySelector('[data-testid="cours-renvoi"]');
+      const elargi = monte.hote.classList.contains('cours-presentation--renvoi-reduit');
+      const masque = monte.hote.classList.contains('cours-presentation--renvoi-masque');
+      if (masque) {
+        expect(commentee).withContext(ecran.id).toBeNull();
+      } else if (elargi) {
+        expect(commentee?.getBoundingClientRect().width)
+          .withContext(ecran.id)
+          .toBeCloseTo(monte.cadre.clientWidth * 0.4, 0);
+      }
+      if (defilante(monte) && !masque) {
+        monte.cadre.scrollTop = monte.cadre.scrollHeight;
+        await monte.rafraichir();
+        const ecart =
+          (commentee?.getBoundingClientRect().top ?? Number.NaN) -
+          monte.cadre.getBoundingClientRect().top;
+        expect(elargi).withContext(ecran.id).toBeTrue();
+        expect(monte.cadre.scrollTop).withContext(ecran.id).toBeGreaterThan(0);
+        expect(Math.abs(ecart)).withContext(ecran.id).toBeLessThanOrEqual(2);
+      }
+      releves.push(
+        `${ecran.id} ${masque ? 'masqué, ' : ''}${elargi ? 'élargi' : 'plein'}${defilante(monte) ? ' défilant' : ''}`,
+      );
+      monte.detruire();
+    }
+
+    expect(releves.filter((releve) => releve.includes('élargi')).length)
+      .withContext(releves.join(' | '))
+      .toBeGreaterThan(0);
+    expect(releves.filter((releve) => releve.includes('défilant')).length)
+      .withContext(releves.join(' | '))
+      .toBeGreaterThan(0);
+  }
 
   it('QF-19 · en projection, le titre d un graphique tient sur une ligne et laisse sa hauteur au tracé', async () => {
     const graphique = ecransDuPupitreDe(INSTANTANE_B2_04).find(({ id }) =>

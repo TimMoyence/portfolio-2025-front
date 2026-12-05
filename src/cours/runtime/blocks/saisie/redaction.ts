@@ -43,8 +43,15 @@ export abstract class FpRedaction<
   }
 
   set etatsDesEnvois(valeur: Readonly<Partial<Record<string, string>>>) {
+    const affiches = this.etatsAffiches();
     this.etats = valeur;
-    this.refreshSiConnecte();
+    if (this.etatsAffiches() !== affiches) {
+      this.refreshSiConnecte();
+    }
+  }
+
+  protected etatsAffiches(): string {
+    return JSON.stringify(this.etats);
   }
 
   get etatsDesEnvois(): Readonly<Partial<Record<string, string>>> {

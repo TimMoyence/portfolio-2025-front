@@ -209,6 +209,19 @@ describe('FpWorked', () => {
     expect(zone(hote, 'saisie', ETAPES[1]).disabled).toBeFalse();
   });
 
+  it('OUV-5 · l envoi d une etape en quittant son champ garde intact le champ que l etudiant vise', () => {
+    const marquerLEnvoi = (): void => {
+      hote.etatsDesEnvois = { [ETAPES[0]]: 'envoi' };
+    };
+    document.addEventListener('fp-worked-submit', marquerLEnvoi);
+    const visee = zone(hote, 'saisie', ETAPES[1]);
+    ecrire(hote, 'saisie', ETAPES[0], 'reponse de la premiere etape');
+    zone(hote, 'saisie', ETAPES[0]).dispatchEvent(new Event('change', { bubbles: true }));
+    document.removeEventListener('fp-worked-submit', marquerLEnvoi);
+
+    expect(visee.isConnected).toBeTrue();
+  });
+
   it('RET-23 · n envoie rien quand toutes les etapes sont deja corrigees', () => {
     hote.etayage = PLEIN;
     cliquerOmbre(hote, 'valider');
@@ -473,6 +486,7 @@ describe('FpWorked', () => {
     it('verrouille les étapes validées et propose « Modifier mes étapes »', () => {
       expect(zone(hote, 'saisie', DERNIERE).disabled).toBeTrue();
       expect(modifier()?.textContent?.trim()).toBe('Modifier mes étapes');
+      expect(noeudOmbre(hote, 'valider')).toBeNull();
       expect(classesOrphelines(hote, 'worked')).toEqual([]);
     });
 

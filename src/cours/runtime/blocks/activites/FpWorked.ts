@@ -97,8 +97,11 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
 
   private envoi(): EscapedHtml {
     return safeHtml`
-      <button type="button" class="fp-worked__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>
-      ${this.boutonModifier('worked-modifier', 'fp-worked__valider')}
+      ${this.boutonDEnvoi(
+        safeHtml`<button type="button" class="fp-worked__valider" data-testid="valider">${escapeHtml(this.texte('valider'))}</button>`,
+        'worked-modifier',
+        'fp-worked__valider',
+      )}
       <p class="fp-worked__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.retour())}</p>
       ${this.annonces()}
     `;
@@ -229,6 +232,10 @@ export class FpWorked extends FpRedaction<WorkedExemple> {
 
   private refusDesEtapes(): string | undefined {
     return this.refusParmi(this.interne?.etapes.map((etape) => etape.id) ?? []);
+  }
+
+  protected override etatsAffiches(): string {
+    return this.refusDesEtapes() ?? '';
   }
 
   private retour(): string {

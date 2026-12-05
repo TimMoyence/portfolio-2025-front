@@ -1,5 +1,5 @@
 import { FpBlock } from './contenus/FpBlock';
-import { type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../core/texte/html';
+import { type EscapedHtml, escapeHtml, safeHtml } from '../core/texte/html';
 import { estChaineNonVide, estObjet, memeIdentifiant } from '../core/texte/valeurs';
 
 interface CiblesDeSaisie {
@@ -14,7 +14,7 @@ interface ReactionsDeSaisie {
 
 interface SaisieBranchee {
   readonly champ: HTMLInputElement | HTMLTextAreaElement;
-  readonly bouton: HTMLButtonElement;
+  readonly bouton: HTMLButtonElement | null;
 }
 
 export abstract class FpContenu<Contenu extends { readonly id: string }> extends FpBlock {
@@ -58,11 +58,11 @@ export abstract class FpContenu<Contenu extends { readonly id: string }> extends
       `[data-testid="${cibles.champ}"]`,
     );
     const bouton = racine.querySelector<HTMLButtonElement>(`[data-testid="${cibles.bouton}"]`);
-    if (champ === null || bouton === null) {
+    if (champ === null) {
       return null;
     }
     champ.addEventListener('input', () => reactions.saisir(champ.value));
-    bouton.addEventListener('click', () => reactions.envoyer(champ.value));
+    bouton?.addEventListener('click', () => reactions.envoyer(champ.value));
     if (champ instanceof HTMLInputElement) {
       champ.addEventListener('keydown', (evenement) => {
         if (evenement.key === 'Enter') {
@@ -137,10 +137,10 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
     return !this.enApercu() && !this.enEdition && !this.editionFermee() && this.verrouille();
   }
 
-  protected boutonModifier(cle: string, classe: string): EscapedHtml {
+  protected boutonDEnvoi(envoi: EscapedHtml, cle: string, classe: string): EscapedHtml {
     return this.peutRouvrir()
       ? safeHtml`<button type="button" class="${escapeHtml(classe)}" data-testid="modifier">${escapeHtml(this.texte(cle))}</button>`
-      : VIDE;
+      : envoi;
   }
 
   protected brancherModifier(racine: ShadowRoot): void {
@@ -164,7 +164,9 @@ export abstract class FpEnvoi<Contenu extends { readonly id: string }> extends F
       return false;
     }
     saisie.champ.disabled = cibles.verrouille;
-    saisie.bouton.disabled = cibles.verrouille;
+    if (saisie.bouton !== null) {
+      saisie.bouton.disabled = cibles.verrouille;
+    }
     return true;
   }
 

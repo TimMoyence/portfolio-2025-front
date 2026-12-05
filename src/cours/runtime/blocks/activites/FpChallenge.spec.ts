@@ -322,6 +322,7 @@ describe('FpChallenge', () => {
     hote.strategies = buildStrategiesServies();
 
     expect(boutonModifier(hote)).not.toBeNull();
+    expect(noeudOmbre(hote, 'envoyer')).toBeNull();
   });
 
   it('OUV-6 · un envoi refusé ne dit plus « Réponse enregistrée »', () => {

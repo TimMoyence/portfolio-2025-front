@@ -134,8 +134,11 @@ export class FpChallenge extends FpEnvoi<ChallengeProblemePublic> {
         ? safeHtml`<p class="fp-challenge__invite fp-texte-servi">${escapeHtml(probleme.invite)}</p>`
         : safeHtml`<label class="fp-challenge__invite fp-texte-servi" for="${escapeHtml(ID_TENTATIVE)}">${escapeHtml(probleme.invite)}</label>
         <textarea class="fp-challenge__champ" id="${escapeHtml(ID_TENTATIVE)}" data-testid="tentative" rows="4" aria-label="${escapeHtml(this.texte('challenge-reponse'))}">${escapeHtml(this.tentative)}</textarea>
-        <button type="button" class="fp-challenge__envoyer" data-testid="envoyer">${escapeHtml(this.texte('envoyer'))}</button>
-        ${this.boutonModifier('challenge-modifier', 'fp-challenge__envoyer')}
+        ${this.boutonDEnvoi(
+          safeHtml`<button type="button" class="fp-challenge__envoyer" data-testid="envoyer">${escapeHtml(this.texte('envoyer'))}</button>`,
+          'challenge-modifier',
+          'fp-challenge__envoyer',
+        )}
         <p class="fp-challenge__retour" aria-live="polite" data-testid="retour">${escapeHtml(this.message)}</p>
         ${this.annonces()}`;
     return safeHtml`
