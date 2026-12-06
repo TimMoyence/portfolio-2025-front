@@ -352,3 +352,5 @@ jobs:
 
             BACK_IMAGE="$BACK_IMAGE_VALUE" FRONT_IMAGE="$FRONT_IMAGE_VALUE" \
             docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --env-file "$WORKDIR/backend.env" up -d --no-deps web-fr web-en
+
+            docker exec reverse-proxy-nginx-1 nginx -s reload
