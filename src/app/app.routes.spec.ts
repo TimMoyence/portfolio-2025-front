@@ -88,12 +88,9 @@ describe('app routes', () => {
   describe('parcours de cours', () => {
     const routeDe = (chemin: string) => routes.find((route) => route.path === chemin);
 
-    it('redirige l ancienne demonstration technique vers l espace formations', () => {
-      const route = routeDe('cours/demo');
-
-      expect(route?.redirectTo).toBe('formations');
-      expect(route?.pathMatch).toBe('full');
-      expect(route?.loadComponent).toBeUndefined();
+    it('ne garde aucune route pour l ancienne demonstration technique, que le serveur redirige en 301', () => {
+      expect(routeDe('cours/demo')).toBeUndefined();
+      expect(routes.filter((route) => route.redirectTo !== undefined)).toEqual([]);
     });
 
     for (const slug of SLUGS_DES_COURS_SERVIS) {

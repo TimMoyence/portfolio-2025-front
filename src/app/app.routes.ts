@@ -250,14 +250,6 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'cours/demo',
-    pathMatch: 'full',
-    redirectTo: 'formations',
-    data: {
-      seoKey: 'cours-demo',
-    },
-  },
-  {
     path: 'cours/rejoindre',
     loadComponent: () =>
       import('./features/cours/etudiant/cours-etudiant.component').then(

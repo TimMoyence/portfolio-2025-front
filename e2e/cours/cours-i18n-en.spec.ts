@@ -13,7 +13,6 @@ const SEPARATEUR_DE_CIBLES = ' \u0000 ';
 const ROUTES_EN = [
   '/en',
   '/en/contact',
-  '/en/cours/demo',
   '/en/forgot-password',
   '/en/formations',
   '/en/formations/audit-seo-diy',
