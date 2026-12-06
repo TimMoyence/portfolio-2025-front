@@ -8,6 +8,7 @@ import { APP_CONFIG } from '../../config/app-config.token';
 import { CHEMIN_DE_CONNEXION, retourApresConnexion } from '../../guards/vers-la-connexion';
 import { AuthStateService, type IssueDuRafraichissement } from '../../services/auth-state.service';
 import { ENTETE_JETON_PARTICIPANT } from '../../../../cours/runtime/core/participant/jeton-participant';
+import { vaVersLApi } from '../api-config';
 import { enteteDAutorisation } from '../entete-d-autorisation';
 
 const REFRESH_PATH = '/auth/refresh';
@@ -56,7 +57,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const config = inject(APP_CONFIG);
 
-  const targetsOwnApi = req.url.startsWith(config.apiBaseUrl);
+  const targetsOwnApi = vaVersLApi(req.url);
   const route = req.url.slice(config.apiBaseUrl.length);
   const isSilentRefresh = req.url === `${config.apiBaseUrl}${REFRESH_PATH}`;
   const concernsTeacherSession =

@@ -6,7 +6,7 @@ export function baseDeLApi(
 ): string | null {
   const base = trimTrailingSlashes(dependances.apiBaseUrl ?? '');
   if (base === '') {
-    dependances.journal.warn(`[sitemap] PORTFOLIO_ARTICLE_API_URL absente : ${consequence}`);
+    dependances.journal.warn(`[api] PORTFOLIO_ARTICLE_API_URL absente : ${consequence}`);
     return null;
   }
   return base;

@@ -86,6 +86,12 @@ describe('redirects', () => {
       expect(resolveRedirect('/en/commonbudgetTM')).toBe('/en/');
     });
 
+    it('redirige l ancienne demonstration de cours vers le catalogue des formations, locale preservee', () => {
+      expect(resolveRedirect('/cours/demo')).toBe('/fr/formations');
+      expect(resolveRedirect('/fr/cours/demo')).toBe('/fr/formations');
+      expect(resolveRedirect('/en/cours/demo/')).toBe('/en/formations');
+    });
+
     it('redirige l ancien slug du cours B2-02 vers le cours v3, locale preservee', () => {
       expect(resolveRedirect('/formations/b2-02-serie-statistique-une-variable')).toBe(
         '/fr/formations/b2-02-series-statistiques',

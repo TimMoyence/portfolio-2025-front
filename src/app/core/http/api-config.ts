@@ -6,6 +6,10 @@ export function getApiBaseUrl(): string {
   return config.apiBaseUrl;
 }
 
+export function vaVersLApi(url: string): boolean {
+  return url.startsWith(getApiBaseUrl());
+}
+
 export function getApiFormationsUrl(): string {
   return `${getApiBaseUrl()}/formations`;
 }

@@ -30,6 +30,15 @@ import {
 import { LOCALES_DU_SITE } from './app/core/config/locales';
 import { routeSansLocale } from './app/core/seo/pages/chemins';
 import { localeParDefaut } from './app/core/seo/pages/pages-seo';
+import { environment } from './environments/environment';
+import { fournisseursDuRendu } from './server/api/api-interne';
+import { baseDeLApi } from './server/api/base-de-l-api';
+
+const API_INTERNE = process.env['PORTFOLIO_ARTICLE_API_URL'];
+const fournisseursDeLApi = fournisseursDuRendu(
+  environment,
+  baseDeLApi({ apiBaseUrl: API_INTERNE, journal: console }, 'le rendu appelle l API publique'),
+);
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 
@@ -51,6 +60,7 @@ const resolveIndexHtml = (locale: string | null): string => {
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 app.use(compression());
 
 const poserLesEntetes = (res: Response, entetes: Readonly<Record<string, string>>): void => {
@@ -98,13 +108,13 @@ const loadSeoMetadata = lecteurDeMetadonneesSeo({
 });
 
 const loadArticleSitemap = lecteurDArticlesDuSitemap({
-  apiBaseUrl: process.env['PORTFOLIO_ARTICLE_API_URL'],
+  apiBaseUrl: API_INTERNE,
   fetch: (url, init) => fetch(url, init),
   journal: console,
 });
 
 const loadCoursPublications = lecteurDePublicationsDeCours({
-  apiBaseUrl: process.env['PORTFOLIO_ARTICLE_API_URL'],
+  apiBaseUrl: API_INTERNE,
   slugs: COURS_EN_SEANCE,
   fetch: (url, init) => fetch(url, init),
   journal: console,
@@ -260,6 +270,7 @@ const renderWithSsr = (
       url: `${protocol}://${headers.host}${originalUrl}`,
       publicPath: ssrPublicPathOf(urlLocale),
       providers: [
+        ...fournisseursDeLApi(req.ip),
         { provide: APP_BASE_HREF, useValue: baseHref },
         {
           provide: HTTP_RESPONSE_STATUS,

@@ -21,8 +21,9 @@ import { LeadMagnetHttpAdapter } from './core/adapters/lead-magnet-http.adapter'
 import { NewsletterHttpAdapter } from './core/adapters/newsletter-http.adapter';
 import { PresentationHttpAdapter } from './core/adapters/formations/presentation-http.adapter';
 import { FormationsHttpAdapter } from './core/adapters/formations/formations-http.adapter';
-import { APP_CONFIG } from './core/config/app-config.token';
+import { configurationDeLApplication } from './core/config/configuration-de-l-application';
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
+import { adresseDuVisiteurInterceptor } from './core/http/interceptors/adresse-du-visiteur.interceptor';
 import { requestIdInterceptor } from './core/http/interceptors/request-id.interceptor';
 import { AUTH_PORT } from './core/ports/auth.port';
 import { AUDIT_REQUEST_PORT } from './core/ports/audit-request.port';
@@ -55,12 +56,11 @@ export const appConfig: ApplicationConfig = {
         filter: (req) => !req.url.includes('/auth/'),
       }),
     ),
-    provideHttpClient(withInterceptors([authInterceptor, requestIdInterceptor]), withFetch()),
-
-    {
-      provide: APP_CONFIG,
-      useValue: environment,
-    },
+    provideHttpClient(
+      withInterceptors([authInterceptor, requestIdInterceptor, adresseDuVisiteurInterceptor]),
+      withFetch(),
+    ),
+    configurationDeLApplication(environment),
     {
       provide: AUTH_PORT,
       useClass: AuthHttpAdapter,

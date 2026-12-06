@@ -1,17 +1,23 @@
 import '@angular/localize/init';
 import { expect, test } from '@playwright/test';
 import { COURS_EN_SEANCE, dureeDuCoursEnSeance } from '../../src/app/core/config/cours-en-seance';
-import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
+import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../porte-ssr';
 
 test.describe('Parcours public des formations', () => {
-  test('l ancienne demonstration technique redirige vers le catalogue', async ({ page }) => {
-    await page.goto('/cours/demo');
+  for (const [ancienne, catalogue] of [
+    ['/fr/cours/demo', '/fr/formations'],
+    ['/en/cours/demo', '/en/formations'],
+  ] as const) {
+    test(`l ancienne demonstration ${ancienne} redirige en 301 vers le catalogue de sa langue`, async ({
+      request,
+    }) => {
+      exigerLaPorteSsr();
+      const reponse = await request.get(`${baseSsr}${ancienne}`, { maxRedirects: 0 });
 
-    await expect(page).toHaveURL(/\/formations$/);
-    await expect(page.locator('app-formations-list')).toBeVisible();
-    await expect(page.locator('[data-testid="cours-galerie"]')).toHaveCount(0);
-    await expect(page.getByText('Chargement du cours…')).toHaveCount(0);
-  });
+      expect(reponse.status()).toBe(301);
+      expect(reponse.headers()['location']).toBe(catalogue);
+    });
+  }
 
   for (const slug of COURS_EN_SEANCE) {
     const code = slug.slice(0, 5).toUpperCase();
