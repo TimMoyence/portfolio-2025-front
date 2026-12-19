@@ -1,4 +1,5 @@
 import { cheminDuCoursEnSeance, dureeDuCoursEnSeance } from '../../../core/config/cours-en-seance';
+import { dureeDeLaFormation } from '../../../core/config/formations-en-ligne';
 
 interface FormationMeta {
   key: string;
@@ -210,7 +211,7 @@ export const FORMATIONS: readonly FormationCard[] = [
     badge: $localize`:@@formations-list.auto-ia.badge:Gratuit · 13 slides`,
     title: $localize`:@@formations-list.auto-ia.title:Automatiser avec l'IA — 5 workflows pour non-tech`,
     description: $localize`:@@formations-list.auto-ia.description:5 workflows testés sans coder — devis, emails, réseaux, factures, veille — pour récupérer environ 2h par jour. Concrets, reproductibles, applicables tout de suite.`,
-    duree: $localize`:@@formations-list.auto-ia.duration:25 min · 13 slides`,
+    duree: dureeDeLaFormation('automatiser-avec-ia'),
     format: $localize`:@@formations-list.auto-ia.format:Slides + sondages`,
     avecToolkit: false,
     variant: 'default',

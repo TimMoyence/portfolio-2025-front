@@ -2229,12 +2229,6 @@
         <target>5 workflows tested without coding — quotes, emails, social media, invoices, monitoring — to win back about 2h a day. Concrete, repeatable, ready to apply right away.</target>
       </segment>
     </unit>
-    <unit id="formations-list.auto-ia.duration">
-      <segment>
-        <source>25 min · 13 slides</source>
-        <target>25 min · 13 slides</target>
-      </segment>
-    </unit>
     <unit id="formations-list.auto-ia.badge">
       <segment>
         <source>Gratuit · 13 slides</source>
@@ -6292,12 +6286,9 @@
       </segment>
     </unit>
     <unit id="privacyBaseBody">
-      <notes>
-        <note category="location">src/app/features/annexes/privacy/privacy.component.html:93,96</note>
-      </notes>
       <segment>
-        <source> Le traitement repose, selon les cas, sur l&apos;exécution d&apos;un contrat (votre achat), votre consentement (newsletter, toolkit), ou notre intérêt légitime (sécurité et bon fonctionnement du site). </source>
-        <target> Processing relies, depending on the case, on the performance of a contract (your purchase), your consent (newsletter, toolkit), or our legitimate interest (security and proper operation of the site). </target>
+        <source> Le traitement repose, selon les cas, sur l&apos;exécution d&apos;un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
+        <target>Processing relies, depending on the case, on performance of a contract (your purchase), your consent (newsletter), or our legitimate interest (marking course workshops, security and proper operation of the site).</target>
       </segment>
     </unit>
     <unit id="privacyBaseTitle">
@@ -6715,12 +6706,9 @@
       </segment>
     </unit>
     <unit id="privacyUsageItem2">
-      <notes>
-        <note category="location">src/app/features/annexes/privacy/privacy.component.html:81,83</note>
-      </notes>
       <segment>
-        <source> Vous envoyer les ressources demandées (toolkit, rapport d&apos;audit). </source>
-        <target> Send you the requested resources (toolkit, audit report). </target>
+        <source>Vous envoyer le rapport d&apos;audit demandé.</source>
+        <target>Send you the audit report you asked for.</target>
       </segment>
     </unit>
     <unit id="privacyUsageItem3">
@@ -7093,12 +7081,9 @@
       </segment>
     </unit>
     <unit id="termsServicesItem2">
-      <notes>
-        <note category="location">src/app/features/annexes/terms/terms.component.html:82,84</note>
-      </notes>
       <segment>
-        <source> Les ressources gratuites (toolkit, audit) sont fournies en l&apos;état, à titre informatif. </source>
-        <target> Free resources (toolkit, audit) are provided as is, for informational purposes. </target>
+        <source> Les ressources gratuites (formations, audit) sont fournies en l&apos;état, à titre informatif. </source>
+        <target>Free resources (courses, audit) are provided as is, for information only.</target>
       </segment>
     </unit>
     <unit id="legalTocAria">
@@ -13707,6 +13692,24 @@
       <segment>
         <source>Questions fréquentes</source>
         <target>Frequently asked questions</target>
+      </segment>
+    </unit>
+    <unit id="privacyCollecteAteliers">
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Ateliers des formations</pc> : la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP. </source>
+        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course workshops</pc>: the course, the day, the language and the result for each criterion, without your text, your name or your IP address.</target>
+      </segment>
+    </unit>
+    <unit id="privacyUsageAteliers">
+      <segment>
+        <source> Corriger votre réponse à un atelier de formation et repérer les points mal compris. </source>
+        <target>Mark your answer to a course workshop and spot the points people misunderstand.</target>
+      </segment>
+    </unit>
+    <unit id="privacyPartageIA">
+      <segment>
+        <source> OpenAI reçoit le texte que vous écrivez dans un atelier de formation, pour le corriger, et les données publiques du site que vous faites auditer, pour rédiger le rapport. Une partie de ce rapport peut aussi être rédigée par Anthropic, à partir des mêmes données publiques. Ces deux prestataires peuvent traiter ces données aux États-Unis. </source>
+        <target>OpenAI receives the text you write in a course workshop, to mark it, and the public data of the site you ask us to audit, to write the report. Part of that report may also be written by Anthropic, from the same public data. Both providers may process this data in the United States.</target>
       </segment>
     </unit>
   </file>

@@ -2104,7 +2104,6 @@
                 "@id": "https://asilidesign.fr/#organization"
               },
               "isAccessibleForFree": true,
-              "duration": "PT25M",
               "courseMode": "online",
               "inLanguage": "fr",
               "url": "https://asilidesign.fr/fr/formations/automatiser-avec-ia",
@@ -2188,7 +2187,6 @@
                 "@id": "https://asilidesign.fr/#organization"
               },
               "isAccessibleForFree": true,
-              "duration": "PT25M",
               "courseMode": "online",
               "inLanguage": "en",
               "url": "https://asilidesign.fr/en/formations/automatiser-avec-ia",

@@ -14,6 +14,8 @@ import { sourceEpinglee } from './lib/contrat/source.mjs';
 const DOSSIER_DU_BACK = 'test/fixtures/formations';
 const DOSSIER_DU_FRONT = 'src/testing/fixtures/instantanes/json';
 const COURS_SERVIS = 'contrat/cours-servis.gen.json';
+const ATELIERS_DU_BACK = 'test/fixtures/ateliers/ateliers-servis.json';
+const ATELIERS_SERVIS = 'contrat/ateliers-servis.gen.json';
 
 const source = sourceEpinglee();
 
@@ -35,6 +37,8 @@ writeFileSync(
   cheminDuDepot(COURS_SERVIS),
   `${JSON.stringify(coursServis(instantanes), null, 2)}\n`,
 );
+
+writeFileSync(cheminDuDepot(ATELIERS_SERVIS), await source.fichier(ATELIERS_DU_BACK));
 
 for (const relatif of instantanesObsoletes(
   instantanesDuFront(cheminDuDepot(DOSSIER_DU_FRONT)),

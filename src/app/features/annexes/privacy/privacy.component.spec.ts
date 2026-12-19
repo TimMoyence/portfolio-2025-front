@@ -109,7 +109,7 @@ describe('PrivacyComponent', () => {
   });
 
   it('date la politique du jour où elle a nommé ces données', () => {
-    expect(rendre().textContent).toContain('Dernière mise à jour : 22 octobre 2026');
+    expect(rendre().textContent).toContain('Dernière mise à jour : 19 décembre 2026');
   });
 
   it('nomme chaque cookie et stockage local du poste, sans choix à proposer', () => {

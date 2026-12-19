@@ -584,6 +584,95 @@ export type ArticleListResponseDto = {
   next_cursor: string | null;
 };
 
+export type CritereReussiDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'reussi';
+  /**
+   * Passage de la réponse, tel qu’il a été écrit
+   */
+  citation: string;
+};
+
+export type CritereARevoirDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'a_revoir';
+  /**
+   * Ce qui manque, dans la langue de la page
+   */
+  conseil: string;
+};
+
+export type CritereAVerifierDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'a_verifier';
+};
+
+export type CorrectionRendueDto = {
+  statut: 'corrigee';
+  criteres: Array<CritereReussiDto | CritereARevoirDto | CritereAVerifierDto>;
+  /**
+   * Phrases adressées au correcteur, non lues par l’IA
+   */
+  passagesEcartes: Array<string>;
+};
+
+export type CorrectionIndisponibleDto = {
+  statut: 'indisponible';
+};
+
+export type EpreuveResponseDto = {
+  /**
+   * Jeton signé, valable dix minutes et une seule fois, à renvoyer tel quel
+   */
+  jeton: string;
+  /**
+   * Nombre de bits à zéro attendus en tête de SHA-256(« jeton:solution »)
+   */
+  difficulte: number;
+};
+
+export type CorrigerUnAtelierRequestDto = {
+  /**
+   * Champ piège anti-robot, doit rester vide
+   */
+  website?: string;
+  /**
+   * Durée de saisie en ms, mesurée par le poste sur une horloge monotone
+   */
+  formFillDurationMs?: number;
+  langue: Locale;
+  reponse: string;
+  /**
+   * Jeton de l’épreuve de calcul, renvoyé tel quel
+   */
+  epreuve?: string;
+  /**
+   * Entier n tel que SHA-256(« epreuve:n ») commence par assez de bits à zéro
+   */
+  solution?: number;
+};
+
 export type PieceJointePubliqueResponseDto = {
   libelle: string;
   /**
@@ -2207,6 +2296,97 @@ export type LivretResponseDto = {
    * Corrige formateur : deroule annote du meme tirage, notes, seuils et corriges
    */
   corrige: DerouleResponseDto;
+};
+
+export type EvenementVisiteDto = {
+  type: 'visite';
+  duree_s: number;
+};
+
+export type EvenementFinVideoDto = {
+  type: 'fin_video';
+  duree_s: number;
+};
+
+export type EvenementSectionVueDto = {
+  type: 'section_vue';
+  section: string;
+  duree_s: number;
+};
+
+export type EvenementClicCtaDto = {
+  type: 'clic_cta';
+  canal: 'formulaire' | 'appel' | 'whatsapp' | 'email';
+  duree_s: number;
+};
+
+export type EvenementDeLaMaquetteRequestDto = (
+  EvenementVisiteDto | EvenementFinVideoDto | EvenementSectionVueDto | EvenementClicCtaDto
+) & {
+  type: 'visite' | 'fin_video' | 'section_vue' | 'clic_cta';
+  /**
+   * Obligatoire pour section_vue
+   */
+  section?: string;
+  /**
+   * Obligatoire pour clic_cta
+   */
+  canal?: 'formulaire' | 'appel' | 'whatsapp' | 'email';
+  duree_s: number;
+};
+
+export type MessageDuProspectRequestDto = {
+  /**
+   * Champ piège anti-robot, doit rester vide
+   */
+  website?: string;
+  /**
+   * Durée de saisie en ms, mesurée par le poste sur une horloge monotone
+   */
+  formFillDurationMs?: number;
+  nom: string;
+  email?: string | null;
+  telephone?: string | null;
+  /**
+   * Indiquez un téléphone ou un e-mail
+   */
+  message: string;
+};
+
+export type MessageTransmisResponseDto = {
+  message: string;
+};
+
+export type PublicationDuProspectRequestDto = {
+  siren: string;
+  nom: string;
+  slug: string;
+  url_page: string;
+};
+
+export type CodeDuProspectResponseDto = {
+  code: string;
+};
+
+export type EnvoiDeLaLettreResponseDto = {
+  envoye_le: string;
+};
+
+export type DernierCtaDto = {
+  canal: 'formulaire' | 'appel' | 'whatsapp' | 'email';
+  le: string;
+};
+
+export type LigneDeSuiviResponseDto = {
+  siren: string;
+  nom: string;
+  code: string;
+  url_courte: string;
+  envoye_le: string | null;
+  premier_scan: string | null;
+  nb_visites: number;
+  dernier_cta: DernierCtaDto | null;
+  a_rappeler_le: string | null;
 };
 
 export type StatutDeSante = 'error' | 'ok' | 'shutting_down';
@@ -4384,6 +4564,70 @@ export type ArticlesControllerGetBySlug1Responses = {
 export type ArticlesControllerGetBySlug1Response =
   ArticlesControllerGetBySlug1Responses[keyof ArticlesControllerGetBySlug1Responses];
 
+export type AteliersControllerDemanderUneEpreuveData = {
+  body?: never;
+  path: {
+    atelier: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/{atelier}/epreuve';
+};
+
+export type AteliersControllerDemanderUneEpreuveErrors = {
+  /**
+   * Atelier inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type AteliersControllerDemanderUneEpreuveResponses = {
+  200: EpreuveResponseDto;
+};
+
+export type AteliersControllerDemanderUneEpreuveResponse =
+  AteliersControllerDemanderUneEpreuveResponses[keyof AteliersControllerDemanderUneEpreuveResponses];
+
+export type AteliersControllerCorrigerUneReponseData = {
+  body: CorrigerUnAtelierRequestDto;
+  path: {
+    atelier: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/{atelier}/corrections';
+};
+
+export type AteliersControllerCorrigerUneReponseErrors = {
+  /**
+   * Épreuve de calcul absente, fausse, expirée, déjà utilisée ou d’un autre atelier
+   */
+  403: unknown;
+  /**
+   * Atelier inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type AteliersControllerCorrigerUneReponseResponses = {
+  200:
+    | ({
+        statut: 'corrigee';
+      } & CorrectionRendueDto)
+    | ({
+        statut: 'indisponible';
+      } & CorrectionIndisponibleDto);
+};
+
+export type AteliersControllerCorrigerUneReponseResponse =
+  AteliersControllerCorrigerUneReponseResponses[keyof AteliersControllerCorrigerUneReponseResponses];
+
 export type FormationsCatalogControllerGetData = {
   body?: never;
   path: {
@@ -5674,6 +5918,160 @@ export type FormationsLivretControllerGetResponses = {
 
 export type FormationsLivretControllerGetResponse =
   FormationsLivretControllerGetResponses[keyof FormationsLivretControllerGetResponses];
+
+export type LienCourtControllerPasserData = {
+  body?: never;
+  path: {
+    code: string;
+  };
+  query?: never;
+  url: '/p/{code}';
+};
+
+export type LienCourtControllerPasserErrors = {
+  /**
+   * Code court inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type LienCourtControllerRecevoirData = {
+  body: EvenementDeLaMaquetteRequestDto;
+  path: {
+    code: string;
+  };
+  query?: never;
+  url: '/p/{code}/v';
+};
+
+export type LienCourtControllerRecevoirErrors = {
+  /**
+   * Code court inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type LienCourtControllerRecevoirResponses = {
+  /**
+   * Événement enregistré
+   */
+  204: void;
+};
+
+export type LienCourtControllerRecevoirResponse =
+  LienCourtControllerRecevoirResponses[keyof LienCourtControllerRecevoirResponses];
+
+export type LienCourtControllerEcrireData = {
+  body: MessageDuProspectRequestDto;
+  path: {
+    code: string;
+  };
+  query?: never;
+  url: '/p/{code}/message';
+};
+
+export type LienCourtControllerEcrireErrors = {
+  /**
+   * Code court inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type LienCourtControllerEcrireResponses = {
+  201: MessageTransmisResponseDto;
+};
+
+export type LienCourtControllerEcrireResponse =
+  LienCourtControllerEcrireResponses[keyof LienCourtControllerEcrireResponses];
+
+export type AdministrationDesProspectsControllerPublierData = {
+  body: PublicationDuProspectRequestDto;
+  path?: never;
+  query?: never;
+  url: '/api/v1/portfolio25/prospection/admin/prospects';
+};
+
+export type AdministrationDesProspectsControllerPublierErrors = {
+  /**
+   * Rôle admin requis
+   */
+  403: unknown;
+  /**
+   * Slug déjà pris par un autre SIREN
+   */
+  409: unknown;
+};
+
+export type AdministrationDesProspectsControllerPublierResponses = {
+  201: CodeDuProspectResponseDto;
+};
+
+export type AdministrationDesProspectsControllerPublierResponse =
+  AdministrationDesProspectsControllerPublierResponses[keyof AdministrationDesProspectsControllerPublierResponses];
+
+export type AdministrationDesProspectsControllerMarquerEnvoyeeData = {
+  body?: never;
+  path: {
+    siren: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/prospection/admin/prospects/{siren}/envoi';
+};
+
+export type AdministrationDesProspectsControllerMarquerEnvoyeeErrors = {
+  /**
+   * Rôle admin requis
+   */
+  403: unknown;
+  /**
+   * Prospect non publié
+   */
+  404: unknown;
+  /**
+   * Lettre déjà marquée envoyée
+   */
+  409: unknown;
+};
+
+export type AdministrationDesProspectsControllerMarquerEnvoyeeResponses = {
+  200: EnvoiDeLaLettreResponseDto;
+};
+
+export type AdministrationDesProspectsControllerMarquerEnvoyeeResponse =
+  AdministrationDesProspectsControllerMarquerEnvoyeeResponses[keyof AdministrationDesProspectsControllerMarquerEnvoyeeResponses];
+
+export type AdministrationDesProspectsControllerSuiviData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/v1/portfolio25/prospection/admin/suivi';
+};
+
+export type AdministrationDesProspectsControllerSuiviErrors = {
+  /**
+   * Rôle admin requis
+   */
+  403: unknown;
+};
+
+export type AdministrationDesProspectsControllerSuiviResponses = {
+  200: Array<LigneDeSuiviResponseDto>;
+};
+
+export type AdministrationDesProspectsControllerSuiviResponse =
+  AdministrationDesProspectsControllerSuiviResponses[keyof AdministrationDesProspectsControllerSuiviResponses];
 
 export type HealthControllerCheckData = {
   body?: never;

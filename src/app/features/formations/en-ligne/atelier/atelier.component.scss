@@ -1,0 +1,142 @@
+@use '../../../../styles-shared/composants/forms';
+@use '../../../../styles-shared/composants/lists';
+@use '../lecture';
+
+:host {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+
+h3 {
+  @include lecture.sous-titre;
+}
+
+p {
+  @include lecture.paragraphe;
+}
+
+.atelier__matiere {
+  @include lists.list-reset;
+  display: grid;
+  gap: var(--s-3);
+
+  li {
+    padding: var(--s-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+
+  pre {
+    @include lecture.piece;
+    margin-top: var(--s-2);
+    background: var(--bg);
+  }
+}
+
+.atelier__grille ul {
+  @include lecture.puces;
+  margin-top: 0.5rem;
+}
+
+.atelier__saisie {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+
+  label {
+    @include forms.field-label;
+    margin-bottom: 0;
+  }
+
+  textarea {
+    @include forms.field-input;
+    line-height: 1.6;
+    resize: vertical;
+
+    &:focus-visible {
+      @include forms.field-input-focus;
+    }
+
+    &:read-only {
+      color: var(--text-mute);
+    }
+  }
+}
+
+.atelier__longueur {
+  min-height: 1.65em;
+}
+
+.atelier__longueur,
+.atelier__mention {
+  @include lecture.note;
+}
+
+.atelier__echec {
+  color: var(--danger);
+  font-weight: 600;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.avis {
+  display: grid;
+  gap: var(--s-3);
+
+  ul {
+    @include lists.list-reset;
+    display: grid;
+    gap: var(--s-2);
+  }
+}
+
+.avis__ecarte {
+  padding: var(--s-2) var(--s-3);
+  border-left: 3px solid var(--gold-deep);
+}
+
+.avis__critere {
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-mute);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+
+  &[data-etat='reussi'] {
+    border-left-color: var(--teal-deep);
+  }
+
+  &[data-etat='a_revoir'] {
+    border-left-color: var(--gold-deep);
+  }
+
+  strong {
+    display: block;
+    color: var(--text-strong);
+  }
+}
+
+.avis__intitule {
+  color: var(--text-strong);
+}
+
+.atelier__corrige {
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+
+  summary {
+    color: var(--teal-deep);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  p {
+    margin-top: var(--s-2);
+  }
+}

@@ -1,0 +1,95 @@
+@use '../../../styles-shared/mise-en-page/mono';
+@use './lecture';
+
+.formation {
+  padding-block: clamp(3rem, 8vh, 5rem);
+}
+
+.formation__entete {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.formation__signature {
+  @include lecture.note;
+}
+
+.partie {
+  max-width: 44rem;
+  padding-top: var(--s-5);
+
+  > p,
+  > h3 {
+    margin-top: var(--s-3);
+  }
+
+  > h3 {
+    @include lecture.sous-titre;
+  }
+
+  > p {
+    @include lecture.paragraphe;
+  }
+}
+
+.partie__nom {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.formation__liste {
+  @include lecture.puces;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: var(--s-3);
+}
+
+.cas__date {
+  @include mono.capitales-mono(12px, 0.12em, var(--text-mute));
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.cas__piece {
+  margin-block: var(--s-3);
+
+  figcaption {
+    margin-bottom: 0.5rem;
+    color: var(--text-mute);
+    font-size: 0.9rem;
+  }
+
+  pre {
+    @include lecture.piece;
+  }
+}
+
+.cas .link-arrow {
+  margin-top: var(--s-3);
+}
+
+.methode {
+  @include lecture.piece;
+  margin-block: var(--s-3);
+}
+
+.source a {
+  @include lecture.lien;
+}
+
+.formation__fin {
+  max-width: 44rem;
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+
+  p {
+    @include lecture.paragraphe;
+    margin-bottom: var(--s-3);
+  }
+}

@@ -15,6 +15,7 @@ import {
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import { AuthHttpAdapter } from './core/adapters/auth/auth-http.adapter';
+import { AtelierHttpAdapter } from './core/adapters/formations/atelier-http.adapter';
 import { AuditRequestHttpAdapter } from './core/adapters/audit-request-http.adapter';
 import { ContactHttpAdapter } from './core/adapters/contact-http.adapter';
 import { LeadMagnetHttpAdapter } from './core/adapters/lead-magnet-http.adapter';
@@ -25,6 +26,7 @@ import { configurationDeLApplication } from './core/config/configuration-de-l-ap
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
 import { adresseDuVisiteurInterceptor } from './core/http/interceptors/adresse-du-visiteur.interceptor';
 import { requestIdInterceptor } from './core/http/interceptors/request-id.interceptor';
+import { ATELIER_PORT } from './core/ports/atelier.port';
 import { AUTH_PORT } from './core/ports/auth.port';
 import { AUDIT_REQUEST_PORT } from './core/ports/audit-request.port';
 import { CONTACT_PORT } from './core/ports/contact.port';
@@ -80,6 +82,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: PRESENTATION_PORT,
       useClass: PresentationHttpAdapter,
+    },
+    {
+      provide: ATELIER_PORT,
+      useClass: AtelierHttpAdapter,
     },
     {
       provide: FORMATIONS_PORT,
