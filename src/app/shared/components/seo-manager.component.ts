@@ -6,9 +6,9 @@ import { filter, map, mergeMap, switchMap } from 'rxjs/operators';
 import { APP_CONFIG } from '../../core/config/app-config.token';
 import {
   buildLocalizedPath,
+  hreflangsDe,
   routeSansLocale,
   urlAbsolue,
-  urlLocalisee,
 } from '../../core/seo/pages/chemins';
 import { SeoRegistryService } from '../../core/seo/seo-registry.service';
 import type { SeoConfig } from '../../core/seo/seo.interface';
@@ -90,22 +90,13 @@ export class SeoManagerComponent {
     return {
       baseUrl,
       canonicalUrl: urlAbsolue(baseUrl, canonicalState.canonicalPath),
-      hreflangs: this.buildHreflangs(baseUrl, canonicalState.relativePath),
+      hreflangs: hreflangsDe(
+        baseUrl,
+        this.seoRegistry.getLocales(),
+        this.seoRegistry.getDefaultLocale(),
+        canonicalState.relativePath,
+      ),
     };
-  }
-
-  private buildHreflangs(baseUrl: string, relativePath: string): Record<string, string> {
-    const locales = this.seoRegistry.getLocales();
-    const hreflangs: Record<string, string> = {};
-    for (const locale of locales) {
-      hreflangs[locale] = urlLocalisee(baseUrl, locale, relativePath);
-    }
-
-    const defaultLocale = this.seoRegistry.getDefaultLocale();
-    if (defaultLocale && locales.includes(defaultLocale)) {
-      hreflangs['x-default'] = urlLocalisee(baseUrl, defaultLocale, relativePath);
-    }
-    return hreflangs;
   }
 
   private resolveCanonicalState(currentUrl: string): {

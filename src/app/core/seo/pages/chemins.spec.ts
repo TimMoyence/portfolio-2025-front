@@ -2,6 +2,7 @@ import {
   buildLocalizedPath,
   cheminEnLocale,
   estCheminInterne,
+  hreflangsDe,
   normalizePath,
   routeSansLocale,
   urlAbsolue,
@@ -126,6 +127,28 @@ describe('chemins', () => {
         'https://asilidesign.fr/en/contact',
       );
       expect(urlLocalisee('https://asilidesign.fr', 'fr', '/')).toBe('https://asilidesign.fr/fr/');
+    });
+  });
+
+  describe('hreflangsDe', () => {
+    const BASE = 'https://asilidesign.fr';
+
+    it('annonce chaque langue, et la langue par defaut en x-default', () => {
+      expect(hreflangsDe(BASE, ['fr', 'en'], 'fr', '/contact')).toEqual({
+        fr: 'https://asilidesign.fr/fr/contact',
+        en: 'https://asilidesign.fr/en/contact',
+        'x-default': 'https://asilidesign.fr/fr/contact',
+      });
+    });
+
+    it('n annonce pas de x-default quand la langue par defaut manque', () => {
+      expect(hreflangsDe(BASE, ['en'], 'fr', '/contact')).toEqual({
+        en: 'https://asilidesign.fr/en/contact',
+      });
+    });
+
+    it('n annonce rien sans langue', () => {
+      expect(hreflangsDe(BASE, [], 'fr', '/contact')).toEqual({});
     });
   });
 

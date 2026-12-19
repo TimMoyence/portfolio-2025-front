@@ -86,7 +86,9 @@ describe('lecteurDArticlesDuSitemap', () => {
 
     const entrees = await lecteur(API)();
 
-    expect(entrees).toEqual([{ locale: 'fr', slug: 'a-b-c', lastmod: '2026-09-23T04:15:00.000Z' }]);
+    expect(entrees).toEqual([
+      { locale: 'fr', locales: ['fr'], slug: 'a-b-c', lastmod: '2026-09-23T04:15:00.000Z' },
+    ]);
     expect(doubles.journal.warn).toHaveBeenCalledTimes(2);
   });
 

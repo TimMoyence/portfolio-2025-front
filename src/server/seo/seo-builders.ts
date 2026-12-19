@@ -7,7 +7,12 @@ import type {
   SeoPageEntry,
 } from '../../app/core/seo/seo-metadata.model';
 import type { PublicationDeCours } from '../api/cours-publication';
-import { buildLocalizedPath, normalizePath, urlLocalisee } from '../../app/core/seo/pages/chemins';
+import {
+  buildLocalizedPath,
+  hreflangsDe,
+  normalizePath,
+  urlLocalisee,
+} from '../../app/core/seo/pages/chemins';
 import { NOM_DU_SITE } from '../../app/core/seo/pages/nom-du-site';
 import {
   cheminPublicDeLaPage,
@@ -28,13 +33,13 @@ const AI_USER_AGENTS: ReadonlyArray<string> = [
 ];
 
 type SitemapContext = {
-  activeLocales: string[];
   defaultLocale: string;
   baseUrl: string;
 };
 
 export interface DynamicArticleSitemapEntry {
   locale: string;
+  locales: readonly string[];
   slug: string;
   lastmod?: string;
 }
@@ -42,16 +47,14 @@ export interface DynamicArticleSitemapEntry {
 const alternateLink = (hreflang: string, href: string): string =>
   `    <xhtml:link rel="alternate" hreflang="${escapeHtml(hreflang)}" href="${escapeHtml(href)}" />`;
 
-const alternatesMarkupOf = (pagePath: string, ctx: SitemapContext): string => {
-  const { activeLocales, defaultLocale, baseUrl } = ctx;
-  const links = activeLocales.map((locale) =>
-    alternateLink(locale || defaultLocale, urlLocalisee(baseUrl, locale, pagePath)),
-  );
-  if (defaultLocale) {
-    links.push(alternateLink('x-default', urlLocalisee(baseUrl, defaultLocale, pagePath)));
-  }
-  return links.length ? `\n${links.join('\n')}\n` : '';
-};
+const alternatesMarkupOf = (
+  pagePath: string,
+  locales: readonly string[],
+  { baseUrl, defaultLocale }: SitemapContext,
+): string =>
+  Object.entries(hreflangsDe(baseUrl, locales, defaultLocale, pagePath))
+    .map(([hreflang, href]) => alternateLink(hreflang, href))
+    .join('\n');
 
 const metaPrincipale = (page: SeoPageEntry, locale: string): SeoLocaleMeta | undefined =>
   page.locales?.[locale] ?? Object.values(page.locales ?? {})[0];
@@ -70,17 +73,28 @@ const jourDePublication = (publieLe: string): string | undefined => {
 const jourDeLastmod = (lastmod: string | undefined): string | undefined =>
   lastmod === undefined ? undefined : jourDePublication(lastmod);
 
+const PAGE_DES_ARTICLES = '/articles';
+
+const parutionsEn = (
+  locale: string,
+  articles: readonly DynamicArticleSitemapEntry[],
+): PublicationDeCours[] =>
+  articles
+    .filter((article) => article.locale === locale)
+    .map(({ lastmod = '' }) => ({ chemin: PAGE_DES_ARTICLES, publieLe: lastmod }));
+
 const lastmodOf = (
   page: SeoPageEntry,
   publications: readonly PublicationDeCours[],
-): string | undefined => {
-  const publication = publications.find(({ chemin }) => chemin === page.path);
-  const publieLe = publication === undefined ? undefined : jourDePublication(publication.publieLe);
-  if (publieLe === undefined || page.lastmod === undefined) {
-    return publieLe ?? page.lastmod;
-  }
-  return publieLe > page.lastmod ? publieLe : page.lastmod;
-};
+): string | undefined =>
+  publications
+    .filter(({ chemin }) => chemin === page.path)
+    .map(({ publieLe }) => jourDePublication(publieLe))
+    .reduce(
+      (dernier, jour) =>
+        dernier === undefined || (jour !== undefined && jour > dernier) ? jour : dernier,
+      page.lastmod,
+    );
 
 const urlEntryOf = (
   page: SeoPageEntry,
@@ -91,7 +105,7 @@ const urlEntryOf = (
   [
     '  <url>',
     `    <loc>${escapeHtml(loc)}</loc>`,
-    alternatesMarkup ? alternatesMarkup.trimEnd() : '',
+    alternatesMarkup,
     indentedTag('lastmod', lastmod),
     indentedTag('changefreq', page.changefreq),
     indentedTag('priority', priorityValueOf(page)),
@@ -100,10 +114,15 @@ const urlEntryOf = (
     .filter(Boolean)
     .join('\n');
 
-const dynamicArticleEntryOf = (article: DynamicArticleSitemapEntry, baseUrl: string): string =>
-  [
+const dynamicArticleEntryOf = (
+  article: DynamicArticleSitemapEntry,
+  ctx: SitemapContext,
+): string => {
+  const chemin = `${PAGE_DES_ARTICLES}/${article.slug}`;
+  return [
     '  <url>',
-    `    <loc>${escapeHtml(urlLocalisee(baseUrl, article.locale, '/articles/' + article.slug))}</loc>`,
+    `    <loc>${escapeHtml(urlLocalisee(ctx.baseUrl, article.locale, chemin))}</loc>`,
+    alternatesMarkupOf(chemin, article.locales, ctx),
     indentedTag('lastmod', jourDeLastmod(article.lastmod)),
     '    <changefreq>daily</changefreq>',
     '    <priority>0.6</priority>',
@@ -111,6 +130,7 @@ const dynamicArticleEntryOf = (article: DynamicArticleSitemapEntry, baseUrl: str
   ]
     .filter(Boolean)
     .join('\n');
+};
 
 export const buildSitemapXml = (
   metadata: SeoMetadataFile,
@@ -121,17 +141,20 @@ export const buildSitemapXml = (
   const locales = metadata.site.locales ?? [];
   const activeLocales = locales.length > 0 ? locales : [''];
   const ctx: SitemapContext = {
-    activeLocales,
     defaultLocale: localeParDefaut(metadata),
     baseUrl,
   };
 
   const urlEntries = pagesIndexables(metadata).flatMap((page) => {
     const pagePath = cheminPublicDeLaPage(page);
-    const alternatesMarkup = alternatesMarkupOf(pagePath, ctx);
-    const lastmod = lastmodOf(page, publicationsDeCours);
+    const alternatesMarkup = alternatesMarkupOf(pagePath, activeLocales, ctx);
     return activeLocales.map((locale) =>
-      urlEntryOf(page, urlLocalisee(baseUrl, locale, pagePath), alternatesMarkup, lastmod),
+      urlEntryOf(
+        page,
+        urlLocalisee(baseUrl, locale, pagePath),
+        alternatesMarkup,
+        lastmodOf(page, [...publicationsDeCours, ...parutionsEn(locale, dynamicArticles)]),
+      ),
     );
   });
 
@@ -141,7 +164,7 @@ export const buildSitemapXml = (
         activeLocales.includes(article.locale) &&
         /^[a-z0-9]+(?:-[a-z0-9]+){2,100}$/.test(article.slug),
     )
-    .map((article) => dynamicArticleEntryOf(article, baseUrl));
+    .map((article) => dynamicArticleEntryOf(article, ctx));
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
