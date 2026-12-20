@@ -13,27 +13,3 @@ export function montageDeckDeFormation<T>(composant: Type<T>): () => HTMLElement
   });
   return () => page().nativeElement as HTMLElement;
 }
-
-export function decrireDeckDeFormation<T>(composant: Type<T>): () => HTMLElement {
-  const rendu = montageDeckDeFormation(composant);
-
-  it('rend la slide hero', () => {
-    expect(rendu().querySelector('app-slide-hero')).toBeTruthy();
-  });
-
-  return rendu;
-}
-
-export function decrireDesAppelsAuContact(rendu: () => HTMLElement): void {
-  it('mène chaque appel à l action au contact, sans promettre de boîte à outils', () => {
-    const boutons = Array.from(rendu().querySelectorAll('.slide-cta__btn'));
-
-    expect(boutons.length).toBeGreaterThan(0);
-    for (const bouton of boutons) {
-      expect(bouton.getAttribute('href'))
-        .withContext(bouton.textContent ?? '')
-        .toBe('/contact');
-    }
-    expect(rendu().textContent ?? '').not.toMatch(/toolkit|\bkit\b|PDF|télécharg/i);
-  });
-}

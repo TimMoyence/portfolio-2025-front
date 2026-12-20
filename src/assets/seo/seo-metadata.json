@@ -2438,6 +2438,74 @@
       }
     },
     {
+      "id": "formations-prouver-son-code-avec-une-ia",
+      "path": "/formations/prouver-son-code-avec-une-ia",
+      "index": true,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-20",
+      "locales": {
+        "fr": {
+          "title": "Faire prouver son code à une IA : la méthode, sur un bug réel",
+          "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "ogTitle": "Faire prouver son code à une IA : la méthode, sur un bug réel",
+          "ogDescription": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "Faire prouver son code à une IA",
+              "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "fr",
+              "url": "https://asilidesign.fr/fr/formations/prouver-son-code-avec-une-ia",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Décrire un bug par un exemple et son résultat attendu",
+                "Obtenir un test vu en échec avant la correction",
+                "Protéger ce qui marchait déjà",
+                "Distinguer une preuve d’une phrase rassurante"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Make an AI prove its code: the method, on a real bug",
+          "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+          "ogTitle": "Make an AI prove its code: the method, on a real bug",
+          "ogDescription": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "Make an AI prove its code",
+              "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "en",
+              "url": "https://asilidesign.fr/en/formations/prouver-son-code-avec-une-ia",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Describe a bug with an example and its expected result",
+                "Get a test that was seen failing before the fix",
+                "Protect what already worked",
+                "Tell evidence from a reassuring sentence"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "cours-rejoindre",
       "path": "/cours/rejoindre",
       "index": false,

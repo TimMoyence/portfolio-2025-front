@@ -36,6 +36,7 @@ const PAGES_HORS_VITRINE = [
   '/formations/ia-solopreneurs/toolkit/jeton-de-test',
   '/formations/automatiser-avec-ia',
   '/formations/audit-seo-diy',
+  '/formations/prouver-son-code-avec-une-ia',
 ];
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -76,7 +77,8 @@ test.describe('VIT2-05 · hors vitrine non plus, aucune carte ne se soulève au 
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
   for (const { chemin, carte } of [
-    { chemin: '/formations/automatiser-avec-ia', carte: '.slide-grid__card' },
+    { chemin: '/formations', carte: 'app-formations-list .formation' },
+    { chemin: '/formations/ia-solopreneurs', carte: '.slide-grid__card' },
     { chemin: '/formations/ia-solopreneurs/toolkit/jeton-de-test', carte: '.tkp-card--link' },
   ]) {
     test(`VIT2-05 · ${chemin} ${carte} : rien ne monte au survol`, async ({ page }) => {

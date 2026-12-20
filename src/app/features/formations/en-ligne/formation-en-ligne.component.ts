@@ -6,6 +6,7 @@ import {
   type SlugDeFormation,
 } from '../../../core/config/formations-en-ligne';
 import { DateDuSitePipe } from '../../../shared/pipes/date-du-site.pipe';
+import { NoteDuSitePipe } from '../../../shared/pipes/note-du-site.pipe';
 import { PressePapiersService } from '../../../shared/services/presse-papiers.service';
 import { AtelierComponent } from './atelier/atelier.component';
 import { CONTENUS } from './contenus/contenus';
@@ -18,7 +19,7 @@ const LIBELLES_DE_COPIE = {
 @Component({
   selector: 'app-formation-en-ligne',
   standalone: true,
-  imports: [AtelierComponent, DateDuSitePipe, RouterLink],
+  imports: [AtelierComponent, DateDuSitePipe, NoteDuSitePipe, RouterLink],
   providers: [PressePapiersService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './formation-en-ligne.component.html',

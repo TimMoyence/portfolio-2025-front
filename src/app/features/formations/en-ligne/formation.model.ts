@@ -1,3 +1,5 @@
+export type Note = `${number}`;
+
 export interface SourceDatee {
   readonly titre: string;
   readonly lien: string;
@@ -5,17 +7,17 @@ export interface SourceDatee {
   readonly nature: 'publie' | 'consulte';
 }
 
-export interface TableauDePreuves {
+export interface TableauDeMesures {
   readonly legende: string;
   readonly entetes: readonly string[];
-  readonly lignes: readonly (readonly string[])[];
+  readonly lignes: readonly { readonly intitule: string; readonly notes: readonly Note[] }[];
 }
 
 export interface PassageExplique {
   readonly titre: string;
   readonly paragraphes: readonly string[];
   readonly points?: readonly string[];
-  readonly tableau?: TableauDePreuves;
+  readonly tableau?: TableauDeMesures;
 }
 
 export interface CasReel {

@@ -73,6 +73,47 @@
   margin-top: var(--s-3);
 }
 
+.mesures {
+  width: 100%;
+  margin-top: var(--s-3);
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  caption {
+    margin-bottom: 0.5rem;
+    color: var(--text-mute);
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th:first-child {
+    padding-left: 0;
+  }
+
+  th {
+    font-weight: 400;
+  }
+
+  thead th {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .methode {
   @include lecture.piece;
   margin-block: var(--s-3);

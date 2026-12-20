@@ -39,9 +39,15 @@
       @for (paragraphe of contenu.cas.apres; track paragraphe) {
         <p>{{ paragraphe }}</p>
       }
-      <a class="link-arrow" [routerLink]="contenu.cas.lien.adresse">{{
-        contenu.cas.lien.libelle
-      }}</a>
+      @if (contenu.cas.lien; as lien) {
+        @if (lien.adresse.startsWith('/')) {
+          <a class="link-arrow" [routerLink]="lien.adresse">{{ lien.libelle }}</a>
+        } @else {
+          <a class="link-arrow" [href]="lien.adresse" target="_blank" rel="noopener noreferrer">{{
+            lien.libelle
+          }}</a>
+        }
+      }
     </section>
 
     <section class="partie">
@@ -62,6 +68,32 @@
               <li>{{ point }}</li>
             }
           </ul>
+        }
+        @if (passage.tableau; as tableau) {
+          <table class="mesures">
+            <caption>
+              {{
+                tableau.legende
+              }}
+            </caption>
+            <thead>
+              <tr>
+                @for (entete of tableau.entetes; track entete) {
+                  <th scope="col">{{ entete }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (ligne of tableau.lignes; track ligne.intitule) {
+                <tr>
+                  <th scope="row">{{ ligne.intitule }}</th>
+                  @for (note of ligne.notes; track $index) {
+                    <td>{{ note | noteDuSite }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
         }
       }
     </section>

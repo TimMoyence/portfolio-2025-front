@@ -23,6 +23,10 @@
     position: relative;
     text-align: center;
     white-space: nowrap;
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.45;
+    }
     @include survol.en-mouvement {
       transition:
         background 0.3s var(--ease),

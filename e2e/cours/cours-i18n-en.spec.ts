@@ -22,6 +22,7 @@ const ROUTES_EN = [
   '/en/formations/digitale',
   '/en/formations/ia-solopreneurs',
   '/en/formations/ia-solopreneurs/toolkit',
+  '/en/formations/prouver-son-code-avec-une-ia',
   '/en/growth-audit',
   '/en/login',
   '/en/newsletter/confirm',

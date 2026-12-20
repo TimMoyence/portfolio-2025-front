@@ -10,6 +10,8 @@ export interface FormationEnLigne {
 
 export const FORMATIONS_EN_LIGNE: readonly FormationEnLigne[] = [
   { slug: 'automatiser-avec-ia', dureeEnMinutes: 25, relueLe: '2026-12-19' },
+  { slug: 'audit-seo-diy', dureeEnMinutes: 20, relueLe: '2026-12-19' },
+  { slug: 'prouver-son-code-avec-une-ia', dureeEnMinutes: 30, relueLe: '2026-12-19' },
 ];
 
 export function cheminDeLaFormation(slug: SlugDeFormation): string {

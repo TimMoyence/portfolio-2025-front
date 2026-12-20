@@ -39,7 +39,7 @@ test.describe('Slide engine', () => {
 
   test('/formations/audit-seo-diy : CTA vers le contact cliquable', async ({ page }) => {
     await page.goto('/formations/audit-seo-diy');
-    const cta = page.locator('app-slide-cta a.slide-cta__btn').first();
+    const cta = page.getByRole('link', { name: 'Me décrire votre tâche' });
     await cta.scrollIntoViewIfNeeded();
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute('href', '/contact');
