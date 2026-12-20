@@ -1,13 +1,15 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
-import {
-  zAuthResponseDto,
-  zPublishedArticleResponseDto,
-  zToolkitPageResponseDto,
-} from '../../contrat/zod.gen';
+import { zAuthResponseDto, zPublishedArticleResponseDto } from '../../contrat/zod.gen';
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
-import { buildToolkitPageData } from '../../src/testing/factories/lead-magnet.factory';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
-import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
+import {
+  ecranB2,
+  intercepterApi,
+  MOCK_SESSION,
+  ouvrirEcranEtudiantB2,
+  servirJson,
+  servirSansContenu,
+} from '../fixtures';
 import { parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
 import { attendreAngular } from '../vitrine/ouvrir';
 
@@ -17,9 +19,16 @@ const servir = (route: Route, chemin: string): Promise<void> => {
   if (chemin.endsWith('/auth/refresh')) return servirJson(route, zAuthResponseDto, MOCK_SESSION);
   if (chemin.endsWith(`/articles/${ARTICLE.slug}`))
     return servirJson(route, zPublishedArticleResponseDto, ARTICLE);
-  if (chemin.includes('/lead-magnets/toolkit/'))
-    return servirJson(route, zToolkitPageResponseDto, buildToolkitPageData());
   return servirSansContenu(route);
+};
+
+const GRILLE = {
+  title: 'Trois contrôles avant de conclure',
+  items: [
+    { title: 'La source', description: 'Qui a produit le chiffre, et quand ?' },
+    { title: 'L’unité', description: 'Euros, pourcentages ou points ?' },
+    { title: 'La période', description: 'Deux années comparables ?' },
+  ],
 };
 
 const PAGES_HORS_VITRINE = [
@@ -32,10 +41,9 @@ const PAGES_HORS_VITRINE = [
   '/forgot-password',
   '/growth-audit',
   '/profil',
-  '/formations/ia-solopreneurs',
-  '/formations/ia-solopreneurs/toolkit/jeton-de-test',
   '/formations/automatiser-avec-ia',
   '/formations/audit-seo-diy',
+  '/formations/prouver-son-code-avec-une-ia',
 ];
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -60,9 +68,9 @@ test.describe('REC-16 · hors vitrine, le survol attend (hover: hover) et l acce
     });
   }
 
-  test('REC-16 · le bouton Copier de la boîte à outils tient 4,5:1 au survol', async ({ page }) => {
-    await ouvrir(page, '/formations/ia-solopreneurs/toolkit/jeton-de-test');
-    const copier = page.locator('.tkp-copy').first();
+  test('REC-16 · le bouton Copier d une formation tient 4,5:1 au survol', async ({ page }) => {
+    await ouvrir(page, '/formations/automatiser-avec-ia');
+    const copier = page.getByRole('button', { name: 'Copier' }).first();
     await copier.hover();
     await copier.evaluate((bouton) =>
       Promise.all(bouton.getAnimations().map(({ finished }) => finished)),
@@ -75,12 +83,20 @@ test.describe('REC-16 · hors vitrine, le survol attend (hover: hover) et l acce
 test.describe('VIT2-05 · hors vitrine non plus, aucune carte ne se soulève au survol', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
-  for (const { chemin, carte } of [
-    { chemin: '/formations/automatiser-avec-ia', carte: '.slide-grid__card' },
-    { chemin: '/formations/ia-solopreneurs/toolkit/jeton-de-test', carte: '.tkp-card--link' },
+  for (const { lieu, carte, atteindre } of [
+    {
+      lieu: '/formations',
+      carte: 'app-formations-list .formation',
+      atteindre: (page: Page) => ouvrir(page, '/formations'),
+    },
+    {
+      lieu: 'un écran de cours',
+      carte: '.slide-grid__card',
+      atteindre: (page: Page) => ouvrirEcranEtudiantB2(page, [ecranB2(1, 'grid', GRILLE)], 1),
+    },
   ]) {
-    test(`VIT2-05 · ${chemin} ${carte} : rien ne monte au survol`, async ({ page }) => {
-      await ouvrir(page, chemin);
+    test(`VIT2-05 · ${lieu}, ${carte} : rien ne monte au survol`, async ({ page }) => {
+      await atteindre(page);
       const cible = page.locator(carte).first();
       await cible.scrollIntoViewIfNeeded();
       const haut = () =>

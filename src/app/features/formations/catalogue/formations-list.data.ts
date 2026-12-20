@@ -1,4 +1,10 @@
 import { cheminDuCoursEnSeance, dureeDuCoursEnSeance } from '../../../core/config/cours-en-seance';
+import {
+  cheminDeLaFormation,
+  dureeDeLaFormation,
+  type SlugDeFormation,
+} from '../../../core/config/formations-en-ligne';
+import { TITRES } from '../en-ligne/contenus/titres';
 
 interface FormationMeta {
   key: string;
@@ -13,11 +19,12 @@ export interface FormationCard {
   meta: readonly FormationMeta[];
   price: string;
   cta: string;
-  variant: 'default' | 'live' | 'bonus';
+  variant: 'default' | 'live';
   parcours: Parcours;
 }
 
-export type Parcours = 'bts-cg-1' | 'bts-cg-2' | 'bachelor-3' | 'ia-web';
+export type Parcours =
+  'comprendre-decider' | 'construire-prouver' | 'bts-cg-1' | 'bts-cg-2' | 'bachelor-3';
 
 export interface DefinitionDuParcours {
   readonly id: Parcours;
@@ -25,10 +32,17 @@ export interface DefinitionDuParcours {
 }
 
 export const PARCOURS: readonly DefinitionDuParcours[] = [
+  {
+    id: 'comprendre-decider',
+    titre: $localize`:@@formations.parcours.comprendre-decider:Comprendre et décider`,
+  },
+  {
+    id: 'construire-prouver',
+    titre: $localize`:@@formations.parcours.construire-prouver:Construire et prouver`,
+  },
   { id: 'bts-cg-1', titre: $localize`:@@formations.parcours.bts-cg-1:BTS CG 1re année` },
   { id: 'bts-cg-2', titre: $localize`:@@formations.parcours.bts-cg-2:BTS CG 2e année` },
   { id: 'bachelor-3', titre: $localize`:@@formations.parcours.bachelor-3:Bachelor 3` },
-  { id: 'ia-web', titre: $localize`:@@formations.parcours.ia-web:IA & web` },
 ];
 
 const PARCOURS_DU_PREFIXE = new Map<string, Parcours>([
@@ -45,41 +59,20 @@ export function parcoursDuCours(slug: string): Parcours {
   return parcours;
 }
 
-interface FormationGratuite extends Pick<
-  FormationCard,
-  'link' | 'badge' | 'title' | 'description'
-> {
+interface FormationGratuite extends Omit<FormationCard, 'meta' | 'price' | 'cta'> {
   duree: string;
   format: string;
-  avecToolkit: boolean;
-  variant: 'default' | 'live';
-  parcours?: Parcours;
 }
 
-const META_TOOLKIT: FormationMeta = {
-  key: $localize`:@@formations-list.meta.toolkit:Toolkit`,
-  value: $localize`:@@formations-list.meta.toolkit.value:PDF à télécharger`,
-};
-
-function formationGratuite({
-  duree,
-  format,
-  avecToolkit,
-  variant,
-  parcours = 'ia-web',
-  ...carte
-}: FormationGratuite): FormationCard {
+function formationGratuite({ duree, format, ...carte }: FormationGratuite): FormationCard {
   return {
     ...carte,
     meta: [
       { key: $localize`:@@formations-list.meta.duration:Durée`, value: duree },
       { key: $localize`:@@formations-list.meta.format:Format`, value: format },
-      ...(avecToolkit ? [META_TOOLKIT] : []),
     ],
     price: $localize`:@@formations-list.price.free:Gratuit`,
     cta: $localize`:@@formations-list.cta.view:Consulter`,
-    variant,
-    parcours,
   };
 }
 
@@ -98,13 +91,45 @@ function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard 
     duree: dureeDuCoursEnSeance(slug),
     badge: parcours === 'bachelor-3' ? BADGE_BACHELOR : BADGE_BTS,
     format: $localize`:@@formations-list.b2.format:Slides + séance accompagnée`,
-    avecToolkit: false,
     variant: 'live',
     parcours,
   });
 }
 
+type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description' | 'parcours'> & {
+  readonly slug: SlugDeFormation;
+};
+
+function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): FormationCard {
+  return formationGratuite({
+    ...carte,
+    link: cheminDeLaFormation(slug),
+    title: TITRES[slug],
+    duree: dureeDeLaFormation(slug),
+    format: $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`,
+    variant: 'default',
+  });
+}
+
 export const FORMATIONS: readonly FormationCard[] = [
+  formationEnLigne({
+    slug: 'automatiser-avec-ia',
+    badge: $localize`:@@formations-list.automatiser.badge:IA au quotidien`,
+    description: $localize`:@@formations-list.automatiser.description:Une IA trie vos messages en quelques secondes, et se trompe parfois avec aplomb. Écrivez les règles qui lui laissent le travail et vous gardent la décision.`,
+    parcours: 'comprendre-decider',
+  }),
+  formationEnLigne({
+    slug: 'audit-seo-diy',
+    badge: $localize`:@@formations-list.trouve.badge:Référencement (SEO)`,
+    description: $localize`:@@formations-list.trouve.description:Mes propres pages ont été montrées 2\u00a0930 fois sur Google, et choisies 3 fois. Apprenez à lire vos chiffres, puis à écrire un titre qui donne envie de cliquer.`,
+    parcours: 'comprendre-decider',
+  }),
+  formationEnLigne({
+    slug: 'prouver-son-code-avec-une-ia',
+    badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
+    description: $localize`:@@formations-list.prouver.description:Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.`,
+    parcours: 'construire-prouver',
+  }),
   coursEnSeance({
     slug: 'b1-01-proportions-pourcentages',
     title: $localize`:@@formations-list.b1-01.title:B1-01 — Proportions et pourcentages`,
@@ -195,54 +220,4 @@ export const FORMATIONS: readonly FormationCard[] = [
     title: $localize`:@@formations-list.b3-04.title:B3-04 — Publipostage et e-mailing`,
     description: $localize`:@@formations-list.b3-04.description:Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
-  formationGratuite({
-    link: '/formations/ia-solopreneurs',
-    badge: $localize`:@@formations-list.ia-solo.badge:Gratuit · 17 slides`,
-    title: $localize`:@@formations-list.ia-solo.title:L'IA au service des solopreneurs`,
-    description: $localize`:@@formations-list.ia-solo.description:16 outils IA triés, un cas pratique en live : on trie le bullshit du vraiment utile. De quoi repartir avec une boîte à outils claire, pas une liste de hype.`,
-    duree: $localize`:@@formations-list.ia-solo.duration:30 min · 17 slides`,
-    format: $localize`:@@formations-list.ia-solo.format:Slides + quiz`,
-    avecToolkit: true,
-    variant: 'default',
-  }),
-  formationGratuite({
-    link: '/formations/automatiser-avec-ia',
-    badge: $localize`:@@formations-list.auto-ia.badge:Gratuit · 13 slides`,
-    title: $localize`:@@formations-list.auto-ia.title:Automatiser avec l'IA — 5 workflows pour non-tech`,
-    description: $localize`:@@formations-list.auto-ia.description:5 workflows testés sans coder — devis, emails, réseaux, factures, veille — pour récupérer environ 2h par jour. Concrets, reproductibles, applicables tout de suite.`,
-    duree: $localize`:@@formations-list.auto-ia.duration:25 min · 13 slides`,
-    format: $localize`:@@formations-list.auto-ia.format:Slides + sondages`,
-    avecToolkit: false,
-    variant: 'default',
-  }),
-  formationGratuite({
-    link: '/formations/audit-seo-diy',
-    badge: $localize`:@@formations-list.audit-seo.badge:Gratuit · 14 slides`,
-    title: $localize`:@@formations-list.audit-seo.title:Audit SEO DIY — 7 points en 20 minutes`,
-    description: $localize`:@@formations-list.audit-seo.description:7 checks SEO concrets avec 5 outils gratuits, pour savoir si Google trouve votre site — et corriger vous-même ce qui coince.`,
-    duree: $localize`:@@formations-list.audit-seo.duration:20 min · 14 slides`,
-    format: $localize`:@@formations-list.audit-seo.format:Slides + checklist`,
-    avecToolkit: false,
-    variant: 'default',
-  }),
-  {
-    link: '/formations/ia-solopreneurs/toolkit',
-    badge: $localize`:@@formations-list.toolkit.badge:Bonus`,
-    title: $localize`:@@formations-list.toolkit.title:Le toolkit à emporter`,
-    description: $localize`:@@formations-list.toolkit.description:La formation « L'IA au service des solopreneurs » s'accompagne d'un toolkit PDF : modèles de prompts, checklists, workflows prêts à l'emploi. Votre email sert uniquement à vous l'envoyer.`,
-    meta: [
-      {
-        key: $localize`:@@formations-list.toolkit.meta.content:Contenu`,
-        value: $localize`:@@formations-list.toolkit.meta.content.value:PDF + modèles`,
-      },
-      {
-        key: $localize`:@@formations-list.toolkit.meta.access:Accès`,
-        value: $localize`:@@formations-list.toolkit.meta.access.value:Email uniquement`,
-      },
-    ],
-    price: $localize`:@@formations-list.price.offered:Offert`,
-    cta: $localize`:@@formations-list.cta.toolkit:Recevoir le toolkit`,
-    variant: 'bonus',
-    parcours: 'ia-web',
-  },
 ];

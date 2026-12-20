@@ -2070,7 +2070,7 @@ describe('CoursEtudiantComponent', () => {
     expect(lire(fixture, 'etudiant-progression')).toBeNull();
   });
 
-  describe('reprise apres rechargement (§ 9.8)', () => {
+  describe('reprise apres rechargement', () => {
     it('relit l etat du participant et pose verdict et deja repondu sur l ecran de la question', async () => {
       port.lireMonEtat.and.returnValue(
         of(
@@ -2543,7 +2543,7 @@ describe('CoursEtudiantComponent', () => {
     }
   });
 
-  describe('evenements des briques runtime (§ 9.7)', () => {
+  describe('evenements des briques runtime', () => {
     function commencerPar(premier: EcranContent): void {
       sujet = { ...sujet, ecrans: [premier, ...sujet.ecrans.slice(1)] };
       port.lireSujet.and.returnValue(of(sujet));

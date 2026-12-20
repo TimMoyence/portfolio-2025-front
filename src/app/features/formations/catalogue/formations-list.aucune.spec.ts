@@ -38,7 +38,7 @@ describe('CAT-05 · aucune formation ne correspond', () => {
     expect(toutAfficher()).toBeDefined();
   });
 
-  it('CAT-05 · « Tout afficher » vide la recherche, remet « Toutes », rend les quatre sections et le focus au champ', () => {
+  it('CAT-05 · « Tout afficher » vide la recherche, remet « Toutes », rend les cinq sections et le focus au champ', () => {
     cliquerLaPuce(page(), 'Bachelor 3');
     saisir(page(), 'zzz introuvable');
     toutAfficher()?.click();

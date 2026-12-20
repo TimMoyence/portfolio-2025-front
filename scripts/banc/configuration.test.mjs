@@ -64,12 +64,17 @@ test("environnementDeLApi ne transmet plus les cles que le back a retirees, apps
     assert.equal(Object.hasOwn(environnement, cle), false, cle);
 });
 
-test('environnementDeLApi autorise le front du banc et sert son propre prefixe', () => {
+test('environnementDeLApi autorise le front du banc dans ses deux langues et sert son propre prefixe', () => {
   const environnement = environnementDeLApi({ secrets: SECRETS });
 
   assert.equal(
     environnement.CORS_ORIGIN,
-    `http://localhost:${PORTS.front},http://127.0.0.1:${PORTS.front}`,
+    [
+      `http://localhost:${PORTS.front}`,
+      `http://127.0.0.1:${PORTS.front}`,
+      `http://localhost:${PORTS.frontAnglais}`,
+      `http://127.0.0.1:${PORTS.frontAnglais}`,
+    ].join(','),
   );
   assert.equal(environnement.PORT, String(PORTS.api));
   assert.equal(environnement.API_PREFIX, '/api/v1/portfolio25');

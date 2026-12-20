@@ -19,7 +19,7 @@
 
 .slide-chart__eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--accent-dark, var(--teal-dark));
+  color: var(--teal-dark);
   @include figure.police;
   font-size: 0.73rem;
   font-weight: 700;
@@ -58,7 +58,7 @@ h2 {
 }
 
 .slide-chart__defileur {
-  --defileur-fond: var(--slide-deck-bg, var(--cream, #fffaf2));
+  --defileur-fond: var(--cream, #fffaf2);
   container-type: normal;
 }
 
@@ -83,7 +83,7 @@ h2 {
 
 .slide-chart__axis,
 .slide-chart__labels {
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   @include figure.police;
   font-size: 0.72rem;
 }
@@ -291,7 +291,7 @@ h2 {
   left: var(--x);
   width: 0.95rem;
   height: 0.95rem;
-  box-shadow: 0 0 0 2px var(--slide-deck-bg, var(--cream, #fffaf2));
+  box-shadow: 0 0 0 2px var(--cream, #fffaf2);
   transform: var(--place);
 }
 
@@ -380,7 +380,7 @@ h2 {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   font-size: 0.82rem;
 }
 

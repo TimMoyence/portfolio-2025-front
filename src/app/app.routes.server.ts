@@ -37,11 +37,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'cours/presenter/:slug/scene/:sessionId', renderMode: RenderMode.Client },
   { path: 'cours/seance/:sessionId/synthese', renderMode: RenderMode.Client },
 
-  {
-    path: 'formations/ia-solopreneurs/toolkit/:token',
-    renderMode: RenderMode.Server,
-    headers: OUVERTE_PAR_UN_LIEN_A_JETON,
-  },
   { path: 'verify-email', renderMode: RenderMode.Prerender, headers: OUVERTE_PAR_UN_LIEN_A_JETON },
   {
     path: 'newsletter/confirm',

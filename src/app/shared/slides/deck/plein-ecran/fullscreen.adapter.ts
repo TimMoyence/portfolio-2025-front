@@ -4,7 +4,6 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class FullscreenAdapter {
   private readonly platformId = inject(PLATFORM_ID);
-  private swiperLoaded = false;
 
   isBrowser(): boolean {
     return isPlatformBrowser(this.platformId);
@@ -52,16 +51,5 @@ export class FullscreenAdapter {
       return false;
     }
     return Boolean(document.fullscreenElement);
-  }
-
-  async loadSwiperElement(): Promise<void> {
-    if (!this.isBrowser() || this.swiperLoaded) {
-      return;
-    }
-    const mod = await import('swiper/element/bundle');
-    if (typeof mod.register === 'function') {
-      mod.register();
-    }
-    this.swiperLoaded = true;
   }
 }

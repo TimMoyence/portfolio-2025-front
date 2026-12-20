@@ -28,7 +28,6 @@ export function buildVisualSlide(overrides: Partial<EcranContent> = {}): EcranCo
     donnees: donneesDeRecit('B2-01-S01-ACCROCHE', 'hero', {
       title: 'Lire un chiffre',
       subtitle: 'Contrôler avant de décider',
-      bullets: ['B2'],
     }),
     ...overrides,
   };
@@ -46,7 +45,6 @@ export function buildRecitVisuel(
 export function buildVisualImageHeroSlide(id = 'B2-01-S01-ACCROCHE'): EcranContent {
   return buildRecitVisuel(id, 'hero', {
     title: 'Lire un chiffre',
-    bullets: ['B2'],
     bgImage: `https://images.example/${id}.webp`,
     bgImageAlt: 'Tableau de chiffres projeté en classe',
   });

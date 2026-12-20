@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { GRAPHIQUE_MARGE_BRUTE } from '../../src/testing/fixtures/graphique-marge-brute';
-import { ecranB2Graphique, ouvrirEcranEtudiantB2 } from '../fixtures';
+import { ecranB2, ouvrirEcranEtudiantB2 } from '../fixtures';
 
 type Plage = readonly [number, number];
 
@@ -22,12 +22,7 @@ interface Graphique {
   };
 }
 
-const MASQUES = [
-  'app-navbar',
-  'app-cookie-banner',
-  '.slide-deck-progress',
-  '.slide-deck-fullscreen',
-].join(', ');
+const MASQUES = ['app-navbar', 'app-cookie-banner'].join(', ');
 
 const SANS_SURCOUCHES = `${MASQUES} { display: none !important; } app-slide-chart .slide-chart { min-height: 0 !important; }`;
 
@@ -184,7 +179,7 @@ async function graphiquePret(page: Page, rang: number): Promise<Locator> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await ouvrirEcranEtudiantB2(
     page,
-    GRAPHIQUES.map((graphique, position) => ecranB2Graphique(position + 1, graphique.props)),
+    GRAPHIQUES.map((graphique, position) => ecranB2(position + 1, 'chart', graphique.props)),
     rang,
   );
   const graphique = page.locator('app-slide-chart');

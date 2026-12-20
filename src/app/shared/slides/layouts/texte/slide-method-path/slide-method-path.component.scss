@@ -4,7 +4,7 @@
 
 @mixin etape-en-avant {
   border-color: var(--border, rgba(var(--ink-rgb), 0.16));
-  background: var(--card-bg, #fff);
+  background: #fff;
   transform: translateX(0.2rem);
 }
 
@@ -100,7 +100,7 @@
   }
 
   small {
-    color: var(--text-muted, var(--slide-text-muted));
+    color: var(--slide-text-muted);
     font-size: 0.83rem;
     line-height: 1.35;
   }
@@ -113,7 +113,7 @@
   padding: clamp(1.5rem, 4cqi, 3rem);
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
   border-radius: 1rem;
-  background: var(--card-bg, #fff);
+  background: #fff;
   box-shadow: var(--shadow-soft, 0 4px 12px rgba(0, 0, 0, 0.06));
   animation: method-detail-in 320ms ease both;
 }
@@ -152,7 +152,7 @@
 }
 
 :is(.slide-method-path__detail, .slide-method-path__fiche) dt {
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -10,7 +10,7 @@ import { navbarMontee } from '../../../../../testing/page/navbar-montee';
 const compter = (parcours: readonly Parcours[]): number =>
   FORMATIONS.filter((carte) => parcours.includes(carte.parcours)).length;
 
-const DIGITALES = compter(['ia-web']);
+const DIGITALES = compter(['comprendre-decider', 'construire-prouver']);
 const COURS = compter(['bts-cg-1', 'bts-cg-2', 'bachelor-3']);
 
 const echap = (): void => {

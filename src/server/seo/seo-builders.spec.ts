@@ -29,16 +29,12 @@ describe('buildRobotsTxt', () => {
   });
 
   it('ignore les pages dont le path contient un parametre de route', () => {
-    const metadata = pageSeule(
-      'toolkit-private',
-      '/formations/ia-solopreneurs/toolkit/:token',
-      false,
-    );
+    const metadata = pageSeule('cours-presenter', '/cours/presenter/:slug', false);
 
     const robots = buildRobotsTxt(metadata, BASE_URL);
 
-    expect(robots).not.toContain(':token');
-    expect(robots).not.toContain('/formations/ia-solopreneurs/toolkit/');
+    expect(robots).not.toContain(':slug');
+    expect(robots).not.toContain('/cours/presenter/');
   });
 
   it('emet le Sitemap absolu en fin de fichier', () => {
@@ -294,15 +290,15 @@ describe('buildLlmsTxt', () => {
   it('inclut formations comme Services (hub + sous-formations)', () => {
     const txt = llmsDe(
       buildPageSeoFr('formations', '/formations', { title: 'Formations', description: 'Hub' }),
-      buildPageSeoFr('formations-ia-solo', '/formations/ia-solopreneurs', {
-        title: 'IA Solo',
+      buildPageSeoFr('formations-automatiser', '/formations/automatiser-avec-ia', {
+        title: 'Automatiser',
         description: 'Formation IA',
       }),
     );
 
     expect(txt).toContain('## Services');
     expect(txt).toContain('[Formations]');
-    expect(txt).toContain('[IA Solo]');
+    expect(txt).toContain('[Automatiser]');
   });
 
   it('utilise homeTagline en quote si home est indexable', () => {

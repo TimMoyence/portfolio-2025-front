@@ -113,7 +113,7 @@
                   "with": "src/environments/environment.banc.ts"
                 }
               ],
-              "localize": ["fr"],
+              "localize": ["fr", "en"],
               "prerender": false,
               "optimization": false,
               "extractLicenses": false,

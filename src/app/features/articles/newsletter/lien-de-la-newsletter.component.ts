@@ -92,7 +92,7 @@ const LIEN_EXPIRE_OU_FAUX = 404;
       display: grid;
       gap: var(--s-4);
       justify-items: start;
-      padding-block: var(--s-8);
+      padding-block: var(--s-6);
     }
   `,
 })

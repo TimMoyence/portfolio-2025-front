@@ -114,7 +114,7 @@ function comptesDuTri(
       margin: 1rem auto;
       max-width: 72rem;
       font-size: 0.8rem;
-      color: var(--text-muted, #6d665b);
+      color: #6d665b;
     }
     .slide-visual__source a {
       color: inherit;

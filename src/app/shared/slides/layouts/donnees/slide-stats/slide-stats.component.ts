@@ -4,7 +4,6 @@ import { SlideEnTeteComponent } from '../../texte/slide-en-tete/slide-en-tete.co
 interface SlideStat {
   value: string;
   label: string;
-  source?: string;
 }
 
 @Component({

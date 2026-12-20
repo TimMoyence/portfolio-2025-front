@@ -9,8 +9,6 @@ const baseSsr = process.env['SSR_BASE_URL'];
 
 const baseSsrAnglais = process.env['SSR_EN_BASE_URL'];
 
-const PORT_DU_BANC = '4010';
-
 function projetsDemandes(arguments_: readonly string[]): string[] {
   return arguments_.flatMap((argument, rang) => {
     if (argument.startsWith('--project=')) {
@@ -23,7 +21,10 @@ function projetsDemandes(arguments_: readonly string[]): string[] {
 
 const banc = projetsDemandes(process.argv).includes('banc');
 
-const baseBanc = process.env['BANC_URL_FRONT'] ?? `http://localhost:${PORT_DU_BANC}`;
+const basesDuBanc = {
+  fr: process.env['BANC_URL_FRONT'] ?? 'http://localhost:4010',
+  en: process.env['BANC_URL_FRONT_ANGLAIS'] ?? 'http://localhost:4011',
+};
 
 const serveurAngular = {
   command: 'npm run start',
@@ -50,18 +51,16 @@ const serveurSsr = [
   ...serveurDeLocale('dist/portfolio-app/server/en/server.mjs', baseSsrAnglais),
 ];
 
-const serveurDuBanc = [
-  {
-    command: 'node dist/portfolio-app/server/fr/server.mjs',
-    url: `${baseBanc}/fr/cours/rejoindre`,
-    env: {
-      PORT: new URL(baseBanc).port || PORT_DU_BANC,
-      PORTFOLIO_ARTICLE_API_URL: process.env['BANC_URL_API'] ?? '',
-    },
-    reuseExistingServer: !process.env['CI'],
-    timeout: 180_000,
+const serveursDuBanc = Object.entries(basesDuBanc).map(([langue, base]) => ({
+  command: `node dist/portfolio-app/server/${langue}/server.mjs`,
+  url: `${base}/${langue}/cours/rejoindre`,
+  env: {
+    PORT: new URL(base).port,
+    PORTFOLIO_ARTICLE_API_URL: process.env['BANC_URL_API'] ?? '',
   },
-];
+  reuseExistingServer: !process.env['CI'],
+  timeout: 180_000,
+}));
 
 export default defineConfig({
   testDir: './e2e',
@@ -92,8 +91,8 @@ export default defineConfig({
       fullyParallel: false,
       timeout: 120_000,
       expect: { timeout: 20_000 },
-      use: { ...devices['Desktop Chrome'], baseURL: baseBanc, trace: 'retain-on-failure' },
+      use: { ...devices['Desktop Chrome'], baseURL: basesDuBanc.fr, trace: 'retain-on-failure' },
     },
   ],
-  webServer: banc ? serveurDuBanc : [serveurAngular, ...serveurSsr],
+  webServer: banc ? serveursDuBanc : [serveurAngular, ...serveurSsr],
 });

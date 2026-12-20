@@ -14,7 +14,7 @@ import { lecteurDePublicationsDeCours } from './server/api/cours-publication';
 import { loadCsrShell } from './server/rendu/csr-shell';
 import { lecteurDeMetadonneesSeo } from './server/seo/metadonnees-seo';
 import { entetesDeLaRoute, isClientOnlyRoute } from './server/rendu/routes/routes-client';
-import { registerPermanentRedirects } from './server/rendu/redirects';
+import { redirigerLesPagesRetirees } from './server/rendu/redirects';
 import { CHEMIN_DE_LA_CLE_INDEXNOW, servirLaCleIndexNow } from './server/seo/indexnow/cle-indexnow';
 import { lecteurDArticlesDuSitemap } from './server/seo/sitemap/article-sitemap';
 import { buildLlmsFullTxt, buildLlmsTxt, buildRobotsTxt } from './server/seo/seo-builders';
@@ -81,6 +81,12 @@ app.use((req, res, next) => {
     res.status(400).type('text/plain').send('Bad Request');
     return;
   }
+  next();
+});
+
+app.use(redirigerLesPagesRetirees);
+
+app.use((req, res, next) => {
   const canonique = cheminCanonique(req.path);
   if (canonique !== req.path) {
     const query = req.originalUrl.includes('?')
@@ -188,8 +194,6 @@ for (const locale of LOCALES_DU_SITE) {
 }
 
 app.use('/assets', servirLeDossier('fr/assets'));
-
-registerPermanentRedirects(app);
 
 app.use(servirLeDossier('.'));
 

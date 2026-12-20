@@ -30,7 +30,7 @@ h2 {
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
   border-left: 0.3rem solid #277c70;
   border-radius: 0.5rem;
-  background-color: color-mix(in srgb, #277c70 6%, var(--slide-deck-bg, #fffaf2));
+  background-color: color-mix(in srgb, #277c70 6%, #fffaf2);
   color: var(--ink, #0c0902);
   font-size: clamp(0.78rem, 1.1cqi, 0.95rem);
   line-height: 1.5;

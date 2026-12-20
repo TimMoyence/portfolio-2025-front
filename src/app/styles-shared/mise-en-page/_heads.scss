@@ -35,11 +35,3 @@ $chasse-du-zero-instrument-serif: 0.46em;
     margin-top: 16px;
   }
 }
-
-@mixin split-head($margin-bottom: var(--s-5)) {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: var(--s-5);
-  align-items: end;
-  margin-bottom: $margin-bottom;
-}

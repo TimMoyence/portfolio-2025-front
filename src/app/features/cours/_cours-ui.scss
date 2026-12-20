@@ -466,11 +466,6 @@
   background: var(--cream);
 }
 
-.presentateur-stage app-slide-deck {
-  display: block;
-  min-width: 0;
-}
-
 .presentateur-sidebar {
   display: grid;
   gap: var(--s-3);
@@ -1051,10 +1046,6 @@
   padding: clamp(16px, 2.5vw, 32px);
 }
 
-.presentateur-stage__body app-slide-deck {
-  display: block;
-}
-
 .control-btn--accent {
   border-color: rgba(var(--teal-rgb), 0.5) !important;
   background: rgba(var(--teal-rgb), 0.13) !important;
@@ -1139,11 +1130,9 @@
 .presentateur-stage__body {
   min-block-size: 0;
   padding: clamp(12px, 1.5vw, 20px);
-  --slide-min-height: 100%;
 }
 
-.presentateur-stage__body app-cours-presentation,
-.presentateur-stage__body app-slide {
+.presentateur-stage__body app-cours-presentation {
   display: block;
   inline-size: 100%;
   block-size: 100%;

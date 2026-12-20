@@ -917,7 +917,7 @@ describe('FormationsHttpAdapter', () => {
     req.flush(null);
   });
 
-  describe('routes du contrat V3 (§ 9.5 et § 9.8)', () => {
+  describe('routes du contrat V3', () => {
     const PARCOURS = 'b2-01-a6-coffre';
     const SONDAGE = 'b2-01-jalon-1';
     const DEFI = 'b2-01-a5-defi';
@@ -1217,7 +1217,7 @@ describe('FormationsHttpAdapter', () => {
       });
     });
 
-    describe('routes du § 9.5 que le back ne sert pas encore (rappels espacés)', () => {
+    describe('routes que le back ne sert pas encore (rappels espacés)', () => {
       it('demande les rappels au chemin du contrat, avec le jeton du participant', () => {
         const questions = [buildSpacedQuestionPublique()];
         const recus: unknown[] = [];

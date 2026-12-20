@@ -10,7 +10,6 @@ test('L1 · l adresse publique du B2 renvoie au poste étudiant sans monter de d
 
   await expect(page).toHaveURL(RATTACHEMENT_AU_B2);
   await expect(page.locator('app-cours-etudiant')).toBeVisible();
-  await expect(page.locator('app-slide-deck')).toHaveCount(0);
   await expect(page.locator('section.slide')).toHaveCount(0);
 });
 

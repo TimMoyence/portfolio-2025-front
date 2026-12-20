@@ -42,7 +42,7 @@ describe('FormationsListComponent', () => {
     expect(liensAffiches(fixture.nativeElement as HTMLElement)).toEqual(
       jasmine.arrayWithExactContents(FORMATIONS.map(({ link }) => link)),
     );
-    expect(FORMATIONS.length - enSeance.length).toBe(4);
+    expect(FORMATIONS.length - enSeance.length).toBe(3);
     expect(enSeance.length).toBe(COURS_EN_SEANCE.length);
   });
 
@@ -123,27 +123,6 @@ describe('FormationsListComponent', () => {
       const link = links.find((a) => a.getAttribute('href')?.includes(formation.link));
       expect(link).withContext(`Un lien vers ${formation.link} devrait exister`).toBeTruthy();
     }
-  });
-
-  it('devrait inclure la carte bonus toolkit vers la capture email', () => {
-    const bonus = FORMATIONS.find((f) => f.variant === 'bonus');
-    expect(bonus).toBeDefined();
-    expect(bonus?.link).toBe('/formations/ia-solopreneurs/toolkit');
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    const bonusCard = compiled.querySelector('.formation.formation--bonus');
-    expect(bonusCard).not.toBeNull();
-  });
-
-  it('n annonce de toolkit que pour la formation qui en sert un, et ne le promet pas aux autres', () => {
-    const avecToolkit = FORMATIONS.filter((carte) =>
-      carte.meta.some((meta) => meta.key === 'Toolkit'),
-    ).map((carte) => carte.link);
-    const bonus = FORMATIONS.find((carte) => carte.variant === 'bonus');
-
-    expect(avecToolkit).toEqual(['/formations/ia-solopreneurs']);
-    expect(bonus?.description).not.toMatch(/chaque formation/i);
-    expect(bonus?.description).toContain('solopreneurs');
   });
 
   it('présente en séance exactement les cours du BTS et du Bachelor servis par l API', () => {

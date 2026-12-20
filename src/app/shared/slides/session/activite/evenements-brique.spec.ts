@@ -20,7 +20,7 @@ function refuserChacun(nom: string, fautifs: readonly Readonly<Record<string, un
   }
 }
 
-describe('evenementsDe : traduction des evenements de brique vers le contrat hote (§ 9.7)', () => {
+describe('evenementsDe : traduction des evenements de brique vers le contrat hote', () => {
   it('traduit chaque evenement declare en au moins un evenement de seance', () => {
     for (const nom of EVENEMENTS_DES_BRIQUES) {
       expect(traduire(nom).length).withContext(nom).toBeGreaterThan(0);

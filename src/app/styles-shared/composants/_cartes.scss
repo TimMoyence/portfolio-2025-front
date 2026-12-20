@@ -46,13 +46,3 @@
   -webkit-backdrop-filter: blur(18px);
   border-radius: var(--r-lg);
 }
-
-@mixin pastille($taille, $fond) {
-  width: $taille;
-  height: $taille;
-  flex: none;
-  border-radius: 50%;
-  background: $fond;
-  display: grid;
-  place-items: center;
-}

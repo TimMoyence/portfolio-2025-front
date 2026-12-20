@@ -3,7 +3,7 @@ import { SlideEnTeteComponent } from '../../texte/slide-en-tete/slide-en-tete.co
 
 const COLONNES_AVANT_RESSERREMENT = 3;
 
-type ComparisonTone = 'danger' | 'success' | 'info' | 'warning';
+type ComparisonTone = 'success' | 'info' | 'warning';
 
 export interface ComparisonColumn {
   label: string;

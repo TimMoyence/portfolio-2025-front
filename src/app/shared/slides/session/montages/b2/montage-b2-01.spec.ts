@@ -50,7 +50,7 @@ decrireLeMontageDeLInstantane('B2-01', INSTANTANE_B2_01, {
   },
 });
 
-describe('les factories du front couvrent chaque type d écran du contrat § 9.4', () => {
+describe('les factories du front couvrent chaque type d écran du contrat', () => {
   beforeEach(() => setupTestBed({ imports: [SlideActivityComponent] }));
 
   it('produit les 17 types, dont ceux absents de l instantané réel', () => {

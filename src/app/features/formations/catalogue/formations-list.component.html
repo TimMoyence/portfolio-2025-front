@@ -14,7 +14,6 @@
       class="catalogue-tete__champ"
       type="search"
       autocomplete="off"
-      [value]="recherche()"
       (input)="chercher($event)"
     />
     @if (avecPuces()) {
@@ -65,11 +64,7 @@
       </h2>
       <div class="formation-grid">
         @for (formation of section.cartes; track formation.link) {
-          <article
-            class="formation"
-            [class.formation--bonus]="formation.variant === 'bonus'"
-            [class.formation--live]="formation.variant === 'live'"
-          >
+          <article class="formation" [class.formation--live]="formation.variant === 'live'">
             <span class="badge">{{ formation.badge }}</span>
             <h3>{{ formation.title }}</h3>
             <p>{{ formation.description }}</p>

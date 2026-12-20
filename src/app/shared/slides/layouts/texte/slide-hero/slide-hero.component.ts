@@ -12,11 +12,7 @@ import { ImagePrioritaireDirective } from '../../image-prioritaire.directive';
 export class SlideHeroComponent {
   readonly title = input.required<string>();
   readonly subtitle = input<string>('');
-  readonly bullets = input<string[]>([]);
   readonly bgImage = input<string | null>(null);
   readonly bgImageAlt = input<string>('');
-  readonly accent = input<string>('default');
-  readonly ctaLabel = input<string>('');
-  readonly ctaHref = input<string>('');
   readonly priority = input(false);
 }

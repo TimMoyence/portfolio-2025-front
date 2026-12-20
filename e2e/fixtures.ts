@@ -77,7 +77,7 @@ function identifiantB2(rang: number): string {
   return `B2-01-S${String(rang).padStart(2, '0')}`;
 }
 
-function ecranB2(
+export function ecranB2(
   rang: number,
   renderer: string,
   props: Readonly<Record<string, unknown>>,
@@ -97,13 +97,6 @@ function ecranB2(
       },
     },
   };
-}
-
-export function ecranB2Graphique(
-  rang: number,
-  props: Readonly<Record<string, unknown>>,
-): EcranCatalogue {
-  return ecranB2(rang, 'chart', props);
 }
 
 const SEANCE_B2 = {

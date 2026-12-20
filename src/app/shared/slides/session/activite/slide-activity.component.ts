@@ -179,13 +179,13 @@ interface MontageActif extends MontageIdentifie {
     .slide-activity__consigne,
     .slide-activity__mention {
       margin: 0;
-      color: var(--text-muted, #6d665b);
+      color: #6d665b;
     }
 
     .slide-activity__message {
       max-width: 60ch;
       margin: 2rem auto;
-      color: var(--text-muted, #6d665b);
+      color: #6d665b;
       text-align: center;
     }
 

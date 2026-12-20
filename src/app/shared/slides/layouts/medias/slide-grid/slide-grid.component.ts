@@ -14,7 +14,6 @@ import { SlideEnTeteComponent } from '../../texte/slide-en-tete/slide-en-tete.co
 export interface SlideGridItem {
   title: string;
   description: string;
-  icon?: string;
   href?: string;
   external?: boolean;
   back?: string;

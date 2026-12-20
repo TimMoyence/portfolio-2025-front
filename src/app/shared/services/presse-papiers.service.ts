@@ -17,7 +17,7 @@ export class PressePapiersService {
   readonly texteCopie = signal<string | null>(null);
   readonly texteEnEchec = signal<string | null>(null);
 
-  readonly libelleDEchec = $localize`:@@formations.toolkitPrivate.copyError:Échec — copiez à la main`;
+  readonly libelleDEchec = $localize`:@@pressePapiers.echec:Échec — copiez à la main`;
 
   libelle(texte: string, { repos, copie }: LibellesDeCopie): string {
     if (this.texteEnEchec() === texte) return this.libelleDEchec;

@@ -27,14 +27,14 @@ const REFUSES = {
   'un import() du dossier features lui-même':
     "export const charger = () => import('../../features');",
   'un import() littéral de shared':
-    "export const charger = () => import('../../shared/slides/deck/slide-deck.service');",
+    "export const charger = () => import('../../shared/slides/deck/slide.component');",
   'un import() par gabarit': 'export const charger = () => import(`../../shared/slides/x`);',
   'un import() par concaténation':
     "export const charger = () => import('../../shared' + '/slides/x');",
   'un import() par variable':
     "const chemin = '../ports/x';\nexport const charger = () => import(chemin);",
   'un type importé de shared':
-    "export type Deck = import('../../shared/slides/deck/slide-deck.service').SlideDeckService;",
+    "export type Slide = import('../../shared/slides/deck/slide.component').SlideComponent;",
 };
 
 for (const [cas, code] of Object.entries(REFUSES)) {

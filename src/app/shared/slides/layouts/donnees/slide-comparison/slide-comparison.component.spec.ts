@@ -11,7 +11,7 @@ class HostComponent {
   readonly columns: ComparisonColumn[] = [
     {
       label: 'Avant',
-      tone: 'danger',
+      tone: 'warning',
       items: ['10h facturation', '4h emails', '6h support'],
     },
     {

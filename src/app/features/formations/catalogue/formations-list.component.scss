@@ -121,10 +121,6 @@
   overflow: hidden;
   @include cartes.carte-survolee;
 
-  &--bonus {
-    border-style: dashed;
-  }
-
   &--live {
     border-color: rgba(var(--teal-rgb), 0.42);
     background:

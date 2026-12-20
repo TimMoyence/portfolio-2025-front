@@ -247,91 +247,6 @@ export type AuditSummaryResponseDto = {
   };
 };
 
-export type FormationDeLaBoite = 'ia-solopreneurs';
-
-export type RequestToolkitRequestDto = {
-  /**
-   * Champ piège anti-robot, doit rester vide
-   */
-  website?: string;
-  /**
-   * Durée de saisie en ms, mesurée par le poste sur une horloge monotone
-   */
-  formFillDurationMs?: number;
-  firstName: string;
-  email: string;
-  formationSlug: FormationDeLaBoite;
-  termsVersion: string;
-  termsLocale: Locale;
-  termsAcceptedAt: string;
-};
-
-export type LeadMagnetResponseDto = {
-  message: string;
-  /**
-   * Token d'acces a la page personnalisee du guide
-   */
-  accessToken?: string;
-};
-
-export type ToolkitRecapDto = {
-  firstName: string;
-};
-
-export type CheatsheetEntryDto = {
-  tool: string;
-  category: string;
-  price: string;
-  url: string;
-  tip: string;
-  decision: string;
-};
-
-export type NiveauIa = 'debutant' | 'intermediaire' | 'avance';
-
-export type PromptEntryDto = {
-  category: string;
-  title: string;
-  level: NiveauIa;
-  prompt: string;
-  tool: string;
-  description: string;
-  example: string;
-  tip: string;
-};
-
-export type WorkflowStepDto = {
-  step: number;
-  action: string;
-  tool: string;
-  detail: string;
-};
-
-export type WorkflowEntryDto = {
-  title: string;
-  description: string;
-  setupTime: string;
-  monthlyCost: number;
-  steps: Array<WorkflowStepDto>;
-  tools: Array<string>;
-};
-
-export type TemplateEntryDto = {
-  name: string;
-  platform: string;
-  url: string;
-  description: string;
-  minBudget: number;
-};
-
-export type ToolkitPageResponseDto = {
-  recap: ToolkitRecapDto;
-  cheatsheet: Array<CheatsheetEntryDto>;
-  prompts: Array<PromptEntryDto>;
-  workflows: Array<WorkflowEntryDto>;
-  templates: Array<TemplateEntryDto>;
-};
-
 export type SubscribeNewsletterRequestDto = {
   /**
    * Champ piège anti-robot, doit rester vide
@@ -360,35 +275,6 @@ export type ConfirmationNewsletterResponseDto = {
 
 export type DesabonnementNewsletterResponseDto = {
   status: 'unsubscribed';
-};
-
-export type PollInteractionDto = {
-  type: 'poll';
-  question: string;
-  options: Array<string>;
-  multiSelect?: boolean;
-};
-
-export type ReflectionInteractionDto = {
-  type: 'reflection';
-  question: string;
-  placeholder: string;
-  rows?: number;
-};
-
-export type SlideInteractionsDto = {
-  present?: Array<PollInteractionDto>;
-  scroll?: Array<ReflectionInteractionDto>;
-};
-
-export type PresentationInteractionsResponseDto = {
-  slug: string;
-  /**
-   * Map slideId → SlideInteractions (present + scroll)
-   */
-  interactions: {
-    [key: string]: SlideInteractionsDto;
-  };
 };
 
 export type StatutDArticle = 'published' | 'withdrawn';
@@ -586,6 +472,95 @@ export type PublishedArticleResponseDto = {
 export type ArticleListResponseDto = {
   items: Array<PublishedArticleResponseDto>;
   next_cursor: string | null;
+};
+
+export type CritereReussiDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'reussi';
+  /**
+   * Passage de la réponse, tel qu’il a été écrit
+   */
+  citation: string;
+};
+
+export type CritereARevoirDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'a_revoir';
+  /**
+   * Ce qui manque, dans la langue de la page
+   */
+  conseil: string;
+};
+
+export type CritereAVerifierDto = {
+  /**
+   * Identifiant, le même dans les deux langues
+   */
+  id: string;
+  /**
+   * Intitulé dans la langue de la page
+   */
+  intitule: string;
+  etat: 'a_verifier';
+};
+
+export type CorrectionRendueDto = {
+  statut: 'corrigee';
+  criteres: Array<CritereReussiDto | CritereARevoirDto | CritereAVerifierDto>;
+  /**
+   * Phrases adressées au correcteur, non lues par l’IA
+   */
+  passagesEcartes: Array<string>;
+};
+
+export type CorrectionIndisponibleDto = {
+  statut: 'indisponible';
+};
+
+export type EpreuveResponseDto = {
+  /**
+   * Jeton signé, valable dix minutes et une seule fois, à renvoyer tel quel
+   */
+  jeton: string;
+  /**
+   * Nombre de bits à zéro attendus en tête de SHA-256(« jeton:solution »)
+   */
+  difficulte: number;
+};
+
+export type CorrigerUnAtelierRequestDto = {
+  /**
+   * Champ piège anti-robot, doit rester vide
+   */
+  website?: string;
+  /**
+   * Durée de saisie en ms, mesurée par le poste sur une horloge monotone
+   */
+  formFillDurationMs?: number;
+  langue: Locale;
+  reponse: string;
+  /**
+   * Jeton de l’épreuve de calcul, renvoyé tel quel
+   */
+  epreuve?: string;
+  /**
+   * Entier n tel que SHA-256(« epreuve:n ») commence par assez de bits à zéro
+   */
+  solution?: number;
 };
 
 export type PieceJointePubliqueResponseDto = {
@@ -3955,58 +3930,6 @@ export type AuditsControllerStreamResponses = {
 export type AuditsControllerStreamResponse =
   AuditsControllerStreamResponses[keyof AuditsControllerStreamResponses];
 
-export type LeadMagnetsControllerCreateData = {
-  body: RequestToolkitRequestDto;
-  path?: never;
-  query?: never;
-  url: '/api/v1/portfolio25/lead-magnets/formations-toolkit';
-};
-
-export type LeadMagnetsControllerCreateErrors = {
-  /**
-   * Validation echouee
-   */
-  400: unknown;
-  /**
-   * Trop de requetes
-   */
-  429: unknown;
-};
-
-export type LeadMagnetsControllerCreateResponses = {
-  201: LeadMagnetResponseDto;
-};
-
-export type LeadMagnetsControllerCreateResponse =
-  LeadMagnetsControllerCreateResponses[keyof LeadMagnetsControllerCreateResponses];
-
-export type LeadMagnetsControllerGetByTokenData = {
-  body?: never;
-  path: {
-    token: string;
-  };
-  query?: never;
-  url: '/api/v1/portfolio25/lead-magnets/toolkit/{token}';
-};
-
-export type LeadMagnetsControllerGetByTokenErrors = {
-  /**
-   * Lien invalide ou expiré.
-   */
-  404: unknown;
-  /**
-   * Trop de requetes
-   */
-  429: unknown;
-};
-
-export type LeadMagnetsControllerGetByTokenResponses = {
-  200: ToolkitPageResponseDto;
-};
-
-export type LeadMagnetsControllerGetByTokenResponse =
-  LeadMagnetsControllerGetByTokenResponses[keyof LeadMagnetsControllerGetByTokenResponses];
-
 export type NewsletterControllerSubscribeData = {
   body: SubscribeNewsletterRequestDto;
   path?: never;
@@ -4085,33 +4008,6 @@ export type NewsletterControllerUnsubscribeResponses = {
 
 export type NewsletterControllerUnsubscribeResponse =
   NewsletterControllerUnsubscribeResponses[keyof NewsletterControllerUnsubscribeResponses];
-
-export type PresentationsControllerGetInteractionsData = {
-  body?: never;
-  path: {
-    slug: string;
-  };
-  query?: never;
-  url: '/api/v1/portfolio25/presentations/{slug}/interactions';
-};
-
-export type PresentationsControllerGetInteractionsErrors = {
-  /**
-   * Présentation introuvable
-   */
-  404: unknown;
-  /**
-   * Trop de requetes
-   */
-  429: unknown;
-};
-
-export type PresentationsControllerGetInteractionsResponses = {
-  200: PresentationInteractionsResponseDto;
-};
-
-export type PresentationsControllerGetInteractionsResponse =
-  PresentationsControllerGetInteractionsResponses[keyof PresentationsControllerGetInteractionsResponses];
 
 export type ArticleModerationControllerListData = {
   body?: never;
@@ -4478,6 +4374,70 @@ export type ArticlesControllerGetBySlug1Responses = {
 
 export type ArticlesControllerGetBySlug1Response =
   ArticlesControllerGetBySlug1Responses[keyof ArticlesControllerGetBySlug1Responses];
+
+export type AteliersControllerDemanderUneEpreuveData = {
+  body?: never;
+  path: {
+    atelier: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/{atelier}/epreuve';
+};
+
+export type AteliersControllerDemanderUneEpreuveErrors = {
+  /**
+   * Atelier inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type AteliersControllerDemanderUneEpreuveResponses = {
+  200: EpreuveResponseDto;
+};
+
+export type AteliersControllerDemanderUneEpreuveResponse =
+  AteliersControllerDemanderUneEpreuveResponses[keyof AteliersControllerDemanderUneEpreuveResponses];
+
+export type AteliersControllerCorrigerUneReponseData = {
+  body: CorrigerUnAtelierRequestDto;
+  path: {
+    atelier: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/{atelier}/corrections';
+};
+
+export type AteliersControllerCorrigerUneReponseErrors = {
+  /**
+   * Épreuve de calcul absente, fausse, expirée, déjà utilisée ou d’un autre atelier
+   */
+  403: unknown;
+  /**
+   * Atelier inconnu
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type AteliersControllerCorrigerUneReponseResponses = {
+  200:
+    | ({
+        statut: 'corrigee';
+      } & CorrectionRendueDto)
+    | ({
+        statut: 'indisponible';
+      } & CorrectionIndisponibleDto);
+};
+
+export type AteliersControllerCorrigerUneReponseResponse =
+  AteliersControllerCorrigerUneReponseResponses[keyof AteliersControllerCorrigerUneReponseResponses];
 
 export type FormationsCatalogControllerGetData = {
   body?: never;

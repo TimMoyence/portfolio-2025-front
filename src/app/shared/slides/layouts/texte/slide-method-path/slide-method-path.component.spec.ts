@@ -29,11 +29,10 @@ const ETAPES: readonly SlideMethodStep[] = [
 
 const DELAI_AUTOPLAY_MS = 2600;
 
-function monter(autoplay = true): ComponentFixture<SlideMethodPathComponent> {
+function monter(): ComponentFixture<SlideMethodPathComponent> {
   const fixture = TestBed.createComponent(SlideMethodPathComponent);
   fixture.componentRef.setInput('title', 'Méthode de lecture');
   fixture.componentRef.setInput('steps', ETAPES);
-  fixture.componentRef.setInput('autoplay', autoplay);
   fixture.detectChanges();
   return fixture;
 }
@@ -51,7 +50,7 @@ function simulerPreferenceDeMouvement(reduit: boolean): void {
 
 describe('SlideMethodPathComponent', () => {
   it('affiche la première étape, sa preuve et son résultat', () => {
-    const fixture = monter(false);
+    const fixture = monter();
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('h2')?.textContent).toContain('Méthode de lecture');
@@ -63,7 +62,7 @@ describe('SlideMethodPathComponent', () => {
   });
 
   it('prépare pour le papier chaque étape avec sa preuve et son résultat', () => {
-    const fixture = monter(false);
+    const fixture = monter();
 
     const fiches = [
       ...(fixture.nativeElement as HTMLElement).querySelectorAll('.slide-method-path__fiche'),
@@ -78,7 +77,7 @@ describe('SlideMethodPathComponent', () => {
   });
 
   it('montre l étape choisie au clic', () => {
-    const fixture = monter(false);
+    const fixture = monter();
 
     (fixture.nativeElement as HTMLElement)
       .querySelectorAll<HTMLButtonElement>('.slide-method-path__step')[2]

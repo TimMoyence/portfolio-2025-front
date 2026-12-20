@@ -153,7 +153,6 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       padding: clamp(1rem, 3vw, 2.5rem);
       background: var(--cream, #fffaf2);
       overflow: hidden;
-      --slide-min-height: 100%;
     }
 
     .scene-canvas app-cours-presentation {

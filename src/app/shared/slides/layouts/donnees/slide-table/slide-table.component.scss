@@ -24,7 +24,7 @@
 .slide-table__note {
   max-width: 66ch;
   margin: -1.35rem auto 1.5rem;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   line-height: 1.5;
   text-align: center;
 }
@@ -38,7 +38,7 @@
 .slide-table__scroll {
   width: 100%;
   border-radius: 1rem;
-  background: var(--card-bg, var(--slide-card-soft));
+  background: var(--slide-card-soft);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 
   table {

@@ -133,8 +133,8 @@ const SPACED = {
   options: OPTIONS,
 } satisfies SpacedQuestionPublique;
 
-describe('Contrats figés du cours B2-01 côté front (§ 9, lot 0)', () => {
-  describe('§ 9.3 — types miroirs', () => {
+describe('Contrats figés du cours B2-01 côté front', () => {
+  describe('types miroirs', () => {
     it('titre un écran sans l’exiger d’un serveur v2', () => {
       const titre = {
         id: 'B2-01-A4-02-FEUILLE-CANAUX',
@@ -289,7 +289,7 @@ describe('Contrats figés du cours B2-01 côté front (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.4 — données publiques par brique', () => {
+  describe('données publiques par brique', () => {
     it('sert chaque brique sans solution, fragment ni stratégie révélée', () => {
       const colonne = COLONNE_COEFFICIENT_TOILE satisfies TableColonneServie;
       const tableau = {
@@ -434,7 +434,7 @@ describe('Contrats figés du cours B2-01 côté front (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.7 — contrat de l’hôte', () => {
+  describe('contrat de l’hôte', () => {
     it('traduit chaque événement de brique et chaque retour du serveur', () => {
       const etat: EtatPulse = 'clair';
       const evenements = [
@@ -528,7 +528,7 @@ describe('Contrats figés du cours B2-01 côté front (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.8 — port front', () => {
+  describe('port front', () => {
     it('décrit les commandes, verdicts et synthèses échangés avec le serveur', () => {
       const commande = {
         pilotage: { screenId: 'B2-01-A3-06-INDICE-ET-TAUX-MOYEN', etayage: 1 },

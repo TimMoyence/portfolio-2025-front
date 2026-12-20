@@ -15,9 +15,9 @@ const B1_03 = '/formations/b1-03-tcd-serie-une-variable';
 const B2_01 = '/formations/b2-01-traitement-information-chiffree';
 const B2_05 = '/formations/b2-05-mathematiques-financieres';
 const B3_02 = '/formations/b3-02-formules-et-ia-analyste';
-const IA_SOLO = '/formations/ia-solopreneurs';
-const AUTO_IA = '/formations/automatiser-avec-ia';
-const TOOLKIT = '/formations/ia-solopreneurs/toolkit';
+const AUTOMATISER = '/formations/automatiser-avec-ia';
+const AUDIT = '/formations/audit-seo-diy';
+const PROUVER = '/formations/prouver-son-code-avec-une-ia';
 
 describe('CAT-03 · recherche dans le catalogue', () => {
   const page = montagePage(FormationsListComponent);
@@ -49,8 +49,8 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(droite).toEqual([B2_01]);
-    expect(typographique).toEqual([B3_02, IA_SOLO, AUTO_IA, TOOLKIT]);
-    expect(liensAffiches(racine())).toEqual([B3_02, IA_SOLO, AUTO_IA, TOOLKIT]);
+    expect(typographique).toEqual([PROUVER, B3_02]);
+    expect(liensAffiches(racine())).toEqual([PROUVER, B3_02]);
   });
 
   it('CAT-03 · réduit les espaces internes de la saisie à un seul', () => {
@@ -60,14 +60,14 @@ describe('CAT-03 · recherche dans le catalogue', () => {
   });
 
   it('CAT-03 · cherche aussi dans les valeurs meta et le prix, jamais dans les clés meta', () => {
-    saisir(page(), 'pdf à télécharger');
+    saisir(page(), 'à lire + atelier corrigé');
     const valeurMeta = liensAffiches(racine());
-    saisir(page(), 'offert');
+    saisir(page(), 'gratuit');
     const prix = liensAffiches(racine());
     saisir(page(), 'durée');
 
-    expect(valeurMeta).toEqual([IA_SOLO]);
-    expect(prix).toEqual([TOOLKIT]);
+    expect(valeurMeta).toEqual([AUTOMATISER, AUDIT, PROUVER]);
+    expect(prix.length).toBe(FORMATIONS.length);
     expect(liensAffiches(racine())).toEqual([]);
   });
 
@@ -82,15 +82,16 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
-      ['Toutes', 4],
+      ['Toutes', 2],
+      ['Comprendre et décider', 0],
+      ['Construire et prouver', 1],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
       ['Bachelor 3', 1],
-      ['IA & web', 3],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
+      ['Construire et prouver', 1],
       ['Bachelor 3', 1],
-      ['IA & web', 3],
     ]);
   });
 

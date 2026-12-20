@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { readInputValue } from '../../../shared/utils/dom-event.utils';
+import { reprendreLaSaisieDejaPresente } from '../../../shared/utils/saisie/reprise-de-la-saisie';
 import {
   type FamilleDeFormation,
   LIENS_DE_LA_FAMILLE,
@@ -34,11 +35,11 @@ const TETES: Readonly<
 > = {
   toutes: {
     titre: $localize`:@@formations.titre:Formations`,
-    phrase: $localize`:@@formations.phrase:Les cours interactifs du BTS CG et du Bachelor, à suivre en séance, et des formations IA et web gratuites.`,
+    phrase: $localize`:@@formations.phrase:Des formations gratuites, parties de cas réels, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.`,
   },
   digitale: {
     titre: $localize`:@@formations.digitale.titre:Formation digitale`,
-    phrase: $localize`:@@formations.digitale.phrase:Des formations IA et web gratuites, pour les pros qui veulent gagner du temps et être trouvés.`,
+    phrase: $localize`:@@formations.digitale.phrase:Des formations gratuites sur des cas réels : comprendre l’IA et décider, construire du logiciel et prouver qu’il marche.`,
   },
   cours: {
     titre: $localize`:@@formations.cours.titre:Formation cours`,
@@ -102,14 +103,18 @@ export class FormationsListComponent {
     this.sections().reduce((somme, { cartes }) => somme + cartes.length, 0),
   );
 
+  private readonly champ = viewChild.required<ElementRef<HTMLInputElement>>('champ');
+
+  constructor() {
+    reprendreLaSaisieDejaPresente(this.champ, this.recherche);
+  }
+
   protected chercher(evenement: Event): void {
     this.choisi.set(null);
     this.recherche.set(readInputValue(evenement));
   }
 
   protected readonly texteCite = computed(() => this.recherche().trim());
-
-  private readonly champ = viewChild.required<ElementRef<HTMLInputElement>>('champ');
 
   protected choisir(parcours: Parcours | null): void {
     this.choisi.set(parcours);
@@ -118,6 +123,8 @@ export class FormationsListComponent {
   protected toutAfficher(): void {
     this.choisi.set(null);
     this.recherche.set('');
-    this.champ().nativeElement.focus();
+    const champ = this.champ().nativeElement;
+    champ.value = '';
+    champ.focus();
   }
 }

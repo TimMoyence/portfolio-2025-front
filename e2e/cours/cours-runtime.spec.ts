@@ -36,7 +36,6 @@ test.describe('Parcours public des formations', () => {
       await card.getByRole('link', { name: /Consulter/ }).click();
 
       await expect(page).toHaveURL(new RegExp(`/cours/rejoindre\\?cours=${slug}$`));
-      await expect(page.locator('app-slide-deck')).toHaveCount(0);
     });
   }
 

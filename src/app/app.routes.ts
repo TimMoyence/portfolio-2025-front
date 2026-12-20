@@ -4,6 +4,7 @@ import {
   cleSeoDuCoursEnSeance,
   COURS_EN_SEANCE,
 } from './core/config/cours-en-seance';
+import { FORMATIONS_EN_LIGNE } from './core/config/formations-en-ligne';
 import { authGuard } from './core/guards/auth.guard';
 import { coursEntreeGuard } from './core/guards/cours-entree.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -190,36 +191,6 @@ export const routes: Routes = [
       ),
     data: { seoKey: `formations-${famille}`, famille },
   })),
-  {
-    path: 'formations/ia-solopreneurs/toolkit/:token',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/toolkit-private/toolkit-private.component').then(
-        (m) => m.ToolkitPrivateComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs-toolkit-private',
-    },
-  },
-  {
-    path: 'formations/ia-solopreneurs/toolkit',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/toolkit/toolkit.component').then(
-        (m) => m.ToolkitComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs-toolkit',
-    },
-  },
-  {
-    path: 'formations/ia-solopreneurs',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/ia-solopreneurs.component').then(
-        (m) => m.IaSolopreneursComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs',
-    },
-  },
   ...COURS_EN_SEANCE.map((slug) => ({
     path: cheminDuCoursEnSeance(slug),
     canActivate: [coursEntreeGuard],
@@ -229,26 +200,17 @@ export const routes: Routes = [
       coursSlug: slug,
     },
   })),
-  {
-    path: 'formations/automatiser-avec-ia',
+  ...FORMATIONS_EN_LIGNE.map(({ slug }) => ({
+    path: `formations/${slug}`,
     loadComponent: () =>
-      import('./features/formations/automatiser-avec-ia/automatiser-avec-ia.component').then(
-        (m) => m.AutomatiserAvecIaComponent,
+      import('./features/formations/en-ligne/formation-en-ligne.component').then(
+        (m) => m.FormationEnLigneComponent,
       ),
     data: {
-      seoKey: 'formations-automatiser-avec-ia',
+      seoKey: `formations-${slug}`,
+      slug,
     },
-  },
-  {
-    path: 'formations/audit-seo-diy',
-    loadComponent: () =>
-      import('./features/formations/audit-seo-diy/audit-seo-diy.component').then(
-        (m) => m.AuditSeoDiyComponent,
-      ),
-    data: {
-      seoKey: 'formations-audit-seo-diy',
-    },
-  },
+  })),
   {
     path: 'cours/rejoindre',
     loadComponent: () =>

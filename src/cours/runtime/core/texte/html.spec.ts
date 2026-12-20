@@ -85,7 +85,7 @@ describe('escapeUrl — schemas admis', () => {
     'https://asilidesign.fr/growth-audit?a=1#x',
     'http://example.com/',
     'mailto:tim.moyence@outlook.fr',
-    '/formations/ia-solopreneurs/toolkit',
+    '/formations/automatiser-avec-ia',
     '../x',
     '#ancre',
     'page.html',

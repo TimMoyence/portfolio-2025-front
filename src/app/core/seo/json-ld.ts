@@ -1,4 +1,5 @@
 import { chaineDe } from '../../../cours/runtime/core/texte/valeurs';
+import { cheminDeLaFormation, FORMATIONS_EN_LIGNE } from '../config/formations-en-ligne';
 import { urlLocalisee } from './pages/chemins';
 import { URL_DU_SITE } from './pages/nom-du-site';
 import { nomCourt } from './noms-courts';
@@ -53,6 +54,18 @@ const dater = (bloc: BlocJsonLd, page: SeoPageEntry, baseUrl: string): BlocJsonL
   if (!date['datePublished'] && date['dateModified']) date['datePublished'] = date['dateModified'];
   if (!date['author'] && type !== 'WebSite') date['author'] = designation(baseUrl, 'person');
   return date;
+};
+
+const fairePorterLaFormation = (bloc: BlocJsonLd, page: SeoPageEntry): BlocJsonLd => {
+  const formation = FORMATIONS_EN_LIGNE.find(
+    ({ slug }) => cheminDeLaFormation(slug) === cheminPublicDeLaPage(page),
+  );
+  if (formation === undefined || chaineDe(bloc, '@type') !== 'Course') return bloc;
+  return {
+    ...bloc,
+    timeRequired: `PT${formation.dureeEnMinutes}M`,
+    dateModified: formation.relueLe,
+  };
 };
 
 const pageIndexable = (metadata: SeoMetadataFile, chemin: string, refus: string) => {
@@ -165,7 +178,7 @@ export const jsonLdDeLaPage = (
   return [
     ...blocsDuSite(metadata, baseUrl, locale),
     ...blocsPropres(page, locale, localeParDefaut(metadata)).map((bloc) =>
-      dater(bloc, page, baseUrl),
+      dater(fairePorterLaFormation(bloc, page), page, baseUrl),
     ),
     ...filDAriane(metadata, baseUrl, locale, cheminPublicDeLaPage(page)),
   ];
