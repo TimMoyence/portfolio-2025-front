@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { of } from 'rxjs';
-import type { CorrectionRendueDto } from '../../../contrat/types.gen';
-import type { AtelierPort } from '../../app/core/ports/atelier.port';
+import type { CorrectionRendueDto } from '../../../../contrat/types.gen';
+import type { AtelierPort } from '../../../app/core/ports/atelier.port';
 
 export const AVIS_RENDU: CorrectionRendueDto = {
   statut: 'corrigee',

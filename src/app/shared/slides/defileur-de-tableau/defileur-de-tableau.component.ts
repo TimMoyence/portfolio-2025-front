@@ -18,7 +18,7 @@ import { defileurDeTableau } from '../../../../cours/runtime/design/defileur';
   template: '<ng-content />',
   styles: [
     defileurDeTableau,
-    'app-defileur-de-tableau { --defileur-fond: var(--card-bg, var(--slide-card-soft)); }',
+    'app-defileur-de-tableau { --defileur-fond: var(--slide-card-soft); }',
   ],
   host: { class: 'defileur-de-tableau' },
 })

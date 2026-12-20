@@ -3,7 +3,7 @@ import type { CorrectionRendueDto } from '../../../../../../contrat/types.gen';
 import {
   AVIS_RENDU,
   createAtelierPortStub,
-} from '../../../../../testing/formations/atelier.factory';
+} from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import { textes } from '../../../../../testing/texte/textes-dom';
 

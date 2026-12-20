@@ -20,8 +20,6 @@ const ROUTES_EN = [
   '/en/formations/b2-01-traitement-information-chiffree',
   '/en/formations/cours',
   '/en/formations/digitale',
-  '/en/formations/ia-solopreneurs',
-  '/en/formations/ia-solopreneurs/toolkit',
   '/en/formations/prouver-son-code-avec-une-ia',
   '/en/growth-audit',
   '/en/login',

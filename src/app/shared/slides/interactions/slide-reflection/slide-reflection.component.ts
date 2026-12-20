@@ -19,7 +19,6 @@ import {
   instantMonotone,
 } from '../../../../../cours/runtime/core/saisie/duree';
 import { suivreLaSaisie } from '../../../../../cours/runtime/core/saisie/zone-de-saisie';
-import { PRESENTATION_PORT } from '../../../../core/ports/presentation.port';
 import { readInputValue } from '../../../utils/dom-event.utils';
 import {
   causeDuRefusLu,
@@ -33,7 +32,6 @@ import {
   EnvoisDeSeanceService,
 } from '../../session/activite/envois-de-seance.service';
 import { estTexteNonVide } from '../../../../../cours/runtime/core/texte/valeurs';
-import { chargerInteraction } from '../interactions.util';
 import type { ModeInteraction } from '../mode-interaction';
 
 export interface ReflectionInteraction {
@@ -44,7 +42,6 @@ export interface ReflectionInteraction {
   prompt?: string;
   placeholder?: string;
   context?: string;
-  competency?: string;
   expected?: string;
   nextAction?: string;
 }
@@ -64,10 +61,7 @@ function etatAffiche(etat: EtatEnvoiLibre): EtatEnvoi {
   styleUrl: './slide-reflection.component.scss',
 })
 export class SlideReflectionComponent implements OnInit {
-  readonly slug = input<string>('');
-  readonly interactionId = input<string>('');
   readonly promptData = input<ReflectionInteraction | null>(null);
-  readonly showCompetency = input<boolean>(false);
   readonly screenId = input<string>('');
   readonly sessionId = input<string | null>(null);
   readonly jeton = input<string>('');
@@ -75,9 +69,6 @@ export class SlideReflectionComponent implements OnInit {
   readonly debrief = input<ReflexionServie | null>(null);
   readonly revele = input(false);
 
-  protected readonly reflection = signal<ReflectionInteraction | null>(null);
-  protected readonly activeReflection = computed(() => this.promptData() ?? this.reflection());
-  protected readonly error = signal<boolean>(false);
   protected readonly value = signal<string>('');
   protected readonly vide = computed(() => !estTexteNonVide(this.value()));
   protected readonly saveState = signal<EtatEnvoi>('repos');
@@ -106,7 +97,6 @@ export class SlideReflectionComponent implements OnInit {
   });
   protected readonly phaseFermeeNonEnregistree = texte('reflexion-phase-fermee-non-enregistree');
 
-  private readonly port = inject(PRESENTATION_PORT, { optional: true });
   private readonly envois = inject(EnvoisDeSeanceService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly startedAt = instantMonotone();
@@ -129,7 +119,6 @@ export class SlideReflectionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.load();
     if (typeof window !== 'undefined') {
       window.addEventListener('online', this.reprendre);
       this.destroyRef.onDestroy(() => window.removeEventListener('online', this.reprendre));
@@ -173,7 +162,7 @@ export class SlideReflectionComponent implements OnInit {
   }
 
   private activiteCourante(): string {
-    return this.activeReflection()?.id ?? this.interactionId();
+    return this.promptData()?.id ?? '';
   }
 
   private cleCourante(sessionId: string): string {
@@ -194,21 +183,8 @@ export class SlideReflectionComponent implements OnInit {
   }
 
   protected promptText(): string {
-    const r = this.activeReflection();
+    const r = this.promptData();
     if (r === null) return '';
     return r.question ?? r.prompt ?? '';
-  }
-
-  private load(): void {
-    chargerInteraction<ReflectionInteraction>({
-      enLigne: this.promptData(),
-      port: this.port,
-      slug: this.slug(),
-      type: 'reflection',
-      interactionId: this.interactionId(),
-      cible: this.reflection,
-      erreur: this.error,
-      destroyRef: this.destroyRef,
-    });
   }
 }

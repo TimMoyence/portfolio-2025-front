@@ -61,13 +61,6 @@ describe('app routes', () => {
     expect(routes.some((route) => route.path === 'slides/library')).toBeFalse();
   });
 
-  it('ne sert de boîte à outils que pour ia-solopreneurs, la seule que le back connaît', () => {
-    expect(routes.map((r) => r.path).filter((chemin) => chemin?.includes('toolkit'))).toEqual([
-      'formations/ia-solopreneurs/toolkit/:token',
-      'formations/ia-solopreneurs/toolkit',
-    ]);
-  });
-
   it('donne à chaque route une clé SEO que seo-metadata.json connaît, sauf à la fiche d’article qui pose le sien, que l’hydratation pose avant la navigation', () => {
     const cles = new Set(METADONNEES_DU_SITE.pages.map((page) => page.id));
     const sansCleConnue = routes.filter(({ data }) => !cles.has(data?.['seoKey']));

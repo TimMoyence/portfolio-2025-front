@@ -35,12 +35,6 @@
   text-align: center;
 }
 
-.slide-reflection__competency {
-  margin: 0;
-  @include slide.competence;
-  text-align: center;
-}
-
 .slide-reflection__save,
 .slide-reflection__modifier {
   align-self: center;
@@ -60,7 +54,7 @@
 
 .slide-reflection__apercu {
   margin: 0;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
   text-align: center;
@@ -76,7 +70,7 @@
   &[data-etat='attente_reseau'],
   &[data-etat='attente_limite'],
   &[data-etat='envoi'] {
-    color: var(--text-muted, var(--slide-text-muted));
+    color: var(--slide-text-muted);
   }
 
   &[data-etat='echec'],
@@ -98,7 +92,7 @@
 
 .slide-reflection__debrief summary {
   cursor: pointer;
-  color: var(--accent-dark, var(--teal-dark));
+  color: var(--teal-dark);
   font-weight: 700;
 }
 

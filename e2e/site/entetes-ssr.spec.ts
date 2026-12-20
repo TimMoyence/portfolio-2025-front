@@ -45,10 +45,8 @@ test.describe('une page ouverte par un lien à jeton ne transmet son URL ni à l
   for (const chemin of [
     `/fr/verify-email?token=${jeton}`,
     `/fr/reset-password?token=${jeton}`,
-    `/fr/formations/ia-solopreneurs/toolkit/${jeton}`,
     `/verify-email?token=${jeton}`,
     `/reset-password?token=${jeton}`,
-    `/formations/ia-solopreneurs/toolkit/${jeton}`,
   ]) {
     test(`${chemin} ne confie son jeton qu’aux polices de son propre CSS critique`, async ({
       page,

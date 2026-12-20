@@ -20,23 +20,25 @@ const PARCOURS_DU_CODE: Readonly<Record<string, string>> = {
   B3: 'Bachelor 3',
 };
 
-const LIENS_IA_ET_WEB: readonly string[] = [
-  '/formations/ia-solopreneurs',
-  '/formations/automatiser-avec-ia',
-  '/formations/audit-seo-diy',
-  '/formations/ia-solopreneurs/toolkit',
+type SectionAttendue = readonly [string, readonly string[]];
+
+export const SECTIONS_GRATUITES: readonly SectionAttendue[] = [
+  ['Comprendre et décider', ['/formations/automatiser-avec-ia', '/formations/audit-seo-diy']],
+  ['Construire et prouver', ['/formations/prouver-son-code-avec-une-ia']],
 ];
 
-export const SECTIONS_ATTENDUES: readonly (readonly [string, readonly string[]])[] = [
-  ...Object.entries(PARCOURS_DU_CODE).map(
-    ([prefixe, titre]): readonly [string, readonly string[]] => [
-      titre,
-      INSTANTANES_DES_COURS_SERVIS.filter(([code]) => code.startsWith(prefixe)).map(
-        ([, instantane]) => `/formations/${instantane.sujet.id}`,
-      ),
-    ],
-  ),
-  ['IA & web', LIENS_IA_ET_WEB],
+export const SECTIONS_DES_COURS: readonly SectionAttendue[] = [
+  ...Object.entries(PARCOURS_DU_CODE).map(([prefixe, titre]): SectionAttendue => [
+    titre,
+    INSTANTANES_DES_COURS_SERVIS.filter(([code]) => code.startsWith(prefixe)).map(
+      ([, instantane]) => `/formations/${instantane.sujet.id}`,
+    ),
+  ]),
+];
+
+export const SECTIONS_ATTENDUES: readonly SectionAttendue[] = [
+  ...SECTIONS_GRATUITES,
+  ...SECTIONS_DES_COURS,
 ];
 
 const libelleDe = (element: Element): string =>

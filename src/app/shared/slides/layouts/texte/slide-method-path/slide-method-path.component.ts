@@ -31,7 +31,6 @@ export class SlideMethodPathComponent {
   readonly title = input<string>('');
   readonly subtitle = input<string>('');
   readonly steps = input.required<readonly SlideMethodStep[]>();
-  readonly autoplay = input(true);
 
   protected readonly currentIndex = signal(0);
   protected readonly paused = signal(false);
@@ -40,7 +39,7 @@ export class SlideMethodPathComponent {
 
   constructor() {
     afterNextRender(() => {
-      if (!this.autoplay() || this.steps().length < 2 || prefereMouvementReduit()) {
+      if (this.steps().length < 2 || prefereMouvementReduit()) {
         return;
       }
       const timer = window.setInterval(() => {

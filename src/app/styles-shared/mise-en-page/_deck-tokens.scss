@@ -1,9 +1,0 @@
-@mixin deck-tokens($accent-dark) {
-  --accent-dark: #{$accent-dark};
-  --slide-deck-bg: var(--bg, var(--cream, #fffaf2));
-  --card-bg: var(--surface, var(--ivory, #fbf3e6));
-  --card-bg-soft: var(--slide-card-soft);
-  --text: var(--ink);
-  --text-muted: var(--slide-text-muted);
-  --border: rgba(var(--ink-rgb), 0.12);
-}

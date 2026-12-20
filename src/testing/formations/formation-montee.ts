@@ -2,7 +2,7 @@ import { LOCALE_ID } from '@angular/core';
 import type { SlugDeFormation } from '../../app/core/config/formations-en-ligne';
 import { ATELIER_PORT } from '../../app/core/ports/atelier.port';
 import { FormationEnLigneComponent } from '../../app/features/formations/en-ligne/formation-en-ligne.component';
-import { createAtelierPortStub } from './atelier.factory';
+import { createAtelierPortStub } from '../factories/formations/atelier.factory';
 import { setupTestBed } from '../setup-test-bed';
 import { poserLesEntrees } from '../page/montage-page';
 

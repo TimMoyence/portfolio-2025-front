@@ -1,28 +1,5 @@
 import type express from 'express';
-import {
-  PERMANENT_REDIRECTS,
-  REDIRECT_SOURCES,
-  registerPermanentRedirects,
-  resolveRedirect,
-} from './redirects';
-
-interface RegisteredRoute {
-  paths: string[];
-  handler: express.RequestHandler;
-}
-
-const stubApp = (): { app: express.Application; routes: RegisteredRoute[] } => {
-  const routes: RegisteredRoute[] = [];
-  const app = {
-    get: (paths: string | string[], handler: express.RequestHandler): void => {
-      routes.push({
-        paths: Array.isArray(paths) ? paths : [paths],
-        handler,
-      });
-    },
-  } as unknown as express.Application;
-  return { app, routes };
-};
+import { PERMANENT_REDIRECTS, redirigerLesPagesRetirees, resolveRedirect } from './redirects';
 
 interface RedirectCall {
   status: number;
@@ -39,22 +16,13 @@ const stubResponse = (): { res: express.Response; calls: RedirectCall[] } => {
   return { res, calls };
 };
 
-const runHandler = (
-  handler: express.RequestHandler,
-  path: string,
-): { calls: RedirectCall[]; nextCalled: boolean } => {
+const demander = (path: string): { calls: RedirectCall[]; nextCalled: boolean } => {
   const { res, calls } = stubResponse();
   let nextCalled = false;
-  handler({ path } as express.Request, res, () => {
+  redirigerLesPagesRetirees({ path } as express.Request, res, () => {
     nextCalled = true;
   });
   return { calls, nextCalled };
-};
-
-const routesEnregistrees = (): RegisteredRoute[] => {
-  const { app, routes } = stubApp();
-  registerPermanentRedirects(app);
-  return routes;
 };
 
 describe('redirects', () => {
@@ -125,9 +93,23 @@ describe('redirects', () => {
       expect(resolveRedirect('/fr/projets/innovmind/plus')).toBeNull();
     });
 
-    it('laisse servir la boîte à outils d ia-solopreneurs', () => {
-      expect(resolveRedirect('/fr/formations/ia-solopreneurs/toolkit')).toBeNull();
-      expect(resolveRedirect('/en/formations/ia-solopreneurs/toolkit')).toBeNull();
+    it('redirige ia-solopreneurs et sa boîte à outils, jeton compris, vers « Automatiser »', () => {
+      expect(resolveRedirect('/fr/formations/ia-solopreneurs/toolkit')).toBe(
+        '/fr/formations/automatiser-avec-ia',
+      );
+      expect(resolveRedirect('/en/formations/ia-solopreneurs/toolkit/jeton')).toBe(
+        '/en/formations/automatiser-avec-ia',
+      );
+      expect(resolveRedirect('/fr/formations/ia-solopreneurs-bis')).toBeNull();
+    });
+
+    it('CAT-5 · reconnaît l ancienne adresse écrite en majuscules encodées, en une seule redirection', () => {
+      expect(resolveRedirect('/fr/formations/%49A-solopreneurs')).toBe(
+        '/fr/formations/automatiser-avec-ia',
+      );
+      expect(resolveRedirect('/en/formations/%49%41-Solopreneurs/toolkit')).toBe(
+        '/en/formations/automatiser-avec-ia',
+      );
     });
 
     it('ne prend pas pour l atelier un chemin qui en partage seulement le debut', () => {
@@ -150,28 +132,12 @@ describe('redirects', () => {
       expect(resolveRedirect('/home/')).toBe('/fr/');
       expect(resolveRedirect('/en/home/')).toBe('/en/');
     });
-
-    it('expose la liste des chemins sources alignee sur la table', () => {
-      expect(REDIRECT_SOURCES).toEqual(Object.keys(PERMANENT_REDIRECTS));
-      expect(REDIRECT_SOURCES).toContain('/client-project');
-      expect(REDIRECT_SOURCES).toContain('/fr/client-project');
-      expect(REDIRECT_SOURCES).toContain('/en/client-project');
-    });
   });
 
-  describe('registerPermanentRedirects', () => {
-    it('enregistre les sources sur une seule route GET', () => {
-      const routes = routesEnregistrees();
-
-      expect(routes.length).toBe(1);
-      expect(routes[0].paths).toEqual(jasmine.arrayContaining(REDIRECT_SOURCES));
-    });
-
+  describe('redirigerLesPagesRetirees', () => {
     it('emet un vrai 301 vers la cible attendue pour chaque source', () => {
-      const handler = routesEnregistrees()[0].handler;
-
       for (const [source, target] of Object.entries(PERMANENT_REDIRECTS)) {
-        const { calls, nextCalled } = runHandler(handler, source);
+        const { calls, nextCalled } = demander(source);
 
         expect(calls)
           .withContext(`${source} devrait rediriger en 301 vers ${target}`)
@@ -181,32 +147,23 @@ describe('redirects', () => {
     });
 
     it('verrouille le comportement observable mesure en production', () => {
-      const handler = routesEnregistrees()[0].handler;
-
-      expect(runHandler(handler, '/client-project').calls).toEqual([
+      expect(demander('/client-project').calls).toEqual([{ status: 301, location: '/fr/projets' }]);
+      expect(demander('/fr/client-project').calls).toEqual([
         { status: 301, location: '/fr/projets' },
       ]);
-      expect(runHandler(handler, '/fr/client-project').calls).toEqual([
-        { status: 301, location: '/fr/projets' },
-      ]);
-      expect(runHandler(handler, '/en/client-project').calls).toEqual([
+      expect(demander('/en/client-project').calls).toEqual([
         { status: 301, location: '/en/projets' },
       ]);
     });
 
-    it("ecoute toutes les sous-pages de l'atelier et emet un 301 pour elles", () => {
-      const routes = routesEnregistrees();
-
-      expect(routes[0].paths).toEqual(
-        jasmine.arrayContaining(['/atelier/*', '/fr/atelier/*', '/en/atelier/*']),
-      );
-      expect(runHandler(routes[0].handler, '/en/atelier/meteo/app').calls).toEqual([
+    it("emet un 301 pour les sous-pages de l'atelier", () => {
+      expect(demander('/en/atelier/meteo/app').calls).toEqual([
         { status: 301, location: '/en/projets' },
       ]);
     });
 
     it("passe au middleware suivant si le chemin n'est pas dans la table", () => {
-      const { calls, nextCalled } = runHandler(routesEnregistrees()[0].handler, '/projets');
+      const { calls, nextCalled } = demander('/projets');
 
       expect(calls).toEqual([]);
       expect(nextCalled).toBeTrue();

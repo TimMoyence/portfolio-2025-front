@@ -1,6 +1,0 @@
-@use '../../../styles-shared/mise-en-page/deck-tokens' as deck;
-
-:host {
-  @include deck.deck-tokens(var(--teal-dark));
-  display: block;
-}

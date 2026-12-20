@@ -219,86 +219,6 @@ export const zAuditSummaryResponseDto = z.object({
   }),
 });
 
-export const zFormationDeLaBoite = z.enum(['ia-solopreneurs']);
-
-export const zRequestToolkitRequestDto = z.object({
-  website: z.string().max(200).optional(),
-  formFillDurationMs: z.int().gte(0).optional(),
-  firstName: z.string().min(1).max(50),
-  email: z
-    .string()
-    .regex(
-      /^(?=[^@]{1,64}@)(?=.{1,254}$)[A-Za-z0-9!#$%&'*+\/=?^_`{|}~¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀-￯-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀-￯-]+)*@(?:[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿](?:[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿-]{0,61}[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿])?\.)+(?:[A-Za-z¡-¨ª-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀｟-￯]{2,63}|xn--[A-Za-z0-9-]{2,59})$/,
-    ),
-  formationSlug: zFormationDeLaBoite,
-  termsVersion: z.string().min(1).max(50),
-  termsLocale: zLocale,
-  termsAcceptedAt: z.iso.datetime(),
-});
-
-export const zLeadMagnetResponseDto = z.object({
-  message: z.string(),
-  accessToken: z.string().optional(),
-});
-
-export const zToolkitRecapDto = z.object({
-  firstName: z.string(),
-});
-
-export const zCheatsheetEntryDto = z.object({
-  tool: z.string(),
-  category: z.string(),
-  price: z.string(),
-  url: z.string(),
-  tip: z.string(),
-  decision: z.string(),
-});
-
-export const zNiveauIa = z.enum(['debutant', 'intermediaire', 'avance']);
-
-export const zPromptEntryDto = z.object({
-  category: z.string(),
-  title: z.string(),
-  level: zNiveauIa,
-  prompt: z.string(),
-  tool: z.string(),
-  description: z.string(),
-  example: z.string(),
-  tip: z.string(),
-});
-
-export const zWorkflowStepDto = z.object({
-  step: z.int(),
-  action: z.string(),
-  tool: z.string(),
-  detail: z.string(),
-});
-
-export const zWorkflowEntryDto = z.object({
-  title: z.string(),
-  description: z.string(),
-  setupTime: z.string(),
-  monthlyCost: z.number(),
-  steps: z.array(zWorkflowStepDto),
-  tools: z.array(z.string()),
-});
-
-export const zTemplateEntryDto = z.object({
-  name: z.string(),
-  platform: z.string(),
-  url: z.string(),
-  description: z.string(),
-  minBudget: z.number(),
-});
-
-export const zToolkitPageResponseDto = z.object({
-  recap: zToolkitRecapDto,
-  cheatsheet: z.array(zCheatsheetEntryDto),
-  prompts: z.array(zPromptEntryDto),
-  workflows: z.array(zWorkflowEntryDto),
-  templates: z.array(zTemplateEntryDto),
-});
-
 export const zSubscribeNewsletterRequestDto = z.object({
   website: z.string().max(200).optional(),
   formFillDurationMs: z.int().gte(0).optional(),
@@ -322,30 +242,6 @@ export const zConfirmationNewsletterResponseDto = z.object({
 
 export const zDesabonnementNewsletterResponseDto = z.object({
   status: z.enum(['unsubscribed']),
-});
-
-export const zPollInteractionDto = z.object({
-  type: z.enum(['poll']),
-  question: z.string(),
-  options: z.array(z.string()),
-  multiSelect: z.boolean().optional(),
-});
-
-export const zReflectionInteractionDto = z.object({
-  type: z.enum(['reflection']),
-  question: z.string(),
-  placeholder: z.string(),
-  rows: z.int().optional(),
-});
-
-export const zSlideInteractionsDto = z.object({
-  present: z.array(zPollInteractionDto).optional(),
-  scroll: z.array(zReflectionInteractionDto).optional(),
-});
-
-export const zPresentationInteractionsResponseDto = z.object({
-  slug: z.string(),
-  interactions: z.record(z.string(), zSlideInteractionsDto),
 });
 
 export const zStatutDArticle = z.enum(['published', 'withdrawn']);
@@ -3600,16 +3496,6 @@ export const zAuditsControllerStreamResponse = z.union([
   }),
 ]);
 
-export const zLeadMagnetsControllerCreateBody = zRequestToolkitRequestDto;
-
-export const zLeadMagnetsControllerCreateResponse = zLeadMagnetResponseDto;
-
-export const zLeadMagnetsControllerGetByTokenPath = z.object({
-  token: z.string(),
-});
-
-export const zLeadMagnetsControllerGetByTokenResponse = zToolkitPageResponseDto;
-
 export const zNewsletterControllerSubscribeBody = zSubscribeNewsletterRequestDto;
 
 export const zNewsletterControllerSubscribeResponse = zAbonnementNewsletterResponseDto;
@@ -3625,12 +3511,6 @@ export const zNewsletterControllerUnsubscribeQuery = z.object({
 });
 
 export const zNewsletterControllerUnsubscribeResponse = zDesabonnementNewsletterResponseDto;
-
-export const zPresentationsControllerGetInteractionsPath = z.object({
-  slug: z.string(),
-});
-
-export const zPresentationsControllerGetInteractionsResponse = zPresentationInteractionsResponseDto;
 
 /**
  * Articles publiés ou retirés

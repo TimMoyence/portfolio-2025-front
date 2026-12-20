@@ -12,7 +12,7 @@ describe('CAT-02 · catalogue rangé par parcours', () => {
   const page = montagePage(FormationsListComponent);
   const racine = (): HTMLElement => page().nativeElement as HTMLElement;
 
-  it('CAT-02 · range les cartes en quatre sections titrées, dans l ordre, chacune avec son nombre', () => {
+  it('CAT-02 · range les cartes en cinq sections titrées, dans l ordre, chacune avec son nombre', () => {
     expect(
       sectionsRendues(racine()).map(({ titre, nombre, liens }) => [titre, nombre, liens]),
     ).toEqual(SECTIONS_ATTENDUES.map(([titre, liens]) => [titre, liens.length, liens]));

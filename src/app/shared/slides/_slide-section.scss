@@ -1,7 +1,5 @@
 @forward '../../styles-shared/mise-en-page/mono' show police;
 @use 'slide-toile' as toile;
-@use '../../styles-shared/mise-en-page/mono';
-@use '../../styles-shared/composants/survol';
 
 @mixin cadre-centre($marge) {
   width: 100%;
@@ -29,42 +27,16 @@
   }
 }
 
-@mixin bouton-souleve($ombre, $courbe: null) {
-  transition:
-    transform 0.2s $courbe,
-    box-shadow 0.2s $courbe;
-
-  @include survol.survol-ou-focus {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, $ombre);
-  }
-}
-
 @mixin interaction {
   @include cadre-centre(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
   max-width: 50rem;
   margin: 0 auto;
 }
 
-@mixin interaction-question {
-  font-size: clamp(1.5rem, 3cqi, 2.25rem);
-  text-align: center;
-  margin: 0 0 2rem;
-}
-
-@mixin competence {
-  color: var(--accent-dark, var(--teal-dark));
-  @include mono.police;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 @mixin sous-titre($largeur, $marge, $taille, $interligne) {
   max-width: $largeur;
   margin: $marge;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   font-size: $taille;
   line-height: $interligne;
   text-align: center;

@@ -79,23 +79,4 @@ test.describe('REC-15 · la page servie est celle qui reste', () => {
     expect(presentation).toMatch(new RegExp(`<img[^>]*${PORTRAIT}`));
     expect(presentation).not.toMatch(new RegExp(`<img[^>]*${PORTRAIT}[^>]*loading="lazy"`));
   });
-
-  test('REC-15 · Swiper ne se charge qu à l ouverture des slides en plein écran', async ({
-    page,
-  }) => {
-    exigerLaPorteSsr();
-    const swiperDefini = (): Promise<boolean> =>
-      page.evaluate(() => customElements.get('swiper-container') !== undefined);
-
-    await ouvrirStable(page, `${baseSsr}/fr/`);
-    expect(await swiperDefini()).toBe(false);
-
-    await page.goto(`${baseSsr}/fr/formations/ia-solopreneurs`, { waitUntil: 'networkidle' });
-    expect(await swiperDefini()).toBe(false);
-
-    await page.getByTestId('bandeau-cookies-compris').click();
-    await page.getByTestId('slide-deck-fullscreen-toggle').click();
-    await expect.poll(swiperDefini).toBe(true);
-    await expect(page.locator('swiper-container')).toBeVisible();
-  });
 });

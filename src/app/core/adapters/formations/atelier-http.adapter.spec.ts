@@ -1,5 +1,5 @@
 import { environment } from '../../../../environments/environment';
-import { AVIS_RENDU } from '../../../../testing/formations/atelier.factory';
+import { AVIS_RENDU } from '../../../../testing/factories/formations/atelier.factory';
 import { bancAdaptateurHttp } from '../../../../testing/http/http-attendu';
 import { AtelierHttpAdapter } from './atelier-http.adapter';
 

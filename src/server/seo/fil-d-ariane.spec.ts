@@ -13,18 +13,13 @@ interface Etape {
   readonly item: string;
 }
 
-const pageA = (metadonnees: SeoMetadataFile, chemin: string): SeoPageEntry => {
-  const page = metadonnees.pages.find(({ path }) => path === chemin);
-  if (page === undefined) throw new Error(`aucune page à ${chemin}`);
-  return page;
-};
-
 const etapesDuFil = (
   chemin: string,
   langue: string,
   metadonnees: SeoMetadataFile = METADONNEES_DU_SITE,
 ): readonly Etape[] | undefined => {
-  const blocs: BlocJsonLd[] = jsonLdDeLaPage(metadonnees, langue, pageA(metadonnees, chemin));
+  const page = metadonnees.pages.find(({ path }) => path === chemin) as SeoPageEntry;
+  const blocs: BlocJsonLd[] = jsonLdDeLaPage(metadonnees, langue, page);
   const fil = blocs.find((bloc) => bloc['@type'] === 'BreadcrumbList');
   return fil?.['itemListElement'] as readonly Etape[] | undefined;
 };
@@ -45,8 +40,8 @@ describe('SEO-2 · SEO-3 · le fil d Ariane se déduit du chemin, nommé par le 
     expect(nomsDuFil('/projets/atlanticbike', 'en')).toEqual(['Home', 'Work', 'AtlanticBike']);
   });
 
-  it('SEO-3 · /fr/formations/ia-solopreneurs/toolkit : quatre étapes, de la racine canonique à la page', () => {
-    expect(etapesDuFil('/formations/ia-solopreneurs/toolkit', 'fr')).toEqual([
+  it('SEO-3 · /fr/formations/automatiser-avec-ia : trois étapes, de la racine canonique à la page', () => {
+    expect(etapesDuFil('/formations/automatiser-avec-ia', 'fr')).toEqual([
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://asilidesign.fr/fr/' },
       {
         '@type': 'ListItem',
@@ -57,24 +52,17 @@ describe('SEO-2 · SEO-3 · le fil d Ariane se déduit du chemin, nommé par le 
       {
         '@type': 'ListItem',
         position: 3,
-        name: "L'IA au service des solopreneurs",
-        item: 'https://asilidesign.fr/fr/formations/ia-solopreneurs',
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: 'Toolkit IA',
-        item: 'https://asilidesign.fr/fr/formations/ia-solopreneurs/toolkit',
+        name: 'Automatiser une tâche avec l’IA sans perdre la main',
+        item: 'https://asilidesign.fr/fr/formations/automatiser-avec-ia',
       },
     ] as unknown as readonly Etape[]);
   });
 
-  it('SEO-3 · /en/formations/ia-solopreneurs/toolkit : Home › Courses › AI for Solopreneurs › AI Toolkit', () => {
-    expect(nomsDuFil('/formations/ia-solopreneurs/toolkit', 'en')).toEqual([
+  it('SEO-3 · /en/formations/automatiser-avec-ia : Home › Courses › Automate a task with AI without losing control', () => {
+    expect(nomsDuFil('/formations/automatiser-avec-ia', 'en')).toEqual([
       'Home',
       'Courses',
-      'AI for Solopreneurs',
-      'AI Toolkit',
+      'Automate a task with AI without losing control',
     ]);
   });
 

@@ -19,6 +19,7 @@ import {
   PROJET_COMPOSE,
   URL_API,
   URL_FRONT,
+  URL_FRONT_ANGLAIS,
   environnementDeLApi,
   environnementDuCompose,
   identifiantsDuFormateur,
@@ -210,6 +211,7 @@ async function jouer() {
         env: {
           BANC_URL_API: URL_API,
           BANC_URL_FRONT: URL_FRONT,
+          BANC_URL_FRONT_ANGLAIS: URL_FRONT_ANGLAIS,
           BANC_FORMATEUR_EMAIL: identifiants.email,
           BANC_FORMATEUR_MOTDEPASSE: identifiants.motDePasse,
           BANC_JETON_FORMATEUR: jetonFormateur,

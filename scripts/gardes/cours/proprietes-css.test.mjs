@@ -4,7 +4,6 @@ import { cheminDuDepot, lireTexte, textesDuDossier } from '../../lib/depot.mjs';
 
 const EXTENSIONS = /\.(scss|css|ts|html)$/;
 const HORS_PRODUIT = /(\.spec\.ts$|^src\/testing\/)/;
-const LUES_PAR_UNE_BIBLIOTHEQUE = /^--swiper-/;
 
 const DECLARATIONS = [
   /(?<![\w-])(--[a-z][\w-]*)\s*:/g,
@@ -39,7 +38,7 @@ test('chaque propriété personnalisée déclarée par le produit est lue par le
     [
       ...new Set(
         declarees
-          .filter(({ nom }) => !lues.has(nom) && !LUES_PAR_UNE_BIBLIOTHEQUE.test(nom))
+          .filter(({ nom }) => !lues.has(nom))
           .map(({ fichier, nom }) => `${fichier} : ${nom}`),
       ),
     ],

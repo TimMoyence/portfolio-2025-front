@@ -1,7 +1,8 @@
 import type { ContenuDeFormation } from '../formation.model';
+import { TITRES } from './titres';
 
 export const AUDIT_SEO_DIY: ContenuDeFormation = {
-  titre: $localize`:@@trouve.titre:Votre site est-il trouvé ?`,
+  titre: TITRES['audit-seo-diy'],
   accroche: $localize`:@@trouve.accroche:Être sur Google ne suffit pas : il faut être montré pour la bonne recherche, puis être choisi. Vous allez lire vos propres chiffres et corriger ce qui retient le clic.`,
   promesses: [
     $localize`:@@trouve.promesse.1:lire les quatre chiffres de la Search Console sans leur faire dire plus ;`,

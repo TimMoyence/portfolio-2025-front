@@ -44,7 +44,7 @@ describe('CAT-04 · puces de parcours', () => {
     saisir(page(), 'seo');
 
     expect(sectionsRendues(racine()).map(({ titre, liens }) => [titre, liens])).toEqual([
-      ['IA & web', [AUDIT_SEO]],
+      ['Comprendre et décider', [AUDIT_SEO]],
     ]);
     expect(pressees()).toEqual(['Toutes']);
   });
@@ -60,10 +60,11 @@ describe('CAT-04 · puces de parcours', () => {
       ]),
     ).toEqual([
       ['Toutes', 1, false],
+      ['Comprendre et décider', 1, false],
+      ['Construire et prouver', 0, true],
       ['BTS CG 1re année', 0, true],
       ['BTS CG 2e année', 0, true],
       ['Bachelor 3', 0, true],
-      ['IA & web', 1, false],
     ]);
   });
 });

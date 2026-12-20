@@ -90,10 +90,5 @@ describe('FullscreenAdapter', () => {
       await adapter.enter(el);
       expect(spy).not.toHaveBeenCalled();
     });
-
-    it('loadSwiperElement() est un no-op en SSR', async () => {
-      const adapter = TestBed.inject(FullscreenAdapter);
-      expect(await adapter.loadSwiperElement()).toBeUndefined();
-    });
   });
 });

@@ -1,6 +1,6 @@
 import { liensAffiches } from '../../../../../testing/dom/catalogue-des-formations';
 import { saisieDejaPresente } from '../../../../../testing/dom/saisie-deja-presente';
-import { createAtelierPortStub } from '../../../../../testing/formations/atelier.factory';
+import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import { monterAvecRouteur } from '../../../../../testing/page/montage-page';
 import { FormationsListComponent } from '../../catalogue/formations-list.component';

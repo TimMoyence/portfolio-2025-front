@@ -22,7 +22,7 @@
 .slide-comparison__note {
   max-width: 62ch;
   margin: -1.5rem auto 2rem;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
   font-size: 1.05rem;
   line-height: 1.5;
   text-align: center;
@@ -66,7 +66,7 @@
 .slide-comparison__column {
   padding: 2rem;
   border-radius: 1rem;
-  background: var(--card-bg, #fff);
+  background: #fff;
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
   border-top: 4px solid transparent;
 
@@ -92,12 +92,6 @@
     }
   }
 
-  &.tone-danger {
-    border-top-color: #b3261e;
-    h3 {
-      color: #b3261e;
-    }
-  }
   &.tone-success {
     border-top-color: #0f7b65;
     h3 {

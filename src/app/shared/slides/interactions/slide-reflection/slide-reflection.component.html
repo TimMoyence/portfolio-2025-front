@@ -1,10 +1,7 @@
-@if (activeReflection(); as r) {
+@if (promptData(); as r) {
   <div class="slide-reflection">
     @if (r.context) {
       <p class="slide-reflection__context">{{ r.context }}</p>
-    }
-    @if (r.competency && showCompetency()) {
-      <p class="slide-reflection__competency">{{ r.competency }}</p>
     }
     <h3 class="slide-reflection__prompt">{{ promptText() }}</h3>
     @if (mode() === 'projection') {

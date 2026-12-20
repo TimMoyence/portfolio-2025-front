@@ -1,4 +1,4 @@
-import { createAtelierPortStub } from '../../../../../testing/formations/atelier.factory';
+import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort } from '../../../../../testing/formations/atelier-monte';
 import { rendreLaPolitique } from '../../../../../testing/page/politique-de-confidentialite';
 import { monterAvecRouteur } from '../../../../../testing/page/montage-page';

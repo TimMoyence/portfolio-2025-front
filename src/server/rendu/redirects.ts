@@ -41,24 +41,15 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
 };
 
 const PERMANENT_SUBTREE_REDIRECTS: Readonly<Record<string, string>> = {
+  '/formations/ia-solopreneurs': '/fr/formations/automatiser-avec-ia',
+  '/fr/formations/ia-solopreneurs': '/fr/formations/automatiser-avec-ia',
+  '/en/formations/ia-solopreneurs': '/en/formations/automatiser-avec-ia',
   '/atelier': '/fr/projets',
   '/fr/atelier': '/fr/projets',
   '/en/atelier': '/en/projets',
 };
 
-export const REDIRECT_SOURCES: string[] = Object.keys(PERMANENT_REDIRECTS);
-
-const SUBTREE_SOURCES: string[] = Object.keys(PERMANENT_SUBTREE_REDIRECTS).flatMap((racine) => [
-  racine,
-  `${racine}/*`,
-]);
-
-/**
- * Reproduit le matching d'Express, configure par defaut en
- * `case sensitive routing: false` et `strict routing: false` : `/HOME` et
- * `/home/` atteignaient deja les handlers `app.get("/home")` d'origine.
- */
-const normalizeForLookup = (path: string): string => cheminCanonique(path.toLowerCase());
+const normalizeForLookup = (path: string): string => cheminCanonique(path).toLowerCase();
 
 const resolveSubtreeRedirect = (path: string): string | null => {
   const racine = Object.keys(PERMANENT_SUBTREE_REDIRECTS).find(
@@ -72,13 +63,11 @@ export const resolveRedirect = (path: string): string | null => {
   return PERMANENT_REDIRECTS[normalized] ?? resolveSubtreeRedirect(normalized);
 };
 
-export const registerPermanentRedirects = (app: express.Application): void => {
-  app.get([...REDIRECT_SOURCES, ...SUBTREE_SOURCES], (req, res, next) => {
-    const target = resolveRedirect(req.path);
-    if (!target) {
-      next();
-      return;
-    }
-    res.redirect(301, target);
-  });
+export const redirigerLesPagesRetirees: express.RequestHandler = (req, res, next) => {
+  const target = resolveRedirect(req.path);
+  if (!target) {
+    next();
+    return;
+  }
+  res.redirect(301, target);
 };

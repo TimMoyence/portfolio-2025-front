@@ -1,7 +1,7 @@
 import { HttpTestingController, type TestRequest } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../../../../environments/environment';
-import { AVIS_RENDU } from '../../../../../testing/formations/atelier.factory';
+import { AVIS_RENDU } from '../../../../../testing/factories/formations/atelier.factory';
 import {
   type AtelierMonte,
   monterLAtelier,

@@ -1,7 +1,8 @@
 import type { ContenuDeFormation } from '../formation.model';
+import { TITRES } from './titres';
 
 export const AUTOMATISER_AVEC_IA: ContenuDeFormation = {
-  titre: $localize`:@@automatiser.titre:Automatiser une tâche sans perdre la main`,
+  titre: TITRES['automatiser-avec-ia'],
   accroche: $localize`:@@automatiser.accroche:Une IA trie, résume et propose vite. Elle peut aussi se tromper avec aplomb. Vous allez écrire les règles qui lui laissent le travail et vous gardent la décision.`,
   promesses: [
     $localize`:@@automatiser.promesse.1:choisir une tâche qui vaut la peine d’être confiée à une IA ;`,

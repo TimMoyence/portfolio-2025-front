@@ -25,6 +25,7 @@ export const PORTS = Object.freeze({
   redis: 63790,
   api: 3010,
   front: 4010,
+  frontAnglais: 4011,
 });
 
 const PREFIXE_API = '/api/v1/portfolio25';
@@ -32,6 +33,8 @@ const PREFIXE_API = '/api/v1/portfolio25';
 export const URL_API = `http://127.0.0.1:${PORTS.api}${PREFIXE_API}`;
 
 export const URL_FRONT = `http://localhost:${PORTS.front}`;
+
+export const URL_FRONT_ANGLAIS = `http://localhost:${PORTS.frontAnglais}`;
 
 export const BASE_DU_BANC = Object.freeze({
   nom: 'portfolio_2025_banc',
@@ -110,7 +113,9 @@ export function environnementDeLApi({ secrets, ports = PORTS, base = BASE_DU_BAN
     PORT: String(ports.api),
     API_PREFIX: PREFIXE_API,
     SWAGGER_PATH: 'docs',
-    CORS_ORIGIN: [`http://localhost:${ports.front}`, `http://127.0.0.1:${ports.front}`].join(','),
+    CORS_ORIGIN: [ports.front, ports.frontAnglais]
+      .flatMap((port) => [`http://localhost:${port}`, `http://127.0.0.1:${port}`])
+      .join(','),
     JWT_SECRET: secrets.jwt,
     SECURE_KEY_FOR_PASSWORD_HASHING: secrets.motDePasse,
     JWT_EXPIRES_IN: '900s',

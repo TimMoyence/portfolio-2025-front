@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
-import { TestBed, fakeAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { FORMATIONS_PORT, ReponseLibreRefusee } from '../../../../core/ports/formations.port';
 import type {
@@ -9,11 +8,9 @@ import type {
 } from '../../../../core/ports/formations.port';
 import { createFormationsPortStub } from '../../../../../testing/factories/formations/formations.factory';
 import {
-  configurerLHoteDInteraction,
   etatDeLaReflexion,
   garderLaReflexion,
   jusqua,
-  monterApresChargement,
 } from '../../../../../testing/dom/hote-d-interaction';
 import {
   horlogesDeSaisie,
@@ -63,13 +60,6 @@ const REFLEXIONS_SERVIES: readonly ReflexionServie[] = INSTANTANES_DES_COURS_SER
     }),
 );
 
-@Component({
-  standalone: true,
-  imports: [SlideReflectionComponent],
-  template: ` <app-slide-reflection slug="ia-solopreneurs" interactionId="reflect-1" /> `,
-})
-class HostComponent {}
-
 describe('SlideReflectionComponent', () => {
   let formations: jasmine.SpyObj<FormationsPort>;
 
@@ -78,21 +68,10 @@ describe('SlideReflectionComponent', () => {
     clearIdentity();
     saveIdentity({ prenom: 'Anais', nom: 'Rivet', email: 'anais@example.com' });
     formations = createFormationsPortStub();
-    configurerLHoteDInteraction(
-      HostComponent,
-      {
-        'reflect-1': {
-          scroll: [
-            {
-              type: 'reflection',
-              question: 'Quelle tâche aimerais-tu déléguer à une IA ?',
-              placeholder: 'Ex: relances email',
-            },
-          ],
-        },
-      },
-      [{ provide: FORMATIONS_PORT, useValue: formations }],
-    );
+    TestBed.configureTestingModule({
+      imports: [SlideReflectionComponent],
+      providers: [{ provide: FORMATIONS_PORT, useValue: formations }],
+    });
   });
 
   function racine(fixture: ComponentFixture<unknown>): HTMLElement {
@@ -121,22 +100,22 @@ describe('SlideReflectionComponent', () => {
     return fixture;
   }
 
-  it('rend prompt et textarea', fakeAsync(() => {
-    const fixture = monterApresChargement(HostComponent);
+  it('rend prompt et textarea', () => {
+    const fixture = monterEnSeance('apercu', null);
     expect(racine(fixture).querySelector('.slide-reflection__prompt')?.textContent).toContain(
-      'Quelle tâche',
+      'Pourquoi comparer les bases ?',
     );
     expect(racine(fixture).querySelector('textarea')).toBeTruthy();
-  }));
+  });
 
-  it('sans seance, se presente en apercu : rien n est envoye, rien ne reste en attente', fakeAsync(() => {
-    const fixture = monterApresChargement(HostComponent);
+  it('sans seance, se presente en apercu : rien n est envoye, rien ne reste en attente', () => {
+    const fixture = monterEnSeance('apercu', null);
 
     expect(racine(fixture).querySelector('[data-testid="slide-reflection-apercu"]')).not.toBeNull();
     expect(racine(fixture).querySelector('.slide-reflection__save')).toBeNull();
     expect(racine(fixture).textContent).not.toContain('en attente');
     expect(formations.enregistrerReponseLibre).not.toHaveBeenCalled();
-  }));
+  });
 
   it('T9 · ouvre le raisonnement attendu une fois la réflexion révélée, et rien avant', () => {
     const fixture = monterEnSeance('seance', 'session-1');

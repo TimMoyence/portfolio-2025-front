@@ -1,13 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import ATELIERS_SERVIS from '../../contrat/ateliers-servis.gen.json';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
-
-type Atelier = Record<'fr' | 'en', { readonly consigne: string; readonly corrige: string }>;
-
-const ATELIERS = JSON.parse(readFileSync('contrat/ateliers-servis.gen.json', 'utf8')) as Readonly<
-  Record<string, Atelier>
->;
 
 const PARTIES = [
   'By the end, you will know',
@@ -19,7 +13,7 @@ const PARTIES = [
   'Sources',
 ];
 
-const TITRES: Readonly<Record<string, string>> = {
+const TITRES: Readonly<Record<keyof typeof ATELIERS_SERVIS, string>> = {
   'automatiser-avec-ia': 'Automate a task without losing control',
   'audit-seo-diy': 'Can people find your site?',
   'prouver-son-code-avec-une-ia': 'Make an AI prove its code',
@@ -35,18 +29,28 @@ const texteHorsCitationFrancaise = (page: Page): Promise<string> =>
     return (copie.textContent ?? '').replace(/\s+/g, ' ');
   });
 
+const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
+  const blocs = await page.locator('script[type="application/ld+json"]').allTextContents();
+  return blocs
+    .flatMap((bloc): { '@type': string; name?: string }[] =>
+      [JSON.parse(bloc) as { '@type': string; name?: string }].flat(),
+    )
+    .find((bloc) => bloc['@type'] === 'Course')?.name;
+};
+
 test.describe('FOR-4 · chaque formation se lit entière en anglais', () => {
   exigerLaPorteSsr({ anglaise: true });
 
-  for (const [slug, titre] of Object.entries(TITRES)) {
+  for (const [slug, { en }] of Object.entries(ATELIERS_SERVIS)) {
     test(`${slug} → titre, parties, atelier et corrigé en anglais`, async ({ page }) => {
       await page.goto(`${baseAnglaise}/en/formations/${slug}`);
 
-      await expect(page.locator('h1')).toHaveText([titre]);
+      await expect(page.locator('h1')).toHaveText([TITRES[slug as keyof typeof TITRES]]);
       await expect(page.locator('.partie__nom')).toHaveText(PARTIES);
+      expect(await nomDuCoursReference(page)).toBe(TITRES[slug as keyof typeof TITRES]);
       const texte = await texteHorsCitationFrancaise(page);
-      expect(texte).toContain(ATELIERS[slug]?.en.consigne.replace(/\s+/g, ' '));
-      expect(texte).toContain(ATELIERS[slug]?.en.corrige.replace(/\s+/g, ' '));
+      expect(texte).toContain(en.consigne.replace(/\s+/g, ' '));
+      expect(texte).toContain(en.corrige.replace(/\s+/g, ' '));
       expect(texte.match(MOTS_FRANCAIS) ?? []).toEqual([]);
     });
   }

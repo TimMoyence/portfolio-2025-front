@@ -12,7 +12,6 @@ import { SlideStatsComponent } from './slide-stats.component';
         {
           value: '1,3 Md',
           label: 'utilisateurs IA mondial',
-          source: 'McKinsey',
         },
         { value: '67%', label: 'PME utilisent un outil IA' },
         { value: '12 h/sem', label: 'gain moyen annoncé' },
@@ -32,13 +31,5 @@ describe('SlideStatsComponent', () => {
     expect(items.length).toBe(3);
     expect(items[0].textContent).toContain('1,3 Md');
     expect(items[1].textContent).toContain('67%');
-  });
-
-  it('affiche la source quand fournie', () => {
-    const fixture = TestBed.createComponent(HostComponent);
-    fixture.detectChanges();
-    const sources = fixture.nativeElement.querySelectorAll('.slide-stats__source');
-    expect(sources.length).toBe(1);
-    expect(sources[0].textContent).toContain('McKinsey');
   });
 });

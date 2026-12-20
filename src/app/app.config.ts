@@ -18,9 +18,7 @@ import { AuthHttpAdapter } from './core/adapters/auth/auth-http.adapter';
 import { AtelierHttpAdapter } from './core/adapters/formations/atelier-http.adapter';
 import { AuditRequestHttpAdapter } from './core/adapters/audit-request-http.adapter';
 import { ContactHttpAdapter } from './core/adapters/contact-http.adapter';
-import { LeadMagnetHttpAdapter } from './core/adapters/lead-magnet-http.adapter';
 import { NewsletterHttpAdapter } from './core/adapters/newsletter-http.adapter';
-import { PresentationHttpAdapter } from './core/adapters/formations/presentation-http.adapter';
 import { FormationsHttpAdapter } from './core/adapters/formations/formations-http.adapter';
 import { configurationDeLApplication } from './core/config/configuration-de-l-application';
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
@@ -31,9 +29,7 @@ import { AUTH_PORT } from './core/ports/auth.port';
 import { AUDIT_REQUEST_PORT } from './core/ports/audit-request.port';
 import { CONTACT_PORT } from './core/ports/contact.port';
 import { FORMATIONS_PORT } from './core/ports/formations.port';
-import { LEAD_MAGNET_PORT } from './core/ports/lead-magnet.port';
 import { NEWSLETTER_PORT } from './core/ports/newsletter.port';
-import { PRESENTATION_PORT } from './core/ports/presentation.port';
 import { transitionDeVignette } from './features/projets/fiche/transition-de-vignette';
 
 export const appConfig: ApplicationConfig = {
@@ -74,14 +70,6 @@ export const appConfig: ApplicationConfig = {
     {
       provide: AUDIT_REQUEST_PORT,
       useClass: AuditRequestHttpAdapter,
-    },
-    {
-      provide: LEAD_MAGNET_PORT,
-      useClass: LeadMagnetHttpAdapter,
-    },
-    {
-      provide: PRESENTATION_PORT,
-      useClass: PresentationHttpAdapter,
     },
     {
       provide: ATELIER_PORT,

@@ -262,7 +262,6 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       display: block;
       inline-size: 100%;
       min-inline-size: 0;
-      --slide-min-height: 0;
     }
 
     .cours-cadre {
@@ -400,7 +399,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
 
     .cours-renvoi__legende {
       margin: 0;
-      color: var(--text-muted, #6d665b);
+      color: #6d665b;
       font-size: 0.85rem;
       font-weight: 600;
     }

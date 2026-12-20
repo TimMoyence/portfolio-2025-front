@@ -1,7 +1,8 @@
 import type { ContenuDeFormation } from '../formation.model';
+import { TITRES } from './titres';
 
 export const PROUVER_SON_CODE_AVEC_UNE_IA: ContenuDeFormation = {
-  titre: $localize`:@@prouver.titre:Faire prouver son code à une IA`,
+  titre: TITRES['prouver-son-code-avec-une-ia'],
   accroche: $localize`:@@prouver.accroche:Une IA sait écrire un correctif et annoncer qu’il marche. Vous allez lui demander la preuve : un test vu en échec, puis le même test vu réussi.`,
   promesses: [
     $localize`:@@prouver.promesse.1:décrire un bug par un exemple et son résultat attendu ;`,

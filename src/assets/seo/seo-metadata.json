@@ -806,7 +806,7 @@
       "index": true,
       "changefreq": "yearly",
       "priority": 0.2,
-      "lastmod": "2026-11-24",
+      "lastmod": "2026-12-19",
       "locales": {
         "fr": {
           "title": "Conditions de services — Moyence",
@@ -830,7 +830,7 @@
       "index": true,
       "changefreq": "yearly",
       "priority": 0.2,
-      "lastmod": "2026-11-24",
+      "lastmod": "2026-12-19",
       "locales": {
         "fr": {
           "title": "Politique de confidentialité — Moyence",
@@ -914,14 +914,14 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-12-20",
       "locales": {
         "fr": {
           "title": "Formations gratuites — Tim Moyence",
           "nom": "Formations",
-          "description": "Les cours interactifs du BTS CG et du Bachelor, à suivre en séance, et des formations IA et web gratuites. Recherchez une formation ou parcourez-les par parcours.",
+          "description": "Des formations gratuites parties de cas réels, sur l’IA, le web et le code, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.",
           "ogTitle": "Formations gratuites — Tim Moyence",
-          "ogDescription": "Cours interactifs du BTS CG et du Bachelor, et formations IA et web gratuites.",
+          "ogDescription": "Formations gratuites sur des cas réels, et cours interactifs du BTS CG et du Bachelor.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -932,14 +932,41 @@
                 "position": 1,
                 "item": {
                   "@type": "Course",
-                  "name": "L'IA au service des solopreneurs",
-                  "description": "Panorama des meilleurs outils IA pour entrepreneurs, suivi d'un cas pratique en live.",
+                  "name": "Automatiser une tâche sans perdre la main",
+                  "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
                   "isAccessibleForFree": true,
-                  "duration": "PT30M",
-                  "url": "https://asilidesign.fr/fr/formations/ia-solopreneurs"
+                  "url": "https://asilidesign.fr/fr/formations/automatiser-avec-ia"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "Course",
+                  "name": "Votre site est-il trouvé ?",
+                  "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/fr/formations/audit-seo-diy"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "Course",
+                  "name": "Faire prouver son code à une IA",
+                  "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/fr/formations/prouver-son-code-avec-une-ia"
                 }
               }
             ]
@@ -948,9 +975,9 @@
         "en": {
           "title": "Free Courses — Tim Moyence",
           "nom": "Courses",
-          "description": "Interactive BTS CG and Bachelor courses, taught in live sessions, and free AI and web courses. Search for a course or browse them by track.",
+          "description": "Free courses built on real cases, about AI, the web and code, and the interactive BTS CG and Bachelor courses taught in live sessions.",
           "ogTitle": "Free Courses — Tim Moyence",
-          "ogDescription": "Interactive BTS CG and Bachelor courses, and free AI and web courses.",
+          "ogDescription": "Free courses built on real cases, and interactive BTS CG and Bachelor courses.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -961,14 +988,41 @@
                 "position": 1,
                 "item": {
                   "@type": "Course",
-                  "name": "AI for Solopreneurs",
-                  "description": "Overview of the best AI tools for entrepreneurs, followed by a live practical case study.",
+                  "name": "Automate a task without losing control",
+                  "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
                   "isAccessibleForFree": true,
-                  "duration": "PT30M",
-                  "url": "https://asilidesign.fr/en/formations/ia-solopreneurs"
+                  "url": "https://asilidesign.fr/en/formations/automatiser-avec-ia"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "Course",
+                  "name": "Can people find your site?",
+                  "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/en/formations/audit-seo-diy"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "Course",
+                  "name": "Make an AI prove its code",
+                  "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/en/formations/prouver-son-code-avec-une-ia"
                 }
               }
             ]
@@ -982,19 +1036,19 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-11-23",
+      "lastmod": "2026-12-20",
       "locales": {
         "fr": {
           "title": "Formation digitale — IA & web pour les pros",
-          "description": "Des formations IA et web gratuites pour artisans, commerces et indépendants : gagner du temps avec l'IA et vérifier soi-même que son site est trouvé.",
+          "description": "Des formations gratuites sur des cas réels : comprendre l’IA et décider, être trouvé sur Google, construire du logiciel et prouver qu’il marche.",
           "ogTitle": "Formation digitale — Asili Design",
-          "ogDescription": "Formations IA et web gratuites, pour les pros qui veulent gagner du temps et être trouvés."
+          "ogDescription": "Des formations gratuites sur des cas réels, avec un atelier corrigé dans chacune."
         },
         "en": {
           "title": "Digital training — AI & web for professionals",
-          "description": "Free AI and web courses for craftspeople, shops and independents: save time with AI and check for yourself that your website gets found.",
+          "description": "Free courses on real cases: understand AI and decide, be found on Google, build software and prove that it works.",
           "ogTitle": "Digital training — Asili Design",
-          "ogDescription": "Free AI and web courses for professionals who want to save time and be found."
+          "ogDescription": "Free courses on real cases, each with a marked exercise."
         }
       }
     },
@@ -1017,104 +1071,6 @@
           "description": "Interactive BTS CG and Bachelor courses, taught in live sessions with your instructor: applied maths, management and dashboards.",
           "ogTitle": "Classroom courses — Asili Design",
           "ogDescription": "Interactive BTS CG and Bachelor courses, taught in live sessions."
-        }
-      }
-    },
-    {
-      "id": "formations-ia-solopreneurs",
-      "path": "/formations/ia-solopreneurs",
-      "index": true,
-      "changefreq": "monthly",
-      "priority": 0.8,
-      "lastmod": "2026-11-25",
-      "locales": {
-        "fr": {
-          "title": "L'IA au service des solopreneurs — Tim Moyence",
-          "description": "Panorama des meilleurs outils IA pour solopreneurs et micro-entrepreneurs. Outils, cas pratique et prompt Gamma offert.",
-          "ogTitle": "L'IA au service des solopreneurs — Tim Moyence",
-          "ogDescription": "Panorama des meilleurs outils IA pour solopreneurs. Outils, cas pratique et prompt Gamma offert.",
-          "jsonLd": [
-            {
-              "@context": "https://schema.org",
-              "@type": "Course",
-              "name": "L'IA au service des solopreneurs",
-              "description": "Panorama des meilleurs outils IA pour solopreneurs et micro-entrepreneurs. 21 slides, cas pratique en live.",
-              "provider": {
-                "@id": "https://asilidesign.fr/#organization"
-              },
-              "isAccessibleForFree": true,
-              "duration": "PT30M",
-              "courseMode": "online",
-              "inLanguage": "fr",
-              "url": "https://asilidesign.fr/fr/formations/ia-solopreneurs"
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Quels outils IA sont présentés dans la formation ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "La formation couvre ChatGPT, Claude, Gemini pour le texte, Midjourney et Canva AI pour le visuel, les outils d'automatisation comme Zapier, et des outils de productivité comme Notion AI et Perplexity."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "La formation est-elle gratuite ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Oui, la formation est entièrement gratuite. Elle dure environ 30 minutes et comprend 21 slides consultables en ligne."
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "en": {
-          "title": "AI for Solopreneurs — Tim Moyence",
-          "description": "Overview of the best AI tools for solopreneurs and micro-entrepreneurs. Tools, practical case study and free Gamma prompt.",
-          "ogTitle": "AI for Solopreneurs — Tim Moyence",
-          "ogDescription": "Overview of the best AI tools for solopreneurs. Tools, practical case study and free Gamma prompt.",
-          "jsonLd": [
-            {
-              "@context": "https://schema.org",
-              "@type": "Course",
-              "name": "AI for Solopreneurs",
-              "description": "Overview of the best AI tools for solopreneurs and micro-entrepreneurs. 21 slides, live practical case study.",
-              "provider": {
-                "@id": "https://asilidesign.fr/#organization"
-              },
-              "isAccessibleForFree": true,
-              "duration": "PT30M",
-              "courseMode": "online",
-              "inLanguage": "en",
-              "url": "https://asilidesign.fr/en/formations/ia-solopreneurs"
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "What AI tools are covered in the course?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "The course covers ChatGPT, Claude, Gemini for text, Midjourney and Canva AI for visuals, automation tools like Zapier, and productivity tools like Notion AI and Perplexity."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Is the course free?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, the course is completely free. It lasts approximately 30 minutes and includes 21 slides available online."
-                  }
-                }
-              ]
-            }
-          ]
         }
       }
     },
@@ -2019,87 +1975,24 @@
       }
     },
     {
-      "id": "formations-ia-solopreneurs-toolkit",
-      "path": "/formations/ia-solopreneurs/toolkit",
-      "index": true,
-      "changefreq": "monthly",
-      "priority": 0.6,
-      "lastmod": "2026-09-25",
-      "locales": {
-        "fr": {
-          "title": "Toolkit IA pour solopreneurs — Boite a outils gratuite",
-          "nom": "Toolkit IA",
-          "description": "Recevez la boite a outils IA pour solopreneurs : outils, prix, budgets. Gratuit, dans votre inbox en 30 secondes.",
-          "ogTitle": "Toolkit IA pour solopreneurs",
-          "ogDescription": "Les meilleurs outils IA, les prix et les budgets — dans votre inbox en 30 secondes.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Toolkit IA pour solopreneurs",
-            "description": "Page de capture pour recevoir la boite a outils IA : outils, prix et budgets pour solopreneurs.",
-            "url": "https://asilidesign.fr/fr/formations/ia-solopreneurs/toolkit",
-            "isPartOf": {
-              "@id": "https://asilidesign.fr/#website"
-            }
-          }
-        },
-        "en": {
-          "title": "AI Toolkit for solopreneurs — Free toolbox",
-          "nom": "AI Toolkit",
-          "description": "Get the AI toolkit for solopreneurs: tools, pricing, budgets. Free, in your inbox in 30 seconds.",
-          "ogTitle": "AI Toolkit for solopreneurs",
-          "ogDescription": "The best AI tools, pricing and budgets — in your inbox in 30 seconds.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "AI Toolkit for solopreneurs",
-            "description": "Capture page to receive the AI toolkit: tools, pricing and budgets for solopreneurs.",
-            "url": "https://asilidesign.fr/en/formations/ia-solopreneurs/toolkit",
-            "isPartOf": {
-              "@id": "https://asilidesign.fr/#website"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "formations-ia-solopreneurs-toolkit-private",
-      "path": "/formations/ia-solopreneurs/toolkit/:token",
-      "index": false,
-      "locales": {
-        "fr": {
-          "title": "Votre Toolkit IA — Asili Design",
-          "description": "Votre boite a outils IA personnalisee.",
-          "ogTitle": "Votre Toolkit IA",
-          "ogDescription": "Acces a votre boite a outils IA personnalisee."
-        },
-        "en": {
-          "title": "Your AI Toolkit — Asili Design",
-          "description": "Your personalized AI toolbox.",
-          "ogTitle": "Your AI Toolkit",
-          "ogDescription": "Access your personalized AI toolbox."
-        }
-      }
-    },
-    {
       "id": "formations-automatiser-avec-ia",
       "path": "/formations/automatiser-avec-ia",
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-11-24",
+      "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Automatiser avec l'IA — 5 workflows pour entrepreneurs non-tech",
-          "description": "Formation gratuite de 25 minutes : 5 workflows IA testes en conditions reelles pour entrepreneurs, artisans et solopreneurs. Sans coder, sans abonnement paye.",
-          "ogTitle": "Automatiser avec l'IA — 5 workflows pour entrepreneurs non-tech",
-          "ogDescription": "5 workflows IA testes en conditions reelles : devis, emails, reseaux, factures, veille. Zero ligne de code.",
+          "title": "Automatiser une tâche avec l’IA sans perdre la main",
+          "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+          "ogTitle": "Automatiser une tâche avec l’IA sans perdre la main",
+          "ogDescription": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
-              "name": "Automatiser avec l'IA — 5 workflows pour entrepreneurs non-tech",
-              "description": "Formation gratuite de 25 minutes qui montre 5 workflows IA concrets (devis, emails recurrents, reseaux sociaux, factures, veille hebdo) sans coder et sans abonnement paye.",
+              "name": "Automatiser une tâche sans perdre la main",
+              "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2108,81 +2001,27 @@
               "inLanguage": "fr",
               "url": "https://asilidesign.fr/fr/formations/automatiser-avec-ia",
               "educationalLevel": "beginner",
-              "learningResourceType": "Workshop",
+              "learningResourceType": "Tutorial",
               "teaches": [
-                "Identifier 3 a 5 taches repetitives a automatiser",
-                "Mettre en place un workflow IA sans coder",
-                "Securiser le processus avec une checklist de relecture",
-                "Mesurer le gain de temps reel"
-              ]
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Dois-je savoir coder pour suivre cette formation ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Non. Zero ligne de code, zero API, zero webhook. Tous les workflows utilisent des interfaces graphiques standard."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Combien ca coute vraiment ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Zero euro pour demarrer. Les cinq workflows tournent sur les versions gratuites de ChatGPT, Perplexity, Buffer et Google Docs."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Et si l'IA se trompe sur un devis ou un email ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "La regle : l'IA accelere, vous validez. Chaque workflow integre une etape de relecture explicite avec une checklist d'une minute."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Mes donnees clients sont-elles reutilisees par l'IA ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Par defaut oui sur les versions gratuites. Desactivez l'entrainement sur vos echanges dans les parametres de ChatGPT ou de Perplexity : deux clics."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Combien de temps faut-il pour mettre en place un workflow ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Entre 15 et 30 minutes la premiere fois. Ensuite chaque usage prend moins de 3 minutes. ROI mesurable des la premiere semaine."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Puis-je obtenir un accompagnement personnalise ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Oui. Apres la formation vous recevez un email direct auquel vous pouvez repondre : je lis toutes les reponses et je donne un feedback gratuit sur votre premier workflow. Pour un accompagnement structure (audit + mise en place), consulter la page offre."
-                  }
-                }
+                "Choisir une tâche qui vaut la peine d’être confiée à une IA",
+                "Écrire ce qu’elle garde, ce qu’elle écarte et ce qu’elle fait quand elle hésite",
+                "Repérer une consigne cachée dans un message",
+                "Vérifier le résultat en quelques minutes"
               ]
             }
           ]
         },
         "en": {
-          "title": "Automate with AI — 5 workflows for non-technical entrepreneurs",
-          "description": "Free 25-minute training: 5 AI workflows tested in real conditions for entrepreneurs, craftspeople and solopreneurs. No code, no paid subscription.",
-          "ogTitle": "Automate with AI — 5 workflows for non-technical entrepreneurs",
-          "ogDescription": "5 AI workflows tested in real conditions: quotes, emails, social, invoices, monitoring. Zero code.",
+          "title": "Automate a task with AI without losing control",
+          "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
+          "ogTitle": "Automate a task with AI without losing control",
+          "ogDescription": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
-              "name": "Automate with AI — 5 workflows for non-technical entrepreneurs",
-              "description": "Free 25-minute training showing 5 concrete AI workflows (quotes, recurring emails, social media, invoices, weekly monitoring) without coding and without paid subscription.",
+              "name": "Automate a task without losing control",
+              "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2191,66 +2030,12 @@
               "inLanguage": "en",
               "url": "https://asilidesign.fr/en/formations/automatiser-avec-ia",
               "educationalLevel": "beginner",
-              "learningResourceType": "Workshop",
+              "learningResourceType": "Tutorial",
               "teaches": [
-                "Identify 3 to 5 repetitive tasks to automate",
-                "Set up an AI workflow without coding",
-                "Secure the process with a review checklist",
-                "Measure real time savings"
-              ]
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Do I need to know how to code?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Zero lines of code, no API, no webhook. Every workflow uses standard graphical interfaces."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How much does it really cost?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Zero euros to get started. The five workflows run on free versions of ChatGPT, Perplexity, Buffer and Google Docs."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What if AI makes a mistake on a quote or email?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "The rule: AI accelerates, you validate. Every workflow includes an explicit review step with a one-minute checklist."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Is my customer data reused by AI?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "By default yes on free versions. Turn off training on your conversations in the ChatGPT or Perplexity settings: two clicks."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How long does it take to set up a workflow?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Between 15 and 30 minutes the first time. Afterwards each use takes less than 3 minutes. ROI measurable within the first week."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can I get personalised support?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. After the training you receive a direct email you can reply to: I read every reply and give free feedback on your first workflow. For structured support (audit + setup), see the offer page."
-                  }
-                }
+                "Choose a task worth handing to an AI",
+                "Write what it keeps, what it discards and what it does when unsure",
+                "Spot an instruction hidden in a message",
+                "Check the result in a few minutes"
               ]
             }
           ]
@@ -2263,174 +2048,62 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-11-24",
+      "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Audit SEO DIY — 7 checks en 20 minutes avec 5 outils gratuits",
-          "description": "Formation gratuite de 20 minutes : 7 points a verifier sur votre site avec 5 outils SEO gratuits. Pour entrepreneurs et TPE, sans jargon.",
-          "ogTitle": "Audit SEO DIY — 7 checks en 20 minutes",
-          "ogDescription": "7 checks SEO concrets, 5 outils gratuits, 20 minutes — pour savoir si Google trouve vraiment votre site.",
+          "title": "Votre site est-il trouvé ? Lire ses chiffres Google",
+          "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+          "ogTitle": "Votre site est-il trouvé ? Lire ses chiffres Google",
+          "ogDescription": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
-              "name": "Audit SEO DIY — 7 checks en 20 minutes avec 5 outils gratuits",
-              "description": "Formation gratuite de 20 minutes pour entrepreneurs et TPE qui veulent auditer leur site web sans payer un pro. Sept checks concrets avec 5 outils gratuits.",
+              "name": "Votre site est-il trouvé ?",
+              "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
               "isAccessibleForFree": true,
-              "duration": "PT20M",
               "courseMode": "online",
               "inLanguage": "fr",
               "url": "https://asilidesign.fr/fr/formations/audit-seo-diy",
               "educationalLevel": "beginner",
               "learningResourceType": "Tutorial",
               "teaches": [
-                "Verifier en 30 secondes si Google a indexe votre site",
-                "Identifier les 3 problemes SEO qui coutent le plus de clients",
-                "Utiliser 5 outils SEO gratuits (Google Search Console, PageSpeed)",
-                "Produire un rapport d'audit d'une page imprimable",
-                "Savoir quand un audit DIY ne suffit plus"
-              ]
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Puis-je faire cet audit sans competence technique ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Oui entierement. Chaque check utilise Google directement ou des outils en ligne avec un formulaire. Aucun terminal, aucun code, aucune configuration serveur."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Combien de temps avant de voir des resultats ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Les corrections techniques (indexation, vitesse) produisent des effets visibles en 2 a 4 semaines. Les ameliorations de contenu prennent 3 a 6 mois pour grimper dans les resultats."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Faut-il refaire un audit chaque mois ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Non. Un audit complet tous les 6 mois suffit. Entre deux, un check mensuel de 20 minutes sur Google Search Console detecte les problemes qui apparaissent."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Le SEO marche-t-il encore en 2026 avec l'essor des IA ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Oui, plus que jamais. Les IA citent preferentiellement les sites bien optimises. Le SEO 2026 = SEO classique (Google) + AEO (moteurs de reponse)."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Quand un audit DIY ne suffit-il plus ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Chute brutale de trafic (> 30%), migration de site, e-commerce > 500 pages, concurrence agressive sur mots-cles a fort CA. Dans ces cas, l'analyse depasse le DIY."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Dois-je payer Semrush ou Ahrefs ?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Pour une petite entreprise < 10 000 visites/mois, non. Les 5 outils gratuits couvrent 90% des besoins. Les SaaS payants deviennent utiles au-dela."
-                  }
-                }
+                "Lire les quatre chiffres de la Search Console",
+                "Distinguer une page peu montrée d’une page que personne ne choisit",
+                "Écrire un titre qui annonce un résultat",
+                "Vérifier, un mois plus tard, si le changement a servi"
               ]
             }
           ]
         },
         "en": {
-          "title": "DIY SEO Audit — 7 checks in 20 minutes with 5 free tools",
-          "description": "Free 20-minute training: 7 checks to run on your website with 5 free SEO tools. For entrepreneurs and small businesses, no jargon.",
-          "ogTitle": "DIY SEO Audit — 7 checks in 20 minutes",
-          "ogDescription": "7 concrete SEO checks, 5 free tools, 20 minutes — to know if Google actually finds your website.",
+          "title": "Can people find your site? Read your Google figures",
+          "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+          "ogTitle": "Can people find your site? Read your Google figures",
+          "ogDescription": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
-              "name": "DIY SEO Audit — 7 checks in 20 minutes with 5 free tools",
-              "description": "Free 20-minute training for entrepreneurs and small businesses who want to audit their website without paying for a professional. Seven concrete checks with 5 free tools.",
+              "name": "Can people find your site?",
+              "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
               "isAccessibleForFree": true,
-              "duration": "PT20M",
               "courseMode": "online",
               "inLanguage": "en",
               "url": "https://asilidesign.fr/en/formations/audit-seo-diy",
               "educationalLevel": "beginner",
               "learningResourceType": "Tutorial",
               "teaches": [
-                "Check in 30 seconds if Google has indexed your website",
-                "Identify the 3 SEO issues costing you the most customers",
-                "Use 5 free SEO tools (Google Search Console, PageSpeed)",
-                "Produce a one-page printable audit report",
-                "Know when a DIY audit is no longer enough"
-              ]
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Can I run this audit without technical skills?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, entirely. Every check uses either Google directly or online tools with a form. No terminal, no code, no server configuration."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How long before I see results?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Technical fixes (indexing, speed) produce visible effects in 2 to 4 weeks. Content improvements take 3 to 6 months to climb in results."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Should I redo the audit every month?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. A full audit every 6 months is enough. In between, a monthly 20-minute check on Google Search Console detects emerging problems."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Does SEO still work in 2026 with AI?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, more than ever. AIs preferentially cite well-optimised sites. 2026 SEO = classic SEO (Google) + AEO (answer engines)."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "When is a DIY audit no longer enough?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Sudden traffic drop (> 30%), site migration, e-commerce with > 500 pages, aggressive competition on high-revenue keywords. These cases go beyond DIY."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Should I pay for Semrush or Ahrefs?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "For a small business with < 10,000 monthly visits, no. The 5 free tools cover 90% of needs. Paid SaaS become useful beyond that."
-                  }
-                }
+                "Read the four Search Console figures",
+                "Tell a page Google rarely shows from a page nobody chooses",
+                "Write a title that announces a result",
+                "Check, a month later, whether the change helped"
               ]
             }
           ]

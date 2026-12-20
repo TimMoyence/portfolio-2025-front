@@ -19,12 +19,11 @@ const pathToSources = {
   '/offer': ['src/app/features/offer'],
   '/growth-audit': ['src/app/features/growth-audit'],
   '/formations': ['src/app/features/formations'],
-  '/formations/ia-solopreneurs': ['src/app/features/formations/ia-solopreneurs'],
-  '/formations/ia-solopreneurs/toolkit': ['src/app/features/formations/ia-solopreneurs/toolkit'],
+  '/formations/digitale': ['src/app/features/formations/catalogue'],
   ...Object.fromEntries(
     ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
       `/formations/${slug}`,
-      [`src/app/features/formations/en-ligne/contenus/${slug}.ts`],
+      ['titres', slug].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
     ]),
   ),
   '/terms': ['src/app/features/annexes/terms'],

@@ -165,7 +165,7 @@ h2 {
     position: absolute;
     inset: 0;
     border: 2.5px solid var(--ink, #0c0902);
-    background-color: var(--slide-deck-bg, var(--cream, #fffaf2));
+    background-color: var(--cream, #fffaf2);
     box-sizing: border-box;
     content: '';
     transform: rotate(45deg);
@@ -208,7 +208,7 @@ h2 {
 
 .slide-scatter__source {
   @include figure.source;
-  color: var(--text-muted, var(--slide-text-muted));
+  color: var(--slide-text-muted);
 }
 
 @container (min-height: 0px) {

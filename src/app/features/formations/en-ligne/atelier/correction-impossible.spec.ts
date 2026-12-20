@@ -4,7 +4,7 @@ import {
   AVIS_RENDU,
   createAtelierPortStub,
   refusHttp,
-} from '../../../../../testing/formations/atelier.factory';
+} from '../../../../../testing/factories/formations/atelier.factory';
 import { annonces } from '../../../../../testing/dom/annonces';
 import {
   type AtelierMonte,

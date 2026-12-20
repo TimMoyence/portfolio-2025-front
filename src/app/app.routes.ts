@@ -191,36 +191,6 @@ export const routes: Routes = [
       ),
     data: { seoKey: `formations-${famille}`, famille },
   })),
-  {
-    path: 'formations/ia-solopreneurs/toolkit/:token',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/toolkit-private/toolkit-private.component').then(
-        (m) => m.ToolkitPrivateComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs-toolkit-private',
-    },
-  },
-  {
-    path: 'formations/ia-solopreneurs/toolkit',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/toolkit/toolkit.component').then(
-        (m) => m.ToolkitComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs-toolkit',
-    },
-  },
-  {
-    path: 'formations/ia-solopreneurs',
-    loadComponent: () =>
-      import('./features/formations/ia-solopreneurs/ia-solopreneurs.component').then(
-        (m) => m.IaSolopreneursComponent,
-      ),
-    data: {
-      seoKey: 'formations-ia-solopreneurs',
-    },
-  },
   ...COURS_EN_SEANCE.map((slug) => ({
     path: cheminDuCoursEnSeance(slug),
     canActivate: [coursEntreeGuard],

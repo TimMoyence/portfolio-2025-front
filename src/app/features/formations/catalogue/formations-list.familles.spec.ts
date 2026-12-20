@@ -5,16 +5,14 @@ import {
   liensAffiches,
   pucesRendues,
   saisir,
-  SECTIONS_ATTENDUES,
+  SECTIONS_DES_COURS,
+  SECTIONS_GRATUITES,
   sectionsRendues,
 } from '../../../../testing/dom/catalogue-des-formations';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { routes } from '../../../app.routes';
 import { FormationsListComponent } from './formations-list.component';
 import { FORMATIONS } from './formations-list.data';
-
-const SECTIONS_DES_COURS = SECTIONS_ATTENDUES.slice(0, 3);
-const SECTION_DIGITALE = SECTIONS_ATTENDUES[3];
 
 const pageDe = (
   famille?: 'digitale' | 'cours',
@@ -36,19 +34,24 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
   describe('/formations/digitale', () => {
     const page = pageDe('digitale');
 
-    it('REC-04 · titre « Formation digitale », les seules cartes IA & web, et aucune puce', () => {
+    it('REC-04 · titre « Formation digitale », les seules formations gratuites, et une puce par parcours', () => {
       const racine = racineDe(page());
 
       expect(titreDe(racine)).toBe('Formation digitale');
-      expect(liensAffiches(racine)).toEqual(SECTION_DIGITALE[1]);
-      expect(pucesRendues(racine)).toEqual([]);
+      expect(sectionsRendues(racine).map(({ titre, liens }) => [titre, liens])).toEqual(
+        SECTIONS_GRATUITES.map(([titre, liens]) => [titre, liens]),
+      );
+      expect(pucesRendues(racine).map(({ libelle }) => libelle)).toEqual([
+        'Toutes',
+        ...SECTIONS_GRATUITES.map(([titre]) => titre),
+      ]);
     });
   });
 
   describe('/formations/cours', () => {
     const page = pageDe('cours');
 
-    it('REC-04 · titre « Formation cours », les sections BTS CG et Bachelor, sans carte IA & web', () => {
+    it('REC-04 · titre « Formation cours », les sections BTS CG et Bachelor, sans formation gratuite', () => {
       const racine = racineDe(page());
 
       expect(titreDe(racine)).toBe('Formation cours');
@@ -62,10 +65,10 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
     });
 
     it('REC-04 · la recherche ne fouille que les cours', () => {
-      saisir(page(), 'IA solopreneurs');
+      saisir(page(), 'référencement');
 
       expect((racineDe(page()).textContent ?? '').replace(/\s+/g, ' ')).toContain(
-        'Aucune formation ne correspond à « IA solopreneurs »',
+        'Aucune formation ne correspond à « référencement »',
       );
     });
   });
