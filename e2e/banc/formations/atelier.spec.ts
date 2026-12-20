@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { erreursDe } from '../../vitrine/ouvrir';
 
 type Atelier = Record<'fr' | 'en', { readonly corrige: string }>;
 
@@ -18,11 +19,7 @@ test.describe('NAV-1 · le parcours d’une formation sur le vrai back', () => {
       test(`NAV-1 · ${slug} à ${largeur} px : sans clé OpenAI, l’atelier le dit et ouvre le corrigé`, async ({
         page,
       }) => {
-        const erreurs: string[] = [];
-        page.on('console', (message) => {
-          if (message.type() === 'error') erreurs.push(message.text());
-        });
-        page.on('pageerror', (erreur) => erreurs.push(erreur.message));
+        const erreurs = erreursDe(page);
         await page.setViewportSize({ width: largeur, height: 900 });
 
         await page.goto(`/fr/formations/${slug}`);

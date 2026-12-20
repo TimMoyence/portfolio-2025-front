@@ -11,37 +11,44 @@ import { METADONNEES_DU_SITE } from '../../core/seo/site-servi';
 import { FormationsListComponent } from './catalogue/formations-list.component';
 import { CONTENUS } from './en-ligne/contenus/contenus';
 
+const GRAND_PUBLIC = '/formations/prompt-grand-public';
+const DECIDEURS = '/formations/prompt-decideurs';
+const DEVELOPPEURS = '/formations/prompt-developpeurs';
 const AUTOMATISER = '/formations/automatiser-avec-ia';
 const AUDIT = '/formations/audit-seo-diy';
 const PROUVER = '/formations/prouver-son-code-avec-une-ia';
 
 const PARCOURS_GRATUITS = [
-  ['Comprendre et décider', 2, [AUTOMATISER, AUDIT]],
-  ['Construire et prouver', 1, [PROUVER]],
+  ['Grand public', 2, [GRAND_PUBLIC, AUTOMATISER]],
+  ['Décideurs', 2, [DECIDEURS, AUDIT]],
+  ['Développeurs', 2, [DEVELOPPEURS, PROUVER]],
 ];
 
-describe('CAT-1 · les formations gratuites ouvrent le catalogue', () => {
+describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rangées par public', () => {
   describe('/formations', () => {
     const page = montagePage(FormationsListComponent);
     const racine = (): HTMLElement => page().nativeElement as HTMLElement;
     const sections = (): unknown[] =>
       sectionsRendues(racine()).map(({ titre, nombre, liens }) => [titre, nombre, liens]);
 
-    it('CAT-1 · les deux parcours gratuits précèdent les trois sections de cours', () => {
-      expect(sections().slice(0, 2)).toEqual(PARCOURS_GRATUITS);
+    it('PUB-1 · les trois publics précèdent les trois sections de cours', () => {
+      expect(sections().slice(0, 3)).toEqual(PARCOURS_GRATUITS);
       expect(
         sectionsRendues(racine())
-          .slice(2)
+          .slice(3)
           .map(({ titre }) => titre),
       ).toEqual(['BTS CG 1re année', 'BTS CG 2e année', 'Bachelor 3']);
     });
 
     it('CAT-1 · chaque carte gratuite porte le titre de sa page et promet un atelier corrigé', () => {
-      const cartes = Array.from(racine().querySelectorAll('.formation')).slice(0, 3);
+      const cartes = Array.from(racine().querySelectorAll('.formation')).slice(0, 6);
 
       expect(cartes.map((carte) => carte.querySelector('h3')?.textContent?.trim())).toEqual([
+        CONTENUS['prompt-grand-public'].titre,
         CONTENUS['automatiser-avec-ia'].titre,
+        CONTENUS['prompt-decideurs'].titre,
         CONTENUS['audit-seo-diy'].titre,
+        CONTENUS['prompt-developpeurs'].titre,
         CONTENUS['prouver-son-code-avec-une-ia'].titre,
       ]);
       expect(cartes.filter((carte) => !/atelier corrigé/i.test(carte.textContent ?? ''))).toEqual(
@@ -55,10 +62,32 @@ describe('CAT-1 · les formations gratuites ouvrent le catalogue', () => {
       expect(liensAffiches(racine())).toEqual([PROUVER]);
     });
 
-    it('CAT-1 · « code » trouve la formation pour développeurs, puis tous les cours', () => {
+    it('PUB-1 · la carte d’un niveau porte son format', () => {
+      const formats = [GRAND_PUBLIC, DECIDEURS, DEVELOPPEURS].map(
+        (lien) =>
+          racine().querySelector(`a[href="${lien}"]`)?.closest('.formation')?.textContent ?? '',
+      );
+
+      expect(formats.filter((texte) => !texte.includes('Paris + atelier corrigé'))).toEqual([]);
+    });
+
+    it('PUB-1 · « à lire + atelier corrigé » ne trouve que les trois formations à lire', () => {
+      saisir(page(), 'à lire + atelier corrigé');
+
+      expect(liensAffiches(racine())).toEqual([AUTOMATISER, AUDIT, PROUVER]);
+    });
+
+    it('PUB-1 · « seo » ne trouve que la formation au référencement', () => {
+      saisir(page(), 'seo');
+
+      expect(liensAffiches(racine())).toEqual([AUDIT]);
+    });
+
+    it('CAT-1 · PUB-1 · « code » trouve les formations pour développeurs, puis tous les cours', () => {
       saisir(page(), 'code');
 
       expect(liensAffiches(racine())).toEqual([
+        DEVELOPPEURS,
         PROUVER,
         ...COURS_EN_SEANCE.map((slug) => `/formations/${slug}`),
       ]);
@@ -67,6 +96,12 @@ describe('CAT-1 · les formations gratuites ouvrent le catalogue', () => {
     it('CAT-1 · ni IA solopreneurs ni toolkit dans les cartes', () => {
       expect(racine().innerHTML).not.toMatch(/solopreneurs|toolkit/i);
     });
+
+    it('PUB-1 · ni ancien parcours, ni cas réel promis pour toutes les formations', () => {
+      expect(racine().textContent).not.toMatch(
+        /Comprendre et décider|Construire et prouver|cas réels/,
+      );
+    });
   });
 
   describe('/formations/digitale', () => {
@@ -74,7 +109,7 @@ describe('CAT-1 · les formations gratuites ouvrent le catalogue', () => {
       avantRendu: (fixture) => fixture.componentRef.setInput('famille', 'digitale'),
     });
 
-    it('CAT-1 · la page digitale sert les trois formations, dans leurs deux parcours', () => {
+    it('CAT-1 · PUB-1 · la page digitale sert les six formations, par public', () => {
       expect(
         sectionsRendues(page().nativeElement as HTMLElement).map(({ titre, nombre, liens }) => [
           titre,
@@ -85,10 +120,22 @@ describe('CAT-1 · les formations gratuites ouvrent le catalogue', () => {
     });
   });
 
-  it('CAT-1 · la navigation compte trois formations', () => {
+  for (const chemin of ['/formations', '/formations/digitale']) {
+    it(`PUB-1 · ${chemin} : ni titre ni description ne promet un cas réel partout`, () => {
+      const fiche = METADONNEES_DU_SITE.pages.find(({ path }) => path === chemin);
+      const textes = Object.values(fiche?.locales ?? {}).flatMap(
+        ({ title, description, ogDescription }) => [title, description, ogDescription],
+      );
+
+      expect(textes.length).toBe(6);
+      expect(textes.filter((texte) => /cas réels|real cases/i.test(texte ?? ''))).toEqual([]);
+    });
+  }
+
+  it('CAT-1 · PUB-1 · la navigation compte six formations', () => {
     const digitale = ENTREES_DE_FORMATION.find(({ lien }) => lien === '/formations/digitale');
 
-    expect(digitale?.detail).toContain('3 formations');
+    expect(digitale?.detail).toContain('6 formations');
   });
 
   it('CAT-1 · le plan du site ne cite ni IA solopreneurs ni toolkit', () => {

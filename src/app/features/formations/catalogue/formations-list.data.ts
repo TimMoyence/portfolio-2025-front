@@ -5,6 +5,7 @@ import {
   type SlugDeFormation,
 } from '../../../core/config/formations-en-ligne';
 import { TITRES } from '../en-ligne/contenus/titres';
+import { NIVEAUX, PUBLICS } from '../en-ligne/publics';
 
 interface FormationMeta {
   key: string;
@@ -24,7 +25,7 @@ export interface FormationCard {
 }
 
 export type Parcours =
-  'comprendre-decider' | 'construire-prouver' | 'bts-cg-1' | 'bts-cg-2' | 'bachelor-3';
+  'grand-public' | 'decideurs' | 'developpeurs' | 'bts-cg-1' | 'bts-cg-2' | 'bachelor-3';
 
 export interface DefinitionDuParcours {
   readonly id: Parcours;
@@ -32,14 +33,9 @@ export interface DefinitionDuParcours {
 }
 
 export const PARCOURS: readonly DefinitionDuParcours[] = [
-  {
-    id: 'comprendre-decider',
-    titre: $localize`:@@formations.parcours.comprendre-decider:Comprendre et décider`,
-  },
-  {
-    id: 'construire-prouver',
-    titre: $localize`:@@formations.parcours.construire-prouver:Construire et prouver`,
-  },
+  { id: 'grand-public', titre: PUBLICS['grand-public'] },
+  { id: 'decideurs', titre: PUBLICS.decideurs },
+  { id: 'developpeurs', titre: PUBLICS.developpeurs },
   { id: 'bts-cg-1', titre: $localize`:@@formations.parcours.bts-cg-1:BTS CG 1re année` },
   { id: 'bts-cg-2', titre: $localize`:@@formations.parcours.bts-cg-2:BTS CG 2e année` },
   { id: 'bachelor-3', titre: $localize`:@@formations.parcours.bachelor-3:Bachelor 3` },
@@ -96,6 +92,9 @@ function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard 
   });
 }
 
+const FORMAT_A_LIRE = $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`;
+const FORMAT_A_PARIER = $localize`:@@formations-list.paris.format:Paris + atelier corrigé`;
+
 type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description' | 'parcours'> & {
   readonly slug: SlugDeFormation;
 };
@@ -106,29 +105,47 @@ function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): Formatio
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
     duree: dureeDeLaFormation(slug),
-    format: $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`,
+    format: NIVEAUX.some((niveau) => niveau.slug === slug) ? FORMAT_A_PARIER : FORMAT_A_LIRE,
     variant: 'default',
   });
 }
 
 export const FORMATIONS: readonly FormationCard[] = [
   formationEnLigne({
+    slug: 'prompt-grand-public',
+    badge: $localize`:@@formations-list.gp.badge:Écrire à une IA`,
+    description: $localize`:@@formations-list.gp.description:Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.`,
+    parcours: 'grand-public',
+  }),
+  formationEnLigne({
     slug: 'automatiser-avec-ia',
     badge: $localize`:@@formations-list.automatiser.badge:IA au quotidien`,
     description: $localize`:@@formations-list.automatiser.description:Une IA trie vos messages en quelques secondes, et se trompe parfois avec aplomb. Écrivez les règles qui lui laissent le travail et vous gardent la décision.`,
-    parcours: 'comprendre-decider',
+    parcours: 'grand-public',
+  }),
+  formationEnLigne({
+    slug: 'prompt-decideurs',
+    badge: $localize`:@@formations-list.dec.badge:IA en équipe`,
+    description: $localize`:@@formations-list.dec.description:Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.`,
+    parcours: 'decideurs',
   }),
   formationEnLigne({
     slug: 'audit-seo-diy',
     badge: $localize`:@@formations-list.trouve.badge:Référencement (SEO)`,
     description: $localize`:@@formations-list.trouve.description:Mes propres pages ont été montrées 2\u00a0930 fois sur Google, et choisies 3 fois. Apprenez à lire vos chiffres, puis à écrire un titre qui donne envie de cliquer.`,
-    parcours: 'comprendre-decider',
+    parcours: 'decideurs',
+  }),
+  formationEnLigne({
+    slug: 'prompt-developpeurs',
+    badge: $localize`:@@formations-list.dev.badge:Agents de code`,
+    description: $localize`:@@formations-list.dev.description:« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.`,
+    parcours: 'developpeurs',
   }),
   formationEnLigne({
     slug: 'prouver-son-code-avec-une-ia',
     badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
     description: $localize`:@@formations-list.prouver.description:Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.`,
-    parcours: 'construire-prouver',
+    parcours: 'developpeurs',
   }),
   coursEnSeance({
     slug: 'b1-01-proportions-pourcentages',

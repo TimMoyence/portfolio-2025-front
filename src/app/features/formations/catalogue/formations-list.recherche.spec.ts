@@ -83,14 +83,15 @@ describe('CAT-03 · recherche dans le catalogue', () => {
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
       ['Toutes', 2],
-      ['Comprendre et décider', 0],
-      ['Construire et prouver', 1],
+      ['Grand public', 0],
+      ['Décideurs', 0],
+      ['Développeurs', 1],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
       ['Bachelor 3', 1],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
-      ['Construire et prouver', 1],
+      ['Développeurs', 1],
       ['Bachelor 3', 1],
     ]);
   });

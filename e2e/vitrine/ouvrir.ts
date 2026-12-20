@@ -20,6 +20,15 @@ export const attendreAngular = async (page: Page): Promise<void> => {
   await page.waitForFunction(() => document.querySelector('app-root[ng-version]') !== null);
 };
 
+export function erreursDe(page: Page): readonly string[] {
+  const erreurs: string[] = [];
+  page.on('pageerror', ({ message }) => erreurs.push(message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') erreurs.push(message.text());
+  });
+  return erreurs;
+}
+
 export async function ouvrir(page: Page, chemin: string): Promise<void> {
   await page.goto(chemin);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

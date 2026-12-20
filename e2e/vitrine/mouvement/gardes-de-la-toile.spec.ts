@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ouvrir } from '../ouvrir';
+import { erreursDe, ouvrir } from '../ouvrir';
 import {
   contourDeLaPremiereCarteSurvolee,
   image,
@@ -24,11 +24,7 @@ test.describe('écran sans survol', () => {
 });
 
 test('CON-06 · un navigateur qui refuse le dessin 2D ne lève aucune erreur', async ({ page }) => {
-  const erreurs: string[] = [];
-  page.on('pageerror', ({ message }) => erreurs.push(message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') erreurs.push(message.text());
-  });
+  const erreurs = erreursDe(page);
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
   });

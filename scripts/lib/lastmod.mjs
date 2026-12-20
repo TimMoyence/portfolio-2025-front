@@ -1,3 +1,40 @@
+export const SOURCES_DES_PAGES = {
+  '/': ['src/app/features/home', 'src/app/app.component.ts'],
+  '/presentation': ['src/app/features/presentation'],
+  '/projets': ['src/app/features/projets'],
+  '/contact': ['src/app/features/contact'],
+  '/offer': ['src/app/features/offer'],
+  '/growth-audit': ['src/app/features/growth-audit'],
+  '/formations': ['src/app/features/formations'],
+  '/formations/digitale': ['src/app/features/formations/catalogue'],
+  ...Object.fromEntries(
+    ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
+      `/formations/${slug}`,
+      ['titres', slug].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
+    ]),
+  ),
+  ...Object.fromEntries(
+    [
+      ['grand-public', 'preuves'],
+      ['decideurs', 'preuves'],
+      ['developpeurs', 'preuves-des-agents'],
+    ].map(([niveau, preuves]) => [
+      `/formations/prompt-${niveau}`,
+      ['titres', `prompt/prompt-${niveau}`, `prompt/paris-${niveau}`, `prompt/${preuves}`].map(
+        (nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`,
+      ),
+    ]),
+  ),
+  '/terms': ['src/app/features/annexes/terms'],
+  '/privacy': ['src/app/features/annexes/privacy'],
+  '/login': ['src/app/features/auth'],
+  '/register': ['src/app/features/auth'],
+  '/forgot-password': ['src/app/features/auth'],
+  '/reset-password': ['src/app/features/auth'],
+  '/verify-email': ['src/app/features/auth'],
+  '/profil': ['src/app/features/profile'],
+};
+
 /**
  * @param {string} texte
  * @returns {Set<string>}

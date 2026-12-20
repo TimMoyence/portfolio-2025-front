@@ -1,0 +1,77 @@
+import type {
+  Curseur,
+  Etude,
+  PariAOptions,
+  PariAuCurseur,
+} from '../../../app/features/formations/en-ligne/paris/pari.model';
+
+function buildEtude(surcharge: Partial<Etude> = {}): Etude {
+  return {
+    titre: 'Une étude d’essai',
+    lien: 'https://arxiv.org/abs/2512.05858',
+    date: '2025-12-05',
+    modeles: '6 modèles d’essai',
+    ...surcharge,
+  };
+}
+
+const COMMUN = {
+  pratique: 'expert',
+  nom: 'Jouer l’expert',
+  situation: 'Deux demandes, une seule question.',
+  effet: 'sans-effet',
+  lecon: 'Décrivez votre situation.',
+  preuves: [
+    {
+      etude: buildEtude(),
+      mesure: '498 questions, aucun gain fiable.',
+      limite: 'Le ton n’est pas mesuré.',
+    },
+  ],
+} as const;
+
+const question = (intitule: string, juste: number) => ({
+  intitule,
+  options: [{ nom: 'La première' }, { nom: 'La seconde' }, { nom: 'Aucune différence' }],
+  juste,
+});
+
+export function buildDuel(surcharge: Partial<PariAOptions> = {}): PariAOptions {
+  return {
+    ...COMMUN,
+    forme: 'duel',
+    questions: [question('Laquelle répond juste le plus souvent ?', 2)],
+    ...surcharge,
+  };
+}
+
+export function buildCadrans(surcharge: Partial<PariAOptions> = {}): PariAOptions {
+  return {
+    ...COMMUN,
+    pratique: 'reflechis',
+    nom: 'Écrire « réfléchis étape par étape »',
+    forme: 'cadrans',
+    questions: [question('Bonnes réponses', 1), question('Temps de réponse', 2)],
+    ...surcharge,
+  };
+}
+
+export function buildCurseur(surcharge: Partial<Curseur> = {}): PariAuCurseur {
+  return {
+    ...COMMUN,
+    pratique: 'tout-dire',
+    nom: 'Tout dire au départ',
+    effet: 'aide',
+    forme: 'curseur',
+    curseur: {
+      intitule: 'De combien la réussite baisse-t-elle ?',
+      bornes: { min: 0, max: 100 },
+      pas: 5,
+      depart: 0,
+      unite: '%',
+      mesure: { min: 39, max: 39 },
+      accepte: { min: 35, max: 45 },
+      ...surcharge,
+    },
+  };
+}

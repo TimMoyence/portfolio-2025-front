@@ -1,3 +1,5 @@
+import type { Pari } from './paris/pari.model';
+
 export type Note = `${number}`;
 
 export interface SourceDatee {
@@ -29,13 +31,26 @@ export interface CasReel {
   readonly lien: { readonly libelle: string; readonly adresse: string };
 }
 
-export interface ContenuDeFormation {
+interface ContenuCommun {
   readonly titre: string;
   readonly accroche: string;
   readonly promesses: readonly string[];
-  readonly cas: CasReel;
-  readonly explication: readonly PassageExplique[];
   readonly methode: { readonly mode: string; readonly aCopier: string };
   readonly limites: readonly string[];
-  readonly sources: readonly SourceDatee[];
 }
+
+export interface FormationACasReel extends ContenuCommun {
+  readonly cas: CasReel;
+  readonly explication: readonly PassageExplique[];
+  readonly sources: readonly SourceDatee[];
+  readonly paris?: undefined;
+}
+
+export interface NiveauDeFormation extends ContenuCommun {
+  readonly paris: readonly Pari[];
+  readonly cas?: undefined;
+  readonly explication?: undefined;
+  readonly sources?: undefined;
+}
+
+export type ContenuDeFormation = FormationACasReel | NiveauDeFormation;

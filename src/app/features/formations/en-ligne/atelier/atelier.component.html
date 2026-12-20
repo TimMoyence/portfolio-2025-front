@@ -1,5 +1,12 @@
 <p class="atelier__consigne">{{ enonce().consigne }}</p>
 
+@if (enonce().demandeDeDepart; as demande) {
+  <div class="atelier__depart">
+    <h3 i18n="@@atelier.depart">La demande de départ</h3>
+    <blockquote>{{ demande }}</blockquote>
+  </div>
+}
+
 <ol class="atelier__matiere">
   @for (piece of enonce().matiere; track piece.titre) {
     <li>
@@ -85,6 +92,17 @@
           }
           &ngsp;<span class="avis__intitule">{{ critere.intitule }}</span
           >&ngsp;
+          @if (enonce().demandeDeDepart) {
+            @if (departDe(critere.id); as depart) {
+              <p class="avis__depart" i18n="@@atelier.departDisait">
+                La demande de départ disait : « {{ depart }} »
+              </p>
+            } @else {
+              <p class="avis__depart" i18n="@@atelier.departTaisait">
+                La demande de départ n’en disait rien
+              </p>
+            }
+          }
           @switch (critere.etat) {
             @case ('reussi') {
               <p i18n="@@atelier.citation">Vous écrivez : « {{ critere.citation }} »</p>

@@ -1,4 +1,5 @@
 @use '../../../styles-shared/mise-en-page/mono';
+@use '../../../styles-shared/composants/lists';
 @use './lecture';
 
 .formation {
@@ -15,6 +16,28 @@
 
 .formation__signature {
   @include lecture.note;
+}
+
+.niveaux ul {
+  @include lists.list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a,
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-strong);
+  }
+
+  [aria-current='page'] {
+    @include lecture.choisi;
+  }
 }
 
 .partie {
@@ -59,9 +82,7 @@
   margin-block: var(--s-3);
 
   figcaption {
-    margin-bottom: 0.5rem;
-    color: var(--text-mute);
-    font-size: 0.9rem;
+    @include lecture.legende;
   }
 
   pre {
@@ -82,9 +103,7 @@
   line-height: 1.4;
 
   caption {
-    margin-bottom: 0.5rem;
-    color: var(--text-mute);
-    font-size: 0.9rem;
+    @include lecture.legende;
     text-align: left;
   }
 
@@ -117,6 +136,14 @@
 .methode {
   @include lecture.piece;
   margin-block: var(--s-3);
+}
+
+.sources {
+  margin-top: var(--s-3);
+
+  summary {
+    @include lecture.repli;
+  }
 }
 
 .source a {

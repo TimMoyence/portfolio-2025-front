@@ -3,9 +3,7 @@
 @use '../lecture';
 
 :host {
-  display: grid;
-  gap: var(--s-4);
-  margin-top: var(--s-3);
+  @include lecture.manipulation;
 }
 
 h3 {
@@ -16,16 +14,24 @@ p {
   @include lecture.paragraphe;
 }
 
+.atelier__depart {
+  padding: var(--s-3);
+  border-left: 3px solid var(--gold-deep);
+  background: var(--surface);
+
+  blockquote {
+    @include lecture.paragraphe;
+    margin-top: 0.5rem;
+  }
+}
+
 .atelier__matiere {
   @include lists.list-reset;
   display: grid;
   gap: var(--s-3);
 
   li {
-    padding: var(--s-3);
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    background: var(--surface);
+    @include lecture.carte;
   }
 
   pre {
@@ -121,6 +127,10 @@ p {
   }
 }
 
+.avis__depart {
+  color: var(--text-mute);
+}
+
 .avis__intitule {
   color: var(--text-strong);
 }
@@ -131,9 +141,7 @@ p {
   border-radius: var(--r);
 
   summary {
-    color: var(--teal-deep);
-    font-weight: 600;
-    cursor: pointer;
+    @include lecture.repli;
   }
 
   p {

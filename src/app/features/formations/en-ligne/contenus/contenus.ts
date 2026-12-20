@@ -2,9 +2,15 @@ import type { SlugDeFormation } from '../../../../core/config/formations-en-lign
 import type { ContenuDeFormation } from '../formation.model';
 import { AUDIT_SEO_DIY } from './audit-seo-diy';
 import { AUTOMATISER_AVEC_IA } from './automatiser-avec-ia';
+import { PROMPT_GRAND_PUBLIC } from './prompt/prompt-grand-public';
+import { PROMPT_DECIDEURS } from './prompt/prompt-decideurs';
+import { PROMPT_DEVELOPPEURS } from './prompt/prompt-developpeurs';
 import { PROUVER_SON_CODE_AVEC_UNE_IA } from './prouver-son-code-avec-une-ia';
 
 export const CONTENUS: Readonly<Record<SlugDeFormation, ContenuDeFormation>> = {
+  'prompt-grand-public': PROMPT_GRAND_PUBLIC,
+  'prompt-decideurs': PROMPT_DECIDEURS,
+  'prompt-developpeurs': PROMPT_DEVELOPPEURS,
   'automatiser-avec-ia': AUTOMATISER_AVEC_IA,
   'audit-seo-diy': AUDIT_SEO_DIY,
   'prouver-son-code-avec-une-ia': PROUVER_SON_CODE_AVEC_UNE_IA,
