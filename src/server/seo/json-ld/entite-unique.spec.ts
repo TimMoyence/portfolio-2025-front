@@ -1,6 +1,6 @@
-import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
-import { type BlocJsonLd, jsonLdDeLaPage } from '../../app/core/seo/json-ld';
-import { pagesIndexables } from '../../app/core/seo/pages/pages-seo';
+import { METADONNEES_DU_SITE } from '../../../app/core/seo/site-servi';
+import { type BlocJsonLd, jsonLdDeLaPage } from '../../../app/core/seo/json-ld';
+import { pagesIndexables } from '../../../app/core/seo/pages/pages-seo';
 
 const ORGANISATION = { '@id': 'https://asilidesign.fr/#organization' };
 const TYPES_DES_ENTITES = new Set([

@@ -197,7 +197,10 @@ describe('ArticleDetailComponent — métadonnées SEO', () => {
     const config = seoDeLArticle();
 
     expect(config.index).toBeTrue();
-    expect(config.hreflangs).toEqual({ fr: 'https://example.com/fr/articles/veille' });
+    expect(config.hreflangs).toEqual({
+      fr: 'https://example.com/fr/articles/veille',
+      'x-default': 'https://example.com/fr/articles/veille',
+    });
     expect(config.ogImage).toBe('https://example.com/assets/images/logo.webp');
     expect(config.twitterImage).toBe('https://example.com/assets/images/logo.webp');
     expect(config.twitterCard).toBe('summary_large_image');

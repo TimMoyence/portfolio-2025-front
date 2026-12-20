@@ -30,6 +30,7 @@ function buildArticleSummary(overrides: Partial<ArticleSummary> = {}): ArticleSu
 export function buildPublishedArticle(overrides: Partial<PublishedArticle> = {}): PublishedArticle {
   return {
     ...buildArticleSummary(overrides),
+    locales: [overrides.locale ?? 'fr'],
     content_markdown: '# Veille',
     reading_time_minutes: 5,
     sections: [],

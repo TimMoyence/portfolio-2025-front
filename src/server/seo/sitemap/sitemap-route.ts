@@ -10,7 +10,7 @@ export interface DependancesDuSitemap {
   readonly baseUrlDe: (req: express.Request, defaut?: string) => string;
 }
 
-const CACHE_DU_SITEMAP = 'public, max-age=86400, s-maxage=86400';
+const CACHE_DU_SITEMAP = 'public, max-age=3600, s-maxage=3600';
 
 export function routeDuSitemap(
   dependances: DependancesDuSitemap,

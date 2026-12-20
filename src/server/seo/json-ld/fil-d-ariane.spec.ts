@@ -1,9 +1,9 @@
-import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
-import { type BlocJsonLd, jsonLdDeLaPage } from '../../app/core/seo/json-ld';
-import { nomCourt } from '../../app/core/seo/noms-courts';
-import { estPageDAccueil, pagesIndexables } from '../../app/core/seo/pages/pages-seo';
-import type { SeoMetadataFile, SeoPageEntry } from '../../app/core/seo/seo-metadata.model';
-import { buildPageSeoFr, buildSeoMetadata } from '../../testing/factories/seo-metadata.factory';
+import { METADONNEES_DU_SITE } from '../../../app/core/seo/site-servi';
+import { type BlocJsonLd, jsonLdDeLaPage } from '../../../app/core/seo/json-ld';
+import { nomCourt } from '../../../app/core/seo/noms-courts';
+import { estPageDAccueil, pagesIndexables } from '../../../app/core/seo/pages/pages-seo';
+import type { SeoMetadataFile, SeoPageEntry } from '../../../app/core/seo/seo-metadata.model';
+import { buildPageSeoFr, buildSeoMetadata } from '../../../testing/factories/seo-metadata.factory';
 
 const LANGUES = ['fr', 'en'] as const;
 

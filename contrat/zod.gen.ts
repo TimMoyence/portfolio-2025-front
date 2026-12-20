@@ -409,6 +409,7 @@ export const zPublishedArticleResponseDto = z.object({
   article_id: z.string(),
   slug: z.string(),
   locale: zLocale,
+  locales: z.array(zLocale),
   title: z.string(),
   excerpt: z.string(),
   content_markdown: z.string(),

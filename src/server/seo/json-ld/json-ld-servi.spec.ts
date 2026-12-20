@@ -1,8 +1,8 @@
-import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
-import { type BlocJsonLd, jsonLdDeLaPage, serialiserJsonLd } from '../../app/core/seo/json-ld';
-import { SeoRegistryService } from '../../app/core/seo/seo-registry.service';
-import { buildPageSeoFr, buildSeoMetadata } from '../../testing/factories/seo-metadata.factory';
-import { injectSeoHead } from './seo-injector';
+import { METADONNEES_DU_SITE } from '../../../app/core/seo/site-servi';
+import { type BlocJsonLd, jsonLdDeLaPage, serialiserJsonLd } from '../../../app/core/seo/json-ld';
+import { SeoRegistryService } from '../../../app/core/seo/seo-registry.service';
+import { buildPageSeoFr, buildSeoMetadata } from '../../../testing/factories/seo-metadata.factory';
+import { injectSeoHead } from '../seo-injector';
 
 const EMPTY_HTML = '<html><head><title>x</title></head><body></body></html>';
 

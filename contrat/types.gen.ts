@@ -442,6 +442,10 @@ export type PublishedArticleResponseDto = {
   article_id: string;
   slug: string;
   locale: Locale;
+  /**
+   * Langues où la même édition est publiée, français d’abord
+   */
+  locales: Array<Locale>;
   title: string;
   excerpt: string;
   content_markdown: string;

@@ -1,8 +1,8 @@
-import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
-import { type BlocJsonLd, jsonLdDeLaPage } from '../../app/core/seo/json-ld';
-import { pagesIndexables } from '../../app/core/seo/pages/pages-seo';
-import type { SeoPageEntry } from '../../app/core/seo/seo-metadata.model';
-import { buildPageSeoFr, buildSeoMetadata } from '../../testing/factories/seo-metadata.factory';
+import { METADONNEES_DU_SITE } from '../../../app/core/seo/site-servi';
+import { type BlocJsonLd, jsonLdDeLaPage } from '../../../app/core/seo/json-ld';
+import { pagesIndexables } from '../../../app/core/seo/pages/pages-seo';
+import type { SeoPageEntry } from '../../../app/core/seo/seo-metadata.model';
+import { buildPageSeoFr, buildSeoMetadata } from '../../../testing/factories/seo-metadata.factory';
 
 const CLES_TECHNIQUES = new Set([
   '@context',

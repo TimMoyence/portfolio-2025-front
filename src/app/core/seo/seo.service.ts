@@ -75,7 +75,7 @@ export class SeoService {
       content: config.ogType || 'website',
     });
 
-    this.updateOgLocaleTags();
+    this.updateOgLocaleTags(Object.keys(config.hreflangs ?? {}));
 
     this.meta.updateTag({
       property: 'og:site_name',
@@ -83,7 +83,7 @@ export class SeoService {
     });
   }
 
-  private updateOgLocaleTags(): void {
+  private updateOgLocaleTags(languesAnnoncees: readonly string[]): void {
     const currentLocale = this.resolveLocaleKey();
     const currentOgLocale = OG_LOCALE_MAP[currentLocale] ?? OG_LOCALE_MAP['fr'];
     this.meta.updateTag({ property: 'og:locale', content: currentOgLocale });
@@ -93,7 +93,7 @@ export class SeoService {
       .forEach((node) => node.remove());
 
     for (const [localeKey, ogLocale] of Object.entries(OG_LOCALE_MAP)) {
-      if (localeKey === currentLocale) continue;
+      if (localeKey === currentLocale || !languesAnnoncees.includes(localeKey)) continue;
       const meta = this.document.createElement('meta');
       meta.setAttribute('property', 'og:locale:alternate');
       meta.setAttribute('content', ogLocale);
