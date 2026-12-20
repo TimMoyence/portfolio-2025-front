@@ -231,7 +231,7 @@ describe('SlideActivityComponent : deck visuel B2', () => {
   });
 });
 
-describe('SlideActivityComponent : hôte des briques runtime (§ 9.7)', () => {
+describe('SlideActivityComponent : hôte des briques runtime', () => {
   beforeEach(() => setupTestBed({ imports: [SlideActivityComponent] }));
 
   for (const role of ROLES_DE_MONTAGE) {

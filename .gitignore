@@ -1,17 +1,12 @@
-# See http://help.github.com/ignore-files/ for more about ignoring files.
-
-# Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-# Node
 /node_modules
 npm-debug.log
 yarn-error.log
 
-# IDEs and editors
 .idea/
 .project
 .classpath
@@ -20,7 +15,6 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 
-# Visual Studio Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -28,7 +22,6 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-# Miscellaneous
 /.angular/**
 .sass-cache/
 /connect.lock
@@ -37,18 +30,11 @@ yarn-error.log
 testem.log
 /typings
 
-# System files
 .DS_Store
 Thumbs.db
 
-# Rapports generes par les outils qualite (jscpd --reporters html, etc.)
 /reports
 
-
-# Ignore the todo and other markdown files
-/chargeCanvas.md
-/todo.md
-architecture.md
 */**/*.jsx
 src/assets/figma/Asili Design Desktop/Les sites clients • Desktop.png
 src/assets/figma/Asili Design Desktop/Offre de service • Desktop.png
@@ -57,26 +43,19 @@ src/assets/figma/Asili Design Mobile/Les sites clients • Mobile.png
 src/assets/figma/Asili Design Mobile/Offre de service • Mobile.png
 src/assets/figma/Asili Design Mobile/Présentation en tant que développeur web • Mobile.png
 .gitnexus
+.gitnexusignore
 
-# Playwright — resultats temporaires (diffs, traces, screenshots, rapports)
 e2e/test-results/
 /test-results/
 /playwright-report/
 /e2e/__screenshots__/
 
-# Lighthouse CI — mesures et rapports de `npm run lighthouse`
 /.lighthouseci/
 
-# Skills de cluster regenerees par GitNexus a chaque commit (hook post-commit) :
-# artefacts locaux, non versionnes pour eviter le churn.
 .claude/skills/generated/
 .claude/skills/gitnexus*/
 
-# Hook local de re-index GitNexus : chemin absolu machine + script cible non
-# versionne, donc inutilisable sur un autre clone.
 .husky/post-commit
 
-# Ce projet est en npm. Un lockfile pnpm ici est le residu d une commande
-# lancee dans le mauvais repertoire (le back est en pnpm) — jamais un livrable.
 pnpm-lock.yaml
 pnpm-workspace.yaml

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "pas-de-prose",
+    "domaine": "depot",
+    "regle": "Le code et ses tests font foi ; ce fichier est le seul endroit où s'écrit une règle produit, et seulement si aucun test ne peut la tenir. Ni README, ni docs en prose, ni ADR, ni commentaire ; CLAUDE.md ne fait que charger ce fichier. Les règles des cours et des formations vivent dans celui du back."
+  },
+  {
+    "id": "gitnexus-sans-prose",
+    "domaine": "depot",
+    "regle": "L'index GitNexus se rafraîchit toujours avec --index-only : sans lui, analyze réécrit un bloc de prose dans CLAUDE.md.",
+    "verifier": ["npx gitnexus analyze --index-only"]
+  },
+  {
+    "id": "contrat-genere",
+    "domaine": "contrat",
+    "regle": "Aucun type de réponse ni schéma de lecture ne s'écrit à la main, aucune règle métier servie ne se recalcule : tout vient de contrat/, généré depuis le commit du back épinglé. Un changement de contrat part du back, sa PR d'abord, puis celle du front déplace l'épingle.",
+    "verifier": ["npm run contrat", "npm run contrat:check"]
+  },
+  {
+    "id": "rendu-serveur",
+    "domaine": "code",
+    "regle": "Aucun accès à window, document, localStorage ou navigator sans garde de plateforme : le même code tourne au prerender et en SSR."
+  },
+  {
+    "id": "etats-asynchrones",
+    "domaine": "interface",
+    "regle": "Toute interface asynchrone rend ses états de chargement, de succès, d'erreur et, quand il existe, de vide."
+  },
+  {
+    "id": "toile-lisible",
+    "domaine": "cours",
+    "regle": "Sur le poste étudiant, un écran trop plein se densifie puis défile ; il ne se réduit jamais sous le seuil lisible. La projection et l'aperçu du pupitre font tout tenir dans la toile."
+  },
+  {
+    "id": "livret-papier",
+    "domaine": "cours",
+    "regle": "Le livret imprimé est le même quels que soient la fenêtre et le navigateur : rien dans sa mise en page ne dépend de la taille de l'écran ni d'un script joué à l'impression."
+  },
+  {
+    "id": "traductions",
+    "domaine": "i18n",
+    "regle": "Un texte modifié s'extrait, puis son unité se reporte et se retraduit dans messages.en.xlf ; messages.xlf ne s'édite jamais à la main.",
+    "verifier": ["npm run extract-i18n", "npm run test:guards"]
+  },
+  {
+    "id": "dates-du-sitemap",
+    "domaine": "seo",
+    "regle": "npm run build réécrit seo-metadata.json d'après l'historique git : ce diff se commite."
+  },
+  {
+    "id": "objets-de-test",
+    "domaine": "tests",
+    "regle": "Un objet de test récurrent vient d'une factory de src/testing/factories, créée avant le test qui la lit ; jamais un double recopié dans un spec."
+  },
+  {
+    "id": "banc-reel",
+    "domaine": "tests",
+    "regle": "Ni ci:check ni le pre-push ne jouent le banc contre le vrai back : un lot qui touche une séance ou le contrat le joue avant le push.",
+    "verifier": ["npm run test:banc"]
+  }
+]

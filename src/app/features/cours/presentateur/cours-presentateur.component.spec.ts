@@ -1268,7 +1268,7 @@ describe('CoursPresentateurComponent', () => {
     attendreLaFermetureDuFlux(double, await ouvrirLaSeance());
   });
 
-  describe('pilotage des briques de l ecran courant (§ 9.7)', () => {
+  describe('pilotage des briques de l ecran courant', () => {
     function ouvrirSurLEcran(ecran: Parameters<typeof buildEcranDeroule>[0]): Promise<Fixture> {
       return ouvrirLaSeanceSur(
         buildDerouleCours({
