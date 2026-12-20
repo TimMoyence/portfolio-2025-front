@@ -42,11 +42,11 @@ describe('routeDuSitemap (H1, comportement de la route)', () => {
     expect(reponse.corps).toBe('Sitemap not available');
   });
 
-  it('sert un XML mis en cache un jour, daté par le fichier SEO sans publication', async () => {
+  it('sert un XML mis en cache une heure, daté par le fichier SEO sans publication', async () => {
     const reponse = await appeler();
 
     expect(reponse.entetes['Content-Type']).toBe('application/xml');
-    expect(reponse.entetes['Cache-Control']).toBe('public, max-age=86400, s-maxage=86400');
+    expect(reponse.entetes['Cache-Control']).toBe('public, max-age=3600, s-maxage=3600');
     expect(reponse.corps).toContain(`<loc>https://asilidesign.fr/fr${CHEMIN_DU_COURS_B2}</loc>`);
     expect(lastmods(reponse.corps)).toEqual([LASTMOD_DU_FICHIER, LASTMOD_DU_FICHIER]);
   });
@@ -74,7 +74,14 @@ describe('routeDuSitemap (H1, comportement de la route)', () => {
     const reponse = await appeler({
       lireArticles: () =>
         differe(
-          [{ locale: 'fr', slug: 'morning-brief-2026-09-09-ia', lastmod: '2026-09-09' }],
+          [
+            {
+              locale: 'fr',
+              locales: ['fr'],
+              slug: 'morning-brief-2026-09-09-ia',
+              lastmod: '2026-09-09',
+            },
+          ],
           'articles',
           20,
         ),

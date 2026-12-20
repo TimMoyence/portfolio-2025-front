@@ -513,6 +513,7 @@ export const zPublishedArticleResponseDto = z.object({
   article_id: z.string(),
   slug: z.string(),
   locale: zLocale,
+  locales: z.array(zLocale),
   title: z.string(),
   excerpt: z.string(),
   content_markdown: z.string(),
@@ -1424,6 +1425,98 @@ export const zReportIncidentsRequestDto = z.object({
   incidents: z.array(zIncidentEntryDto).max(200),
 });
 
+export const zEvenementVisiteDto = z.object({
+  type: z.enum(['visite']),
+  duree_s: z.int().gte(0).lte(7200),
+});
+
+export const zEvenementFinVideoDto = z.object({
+  type: z.enum(['fin_video']),
+  duree_s: z.int().gte(0).lte(7200),
+});
+
+export const zEvenementSectionVueDto = z.object({
+  type: z.enum(['section_vue']),
+  section: z.string().min(1).max(64),
+  duree_s: z.int().gte(0).lte(7200),
+});
+
+export const zEvenementClicCtaDto = z.object({
+  type: z.enum(['clic_cta']),
+  canal: z.enum(['formulaire', 'appel', 'whatsapp', 'email']),
+  duree_s: z.int().gte(0).lte(7200),
+});
+
+export const zEvenementDeLaMaquetteRequestDto = z.intersection(
+  z.union([
+    zEvenementVisiteDto,
+    zEvenementFinVideoDto,
+    zEvenementSectionVueDto,
+    zEvenementClicCtaDto,
+  ]),
+  z.object({
+    type: z.enum(['visite', 'fin_video', 'section_vue', 'clic_cta']),
+    section: z.string().min(1).max(64).optional(),
+    canal: z.enum(['formulaire', 'appel', 'whatsapp', 'email']).optional(),
+    duree_s: z.int().gte(0).lte(7200),
+  }),
+);
+
+export const zMessageDuProspectRequestDto = z.object({
+  website: z.string().max(200).optional(),
+  formFillDurationMs: z.int().gte(0).optional(),
+  nom: z.string().min(1).max(100),
+  email: z
+    .string()
+    .regex(
+      /^(?=[^@]{1,64}@)(?=.{1,254}$)[A-Za-z0-9!#$%&'*+\/=?^_`{|}~¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀-￯-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀-￯-]+)*@(?:[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿](?:[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿-]{0,61}[A-Za-z0-9¡-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﻾＀｟-￸￼-￿])?\.)+(?:[A-Za-z¡-¨ª-¬®-׿؆-؛؝-ۜ۞-܎ܐ-࢏࢒-ࣣ࣡-ᙿᚁ-᠍᠏-῿‐-‧‰-⁞⁥⁰-⿿、-퟿豈-﷏ﷰ-﻾＀｟-￯]{2,63}|xn--[A-Za-z0-9-]{2,59})$/,
+    )
+    .nullish(),
+  telephone: z
+    .string()
+    .regex(
+      /^$|^[\s().-]*(?:\+[\s().-]*(?:\d[\s().-]*){6,15}|0[\s().-]*0[\s().-]*(?:\d[\s().-]*){6,15}|(?!0[\s().-]*0)(?:\d[\s().-]*){6,15})$/,
+    )
+    .nullish(),
+  message: z.string().min(1).max(2000),
+});
+
+export const zMessageTransmisResponseDto = z.object({
+  message: z.string(),
+});
+
+export const zPublicationDuProspectRequestDto = z.object({
+  siren: z.string().regex(/^\d{9}$/),
+  nom: z.string().min(1).max(100),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  url_page: z.string().regex(/^https:\/\/[^\s?#]+$/),
+});
+
+export const zCodeDuProspectResponseDto = z.object({
+  code: z.string(),
+});
+
+export const zEnvoiDeLaLettreResponseDto = z.object({
+  envoye_le: z.iso.date(),
+});
+
+export const zDernierCtaDto = z.object({
+  canal: z.enum(['formulaire', 'appel', 'whatsapp', 'email']),
+  le: z.iso.datetime(),
+});
+
+export const zLigneDeSuiviResponseDto = z.object({
+  siren: z.string(),
+  nom: z.string(),
+  code: z.string(),
+  url_courte: z.string(),
+  envoye_le: z.iso.date().nullable(),
+  premier_scan: z.iso.datetime().nullable(),
+  nb_visites: z.int().gte(0),
+  dernier_cta: zDernierCtaDto.nullable(),
+  a_rappeler_le: z.iso.date().nullable(),
+});
+
 export const zStatutDeSante = z.enum(['error', 'ok', 'shutting_down']);
 
 export const zStatutDIndicateur = z.enum(['up', 'down']);
@@ -1570,7 +1663,7 @@ export const zArticleIngestEnvelope = z.union([
                   }),
                 )
                 .min(2)
-                .max(4),
+                .max(6),
             }),
             z.object({
               kind: z.enum(['decodeur']),
@@ -1658,7 +1751,7 @@ export const zArticleIngestEnvelope = z.union([
                   }),
                 )
                 .min(1)
-                .max(5),
+                .max(10),
             }),
           ]),
         )
@@ -3966,6 +4059,42 @@ export const zFormationsLivretControllerGetPath = z.object({
 });
 
 export const zFormationsLivretControllerGetResponse = zLivretResponseDto;
+
+export const zLienCourtControllerPasserPath = z.object({
+  code: z.string(),
+});
+
+export const zLienCourtControllerRecevoirBody = zEvenementDeLaMaquetteRequestDto;
+
+export const zLienCourtControllerRecevoirPath = z.object({
+  code: z.string(),
+});
+
+/**
+ * Événement enregistré
+ */
+export const zLienCourtControllerRecevoirResponse = z.void();
+
+export const zLienCourtControllerEcrireBody = zMessageDuProspectRequestDto;
+
+export const zLienCourtControllerEcrirePath = z.object({
+  code: z.string(),
+});
+
+export const zLienCourtControllerEcrireResponse = zMessageTransmisResponseDto;
+
+export const zAdministrationDesProspectsControllerPublierBody = zPublicationDuProspectRequestDto;
+
+export const zAdministrationDesProspectsControllerPublierResponse = zCodeDuProspectResponseDto;
+
+export const zAdministrationDesProspectsControllerMarquerEnvoyeePath = z.object({
+  siren: z.string(),
+});
+
+export const zAdministrationDesProspectsControllerMarquerEnvoyeeResponse =
+  zEnvoiDeLaLettreResponseDto;
+
+export const zAdministrationDesProspectsControllerSuiviResponse = z.array(zLigneDeSuiviResponseDto);
 
 /**
  * Etat de sante : base de donnees et heap memoire

@@ -15,6 +15,7 @@ import { loadCsrShell } from './server/rendu/csr-shell';
 import { lecteurDeMetadonneesSeo } from './server/seo/metadonnees-seo';
 import { entetesDeLaRoute, isClientOnlyRoute } from './server/rendu/routes/routes-client';
 import { registerPermanentRedirects } from './server/rendu/redirects';
+import { CHEMIN_DE_LA_CLE_INDEXNOW, servirLaCleIndexNow } from './server/seo/indexnow/cle-indexnow';
 import { lecteurDArticlesDuSitemap } from './server/seo/sitemap/article-sitemap';
 import { buildLlmsFullTxt, buildLlmsTxt, buildRobotsTxt } from './server/seo/seo-builders';
 import { buildSecurityHeaders } from './server/rendu/security-headers';
@@ -169,6 +170,8 @@ app.get('/BingSiteAuth.xml', (_req, res) => {
       `<?xml version="1.0"?>\n<users>\n\t<user>86F57D63382B5EEFCB5BFE5B78CCD868</user>\n</users>`,
     );
 });
+
+app.get(CHEMIN_DE_LA_CLE_INDEXNOW, servirLaCleIndexNow);
 
 const servirLeDossier = (dossier: string) => {
   const statique = express.static(resolve(browserDistFolder, dossier), {

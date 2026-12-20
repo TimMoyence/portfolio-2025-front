@@ -11,6 +11,10 @@
   y est relié à des dossiers du front (`pathToSources`) ; la date retenue est celle du dernier
   commit git qui touche ces dossiers (`git log -1 --format=%ad --date=short`).
 
+- `/articles` prend, dans chaque langue, la plus récente des deux dates : la sienne ou celle du
+  dernier article paru dans cette langue.
+- La réponse se met en cache une heure (`src/server/seo/sitemap/sitemap-route.ts`).
+
 `lastmod` mesure donc, par défaut, la dernière modification **du code front** d'une page.
 
 ## Pages de cours servies par l'API (H1)

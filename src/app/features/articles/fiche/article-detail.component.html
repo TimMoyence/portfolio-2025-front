@@ -196,7 +196,7 @@
                 @if (blocs.citation; as citation) {
                   <blockquote class="recit__citation">
                     <p>
-                      <em>« {{ citation.texte }} »</em>
+                      <em>{{ guillemets[0] }}{{ citation.texte }}{{ guillemets[1] }}</em>
                       @if (citation.traduite_de) {
                         <span class="recit__traduction" i18n="@@recitTraduitDe"
                           >Traduit de {{ citation.traduite_de }}</span

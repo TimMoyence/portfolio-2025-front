@@ -40,6 +40,7 @@ async function lirePage(
   return {
     entrees: lue.data.items.map((article) => ({
       locale,
+      locales: article.locales,
       slug: article.slug,
       lastmod: article.updated_at,
     })),

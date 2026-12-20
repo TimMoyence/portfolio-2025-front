@@ -51,3 +51,17 @@ export const urlAbsolue = (base: string, chemin: string): string =>
 
 export const urlLocalisee = (base: string, locale: string, chemin: string): string =>
   urlAbsolue(base, buildLocalizedPath(locale, chemin));
+
+export const hreflangsDe = (
+  base: string,
+  locales: readonly string[],
+  localeParDefaut: string,
+  chemin: string,
+): Record<string, string> => {
+  const liens = Object.fromEntries(
+    locales.map((locale) => [locale || localeParDefaut, urlLocalisee(base, locale, chemin)]),
+  );
+  return localeParDefaut in liens
+    ? { ...liens, 'x-default': urlLocalisee(base, localeParDefaut, chemin) }
+    : liens;
+};

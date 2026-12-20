@@ -78,7 +78,9 @@ describe('buildSitemapXml', () => {
   const SLUG_D_ARTICLE = 'morning-brief-2026-09-09-ia';
 
   const sitemapDArticle = (lastmod: string): string =>
-    buildSitemapXml(sansPage(), BASE_URL, [{ locale: 'fr', slug: SLUG_D_ARTICLE, lastmod }]);
+    buildSitemapXml(sansPage(), BASE_URL, [
+      { locale: 'fr', locales: ['fr'], slug: SLUG_D_ARTICLE, lastmod },
+    ]);
 
   it('emet une entree par locale active pour chaque page indexable', () => {
     const xml = buildSitemapXml(pageSeule('home', '/', true, 'Accueil'), BASE_URL);

@@ -35,6 +35,27 @@ test.describe('le serveur SSR interdit le reniflage de type sur toute réponse',
   }
 });
 
+test.describe('IndexNow vérifie le site par le fichier de sa clé', () => {
+  exigerLaPorteSsr();
+
+  const CLE_INDEXNOW = 'c64276714c15e4989fdcc24675e230f9';
+
+  test('la clé du site est servie en texte, seule', async ({ request }) => {
+    const reponse = await request.get(`${baseSsr}/${CLE_INDEXNOW}.txt`, { maxRedirects: 0 });
+
+    expect(reponse.status()).toBe(200);
+    expect(reponse.headers()['content-type']).toBe('text/plain; charset=utf-8');
+    expect(await reponse.text()).toBe(CLE_INDEXNOW);
+  });
+
+  test('une autre clé répond 404', async ({ request }) => {
+    const autre = CLE_INDEXNOW.replaceAll('c', 'd');
+    const reponse = await request.get(`${baseSsr}/${autre}.txt`, { maxRedirects: 0 });
+
+    expect(reponse.status()).toBe(404);
+  });
+});
+
 test.describe('une page ouverte par un lien à jeton ne transmet son URL ni à l’API ni à un tiers', () => {
   exigerLaPorteSsr();
 

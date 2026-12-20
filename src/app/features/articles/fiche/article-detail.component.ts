@@ -24,7 +24,7 @@ import {
 import { APP_CONFIG } from '../../../core/config/app-config.token';
 import type { PublishedArticle } from '../../../core/models/article.model';
 import { ArticleHttpAdapter } from '../../../core/adapters/article-http.adapter';
-import { urlAbsolue, urlLocalisee } from '../../../core/seo/pages/chemins';
+import { hreflangsDe, urlAbsolue, urlLocalisee } from '../../../core/seo/pages/chemins';
 import { NOM_DU_SITE } from '../../../core/seo/pages/nom-du-site';
 import { SeoRegistryService } from '../../../core/seo/seo-registry.service';
 import { SeoService } from '../../../core/seo/seo.service';
@@ -72,6 +72,7 @@ export class ArticleDetailComponent {
   protected isLoading = true;
   protected hasError = false;
   protected readonly locale = injecterLocaleDeLaPage();
+  protected readonly guillemets = this.locale === 'en' ? ['“', '”'] : ['« ', ' »'];
   protected readonly sommaireOuvert = signal(false);
   protected readonly partieEnCours = signal<string | null>(null);
   private observateur: IntersectionObserver | null = null;
@@ -202,7 +203,12 @@ export class ArticleDetailComponent {
       twitterImage: this.logo,
       twitterCard: 'summary_large_image',
       index: true,
-      hreflangs: { [this.locale]: canonicalUrl },
+      hreflangs: hreflangsDe(
+        this.config.baseUrl,
+        article.locales,
+        this.seoRegistry.getDefaultLocale(),
+        article.seo.canonical_path,
+      ),
       jsonLd: this.seoRegistry.getJsonLdDeLaFiche({
         parent: '/articles',
         nom: article.title,
@@ -211,6 +217,7 @@ export class ArticleDetailComponent {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: article.title,
+          inLanguage: this.locale,
           description: article.seo.description,
           datePublished: article.published_at,
           dateModified: article.updated_at,
