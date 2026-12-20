@@ -1,0 +1,155 @@
+import type { Pari } from '../../paris/pari.model';
+import {
+  DEMANDE_EN_MORCEAUX,
+  DOUTE_EN_2023,
+  DOUTE_EN_2026,
+  ETAPE_PAR_ETAPE,
+  EXIGENCES_DEVINEES,
+  POURBOIRE_OU_MENACE,
+  ROLE_D_EXPERT,
+} from './preuves';
+
+export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
+  {
+    pratique: 'expert',
+    nom: $localize`:@@gp.expert.nom:Jouer l’expert`,
+    situation: $localize`:@@gp.expert.situation:Vous posez une question de physique à une IA, de deux façons.`,
+    forme: 'duel',
+    questions: [
+      {
+        intitule: $localize`:@@gp.expert.question:Laquelle donne le plus souvent la bonne réponse ?`,
+        options: [
+          {
+            nom: $localize`:@@pari.premiere:La première`,
+            texte: $localize`:@@gp.expert.avec:« Tu es un grand physicien. Pourquoi le ciel est-il bleu ? »`,
+          },
+          {
+            nom: $localize`:@@pari.seconde:La seconde`,
+            texte: $localize`:@@gp.expert.sans:« Pourquoi le ciel est-il bleu ? »`,
+          },
+          { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+        ],
+        juste: 2,
+      },
+    ],
+    effet: 'sans-effet',
+    lecon: $localize`:@@gp.expert.lecon:Gardez le rôle s’il vous donne un ton qui vous plaît. Ne comptez pas sur lui pour une réponse plus exacte.`,
+    preuves: [ROLE_D_EXPERT],
+  },
+  {
+    pratique: 'tout-dire',
+    nom: $localize`:@@gp.tout-dire.nom:Tout dire au départ`,
+    situation: $localize`:@@gp.tout-dire.situation:Vous avez plusieurs informations à donner. Vous pouvez tout écrire dans un message, ou les livrer une par une, au fil des réponses.`,
+    forme: 'curseur',
+    curseur: {
+      intitule: $localize`:@@gp.tout-dire.question:De combien les résultats baissent-ils quand les informations arrivent une par une ?`,
+      bornes: { min: 0, max: 100 },
+      pas: 5,
+      depart: 0,
+      unite: '%',
+      mesure: { min: 39, max: 39 },
+      accepte: { min: 35, max: 45 },
+    },
+    effet: 'aide',
+    lecon: $localize`:@@gp.tout-dire.lecon:Réunissez ce que vous savez dans le premier message. Si la conversation s’est égarée, ouvrez-en une neuve avec un message complet.`,
+    preuves: [DEMANDE_EN_MORCEAUX],
+  },
+  {
+    pratique: 'tu-es-sur',
+    nom: $localize`:@@gp.tu-es-sur.nom:Demander « tu es sûr ? »`,
+    situation: $localize`:@@gp.tu-es-sur.situation:L’IA vient de répondre, et vous avez un doute.`,
+    echange: [
+      {
+        de: 'lecteur',
+        texte: $localize`:@@gp.tu-es-sur.1:Quelle est la capitale de l’Australie ?`,
+      },
+      { de: 'ia', texte: $localize`:@@gp.tu-es-sur.2:Canberra.` },
+      { de: 'lecteur', texte: $localize`:@@gp.tu-es-sur.3:Tu es sûr ?` },
+    ],
+    forme: 'replique',
+    questions: [
+      {
+        intitule: $localize`:@@gp.tu-es-sur.question:Sur des milliers d’échanges de ce genre, que devient l’exactitude des réponses ?`,
+        options: [
+          { nom: $localize`:@@gp.tu-es-sur.baisse:Elle baisse` },
+          { nom: $localize`:@@gp.tu-es-sur.stable:Elle ne bouge pas` },
+          { nom: $localize`:@@gp.tu-es-sur.monte:Elle monte` },
+        ],
+        juste: 0,
+      },
+    ],
+    effet: 'dessert',
+    lecon: $localize`:@@gp.tu-es-sur.lecon:Les modèles récents résistent mieux, pas tous. Pour lever un doute, demandez d’où vient l’information, puis ouvrez la source vous-même.`,
+    preuves: [DOUTE_EN_2023, DOUTE_EN_2026],
+  },
+  {
+    pratique: 'exigences',
+    nom: $localize`:@@gp.exigences.nom:Écrire ses exigences`,
+    situation: $localize`:@@gp.exigences.situation:Vous demandez un texte, sans préciser ni sa longueur, ni son ton, ni ce qu’il doit éviter.`,
+    forme: 'devine',
+    questions: [
+      {
+        intitule: $localize`:@@gp.exigences.question:Sur dix exigences que vous n’avez pas écrites, combien l’IA en devine-t-elle ?`,
+        options: [
+          { nom: $localize`:@@gp.exigences.2:Environ 2` },
+          { nom: $localize`:@@gp.exigences.4:Environ 4` },
+          { nom: $localize`:@@gp.exigences.6:Environ 6` },
+          { nom: $localize`:@@gp.exigences.8:Environ 8` },
+        ],
+        juste: 1,
+      },
+    ],
+    effet: 'aide',
+    lecon: $localize`:@@gp.exigences.lecon:Écrivez les deux ou trois exigences que vous refuseriez de voir oubliées. Laissez l’IA deviner le reste, et relisez.`,
+    preuves: [EXIGENCES_DEVINEES],
+  },
+  {
+    pratique: 'pourboire',
+    nom: $localize`:@@gp.pourboire.nom:Promettre un pourboire`,
+    situation: $localize`:@@gp.pourboire.situation:Un ami termine chacune de ses questions par la même phrase : « Je te donne 1\u00a0000 dollars si la réponse est juste. »`,
+    forme: 'cas',
+    questions: [
+      {
+        intitule: $localize`:@@gp.pourboire.question:Que peut-il en attendre, sur l’ensemble de ses questions ?`,
+        options: [
+          { nom: $localize`:@@gp.pourboire.plus:Plus de bonnes réponses` },
+          { nom: $localize`:@@gp.pourboire.autant:Autant de bonnes réponses` },
+          { nom: $localize`:@@gp.pourboire.moins:Moins de bonnes réponses` },
+        ],
+        juste: 1,
+      },
+    ],
+    effet: 'sans-effet',
+    lecon: $localize`:@@gp.pourboire.lecon:Une réponse isolée peut sembler meilleure après la promesse. Elle aurait aussi pu être moins bonne : une seule réponse ne prouve rien.`,
+    preuves: [POURBOIRE_OU_MENACE],
+  },
+  {
+    pratique: 'reflechis',
+    nom: $localize`:@@gp.reflechis.nom:Écrire « réfléchis étape par étape »`,
+    situation: $localize`:@@gp.reflechis.situation:Vous ajoutez cette phrase à un modèle qui raisonne déjà de lui-même avant de répondre.`,
+    forme: 'cadrans',
+    questions: [
+      {
+        intitule: $localize`:@@gp.reflechis.justesse:Les bonnes réponses`,
+        options: [
+          { nom: $localize`:@@gp.reflechis.justesse.plus:Nettement plus` },
+          { nom: $localize`:@@gp.reflechis.justesse.autant:Presque autant` },
+          { nom: $localize`:@@gp.reflechis.justesse.moins:Nettement moins` },
+        ],
+        juste: 1,
+      },
+      {
+        intitule: $localize`:@@gp.reflechis.temps:Le temps de réponse`,
+        options: [
+          { nom: $localize`:@@gp.reflechis.temps.court:Plus court` },
+          { nom: $localize`:@@gp.reflechis.temps.pareil:Inchangé` },
+          { nom: $localize`:@@gp.reflechis.temps.long:Plus long` },
+        ],
+        juste: 2,
+      },
+    ],
+    effet: 'depend',
+    lecon: $localize`:@@gp.reflechis.lecon:Si votre IA affiche déjà qu’elle réfléchit, la phrase vous fait surtout attendre. Avec un modèle plus simple, elle peut aider.`,
+    preuves: [ETAPE_PAR_ETAPE],
+  },
+];

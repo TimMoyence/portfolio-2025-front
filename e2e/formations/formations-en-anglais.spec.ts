@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import ATELIERS_SERVIS from '../../contrat/ateliers-servis.gen.json';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
+import { deciderDeChanger, NIVEAUX_JOUES, poserLePari, poserTousLesParis } from './jouer-les-paris';
 
 const PARTIES = [
   'By the end, you will know',
@@ -13,10 +14,22 @@ const PARTIES = [
   'Sources',
 ];
 
+const PARTIES_D_UN_NIVEAU = [
+  'By the end, you will know',
+  'Place your bets',
+  'Your turn',
+  'The method to copy',
+  'What this method does not do',
+  'Sources',
+];
+
 const TITRES: Readonly<Record<keyof typeof ATELIERS_SERVIS, string>> = {
   'automatiser-avec-ia': 'Automate a task without losing control',
   'audit-seo-diy': 'Can people find your site?',
   'prouver-son-code-avec-une-ia': 'Make an AI prove its code',
+  'prompt-grand-public': 'What really works in a prompt, day to day',
+  'prompt-decideurs': 'What really works in a prompt, when you decide',
+  'prompt-developpeurs': 'What really works in a prompt, with a coding agent',
 };
 
 const MOTS_FRANCAIS =
@@ -38,7 +51,7 @@ const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
     .find((bloc) => bloc['@type'] === 'Course')?.name;
 };
 
-test.describe('FOR-4 · chaque formation se lit entière en anglais', () => {
+test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', () => {
   exigerLaPorteSsr({ anglaise: true });
 
   for (const [slug, { en }] of Object.entries(ATELIERS_SERVIS)) {
@@ -46,7 +59,9 @@ test.describe('FOR-4 · chaque formation se lit entière en anglais', () => {
       await page.goto(`${baseAnglaise}/en/formations/${slug}`);
 
       await expect(page.locator('h1')).toHaveText([TITRES[slug as keyof typeof TITRES]]);
-      await expect(page.locator('.partie__nom')).toHaveText(PARTIES);
+      await expect(page.locator('.partie__nom')).toHaveText(
+        slug in NIVEAUX_JOUES ? PARTIES_D_UN_NIVEAU : PARTIES,
+      );
       expect(await nomDuCoursReference(page)).toBe(TITRES[slug as keyof typeof TITRES]);
       const texte = await texteHorsCitationFrancaise(page);
       expect(texte).toContain(en.consigne.replace(/\s+/g, ' '));
@@ -54,6 +69,39 @@ test.describe('FOR-4 · chaque formation se lit entière en anglais', () => {
       expect(texte.match(MOTS_FRANCAIS) ?? []).toEqual([]);
     });
   }
+
+  for (const [slug, total] of Object.entries(NIVEAUX_JOUES)) {
+    test(`${slug} → paris, résultats, refus et bilan en anglais`, async ({ page }) => {
+      await page.goto(`${baseAnglaise}/en/formations/${slug}`, { waitUntil: 'networkidle' });
+      const bilan = page.locator('.paris__bilan');
+
+      await expect(bilan).toHaveText(`0 bets placed out of ${total}`);
+      await page.locator('.pari').first().getByRole('button', { name: 'Place my bet' }).click();
+      await expect(page.locator('.pari').first().getByRole('alert')).toHaveText(
+        /before you bet\.$/,
+      );
+
+      await poserTousLesParis(page);
+
+      await expect(bilan).toHaveText(new RegExp(`^\\s*${total} bets placed out of ${total}, `));
+      expect((await texteHorsCitationFrancaise(page)).match(MOTS_FRANCAIS) ?? []).toEqual([]);
+    });
+  }
+
+  test('deux paris dont un démenti, une pratique changée → le bilan en anglais', async ({
+    page,
+  }) => {
+    await page.goto(`${baseAnglaise}/en/formations/prompt-grand-public`, {
+      waitUntil: 'networkidle',
+    });
+    await poserLePari(page, 0, 0);
+    await poserLePari(page, 2, 0);
+    await deciderDeChanger(page, 0, 'I will change my habit');
+
+    await expect(page.locator('.paris__bilan')).toHaveText(
+      '2 bets placed out of 6, 1 disproved. You are changing 1 practice: Playing the expert',
+    );
+  });
 
   test('confidentialité → OpenAI et ce qui est gardé se lisent en anglais', async ({ page }) => {
     await page.goto(`${baseAnglaise}/en/privacy`);

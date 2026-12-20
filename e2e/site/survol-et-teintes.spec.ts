@@ -44,6 +44,9 @@ const PAGES_HORS_VITRINE = [
   '/formations/automatiser-avec-ia',
   '/formations/audit-seo-diy',
   '/formations/prouver-son-code-avec-une-ia',
+  '/formations/prompt-grand-public',
+  '/formations/prompt-decideurs',
+  '/formations/prompt-developpeurs',
 ];
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });

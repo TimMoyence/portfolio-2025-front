@@ -35,11 +35,11 @@ const TETES: Readonly<
 > = {
   toutes: {
     titre: $localize`:@@formations.titre:Formations`,
-    phrase: $localize`:@@formations.phrase:Des formations gratuites, parties de cas réels, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.`,
+    phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.`,
   },
   digitale: {
     titre: $localize`:@@formations.digitale.titre:Formation digitale`,
-    phrase: $localize`:@@formations.digitale.phrase:Des formations gratuites sur des cas réels : comprendre l’IA et décider, construire du logiciel et prouver qu’il marche.`,
+    phrase: $localize`:@@formations.digitale.phrase:Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.`,
   },
   cours: {
     titre: $localize`:@@formations.cours.titre:Formation cours`,

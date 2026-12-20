@@ -7,6 +7,9 @@ const ADRESSES = [
   '/formations/automatiser-avec-ia',
   '/formations/audit-seo-diy',
   '/formations/prouver-son-code-avec-une-ia',
+  '/formations/prompt-grand-public',
+  '/formations/prompt-decideurs',
+  '/formations/prompt-developpeurs',
   '/formations/ia-solopreneurs',
   '/formations/ia-solopreneurs/toolkit',
 ];

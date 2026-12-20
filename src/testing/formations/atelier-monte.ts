@@ -1,5 +1,6 @@
 import { LOCALE_ID, type Provider } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
+import type { SlugDeFormation } from '../../app/core/config/formations-en-ligne';
 import { ATELIER_PORT, type AtelierPort } from '../../app/core/ports/atelier.port';
 import { AtelierComponent } from '../../app/features/formations/en-ligne/atelier/atelier.component';
 import { setupTestBed } from '../setup-test-bed';
@@ -24,13 +25,16 @@ export interface AtelierMonte {
   readonly envoyerJusquALAvis: () => Promise<void>;
 }
 
-export function monterLAtelier(providers: readonly Provider[]): AtelierMonte {
+export function monterLAtelier(
+  providers: readonly Provider[],
+  slug: SlugDeFormation = 'automatiser-avec-ia',
+): AtelierMonte {
   const fixture = setupTestBed({
     router: true,
     imports: [AtelierComponent],
     providers: [{ provide: LOCALE_ID, useValue: 'fr' }, ...providers],
   }).createComponent(AtelierComponent);
-  fixture.componentRef.setInput('slug', 'automatiser-avec-ia');
+  fixture.componentRef.setInput('slug', slug);
   fixture.detectChanges();
   const racine = fixture.nativeElement as HTMLElement;
   const champ = () => racine.querySelector('textarea');
@@ -70,5 +74,5 @@ export function monterLAtelier(providers: readonly Provider[]): AtelierMonte {
   };
 }
 
-export const monterAvecLePort = (port: AtelierPort): AtelierMonte =>
-  monterLAtelier([{ provide: ATELIER_PORT, useValue: port }]);
+export const monterAvecLePort = (port: AtelierPort, slug?: SlugDeFormation): AtelierMonte =>
+  monterLAtelier([{ provide: ATELIER_PORT, useValue: port }], slug);

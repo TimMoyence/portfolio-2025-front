@@ -1,21 +1,49 @@
 import {
   cheminDeLaFormation,
   FORMATIONS_EN_LIGNE,
+  type SlugDeFormation,
 } from '../../app/core/config/formations-en-ligne';
 import { type BlocJsonLd, jsonLdDeLaPage } from '../../app/core/seo/json-ld';
 import type { SeoPageEntry } from '../../app/core/seo/seo-metadata.model';
 import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
+import { FORMATIONS } from '../../app/features/formations/catalogue/formations-list.data';
 import { CONTENUS } from '../../app/features/formations/en-ligne/contenus/contenus';
+import { formationMontee } from '../../testing/formations/formation-montee';
+import { NIVEAUX_DU_PROMPT } from '../../testing/formations/paris-montes';
+import { devoileUnResultat } from '../../testing/formations/resultats-devoiles';
+import { texteDe } from '../../testing/texte/textes-dom';
 
-const RELUE_LE = '2026-12-19';
+const RELUE_LE: Readonly<Record<SlugDeFormation, string>> = {
+  'prompt-grand-public': '2026-12-20',
+  'automatiser-avec-ia': '2026-12-19',
+  'prompt-decideurs': '2026-12-20',
+  'audit-seo-diy': '2026-12-19',
+  'prompt-developpeurs': '2026-12-20',
+  'prouver-son-code-avec-une-ia': '2026-12-19',
+};
+
+const ORDRE_DES_CARTES: readonly SlugDeFormation[] = [
+  'prompt-grand-public',
+  'automatiser-avec-ia',
+  'prompt-decideurs',
+  'audit-seo-diy',
+  'prompt-developpeurs',
+  'prouver-son-code-avec-une-ia',
+];
+
+const DUREES = [
+  ['prompt-grand-public', 25],
+  ['prompt-decideurs', 25],
+  ['prompt-developpeurs', 20],
+] as const;
 
 const PROMESSES_RETIREES =
   /testes en conditions reelles|tested in real conditions|21 slides|midjourney|solopreneurs/i;
 
 const pageA = (chemin: string): SeoPageEntry => {
   const page = METADONNEES_DU_SITE.pages.find(({ path }) => path === chemin);
-  if (page === undefined) throw new Error(`aucune page à ${chemin}`);
-  return page;
+  expect(page).withContext(`page ${chemin}`).toBeDefined();
+  return page ?? METADONNEES_DU_SITE.pages[0];
 };
 
 const blocDe = (
@@ -27,7 +55,7 @@ const blocDe = (
     (bloc: BlocJsonLd) => bloc['@type'] === type,
   );
 
-describe('CAT-3 · ce que Google reçoit des formations gratuites', () => {
+describe('CAT-3 · SEO-1 · ce que Google reçoit des formations gratuites', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
     for (const langue of ['fr', 'en'] as const) {
       it(`CAT-3 · ${slug} (${langue}) : titre, description, personne du site et date de relecture`, () => {
@@ -38,7 +66,7 @@ describe('CAT-3 · ce que Google reçoit des formations gratuites', () => {
         expect(servie?.title).toBeTruthy();
         expect(servie?.description).toBeTruthy();
         expect(cours?.['author']).toEqual({ '@id': 'https://asilidesign.fr/#person' });
-        expect(cours?.['dateModified']).toBe(RELUE_LE);
+        expect(cours?.['dateModified']).toBe(RELUE_LE[slug]);
         expect(JSON.stringify(servie)).not.toMatch(PROMESSES_RETIREES);
         expect(blocDe('FAQPage', langue, page)).toBeUndefined();
       });
@@ -61,12 +89,43 @@ describe('CAT-3 · ce que Google reçoit des formations gratuites', () => {
     it(`CAT-3 · ${slug} : un fichier modifié sans relecture ne change pas la date`, () => {
       const modifiee = { ...pageA(cheminDeLaFormation(slug)), lastmod: '2027-03-01' };
 
-      expect(blocDe('Course', 'fr', modifiee)?.['dateModified']).toBe(RELUE_LE);
+      expect(blocDe('Course', 'fr', modifiee)?.['dateModified']).toBe(RELUE_LE[slug]);
+    });
+  }
+
+  for (const [slug, minutes] of DUREES) {
+    it(`SEO-1 · ${slug} : ${minutes} min dans l’en-tête, la carte, la description et le JSON-LD`, () => {
+      const page = pageA(cheminDeLaFormation(slug));
+      const carte = FORMATIONS.find(({ link }) => link === cheminDeLaFormation(slug));
+
+      expect(texteDe(formationMontee(slug).querySelector('.formation__signature'))).toContain(
+        `${minutes} min`,
+      );
+      expect(carte?.meta.map(({ value }) => value)).toContain(`${minutes} min`);
+      expect(page.locales['fr']?.description).toContain(`${minutes} minutes`);
+      expect(page.locales['en']?.description).toContain(`${minutes}-minute`);
+      for (const langue of ['fr', 'en']) {
+        expect(blocDe('Course', langue, page)?.['timeRequired']).toBe(`PT${minutes}M`);
+      }
     });
   }
 
   for (const langue of ['fr', 'en'] as const) {
-    it(`CAT-3 · le catalogue (${langue}) liste les trois formations dans l’ordre affiché`, () => {
+    it(`SEO-1 · les trois niveaux (${langue}) : titres et descriptions distincts, sans résultat dévoilé`, () => {
+      const servies = NIVEAUX_DU_PROMPT.map((slug) => pageA(cheminDeLaFormation(slug)));
+      const locales = servies.map((page) => page.locales[langue]);
+
+      expect(new Set(locales.map((servie) => servie?.title)).size).toBe(3);
+      expect(new Set(locales.map((servie) => servie?.description)).size).toBe(3);
+      for (const [rang, servie] of locales.entries()) {
+        const enseigne = blocDe('Course', langue, servies[rang])?.['teaches'];
+
+        expect(enseigne).withContext(NIVEAUX_DU_PROMPT[rang]).toBeDefined();
+        expect(devoileUnResultat(JSON.stringify([servie, enseigne]))).toBe(false);
+      }
+    });
+
+    it(`CAT-3 · SEO-1 · le catalogue (${langue}) liste les six formations dans l’ordre affiché`, () => {
       const liste = blocDe('ItemList', langue, pageA('/formations'));
       const elements = liste?.['itemListElement'] as readonly {
         readonly position: number;
@@ -74,7 +133,7 @@ describe('CAT-3 · ce que Google reçoit des formations gratuites', () => {
       }[];
 
       expect(elements.map(({ position, item }) => [position, item.url])).toEqual(
-        FORMATIONS_EN_LIGNE.map(({ slug }, rang) => [
+        ORDRE_DES_CARTES.map((slug, rang) => [
           rang + 1,
           `https://asilidesign.fr/${langue}/formations/${slug}`,
         ]),

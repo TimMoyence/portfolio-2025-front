@@ -6,7 +6,7 @@ import { ATELIER_PORT } from '../../app/core/ports/atelier.port';
 import { setupTestBed } from '../setup-test-bed';
 import { createAtelierPortStub } from '../factories/formations/atelier.factory';
 
-export async function formationServie(slug: string): Promise<HTMLElement> {
+export async function formationsServies(): Promise<(slug: string) => Promise<HTMLElement>> {
   setupTestBed({
     providers: [
       provideRouter(routes, withComponentInputBinding()),
@@ -15,7 +15,12 @@ export async function formationServie(slug: string): Promise<HTMLElement> {
     ],
   });
   const harnais = await RouterTestingHarness.create();
-  await harnais.navigateByUrl(`/formations/${slug}`);
-  harnais.detectChanges();
-  return harnais.routeNativeElement as HTMLElement;
+  return async (slug) => {
+    await harnais.navigateByUrl(`/formations/${slug}`);
+    harnais.detectChanges();
+    return harnais.routeNativeElement as HTMLElement;
+  };
 }
+
+export const formationServie = async (slug: string): Promise<HTMLElement> =>
+  (await formationsServies())(slug);

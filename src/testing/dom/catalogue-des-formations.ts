@@ -23,8 +23,9 @@ const PARCOURS_DU_CODE: Readonly<Record<string, string>> = {
 type SectionAttendue = readonly [string, readonly string[]];
 
 export const SECTIONS_GRATUITES: readonly SectionAttendue[] = [
-  ['Comprendre et décider', ['/formations/automatiser-avec-ia', '/formations/audit-seo-diy']],
-  ['Construire et prouver', ['/formations/prouver-son-code-avec-une-ia']],
+  ['Grand public', ['/formations/prompt-grand-public', '/formations/automatiser-avec-ia']],
+  ['Décideurs', ['/formations/prompt-decideurs', '/formations/audit-seo-diy']],
+  ['Développeurs', ['/formations/prompt-developpeurs', '/formations/prouver-son-code-avec-une-ia']],
 ];
 
 export const SECTIONS_DES_COURS: readonly SectionAttendue[] = [

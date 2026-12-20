@@ -919,9 +919,9 @@
         "fr": {
           "title": "Formations gratuites — Tim Moyence",
           "nom": "Formations",
-          "description": "Des formations gratuites parties de cas réels, sur l’IA, le web et le code, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.",
+          "description": "Des formations gratuites pour le grand public, les décideurs et les développeurs, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.",
           "ogTitle": "Formations gratuites — Tim Moyence",
-          "ogDescription": "Formations gratuites sur des cas réels, et cours interactifs du BTS CG et du Bachelor.",
+          "ogDescription": "Formations gratuites rangées par public, et cours interactifs du BTS CG et du Bachelor.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -930,6 +930,20 @@
               {
                 "@type": "ListItem",
                 "position": 1,
+                "item": {
+                  "@type": "Course",
+                  "name": "Ce qui marche vraiment dans un prompt, au quotidien",
+                  "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/fr/formations/prompt-grand-public"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
                 "item": {
                   "@type": "Course",
                   "name": "Automatiser une tâche sans perdre la main",
@@ -943,7 +957,21 @@
               },
               {
                 "@type": "ListItem",
-                "position": 2,
+                "position": 3,
+                "item": {
+                  "@type": "Course",
+                  "name": "Ce qui marche vraiment dans un prompt, pour décider",
+                  "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/fr/formations/prompt-decideurs"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "item": {
                   "@type": "Course",
                   "name": "Votre site est-il trouvé ?",
@@ -957,7 +985,21 @@
               },
               {
                 "@type": "ListItem",
-                "position": 3,
+                "position": 5,
+                "item": {
+                  "@type": "Course",
+                  "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
+                  "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/fr/formations/prompt-developpeurs"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
                 "item": {
                   "@type": "Course",
                   "name": "Faire prouver son code à une IA",
@@ -975,9 +1017,9 @@
         "en": {
           "title": "Free Courses — Tim Moyence",
           "nom": "Courses",
-          "description": "Free courses built on real cases, about AI, the web and code, and the interactive BTS CG and Bachelor courses taught in live sessions.",
+          "description": "Free courses for everyone, decision makers and developers, and the interactive BTS CG and Bachelor courses taught in live sessions.",
           "ogTitle": "Free Courses — Tim Moyence",
-          "ogDescription": "Free courses built on real cases, and interactive BTS CG and Bachelor courses.",
+          "ogDescription": "Free courses sorted by audience, and interactive BTS CG and Bachelor courses.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -986,6 +1028,20 @@
               {
                 "@type": "ListItem",
                 "position": 1,
+                "item": {
+                  "@type": "Course",
+                  "name": "What really works in a prompt, day to day",
+                  "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/en/formations/prompt-grand-public"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
                 "item": {
                   "@type": "Course",
                   "name": "Automate a task without losing control",
@@ -999,7 +1055,21 @@
               },
               {
                 "@type": "ListItem",
-                "position": 2,
+                "position": 3,
+                "item": {
+                  "@type": "Course",
+                  "name": "What really works in a prompt, when you decide",
+                  "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/en/formations/prompt-decideurs"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "item": {
                   "@type": "Course",
                   "name": "Can people find your site?",
@@ -1013,7 +1083,21 @@
               },
               {
                 "@type": "ListItem",
-                "position": 3,
+                "position": 5,
+                "item": {
+                  "@type": "Course",
+                  "name": "What really works in a prompt, with a coding agent",
+                  "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+                  "provider": {
+                    "@id": "https://asilidesign.fr/#organization"
+                  },
+                  "isAccessibleForFree": true,
+                  "url": "https://asilidesign.fr/en/formations/prompt-developpeurs"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
                 "item": {
                   "@type": "Course",
                   "name": "Make an AI prove its code",
@@ -1040,15 +1124,15 @@
       "locales": {
         "fr": {
           "title": "Formation digitale — IA & web pour les pros",
-          "description": "Des formations gratuites sur des cas réels : comprendre l’IA et décider, être trouvé sur Google, construire du logiciel et prouver qu’il marche.",
+          "description": "Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.",
           "ogTitle": "Formation digitale — Asili Design",
-          "ogDescription": "Des formations gratuites sur des cas réels, avec un atelier corrigé dans chacune."
+          "ogDescription": "Des formations gratuites rangées par public, avec un atelier corrigé dans chacune."
         },
         "en": {
           "title": "Digital training — AI & web for professionals",
-          "description": "Free courses on real cases: understand AI and decide, be found on Google, build software and prove that it works.",
+          "description": "Free courses for three audiences: everyone, decision makers and developers. Each one includes a marked exercise.",
           "ogTitle": "Digital training — Asili Design",
-          "ogDescription": "Free courses on real cases, each with a marked exercise."
+          "ogDescription": "Free courses sorted by audience, each with a marked exercise."
         }
       }
     },
@@ -1971,6 +2055,204 @@
             "inLanguage": "en",
             "url": "https://asilidesign.fr/en/formations/b3-04-publipostage"
           }
+        }
+      }
+    },
+    {
+      "id": "formations-prompt-grand-public",
+      "path": "/formations/prompt-grand-public",
+      "index": true,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-20",
+      "locales": {
+        "fr": {
+          "title": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
+          "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "ogTitle": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
+          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "Ce qui marche vraiment dans un prompt, au quotidien",
+              "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "fr",
+              "url": "https://asilidesign.fr/fr/formations/prompt-grand-public",
+              "educationalLevel": "beginner",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Trier six habitudes connues, étude à l’appui",
+                "Lire une étude avec ses limites : modèles, date, questions",
+                "Réécrire une demande pour obtenir une réponse utilisable"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "What really works in a prompt: place your bets",
+          "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+          "ogTitle": "What really works in a prompt: place your bets",
+          "ogDescription": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "What really works in a prompt, day to day",
+              "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "en",
+              "url": "https://asilidesign.fr/en/formations/prompt-grand-public",
+              "educationalLevel": "beginner",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Sort six well-known habits, with a study behind each",
+                "Read a study with its limits: models, date, questions",
+                "Rewrite a request to get an answer you can use"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "formations-prompt-decideurs",
+      "path": "/formations/prompt-decideurs",
+      "index": true,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-20",
+      "locales": {
+        "fr": {
+          "title": "Prompts en équipe : ce que disent les études, pour décider",
+          "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "ogTitle": "Prompts en équipe : ce que disent les études, pour décider",
+          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "Ce qui marche vraiment dans un prompt, pour décider",
+              "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "fr",
+              "url": "https://asilidesign.fr/fr/formations/prompt-decideurs",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Choisir les conseils qui méritent leur place dans un guide d’équipe",
+                "Demander à un prestataire la mesure derrière sa promesse",
+                "Faire comparer des offres par une IA, avec des critères et des passages cités"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Team prompting: what the studies say, for decision makers",
+          "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+          "ogTitle": "Team prompting: what the studies say, for decision makers",
+          "ogDescription": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "What really works in a prompt, when you decide",
+              "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "en",
+              "url": "https://asilidesign.fr/en/formations/prompt-decideurs",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Choose the tips that deserve a place in a team guide",
+                "Ask a supplier for the measurement behind a promise",
+                "Have an AI compare offers, with criteria and quoted passages"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "formations-prompt-developpeurs",
+      "path": "/formations/prompt-developpeurs",
+      "index": true,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-20",
+      "locales": {
+        "fr": {
+          "title": "Agents de code : ce que les études mesurent sur vos prompts",
+          "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "ogTitle": "Agents de code : ce que les études mesurent sur vos prompts",
+          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
+              "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "fr",
+              "url": "https://asilidesign.fr/fr/formations/prompt-developpeurs",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Écrire une condition de fin qui s’observe dans le produit",
+                "Choisir ce que l’on dit à l’agent et ce qu’il trouve dans le dépôt",
+                "Réclamer une preuve que l’on peut rejouer"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Coding agents: what studies measure about your prompts",
+          "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+          "ogTitle": "Coding agents: what studies measure about your prompts",
+          "ogDescription": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Course",
+              "name": "What really works in a prompt, with a coding agent",
+              "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+              "provider": {
+                "@id": "https://asilidesign.fr/#organization"
+              },
+              "isAccessibleForFree": true,
+              "courseMode": "online",
+              "inLanguage": "en",
+              "url": "https://asilidesign.fr/en/formations/prompt-developpeurs",
+              "educationalLevel": "intermediate",
+              "learningResourceType": "Tutorial",
+              "teaches": [
+                "Write an end condition you can observe in the product",
+                "Choose what you tell the agent and what it finds in the repository",
+                "Ask for evidence you can replay"
+              ]
+            }
+          ]
         }
       }
     },

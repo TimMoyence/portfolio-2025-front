@@ -7,34 +7,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
 
 import { RACINE, cheminDuDepot } from './lib/depot.mjs';
-import { datePortee, revsIgnorees } from './lib/lastmod.mjs';
+import { SOURCES_DES_PAGES, datePortee, revsIgnorees } from './lib/lastmod.mjs';
 
 const metadataPath = cheminDuDepot('src/assets/seo/seo-metadata.json');
-
-const pathToSources = {
-  '/': ['src/app/features/home', 'src/app/app.component.ts'],
-  '/presentation': ['src/app/features/presentation'],
-  '/projets': ['src/app/features/projets'],
-  '/contact': ['src/app/features/contact'],
-  '/offer': ['src/app/features/offer'],
-  '/growth-audit': ['src/app/features/growth-audit'],
-  '/formations': ['src/app/features/formations'],
-  '/formations/digitale': ['src/app/features/formations/catalogue'],
-  ...Object.fromEntries(
-    ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
-      `/formations/${slug}`,
-      ['titres', slug].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
-    ]),
-  ),
-  '/terms': ['src/app/features/annexes/terms'],
-  '/privacy': ['src/app/features/annexes/privacy'],
-  '/login': ['src/app/features/auth'],
-  '/register': ['src/app/features/auth'],
-  '/forgot-password': ['src/app/features/auth'],
-  '/reset-password': ['src/app/features/auth'],
-  '/verify-email': ['src/app/features/auth'],
-  '/profil': ['src/app/features/profile'],
-};
 
 const REVS_IGNOREES = revsIgnorees(
   existsSync(cheminDuDepot('.git-blame-ignore-revs'))
@@ -59,7 +34,7 @@ function lastCommitDate(paths) {
 
 function findMissingSources() {
   const missing = [];
-  for (const [path, sources] of Object.entries(pathToSources)) {
+  for (const [path, sources] of Object.entries(SOURCES_DES_PAGES)) {
     for (const source of sources) {
       if (!existsSync(cheminDuDepot(source))) {
         missing.push({ path, source });
@@ -83,7 +58,7 @@ function collectLastmodDiffs(metadata) {
   const diffs = [];
   for (const page of metadata.pages) {
     if (page.index === false) continue;
-    const sources = pathToSources[page.path];
+    const sources = SOURCES_DES_PAGES[page.path];
     if (!sources) continue;
 
     const date = lastCommitDate(sources);

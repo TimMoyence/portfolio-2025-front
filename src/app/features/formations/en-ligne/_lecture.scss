@@ -25,6 +25,12 @@
   text-underline-offset: 3px;
 }
 
+@mixin repli {
+  color: var(--teal-deep);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @mixin note {
   color: var(--text-mute);
   font-size: 0.95rem;
@@ -34,12 +40,34 @@
   }
 }
 
-@mixin piece {
-  @include mono.police;
+@mixin legende {
+  margin-bottom: 0.5rem;
+  color: var(--text-mute);
+  font-size: 0.9rem;
+}
+
+@mixin manipulation {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+
+@mixin choisi {
+  border-color: var(--teal-deep);
+  background: var(--teal-deep);
+  color: var(--bg);
+}
+
+@mixin carte {
   padding: var(--s-3);
   border: 1px solid var(--border);
   border-radius: var(--r);
   background: var(--surface);
+}
+
+@mixin piece {
+  @include carte;
+  @include mono.police;
   color: var(--text-strong);
   font-size: 0.9rem;
   line-height: 1.6;

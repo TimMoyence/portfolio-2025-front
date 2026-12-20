@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { datePortee, revsIgnorees } from './lastmod.mjs';
+import { SOURCES_DES_PAGES, datePortee, revsIgnorees } from './lastmod.mjs';
 
 const RANGEMENT = 'a'.repeat(40);
 const CONTENU = 'b'.repeat(40);
 const JOURNAL = `${RANGEMENT} 2026-11-03\n${CONTENU} 2026-10-16\n`;
+
+const PROMPT = 'src/app/features/formations/en-ligne/contenus/prompt';
+
+test('SEO-2 · corriger une mesure date la page de chaque niveau qui la montre, et elle seule', () => {
+  const pagesDe = (fichier) =>
+    Object.entries(SOURCES_DES_PAGES)
+      .filter(([, sources]) => sources.includes(`${PROMPT}/${fichier}`))
+      .map(([page]) => page);
+
+  assert.deepEqual(pagesDe('preuves.ts'), [
+    '/formations/prompt-grand-public',
+    '/formations/prompt-decideurs',
+  ]);
+  assert.deepEqual(pagesDe('preuves-des-agents.ts'), ['/formations/prompt-developpeurs']);
+});
 
 test('LMD-01 · un commit listé n’avance pas le lastmod : la page prend la date du dernier commit non listé', () => {
   const ignorees = revsIgnorees(`# rangement par sujet\n\n  ${RANGEMENT}  \r\n`);

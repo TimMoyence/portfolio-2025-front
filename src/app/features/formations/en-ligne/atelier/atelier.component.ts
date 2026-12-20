@@ -74,6 +74,10 @@ export class AtelierComponent {
     reprendreLaSaisieDejaPresente(this.zone, this.reponse);
   }
 
+  protected departDe(id: string): string | null {
+    return this.enonce().criteres.find((critere) => critere.id === id)?.depart ?? null;
+  }
+
   protected ecrire(texte: string): void {
     this.reponse.set(texte);
     this.correcteur.preparer(this.slug());
