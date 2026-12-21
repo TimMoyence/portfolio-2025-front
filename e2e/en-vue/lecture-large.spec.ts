@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
-import { attendreAngular, sansContenu } from '../vitrine/ouvrir';
+import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { attendreLaFinDuDefilement } from './dans-l-ecran';
 
 const TEXTE_AU_PLUS = 44 * 16;
@@ -10,9 +10,7 @@ test.describe('COL-2 · au 14 pouces, des lignes lisibles et le titre à côté 
 
   for (const { slug } of FORMATIONS_EN_LIGNE) {
     test(`${slug} → aucun paragraphe plus large que 44rem`, async ({ page }) => {
-      await sansContenu(page);
-      await page.goto(`/formations/${slug}`);
-      await attendreAngular(page);
+      await ouvrirLaFormation(page, slug);
 
       const tropLarges = await page
         .locator('article.formation')
@@ -33,9 +31,7 @@ test.describe('COL-2 · au 14 pouces, des lignes lisibles et le titre à côté 
   test('automatiser-avec-ia, fin de « Pourquoi ça marche » au milieu de l’écran → son titre dans l’écran', async ({
     page,
   }) => {
-    await sansContenu(page);
-    await page.goto('/formations/automatiser-avec-ia');
-    await attendreAngular(page);
+    await ouvrirLaFormation(page, 'automatiser-avec-ia');
     const partie = page.locator('section.partie').filter({
       has: page.getByRole('heading', { level: 2, name: 'Pourquoi ça marche' }),
     });

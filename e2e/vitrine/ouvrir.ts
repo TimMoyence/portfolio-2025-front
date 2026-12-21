@@ -20,6 +20,12 @@ export const attendreAngular = async (page: Page): Promise<void> => {
   await page.waitForFunction(() => document.querySelector('app-root[ng-version]') !== null);
 };
 
+export async function ouvrirLaFormation(page: Page, slug: string): Promise<void> {
+  await sansContenu(page);
+  await page.goto(`/formations/${slug}`);
+  await expect(page.locator('article.formation')).toBeVisible();
+}
+
 export function erreursDe(page: Page): readonly string[] {
   const erreurs: string[] = [];
   page.on('pageerror', ({ message }) => erreurs.push(message));

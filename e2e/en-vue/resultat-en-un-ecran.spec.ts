@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { NIVEAUX_JOUES, pariNumero, poserLePari } from '../formations/jouer-les-paris';
-import { attendreAngular, sansContenu } from '../vitrine/ouvrir';
+import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { ECRANS } from './bornes';
 
 const SLUG = 'prompt-grand-public';
@@ -42,9 +42,7 @@ test.describe('RES-2 · le résultat tient dans un écran', () => {
     test(`${SLUG}, pari ${rang + 1} posé à 375 × 664 avec chaque combinaison de ses réponses, bandeau parti → du verdict à la leçon sous l’en-tête, chiffres avant la leçon`, async ({
       page,
     }) => {
-      await sansContenu(page);
-      await page.goto(`/formations/${SLUG}`);
-      await attendreAngular(page);
+      await ouvrirLaFormation(page, SLUG);
       await page.locator('.cookie-banner').getByRole('button').click();
       await expect(page.locator('.cookie-banner')).toBeHidden();
       const parQuestion = await Promise.all(

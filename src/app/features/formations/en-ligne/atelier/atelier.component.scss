@@ -82,6 +82,7 @@ p {
 
   textarea {
     @include forms.field-input;
+    @include lecture.vitre;
     line-height: 1.6;
     resize: vertical;
 
@@ -114,6 +115,7 @@ p {
 }
 
 .avis {
+  @include lecture.vitre;
   display: grid;
   gap: var(--s-3);
 

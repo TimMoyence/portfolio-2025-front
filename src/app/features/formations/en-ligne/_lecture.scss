@@ -71,6 +71,12 @@
   background: var(--surface);
 }
 
+@mixin vitre {
+  background: linear-gradient(160deg, rgba(251, 243, 230, 0.9), rgba(255, 250, 242, 0.72));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 @mixin piece {
   @include carte;
   @include mono.police;

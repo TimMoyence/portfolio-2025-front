@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
 import { NIVEAUX_JOUES, pariNumero, poserLePari } from '../formations/jouer-les-paris';
-import { attendreAngular, sansContenu } from '../vitrine/ouvrir';
+import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { attendreLaFinDuDefilement } from './dans-l-ecran';
 import { faireCorriger } from './faire-corriger';
 
@@ -24,12 +24,6 @@ const boiteDe = (cible: Locator): Promise<Boite> =>
 
 const basDeLEnTete = (page: Page): Promise<number> =>
   page.locator('.asili-nav').evaluate((nav) => nav.getBoundingClientRect().bottom);
-
-async function ouvrir(page: Page, slug: string): Promise<void> {
-  await sansContenu(page);
-  await page.goto(`/formations/${slug}`);
-  await attendreAngular(page);
-}
 
 const atelierDe = (page: Page): Locator => page.locator('app-atelier').first();
 
@@ -70,7 +64,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
     test('colonne de gauche défilée jusqu’au bout → le dernier critère de la grille à portée', async ({
       page,
     }) => {
-      await ouvrir(page, 'automatiser-avec-ia');
+      await ouvrirLaFormation(page, 'automatiser-avec-ia');
       const atelier = atelierDe(page);
       const plafond = await basDeLEnTete(page);
       await atelier.evaluate((hote, haut) => {
@@ -101,7 +95,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
       test(`${slug}, pari non posé → situation à gauche, options et « Je parie » à droite`, async ({
         page,
       }) => {
-        await ouvrir(page, slug);
+        await ouvrirLaFormation(page, slug);
         const pari = pariNumero(page, 0);
 
         const { situation, saisie } = await situationEtSaisieDe(pari);
@@ -111,7 +105,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
       });
 
       test(`${slug}, pari posé → verdict à droite, sous la saisie`, async ({ page }) => {
-        await ouvrir(page, slug);
+        await ouvrirLaFormation(page, slug);
         await poserLePari(page, 0, 0);
         const pari = pariNumero(page, 0);
 
@@ -126,7 +120,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
       test(`${slug} → article large, chaque partie de texte avec son titre à gauche et son texte à droite`, async ({
         page,
       }) => {
-        await ouvrir(page, slug);
+        await ouvrirLaFormation(page, slug);
 
         const { largeur, droite, parties } = await page
           .locator('article.formation')
@@ -173,7 +167,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
     test.use({ viewport: { width: 1024, height: 768 } });
 
     test('automatiser-avec-ia → deux colonnes', async ({ page }) => {
-      await ouvrir(page, 'automatiser-avec-ia');
+      await ouvrirLaFormation(page, 'automatiser-avec-ia');
       const atelier = atelierDe(page);
 
       const grille = await boiteDe(atelier.locator('.atelier__grille'));
@@ -186,7 +180,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
     test.use({ viewport: { width: 1023, height: 768 } });
 
     test('automatiser-avec-ia → une colonne', async ({ page }) => {
-      await ouvrir(page, 'automatiser-avec-ia');
+      await ouvrirLaFormation(page, 'automatiser-avec-ia');
 
       await uneColonne(atelierDe(page));
     });
@@ -197,7 +191,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
 
     for (const { slug } of FORMATIONS_EN_LIGNE) {
       test(`${slug} → une colonne, aucun défilement horizontal`, async ({ page }) => {
-        await ouvrir(page, slug);
+        await ouvrirLaFormation(page, slug);
 
         await uneColonne(atelierDe(page));
         expect(
