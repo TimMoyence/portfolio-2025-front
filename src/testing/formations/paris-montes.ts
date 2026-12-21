@@ -19,10 +19,10 @@ export const parisDe = (slug: SlugDeFormation): readonly Pari[] => CONTENUS[slug
 const accepte = ({ accepte: { min, max } }: Curseur, valeur: number): boolean =>
   valeur >= min && valeur <= max;
 
-export const reponseJuste = (pari: Pari): readonly number[] =>
+const reponseJuste = (pari: Pari): readonly number[] =>
   pari.forme === 'curseur' ? [pari.curseur.accepte.max] : pari.questions.map(({ juste }) => juste);
 
-export const reponseFausse = (pari: Pari): readonly number[] => {
+const reponseFausse = (pari: Pari): readonly number[] => {
   if (pari.forme !== 'curseur') {
     return pari.questions.map(({ juste, options }) => (juste + 1) % options.length);
   }
