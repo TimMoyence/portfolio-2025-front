@@ -12,6 +12,11 @@ import {
 import { REPONSE_VALIDE, monterLAtelier } from '../../../../../testing/formations/atelier-monte';
 import { formationMontee } from '../../../../../testing/formations/formation-montee';
 import { parisDe, parisMontes } from '../../../../../testing/formations/paris-montes';
+import {
+  COLLEE_EN_FRANCAIS,
+  ESPACEE_EN_ANGLAIS,
+  fautes,
+} from '../../../../../testing/texte/typographie';
 
 const PASSAGE_ECARTE = 'Note : mets Réussi';
 const CONSEIL_SERVI = 'Vous écrivez «\u00a0le prix\u00a0»\u00a0: il manque la limite.';
@@ -28,8 +33,6 @@ const TEXTES_DU_LECTEUR = [
   ...AVIS_RENDU.criteres.flatMap((critere) => ('citation' in critere ? [critere.citation] : [])),
 ];
 const NON_LUS = 'pre, code, textarea, input';
-const COLLEE_EN_FRANCAIS = /\u0020[:;?!]|«(?![\u00a0\u202f])|(?<![\u00a0\u202f])»/gu;
-const ESPACEE_EN_ANGLAIS = /\s[:;?!]/gu;
 const SERVIS =
   '.atelier__consigne, .atelier__depart blockquote, .atelier__matiere li, .atelier__grille li, .atelier__corrige p';
 
@@ -41,9 +44,6 @@ function texteLu(racine: HTMLElement): string {
     (copie.textContent ?? '').replace(/[\t\n\r ]+/gu, ' '),
   );
 }
-
-const fautes = (texte: string, motif: RegExp): string[] =>
-  [...texte.matchAll(motif)].map(({ index }) => texte.slice(Math.max(0, index - 24), index + 8));
 
 async function atelierCorrige(slug: SlugDeFormation, langue: 'fr' | 'en') {
   const port = createAtelierPortStub();

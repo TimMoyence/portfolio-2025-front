@@ -5,7 +5,10 @@ import {
   saisir,
   sectionsRendues,
 } from '../../../../testing/dom/catalogue-des-formations';
+import { catalogueRoute } from '../../../../testing/dom/catalogue-route';
 import { montagePage } from '../../../../testing/page/montage-page';
+import { COLLEE_EN_FRANCAIS, fautes } from '../../../../testing/texte/typographie';
+import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
 import { FormationsListComponent } from './formations-list.component';
 import { FORMATIONS } from './formations-list.data';
 
@@ -102,5 +105,50 @@ describe('CAT-03 · recherche dans le catalogue', () => {
 
     expect(auChargement).toBe(`${FORMATIONS.length} formations`);
     expect(statut()).toBe('1 formation');
+  });
+});
+
+describe('CAT-1 · le nom d’un assistant trouve les formations prompt', () => {
+  const page = montagePage(FormationsListComponent);
+  const LES_TROIS_PROMPTS = [
+    '/formations/prompt-grand-public',
+    '/formations/prompt-decideurs',
+    '/formations/prompt-developpeurs',
+  ];
+
+  for (const assistant of ['ChatGPT', 'chatgpt', 'Claude', 'Copilot', 'Mistral', 'Gemini']) {
+    it(`« ${assistant} » → exactement les trois formations prompt`, () => {
+      saisir(page(), assistant);
+
+      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(LES_TROIS_PROMPTS);
+    });
+  }
+});
+
+describe('CAT-4 · le catalogue en français garde ses insécables', () => {
+  const CATALOGUES = ['/formations', '/formations/digitale', '/formations/cours'];
+
+  for (const chemin of CATALOGUES) {
+    it(`${chemin} : aucune espace simple avant « : ; ? ! », aucun guillemet collé`, async () => {
+      const catalogue = await catalogueRoute();
+      await catalogue.ouvrir(chemin);
+
+      expect(fautes(catalogue.racine().textContent ?? '', COLLEE_EN_FRANCAIS)).toEqual([]);
+    });
+
+    it(`${chemin} : ses métadonnées françaises aussi`, () => {
+      const page = METADONNEES_DU_SITE.pages.find(({ path }) => path === chemin);
+
+      expect(page).toBeDefined();
+      expect(fautes(JSON.stringify(page?.locales['fr']), COLLEE_EN_FRANCAIS)).toEqual([]);
+    });
+  }
+
+  it('recherche sans résultat : le message cite le texte entre guillemets insécables', async () => {
+    const catalogue = await catalogueRoute();
+    await catalogue.ouvrir('/formations');
+    saisir(catalogue.fixture, 'zzz');
+
+    expect(fautes(catalogue.racine().textContent ?? '', COLLEE_EN_FRANCAIS)).toEqual([]);
   });
 });

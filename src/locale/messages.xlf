@@ -4475,7 +4475,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="formations.aucune" datatype="html">
-        <source> Aucune formation ne correspond à « <x id="INTERPOLATION" equiv-text="{{ texteCite() }}"/> » </source>
+        <source> Aucune formation ne correspond à « <x id="INTERPOLATION" equiv-text="{{ texteCite() }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
           <context context-type="linenumber">94,96</context>
@@ -4492,462 +4492,462 @@
         <source>Formations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.phrase" datatype="html">
         <source>Des formations gratuites, rangées par public, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.digitale.titre" datatype="html">
         <source>Formation digitale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.digitale.phrase" datatype="html">
-        <source>Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.</source>
+        <source>Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.cours.titre" datatype="html">
         <source>Formation cours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.cours.phrase" datatype="html">
         <source>Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.bts-cg-1" datatype="html">
         <source>BTS CG 1re année</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.bts-cg-2" datatype="html">
         <source>BTS CG 2e année</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.bachelor-3" datatype="html">
         <source>Bachelor 3</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.meta.duration" datatype="html">
         <source>Durée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.meta.format" datatype="html">
         <source>Format</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.price.free" datatype="html">
         <source>Gratuit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.cta.view" datatype="html">
         <source>Consulter</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.badge" datatype="html">
         <source>BTS CG · Cours interactif</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3.badge" datatype="html">
         <source>Bachelor 3 · Cours interactif</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.format" datatype="html">
         <source>Slides + séance accompagnée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.en-ligne.format" datatype="html">
         <source>À lire + atelier corrigé</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.paris.format" datatype="html">
         <source>Paris + atelier corrigé</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.gp.badge" datatype="html">
         <source>Écrire à une IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="linenumber">123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.gp.description" datatype="html">
-        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
+        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">117</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.automatiser.badge" datatype="html">
         <source>IA au quotidien</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.automatiser.description" datatype="html">
         <source>Une IA trie vos messages en quelques secondes, et se trompe parfois avec aplomb. Écrivez les règles qui lui laissent le travail et vous gardent la décision.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dec.badge" datatype="html">
         <source>IA en équipe</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">128</context>
+          <context context-type="linenumber">136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dec.description" datatype="html">
-        <source>Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
+        <source>Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.trouve.badge" datatype="html">
         <source>Référencement (SEO)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.trouve.description" datatype="html">
         <source>Mes propres pages ont été montrées 2 930 fois sur Google, et choisies 3 fois. Apprenez à lire vos chiffres, puis à écrire un titre qui donne envie de cliquer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dev.badge" datatype="html">
         <source>Agents de code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">149</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dev.description" datatype="html">
-        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
+        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prouver.badge" datatype="html">
         <source>Développement avec l’IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prouver.description" datatype="html">
-        <source>Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.</source>
+        <source>Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.title" datatype="html">
         <source>B1-01 — Proportions et pourcentages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.description" datatype="html">
         <source>Calculer une part et dire de quel tout elle parle, multiplier deux parts, calculer un taux global, distinguer points et pourcentages, taux de marge et taux de marque, puis répartir un effectif au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.title" datatype="html">
-        <source>B1-02 — Évolutions : taux, coefficients, indices</source>
+        <source>B1-02 — Évolutions : taux, coefficients, indices</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">166</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.description" datatype="html">
         <source>Passer d’un taux à un coefficient, du HT au TTC, enchaîner des évolutions, revenir au départ, lire un indice et calculer un taux moyen, puis traiter au tableur un tableau de sujet de BTS. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">158</context>
+          <context context-type="linenumber">167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.title" datatype="html">
-        <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
+        <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">162</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.description" datatype="html">
         <source>Regrouper un fichier de ventes par un tableau croisé dynamique dans Excel, calculer le taux de marge par un champ calculé, résumer une série par la médiane, les quartiles et l’écart type, puis comparer deux séries par leurs boîtes à moustaches. Chaque notion s’explique d’abord par une image du quotidien. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">163</context>
+          <context context-type="linenumber">172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.title" datatype="html">
-        <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
+        <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">167</context>
+          <context context-type="linenumber">176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.description" datatype="html">
         <source>Relier la publicité et les ventes d’un site par un nuage de points, tracer la droite des moindres carrés, lire le coefficient de corrélation sans confondre liaison et causalité, puis prévoir et trouver quand un seuil est atteint, au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">168</context>
+          <context context-type="linenumber">177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.title" datatype="html">
-        <source>B1-05 — Logique : conditions et contrôles</source>
+        <source>B1-05 — Logique : conditions et contrôles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">172</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.description" datatype="html">
-        <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">173</context>
+          <context context-type="linenumber">182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.title" datatype="html">
         <source>B2-01 — Lire et contrôler l’information chiffrée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.description" datatype="html">
-        <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">178</context>
+          <context context-type="linenumber">187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.title" datatype="html">
-        <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
+        <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">182</context>
+          <context context-type="linenumber">191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.description" datatype="html">
         <source>Résumer une série, relier deux variables par un nuage de points et un ajustement affine, puis prévoir au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">183</context>
+          <context context-type="linenumber">192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.title" datatype="html">
-        <source>B2-03 — Logique : écrire et contrôler une règle</source>
+        <source>B2-03 — Logique : écrire et contrôler une règle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">187</context>
+          <context context-type="linenumber">196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.description" datatype="html">
-        <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">188</context>
+          <context context-type="linenumber">197</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.title" datatype="html">
-        <source>B2-04 — Suites : modéliser une évolution régulière</source>
+        <source>B2-04 — Suites : modéliser une évolution régulière</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.description" datatype="html">
         <source>Modéliser une évolution par une suite arithmétique ou géométrique, comparer deux hypothèses de croissance, trouver le rang où un seuil est franchi et cumuler des termes au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">193</context>
+          <context context-type="linenumber">202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.title" datatype="html">
-        <source>B2-05 — Mathématiques financières : placer, emprunter</source>
+        <source>B2-05 — Mathématiques financières : placer, emprunter</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">197</context>
+          <context context-type="linenumber">206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.description" datatype="html">
         <source>Calculer une valeur acquise et une valeur actuelle, chiffrer une suite de versements, construire le tableau d’amortissement d’un emprunt et son coût, avec VPM au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">198</context>
+          <context context-type="linenumber">207</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.title" datatype="html">
-        <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
+        <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">202</context>
+          <context context-type="linenumber">211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.description" datatype="html">
         <source>Calculer avec un modèle exponentiel et son taux, trouver un seuil avec le logarithme népérien, ajuster une série par z = ln y et prévoir avec EXP et LN au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.title" datatype="html">
-        <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
+        <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">207</context>
+          <context context-type="linenumber">216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.description" datatype="html">
-        <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">208</context>
+          <context context-type="linenumber">217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.title" datatype="html">
         <source>B2-08 — Dérivées composées et fonctions économiques</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">221</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.description" datatype="html">
         <source>Dériver un produit, un quotient, e^u et ln u, lire le coût total, le coût moyen et le coût marginal, trouver le prix d’équilibre entre l’offre et la demande, puis dire combien de solutions a f(x) = k et les approcher au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">213</context>
+          <context context-type="linenumber">222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.title" datatype="html">
         <source>B2-09 — Probabilités conditionnelles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.description" datatype="html">
         <source>Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver P_B(A), puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">218</context>
+          <context context-type="linenumber">227</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-01.title" datatype="html">
-        <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
+        <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">222</context>
+          <context context-type="linenumber">231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-01.description" datatype="html">
         <source>Nettoyer un export de ventes dans Excel, le croiser avec ses référentiels, le résumer par un tableau croisé dynamique, puis bâtir un tableau de bord et une recommandation pour un comité de direction. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-02.title" datatype="html">
         <source>B3-02 — Toutes les formules, puis l’IA analyste</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-02.description" datatype="html">
-        <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">237</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-03.title" datatype="html">
-        <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
+        <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-03.description" datatype="html">
-        <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">233</context>
+          <context context-type="linenumber">242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-04.title" datatype="html">
         <source>B3-04 — Publipostage et e-mailing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">237</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-04.description" datatype="html">
-        <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">238</context>
+          <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.depart" datatype="html">
@@ -11025,7 +11025,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source> Passer au contenu principal </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/skip-link.component.ts</context>
-          <context context-type="linenumber">16,22</context>
+          <context context-type="linenumber">29,35</context>
         </context-group>
         <note priority="1" from="description">Skip to main content</note>
         <note priority="1" from="meaning">skipLink.label</note>

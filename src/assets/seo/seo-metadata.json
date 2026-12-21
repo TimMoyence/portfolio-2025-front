@@ -914,7 +914,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Formations gratuites — Tim Moyence",
@@ -933,7 +933,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, au quotidien",
-                  "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+                  "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -947,7 +947,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Automatiser une tâche sans perdre la main",
-                  "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+                  "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -961,7 +961,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, pour décider",
-                  "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+                  "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -975,7 +975,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Votre site est-il trouvé ?",
-                  "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+                  "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -989,7 +989,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
-                  "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+                  "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1003,7 +1003,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Faire prouver son code à une IA",
-                  "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+                  "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1124,7 +1124,7 @@
       "locales": {
         "fr": {
           "title": "Formation digitale — IA & web pour les pros",
-          "description": "Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.",
+          "description": "Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.",
           "ogTitle": "Formation digitale — Asili Design",
           "ogDescription": "Des formations gratuites rangées par public, avec un atelier corrigé dans chacune."
         },
@@ -1146,7 +1146,7 @@
       "locales": {
         "fr": {
           "title": "Formation cours — BTS CG & Bachelor en séance",
-          "description": "Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur : mathématiques appliquées, gestion et tableaux de bord.",
+          "description": "Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur : mathématiques appliquées, gestion et tableaux de bord.",
           "ogTitle": "Formation cours — Asili Design",
           "ogDescription": "Cours interactifs du BTS CG et du Bachelor, à suivre en séance."
         },
@@ -2064,7 +2064,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
@@ -2130,7 +2130,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Prompts en équipe : ce que disent les études, pour décider",
@@ -2196,7 +2196,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Agents de code : ce que les études mesurent sur vos prompts",
@@ -2262,7 +2262,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Automatiser une tâche avec l’IA sans perdre la main",
@@ -2330,7 +2330,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Votre site est-il trouvé ? Lire ses chiffres Google",
@@ -2398,7 +2398,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "locales": {
         "fr": {
           "title": "Faire prouver son code à une IA : la méthode, sur un bug réel",

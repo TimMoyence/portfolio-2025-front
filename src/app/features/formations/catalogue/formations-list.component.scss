@@ -89,6 +89,10 @@
   padding-bottom: clamp(40px, 6vh, 80px);
 }
 
+.parcours {
+  scroll-margin-top: 6rem;
+}
+
 .catalogue-vide__action {
   @include forms.text-button;
   margin-top: var(--s-3);

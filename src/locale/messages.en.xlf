@@ -6356,7 +6356,7 @@
         <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:28</note>
       </notes>
       <segment>
-        <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Read, check and explain numerical information: proportions, percentages, changes over time. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -6365,7 +6365,7 @@
         <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:79</note>
       </notes>
       <segment>
-        <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
+        <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
         <target>B2-02 — Statistical series: summarise, relate, forecast</target>
       </segment>
     </unit>
@@ -6383,7 +6383,7 @@
         <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:85</note>
       </notes>
       <segment>
-        <source>B2-03 — Logique : écrire et contrôler une règle</source>
+        <source>B2-03 — Logique : écrire et contrôler une règle</source>
         <target>B2-03 — Logic: write and check a rule</target>
       </segment>
     </unit>
@@ -6392,13 +6392,13 @@
         <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:86</note>
       </notes>
       <segment>
-        <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Express a business rule with and, or, not, if… then, negate it with De Morgan’s laws, say “all” or “at least one”, then check it in a spreadsheet. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
     <unit id="formations-list.b2-04.title">
       <segment>
-        <source>B2-04 — Suites : modéliser une évolution régulière</source>
+        <source>B2-04 — Suites : modéliser une évolution régulière</source>
         <target>B2-04 — Sequences: model a steady change</target>
       </segment>
     </unit>
@@ -6410,7 +6410,7 @@
     </unit>
     <unit id="formations-list.b2-05.title">
       <segment>
-        <source>B2-05 — Mathématiques financières : placer, emprunter</source>
+        <source>B2-05 — Mathématiques financières : placer, emprunter</source>
         <target>B2-05 — Financial mathematics: invest, borrow</target>
       </segment>
     </unit>
@@ -6422,7 +6422,7 @@
     </unit>
     <unit id="formations-list.b2-06.title">
       <segment>
-        <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
+        <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
         <target>B2-06 — Exponential and logarithm: grow, target, fit</target>
       </segment>
     </unit>
@@ -6434,13 +6434,13 @@
     </unit>
     <unit id="formations-list.b2-07.title">
       <segment>
-        <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
+        <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
         <target>B2-07 — Derivative and optimisation: slope, direction, peak</target>
       </segment>
     </unit>
     <unit id="formations-list.b2-07.description">
       <segment>
-        <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>First revisit the exponential, the logarithm and the while loop through everyday pictures, then differentiate a polynomial and a e^(kx), study the sign of the derivative, build a variation table and find an optimal price, even under a constraint. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -6452,7 +6452,7 @@
     </unit>
     <unit id="formations-list.b1-04.title">
       <segment>
-        <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
+        <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
         <target>B1-04 — Two-variable series: fit and forecast</target>
       </segment>
     </unit>
@@ -6464,13 +6464,13 @@
     </unit>
     <unit id="formations-list.b1-05.title">
       <segment>
-        <source>B1-05 — Logique : conditions et contrôles</source>
+        <source>B1-05 — Logique : conditions et contrôles</source>
         <target>B1-05 — Logic: conditions and checks</target>
       </segment>
     </unit>
     <unit id="formations-list.b1-05.description">
       <segment>
-        <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Write a company’s sales rules with and, or, not, if… then, negate them with De Morgan’s laws, say “for all” or “there exists” and find the counterexample that is enough, then check a rule in a spreadsheet. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -6500,13 +6500,13 @@
     </unit>
     <unit id="formations-list.b3-03.title">
       <segment>
-        <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
+        <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
         <target>B3-03 — Word processing: format and lay out</target>
       </segment>
     </unit>
     <unit id="formations-list.b3-03.description">
       <segment>
-        <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Import a raw note into Word, clean it with paragraph marks shown, apply styles and the theme, set paragraphs, lists, header, footer, sections and page numbers, then save it as a PDF; finally hand the writing to an AI and proofread before laying it out. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -6518,7 +6518,7 @@
     </unit>
     <unit id="formations-list.b3-04.description">
       <segment>
-        <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Link a spreadsheet contact list to a form letter, insert merge fields, filter recipients, write an If…Then…Else rule, merge into documents and PDFs, then send by e-mailing or as an attached PDF; finally have an AI write the form letter. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -6542,7 +6542,7 @@
     </unit>
     <unit id="formations-list.b1-02.title">
       <segment>
-        <source>B1-02 — Évolutions : taux, coefficients, indices</source>
+        <source>B1-02 — Évolutions : taux, coefficients, indices</source>
         <target>B1-02 — Changes: rates, multipliers, indices</target>
       </segment>
     </unit>
@@ -6554,7 +6554,7 @@
     </unit>
     <unit id="formations-list.b1-03.title">
       <segment>
-        <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
+        <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
         <target>B1-03 — Working with a file: pivot tables and one-variable series</target>
       </segment>
     </unit>
@@ -6566,7 +6566,7 @@
     </unit>
     <unit id="formations-list.b3-01.title">
       <segment>
-        <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
+        <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
         <target>B3-01 — Data expert: from raw data to decision</target>
       </segment>
     </unit>
@@ -6584,7 +6584,7 @@
     </unit>
     <unit id="formations-list.b3-02.description">
       <segment>
-        <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Every Excel formula a manager needs, one page each: syntax, common trap, worked figures, and what each part of the infographic becomes in Excel; then clean, join, count working days, cross with a PivotTable and build a dashboard, step by step. Finally, hand the analysis to an AI, guide it with your rulebook and check its figures. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
@@ -9835,7 +9835,7 @@
     </unit>
     <unit id="formations.aucune">
       <segment>
-        <source> Aucune formation ne correspond à « <ph id="0" equiv="INTERPOLATION" disp="{{ texteCite() }}"/> » </source>
+        <source> Aucune formation ne correspond à « <ph id="0" equiv="INTERPOLATION" disp="{{ texteCite() }}"/> » </source>
         <target> No course matches “<ph id="0" equiv="INTERPOLATION" disp="{{ texteCite() }}"/>” </target>
       </segment>
     </unit>
@@ -12161,7 +12161,7 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.prouver.description">
       <segment>
-        <source>Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.</source>
+        <source>Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.</source>
         <target>An AI is quick to announce that its code works. Ask it for proof, on a real bug: a working-hours calculation that forgot the lunch break.</target>
       </segment>
     </unit>
@@ -12179,7 +12179,7 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations.digitale.phrase">
       <segment>
-        <source>Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.</source>
+        <source>Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.</source>
         <target>Free courses for three audiences: everyone, decision makers and developers. Each one includes a marked exercise.</target>
       </segment>
     </unit>
@@ -12215,7 +12215,7 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.gp.description">
       <segment>
-        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
+        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
         <target>Playing the expert, promising a tip, saying “think hard”: bet on six habits, see what studies measured, then rewrite a request.</target>
       </segment>
     </unit>
@@ -12227,7 +12227,7 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.dec.description">
       <segment>
-        <source>Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
+        <source>Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
         <target>Is a best-practice guide going around your team? Bet on six common tips, compare them with the studies, then rewrite a request that compares three quotes.</target>
       </segment>
     </unit>
@@ -12239,7 +12239,7 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.dev.description">
       <segment>
-        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
+        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
         <target>“Done when the tests pass”, a polished AGENTS.md, several approaches: bet on five tips, then rewrite the request made to a coding agent.</target>
       </segment>
     </unit>
