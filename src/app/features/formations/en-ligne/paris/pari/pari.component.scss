@@ -13,9 +13,26 @@
   margin-top: var(--s-3);
 }
 
+.pari,
+.refaire {
+  @include lecture.deux-colonnes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+}
+
+.pari__cas,
+.pari__jeu {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
 .pari__nom,
 .refaire__titre {
   @include lecture.sous-titre;
+  grid-column: 1 / -1;
 }
 
 p {

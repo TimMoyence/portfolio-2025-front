@@ -46,6 +46,12 @@
   font-size: 0.9rem;
 }
 
+@mixin deux-colonnes {
+  @media (min-width: 64rem) {
+    @content;
+  }
+}
+
 @mixin manipulation {
   display: grid;
   gap: var(--s-4);

@@ -4954,114 +4954,114 @@
         <source>La demande de départ</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.grille" datatype="html">
         <source>Votre réponse sera relue sur ces points</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">24,26</context>
+          <context context-type="linenumber">25,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.champ" datatype="html">
         <source>Votre réponse</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">44,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.mention" datatype="html">
         <source>Votre texte est envoyé à OpenAI pour être corrigé. Le site ne le garde pas, seulement le résultat de chaque critère. N’y mettez aucune donnée personnelle.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">58,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.confidentialite" datatype="html">
         <source>Politique de confidentialité</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">58,61</context>
+          <context context-type="linenumber">61,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.enCours" datatype="html">
         <source>Correction en cours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.envoyer" datatype="html">
         <source>Faire corriger ma réponse</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">65,67</context>
+          <context context-type="linenumber">68,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.passageEcarte" datatype="html">
         <source> Cette phrase s’adresse au correcteur, elle n’a pas été lue : « <x id="INTERPOLATION" equiv-text="{{
-          passage
-        }}"/> » </source>
+            passage
+          }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">76,80</context>
+          <context context-type="linenumber">79,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.reussi" datatype="html">
         <source>Réussi</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">86,88</context>
+          <context context-type="linenumber">89,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.aRevoir" datatype="html">
         <source>À revoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">92,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.aVerifier" datatype="html">
         <source>À vérifier vous-même</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">92,94</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.departDisait" datatype="html">
         <source> La demande de départ disait : « <x id="INTERPOLATION" equiv-text="{{ depart }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">103,104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.departTaisait" datatype="html">
         <source> La demande de départ n’en disait rien </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">104,106</context>
+          <context context-type="linenumber">107,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.citation" datatype="html">
         <source> Vous écrivez : « <x id="INTERPOLATION" equiv-text="{{ critere.citation }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">111,112</context>
+          <context context-type="linenumber">114,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.sansPreuve" datatype="html">
         <source> Le correcteur n’a pas trouvé de preuve nette : relisez ce point avec le corrigé. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">119,120</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.corrige" datatype="html">
-        <source>Voir un corrigé rédigé</source>
+        <source> Voir un corrigé rédigé </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/atelier/atelier.component.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">140,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.tropDEnvois" datatype="html">
@@ -8272,105 +8272,105 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>À la fin, vous saurez</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">18,19</context>
+          <context context-type="linenumber">18,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.paris" datatype="html">
         <source>À vous de parier</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.atelier" datatype="html">
         <source>À vous de jouer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">34,35</context>
+          <context context-type="linenumber">36,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.cas" datatype="html">
         <source>Le cas réel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">40,41</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.explication" datatype="html">
         <source>Pourquoi ça marche</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">67,68</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.refaire" datatype="html">
         <source>À vous de refaire</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">111,113</context>
+          <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.refaire.attente" datatype="html">
         <source> Il s’ouvre une fois votre première réponse corrigée. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">116,119</context>
+          <context context-type="linenumber">127,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.methode" datatype="html">
         <source>La méthode à copier</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">122,123</context>
+          <context context-type="linenumber">134,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.limites" datatype="html">
         <source> Ce que cette méthode ne fait pas </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">146,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.partie.sources" datatype="html">
         <source>Sources</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">142,144</context>
+          <context context-type="linenumber">158,159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.sources.voir" datatype="html">
         <source> Voir les études citées : leurs titres donnent des réponses </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">163,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.source.publiee" datatype="html">
         <source>publié le</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">185,187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.source.consultee" datatype="html">
         <source>consulté le</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">169,171</context>
+          <context context-type="linenumber">187,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.fin" datatype="html">
         <source> Je construis ces outils et je forme les équipes qui s’en servent. Si vous avez une tâche précise en tête, décrivez-la-moi. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">179,182</context>
+          <context context-type="linenumber">197,200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.contact" datatype="html">
         <source>Me décrire votre tâche</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
-          <context context-type="linenumber">183,186</context>
+          <context context-type="linenumber">201,204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.methode.copier" datatype="html">
@@ -8419,126 +8419,126 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Vous</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">15,16</context>
+          <context context-type="linenumber">16,17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.echange.ia" datatype="html">
         <source>L’IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">18,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.refaire.repondre" datatype="html">
         <source> Je réponds </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">92,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.parier" datatype="html">
         <source> Je parie </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">98,100</context>
+          <context context-type="linenumber">101,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.refaire.bienVu" datatype="html">
         <source>Bien vu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">110,111</context>
+          <context context-type="linenumber">113,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.refaire.pasEncore" datatype="html">
         <source>Pas encore</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">112,114</context>
+          <context context-type="linenumber">115,117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.confirme" datatype="html">
         <source>Pari confirmé</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">124,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.dementi" datatype="html">
         <source>Pari démenti</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">123,124</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.votre" datatype="html">
         <source>Votre pari : <x id="INTERPOLATION" equiv-text="{{ resultat.reponse }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">126,127</context>
+          <context context-type="linenumber">129,130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.mesure" datatype="html">
         <source>La mesure : <x id="INTERPOLATION" equiv-text="{{ resultat.mesure }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">127,128</context>
+          <context context-type="linenumber">130,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.tolerance" datatype="html">
         <source> Votre pari était accepté <x id="INTERPOLATION" equiv-text="{{ resultat.accepte }}"/> : c’est ma tolérance, pas un chiffre de l’étude. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">130,132</context>
+          <context context-type="linenumber">133,134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.effet" datatype="html">
         <source>Ce que vaut cette pratique :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.etude-en-detail" datatype="html">
         <source>L’étude en détail</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">143,144</context>
+          <context context-type="linenumber">146,147</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.limite" datatype="html">
         <source> Sa limite : <x id="INTERPOLATION" equiv-text="{{ preuve.limite }}"/> </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">149,150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.depot" datatype="html">
         <source>déposée le</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">156,157</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.decision" datatype="html">
         <source>Votre décision</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">173,174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.garde" datatype="html">
         <source> Je garde ma façon de faire </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">183,184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.change" datatype="html">
         <source> Je change ma façon de faire </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari/pari.component.html</context>
-          <context context-type="linenumber">189,190</context>
+          <context context-type="linenumber">192,193</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.effet.aide" datatype="html">

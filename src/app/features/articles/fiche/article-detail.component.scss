@@ -63,7 +63,7 @@
 
 .sommaire {
   position: sticky;
-  top: 6rem;
+  top: var(--bas-de-l-entete);
   padding-top: 2.75rem;
 
   ol {
@@ -207,7 +207,7 @@
 
 .recit__partie {
   @include edition.bloc-filete(2.75rem);
-  scroll-margin-top: 6rem;
+  scroll-margin-top: var(--bas-de-l-entete);
 
   @include bp.tablet {
     scroll-margin-top: 8.5rem;
