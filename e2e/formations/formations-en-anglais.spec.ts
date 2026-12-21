@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import ATELIERS_SERVIS from '../../contrat/ateliers-servis.gen.json';
+import {
+  FORMATIONS_EN_LIGNE,
+  type SlugDeFormation,
+} from '../../src/app/core/config/formations-en-ligne';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
 import { deciderDeChanger, NIVEAUX_JOUES, poserLePari, poserTousLesParis } from './jouer-les-paris';
 
@@ -23,7 +27,7 @@ const PARTIES_D_UN_NIVEAU = [
   'Sources',
 ];
 
-const TITRES: Readonly<Record<keyof typeof ATELIERS_SERVIS, string>> = {
+const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'automatiser-avec-ia': 'Automate a task without losing control',
   'audit-seo-diy': 'Can people find your site?',
   'prouver-son-code-avec-une-ia': 'Make an AI prove its code',
@@ -54,15 +58,16 @@ const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
 test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', () => {
   exigerLaPorteSsr({ anglaise: true });
 
-  for (const [slug, { en }] of Object.entries(ATELIERS_SERVIS)) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
+    const { en } = ATELIERS_SERVIS[slug];
     test(`${slug} → titre, parties, atelier et corrigé en anglais`, async ({ page }) => {
       await page.goto(`${baseAnglaise}/en/formations/${slug}`);
 
-      await expect(page.locator('h1')).toHaveText([TITRES[slug as keyof typeof TITRES]]);
+      await expect(page.locator('h1')).toHaveText([TITRES[slug]]);
       await expect(page.locator('.partie__nom')).toHaveText(
         slug in NIVEAUX_JOUES ? PARTIES_D_UN_NIVEAU : PARTIES,
       );
-      expect(await nomDuCoursReference(page)).toBe(TITRES[slug as keyof typeof TITRES]);
+      expect(await nomDuCoursReference(page)).toBe(TITRES[slug]);
       const texte = await texteHorsCitationFrancaise(page);
       expect(texte).toContain(en.consigne.replace(/\s+/g, ' '));
       expect(texte).toContain(en.corrige.replace(/\s+/g, ' '));

@@ -18,8 +18,8 @@ const parisDementis = (dementis: number): string =>
 
 const pratiquesChangees = (noms: readonly string[]): string =>
   noms.length === 1
-    ? $localize`:@@paris.bilan.pratique:Vous changez 1 pratique : ${noms[0]}:pratique:`
-    : $localize`:@@paris.bilan.pratiques:Vous changez ${noms.length}:nombre: pratiques : ${noms.join(', ')}:pratiques:`;
+    ? $localize`:@@paris.bilan.pratique:Vous changez 1 pratique\u00a0: ${noms[0]}:pratique:`
+    : $localize`:@@paris.bilan.pratiques:Vous changez ${noms.length}:nombre: pratiques\u00a0: ${noms.join(', ')}:pratiques:`;
 
 @Component({
   selector: 'app-paris',

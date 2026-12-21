@@ -19,8 +19,8 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
   it('plusieurs approches : autant de réussites, plus du double de jetons → « Ça nuit »', () => {
     const resultat = resultatPose('prompt-developpeurs', 'approches');
 
-    expect(resultat).toContain('À peu près autant');
-    expect(resultat).toContain('Plus du double');
+    expect(resultat).toContain('à peu près aussi nombreuses');
+    expect(resultat).toContain('plus de deux fois plus nombreux');
     expect(resultat).toContain('Ça nuit');
     expect(resultat).not.toContain('Ça ne change rien');
   });

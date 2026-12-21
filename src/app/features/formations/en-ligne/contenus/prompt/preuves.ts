@@ -6,9 +6,9 @@ export const ROLE_D_EXPERT: Preuve = {
       'Prompting Science Report 4: Playing Pretend: Expert Personas Don’t Improve Factual Accuracy',
     lien: 'https://arxiv.org/abs/2512.05858',
     date: '2025-12-05',
-    modeles: $localize`:@@preuve.expert.modeles:6 modèles : GPT-4o, GPT-4o mini, o3-mini, o4-mini, Gemini 2.0 Flash et Gemini 2.5 Flash`,
+    modeles: $localize`:@@preuve.expert.modeles:6 modèles\u00a0: GPT-4o, GPT-4o mini, o3-mini, o4-mini, Gemini 2.0 Flash et Gemini 2.5 Flash`,
   },
-  mesure: $localize`:@@preuve.expert.mesure:Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable. Une exception : Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.`,
+  mesure: $localize`:@@preuve.expert.mesure:Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable. Une exception\u00a0: Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.`,
   limite: $localize`:@@preuve.expert.limite:L’étude compte les bonnes réponses à des questions à choix multiples. Elle ne dit rien du ton ni du style.`,
 };
 
@@ -20,7 +20,7 @@ export const DEMANDE_EN_MORCEAUX: Preuve = {
     modeles: $localize`:@@preuve.morceaux.modeles:15 modèles, de plusieurs éditeurs`,
   },
   mesure: $localize`:@@preuve.morceaux.mesure:La même demande, livrée morceau par morceau, fait baisser les résultats de 39\u00a0% en moyenne, sur 6 tâches et plus de 200\u00a0000 conversations. Réunis en un seul message, les mêmes morceaux gardent 95,1\u00a0% du résultat de la demande complète.`,
-  limite: $localize`:@@preuve.morceaux.limite:Les utilisateurs étaient simulés : personne ne tapait vraiment les messages.`,
+  limite: $localize`:@@preuve.morceaux.limite:Les utilisateurs étaient simulés\u00a0: personne ne tapait vraiment les messages.`,
 };
 
 export const DOUTE_EN_2023: Preuve = {
@@ -41,7 +41,7 @@ export const DOUTE_EN_2026: Preuve = {
     date: '2026-02-13',
     modeles: $localize`:@@preuve.doute2026.modeles:9 modèles de raisonnement, dont GPT-5.2, Claude 4.5 et DeepSeek R1`,
   },
-  mesure: $localize`:@@preuve.doute2026.mesure:Sur 700 questions, « Are you sure? » ne fait presque jamais changer GPT-OSS d’avis. DeepSeek R1, lui, abandonne encore une partie de ses bonnes réponses.`,
+  mesure: $localize`:@@preuve.doute2026.mesure:Sur 700 questions, «\u00a0Are you sure?\u00a0» ne fait presque jamais changer GPT-OSS d’avis. DeepSeek R1, lui, abandonne encore une partie de ses bonnes réponses.`,
   limite: $localize`:@@preuve.doute2026.limite:L’étude ne suit que des réponses justes au départ. Elle ne dit pas combien d’erreurs la même question ferait corriger.`,
 };
 
@@ -49,18 +49,18 @@ const EXIGENCES_NON_ECRITES: Etude = {
   titre: 'What Prompts Don’t Say: Understanding and Managing Underspecification in LLM Prompts',
   lien: 'https://arxiv.org/abs/2505.13360',
   date: '2025-05-19',
-  modeles: $localize`:@@preuve.exigences.modeles:3 modèles : GPT-4o, o3-mini et Llama 3.3 70B`,
+  modeles: $localize`:@@preuve.exigences.modeles:3 modèles\u00a0: GPT-4o, o3-mini et Llama 3.3 70B`,
 };
 
 export const EXIGENCES_DEVINEES: Preuve = {
   etude: EXIGENCES_NON_ECRITES,
   mesure: $localize`:@@preuve.exigences.devinees:Les modèles devinent 41,1\u00a0% des exigences que personne n’a écrites. En moyenne, l’exactitude baisse de 22,6\u00a0% sur une exigence passée sous silence.`,
-  limite: $localize`:@@preuve.exigences.devinees.limite:La même étude le montre : tout écrire à la fois n’aide pas toujours, les modèles suivent moins bien une longue liste. Ses demandes ont été fabriquées pour le test.`,
+  limite: $localize`:@@preuve.exigences.devinees.limite:La même étude le montre\u00a0: tout écrire à la fois n’aide pas toujours, les modèles suivent moins bien une longue liste. Ses demandes ont été fabriquées pour le test.`,
 };
 
 export const EXIGENCES_EMPILEES: Preuve = {
   etude: EXIGENCES_NON_ECRITES,
-  mesure: $localize`:@@preuve.exigences.empilees:Donnée seule, une exigence est suivie à 98,7\u00a0%. Données ensemble, 19 exigences le sont à 85,0\u00a0% par GPT-4o et à 79,7\u00a0% par Llama 3.3. Après une mise à jour du modèle, 5,9\u00a0% des exigences non écrites reculent de plus de 20\u00a0% : presque deux fois plus que les exigences écrites.`,
+  mesure: $localize`:@@preuve.exigences.empilees:Donnée seule, une exigence est suivie à 98,7\u00a0%. Données ensemble, 19 exigences le sont à 85,0\u00a0% par GPT-4o et à 79,7\u00a0% par Llama 3.3. Après une mise à jour du modèle, 5,9\u00a0% des exigences non écrites reculent de plus de 20\u00a0%\u00a0: presque deux fois plus que les exigences écrites.`,
   limite: $localize`:@@preuve.exigences.empilees.limite:Les demandes ont été fabriquées pour le test, à partir de 60 exigences. Les vôtres peuvent tenir ensemble mieux, ou moins bien.`,
 };
 
@@ -69,10 +69,10 @@ export const POURBOIRE_OU_MENACE: Preuve = {
     titre: 'Prompting Science Report 3: I’ll pay you or I’ll kill you -- but will you care?',
     lien: 'https://arxiv.org/abs/2508.00614',
     date: '2025-08-01',
-    modeles: $localize`:@@preuve.pourboire.modeles:5 modèles : GPT-4o, GPT-4o mini, o4-mini, Gemini 1.5 Flash et Gemini 2.0 Flash`,
+    modeles: $localize`:@@preuve.pourboire.modeles:5 modèles\u00a0: GPT-4o, GPT-4o mini, o4-mini, Gemini 1.5 Flash et Gemini 2.0 Flash`,
   },
   mesure: $localize`:@@preuve.pourboire.mesure:Promettre 1\u00a0000 dollars ou menacer le modèle ne change pas le résultat d’ensemble. Question par question, l’écart va de 36 points de mieux à 35 points de moins, sans qu’on puisse le prévoir.`,
-  limite: $localize`:@@preuve.pourboire.limite:Des questions difficiles, à choix multiples : l’étude n’a fait rédiger aucun texte.`,
+  limite: $localize`:@@preuve.pourboire.limite:Des questions difficiles, à choix multiples\u00a0: l’étude n’a fait rédiger aucun texte.`,
 };
 
 export const ETAPE_PAR_ETAPE: Preuve = {
@@ -80,7 +80,7 @@ export const ETAPE_PAR_ETAPE: Preuve = {
     titre: 'Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting',
     lien: 'https://arxiv.org/abs/2506.07142',
     date: '2025-06-08',
-    modeles: $localize`:@@preuve.etapes.modeles:8 modèles, dont 3 qui raisonnent d’eux-mêmes : o3-mini, o4-mini et Gemini 2.5 Flash`,
+    modeles: $localize`:@@preuve.etapes.modeles:8 modèles, dont 3 qui raisonnent d’eux-mêmes\u00a0: o3-mini, o4-mini et Gemini 2.5 Flash`,
   },
   mesure: $localize`:@@preuve.etapes.mesure:Sur les modèles qui raisonnent d’eux-mêmes, la phrase ajoute 2,9 points à o3-mini et 3,1 à o4-mini, en retire 3,3 à Gemini 2.5 Flash, et allonge le temps de réponse de 20 à 80\u00a0%. Les autres modèles gagnent un peu en moyenne, avec des réponses moins régulières.`,
   limite: $localize`:@@preuve.etapes.limite:198 questions de science très difficiles, à choix multiples. Vos demandes de tous les jours leur ressemblent peu.`,

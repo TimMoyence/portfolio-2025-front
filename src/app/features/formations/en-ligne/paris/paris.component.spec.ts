@@ -6,7 +6,8 @@ const DEVELOPPEURS = 'prompt-developpeurs';
 
 describe('PAR-3 · le lecteur dit ce qu’il change, et le bilan compte', () => {
   const monter = () => parisMontes(parisDe(GRAND_PUBLIC));
-  const nomDu = (numero: number): string => parisDe(GRAND_PUBLIC).at(numero - 1)?.nom ?? 'absent';
+  const nomDu = (numero: number): string =>
+    (parisDe(GRAND_PUBLIC).at(numero - 1)?.nom ?? 'absent').replace(/\s+/g, ' ');
 
   it('aucun pari posé → le total seul', () => {
     expect(monter().bilan()).toBe('0 pari posé sur 6');

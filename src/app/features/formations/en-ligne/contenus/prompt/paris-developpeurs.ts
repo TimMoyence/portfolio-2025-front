@@ -10,19 +10,19 @@ import {
 export const PARIS_DEVELOPPEURS: readonly Pari[] = [
   {
     pratique: 'fini-quand',
-    nom: $localize`:@@dev.fini-quand.nom:« Fini quand les tests passent »`,
+    nom: $localize`:@@dev.fini-quand.nom:«\u00a0Fini quand les tests passent\u00a0»`,
     situation: $localize`:@@dev.fini-quand.situation:Vous avez demandé à un agent de code un module de tri réutilisable, branché sur la page des commandes. Il rend ce compte rendu, inventé pour l’exercice.`,
     piece: {
       titre: $localize`:@@dev.fini-quand.piece:Le compte rendu de l’agent`,
-      texte: $localize`:@@dev.fini-quand.piece.texte:Module de tri créé : src/tri.ts
-Page des commandes : le tri fonctionne
-Tests : tous au vert
+      texte: $localize`:@@dev.fini-quand.piece.texte:Module de tri créé\u00a0: src/tri.ts
+Page des commandes\u00a0: le tri fonctionne
+Tests\u00a0: tous au vert
 Tâche terminée.`,
     },
     forme: 'inspection',
     questions: [
       {
-        intitule: $localize`:@@dev.fini-quand.question:Que regardez-vous en premier ?`,
+        intitule: $localize`:@@dev.fini-quand.question:Que regardez-vous en premier\u00a0?`,
         options: [
           { nom: $localize`:@@dev.fini-quand.rejouer:Si les tests passent aussi sur votre poste` },
           { nom: $localize`:@@dev.fini-quand.appel:Si la page appelle bien src/tri.ts` },
@@ -32,7 +32,7 @@ Tâche terminée.`,
       },
     ],
     effet: 'depend',
-    lecon: $localize`:@@dev.fini-quand.lecon:Donnez les tests à l’agent : sans eux, il s’arrête trop tôt. Ajoutez une fin qu’aucun test ne dit à votre place : quelle page appelle quel module.`,
+    lecon: $localize`:@@dev.fini-quand.lecon:Donnez les tests à l’agent\u00a0: sans eux, il s’arrête trop tôt. Ajoutez une fin qu’aucun test ne dit à votre place\u00a0: quelle page appelle quel module.`,
     preuves: [TESTS_A_PORTEE],
   },
   {
@@ -42,7 +42,7 @@ Tâche terminée.`,
     forme: 'duel',
     questions: [
       {
-        intitule: $localize`:@@dev.contexte.question:Lequel résout le plus de tâches ?`,
+        intitule: $localize`:@@dev.contexte.question:Lequel résout le plus de tâches\u00a0?`,
         options: [
           {
             nom: $localize`:@@dev.contexte.avec:Le premier`,
@@ -58,7 +58,7 @@ Tâche terminée.`,
       },
     ],
     effet: 'sans-effet',
-    lecon: $localize`:@@dev.contexte.lecon:Écrivez vous-même ce fichier, court, avec ce que le code ne dit pas : la commande à lancer, la règle que personne ne devine.`,
+    lecon: $localize`:@@dev.contexte.lecon:Écrivez vous-même ce fichier, court, avec ce que le code ne dit pas\u00a0: la commande à lancer, la règle que personne ne devine.`,
     preuves: [FICHIER_DE_CONTEXTE],
   },
   {
@@ -69,13 +69,13 @@ Tâche terminée.`,
       { de: 'lecteur', texte: $localize`:@@dev.questions.1:Corrige l’export des factures.` },
       {
         de: 'ia',
-        texte: $localize`:@@dev.questions.2:Quel export, CSV ou PDF ? Et que devrait-il contenir ?`,
+        texte: $localize`:@@dev.questions.2:Quel export, CSV ou PDF\u00a0? Et que devrait-il contenir\u00a0?`,
       },
     ],
     forme: 'replique',
     questions: [
       {
-        intitule: $localize`:@@dev.questions.question:Sur des demandes floues, que change cet échange ?`,
+        intitule: $localize`:@@dev.questions.question:Sur des demandes floues, que change cet échange\u00a0?`,
         options: [
           { nom: $localize`:@@dev.questions.mieux:L’agent réussit nettement mieux` },
           { nom: $localize`:@@dev.questions.pareil:L’agent réussit autant, plus lentement` },
@@ -91,24 +91,26 @@ Tâche terminée.`,
   {
     pratique: 'approches',
     nom: $localize`:@@dev.approches.nom:Demander plusieurs approches avant de coder`,
-    situation: $localize`:@@dev.approches.situation:Pour une petite tâche, vous ajoutez : « Développe plusieurs approches, compare-les, puis code la meilleure. »`,
+    situation: $localize`:@@dev.approches.situation:Pour une petite tâche, vous ajoutez\u00a0: «\u00a0Développe plusieurs approches, compare-les, puis code la meilleure.\u00a0»`,
     forme: 'cadrans',
     questions: [
       {
-        intitule: $localize`:@@dev.approches.reussite:Les tâches réussies par l’agent`,
+        intitule: $localize`:@@dev.approches.reussite:Les tâches réussies par l’agent sont`,
         options: [
-          { nom: $localize`:@@dev.approches.reussite.plus:Nettement plus` },
-          { nom: $localize`:@@dev.approches.reussite.autant:À peu près autant` },
-          { nom: $localize`:@@dev.approches.reussite.moins:Nettement moins` },
+          { nom: $localize`:@@dev.approches.reussite.plus:nettement plus nombreuses` },
+          { nom: $localize`:@@dev.approches.reussite.autant:à peu près aussi nombreuses` },
+          { nom: $localize`:@@dev.approches.reussite.moins:nettement moins nombreuses` },
         ],
         juste: 1,
       },
       {
-        intitule: $localize`:@@dev.approches.jetons:Les jetons de raisonnement`,
+        intitule: $localize`:@@dev.approches.jetons:Les jetons de raisonnement dépensés sont`,
         options: [
-          { nom: $localize`:@@dev.approches.jetons.autant:À peu près autant` },
-          { nom: $localize`:@@dev.approches.jetons.moitie:Environ la moitié en plus` },
-          { nom: $localize`:@@dev.approches.jetons.double:Plus du double` },
+          { nom: $localize`:@@dev.approches.jetons.autant:à peu près aussi nombreux` },
+          {
+            nom: $localize`:@@dev.approches.jetons.moitie:environ une fois et demie plus nombreux`,
+          },
+          { nom: $localize`:@@dev.approches.jetons.double:plus de deux fois plus nombreux` },
         ],
         juste: 2,
       },
@@ -120,10 +122,10 @@ Tâche terminée.`,
   {
     pratique: 'tests-ecrits',
     nom: $localize`:@@dev.tests-ecrits.nom:Demander à l’agent d’écrire des tests`,
-    situation: $localize`:@@dev.tests-ecrits.situation:Des chercheurs confient 500 bugs à des agents, deux fois : une consigne normale, puis une consigne qui pousse à écrire des tests ou qui en dissuade.`,
+    situation: $localize`:@@dev.tests-ecrits.situation:Des chercheurs confient 500 bugs à des agents, deux fois\u00a0: une consigne normale, puis une consigne qui pousse à écrire des tests ou qui en dissuade.`,
     forme: 'curseur',
     curseur: {
-      intitule: $localize`:@@dev.tests-ecrits.question:Au plus, combien de bugs corrigés séparent les deux consignes ?`,
+      intitule: $localize`:@@dev.tests-ecrits.question:Au plus, combien de bugs corrigés séparent les deux consignes\u00a0?`,
       bornes: { min: 0, max: 200 },
       pas: 5,
       depart: 200,

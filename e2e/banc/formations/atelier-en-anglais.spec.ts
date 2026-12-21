@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import ATELIERS_SERVIS from '../../../contrat/ateliers-servis.gen.json';
+import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations-en-ligne';
 
 const REPONSE =
   'I keep a message only if it carries a link and a date from the last 48 hours. I read the list every morning.';
@@ -10,7 +11,8 @@ test.use({
 });
 
 test.describe('NAV-2 · le même parcours en anglais sur le vrai back', () => {
-  for (const [slug, { en }] of Object.entries(ATELIERS_SERVIS)) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
+    const { en } = ATELIERS_SERVIS[slug];
     for (const width of [375, 1280]) {
       test(`NAV-2 · ${slug} en anglais à ${width} px : l’atelier répond et ouvre le corrigé anglais`, async ({
         page,

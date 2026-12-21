@@ -51,7 +51,22 @@ export function buildCadrans(surcharge: Partial<PariAOptions> = {}): PariAOption
     pratique: 'reflechis',
     nom: 'Écrire « réfléchis étape par étape »',
     forme: 'cadrans',
-    questions: [question('Bonnes réponses', 1), question('Temps de réponse', 2)],
+    questions: [
+      {
+        intitule: 'Les bonnes réponses sont',
+        options: [
+          { nom: 'plus nombreuses' },
+          { nom: 'aussi nombreuses' },
+          { nom: 'moins nombreuses' },
+        ],
+        juste: 1,
+      },
+      {
+        intitule: 'Le temps de réponse est',
+        options: [{ nom: 'plus court' }, { nom: 'inchangé' }, { nom: 'plus long' }],
+        juste: 2,
+      },
+    ],
     ...surcharge,
   };
 }

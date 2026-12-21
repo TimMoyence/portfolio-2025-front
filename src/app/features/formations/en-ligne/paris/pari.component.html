@@ -98,16 +98,16 @@
           <ng-container i18n="@@pari.dementi">Pari démenti</ng-container>
         }
       </h4>
-      <p i18n="@@pari.votre">Votre pari : {{ resultat.reponse }}</p>
-      <p i18n="@@pari.mesure">La mesure : {{ resultat.mesure }}</p>
+      <p i18n="@@pari.votre">Votre pari&nbsp;: {{ resultat.reponse }}</p>
+      <p i18n="@@pari.mesure">La mesure&nbsp;: {{ resultat.mesure }}</p>
       @if (resultat.accepte) {
         <p class="pari__note" i18n="@@pari.tolerance">
-          Votre pari était accepté {{ resultat.accepte }} : c’est ma tolérance, pas un chiffre de
-          l’étude.
+          Votre pari était accepté {{ resultat.accepte }}&nbsp;: c’est ma tolérance, pas un chiffre
+          de l’étude.
         </p>
       }
       <p class="pari__effet">
-        <ng-container i18n="@@pari.effet">Ce que vaut cette pratique :</ng-container>&ngsp;
+        <ng-container i18n="@@pari.effet">Ce que vaut cette pratique&nbsp;:</ng-container>&ngsp;
         <strong>{{ resultat.effet }}</strong>
       </p>
       <p>{{ pari().lecon }}</p>
@@ -116,7 +116,7 @@
         @for (preuve of pari().preuves; track preuve.etude.lien) {
           <li>
             <p>{{ preuve.mesure }}</p>
-            <p i18n="@@pari.limite">Sa limite : {{ preuve.limite }}</p>
+            <p i18n="@@pari.limite">Sa limite&nbsp;: {{ preuve.limite }}</p>
             <p class="pari__note">
               <a [href]="preuve.etude.lien" lang="en" target="_blank" rel="noopener noreferrer">{{
                 preuve.etude.titre

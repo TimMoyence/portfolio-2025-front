@@ -974,7 +974,7 @@
                 "position": 4,
                 "item": {
                   "@type": "Course",
-                  "name": "Votre site est-il trouvé ?",
+                  "name": "Votre site est-il trouvé ?",
                   "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
@@ -2067,16 +2067,16 @@
       "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
-          "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
-          "ogTitle": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
-          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "title": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
+          "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "ogTitle": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
+          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, au quotidien",
-              "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+              "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2088,7 +2088,7 @@
               "learningResourceType": "Tutorial",
               "teaches": [
                 "Trier six habitudes connues, étude à l’appui",
-                "Lire une étude avec ses limites : modèles, date, questions",
+                "Lire une étude avec ses limites : modèles, date, questions",
                 "Réécrire une demande pour obtenir une réponse utilisable"
               ]
             }
@@ -2133,16 +2133,16 @@
       "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Prompts en équipe : ce que disent les études, pour décider",
-          "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
-          "ogTitle": "Prompts en équipe : ce que disent les études, pour décider",
-          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "title": "Prompts en équipe : ce que disent les études, pour décider",
+          "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "ogTitle": "Prompts en équipe : ce que disent les études, pour décider",
+          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, pour décider",
-              "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+              "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2199,16 +2199,16 @@
       "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Agents de code : ce que les études mesurent sur vos prompts",
-          "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
-          "ogTitle": "Agents de code : ce que les études mesurent sur vos prompts",
-          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "title": "Agents de code : ce que les études mesurent sur vos prompts",
+          "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "ogTitle": "Agents de code : ce que les études mesurent sur vos prompts",
+          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
-              "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+              "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2266,15 +2266,15 @@
       "locales": {
         "fr": {
           "title": "Automatiser une tâche avec l’IA sans perdre la main",
-          "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+          "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
           "ogTitle": "Automatiser une tâche avec l’IA sans perdre la main",
-          "ogDescription": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+          "ogDescription": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Automatiser une tâche sans perdre la main",
-              "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+              "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2333,16 +2333,16 @@
       "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Votre site est-il trouvé ? Lire ses chiffres Google",
-          "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
-          "ogTitle": "Votre site est-il trouvé ? Lire ses chiffres Google",
-          "ogDescription": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+          "title": "Votre site est-il trouvé ? Lire ses chiffres Google",
+          "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+          "ogTitle": "Votre site est-il trouvé ? Lire ses chiffres Google",
+          "ogDescription": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
-              "name": "Votre site est-il trouvé ?",
-              "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+              "name": "Votre site est-il trouvé ?",
+              "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2401,16 +2401,16 @@
       "lastmod": "2026-12-20",
       "locales": {
         "fr": {
-          "title": "Faire prouver son code à une IA : la méthode, sur un bug réel",
-          "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
-          "ogTitle": "Faire prouver son code à une IA : la méthode, sur un bug réel",
-          "ogDescription": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "title": "Faire prouver son code à une IA : la méthode, sur un bug réel",
+          "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "ogTitle": "Faire prouver son code à une IA : la méthode, sur un bug réel",
+          "ogDescription": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Faire prouver son code à une IA",
-              "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+              "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },

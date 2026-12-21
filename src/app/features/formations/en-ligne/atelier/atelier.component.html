@@ -73,7 +73,9 @@
   @if (avis(); as rendu) {
     @for (passage of rendu.passagesEcartes; track $index) {
       <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
-        Cette phrase s’adresse au correcteur, elle n’a pas été lue : « {{ passage }} »
+        Cette phrase s’adresse au correcteur, elle n’a pas été lue&nbsp;: «&nbsp;{{
+          passage
+        }}&nbsp;»
       </p>
     }
     <ul>
@@ -95,7 +97,7 @@
           @if (enonce().demandeDeDepart) {
             @if (departDe(critere.id); as depart) {
               <p class="avis__depart" i18n="@@atelier.departDisait">
-                La demande de départ disait : « {{ depart }} »
+                La demande de départ disait&nbsp;: «&nbsp;{{ depart }}&nbsp;»
               </p>
             } @else {
               <p class="avis__depart" i18n="@@atelier.departTaisait">
@@ -105,14 +107,17 @@
           }
           @switch (critere.etat) {
             @case ('reussi') {
-              <p i18n="@@atelier.citation">Vous écrivez : « {{ critere.citation }} »</p>
+              <p i18n="@@atelier.citation">
+                Vous écrivez&nbsp;: «&nbsp;{{ critere.citation }}&nbsp;»
+              </p>
             }
             @case ('a_revoir') {
               <p>{{ critere.conseil }}</p>
             }
             @case ('a_verifier') {
               <p i18n="@@atelier.sansPreuve">
-                Le correcteur n’a pas trouvé de preuve nette : relisez ce point avec le corrigé.
+                Le correcteur n’a pas trouvé de preuve nette&nbsp;: relisez ce point avec le
+                corrigé.
               </p>
             }
           }

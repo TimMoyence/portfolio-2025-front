@@ -1,12 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import ATELIERS from '../../../contrat/ateliers-servis.gen.json';
+import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations-en-ligne';
 import { erreursDe } from '../../vitrine/ouvrir';
-
-type Atelier = Record<'fr' | 'en', { readonly corrige: string }>;
-
-const ATELIERS = JSON.parse(readFileSync('contrat/ateliers-servis.gen.json', 'utf8')) as Readonly<
-  Record<string, Atelier>
->;
 
 const REPONSE =
   'Je garde un message seulement s’il porte un lien et une date de moins de 48 heures. J’écarte les publicités. Je relis la liste chaque matin.';
@@ -15,7 +10,8 @@ const LARGEURS = [375, 1280];
 
 test.describe('NAV-1 · le parcours d’une formation sur le vrai back', () => {
   for (const largeur of LARGEURS) {
-    for (const [slug, atelier] of Object.entries(ATELIERS)) {
+    for (const { slug } of FORMATIONS_EN_LIGNE) {
+      const atelier = ATELIERS[slug];
       test(`NAV-1 · ${slug} à ${largeur} px : sans clé OpenAI, l’atelier le dit et ouvre le corrigé`, async ({
         page,
       }) => {

@@ -40,7 +40,7 @@ describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comp
     expect(reponseEnClair(buildCurseur(), [35])).toBe('35\u00a0%');
     expect(reponseEnClair(buildCurseur(), [0])).toBe('0\u00a0%');
     expect(reponseEnClair(buildCadrans(), [1, 2])).toBe(
-      'Bonnes réponses, La seconde ; Temps de réponse, Aucune différence',
+      'Les bonnes réponses sont aussi nombreuses\u00a0; Le temps de réponse est plus long',
     );
   });
 
@@ -65,4 +65,47 @@ describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comp
       expect([accepte.min, accepte.max].map((borne) => (borne - bornes.min) % pas)).toEqual([0, 0]);
     }
   });
+});
+
+describe('TXT-1 · deux réponses se lisent en phrases', () => {
+  const aDeuxQuestions = NIVEAUX_DU_PROMPT.flatMap(parisDe).flatMap((pari) =>
+    pari.forme !== 'curseur' && pari.questions.length === 2 ? [pari] : [],
+  );
+
+  it('compte les trois paris à deux questions', () => {
+    expect(
+      aDeuxQuestions.map(({ pratique }) => pratique).sort((a, b) => a.localeCompare(b)),
+    ).toEqual(['approches', 'exigences', 'reflechis']);
+  });
+
+  it('écrit le pari des exigences en deux phrases séparées par un point-virgule insécable', () => {
+    const exigences = aDeuxQuestions.find(({ pratique }) => pratique === 'exigences');
+
+    expect(exigences && reponseEnClair(exigences, [1, 0])).toBe(
+      'Les 19 consignes, données ensemble, sont suivies moins bien que données une par une\u00a0; ' +
+        'Au changement de version, ce qui recule le plus souvent, ce sont les exigences que personne n’a écrites',
+    );
+  });
+
+  for (const pari of aDeuxQuestions) {
+    it(`finit chaque intitulé de ${pari.pratique} par une option en minuscule, sans virgule`, () => {
+      const [premiere, seconde] = pari.questions;
+      for (const [une, autre] of premiere.options.flatMap((_, rangUne) =>
+        seconde.options.map((__, rangAutre) => [rangUne, rangAutre] as const),
+      )) {
+        const phrase = reponseEnClair(pari, [une, autre]);
+        const premierNom = premiere.options[une].nom;
+        const secondNom = seconde.options[autre].nom;
+
+        expect(phrase).toBe(
+          `${premiere.intitule} ${premierNom}\u00a0; ${seconde.intitule} ${secondNom}`,
+        );
+        expect([premierNom[0], secondNom[0]]).toEqual([
+          premierNom[0].toLocaleLowerCase('fr'),
+          secondNom[0].toLocaleLowerCase('fr'),
+        ]);
+        expect(phrase).not.toContain('\u0020;');
+      }
+    });
+  }
 });

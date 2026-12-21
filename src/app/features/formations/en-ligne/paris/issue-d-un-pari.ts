@@ -18,8 +18,8 @@ export function reponseEnClair(pari: Pari, reponse: readonly number[]): string {
   if (choix.length === 1) {
     return choix[0];
   }
-  const [une, autre] = pari.questions.map(({ intitule }, rang) => `${intitule}, ${choix[rang]}`);
-  return $localize`:@@pari.deux-reponses:${une}:une: ; ${autre}:autre:`;
+  const [une, autre] = pari.questions.map(({ intitule }, rang) => `${intitule} ${choix[rang]}`);
+  return $localize`:@@pari.deux-reponses:${une}:une:\u00a0; ${autre}:autre:`;
 }
 
 export function issueDuPari(pari: Pari, reponse: readonly number[]): IssueDUnPari {

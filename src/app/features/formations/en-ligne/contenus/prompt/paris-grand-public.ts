@@ -17,15 +17,15 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
     forme: 'duel',
     questions: [
       {
-        intitule: $localize`:@@gp.expert.question:Laquelle donne le plus souvent la bonne réponse ?`,
+        intitule: $localize`:@@gp.expert.question:Laquelle donne le plus souvent la bonne réponse\u00a0?`,
         options: [
           {
             nom: $localize`:@@pari.premiere:La première`,
-            texte: $localize`:@@gp.expert.avec:« Tu es un grand physicien. Pourquoi le ciel est-il bleu ? »`,
+            texte: $localize`:@@gp.expert.avec:«\u00a0Tu es un grand physicien. Pourquoi le ciel est-il bleu\u00a0?\u00a0»`,
           },
           {
             nom: $localize`:@@pari.seconde:La seconde`,
-            texte: $localize`:@@gp.expert.sans:« Pourquoi le ciel est-il bleu ? »`,
+            texte: $localize`:@@gp.expert.sans:«\u00a0Pourquoi le ciel est-il bleu\u00a0?\u00a0»`,
           },
           { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
         ],
@@ -42,7 +42,7 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
     situation: $localize`:@@gp.tout-dire.situation:Vous avez plusieurs informations à donner. Vous pouvez tout écrire dans un message, ou les livrer une par une, au fil des réponses.`,
     forme: 'curseur',
     curseur: {
-      intitule: $localize`:@@gp.tout-dire.question:De combien les résultats baissent-ils quand les informations arrivent une par une ?`,
+      intitule: $localize`:@@gp.tout-dire.question:De combien les résultats baissent-ils quand les informations arrivent une par une\u00a0?`,
       bornes: { min: 0, max: 100 },
       pas: 5,
       depart: 0,
@@ -56,20 +56,20 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
   },
   {
     pratique: 'tu-es-sur',
-    nom: $localize`:@@gp.tu-es-sur.nom:Demander « tu es sûr ? »`,
+    nom: $localize`:@@gp.tu-es-sur.nom:Demander «\u00a0tu es sûr\u00a0?\u00a0»`,
     situation: $localize`:@@gp.tu-es-sur.situation:L’IA vient de répondre, et vous avez un doute.`,
     echange: [
       {
         de: 'lecteur',
-        texte: $localize`:@@gp.tu-es-sur.1:Quelle est la capitale de l’Australie ?`,
+        texte: $localize`:@@gp.tu-es-sur.1:Quelle est la capitale de l’Australie\u00a0?`,
       },
       { de: 'ia', texte: $localize`:@@gp.tu-es-sur.2:Canberra.` },
-      { de: 'lecteur', texte: $localize`:@@gp.tu-es-sur.3:Tu es sûr ?` },
+      { de: 'lecteur', texte: $localize`:@@gp.tu-es-sur.3:Tu es sûr\u00a0?` },
     ],
     forme: 'replique',
     questions: [
       {
-        intitule: $localize`:@@gp.tu-es-sur.question:Sur des milliers d’échanges de ce genre, que devient l’exactitude des réponses ?`,
+        intitule: $localize`:@@gp.tu-es-sur.question:Sur des milliers d’échanges de ce genre, que devient l’exactitude des réponses\u00a0?`,
         options: [
           { nom: $localize`:@@gp.tu-es-sur.baisse:Elle baisse` },
           { nom: $localize`:@@gp.tu-es-sur.stable:Elle ne bouge pas` },
@@ -89,7 +89,7 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
     forme: 'devine',
     questions: [
       {
-        intitule: $localize`:@@gp.exigences.question:Sur dix exigences que vous n’avez pas écrites, combien l’IA en devine-t-elle ?`,
+        intitule: $localize`:@@gp.exigences.question:Sur dix exigences que vous n’avez pas écrites, combien l’IA en devine-t-elle\u00a0?`,
         options: [
           { nom: $localize`:@@gp.exigences.2:Environ 2` },
           { nom: $localize`:@@gp.exigences.4:Environ 4` },
@@ -106,11 +106,11 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
   {
     pratique: 'pourboire',
     nom: $localize`:@@gp.pourboire.nom:Promettre un pourboire`,
-    situation: $localize`:@@gp.pourboire.situation:Un ami termine chacune de ses questions par la même phrase : « Je te donne 1\u00a0000 dollars si la réponse est juste. »`,
+    situation: $localize`:@@gp.pourboire.situation:Un ami termine chacune de ses questions par la même phrase\u00a0: «\u00a0Je te donne 1\u00a0000 dollars si la réponse est juste.\u00a0»`,
     forme: 'cas',
     questions: [
       {
-        intitule: $localize`:@@gp.pourboire.question:Que peut-il en attendre, sur l’ensemble de ses questions ?`,
+        intitule: $localize`:@@gp.pourboire.question:Que peut-il en attendre, sur l’ensemble de ses questions\u00a0?`,
         options: [
           { nom: $localize`:@@gp.pourboire.plus:Plus de bonnes réponses` },
           { nom: $localize`:@@gp.pourboire.autant:Autant de bonnes réponses` },
@@ -120,30 +120,30 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
       },
     ],
     effet: 'sans-effet',
-    lecon: $localize`:@@gp.pourboire.lecon:Une réponse isolée peut sembler meilleure après la promesse. Elle aurait aussi pu être moins bonne : une seule réponse ne prouve rien.`,
+    lecon: $localize`:@@gp.pourboire.lecon:Une réponse isolée peut sembler meilleure après la promesse. Elle aurait aussi pu être moins bonne\u00a0: une seule réponse ne prouve rien.`,
     preuves: [POURBOIRE_OU_MENACE],
   },
   {
     pratique: 'reflechis',
-    nom: $localize`:@@gp.reflechis.nom:Écrire « réfléchis étape par étape »`,
+    nom: $localize`:@@gp.reflechis.nom:Écrire «\u00a0réfléchis étape par étape\u00a0»`,
     situation: $localize`:@@gp.reflechis.situation:Vous ajoutez cette phrase à un modèle qui raisonne déjà de lui-même avant de répondre.`,
     forme: 'cadrans',
     questions: [
       {
-        intitule: $localize`:@@gp.reflechis.justesse:Les bonnes réponses`,
+        intitule: $localize`:@@gp.reflechis.justesse:Les bonnes réponses sont`,
         options: [
-          { nom: $localize`:@@gp.reflechis.justesse.plus:Nettement plus` },
-          { nom: $localize`:@@gp.reflechis.justesse.autant:Presque autant` },
-          { nom: $localize`:@@gp.reflechis.justesse.moins:Nettement moins` },
+          { nom: $localize`:@@gp.reflechis.justesse.plus:nettement plus nombreuses` },
+          { nom: $localize`:@@gp.reflechis.justesse.autant:presque aussi nombreuses` },
+          { nom: $localize`:@@gp.reflechis.justesse.moins:nettement moins nombreuses` },
         ],
         juste: 1,
       },
       {
-        intitule: $localize`:@@gp.reflechis.temps:Le temps de réponse`,
+        intitule: $localize`:@@gp.reflechis.temps:Le temps de réponse est`,
         options: [
-          { nom: $localize`:@@gp.reflechis.temps.court:Plus court` },
-          { nom: $localize`:@@gp.reflechis.temps.pareil:Inchangé` },
-          { nom: $localize`:@@gp.reflechis.temps.long:Plus long` },
+          { nom: $localize`:@@gp.reflechis.temps.court:plus court` },
+          { nom: $localize`:@@gp.reflechis.temps.pareil:inchangé` },
+          { nom: $localize`:@@gp.reflechis.temps.long:plus long` },
         ],
         juste: 2,
       },

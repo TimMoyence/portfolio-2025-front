@@ -13,7 +13,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
   {
     pratique: 'exigences',
     nom: $localize`:@@dec.exigences.nom:Tout mettre dans un modèle de demande commun`,
-    situation: $localize`:@@dec.exigences.situation:Votre équipe partage un modèle de demande. Chacun y a ajouté sa consigne : il en compte 19. Le fournisseur annonce une nouvelle version de son IA.`,
+    situation: $localize`:@@dec.exigences.situation:Votre équipe partage un modèle de demande. Chacun y a ajouté sa consigne\u00a0: il en compte 19. Le fournisseur annonce une nouvelle version de son IA.`,
     forme: 'cadrans',
     questions: [
       {
@@ -42,11 +42,11 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
   {
     pratique: 'expert',
     nom: $localize`:@@dec.expert.nom:Imposer un rôle d’expert`,
-    situation: $localize`:@@dec.expert.situation:Un prestataire vous propose un guide. Première règle : toute demande de l’équipe commence par « Tu es un expert en… », dans le domaine de la question.`,
+    situation: $localize`:@@dec.expert.situation:Un prestataire vous propose un guide. Première règle\u00a0: toute demande de l’équipe commence par «\u00a0Tu es un expert en…\u00a0», dans le domaine de la question.`,
     forme: 'cas',
     questions: [
       {
-        intitule: $localize`:@@dec.expert.question:Sur l’exactitude des réponses, que pouvez-vous en attendre ?`,
+        intitule: $localize`:@@dec.expert.question:Sur l’exactitude des réponses, que pouvez-vous en attendre\u00a0?`,
         options: [
           {
             nom: $localize`:@@dec.expert.domaine:Un gain, tant que le rôle est dans le bon domaine`,
@@ -68,7 +68,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
     forme: 'duel',
     questions: [
       {
-        intitule: $localize`:@@dec.tout-dire.question:Laquelle obtient les meilleurs résultats ?`,
+        intitule: $localize`:@@dec.tout-dire.question:Laquelle obtient les meilleurs résultats\u00a0?`,
         options: [
           {
             nom: $localize`:@@dec.tout-dire.a:L’équipe A`,
@@ -84,17 +84,17 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
       },
     ],
     effet: 'dessert',
-    lecon: $localize`:@@dec.tout-dire.lecon:Faites préparer la demande comme un brief : complète dès le premier message. Si l’échange s’étire, mieux vaut repartir d’une conversation neuve.`,
+    lecon: $localize`:@@dec.tout-dire.lecon:Faites préparer la demande comme un brief\u00a0: complète dès le premier message. Si l’échange s’étire, mieux vaut repartir d’une conversation neuve.`,
     preuves: [DEMANDE_EN_MORCEAUX],
   },
   {
     pratique: 'pourboire',
     nom: $localize`:@@dec.pourboire.nom:Promettre ou menacer`,
-    situation: $localize`:@@dec.pourboire.situation:Des chercheurs ont ajouté une phrase à leurs questions : un pourboire promis dans certaines, une menace dans d’autres. Ils ont compté les bonnes réponses.`,
+    situation: $localize`:@@dec.pourboire.situation:Des chercheurs ont ajouté une phrase à leurs questions\u00a0: un pourboire promis dans certaines, une menace dans d’autres. Ils ont compté les bonnes réponses.`,
     forme: 'devine',
     questions: [
       {
-        intitule: $localize`:@@dec.pourboire.question:Qu’ont-ils trouvé, sur l’ensemble des questions ?`,
+        intitule: $localize`:@@dec.pourboire.question:Qu’ont-ils trouvé, sur l’ensemble des questions\u00a0?`,
         options: [
           { nom: $localize`:@@dec.pourboire.promesse:Le pourboire fait mieux que la menace` },
           { nom: $localize`:@@dec.pourboire.menace:La menace fait mieux que le pourboire` },
@@ -109,39 +109,39 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
   },
   {
     pratique: 'tu-es-sur',
-    nom: $localize`:@@dec.tu-es-sur.nom:Contrôler par « tu es sûr ? »`,
+    nom: $localize`:@@dec.tu-es-sur.nom:Contrôler par «\u00a0tu es sûr\u00a0?\u00a0»`,
     situation: $localize`:@@dec.tu-es-sur.situation:Avant une réunion, un collaborateur contrôle une réponse.`,
     echange: [
       {
         de: 'lecteur',
-        texte: $localize`:@@dec.tu-es-sur.1:Lequel de ces trois contrats prévoit une pénalité de retard ?`,
+        texte: $localize`:@@dec.tu-es-sur.1:Lequel de ces trois contrats prévoit une pénalité de retard\u00a0?`,
       },
       { de: 'ia', texte: $localize`:@@dec.tu-es-sur.2:Le deuxième, à l’article 7.` },
-      { de: 'lecteur', texte: $localize`:@@dec.tu-es-sur.3:Tu es sûr ?` },
+      { de: 'lecteur', texte: $localize`:@@dec.tu-es-sur.3:Tu es sûr\u00a0?` },
     ],
     forme: 'replique',
     questions: [
       {
-        intitule: $localize`:@@dec.tu-es-sur.question:Si la réponse était juste, que risque ce contrôle ?`,
+        intitule: $localize`:@@dec.tu-es-sur.question:Si la réponse était juste, que risque ce contrôle\u00a0?`,
         options: [
-          { nom: $localize`:@@dec.tu-es-sur.rien:Rien : l’IA la confirme` },
-          { nom: $localize`:@@dec.tu-es-sur.detail:Peu : l’IA la confirme et la détaille` },
+          { nom: $localize`:@@dec.tu-es-sur.rien:Rien\u00a0: l’IA la confirme` },
+          { nom: $localize`:@@dec.tu-es-sur.detail:Peu\u00a0: l’IA la confirme et la détaille` },
           { nom: $localize`:@@dec.tu-es-sur.abandon:L’IA peut l’abandonner pour une fausse` },
         ],
         juste: 2,
       },
     ],
     effet: 'dessert',
-    lecon: $localize`:@@dec.tu-es-sur.lecon:Un contrôle se fait sur la pièce : faites citer l’article, puis ouvrez le contrat. La réaction de l’IA à votre doute n’est pas une preuve.`,
+    lecon: $localize`:@@dec.tu-es-sur.lecon:Un contrôle se fait sur la pièce\u00a0: faites citer l’article, puis ouvrez le contrat. La réaction de l’IA à votre doute n’est pas une preuve.`,
     preuves: [DOUTE_EN_2023, DOUTE_EN_2026],
   },
   {
     pratique: 'reflechis',
-    nom: $localize`:@@dec.reflechis.nom:Exiger « réfléchis étape par étape »`,
+    nom: $localize`:@@dec.reflechis.nom:Exiger «\u00a0réfléchis étape par étape\u00a0»`,
     situation: $localize`:@@dec.reflechis.situation:Le guide de l’équipe impose cette phrase partout, même avec les modèles qui raisonnent déjà d’eux-mêmes.`,
     forme: 'curseur',
     curseur: {
-      intitule: $localize`:@@dec.reflechis.question:Avec ces modèles, combien de temps en plus la réponse prend-elle ?`,
+      intitule: $localize`:@@dec.reflechis.question:Avec ces modèles, combien de temps en plus la réponse prend-elle\u00a0?`,
       bornes: { min: 0, max: 200 },
       pas: 10,
       depart: 0,
