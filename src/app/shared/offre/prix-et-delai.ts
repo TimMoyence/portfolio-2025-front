@@ -30,16 +30,16 @@ export function faqDuSite(locale: string, offre: OffreDeSite = OFFRE_DE_SITE): Q
   const delai = delaiDeMiseEnLigne(offre);
   return [
     {
-      question: $localize`:@@faqDuSitePrixQuestion:Combien coûte un site ?`,
+      question: $localize`:@@faqDuSitePrixQuestion:Combien coûte un site\u00a0?`,
       reponse: $localize`:@@faqDuSitePrixReponse:Comptez ${prix}:prix: pour un site clair, rapide et trouvable. Le devis précis suit un premier échange sur votre besoin, sans engagement.`,
     },
     {
-      question: $localize`:@@faqDuSiteDelaiQuestion:En combien de temps mon site est-il en ligne ?`,
-      reponse: $localize`:@@faqDuSiteDelaiReponse:Votre site est ${delai}:delai:, du premier échange à la mise en ligne. La date est fixée dès le départ : c’est le contenu qui s’ajuste, et j’écris les textes avec vous.`,
+      question: $localize`:@@faqDuSiteDelaiQuestion:En combien de temps mon site est-il en ligne\u00a0?`,
+      reponse: $localize`:@@faqDuSiteDelaiReponse:Votre site est ${delai}:delai:, du premier échange à la mise en ligne. La date est fixée dès le départ\u00a0: c’est le contenu qui s’ajuste, et j’écris les textes avec vous.`,
     },
     {
-      question: $localize`:@@faqDuSiteApresQuestion:Et après la mise en ligne ?`,
-      reponse: $localize`:@@faqDuSiteApresReponse:Je reste à vos côtés : corrections, petites évolutions et suivi de votre visibilité sur Google et dans les réponses des IA. Une formation courte vous apprend à faire vivre le site vous-même.`,
+      question: $localize`:@@faqDuSiteApresQuestion:Et après la mise en ligne\u00a0?`,
+      reponse: $localize`:@@faqDuSiteApresReponse:Je reste à vos côtés\u00a0: corrections, petites évolutions et suivi de votre visibilité sur Google et dans les réponses des IA. Une formation courte vous apprend à faire vivre le site vous-même.`,
     },
   ];
 }

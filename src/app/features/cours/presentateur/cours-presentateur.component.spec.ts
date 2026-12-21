@@ -78,7 +78,7 @@ const JETON = JETON_FORMATEUR;
 const BASE_DE_L_APPLICATION = '/fr/';
 
 const LIMITE_ATTEINTE = refusDuBack(429, 'Too Many Requests', { 'Retry-After': '120' });
-const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps : réessayez dans 2 min.';
+const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.';
 
 const CONFUSIONS_DE_LA_CLASSE: ConfusionComptee[] = [
   { id: 'interet-simple', libelle: 'Intérêts simples au lieu de composés', nombre: 1 },
@@ -584,7 +584,7 @@ describe('CoursPresentateurComponent', () => {
       panneaux.map((panneau) =>
         panneau
           .querySelector("[data-testid='presentateur-question-titre']")
-          ?.textContent?.replace(/\s+/g, ' ')
+          ?.textContent?.replace(/[ \t\n\r\f]+/g, ' ')
           .trim(),
       ),
     ).toEqual(['Question 1', 'Question 2']);

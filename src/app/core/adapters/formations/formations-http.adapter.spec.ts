@@ -83,7 +83,7 @@ const LIMITE_ATTEINTE = {
   headers: { 'Retry-After': '120' },
 };
 
-const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps : réessayez dans 2 min.';
+const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.';
 
 function attendreLAttenteCommune(
   refus: {

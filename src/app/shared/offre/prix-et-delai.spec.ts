@@ -25,9 +25,9 @@ describe("REC-07 · le prix et le délai d'un site sortent d'une seule constante
 
   it('REC-07 · la FAQ pose prix, délai puis l après, dans cet ordre', () => {
     expect(faqDuSite('fr').map(({ question }) => question)).toEqual([
-      'Combien coûte un site ?',
-      'En combien de temps mon site est-il en ligne ?',
-      'Et après la mise en ligne ?',
+      'Combien coûte un site\u00a0?',
+      'En combien de temps mon site est-il en ligne\u00a0?',
+      'Et après la mise en ligne\u00a0?',
     ]);
   });
 

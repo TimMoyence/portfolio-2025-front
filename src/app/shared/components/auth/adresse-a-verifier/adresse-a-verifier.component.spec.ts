@@ -65,7 +65,7 @@ describe('AdresseAVerifierComponent', () => {
     const fixture = monter(false);
 
     expect(lireMarque(fixture, 'adresse-a-verifier')?.textContent).toContain(
-      'Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.',
+      'Votre adresse e-mail n’est pas encore vérifiée\u00a0: ouvrez le lien reçu par e-mail pour activer votre compte.',
     );
     expect(lireMarque(fixture, 'adresse-a-verifier-renvoi')?.textContent?.trim()).toBe(
       'Renvoyer le lien',
@@ -202,7 +202,7 @@ describe('AdresseAVerifierComponent', () => {
     expect(bouton.disabled).toBeFalse();
     expect(retour(fixture)?.getAttribute('role')).toBe('status');
     expect(retour(fixture)?.textContent?.trim()).toBe(
-      'Demande reçue : un nouveau lien part vers votre adresse, sauf si trois liens sont déjà partis dans l’heure ; ouvrez alors le plus récent.',
+      'Demande reçue\u00a0: un nouveau lien part vers votre adresse, sauf si trois liens sont déjà partis dans l’heure\u00a0; ouvrez alors le plus récent.',
     );
     expect(fixture.nativeElement.textContent).not.toContain('Si un compte non verifie');
   });
@@ -211,17 +211,17 @@ describe('AdresseAVerifierComponent', () => {
     [
       'une demande refusee (400)',
       refusDuBack(400, 'Trop de demandes de verification. Veuillez reessayer dans une heure.'),
-      'Le lien n’a pas pu être renvoyé pour le moment : réessayez dans un instant.',
+      'Le lien n’a pas pu être renvoyé pour le moment\u00a0: réessayez dans un instant.',
     ],
     [
       'trop de tentatives (429)',
       refusDuBack(429, 'ThrottlerException: Too Many Requests', { 'Retry-After': '3540' }),
-      'Trop de tentatives en peu de temps : réessayez dans 59 min.',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 59 min.',
     ],
     [
       'un back injoignable',
       new HttpErrorResponse({ status: 0, url: 'https://asilidesign.fr' }),
-      'Le lien n’a pas pu être renvoyé pour le moment : réessayez dans un instant.',
+      'Le lien n’a pas pu être renvoyé pour le moment\u00a0: réessayez dans un instant.',
     ],
   ] as const) {
     it(`dit ${cas} par un message localise, jamais par le texte servi`, () => {

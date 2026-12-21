@@ -9,12 +9,12 @@ const GRAND_PUBLIC = 'prompt-grand-public';
 
 type CritereRendu = CorrectionRendueDto['criteres'][number];
 
-const DISAIT = 'La demande de départ disait : « mon chauffage est en panne »';
+const DISAIT = 'La demande de départ disait\u00a0: «\u00a0mon chauffage est en panne\u00a0»';
 const TAISAIT = 'La demande de départ n’en disait rien';
 const CONSEIL = 'Dites depuis quand.';
 const CITATION = 'froid depuis le lundi 7 décembre';
 const SANS_PREUVE =
-  'Le correcteur n’a pas trouvé de preuve nette : relisez ce point avec le corrigé.';
+  'Le correcteur n’a pas trouvé de preuve nette\u00a0: relisez ce point avec le corrigé.';
 const DEMANDE = 'Écris un mail à mon propriétaire, mon chauffage est en panne.';
 
 const reussi = (id: string): CritereRendu => ({
@@ -59,10 +59,20 @@ describe('ATE-1 · la réécriture se lit face à la demande de départ', () => 
   });
 
   for (const [etat, critere, depart, suite] of [
-    ['réussi, dit au départ', reussi('faits'), DISAIT, `Vous écrivez : « ${CITATION} »`],
+    [
+      'réussi, dit au départ',
+      reussi('faits'),
+      DISAIT,
+      `Vous écrivez\u00a0: «\u00a0${CITATION}\u00a0»`,
+    ],
     ['à revoir, dit au départ', aRevoir('faits'), DISAIT, CONSEIL],
     ['à vérifier, dit au départ', aVerifier('faits'), DISAIT, SANS_PREUVE],
-    ['réussi, tu au départ', reussi('resultat'), TAISAIT, `Vous écrivez : « ${CITATION} »`],
+    [
+      'réussi, tu au départ',
+      reussi('resultat'),
+      TAISAIT,
+      `Vous écrivez\u00a0: «\u00a0${CITATION}\u00a0»`,
+    ],
     ['à revoir, tu au départ', aRevoir('resultat'), TAISAIT, CONSEIL],
     ['à vérifier, tu au départ', aVerifier('resultat'), TAISAIT, SANS_PREUVE],
   ] as const) {

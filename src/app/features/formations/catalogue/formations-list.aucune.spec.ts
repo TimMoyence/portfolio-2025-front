@@ -16,7 +16,7 @@ const MESSAGE = 'Aucune formation ne correspond à';
 describe('CAT-05 · aucune formation ne correspond', () => {
   const page = montagePage(FormationsListComponent);
   const racine = (): HTMLElement => page().nativeElement as HTMLElement;
-  const texte = (): string => (racine().textContent ?? '').replace(/\s+/g, ' ');
+  const texte = (): string => (racine().textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ');
   const toutAfficher = (): HTMLButtonElement | undefined =>
     Array.from(racine().querySelectorAll('button')).find(
       (bouton) => bouton.textContent?.trim() === 'Tout afficher',
@@ -34,7 +34,7 @@ describe('CAT-05 · aucune formation ne correspond', () => {
     saisir(page(), '  zzz introuvable ');
 
     expect(liensAffiches(racine())).toEqual([]);
-    expect(texte()).toContain(`${MESSAGE} « zzz introuvable »`);
+    expect(texte()).toContain(`${MESSAGE} «\u00a0zzz introuvable\u00a0»`);
     expect(toutAfficher()).toBeDefined();
   });
 

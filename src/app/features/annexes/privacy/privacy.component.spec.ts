@@ -7,41 +7,41 @@ const DONNEES_NOMMEES: readonly (readonly [string, readonly string[]])[] = [
   [
     'l adresse IP, le user-agent et le referer qu enregistrent le message de contact et la demande d audit',
     [
-      'Données de contact : les informations que vous nous transmettez via le formulaire.',
-      "Données techniques de la demande : l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d'audit.",
+      'Données de contact\u00a0: les informations que vous nous transmettez via le formulaire.',
+      "Données techniques de la demande\u00a0: l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d'audit.",
     ],
   ],
   [
     'ce que gardent le journal des connexions, sans l email en clair, et la surveillance des requêtes suspectes',
     [
-      "Données de sécurité : à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l'adresse IP, le navigateur (user-agent) et une empreinte non réversible de l'email saisi, inscrits au journal du serveur ; l'adresse IP et le navigateur d'une requête jugée suspecte.",
+      "Données de sécurité\u00a0: à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l'adresse IP, le navigateur (user-agent) et une empreinte non réversible de l'email saisi, inscrits au journal du serveur\u00a0; l'adresse IP et le navigateur d'une requête jugée suspecte.",
     ],
   ],
   [
     'le journal d accès du serveur, qui couvre chaque requête de tout visiteur',
     [
-      "Journal d'accès : pour chaque requête adressée au serveur, l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur.",
+      "Journal d'accès\u00a0: pour chaque requête adressée au serveur, l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur.",
     ],
   ],
   [
     'toutes les données du compte, téléphone et identifiant Google compris',
     [
-      'Données de compte : prénom, nom, adresse email, téléphone (facultatif), mot de passe (chiffré) et, si vous vous connectez avec Google, votre identifiant Google.',
+      'Données de compte\u00a0: prénom, nom, adresse email, téléphone (facultatif), mot de passe (chiffré) et, si vous vous connectez avec Google, votre identifiant Google.',
     ],
   ],
   [
     'les données des séances de cours, relevé des incidents compris',
     [
-      "Données des séances de cours : le prénom, le nom et l'adresse email saisis pour rejoindre une séance ; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d'énigme, vos scores et votre progression par notion ; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance.",
+      "Données des séances de cours\u00a0: le prénom, le nom et l'adresse email saisis pour rejoindre une séance\u00a0; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d'énigme, vos scores et votre progression par notion\u00a0; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance.",
     ],
   ],
 ];
 
 const FINALITES_NOMMEES: readonly (readonly [string, readonly string[]])[] = [
   [
-    'ces données techniques : la sécurité',
+    'ces données techniques\u00a0: la sécurité',
     [
-      'Protéger le site et vos comptes : repérer les connexions, les requêtes et les envois de formulaire suspects.',
+      'Protéger le site et vos comptes\u00a0: repérer les connexions, les requêtes et les envois de formulaire suspects.',
     ],
   ],
   [
@@ -78,7 +78,7 @@ describe('PrivacyComponent', () => {
     const page = rendre();
 
     expect(texteNormalise(page.querySelector('#collecte'))).toContain(
-      "Mesure d'audience : aucune pour l'instant, le site ne collecte aucune statistique de navigation.",
+      "Mesure d'audience\u00a0: aucune pour l'instant, le site ne collecte aucune statistique de navigation.",
     );
     expect(texteNormalise(page)).not.toContain('statistiques de navigation anonymisées');
     expect([...page.querySelectorAll('#usage li')].map(texteNormalise)).not.toContain(
@@ -109,7 +109,7 @@ describe('PrivacyComponent', () => {
   });
 
   it('date la politique du jour où elle a nommé ces données', () => {
-    expect(rendre().textContent).toContain('Dernière mise à jour : 19 décembre 2026');
+    expect(rendre().textContent).toContain('Dernière mise à jour\u00a0: 19 décembre 2026');
   });
 
   it('nomme chaque cookie et stockage local du poste, sans choix à proposer', () => {

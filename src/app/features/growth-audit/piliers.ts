@@ -8,7 +8,7 @@ interface Pilier {
 export const PILIERS: Readonly<Record<PillarKey, Pilier>> = {
   conversion: {
     nom: $localize`:@@auditPillarConversionTitle:Clarté et appels`,
-    description: $localize`:@@auditPillarConversionDesc:Ce que vous faites, dit en une phrase ; le bouton qui fait appeler ; un contact sans effort ; l’affichage sur téléphone.`,
+    description: $localize`:@@auditPillarConversionDesc:Ce que vous faites, dit en une phrase\u00a0; le bouton qui fait appeler\u00a0; un contact sans effort\u00a0; l’affichage sur téléphone.`,
   },
   performance: {
     nom: $localize`:@@auditPillarPerformanceTitle:Vitesse`,
@@ -32,7 +32,7 @@ export const PILIERS: Readonly<Record<PillarKey, Pilier>> = {
   },
   citationWorthiness: {
     nom: $localize`:@@auditPillarCitationWorthinessTitle:Matière à citer`,
-    description: $localize`:@@auditPillarCitationWorthinessDesc:Sources, preuves, questions fréquentes : ce que Google et les IA peuvent reprendre de vos pages.`,
+    description: $localize`:@@auditPillarCitationWorthinessDesc:Sources, preuves, questions fréquentes\u00a0: ce que Google et les IA peuvent reprendre de vos pages.`,
   },
 };
 

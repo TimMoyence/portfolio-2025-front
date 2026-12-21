@@ -72,13 +72,17 @@ describe('handleFormSubmit', () => {
   });
 
   for (const [cas, retryAfter, attendu] of [
-    ['une heure de blocage', '3600', 'Trop de tentatives en peu de temps : réessayez dans 60 min.'],
+    [
+      'une heure de blocage',
+      '3600',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 60 min.',
+    ],
     [
       'un reste de 58 min et 1 s',
       '3481',
-      'Trop de tentatives en peu de temps : réessayez dans 59 min.',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 59 min.',
     ],
-    ['un reste de 30 s', '30', 'Trop de tentatives en peu de temps : réessayez dans 1 min.'],
+    ['un reste de 30 s', '30', 'Trop de tentatives en peu de temps\u00a0: réessayez dans 1 min.'],
   ] as const) {
     it(`dit l attente que le back sert par Retry-After pour un 429 (${cas})`, () => {
       const onError = soumettreEnEchec(
@@ -100,7 +104,7 @@ describe('handleFormSubmit', () => {
       );
 
       expect(onError).toHaveBeenCalledOnceWith(
-        'Trop de tentatives en peu de temps : réessayez plus tard.',
+        'Trop de tentatives en peu de temps\u00a0: réessayez plus tard.',
         429,
       );
     });
@@ -110,7 +114,7 @@ describe('handleFormSubmit', () => {
     const onError = soumettreEnEchec(refusHttp(403, 'Email non verifie'));
 
     expect(onError).toHaveBeenCalledOnceWith(
-      'Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.',
+      'Votre adresse e-mail n’est pas encore vérifiée\u00a0: ouvrez le lien reçu par e-mail pour activer votre compte.',
       403,
     );
   });

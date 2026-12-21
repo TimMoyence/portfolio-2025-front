@@ -80,7 +80,7 @@ function verdictFaux(verdict: Partial<VerdictDeTentative>): VerdictDeTentative {
   return buildVerdictDeTentative({ correcte: false, fragment: null, ...verdict });
 }
 
-const A_CHERCHER = 'Ce n’est pas encore cela : relisez l’énoncé et proposez autre chose';
+const A_CHERCHER = 'Ce n’est pas encore cela\u00a0: relisez l’énoncé et proposez autre chose';
 
 function seuilManqueUneFois(): VerdictDeTentative {
   return verdictFaux({
@@ -153,14 +153,14 @@ describe('FpEscape', () => {
   it('ouvre la premiere enigme et verrouille les suivantes', () => {
     expect(etats(hote)).toEqual(['ouverte', 'verrouillee', 'verrouillee']);
     expect(libelleOmbre(hote, 'enonce')).toBe(PARCOURS.enigmes[0].enonce);
-    expect(libelleOmbre(hote, 'progression')).toBe('Énigmes résolues : 0 / 3');
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 10');
+    expect(libelleOmbre(hote, 'progression')).toBe('Énigmes résolues\u00a0: 0 / 3');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 10');
   });
 
   it('annonce le maximum servi quand c est un entier strictement positif', () => {
     hote.parcours = buildEscapeParcours({ tentativesMax: 3 });
 
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 3');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 3');
   });
 
   it('F-29 · affiche l état, l énigme ouverte et l achèvement que le back sert, même contraires à un recalcul', () => {
@@ -178,7 +178,7 @@ describe('FpEscape', () => {
 
     expect(etats(hote)).toEqual(['epuisee', 'verrouillee', 'ouverte']);
     expect(libelleOmbre(hote, 'enonce')).toBe(PARCOURS.enigmes[2].enonce);
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 4');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 4');
 
     proposer(hote, '2500');
     hote.tentatives = [
@@ -197,7 +197,7 @@ describe('FpEscape', () => {
 
     expect(etats(hote)).toEqual(['ouverte', 'verrouillee', 'epuisee']);
     expect(noeudOmbre(hote, 'minuteur')).toBeNull();
-    expect(libelleOmbre(hote, 'code')).toBe('Code final : ···');
+    expect(libelleOmbre(hote, 'code')).toBe('Code final\u00a0: ···');
   });
 
   it('N-D01 · au remontage, une tentative antérieure à la progression servie ne rouvre pas l énigme résolue', () => {
@@ -205,9 +205,9 @@ describe('FpEscape', () => {
     hote.tentatives = [seuilManqueUneFois()];
 
     expect(etats(hote)).toEqual(['resolue', 'ouverte', 'verrouillee']);
-    expect(libelleOmbre(hote, 'fragment')).toBe('Fragment du code obtenu : TR');
+    expect(libelleOmbre(hote, 'fragment')).toBe('Fragment du code obtenu\u00a0: TR');
     expect(libelleOmbre(hote, 'enonce')).toBe(PARCOURS.enigmes[1].enonce);
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 10');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 10');
     expect(libelleOmbre(hote, 'annonce')).toBe('');
   });
 
@@ -272,9 +272,9 @@ describe('FpEscape', () => {
     hote.tentatives = [buildVerdictDeTentative()];
 
     expect(etats(hote)).toEqual(['resolue', 'ouverte', 'verrouillee']);
-    expect(libelleOmbre(hote, 'fragment')).toBe('Fragment du code obtenu : TR');
+    expect(libelleOmbre(hote, 'fragment')).toBe('Fragment du code obtenu\u00a0: TR');
     expect(libelleOmbre(hote, 'annonce')).toBe(
-      'Énigme suivante déverrouillée : La marge commerciale',
+      'Énigme suivante déverrouillée\u00a0: La marge commerciale',
     );
     expect(noeudOmbre(hote, 'repondre')?.hasAttribute('disabled')).toBeFalse();
   });
@@ -284,7 +284,7 @@ describe('FpEscape', () => {
     hote.tentatives = [seuilManqueUneFois()];
 
     expect(etats(hote)[0]).toBe('ouverte');
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 9');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 9');
     expect(libelleOmbre(hote, 'annonce')).toBe(A_CHERCHER);
   });
 
@@ -294,7 +294,7 @@ describe('FpEscape', () => {
     proposer(hote, '12');
     hote.tentatives = [seuilManqueUneFois(), seuilManqueUneFois()];
 
-    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes : 9');
+    expect(libelleOmbre(hote, 'tentatives-restantes')).toBe('Tentatives restantes\u00a0: 9');
     expect(libelleOmbre(hote, 'annonce')).toBe(A_CHERCHER);
     expect(noeudOmbre(hote, 'repondre')?.hasAttribute('disabled')).toBeFalse();
   });
@@ -316,7 +316,7 @@ describe('FpEscape', () => {
     ];
     expect(etats(hote)).toEqual(['epuisee', 'ouverte', 'verrouillee']);
     expect(libelleOmbre(hote, 'epuisee')).toBe(
-      'Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment',
+      'Tentatives épuisées\u00a0: l’énigme suivante s’ouvre, sans fragment',
     );
   });
 
@@ -350,7 +350,7 @@ describe('FpEscape', () => {
         ),
       },
       ['epuisee', 0],
-      'Parcours terminé sans tous les fragments, le code reste incomplet : TR·OR',
+      'Parcours terminé sans tous les fragments, le code reste incomplet\u00a0: TR·OR',
     ],
     [
       'dit toutes les énigmes résolues quand chacune a livré son fragment',
@@ -367,7 +367,7 @@ describe('FpEscape', () => {
         ),
       },
       ['resolue', 7],
-      'Toutes les énigmes sont résolues, le code est reconstitué : TRESOR',
+      'Toutes les énigmes sont résolues, le code est reconstitué\u00a0: TRESOR',
     ],
   ];
 
@@ -410,17 +410,17 @@ describe('FpEscape', () => {
     ];
 
     expect(libelleOmbre(hote, 'annonce')).toBe(
-      'Parcours terminé sans tous les fragments, le code reste incomplet : TRES·',
+      'Parcours terminé sans tous les fragments, le code reste incomplet\u00a0: TRES·',
     );
     expect(libelleOmbre(hote, 'epuisee')).toBe(
-      'Tentatives épuisées : cette dernière énigme ne livre pas son fragment',
+      'Tentatives épuisées\u00a0: cette dernière énigme ne livre pas son fragment',
     );
   });
 
   it('reprend la progression servie apres rechargement', () => {
     hote.progression = buildProgressionDesEnigmes();
     expect(etats(hote)).toEqual(['resolue', 'ouverte', 'verrouillee']);
-    expect(libelleOmbre(hote, 'progression')).toBe('Énigmes résolues : 1 / 3');
+    expect(libelleOmbre(hote, 'progression')).toBe('Énigmes résolues\u00a0: 1 / 3');
   });
 
   it('ignore une progression ou une tentative d un autre parcours', () => {
@@ -431,7 +431,7 @@ describe('FpEscape', () => {
 
   it('reconstitue le code a partir des seuls fragments servis', () => {
     hote.progression = deuxEnigmesResolues();
-    expect(libelleOmbre(hote, 'code')).toBe('Code final : TRES·');
+    expect(libelleOmbre(hote, 'code')).toBe('Code final\u00a0: TRES·');
   });
 
   it('retire le minuteur une fois le parcours achevé', () => {
@@ -457,7 +457,7 @@ describe('FpEscape', () => {
 
     ouvrirLIndice(hote);
 
-    expect(libelleOmbre(hote, 'indice')).toBe(`Indice : ${PARCOURS.enigmes[0].indice}`);
+    expect(libelleOmbre(hote, 'indice')).toBe(`Indice\u00a0: ${PARCOURS.enigmes[0].indice}`);
   });
 
   it('G06 · ne garde aucune mention inutile à côté du bouton d indice, ouvert ou non', () => {
@@ -472,13 +472,13 @@ describe('FpEscape', () => {
 
   it('QP-12 · fait avancer le minuteur à la seconde, sans attendre un autre rendu', () => {
     expect(libelleOmbre(hote, 'minuteur')).toBe(
-      'Temps passé sur cette énigme : 0:00 / 6:00 annoncées',
+      'Temps passé sur cette énigme\u00a0: 0:00 / 6:00 annoncées',
     );
 
     jasmine.clock().tick(65_000);
 
     expect(libelleOmbre(hote, 'minuteur')).toBe(
-      'Temps passé sur cette énigme : 1:05 / 6:00 annoncées',
+      'Temps passé sur cette énigme\u00a0: 1:05 / 6:00 annoncées',
     );
   });
 
@@ -487,7 +487,7 @@ describe('FpEscape', () => {
     jasmine.clock().tick(5_000);
 
     expect(libelleOmbre(hote, 'minuteur')).toBe(
-      'Temps passé sur cette énigme : 0:00 / 6:00 annoncées',
+      'Temps passé sur cette énigme\u00a0: 0:00 / 6:00 annoncées',
     );
   });
 
@@ -495,7 +495,7 @@ describe('FpEscape', () => {
     hote.parcours = buildEscapeParcours({ budgetEnigmeMs: 150_000 });
 
     expect(libelleOmbre(hote, 'minuteur')).toBe(
-      'Temps passé sur cette énigme : 0:00 / 2:30 annoncées',
+      'Temps passé sur cette énigme\u00a0: 0:00 / 2:30 annoncées',
     );
   });
 
@@ -585,7 +585,7 @@ describe('FpEscape', () => {
       '2500 · OR',
     ]);
     expect(noeudOmbre(hote, 'solution')?.getAttribute('data-etat')).toBe('confirme');
-    expect(libelleOmbre(hote, 'code-final')).toBe('Code final : TRESOR');
+    expect(libelleOmbre(hote, 'code-final')).toBe('Code final\u00a0: TRESOR');
   });
 
   it('sert a l etudiant la meme projection corrigee, jeu retire, une fois le corrige pose', () => {
@@ -593,7 +593,7 @@ describe('FpEscape', () => {
     const etudiant = hote.shadowRoot?.querySelector('ol')?.innerHTML;
 
     expect(noeudsOmbre(hote, 'solution').length).toBe(3);
-    expect(libelleOmbre(hote, 'code-final')).toBe('Code final : TRESOR');
+    expect(libelleOmbre(hote, 'code-final')).toBe('Code final\u00a0: TRESOR');
     expect(noeudOmbre(hote, 'saisie')).toBeNull();
     expect(noeudOmbre(hote, 'progression')).toBeNull();
     expect(noeudOmbre(hote, 'minuteur')).toBeNull();

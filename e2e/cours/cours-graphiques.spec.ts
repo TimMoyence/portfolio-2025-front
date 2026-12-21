@@ -56,7 +56,7 @@ const G2: Graphique = {
     unit: '% par an',
     reading: 'Le taux culmine à 5,2 % en 2022, puis diminue : 2,0 % en 2024 et 0,9 % en 2025.',
     source:
-      'Source : Insee, indice des prix à la consommation, « L’essentiel sur… l’inflation », paru le 23 mars 2026.',
+      'Source\u00a0: Insee, indice des prix à la consommation, « L’essentiel sur… l’inflation », paru le 23 mars 2026.',
     description:
       'Diagramme en barres des taux d’inflation annuels moyens : 1,1 % en 2019, 0,5 % en 2020, 1,6 % en 2021, 5,2 % en 2022, 4,9 % en 2023, 2,0 % en 2024 et 0,9 % en 2025.',
   },

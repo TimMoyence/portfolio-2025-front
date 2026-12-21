@@ -270,7 +270,7 @@ describe('AuthComponent', () => {
       component.handleSignupSubmit(formulaireSoumis());
 
       expect(component.signupErrorMessage).toBe(
-        'Certaines informations ont été refusées : vérifiez les champs et réessayez.',
+        'Certaines informations ont été refusées\u00a0: vérifiez les champs et réessayez.',
       );
       expect(component.isSignupLoading).toBeFalse();
     });
@@ -342,7 +342,7 @@ describe('AuthComponent', () => {
       [
         429,
         'ThrottlerException: Too Many Requests',
-        'Trop de tentatives en peu de temps : réessayez plus tard.',
+        'Trop de tentatives en peu de temps\u00a0: réessayez plus tard.',
       ],
     ] as const) {
       it(`dit un refus ${statut} de la connexion par un message localisé, sous le formulaire`, () => {
@@ -436,7 +436,7 @@ describe('AuthComponent', () => {
       );
 
       expect(component.loginErrorMessage).toBe(
-        'Trop de tentatives en peu de temps : réessayez dans 2 min.',
+        'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.',
       );
     });
   });

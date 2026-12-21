@@ -7,7 +7,7 @@ const DEVELOPPEURS = 'prompt-developpeurs';
 describe('PAR-3 · le lecteur dit ce qu’il change, et le bilan compte', () => {
   const monter = () => parisMontes(parisDe(GRAND_PUBLIC));
   const nomDu = (numero: number): string =>
-    (parisDe(GRAND_PUBLIC).at(numero - 1)?.nom ?? 'absent').replace(/\s+/g, ' ');
+    (parisDe(GRAND_PUBLIC).at(numero - 1)?.nom ?? 'absent').replace(/[ \t\n\r\f]+/g, ' ');
 
   it('aucun pari posé → le total seul', () => {
     expect(monter().bilan()).toBe('0 pari posé sur 6');
@@ -33,7 +33,7 @@ describe('PAR-3 · le lecteur dit ce qu’il change, et le bilan compte', () => 
     paris.decider(1, 'change');
 
     expect(paris.bilan()).toBe(
-      '2 paris posés sur 6, 1 démenti. Vous changez 1 pratique : Jouer l’expert',
+      '2 paris posés sur 6, 1 démenti. Vous changez 1 pratique\u00a0: Jouer l’expert',
     );
   });
 
@@ -45,7 +45,7 @@ describe('PAR-3 · le lecteur dit ce qu’il change, et le bilan compte', () => 
     paris.decider(1, 'change');
 
     expect(paris.bilan()).toBe(
-      `2 paris posés sur 6, 2 démentis. Vous changez 2 pratiques : ${nomDu(1)}, ${nomDu(3)}`,
+      `2 paris posés sur 6, 2 démentis. Vous changez 2 pratiques\u00a0: ${nomDu(1)}, ${nomDu(3)}`,
     );
   });
 
@@ -64,7 +64,7 @@ describe('PAR-3 · le lecteur dit ce qu’il change, et le bilan compte', () => 
     paris.decider(1, 'change');
     paris.decider(1, 'change');
 
-    expect(paris.bilan()).toContain('Vous changez 1 pratique : Jouer l’expert');
+    expect(paris.bilan()).toContain('Vous changez 1 pratique\u00a0: Jouer l’expert');
   });
 
   it('le choix n’apparaît qu’une fois le pari posé, sans rien présélectionner', () => {

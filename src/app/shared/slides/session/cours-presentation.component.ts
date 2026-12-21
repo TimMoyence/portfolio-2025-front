@@ -151,7 +151,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
                     @if (pieceJointe(); as piece) {
                       @if (mode() === 'projection') {
                         <p class="cours-piece-jointe" data-testid="cours-piece-jointe">
-                          <span i18n="@@coursPieceJointeSurLePoste">Sur votre poste :</span>
+                          <span i18n="@@coursPieceJointeSurLePoste">Sur votre poste&nbsp;:</span>
                           {{ piece.libelle }}
                         </p>
                       } @else if (piece.fichier !== null) {
@@ -187,12 +187,12 @@ function debordementEnLargeur(contenu: HTMLElement): number {
                               {{ limite }}
                             } @else if (mode() === 'formateur') {
                               <ng-container i18n="@@coursPieceJointeEchecPupitre">
-                                Téléchargement impossible : réessayez.
+                                Téléchargement impossible&nbsp;: réessayez.
                               </ng-container>
                             } @else {
                               <ng-container i18n="@@coursPieceJointeEchec">
-                                Téléchargement impossible : réessayez, ou demandez le classeur au
-                                formateur.
+                                Téléchargement impossible&nbsp;: réessayez, ou demandez le classeur
+                                au formateur.
                               </ng-container>
                             }
                           </p>
@@ -204,8 +204,8 @@ function debordementEnLargeur(contenu: HTMLElement): number {
                             data-testid="cours-piece-jointe-retenue"
                             i18n="@@coursPieceJointeRetenue"
                           >
-                            Classeur pas encore disponible : réessayez quand votre formateur aura
-                            révélé les activités qu’il reprend.
+                            Classeur pas encore disponible&nbsp;: réessayez quand votre formateur
+                            aura révélé les activités qu’il reprend.
                           </p>
                         }
                       }

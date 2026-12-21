@@ -47,7 +47,7 @@ const libelleDe = (element: Element): string =>
     .filter((noeud) => noeud.nodeType === Node.TEXT_NODE)
     .map((noeud) => noeud.textContent ?? '')
     .join('')
-    .replace(/\s+/g, ' ')
+    .replace(/[ \t\n\r\f]+/g, ' ')
     .trim();
 
 const nombreDe = (element: Element): number =>

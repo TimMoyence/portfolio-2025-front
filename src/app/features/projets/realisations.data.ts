@@ -113,7 +113,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationMariaDefi:Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu'un seul site les mélange au point de ne plus rien dire.`,
       construit: $localize`:@@realisationMariaConstruit:Un site en français, en anglais et en russe qui assume les deux métiers dès l'accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.`,
-      resultat: $localize`:@@realisationMariaResultatRecit:Le site est en ligne : chaque visiteur voit d'un coup d'œil le métier qui le concerne et la prochaine étape.`,
+      resultat: $localize`:@@realisationMariaResultatRecit:Le site est en ligne\u00a0: chaque visiteur voit d'un coup d'œil le métier qui le concerne et la prochaine étape.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationMariaImageAlt:Capture du site de Maria Naumenko`,
@@ -129,7 +129,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationAsiliDefi:Mon site parlait de technologies plutôt que de ce qu'un artisan ou un commerçant gagne à être trouvé.`,
       construit: $localize`:@@realisationAsiliConstruit:Un récit centré sur une promesse claire, des réalisations rangées par famille, des formations séparées des cours, et des pages prérendues en français et en anglais pour s'afficher vite.`,
-      resultat: $localize`:@@realisationAsiliResultatRecit:Le site est en ligne et sert de démonstration : ce que je promets, il le fait.`,
+      resultat: $localize`:@@realisationAsiliResultatRecit:Le site est en ligne et sert de démonstration\u00a0: ce que je promets, il le fait.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationAsiliImageAlt:Capture du site asilidesign.fr`,
@@ -147,7 +147,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationMusaiumResultatRecit:Le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.`,
     },
     largeurDeLaCapture: 1200,
-    imageAlt: $localize`:@@realisationMusaiumImageAlt:Capture de l'app mobile Musaium : accueil, conversation sur une œuvre et carte des musées`,
+    imageAlt: $localize`:@@realisationMusaiumImageAlt:Capture de l'app mobile Musaium\u00a0: accueil, conversation sur une œuvre et carte des musées`,
   },
   {
     slug: 'gestion-de-chais',
@@ -158,8 +158,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat($localize`:@@realisationChaisResultat:Traçabilité de la vigne à la bouteille`),
     ],
     recit: {
-      defi: $localize`:@@realisationChaisDefi:Les informations de production étaient dispersées entre carnets et tableurs : retracer un lot demandait des heures.`,
-      construit: $localize`:@@realisationChaisConstruit:Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d'eau-de-vie est tracé lot par lot, notes de dégustation comprises.`,
+      defi: $localize`:@@realisationChaisDefi:Les informations de production étaient dispersées entre carnets et tableurs\u00a0: retracer un lot demandait des heures.`,
+      construit: $localize`:@@realisationChaisConstruit:Un outil web et son app mobile\u00a0: on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d'eau-de-vie est tracé lot par lot, notes de dégustation comprises.`,
       resultat: $localize`:@@realisationChaisResultatRecit:La traçabilité devient un geste quotidien plutôt qu'un chantier de fin de saison.`,
     },
     largeurDeLaCapture: 627,
@@ -189,7 +189,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat($localize`:@@realisationZenfirstResultat:Calcul de rentabilité vérifiable`),
     ],
     recit: {
-      defi: $localize`:@@realisationZenfirstDefi:Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d'en garder la cohérence.`,
+      defi: $localize`:@@realisationZenfirstDefi:Une analyse de rentabilité mêle charges, financements et hypothèses\u00a0: un tableur ne permettait plus d'en garder la cohérence.`,
       construit: $localize`:@@realisationZenfirstConstruit:Un outil web sécurisé qui structure les hypothèses, calcule la rentabilité et garde la trace de chaque choix.`,
       resultat: $localize`:@@realisationZenfirstResultatRecit:Le cabinet explique chaque résultat à son client, et le calcul peut évoluer sans tout reprendre.`,
     },
@@ -236,8 +236,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     ],
     recit: {
       defi: $localize`:@@realisationSchemaDefi:Un fichier de schéma décrit des tables, mais ne dit ni quelle table est au centre du modèle, ni ce que ses auteurs avaient en tête.`,
-      construit: $localize`:@@realisationSchemaConstruit:Un rendu en deux profondeurs : la carte des domaines pour comprendre l'ensemble, le diagramme d'un domaine pour travailler, et les notes des auteurs affichées plutôt qu'ignorées. Le même schéma donne toujours le même rendu.`,
-      resultat: $localize`:@@realisationSchemaResultatRecit:Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l'entoure est en construction.`,
+      construit: $localize`:@@realisationSchemaConstruit:Un rendu en deux profondeurs\u00a0: la carte des domaines pour comprendre l'ensemble, le diagramme d'un domaine pour travailler, et les notes des auteurs affichées plutôt qu'ignorées. Le même schéma donne toujours le même rendu.`,
+      resultat: $localize`:@@realisationSchemaResultatRecit:Le cœur du rendu est écrit et vérifié par ses tests\u00a0; le produit qui l'entoure est en construction.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationSchemaImageAlt:Capture de Schema-Atlas`,
@@ -251,7 +251,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     ],
     recit: {
       defi: $localize`:@@realisationSlideDefi:Réutiliser les diapositives d'un support de cours demandait des captures d'écran, une par une.`,
-      construit: $localize`:@@realisationSlideConstruit:Une petite application : on glisse le PDF, on coche les diapositives voulues, et chacune est enregistrée en image haute définition, sans que rien ne quitte la machine.`,
+      construit: $localize`:@@realisationSlideConstruit:Une petite application\u00a0: on glisse le PDF, on coche les diapositives voulues, et chacune est enregistrée en image haute définition, sans que rien ne quitte la machine.`,
       resultat: $localize`:@@realisationSlideResultatRecit:Un support entier devient une série d'images prêtes à l'emploi, et le code est ouvert à tous.`,
     },
     largeurDeLaCapture: 1200,
@@ -267,8 +267,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     ],
     recit: {
       defi: $localize`:@@realisationOutillageDefi:Un assistant de code écrit vite, mais rien ne garantit que ce qu'il annonce soit vrai.`,
-      construit: $localize`:@@realisationOutillageConstruit:Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l'ancien code, et un relecteur qui cherche le contre-exemple.`,
-      resultat: $localize`:@@realisationOutillageResultatRecit:C'est la méthode qui a construit ce site : chaque livraison annoncée s'accompagne de sa preuve.`,
+      construit: $localize`:@@realisationOutillageConstruit:Un ensemble de règles et de gardes\u00a0: un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l'ancien code, et un relecteur qui cherche le contre-exemple.`,
+      resultat: $localize`:@@realisationOutillageResultatRecit:C'est la méthode qui a construit ce site\u00a0: chaque livraison annoncée s'accompagne de sa preuve.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationOutillageImageAlt:Capture d'Outillage-Claude`,
@@ -284,7 +284,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationFourmizzzDefi:Dans ce jeu de stratégie, chaque décision d'alliance reposait sur des calculs faits à la main, longs et source d'erreurs.`,
       construit: $localize`:@@realisationFourmizzzConstruit:Une suite d'outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l'alliance.`,
-      resultat: $localize`:@@realisationFourmizzzResultatRecit:Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l'alliance décide sur des chiffres justes.`,
+      resultat: $localize`:@@realisationFourmizzzResultatRecit:Le moteur de calcul est vérifié au chiffre près sur de vrais rapports\u00a0: l'alliance décide sur des chiffres justes.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationFourmizzzImageAlt:Capture de Fourmizzz-Suite`,

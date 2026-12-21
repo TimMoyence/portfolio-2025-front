@@ -12,7 +12,7 @@ describe('phraseDeNotation', () => {
     expect(phrase).not.toMatch(/Note \/|sous le seuil/);
     expect(phrase).not.toContain('20 % les plus actifs');
     expect(phrase).not.toContain('Sous 40 % de cette référence');
-    expect(phrase).toContain('« je ne sais pas » compte comme une réponse');
+    expect(phrase).toContain('«\u00a0je ne sais pas\u00a0» compte comme une réponse');
     expect(phrase).toContain('une non-réponse vaut 0 point');
     expect(phrase).toContain('les réponses libres ne sont pas notées');
     expect(phrase).toContain('problématique sous 70 % de réussite');
@@ -27,7 +27,7 @@ describe('phraseDeNotation', () => {
       }),
     );
 
-    expect(phrase).toContain('« je ne sais pas » ne compte pas comme une réponse');
+    expect(phrase).toContain('«\u00a0je ne sais pas\u00a0» ne compte pas comme une réponse');
     expect(phrase).toContain('les réponses libres sont notées');
   });
 
@@ -37,7 +37,9 @@ describe('phraseDeNotation', () => {
       buildResumeBareme(),
     );
 
-    expect(phrase.match(/« je ne sais pas »/gu)).toEqual(['« je ne sais pas »']);
+    expect(phrase.match(/«\u00a0je ne sais pas\u00a0»/gu)).toEqual([
+      '«\u00a0je ne sais pas\u00a0»',
+    ]);
   });
 
   it('donne le denominateur des questions notees quand le bareme est servi', () => {
@@ -50,7 +52,7 @@ describe('phraseDeNotation', () => {
       'sur 31 questions notées comptent (votes, numérique, classement, feuille et tableau)',
     );
     expect(avecBareme).toContain('une production vide est refusée');
-    expect(avecBareme).toContain('Ne comptent pas : énigmes.');
+    expect(avecBareme).toContain('Ne comptent pas\u00a0: énigmes.');
   });
 
   it('nomme les types notés et exclus d après le barème servi, pas d après une liste écrite', () => {
@@ -70,6 +72,6 @@ describe('phraseDeNotation', () => {
     );
 
     expect(phrase).toContain('sur 4 questions notées comptent (numérique)');
-    expect(phrase).toContain('Ne comptent pas : votes.');
+    expect(phrase).toContain('Ne comptent pas\u00a0: votes.');
   });
 });

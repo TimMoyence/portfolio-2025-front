@@ -72,5 +72,8 @@ function nomDe(element: Element): string {
 }
 
 function texteDe(noeud: Node): string {
-  return (noeud.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  return (noeud.textContent ?? '')
+    .replace(/[ \t\n\r\f]+/g, ' ')
+    .trim()
+    .slice(0, 40);
 }

@@ -17,9 +17,8 @@ import { objet } from '../../../../../cours/runtime/core/texte/valeurs';
 import {
   deLaQuestion,
   estVoteJumele,
-  identifiantsDuMontage,
+  identifiantsMontes,
   libellesDesElements,
-  planDeMontage,
 } from '../../../../shared/slides/session/lecture-ecran';
 import { formaterPart } from '../../../../../cours/runtime/core/texte/typographie';
 
@@ -104,7 +103,7 @@ interface LigneDEnigme extends ProgressionEnigme {
       <section class="activite-section" data-testid="activite-phase">
         <h3 i18n="@@panneauActiviteVoteTitre">Vote à deux questions</h3>
         <p>
-          <span i18n="@@panneauActivitePhaseCourante">Phase en cours :</span>&ngsp;
+          <span i18n="@@panneauActivitePhaseCourante">Phase en cours&nbsp;:</span>&ngsp;
           <strong data-testid="activite-phase-courante">{{ libelleDe(courante) }}</strong>
         </p>
         @if (phaseSuivante(); as suivante) {
@@ -115,7 +114,7 @@ interface LigneDEnigme extends ProgressionEnigme {
             [disabled]="pilotageBloque()"
             (click)="piloter({ phase: suivante })"
           >
-            <span i18n="@@panneauActivitePasserA">Passer à :</span> {{ libelleDe(suivante) }}
+            <span i18n="@@panneauActivitePasserA">Passer à&nbsp;:</span> {{ libelleDe(suivante) }}
           </button>
         }
       </section>
@@ -215,7 +214,7 @@ interface LigneDEnigme extends ProgressionEnigme {
               (click)="corrigerLaColonneSuivante()"
               i18n="@@panneauActiviteTableauColonneSuivante"
             >
-              Corriger : {{ colonne }}
+              Corriger&nbsp;: {{ colonne }}
             </button>
           </div>
         } @else {
@@ -385,7 +384,7 @@ export class CoursPanneauActiviteComponent {
   readonly commande = output<CommandeDEcran>();
 
   private readonly identifiants = computed<readonly string[]>(() =>
-    (planDeMontage(this.ecran()) ?? []).flatMap(identifiantsDuMontage),
+    identifiantsMontes(this.ecran()),
   );
 
   protected readonly phaseVisible = computed(() => estVoteJumele(this.ecran()));

@@ -41,13 +41,16 @@ describe('ResetPasswordComponent', () => {
       newPassword: NEW_PASSWORD,
     });
     expect(component.successMessage).toBe(
-      'Mot de passe réinitialisé : vous pouvez maintenant vous connecter.',
+      'Mot de passe réinitialisé\u00a0: vous pouvez maintenant vous connecter.',
     );
   });
 
   for (const [statut, attendu] of [
-    [404, 'Ce lien de réinitialisation est invalide ou a expiré : demandez-en un nouveau.'],
-    [400, 'Le nouveau mot de passe n’a pas été accepté : il doit respecter la règle indiquée.'],
+    [404, 'Ce lien de réinitialisation est invalide ou a expiré\u00a0: demandez-en un nouveau.'],
+    [
+      400,
+      'Le nouveau mot de passe n’a pas été accepté\u00a0: il doit respecter la règle indiquée.',
+    ],
     [503, 'Impossible de réinitialiser le mot de passe.'],
   ] as const) {
     it(`dit un refus ${statut} par un message localisé, jamais par le texte servi`, () => {

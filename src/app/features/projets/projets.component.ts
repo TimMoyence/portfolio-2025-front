@@ -80,7 +80,7 @@ export class ProjetsComponent {
     },
   ];
 
-  protected readonly ctaKicker = $localize`:@@projetsCtaKicker:Un projet en tête ?`;
+  protected readonly ctaKicker = $localize`:@@projetsCtaKicker:Un projet en tête\u00a0?`;
 
   protected readonly ctaTitle = $localize`:@@projetsCtaTitle:Racontez-moi votre situation. On verra ce qui mérite d'être construit.`;
 

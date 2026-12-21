@@ -14,9 +14,9 @@ describe('libellesColles', () => {
     ]);
     expect(
       libellesColles(
-        rendre('<p><span>Phase en cours :</span><strong>Vote individuel</strong></p>'),
+        rendre('<p><span>Phase en cours\u00a0:</span><strong>Vote individuel</strong></p>'),
       ),
-    ).toEqual(['Phase en cours :|Vote individuel']);
+    ).toEqual(['Phase en cours\u00a0:|Vote individuel']);
   });
 
   it('signale aussi la jonction collée dans un Shadow DOM', () => {

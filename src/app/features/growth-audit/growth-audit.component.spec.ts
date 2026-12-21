@@ -463,13 +463,13 @@ describe('GrowthAuditComponent', () => {
         'un refus du DTO, de l anti-robot ou un audit du site lui-même (400)',
         refusDuBack(400, 'Self-audit is not allowed for domain "asilidesign.fr".'),
         400,
-        'La demande n’a pas été acceptée : vérifiez l’adresse du site et votre moyen de contact.',
+        'La demande n’a pas été acceptée\u00a0: vérifiez l’adresse du site et votre moyen de contact.',
       ],
       [
         'la limite horaire (429)',
         refusDuBack(429, 'ThrottlerException: Too Many Requests'),
         429,
-        'Trop de tentatives en peu de temps : réessayez plus tard.',
+        'Trop de tentatives en peu de temps\u00a0: réessayez plus tard.',
       ],
       [
         'un back injoignable',

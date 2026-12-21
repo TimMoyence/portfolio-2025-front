@@ -32,10 +32,10 @@ describe('MB-19 · la fiche rend le récit du matin, comme le mail', () => {
 
     expect(texteDe(sujet.querySelector('h3'))).toBe('Claude vise les gros chantiers');
     expect(textes(sujet, '.recit__intertitre')).toEqual([
-      'Pourquoi on en parle ?',
-      'Contexte :',
-      'Dans les faits :',
-      'Et maintenant ?',
+      'Pourquoi on en parle\u00a0?',
+      'Contexte\u00a0:',
+      'Dans les faits\u00a0:',
+      'Et maintenant\u00a0?',
     ]);
     const image = sujet.querySelector('img');
     expect(image?.getAttribute('src')).toBe('https://cdn.anthropic.com/une.jpg');

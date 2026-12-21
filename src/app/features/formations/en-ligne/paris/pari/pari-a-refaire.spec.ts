@@ -6,7 +6,7 @@ import {
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
 import { pariARefaire } from '../issue-d-un-pari';
 
-const enLigne = (texte: string): string => texte.replace(/\s+/g, ' ');
+const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ');
 
 const formeRendue = (zone: HTMLElement | null): string => {
   const questions = zone?.querySelectorAll('fieldset').length ?? 0;

@@ -135,7 +135,7 @@
           <div class="auth-row">
             <span></span>
             <a class="auth-link" routerLink="/forgot-password" i18n="@@authLoginForgotPassword"
-              >Mot de passe oublié ?</a
+              >Mot de passe oublié&nbsp;?</a
             >
           </div>
         } @else {
@@ -208,12 +208,12 @@
 
       <p class="auth-alt">
         @if (onglet === 'log-in') {
-          <span i18n="@@authAltNoAccount">Pas encore de compte ?</span>
+          <span i18n="@@authAltNoAccount">Pas encore de compte&nbsp;?</span>
           <button type="button" (click)="selectTab('sign-up')" i18n="@@authAltCreate">
             Créer un compte
           </button>
         } @else {
-          <span i18n="@@authAltHasAccount">Déjà inscrit ?</span>
+          <span i18n="@@authAltHasAccount">Déjà inscrit&nbsp;?</span>
           <button type="button" (click)="selectTab('log-in')" i18n="@@authAltLogin">
             Se connecter
           </button>

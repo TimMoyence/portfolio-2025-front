@@ -6,9 +6,9 @@ describe('FOR-2 · votre site est-il trouvé ?', () => {
     const page = await formationServie('audit-seo-diy');
     const cas = texteDe(page.querySelector('.cas'));
 
-    expect(textes(page, 'h1')).toEqual(['Votre site est-il trouvé ?']);
+    expect(textes(page, 'h1')).toEqual(['Votre site est-il trouvé\u00a0?']);
     for (const chiffre of [
-      '2 930 impressions',
+      '2\u00a0930 impressions',
       '3 clics',
       '10,7',
       'du 18 septembre au 17 décembre 2026',

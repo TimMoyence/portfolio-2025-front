@@ -116,7 +116,7 @@ function lirePanneau(
             data-testid="presentateur-question-alerte"
             i18n="presentateur.sousLeSeuil|@@presentateurSousLeSeuil"
           >
-            Sous le seuil : la classe n'a pas encore compris.
+            Sous le seuil&nbsp;: la classe n'a pas encore compris.
           </p>
         }
         <ul>

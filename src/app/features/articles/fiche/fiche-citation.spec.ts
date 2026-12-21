@@ -24,7 +24,7 @@ describe('SEO-4 · la citation du récit prend les guillemets de la langue de la
 
   it('SEO-4 · guillemets français en français', () => {
     expect(citationRendue('fr', 'Un agent se juge sur son pire jour.')).toBe(
-      '« Un agent se juge sur son pire jour. »',
+      '«\u00a0Un agent se juge sur son pire jour.\u00a0»',
     );
   });
 });

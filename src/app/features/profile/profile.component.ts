@@ -185,7 +185,7 @@ export class ProfileComponent {
       fallbackError: $localize`:profile.password.error.generic@@profilePasswordErrorGeneric:Impossible de définir le mot de passe pour le moment.`,
       refus: {
         400: MOT_DE_PASSE_NEUF_REFUSE,
-        409: $localize`:@@profilePasswordErreurDejaDefini:Un mot de passe est déjà défini pour ce compte : utilisez « Changer le mot de passe ».`,
+        409: $localize`:@@profilePasswordErreurDejaDefini:Un mot de passe est déjà défini pour ce compte\u00a0: utilisez «\u00a0Changer le mot de passe\u00a0».`,
       },
       onSuccess: () => {
         this.setPasswordSuccess = $localize`:profile.password.success@@profilePasswordSuccess:Mot de passe défini avec succès.`;

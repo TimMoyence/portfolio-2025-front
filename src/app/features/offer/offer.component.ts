@@ -90,17 +90,17 @@ export class OfferComponent {
       items: [
         ...faqDuSite(this.locale),
         {
-          question: $localize`:@@offreFaqRepriseQuestion:Pouvez-vous reprendre mon site actuel ?`,
+          question: $localize`:@@offreFaqRepriseQuestion:Pouvez-vous reprendre mon site actuel\u00a0?`,
           reponse: $localize`:@@offreFaqRepriseReponse:Oui. Je garde ce qui fonctionne, je refais le reste, et vos visiteurs ne perdent pas leurs repères. Le diagnostic gratuit est un bon point de départ.`,
         },
         {
-          question: $localize`:@@offerFaq4Q:Travaillez-vous à distance ?`,
+          question: $localize`:@@offerFaq4Q:Travaillez-vous à distance\u00a0?`,
           reponse: $localize`:@@offerFaq4A:Basé à Bordeaux, je travaille avec des clients partout en France, à distance comme en présentiel selon les besoins. La proximité humaine ne dépend pas de la géographie.`,
         },
       ],
     },
     cta: {
-      kicker: $localize`:@@offreAppelKicker:Prêt à vous lancer ?`,
+      kicker: $localize`:@@offreAppelKicker:Prêt à vous lancer\u00a0?`,
       title: $localize`:@@offreAppelTitre:Décrivez votre métier. Je vous réponds avec une proposition claire.`,
       actions: [
         {

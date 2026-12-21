@@ -96,7 +96,7 @@ describe('simulation : la phrase de notation sur tout le produit des options', (
 
   it('suit chaque option binaire au lieu de la supposer', () => {
     pourChaqueCombinaison((regle, phrase, contexte) => {
-      const neComptePas = phrase.includes('« je ne sais pas » ne compte pas');
+      const neComptePas = phrase.includes('«\u00a0je ne sais pas\u00a0» ne compte pas');
       const libresNotees = phrase.includes('les réponses libres sont notées');
 
       expect(neComptePas).withContext(contexte).toBe(!regle.neSaitPasCompteCommeReponse);

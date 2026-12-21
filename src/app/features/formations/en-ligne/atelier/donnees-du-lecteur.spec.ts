@@ -34,7 +34,7 @@ describe('GAB-5 · ce que devient le texte du lecteur', () => {
       'OpenAI reçoit le texte que vous écrivez dans un atelier de formation, pour le corriger, et les données publiques du site que vous faites auditer, pour rédiger le rapport.',
     );
     expect(texteDe(politique.querySelector('#collecte'))).toContain(
-      'Ateliers des formations : la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP.',
+      'Ateliers des formations\u00a0: la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP.',
     );
     expect(texteDe(politique.querySelector('#base'))).toContain(
       'notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site)',

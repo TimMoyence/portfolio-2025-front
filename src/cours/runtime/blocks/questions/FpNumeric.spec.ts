@@ -375,7 +375,9 @@ describe('FpNumeric', () => {
     hote.setAttribute('data-apercu', '');
     saisir(hote, SAISIE_VALIDE);
 
-    expect(texteOmbre(hote, 'retour')).toBe('Aperçu : les réponses s’envoient pendant la séance');
+    expect(texteOmbre(hote, 'retour')).toBe(
+      'Aperçu\u00a0: les réponses s’envoient pendant la séance',
+    );
     expect(champDe(hote)?.disabled).toBeFalse();
   });
 

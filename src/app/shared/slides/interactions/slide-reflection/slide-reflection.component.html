@@ -27,8 +27,8 @@
           data-testid="slide-reflection-apercu"
           i18n="@@slideReflectionApercu"
         >
-          Aperçu : aucune séance n’est ouverte. Cette réflexion reste sur cet écran, elle n’est ni
-          envoyée ni conservée.
+          Aperçu&nbsp;: aucune séance n’est ouverte. Cette réflexion reste sur cet écran, elle n’est
+          ni envoyée ni conservée.
         </p>
       } @else if (figee()) {
         @if (modifiable()) {
@@ -72,30 +72,31 @@
             }
             @case ('attente_reseau') {
               <span i18n="@@slideReflectionAttenteReseau"
-                >En attente de réseau : la réflexion est gardée sur cet appareil et partira au
+                >En attente de réseau&nbsp;: la réflexion est gardée sur cet appareil et partira au
                 retour de la connexion.</span
               >
             }
             @case ('attente_limite') {
               <span i18n="@@slideReflectionAttenteLimite"
-                >Le serveur limite les envois : la réflexion est gardée sur cet appareil et
+                >Le serveur limite les envois&nbsp;: la réflexion est gardée sur cet appareil et
                 repartira d’elle-même.</span
               >
             }
             @case ('ecran_non_servi') {
               <span i18n="@@slideReflectionEcranNonServi"
-                >Cet écran n’est pas encore ouvert : la réflexion est gardée sur cet appareil et
-                repartira dès que le formateur y arrivera.</span
+                >Cet écran n’est pas encore ouvert&nbsp;: la réflexion est gardée sur cet appareil
+                et repartira dès que le formateur y arrivera.</span
               >
             }
             @case ('seance_non_demarree') {
               <span i18n="@@slideReflectionSeanceNonDemarree"
-                >La séance n’a pas encore démarré : cette réflexion n’a pas été enregistrée.</span
+                >La séance n’a pas encore démarré&nbsp;: cette réflexion n’a pas été
+                enregistrée.</span
               >
             }
             @case ('seance_terminee') {
               <span i18n="@@slideReflectionSeanceTerminee"
-                >La séance est terminée : cette réflexion n’a pas été enregistrée.</span
+                >La séance est terminée&nbsp;: cette réflexion n’a pas été enregistrée.</span
               >
             }
             @case ('phase_fermee') {
@@ -103,7 +104,7 @@
             }
             @case ('echec') {
               <span i18n="@@slideReflectionSaveFailed"
-                >Échec d’enregistrement : nouvelle tentative nécessaire.</span
+                >Échec d’enregistrement&nbsp;: nouvelle tentative nécessaire.</span
               >
             }
           }
@@ -125,7 +126,7 @@
         }
         @if (suite) {
           <p>
-            <strong i18n="@@slideReflectionPourProgresser">Pour progresser :</strong>
+            <strong i18n="@@slideReflectionPourProgresser">Pour progresser&nbsp;:</strong>
             {{ suite }}
           </p>
         }

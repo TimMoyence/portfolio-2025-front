@@ -115,11 +115,11 @@
     "textes": {
       "fr": {
         "localBusiness": {
-          "description": "Création de sites web & apps mobiles à Bordeaux pour artisans, commerces et indépendants : des sites clairs, faciles à trouver sur Google comme dans les réponses des IA, et des formations pour les faire vivre."
+          "description": "Création de sites web & apps mobiles à Bordeaux pour artisans, commerces et indépendants\u00a0: des sites clairs, faciles à trouver sur Google comme dans les réponses des IA, et des formations pour les faire vivre."
         },
         "person": {
           "jobTitle": "Créateur de sites web & formateur",
-          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur à l’Ipac et à l’EPSI. Je crée les sites des artisans, commerces et indépendants : clairs, faciles à trouver et simples à faire vivre.",
+          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur à l’Ipac et à l’EPSI. Je crée les sites des artisans, commerces et indépendants\u00a0: clairs, faciles à trouver et simples à faire vivre.",
           "knowsAbout": [
             "Création de sites web",
             "Applications mobiles",
@@ -268,7 +268,7 @@
       "locales": {
         "fr": {
           "title": "AtlanticBike — Asili Design",
-          "description": "Loueur et réparateur de vélos à Carcans-Maubuisson : un site qui présente l'activité, clarifie l'offre et fait entrer la réservation en ligne."
+          "description": "Loueur et réparateur de vélos à Carcans-Maubuisson\u00a0: un site qui présente l'activité, clarifie l'offre et fait entrer la réservation en ligne."
         },
         "en": {
           "title": "AtlanticBike — Asili Design",
@@ -286,7 +286,7 @@
       "locales": {
         "fr": {
           "title": "Maria Naumenko — Asili Design",
-          "description": "Conceptrice de formations et coach : un site en trois langues qui réunit ses deux métiers et mène vers une séance découverte."
+          "description": "Conceptrice de formations et coach\u00a0: un site en trois langues qui réunit ses deux métiers et mène vers une séance découverte."
         },
         "en": {
           "title": "Maria Naumenko — Asili Design",
@@ -304,7 +304,7 @@
       "locales": {
         "fr": {
           "title": "asilidesign.fr — Asili Design",
-          "description": "Mon propre site : une vitrine bilingue qui raconte la création de sites, les réalisations et les formations, rapide sur mobile comme sur ordinateur."
+          "description": "Mon propre site\u00a0: une vitrine bilingue qui raconte la création de sites, les réalisations et les formations, rapide sur mobile comme sur ordinateur."
         },
         "en": {
           "title": "asilidesign.fr — Asili Design",
@@ -322,7 +322,7 @@
       "locales": {
         "fr": {
           "title": "Musaium — Asili Design",
-          "description": "Une app de médiation culturelle et son site vitrine : on photographie une œuvre, l'app la reconnaît et en parle avec le visiteur, dans sa langue."
+          "description": "Une app de médiation culturelle et son site vitrine\u00a0: on photographie une œuvre, l'app la reconnaît et en parle avec le visiteur, dans sa langue."
         },
         "en": {
           "title": "Musaium — Asili Design",
@@ -340,7 +340,7 @@
       "locales": {
         "fr": {
           "title": "Gestion de chais — Asili Design",
-          "description": "Un outil métier pour un producteur de Cognac : suivre la production de la vigne à la mise en bouteille, en un seul endroit."
+          "description": "Un outil métier pour un producteur de Cognac\u00a0: suivre la production de la vigne à la mise en bouteille, en un seul endroit."
         },
         "en": {
           "title": "Winery management — Asili Design",
@@ -358,7 +358,7 @@
       "locales": {
         "fr": {
           "title": "IFS Academy — Asili Design",
-          "description": "Une académie en ligne qui accueille ses élèves sans intervention : vérification des accès, relances et parcours d'arrivée automatisés."
+          "description": "Une académie en ligne qui accueille ses élèves sans intervention\u00a0: vérification des accès, relances et parcours d'arrivée automatisés."
         },
         "en": {
           "title": "IFS Academy — Asili Design",
@@ -376,7 +376,7 @@
       "locales": {
         "fr": {
           "title": "ZenFirst Renta — Asili Design",
-          "description": "Un module de rentabilité pour cabinets d'expertise comptable : des hypothèses aux résultats, un calcul clair et vérifiable."
+          "description": "Un module de rentabilité pour cabinets d'expertise comptable\u00a0: des hypothèses aux résultats, un calcul clair et vérifiable."
         },
         "en": {
           "title": "ZenFirst Renta — Asili Design",
@@ -394,7 +394,7 @@
       "locales": {
         "fr": {
           "title": "Morning-Brief — Asili Design",
-          "description": "Une veille automatique : des dizaines de sources lues, dédoublonnées et résumées, livrées chaque matin."
+          "description": "Une veille automatique\u00a0: des dizaines de sources lues, dédoublonnées et résumées, livrées chaque matin."
         },
         "en": {
           "title": "Morning-Brief — Asili Design",
@@ -412,7 +412,7 @@
       "locales": {
         "fr": {
           "title": "Portail-EG — Asili Design",
-          "description": "L'intranet d'un cabinet d'expertise comptable : la fiche de chaque client et le diagnostic de son entreprise, réunis dans un seul outil."
+          "description": "L'intranet d'un cabinet d'expertise comptable\u00a0: la fiche de chaque client et le diagnostic de son entreprise, réunis dans un seul outil."
         },
         "en": {
           "title": "Portail-EG — Asili Design",
@@ -430,7 +430,7 @@
       "locales": {
         "fr": {
           "title": "Schema-Atlas — Asili Design",
-          "description": "Un outil qui rend lisible un schéma de base de données : une carte des domaines, un diagramme par domaine et le détail de chaque table au clic."
+          "description": "Un outil qui rend lisible un schéma de base de données\u00a0: une carte des domaines, un diagramme par domaine et le détail de chaque table au clic."
         },
         "en": {
           "title": "Schema-Atlas — Asili Design",
@@ -466,7 +466,7 @@
       "locales": {
         "fr": {
           "title": "Outillage-Claude — Asili Design",
-          "description": "Ma méthode de travail avec l'IA, publiée en code ouvert : chaque changement est prouvé par un test, attaqué par un relecteur, puis contrôlé avant d'être livré."
+          "description": "Ma méthode de travail avec l'IA, publiée en code ouvert\u00a0: chaque changement est prouvé par un test, attaqué par un relecteur, puis contrôlé avant d'être livré."
         },
         "en": {
           "title": "Outillage-Claude — Asili Design",
@@ -484,7 +484,7 @@
       "locales": {
         "fr": {
           "title": "Fourmizzz-Suite — Asili Design",
-          "description": "Des outils de décision pour une alliance d'un jeu de stratégie en ligne : chasses, attaques et coordination, calculés sur de vrais rapports de jeu."
+          "description": "Des outils de décision pour une alliance d'un jeu de stratégie en ligne\u00a0: chasses, attaques et coordination, calculés sur de vrais rapports de jeu."
         },
         "en": {
           "title": "Fourmizzz-Suite — Asili Design",
@@ -502,7 +502,7 @@
       "locales": {
         "fr": {
           "title": "Créer mon site — Sites web à Bordeaux",
-          "description": "Création de sites web à Bordeaux pour artisans, commerces et indépendants : rédaction avec vous, référencement Google et IA, mise en ligne et prise en main.",
+          "description": "Création de sites web à Bordeaux pour artisans, commerces et indépendants\u00a0: rédaction avec vous, référencement Google et IA, mise en ligne et prise en main.",
           "ogTitle": "Créer mon site avec Asili Design",
           "ogDescription": "Un site qui dit ce que vous faites, qu’on trouve sur Google et dans les réponses des IA, et qui fait appeler.",
           "jsonLd": {

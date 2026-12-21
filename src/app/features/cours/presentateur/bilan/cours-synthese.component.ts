@@ -68,7 +68,7 @@ function enoncesDeLaSeance(deroule: DerouleCours): EnoncesDeLaSeance {
       <h2 i18n="synthese.titre|@@syntheseTitre">Synthèse de la séance</h2>
       @if (vide()) {
         <p data-testid="synthese-vide" role="status" i18n="synthese.vide|@@syntheseVide">
-          Aucun participant n'a rejoint cette séance : il n'y a rien à analyser.
+          Aucun participant n'a rejoint cette séance&nbsp;: il n'y a rien à analyser.
         </p>
       } @else {
         <app-defileur-de-tableau>
@@ -107,7 +107,8 @@ function enoncesDeLaSeance(deroule: DerouleCours): EnoncesDeLaSeance {
           <app-defileur-de-tableau>
             <table data-testid="synthese-questions">
               <caption i18n="synthese.questionsLegende|@@syntheseQuestionsLegende">
-                Bonnes réponses, total et « je ne sais pas » pour chaque question de la séance
+                Bonnes réponses, total et «&nbsp;je ne sais pas&nbsp;» pour chaque question de la
+                séance
               </caption>
               <thead>
                 <tr>

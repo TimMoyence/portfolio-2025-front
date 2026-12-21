@@ -526,7 +526,7 @@ describe('FpWorked', () => {
       hote.etatsDesEnvois = { [DERNIERE]: 'phase_fermee' };
 
       expect(noeudsOmbre(hote, 'retour')[0]?.textContent?.trim()).toBe(
-        'Correction révélée : le formateur lit la réponse envoyée.',
+        'Correction révélée\u00a0: le formateur lit la réponse envoyée.',
       );
       expect(modifier()).toBeNull();
     });

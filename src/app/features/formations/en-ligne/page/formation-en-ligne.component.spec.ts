@@ -37,7 +37,7 @@ describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
       expect(cas?.date).toMatch(JOUR);
       const page = formationMontee(slug);
       expect(texteDe(page.querySelector('.cas__piece'))).toContain(
-        (cas?.piece.texte ?? 'pièce absente').replace(/\s+/g, ' '),
+        (cas?.piece.texte ?? 'pièce absente').replace(/[ \t\n\r\f]+/g, ' '),
       );
       expect(page.querySelector('.cas time')?.getAttribute('datetime')).toBe(
         cas?.date ?? 'absente',

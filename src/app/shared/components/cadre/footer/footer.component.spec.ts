@@ -61,7 +61,7 @@ describe('FooterComponent', () => {
       logo
         ?.querySelector('img.asili-logo_img')
         ?.getAttribute('srcset')
-        ?.replace(/\s+/g, ' ')
+        ?.replace(/[ \t\n\r\f]+/g, ' ')
         .trim(),
     ).toBe(
       '/assets/images/logo/64.webp 64w, /assets/images/logo/128.webp 128w, /assets/images/logo/192.webp 192w',

@@ -13,8 +13,8 @@ import { AuthStateService } from '../../../../core/services/auth-state.service';
         class="mx-auto my-8 flex max-w-xl flex-col items-center gap-4 rounded-lg border border-scheme-border bg-scheme-surface p-6 text-center text-scheme-text"
       >
         <p i18n="sessionRetry.message|@@sessionRetryMessage">
-          La vérification de votre session n'a pas abouti. Votre connexion est conservée : vérifiez
-          le réseau, puis réessayez.
+          La vérification de votre session n'a pas abouti. Votre connexion est conservée&nbsp;:
+          vérifiez le réseau, puis réessayez.
         </p>
         <button
           type="button"

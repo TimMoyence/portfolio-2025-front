@@ -72,7 +72,11 @@ function reperes(hote: FpTableBuild, nom: string): Element[] {
 }
 
 function texteDe(hote: FpTableBuild, nom: string): string {
-  return repere(hote, nom)?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+  return (
+    repere(hote, nom)
+      ?.textContent?.trim()
+      .replace(/[ \t\n\r\f]+/g, ' ') ?? ''
+  );
 }
 
 function cellule(hote: FpTableBuild, rang: number, cle: string): HTMLInputElement {
@@ -276,7 +280,7 @@ describe('FpTableBuild', () => {
     const demandes = demandesDEvaluation(hote);
     saisir(hote, 0, 'prix', '21,6');
     valider(hote, 0, 'prix');
-    hote.erreur = 'Calcul non reçu : vérifiez la connexion et validez de nouveau la cellule';
+    hote.erreur = 'Calcul non reçu\u00a0: vérifiez la connexion et validez de nouveau la cellule';
     hote.erreur = null;
     valider(hote, 0, 'prix');
 
@@ -289,7 +293,7 @@ describe('FpTableBuild', () => {
     saisir(hote, 0, 'prix', '21,6');
     valider(hote, 0, 'prix');
     cliquer(hote, 'valider');
-    expect(texteDe(hote, 'retour')).toBe('Aperçu : les réponses s’envoient pendant la séance');
+    expect(texteDe(hote, 'retour')).toBe('Aperçu\u00a0: les réponses s’envoient pendant la séance');
     hote.removeAttribute('data-apercu');
     hote.setAttribute('data-cours-role', 'presentateur');
     hote.brouillon = { '0:prix': '21,6' };
@@ -462,7 +466,7 @@ describe('FpTableBuild', () => {
     expect(fausse?.getAttribute('data-etat')).toBe('a-revoir');
     expect(fausse?.getAttribute('title')).toBe('Taux appliqué au prix initial');
     expect(cellule(hote, 0, 'prix').closest('td')?.getAttribute('data-etat')).toBe('confirme');
-    expect(texteDe(hote, 'decompte')).toBe('Lignes justes : 1/2');
+    expect(texteDe(hote, 'decompte')).toBe('Lignes justes\u00a0: 1/2');
   });
 
   it('RET-31 · laisse reprendre les seules cases fausses apres verdict puis les renvoie une fois', () => {

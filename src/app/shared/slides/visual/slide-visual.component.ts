@@ -105,7 +105,7 @@ function comptesDuTri(
       }
     } @else {
       <p role="alert" i18n="@@slideVisualEcranInconnu">
-        Cet écran ne peut pas être affiché : son contenu n’est pas reconnu.
+        Cet écran ne peut pas être affiché&nbsp;: son contenu n’est pas reconnu.
       </p>
     }
   `,

@@ -1,4 +1,5 @@
-export const COLLEE_EN_FRANCAIS = /\u0020[:;?!]|«(?![\u00a0\u202f])|(?<![\u00a0\u202f])»/gu;
+export const COLLEE_EN_FRANCAIS =
+  /\u0020[:;?!]|(?<=\d)\u0020%|«(?![\u00a0\u202f])|(?<![\u00a0\u202f])»/gu;
 export const ESPACEE_EN_ANGLAIS = /\s[:;?!]/gu;
 
 export const fautes = (texte: string, motif: RegExp): string[] =>

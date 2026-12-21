@@ -71,7 +71,7 @@ describe('ForgotPasswordComponent', () => {
     component.submit(formulaireSoumis());
 
     expect(component.errorMessage).toBe(
-      'Cette adresse e-mail n’a pas été acceptée : vérifiez-la et réessayez.',
+      'Cette adresse e-mail n’a pas été acceptée\u00a0: vérifiez-la et réessayez.',
     );
     expect(component.isLoading).toBeFalse();
   });

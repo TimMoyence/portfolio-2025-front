@@ -60,7 +60,7 @@ export class VerifyEmailComponent implements OnInit {
 
     if (!token) {
       this.isLoading = false;
-      this.errorMessage = $localize`:verify-email.error.noToken@@verifyEmailErrorNoToken:Le lien de vérification est incomplet : ouvrez-le depuis l’e-mail reçu.`;
+      this.errorMessage = $localize`:verify-email.error.noToken@@verifyEmailErrorNoToken:Le lien de vérification est incomplet\u00a0: ouvrez-le depuis l’e-mail reçu.`;
       this.cdr.markForCheck();
       return;
     }
@@ -68,7 +68,7 @@ export class VerifyEmailComponent implements OnInit {
     handleFormSubmit(this.authService.verifyEmail(token), this.cdr, {
       onSuccess: () => {
         this.isLoading = false;
-        this.successMessage = $localize`:@@verifyEmailSucces:Votre adresse e-mail est vérifiée : votre compte est activé.`;
+        this.successMessage = $localize`:@@verifyEmailSucces:Votre adresse e-mail est vérifiée\u00a0: votre compte est activé.`;
         const relecture = this.authState
           .relireLeCompte()
           .pipe(tap(() => this.compteRelu.set(true)));
@@ -81,9 +81,9 @@ export class VerifyEmailComponent implements OnInit {
         this.errorMessage = message;
       },
       refus: {
-        404: $localize`:verify-email.error.generic@@verifyEmailErrorGeneric:La vérification a échoué : le lien est invalide ou a expiré.`,
+        404: $localize`:verify-email.error.generic@@verifyEmailErrorGeneric:La vérification a échoué\u00a0: le lien est invalide ou a expiré.`,
       },
-      fallbackError: $localize`:@@verifyEmailErreurIndisponible:La vérification n’a pas pu aboutir pour le moment : réessayez dans un instant.`,
+      fallbackError: $localize`:@@verifyEmailErreurIndisponible:La vérification n’a pas pu aboutir pour le moment\u00a0: réessayez dans un instant.`,
     });
   }
 }

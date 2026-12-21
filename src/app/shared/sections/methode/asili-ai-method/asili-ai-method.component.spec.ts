@@ -17,7 +17,7 @@ const STEPS: readonly AsiliAiMethodStep[] = [
   {
     num: '02',
     title: 'Revue croisee',
-    desc: 'Les agents se relisent ; rien ne passe sans controle.',
+    desc: 'Les agents se relisent\u00a0; rien ne passe sans controle.',
   },
   {
     num: '03',

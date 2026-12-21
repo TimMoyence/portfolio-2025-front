@@ -831,14 +831,14 @@
 
     <unit id="auditHeroTitle">
       <segment>
-        <source>Diagnostic gratuit : ce qui freine votre site, et quoi corriger d’abord</source>
+        <source>Diagnostic gratuit : ce qui freine votre site, et quoi corriger d’abord</source>
         <target>Free diagnosis: what holds your website back, and what to fix first</target>
       </segment>
     </unit>
 
     <unit id="auditHeroDescription">
       <segment>
-        <source>Vous laissez l’adresse de votre site. Une première analyse automatique passe vos pages en revue : visibilité sur Google et dans les IA, vitesse, clarté, appels à l’action. Sous 24 h, je relis tout moi-même et je vous envoie une note claire, un rapport détaillé et les corrections à faire en premier.</source>
+        <source>Vous laissez l’adresse de votre site. Une première analyse automatique passe vos pages en revue : visibilité sur Google et dans les IA, vitesse, clarté, appels à l’action. Sous 24 h, je relis tout moi-même et je vous envoie une note claire, un rapport détaillé et les corrections à faire en premier.</source>
         <target>You leave your website address. A first automatic analysis reviews your pages: visibility on Google and in AI answers, speed, clarity, calls to action. Within 24 h, I review everything myself and send you a clear score, a detailed report and the fixes to make first.</target>
       </segment>
     </unit>
@@ -917,7 +917,7 @@
 
     <unit id="auditFaqQ1">
       <segment>
-        <source>Comment se déroule le diagnostic gratuit en 24 heures ?</source>
+        <source>Comment se déroule le diagnostic gratuit en 24 heures ?</source>
         <target>How does the free 24-hour diagnosis work?</target>
       </segment>
     </unit>
@@ -931,35 +931,35 @@
 
     <unit id="auditFaqQ2">
       <segment>
-        <source>Que contient le diagnostic ?</source>
+        <source>Que contient le diagnostic ?</source>
         <target>What does the diagnosis cover?</target>
       </segment>
     </unit>
 
     <unit id="auditFaqA2">
       <segment>
-        <source>Le diagnostic passe en revue sept points : clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.</source>
+        <source>Le diagnostic passe en revue sept points : clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.</source>
         <target>The diagnosis reviews seven points: clarity and calls, speed, being found on Google, trust, how solid the site is, visibility in AI and material to quote. You get a score point by point, quick fixes first, then priorities.</target>
       </segment>
     </unit>
 
     <unit id="auditFaqQ3">
       <segment>
-        <source>Le diagnostic est-il vraiment gratuit ?</source>
+        <source>Le diagnostic est-il vraiment gratuit ?</source>
         <target>Is the diagnosis really free?</target>
       </segment>
     </unit>
 
     <unit id="auditFaqA3">
       <segment>
-        <source>Oui, totalement. Aucun engagement, aucune carte bancaire. Je limite à 5 diagnostics par semaine pour relire chacun moi-même sous 24 h. Le but : vous être utile tout de suite, et ouvrir un échange si vous le souhaitez.</source>
+        <source>Oui, totalement. Aucun engagement, aucune carte bancaire. Je limite à 5 diagnostics par semaine pour relire chacun moi-même sous 24 h. Le but : vous être utile tout de suite, et ouvrir un échange si vous le souhaitez.</source>
         <target>Yes, completely. No commitment, no credit card. I limit it to 5 diagnoses a week so I can review each one myself within 24 h. The goal: to be useful right away, and to start a conversation if you wish.</target>
       </segment>
     </unit>
 
     <unit id="auditFaqQ4">
       <segment>
-        <source>Qui réalise le diagnostic : une IA ou un humain ?</source>
+        <source>Qui réalise le diagnostic : une IA ou un humain ?</source>
         <target>Who runs the diagnosis: an AI or a human?</target>
       </segment>
     </unit>
@@ -973,7 +973,7 @@
 
     <unit id="auditFaqQ5">
       <segment>
-        <source>Pour quels sites le diagnostic est-il utile ?</source>
+        <source>Pour quels sites le diagnostic est-il utile ?</source>
         <target>Which websites is the diagnosis useful for?</target>
       </segment>
     </unit>
@@ -994,7 +994,7 @@
 
     <unit id="auditPillarConversionDesc">
       <segment>
-        <source>Ce que vous faites, dit en une phrase ; le bouton qui fait appeler ; un contact sans effort ; l’affichage sur téléphone.</source>
+        <source>Ce que vous faites, dit en une phrase ; le bouton qui fait appeler ; un contact sans effort ; l’affichage sur téléphone.</source>
         <target>What you do, said in one sentence; the button that gets people to call; effortless contact; how it looks on a phone.</target>
       </segment>
     </unit>
@@ -1078,7 +1078,7 @@
 
     <unit id="auditPillarCitationWorthinessDesc">
       <segment>
-        <source>Sources, preuves, questions fréquentes : ce que Google et les IA peuvent reprendre de vos pages.</source>
+        <source>Sources, preuves, questions fréquentes : ce que Google et les IA peuvent reprendre de vos pages.</source>
         <target>Sources, proof, frequently asked questions: what Google and AI can pick up from your pages.</target>
       </segment>
     </unit>
@@ -1194,7 +1194,7 @@
 
     <unit id="auditFormSuccess">
       <segment>
-        <source>Merci ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.</source>
+        <source>Merci ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.</source>
         <target>Thank you! The analysis has started; your reviewed diagnosis arrives within 24 h.</target>
       </segment>
     </unit>
@@ -1921,7 +1921,7 @@
     </unit>
     <unit id="authLoginForgotPassword">
       <segment>
-        <source>Mot de passe oublié ?</source>
+        <source>Mot de passe oublié ?</source>
         <target>Forgot password?</target>
       </segment>
     </unit>
@@ -2210,13 +2210,13 @@
     </unit>
     <unit id="verifyEmailErrorNoToken">
       <segment>
-        <source>Le lien de vérification est incomplet : ouvrez-le depuis l’e-mail reçu.</source>
+        <source>Le lien de vérification est incomplet : ouvrez-le depuis l’e-mail reçu.</source>
         <target>The verification link is incomplete: open it from the email you received.</target>
       </segment>
     </unit>
     <unit id="verifyEmailErrorGeneric">
       <segment>
-        <source>La vérification a échoué : le lien est invalide ou a expiré.</source>
+        <source>La vérification a échoué : le lien est invalide ou a expiré.</source>
         <target>Verification failed: the link is invalid or has expired.</target>
       </segment>
     </unit>
@@ -2246,7 +2246,7 @@
     </unit>
     <unit id="contactAccessMessage">
       <segment>
-        <source>Bonjour Tim, je souhaite un accès à <ph id="0" equiv="appLabel" disp="appLabel"/> . Pouvez-vous m&apos;expliquer les modalités ? Merci.</source>
+        <source>Bonjour Tim, je souhaite un accès à <ph id="0" equiv="appLabel" disp="appLabel"/> . Pouvez-vous m&apos;expliquer les modalités ? Merci.</source>
         <target>Hi Tim, I&apos;d like to get access to <ph id="0" equiv="appLabel" disp="appLabel"/> . Could you explain how it works? Thanks.</target>
       </segment>
     </unit>
@@ -2262,7 +2262,7 @@
         <target>Saved.</target>
       </segment>
     </unit>
-    <unit id="slideReflectionSaveFailed"><segment><source> Échec d’enregistrement : nouvelle tentative nécessaire. </source><target>Save failed: please try again.</target></segment></unit>
+    <unit id="slideReflectionSaveFailed"><segment><source> Échec d’enregistrement : nouvelle tentative nécessaire. </source><target>Save failed: please try again.</target></segment></unit>
 
     <unit id="offerFaqKicker">
       <notes>
@@ -2333,7 +2333,7 @@
     </unit>
     <unit id="presentationIntroP2">
       <segment>
-        <source> Aujourd&apos;hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L&apos;IA m&apos;aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
+        <source> Aujourd&apos;hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L&apos;IA m&apos;aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
         <target> Today I build websites and apps that real customers use every day, with the same standards: a test before every change, nothing goes live without review. AI helps me move faster, every day — never in place of judgement. </target>
       </segment>
     </unit>
@@ -2576,7 +2576,7 @@
     </unit>
     <unit id="presentationSkill3Desc">
       <segment>
-        <source>Avant la technique, la direction. Diagnostic, cadrage, priorisation : je vous aide à décider quoi construire — et surtout quoi ne pas construire.</source>
+        <source>Avant la technique, la direction. Diagnostic, cadrage, priorisation : je vous aide à décider quoi construire — et surtout quoi ne pas construire.</source>
         <target>Before technology, direction. Diagnosis, scoping, prioritisation: I help you decide what to build — and above all what not to build.</target>
       </segment>
     </unit>
@@ -2612,7 +2612,7 @@
     </unit>
     <unit id="presentationAiMethodLead">
       <segment>
-        <source>Je travaille avec plusieurs agents IA : un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.</source>
+        <source>Je travaille avec plusieurs agents IA : un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.</source>
         <target>I work with several AI agents: one agent per task, cross-review, a check that hunts for flaws before anything is approved. Every change starts with a failing test, and the code is designed to last — even on my personal projects.</target>
       </segment>
     </unit>
@@ -2678,7 +2678,7 @@
     </unit>
     <unit id="presentationAiMethodStep4Desc">
       <segment>
-        <source>Un test qui échoue d’abord ; une architecture qui tient ensuite.</source>
+        <source>Un test qui échoue d’abord ; une architecture qui tient ensuite.</source>
         <target>A failing test first; an architecture that holds up next.</target>
       </segment>
     </unit>
@@ -2777,7 +2777,7 @@
     </unit>
     <unit id="presentationMilestone2Desc">
       <segment>
-        <source>Un socle commun qui réunit plusieurs apps en production : le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.</source>
+        <source>Un socle commun qui réunit plusieurs apps en production : le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.</source>
         <target>A shared foundation bringing several apps into production: the free diagnosis, the training courses — with accounts, GDPR and free resources.</target>
       </segment>
     </unit>
@@ -2813,7 +2813,7 @@
     </unit>
     <unit id="presentationMilestone3Desc">
       <segment>
-        <source>Du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.</source>
+        <source>Du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.</source>
         <target>From management to development, with high standards from day one: a test before every change, automated releases. Also a trainer at Ipac and EPSI.</target>
       </segment>
     </unit>
@@ -6839,7 +6839,7 @@
     </unit>
     <unit id="slideScatterLegendePointMoyen">
       <segment>
-        <source>G : point moyen</source>
+        <source>G : point moyen</source>
         <target>G: mean point</target>
       </segment>
     </unit>
@@ -6857,7 +6857,7 @@
     </unit>
     <unit id="slideScatterSource">
       <segment>
-        <source>Source : <ph id="0" equiv="INTERPOLATION" disp="{{ source() }}"/></source>
+        <source>Source : <ph id="0" equiv="INTERPOLATION" disp="{{ source() }}"/></source>
         <target>Source: <ph id="0" equiv="INTERPOLATION" disp="{{ source() }}"/></target>
       </segment>
     </unit>
@@ -7641,7 +7641,7 @@
     </unit>
     <unit id="auditIdLabel">
       <segment>
-        <source> N° de diagnostic : <ph id="0" equiv="INTERPOLATION" disp="{{ auditId }}"/> </source>
+        <source> N° de diagnostic : <ph id="0" equiv="INTERPOLATION" disp="{{ auditId }}"/> </source>
         <target> Diagnosis no.: <ph id="0" equiv="INTERPOLATION" disp="{{ auditId }}"/> </target>
       </segment>
     </unit>
@@ -7674,19 +7674,19 @@
     </unit>
     <unit id="auditFormConfirmationEnvoyee">
       <segment>
-        <source>Vérifiez votre boîte e-mail : le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable <ph id="0" equiv="heures" disp="heures"/> heures.</source>
+        <source>Vérifiez votre boîte e-mail : le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable <ph id="0" equiv="heures" disp="heures"/> heures.</source>
         <target>Check your inbox: the diagnosis starts as soon as you open the confirmation link you received, valid for <ph id="0" equiv="heures" disp="heures"/> hours.</target>
       </segment>
     </unit>
     <unit id="auditFormConfirmee">
       <segment>
-        <source>Adresse confirmée ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.</source>
+        <source>Adresse confirmée ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.</source>
         <target>Address confirmed! The analysis has started; your reviewed diagnosis arrives within 24 h.</target>
       </segment>
     </unit>
     <unit id="auditFormLienDeConfirmationRefuse">
       <segment>
-        <source>Ce lien de confirmation est invalide ou a expiré : refaites la demande de diagnostic.</source>
+        <source>Ce lien de confirmation est invalide ou a expiré : refaites la demande de diagnostic.</source>
         <target>This confirmation link is invalid or has expired: please request the diagnosis again.</target>
       </segment>
     </unit>
@@ -7758,7 +7758,7 @@
     </unit>
     <unit id="coursRuntimeRappelRestant">
       <segment>
-        <source>Temps d’écriture libre : propositions de réponse dans</source>
+        <source>Temps d’écriture libre : propositions de réponse dans</source>
         <target>Free writing time: answer options in</target>
       </segment>
     </unit>
@@ -7800,19 +7800,19 @@
     </unit>
     <unit id="coursRuntimePulseAnonymat">
       <segment>
-        <source>Réponses anonymes : personne ne voit qui a répondu quoi</source>
+        <source>Réponses anonymes : personne ne voit qui a répondu quoi</source>
         <target>Anonymous answers: nobody sees who answered what</target>
       </segment>
     </unit>
     <unit id="coursRuntimePulseVotreEtat">
       <segment>
-        <source>Votre état actuel :</source>
+        <source>Votre état actuel :</source>
         <target>Your current state:</target>
       </segment>
     </unit>
     <unit id="coursRuntimePulseTotal">
       <segment>
-        <source>Réponses reçues :</source>
+        <source>Réponses reçues :</source>
         <target>Answers received:</target>
       </segment>
     </unit>
@@ -7854,7 +7854,7 @@
     </unit>
     <unit id="coursRuntimeProConsequence">
       <segment>
-        <source>Sur le terrain :</source>
+        <source>Sur le terrain :</source>
         <target>In the field:</target>
       </segment>
     </unit>
@@ -7884,31 +7884,31 @@
     </unit>
     <unit id="coursRuntimeRefusSeanceTerminee">
       <segment>
-        <source>La séance est terminée : le formateur lit la réponse envoyée.</source>
+        <source>La séance est terminée : le formateur lit la réponse envoyée.</source>
         <target>The session has ended: the trainer reads the answer you sent.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeRefusPhaseFermee">
       <segment>
-        <source>Correction révélée : le formateur lit la réponse envoyée.</source>
+        <source>Correction révélée : le formateur lit la réponse envoyée.</source>
         <target>Answer revealed: the trainer reads the answer you sent.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeRefusModification">
       <segment>
-        <source>Modification refusée : le formateur lit la réponse envoyée.</source>
+        <source>Modification refusée : le formateur lit la réponse envoyée.</source>
         <target>Change refused: the trainer reads the answer you sent.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeReflexionPhaseFermeeNonEnregistree">
       <segment>
-        <source>Correction révélée : cette réflexion n’a pas été enregistrée.</source>
+        <source>Correction révélée : cette réflexion n’a pas été enregistrée.</source>
         <target>Answer revealed: this reflection was not saved.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeProNonEnregistree">
       <segment>
-        <source>Vos réponses n’ont pas été enregistrées : prévenez votre formateur.</source>
+        <source>Vos réponses n’ont pas été enregistrées : prévenez votre formateur.</source>
         <target>Your answers were not saved: let your trainer know.</target>
       </segment>
     </unit>
@@ -7980,13 +7980,13 @@
     </unit>
     <unit id="coursRuntimeWorkedConsigne">
       <segment>
-        <source>Répondez à la question de chaque étape, puis validez : la correction sera projetée après l’exercice.</source>
+        <source>Répondez à la question de chaque étape, puis validez : la correction sera projetée après l’exercice.</source>
         <target>Answer the question at each step, then submit: the answer key will be projected after the exercise.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeWorkedConsignePapier">
       <segment>
-        <source>Répondez à la question de chaque étape sur votre copie : la correction viendra après l’exercice.</source>
+        <source>Répondez à la question de chaque étape sur votre copie : la correction viendra après l’exercice.</source>
         <target>Answer the question at each step on your paper: the answer key will follow the exercise.</target>
       </segment>
     </unit>
@@ -8010,7 +8010,7 @@
     </unit>
     <unit id="coursRuntimeBonneReponse">
       <segment>
-        <source>Bonne réponse :</source>
+        <source>Bonne réponse :</source>
         <target>Correct answer:</target>
       </segment>
     </unit>
@@ -8070,13 +8070,13 @@
     </unit>
     <unit id="coursRuntimePlotEcart">
       <segment>
-        <source>Écart entre les deux courbes :</source>
+        <source>Écart entre les deux courbes :</source>
         <target>Gap between the two curves:</target>
       </segment>
     </unit>
     <unit id="coursRuntimePlotAucuneSerie">
       <segment>
-        <source>Aucune courbe à tracer : la définition ne porte aucune série</source>
+        <source>Aucune courbe à tracer : la définition ne porte aucune série</source>
         <target>No curve to draw: the definition has no series</target>
       </segment>
     </unit>
@@ -8136,7 +8136,7 @@
     </unit>
     <unit id="coursRuntimeTableBuildConsigne">
       <segment>
-        <source>Remplissez les cellules à saisir ligne par ligne ; les autres colonnes se calculent seules.</source>
+        <source>Remplissez les cellules à saisir ligne par ligne ; les autres colonnes se calculent seules.</source>
         <target>Fill in the input cells row by row; the other columns are calculated automatically.</target>
       </segment>
     </unit>
@@ -8172,7 +8172,7 @@
     </unit>
     <unit id="coursRuntimeTableBuildSolde">
       <segment>
-        <source>Capital restant dû après la dernière échéance :</source>
+        <source>Capital restant dû après la dernière échéance :</source>
         <target>Outstanding principal after the last instalment:</target>
       </segment>
     </unit>
@@ -8184,7 +8184,7 @@
     </unit>
     <unit id="coursRuntimeTableBuildProgression">
       <segment>
-        <source>Cellules saisies :</source>
+        <source>Cellules saisies :</source>
         <target>Cells entered:</target>
       </segment>
     </unit>
@@ -8208,13 +8208,13 @@
     </unit>
     <unit id="coursRuntimeTableBuildVide">
       <segment>
-        <source>Aucune ligne à bâtir : le plan ne porte aucune échéance</source>
+        <source>Aucune ligne à bâtir : le plan ne porte aucune échéance</source>
         <target>No row to build: the plan has no instalment</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetConsigne">
       <segment>
-        <source>Écrivez vos formules : commencez par « = », citez les cellules par leur nom, séparez les arguments par un point-virgule</source>
+        <source>Écrivez vos formules : commencez par « = », citez les cellules par leur nom, séparez les arguments par un point-virgule</source>
         <target>Write your formulas: start with “=”, refer to cells by name, separate arguments with a semicolon</target>
       </segment>
     </unit>
@@ -8238,7 +8238,7 @@
     </unit>
     <unit id="coursRuntimeSheetRecopieImpossible">
       <segment>
-        <source>Aucune cellule sous celle-ci : la recopie n’a rien où aller</source>
+        <source>Aucune cellule sous celle-ci : la recopie n’a rien où aller</source>
         <target>No cell below this one: there is nowhere to fill down</target>
       </segment>
     </unit>
@@ -8250,25 +8250,25 @@
     </unit>
     <unit id="coursRuntimeSheetRecopieImpossibleDroite">
       <segment>
-        <source>Aucune cellule à droite de celle-ci : la recopie n’a rien où aller</source>
+        <source>Aucune cellule à droite de celle-ci : la recopie n’a rien où aller</source>
         <target>No cell to the right of this one: there is nowhere to fill</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleImposee">
       <segment>
-        <source>La cellule voisine est imposée : la recopie s’arrête ici</source>
+        <source>La cellule voisine est imposée : la recopie s’arrête ici</source>
         <target>The next cell is fixed: the fill stops here</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleJuste">
       <segment>
-        <source>La cellule voisine est déjà juste : la recopie s’arrête ici</source>
+        <source>La cellule voisine est déjà juste : la recopie s’arrête ici</source>
         <target>The next cell is already correct: the fill stops here</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleNonNotee">
       <segment>
-        <source>La cellule voisine n’est pas à reprendre : la recopie s’arrête ici</source>
+        <source>La cellule voisine n’est pas à reprendre : la recopie s’arrête ici</source>
         <target>The next cell is not open for correction: the fill stops here</target>
       </segment>
     </unit>
@@ -8286,7 +8286,7 @@
     </unit>
     <unit id="coursRuntimeSheetErreurs">
       <segment>
-        <source>Formules à revoir :</source>
+        <source>Formules à revoir :</source>
         <target>Formulas to review:</target>
       </segment>
     </unit>
@@ -8298,25 +8298,25 @@
     </unit>
     <unit id="coursRuntimeSheetProgression">
       <segment>
-        <source>Formules écrites :</source>
+        <source>Formules écrites :</source>
         <target>Formulas written:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetVide">
       <segment>
-        <source>Aucune cellule à remplir : le plan ne porte aucune ligne</source>
+        <source>Aucune cellule à remplir : le plan ne porte aucune ligne</source>
         <target>No cell to fill in: the plan has no row</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortConsigne">
       <segment>
-        <source>Glissez chaque carte dans sa catégorie. Au clavier : choisissez la carte, puis la catégorie, puis « Déplacer la carte ».</source>
+        <source>Glissez chaque carte dans sa catégorie. Au clavier : choisissez la carte, puis la catégorie, puis « Déplacer la carte ».</source>
         <target>Drag each card into its category. With the keyboard: choose the card, then the category, then “Move the card”.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortConsignePapier">
       <segment>
-        <source>Pour chaque carte, cochez la catégorie qui lui correspond ; justifiez sur votre copie les cas qui vous font hésiter.</source>
+        <source>Pour chaque carte, cochez la catégorie qui lui correspond ; justifiez sur votre copie les cas qui vous font hésiter.</source>
         <target>For each card, tick the matching category; justify on your answer sheet the cases you hesitate over.</target>
       </segment>
     </unit>
@@ -8340,13 +8340,13 @@
     </unit>
     <unit id="coursRuntimeCardsortSelection">
       <segment>
-        <source>Carte choisie :</source>
+        <source>Carte choisie :</source>
         <target>Selected card:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortRelachee">
       <segment>
-        <source>Carte relâchée : aucune carte n’est choisie</source>
+        <source>Carte relâchée : aucune carte n’est choisie</source>
         <target>Card released: no card is selected</target>
       </segment>
     </unit>
@@ -8364,7 +8364,7 @@
     </unit>
     <unit id="coursRuntimeCardsortHorsCible">
       <segment>
-        <source>Dépôt hors d’une catégorie : la carte est revenue à sa place</source>
+        <source>Dépôt hors d’une catégorie : la carte est revenue à sa place</source>
         <target>Dropped outside a category: the card went back to its place</target>
       </segment>
     </unit>
@@ -8376,13 +8376,13 @@
     </unit>
     <unit id="coursRuntimeCardsortProgression">
       <segment>
-        <source>Cartes placées :</source>
+        <source>Cartes placées :</source>
         <target>Cards placed:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortVide">
       <segment>
-        <source>Aucune carte à trier : le plan ne porte aucune carte</source>
+        <source>Aucune carte à trier : le plan ne porte aucune carte</source>
         <target>No card to sort: the plan has no card</target>
       </segment>
     </unit>
@@ -8394,7 +8394,7 @@
     </unit>
     <unit id="coursRuntimeEscapeConsigne">
       <segment>
-        <source>Résolvez une énigme pour ouvrir la suivante : chaque réponse juste livre un fragment du code</source>
+        <source>Résolvez une énigme pour ouvrir la suivante : chaque réponse juste livre un fragment du code</source>
         <target>Solve a puzzle to open the next one: each correct answer gives a piece of the code</target>
       </segment>
     </unit>
@@ -8406,13 +8406,13 @@
     </unit>
     <unit id="coursRuntimeEscapeProgression">
       <segment>
-        <source>Énigmes résolues :</source>
+        <source>Énigmes résolues :</source>
         <target>Puzzles solved:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeMinuteur">
       <segment>
-        <source>Temps passé sur cette énigme :</source>
+        <source>Temps passé sur cette énigme :</source>
         <target>Time spent on this puzzle:</target>
       </segment>
     </unit>
@@ -8424,7 +8424,7 @@
     </unit>
     <unit id="coursRuntimeEscapeEchu">
       <segment>
-        <source>Le temps annoncé est écoulé : rien ne se ferme, prenez le temps qu’il faut</source>
+        <source>Le temps annoncé est écoulé : rien ne se ferme, prenez le temps qu’il faut</source>
         <target>The planned time is up: nothing closes, take the time you need</target>
       </segment>
     </unit>
@@ -8454,13 +8454,13 @@
     </unit>
     <unit id="coursRuntimeEscapeVerrouillee">
       <segment>
-        <source>Verrouillée : l’énigme précédente l’ouvrira</source>
+        <source>Verrouillée : l’énigme précédente l’ouvrira</source>
         <target>Locked: the previous puzzle will open it</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeFragment">
       <segment>
-        <source>Fragment du code obtenu :</source>
+        <source>Fragment du code obtenu :</source>
         <target>Code piece obtained:</target>
       </segment>
     </unit>
@@ -8484,7 +8484,7 @@
     </unit>
     <unit id="coursRuntimeEscapeAChercher">
       <segment>
-        <source>Ce n’est pas encore cela : relisez l’énoncé et proposez autre chose</source>
+        <source>Ce n’est pas encore cela : relisez l’énoncé et proposez autre chose</source>
         <target>Not yet: reread the statement and try something else</target>
       </segment>
     </unit>
@@ -8514,31 +8514,31 @@
     </unit>
     <unit id="coursRuntimeEscapeIndiceDonne">
       <segment>
-        <source>Indice :</source>
+        <source>Indice :</source>
         <target>Hint:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeDebloquee">
       <segment>
-        <source>Énigme suivante déverrouillée :</source>
+        <source>Énigme suivante déverrouillée :</source>
         <target>Next puzzle unlocked:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeTermine">
       <segment>
-        <source>Toutes les énigmes sont résolues, le code est reconstitué :</source>
+        <source>Toutes les énigmes sont résolues, le code est reconstitué :</source>
         <target>All puzzles are solved, the code is complete:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeIncomplet">
       <segment>
-        <source>Parcours terminé sans tous les fragments, le code reste incomplet :</source>
+        <source>Parcours terminé sans tous les fragments, le code reste incomplet :</source>
         <target>Trail finished without every code piece, the code stays incomplete:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeCode">
       <segment>
-        <source>Code final :</source>
+        <source>Code final :</source>
         <target>Final code:</target>
       </segment>
     </unit>
@@ -8574,19 +8574,19 @@
     </unit>
     <unit id="coursRuntimeSpacedErreur">
       <segment>
-        <source>Les questions à revoir ne sont pas arrivées : réessayez dans un instant, rien n’est perdu</source>
+        <source>Les questions à revoir ne sont pas arrivées : réessayez dans un instant, rien n’est perdu</source>
         <target>The review questions did not arrive: try again in a moment, nothing is lost</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSpacedTermine">
       <segment>
-        <source>Révision terminée : vos réponses sont parties</source>
+        <source>Révision terminée : vos réponses sont parties</source>
         <target>Review finished: your answers have been sent</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSpacedDiagnostics">
       <segment>
-        <source>Confusions visées :</source>
+        <source>Confusions visées :</source>
         <target>Targeted misconceptions:</target>
       </segment>
     </unit>
@@ -8604,31 +8604,31 @@
     </unit>
     <unit id="coursRuntimeVerdictScore">
       <segment>
-        <source>Score :</source>
+        <source>Score :</source>
         <target>Score:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeVerdictNeSaitPas">
       <segment>
-        <source>Vous avez répondu « Je ne sais pas ».</source>
+        <source>Vous avez répondu « Je ne sais pas ».</source>
         <target>You answered “I don’t know”.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetVerdict">
       <segment>
-        <source>Cellules justes :</source>
+        <source>Cellules justes :</source>
         <target>Correct cells:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortVerdict">
       <segment>
-        <source>Cartes bien placées :</source>
+        <source>Cartes bien placées :</source>
         <target>Cards correctly placed:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeTableBuildVerdict">
       <segment>
-        <source>Lignes justes :</source>
+        <source>Lignes justes :</source>
         <target>Correct rows:</target>
       </segment>
     </unit>
@@ -8640,31 +8640,31 @@
     </unit>
     <unit id="coursRuntimeCardsortChrono">
       <segment>
-        <source>Temps restant :</source>
+        <source>Temps restant :</source>
         <target>Time left:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortChronoEchu">
       <segment>
-        <source>Le temps est écoulé : vous pouvez encore envoyer</source>
+        <source>Le temps est écoulé : vous pouvez encore envoyer</source>
         <target>Time is up: you can still submit</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeTentativesRestantes">
       <segment>
-        <source>Tentatives restantes :</source>
+        <source>Tentatives restantes :</source>
         <target>Attempts left:</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeTentativesEpuisees">
       <segment>
-        <source>Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment</source>
+        <source>Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment</source>
         <target>No attempts left: the next puzzle opens, without a code piece</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeTentativesEpuiseesDerniere">
       <segment>
-        <source>Tentatives épuisées : cette dernière énigme ne livre pas son fragment</source>
+        <source>Tentatives épuisées : cette dernière énigme ne livre pas son fragment</source>
         <target>No attempts left: this last puzzle does not give its code piece</target>
       </segment>
     </unit>
@@ -8676,13 +8676,13 @@
     </unit>
     <unit id="coursRuntimeReponsesCloses">
       <segment>
-        <source>Correction révélée : les réponses sont closes</source>
+        <source>Correction révélée : les réponses sont closes</source>
         <target>Answers revealed: submissions are closed</target>
       </segment>
     </unit>
     <unit id="coursRuntimeDejaRepondu">
       <segment>
-        <source>Réponse déjà enregistrée : voici votre verdict</source>
+        <source>Réponse déjà enregistrée : voici votre verdict</source>
         <target>Answer already recorded: here is your result</target>
       </segment>
     </unit>
@@ -8694,7 +8694,7 @@
     </unit>
     <unit id="coursRuntimeApercu">
       <segment>
-        <source>Aperçu : les réponses s’envoient pendant la séance</source>
+        <source>Aperçu : les réponses s’envoient pendant la séance</source>
         <target>Preview: answers are sent during the session</target>
       </segment>
     </unit>
@@ -8736,7 +8736,7 @@
     </unit>
     <unit id="coursRuntimeProductionVide">
       <segment>
-        <source>Saisissez au moins une valeur ou choisissez « Je ne sais pas »</source>
+        <source>Saisissez au moins une valeur ou choisissez « Je ne sais pas »</source>
         <target>Enter at least one value or choose “I don’t know”</target>
       </segment>
     </unit>
@@ -8760,19 +8760,19 @@
     </unit>
     <unit id="coursRuntimeTentativesReseau">
       <segment>
-        <source>Tentative non envoyée : vérifiez la connexion et proposez-la de nouveau</source>
+        <source>Tentative non envoyée : vérifiez la connexion et proposez-la de nouveau</source>
         <target>Attempt not sent: check the connection and submit it again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEvaluationReseau">
       <segment>
-        <source>Calcul non reçu : vérifiez la connexion et réglez de nouveau la machine</source>
+        <source>Calcul non reçu : vérifiez la connexion et réglez de nouveau la machine</source>
         <target>Calculation not received: check the connection and set the machine again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeFeuilleReseau">
       <segment>
-        <source>Calcul non reçu : vérifiez la connexion et validez de nouveau la cellule</source>
+        <source>Calcul non reçu : vérifiez la connexion et validez de nouveau la cellule</source>
         <target>Calculation not received: check the connection and confirm the cell again</target>
       </segment>
     </unit>
@@ -8856,13 +8856,13 @@
     </unit>
     <unit id="panneauActivitePhaseCourante">
       <segment>
-        <source>Phase en cours :</source>
+        <source>Phase en cours :</source>
         <target>Current phase:</target>
       </segment>
     </unit>
     <unit id="panneauActivitePasserA">
       <segment>
-        <source>Passer à :</source>
+        <source>Passer à :</source>
         <target>Move to:</target>
       </segment>
     </unit>
@@ -8904,7 +8904,7 @@
     </unit>
     <unit id="panneauActiviteTableauColonneSuivante">
       <segment>
-        <source> Corriger : <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ colonne }}"/> </source>
+        <source> Corriger : <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ colonne }}"/> </source>
         <target> Correct: <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ colonne }}"/> </target>
       </segment>
     </unit>
@@ -9090,7 +9090,7 @@
     </unit>
     <unit id="panneauActivitePosteLibere">
       <segment>
-        <source> Poste de <ph id="0" equiv="INTERPOLATION" disp="{{ libere.prenom }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ libere.nom }}"/> libéré : il peut rejoindre depuis un autre appareil. </source>
+        <source> Poste de <ph id="0" equiv="INTERPOLATION" disp="{{ libere.prenom }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ libere.nom }}"/> libéré : il peut rejoindre depuis un autre appareil. </source>
         <target> Seat of <ph id="0" equiv="INTERPOLATION" disp="{{ libere.prenom }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ libere.nom }}"/> released: they can join from another device. </target>
       </segment>
     </unit>
@@ -9150,19 +9150,19 @@
     </unit>
     <unit id="presentateurMaitriseEchec">
       <segment>
-        <source> La carte de maîtrise n’a pas pu être lue : elle sera relue au prochain résultat. </source>
+        <source> La carte de maîtrise n’a pas pu être lue : elle sera relue au prochain résultat. </source>
         <target> The mastery map could not be loaded: it will be reloaded with the next result. </target>
       </segment>
     </unit>
     <unit id="presentateurNotationBareme">
       <segment>
-        <source>sur <ph id="0" equiv="questionsNotees" disp="bareme.questionsNotees"/> questions notées comptent (<ph id="1" equiv="typesNotes" disp="notes"/>) ; une production vide est refusée.</source>
+        <source>sur <ph id="0" equiv="questionsNotees" disp="bareme.questionsNotees"/> questions notées comptent (<ph id="1" equiv="typesNotes" disp="notes"/>) ; une production vide est refusée.</source>
         <target>over <ph id="0" equiv="questionsNotees" disp="bareme.questionsNotees"/> graded questions count (<ph id="1" equiv="typesNotes" disp="notes"/>); an empty production is refused.</target>
       </segment>
     </unit>
     <unit id="presentateurNotationExclus">
       <segment>
-        <source>Ne comptent pas : <ph id="0" equiv="typesExclus" disp="exclus"/>.</source>
+        <source>Ne comptent pas : <ph id="0" equiv="typesExclus" disp="exclus"/>.</source>
         <target>Not counted: <ph id="0" equiv="typesExclus" disp="exclus"/>.</target>
       </segment>
     </unit>
@@ -9240,7 +9240,7 @@
     </unit>
     <unit id="livretAnnonceFiches">
       <segment>
-        <source> <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ feuillesEtudiant().length }}"/> fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse ; les plus longues en occupent plusieurs </source>
+        <source> <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ feuillesEtudiant().length }}"/> fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse ; les plus longues en occupent plusieurs </source>
         <target> <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ feuillesEtudiant().length }}"/> worksheets · each starts on a new page, except a question opening a topic when its page holds no worked example and it repeats none of that page’s answers; the longer ones span several </target>
       </segment>
     </unit>
@@ -9294,49 +9294,49 @@
     </unit>
     <unit id="authForgotErreurAdresse">
       <segment>
-        <source>Cette adresse e-mail n’a pas été acceptée : vérifiez-la et réessayez.</source>
+        <source>Cette adresse e-mail n’a pas été acceptée : vérifiez-la et réessayez.</source>
         <target>This email address was not accepted: check it and try again.</target>
       </segment>
     </unit>
     <unit id="authResetSucces">
       <segment>
-        <source>Mot de passe réinitialisé : vous pouvez maintenant vous connecter.</source>
+        <source>Mot de passe réinitialisé : vous pouvez maintenant vous connecter.</source>
         <target>Password reset: you can now sign in.</target>
       </segment>
     </unit>
     <unit id="authResetErreurLienExpire">
       <segment>
-        <source>Ce lien de réinitialisation est invalide ou a expiré : demandez-en un nouveau.</source>
+        <source>Ce lien de réinitialisation est invalide ou a expiré : demandez-en un nouveau.</source>
         <target>This reset link is invalid or has expired: request a new one.</target>
       </segment>
     </unit>
     <unit id="verifyEmailSucces">
       <segment>
-        <source>Votre adresse e-mail est vérifiée : votre compte est activé.</source>
+        <source>Votre adresse e-mail est vérifiée : votre compte est activé.</source>
         <target>Your email address is verified: your account is active.</target>
       </segment>
     </unit>
     <unit id="verifyEmailErreurIndisponible">
       <segment>
-        <source>La vérification n’a pas pu aboutir pour le moment : réessayez dans un instant.</source>
+        <source>La vérification n’a pas pu aboutir pour le moment : réessayez dans un instant.</source>
         <target>Verification could not be completed right now: try again in a moment.</target>
       </segment>
     </unit>
     <unit id="contactFormErreurRefus">
       <segment>
-        <source>Votre message n’a pas été accepté : vérifiez les champs et réessayez.</source>
+        <source>Votre message n’a pas été accepté : vérifiez les champs et réessayez.</source>
         <target>Your message was not accepted: check the fields and try again.</target>
       </segment>
     </unit>
     <unit id="auditFormErreurRefus">
       <segment>
-        <source>La demande n’a pas été acceptée : vérifiez l’adresse du site et votre moyen de contact.</source>
+        <source>La demande n’a pas été acceptée : vérifiez l’adresse du site et votre moyen de contact.</source>
         <target>The request was not accepted: check the site address and your contact details.</target>
       </segment>
     </unit>
     <unit id="profilePasswordErreurDejaDefini">
       <segment>
-        <source>Un mot de passe est déjà défini pour ce compte : utilisez « Changer le mot de passe ».</source>
+        <source>Un mot de passe est déjà défini pour ce compte : utilisez « Changer le mot de passe ».</source>
         <target>A password is already set for this account: use “Change password”.</target>
       </segment>
     </unit>
@@ -9348,19 +9348,19 @@
     </unit>
     <unit id="formulaireRefusInformations">
       <segment>
-        <source>Certaines informations ont été refusées : vérifiez les champs et réessayez.</source>
+        <source>Certaines informations ont été refusées : vérifiez les champs et réessayez.</source>
         <target>Some information was rejected: check the fields and try again.</target>
       </segment>
     </unit>
     <unit id="formulaireRefusMotDePasseNeuf">
       <segment>
-        <source>Le nouveau mot de passe n’a pas été accepté : il doit respecter la règle indiquée.</source>
+        <source>Le nouveau mot de passe n’a pas été accepté : il doit respecter la règle indiquée.</source>
         <target>The new password was not accepted: it must follow the stated rule.</target>
       </segment>
     </unit>
     <unit id="formulaireRefusAdresseNonVerifiee">
       <segment>
-        <source>Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.</source>
+        <source>Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.</source>
         <target>Your email address is not verified yet: open the link you received by email to activate your account.</target>
       </segment>
     </unit>
@@ -9475,13 +9475,13 @@
     </unit>
     <unit id="formulaireRefusTropDeTentatives">
       <segment>
-        <source>Trop de tentatives en peu de temps : réessayez plus tard.</source>
+        <source>Trop de tentatives en peu de temps : réessayez plus tard.</source>
         <target>Too many attempts in a short time: try again later.</target>
       </segment>
     </unit>
     <unit id="formulaireRefusTropDeTentativesDelai">
       <segment>
-        <source>Trop de tentatives en peu de temps : réessayez dans <ph id="0" equiv="minutes" disp="minutes"/> min.</source>
+        <source>Trop de tentatives en peu de temps : réessayez dans <ph id="0" equiv="minutes" disp="minutes"/> min.</source>
         <target>Too many attempts in a short time: try again in <ph id="0" equiv="minutes" disp="minutes"/> min.</target>
       </segment>
     </unit>
@@ -9721,13 +9721,13 @@
     </unit>
     <unit id="newsletterLienIncomplet">
       <segment>
-        <source> Ce lien est incomplet : ouvrez-le depuis l’email reçu. </source>
+        <source> Ce lien est incomplet : ouvrez-le depuis l’email reçu. </source>
         <target> This link is incomplete: open it from the email you received. </target>
       </segment>
     </unit>
     <unit id="newsletterLienIndisponible">
       <segment>
-        <source>Le lien n’a pas pu être pris en compte pour le moment : réessayez dans un instant.</source>
+        <source>Le lien n’a pas pu être pris en compte pour le moment : réessayez dans un instant.</source>
         <target> The link could not be processed right now: try again in a moment. </target>
       </segment>
     </unit>
@@ -9999,7 +9999,7 @@
     </unit>
     <unit id="realisationMariaResultatRecit">
       <segment>
-        <source>Le site est en ligne : chaque visiteur voit d&apos;un coup d&apos;œil le métier qui le concerne et la prochaine étape.</source>
+        <source>Le site est en ligne : chaque visiteur voit d&apos;un coup d&apos;œil le métier qui le concerne et la prochaine étape.</source>
         <target>The website is live: every visitor sees at a glance the profession that concerns them and the next step.</target>
       </segment>
     </unit>
@@ -10035,7 +10035,7 @@
     </unit>
     <unit id="realisationAsiliResultatRecit">
       <segment>
-        <source>Le site est en ligne et sert de démonstration : ce que je promets, il le fait.</source>
+        <source>Le site est en ligne et sert de démonstration : ce que je promets, il le fait.</source>
         <target>The website is live and serves as a demonstration: what I promise, it does.</target>
       </segment>
     </unit>
@@ -10059,13 +10059,13 @@
     </unit>
     <unit id="realisationChaisDefi">
       <segment>
-        <source>Les informations de production étaient dispersées entre carnets et tableurs : retracer un lot demandait des heures.</source>
+        <source>Les informations de production étaient dispersées entre carnets et tableurs : retracer un lot demandait des heures.</source>
         <target>Production information was scattered across notebooks and spreadsheets: tracing a batch took hours.</target>
       </segment>
     </unit>
     <unit id="realisationChaisConstruit">
       <segment>
-        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d&apos;eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
+        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d&apos;eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
         <target>A web tool and its mobile app: you draw your cellars and containers, build blends from the volumes available, and every movement of spirit is traced batch by batch, tasting notes included.</target>
       </segment>
     </unit>
@@ -10131,7 +10131,7 @@
     </unit>
     <unit id="realisationZenfirstDefi">
       <segment>
-        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d&apos;en garder la cohérence.</source>
+        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d&apos;en garder la cohérence.</source>
         <target>A profitability analysis mixes costs, financing and assumptions: a spreadsheet could no longer keep it consistent.</target>
       </segment>
     </unit>
@@ -10215,7 +10215,7 @@
     </unit>
     <unit id="realisationFicheAppel">
       <segment>
-        <source>Un projet comparable ? Parlons de votre site</source>
+        <source>Un projet comparable ? Parlons de votre site</source>
         <target>A similar project? Let’s talk about your website</target>
       </segment>
     </unit>
@@ -10239,7 +10239,7 @@
     </unit>
     <unit id="homeHeroAccroche">
       <segment>
-        <source>Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
+        <source>Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
         <target>I build websites for craftspeople, shops and independents: clear to read, easy to find, on Google and in AI answers, ahead of your competitors. You talk about your trade, I take care of the rest.</target>
       </segment>
     </unit>
@@ -10305,7 +10305,7 @@
     </unit>
     <unit id="homePlanTitre">
       <segment>
-        <source> Socle &amp; Élan : votre site en ligne, puis plus fort. </source>
+        <source> Socle &amp; Élan : votre site en ligne, puis plus fort. </source>
         <target>Socle &amp; Élan: your website live, then stronger.</target>
       </segment>
     </unit>
@@ -10371,7 +10371,7 @@
     </unit>
     <unit id="faqDuSitePrixQuestion">
       <segment>
-        <source>Combien coûte un site ?</source>
+        <source>Combien coûte un site ?</source>
         <target>How much does a website cost?</target>
       </segment>
     </unit>
@@ -10383,25 +10383,25 @@
     </unit>
     <unit id="faqDuSiteDelaiQuestion">
       <segment>
-        <source>En combien de temps mon site est-il en ligne ?</source>
+        <source>En combien de temps mon site est-il en ligne ?</source>
         <target>How long until my website is live?</target>
       </segment>
     </unit>
     <unit id="faqDuSiteDelaiReponse">
       <segment>
-        <source>Votre site est <ph id="0" equiv="delai" disp="delai"/>, du premier échange à la mise en ligne. La date est fixée dès le départ : c’est le contenu qui s’ajuste, et j’écris les textes avec vous.</source>
+        <source>Votre site est <ph id="0" equiv="delai" disp="delai"/>, du premier échange à la mise en ligne. La date est fixée dès le départ : c’est le contenu qui s’ajuste, et j’écris les textes avec vous.</source>
         <target>Your website is <ph id="0" equiv="delai" disp="delai"/>, from our first conversation to launch. The date is set from the start: the content adjusts, and I write the texts with you.</target>
       </segment>
     </unit>
     <unit id="faqDuSiteApresQuestion">
       <segment>
-        <source>Et après la mise en ligne ?</source>
+        <source>Et après la mise en ligne ?</source>
         <target>And after launch?</target>
       </segment>
     </unit>
     <unit id="faqDuSiteApresReponse">
       <segment>
-        <source>Je reste à vos côtés : corrections, petites évolutions et suivi de votre visibilité sur Google et dans les réponses des IA. Une formation courte vous apprend à faire vivre le site vous-même.</source>
+        <source>Je reste à vos côtés : corrections, petites évolutions et suivi de votre visibilité sur Google et dans les réponses des IA. Une formation courte vous apprend à faire vivre le site vous-même.</source>
         <target>I stay by your side: fixes, small improvements and follow-up of your visibility on Google and in AI answers. A short training teaches you to keep the website alive yourself.</target>
       </segment>
     </unit>
@@ -10437,7 +10437,7 @@
     </unit>
     <unit id="offreDiagnosticTexte">
       <segment>
-        <source>Vous avez déjà un site ? Je regarde ce qui freine vos visites et vos appels, et je vous dis quoi corriger d’abord.</source>
+        <source>Vous avez déjà un site ? Je regarde ce qui freine vos visites et vos appels, et je vous dis quoi corriger d’abord.</source>
         <target>Already have a website? I look at what holds back your visits and calls, and tell you what to fix first.</target>
       </segment>
     </unit>
@@ -10497,7 +10497,7 @@
     </unit>
     <unit id="offreFaqRepriseQuestion">
       <segment>
-        <source>Pouvez-vous reprendre mon site actuel ?</source>
+        <source>Pouvez-vous reprendre mon site actuel ?</source>
         <target>Can you take over my current website?</target>
       </segment>
     </unit>
@@ -10509,7 +10509,7 @@
     </unit>
     <unit id="offreAppelKicker">
       <segment>
-        <source>Prêt à vous lancer ?</source>
+        <source>Prêt à vous lancer ?</source>
         <target>Ready to start?</target>
       </segment>
     </unit>
@@ -10725,7 +10725,7 @@
     </unit>
     <unit id="realisationMusaiumImageAlt">
       <segment>
-        <source>Capture de l&apos;app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
+        <source>Capture de l&apos;app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
         <target>Screenshot of the Musaium mobile app: home, a conversation about an artwork and a map of museums</target>
       </segment>
     </unit>
@@ -10785,13 +10785,13 @@
     </unit>
     <unit id="realisationSchemaConstruit">
       <segment>
-        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l&apos;ensemble, le diagramme d&apos;un domaine pour travailler, et les notes des auteurs affichées plutôt qu&apos;ignorées. Le même schéma donne toujours le même rendu.</source>
+        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l&apos;ensemble, le diagramme d&apos;un domaine pour travailler, et les notes des auteurs affichées plutôt qu&apos;ignorées. Le même schéma donne toujours le même rendu.</source>
         <target>A rendering at two depths: the map of domains to grasp the whole, the diagram of one domain to work in, and the authors’ notes shown rather than ignored. The same schema always gives the same rendering.</target>
       </segment>
     </unit>
     <unit id="realisationSchemaResultatRecit">
       <segment>
-        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l&apos;entoure est en construction.</source>
+        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l&apos;entoure est en construction.</source>
         <target>The core of the rendering is written and checked by its tests; the product around it is under construction.</target>
       </segment>
     </unit>
@@ -10821,7 +10821,7 @@
     </unit>
     <unit id="realisationSlideConstruit">
       <segment>
-        <source>Une petite application : on glisse le PDF, on coche les diapositives voulues, et chacune est enregistrée en image haute définition, sans que rien ne quitte la machine.</source>
+        <source>Une petite application : on glisse le PDF, on coche les diapositives voulues, et chacune est enregistrée en image haute définition, sans que rien ne quitte la machine.</source>
         <target>A small application: you drop in the PDF, tick the slides you want, and each one is saved as a high-definition image, without anything leaving the machine.</target>
       </segment>
     </unit>
@@ -10857,13 +10857,13 @@
     </unit>
     <unit id="realisationOutillageConstruit">
       <segment>
-        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l&apos;ancien code, et un relecteur qui cherche le contre-exemple.</source>
+        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l&apos;ancien code, et un relecteur qui cherche le contre-exemple.</source>
         <target>A set of rules and guards: a contract approved before the code, a test seen failing then passing, a counter-proof on the old code, and a reviewer who hunts for the counter-example.</target>
       </segment>
     </unit>
     <unit id="realisationOutillageResultatRecit">
       <segment>
-        <source>C&apos;est la méthode qui a construit ce site : chaque livraison annoncée s&apos;accompagne de sa preuve.</source>
+        <source>C&apos;est la méthode qui a construit ce site : chaque livraison annoncée s&apos;accompagne de sa preuve.</source>
         <target>It is the method that built this website: every announced delivery comes with its proof.</target>
       </segment>
     </unit>
@@ -10899,7 +10899,7 @@
     </unit>
     <unit id="realisationFourmizzzResultatRecit">
       <segment>
-        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l&apos;alliance décide sur des chiffres justes.</source>
+        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l&apos;alliance décide sur des chiffres justes.</source>
         <target>The calculation engine is checked to the exact figure against real reports: the alliance decides on accurate numbers.</target>
       </segment>
     </unit>
@@ -10917,7 +10917,7 @@
     </unit>
     <unit id="methodeCadrerPhrase">
       <segment>
-        <source>Vous fixez votre budget et votre date de mise en ligne : le contenu s’ajuste, jamais la date.</source>
+        <source>Vous fixez votre budget et votre date de mise en ligne : le contenu s’ajuste, jamais la date.</source>
         <target>You set your budget and your launch date: the content adjusts, never the date.</target>
       </segment>
     </unit>
@@ -11091,7 +11091,7 @@
     </unit>
     <unit id="privacyCollecteAteliers">
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Ateliers des formations</pc> : la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Ateliers des formations</pc> : la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course workshops</pc>: the course, the day, the language and the result for each criterion, without your text, your name or your IP address.</target>
       </segment>
     </unit>

@@ -8,7 +8,7 @@ describe('FOR-1 · automatiser une tâche sans perdre la main', () => {
     expect(textes(page, 'h1')).toEqual(['Automatiser une tâche sans perdre la main']);
     expect(page.querySelector('.cas time')?.getAttribute('datetime')).toBe('2026-11-13');
     expect(texteDe(page.querySelector('.cas__piece code'))).toBe(
-      'sujet non vérifié : article sans lien publiable',
+      'sujet non vérifié\u00a0: article sans lien publiable',
     );
     expect(texteDe(page.querySelector('.cas'))).toContain(
       'Le matin où ma veille a choisi un mail sans lien',

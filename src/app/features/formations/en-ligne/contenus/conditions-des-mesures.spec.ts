@@ -11,14 +11,14 @@ const conditionSur = async (sujet: string): Promise<string> =>
 
 describe('FOR-7 · la page dit ce qui plafonnait ses notes', () => {
   it('« Contredire » : l’outil demandé manquait sans le plugin, 0,00 était joué d’avance', async () => {
-    const condition = await conditionSur('« Contredire un cahier des charges »');
+    const condition = await conditionSur('«\u00a0Contredire un cahier des charges\u00a0»');
 
     expect(condition).toContain('que seul le plugin fournit');
     expect(condition).toContain('la note ne pouvait être que 0,00');
   });
 
   it('« Retrouver un calcul » : sans le plugin, l’IA a trouvé à chaque fois, sans pouvoir dépasser 0,60', async () => {
-    const condition = await conditionSur('« Retrouver un calcul »');
+    const condition = await conditionSur('«\u00a0Retrouver un calcul\u00a0»');
 
     expect(condition).toContain('trois fois sur trois');
     expect(condition).toContain('ne pouvait pas dépasser 0,60');

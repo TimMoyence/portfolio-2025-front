@@ -113,8 +113,8 @@ import { type Chargement, lectureSuivie } from '../../../../lecture-suivie';
               data-testid="activite-poste-libere"
               i18n="@@panneauActivitePosteLibere"
             >
-              Poste de {{ libere.prenom }} {{ libere.nom }} libéré : il peut rejoindre depuis un
-              autre appareil.
+              Poste de {{ libere.prenom }} {{ libere.nom }} libéré&nbsp;: il peut rejoindre depuis
+              un autre appareil.
             </p>
           }
         }

@@ -10,7 +10,7 @@ const CLOTURE: AsiliClosing = {
     items: [{ question: 'Pourquoi pas de grille de prix ?', reponse: 'Chaque besoin est cadré.' }],
   },
   cta: {
-    kicker: 'Prêt à clarifier ?',
+    kicker: 'Prêt à clarifier\u00a0?',
     title: 'Décrivez votre besoin.',
     actions: [{ libelle: 'Démarrer', lien: '/contact', variante: 'principale' }],
   },
@@ -43,7 +43,7 @@ describe('AsiliClosingComponent', () => {
 
   it('rend le bandeau CTA fourni avec son kicker et ses actions', () => {
     const cta = page.querySelector('app-asili-cta-band') as HTMLElement;
-    expect(cta.querySelector('.cta-kicker')?.textContent).toBe('Prêt à clarifier ?');
+    expect(cta.querySelector('.cta-kicker')?.textContent).toBe('Prêt à clarifier\u00a0?');
     expect(cta.querySelector('h2.cta-title')?.textContent).toBe('Décrivez votre besoin.');
     expect(cta.querySelector('.cta-actions a')?.getAttribute('href')).toBe('/contact');
   });

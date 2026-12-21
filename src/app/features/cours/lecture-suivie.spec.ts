@@ -60,7 +60,7 @@ describe('lectureSuivie', () => {
     expect(await lire(limitee, etat, limite)).toBeNull();
     expect([etat(), limite()]).toEqual([
       'echec',
-      'Trop de tentatives en peu de temps : réessayez dans 2 min.',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.',
     ]);
 
     expect(await lire(reseauCoupe(), etat, limite)).toBeNull();

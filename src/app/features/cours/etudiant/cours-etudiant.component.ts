@@ -162,12 +162,12 @@ interface VerdictAffiche extends VerdictRecu {
   readonly rang: number;
 }
 
-const MESSAGE_CODE = $localize`:cours.codeInvalide|@@coursCodeInvalide:Le code de séance compte quatre chiffres : recopiez-le sans autre caractère.`;
+const MESSAGE_CODE = $localize`:cours.codeInvalide|@@coursCodeInvalide:Le code de séance compte quatre chiffres\u00a0: recopiez-le sans autre caractère.`;
 const MESSAGE_IDENTITE = $localize`:cours.identiteRefusee|@@coursIdentiteRefusee:Vérifiez votre prénom, votre nom et votre adresse e-mail, puis réessayez.`;
 const MESSAGE_ECHEC = $localize`:cours.rattachementEchec|@@coursRattachementEchec:Le rattachement à la séance a échoué. Prévenez votre formateur.`;
 const MESSAGE_ECRAN_INDISPONIBLE = $localize`:cours.ecranIndisponible|@@coursEcranIndisponible:L’écran n’est pas encore disponible pour cette séance.`;
 const MESSAGE_ECRAN_ECHEC = $localize`:cours.ecranChargementEchec|@@coursEcranChargementEchec:L’écran n’a pas pu être chargé.`;
-const MESSAGE_ECRAN_LIMITE = $localize`:cours.ecranLimite|@@coursEcranLimite:L’écran n’a pas encore pu être chargé : le serveur limite les demandes, il s’affichera de lui-même.`;
+const MESSAGE_ECRAN_LIMITE = $localize`:cours.ecranLimite|@@coursEcranLimite:L’écran n’a pas encore pu être chargé\u00a0: le serveur limite les demandes, il s’affichera de lui-même.`;
 
 const MOTIF_CODE = /^\d{4}$/;
 const ESPACES = /\s+/g;
@@ -348,8 +348,8 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="alert"
                   i18n="cours.posteLibere|@@coursPosteLibere"
                 >
-                  Votre formateur a libéré cette place pour un autre poste : ce poste ne suit plus
-                  la séance.
+                  Votre formateur a libéré cette place pour un autre poste&nbsp;: ce poste ne suit
+                  plus la séance.
                 </p>
               }
               @case ('terminee') {
@@ -378,7 +378,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       i18n="cours.accesPerdu|@@coursAccesPerdu"
                     >
                       Votre accès à cette séance n’est plus valable (statut {{ refus.statut }}).
-                      Attendre ne le rétablira pas : redemandez le code à votre formateur et
+                      Attendre ne le rétablira pas&nbsp;: redemandez le code à votre formateur et
                       recommencez à rejoindre la séance.
                     </p>
                   } @else if (refus.motif === 'saturation') {
@@ -390,8 +390,8 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       [attr.data-motif]="refus.motif"
                       i18n="cours.fluxSature|@@coursFluxSature"
                     >
-                      Le suivi en direct est momentanément saturé (statut {{ refus.statut }}) : il
-                      reprendra de lui-même, sans rien à faire de votre côté.
+                      Le suivi en direct est momentanément saturé (statut {{ refus.statut }})&nbsp;:
+                      il reprendra de lui-même, sans rien à faire de votre côté.
                     </p>
                   } @else {
                     <p
@@ -415,7 +415,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="status"
                   i18n="cours.attenteDemarrage|@@coursAttenteDemarrage"
                 >
-                  La séance n’a pas encore démarré : le premier écran s’affichera dès que votre
+                  La séance n’a pas encore démarré&nbsp;: le premier écran s’affichera dès que votre
                   formateur la lancera.
                 </p>
               }
@@ -484,14 +484,14 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       data-testid="etudiant-verdict-libelle"
                       i18n="cours.questionReussie|@@coursQuestionReussie"
                     >
-                      Question {{ verdict.rang }} : Réussi
+                      Question {{ verdict.rang }}&nbsp;: Réussi
                     </span>
                   } @else {
                     <span
                       data-testid="etudiant-verdict-libelle"
                       i18n="cours.questionManquee|@@coursQuestionManquee"
                     >
-                      Question {{ verdict.rang }} : Manqué
+                      Question {{ verdict.rang }}&nbsp;: Manqué
                     </span>
                   }
                   @if (verdict.etiquette; as etiquette) {
@@ -508,7 +508,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="status"
                   i18n="cours.fileLimitee|@@coursFileLimitee"
                 >
-                  Votre réponse est gardée sur ce poste : le serveur limite les envois, elle
+                  Votre réponse est gardée sur ce poste&nbsp;: le serveur limite les envois, elle
                   repartira d’elle-même.
                 </p>
               } @else {
@@ -529,8 +529,8 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 role="status"
                 i18n="cours.repriseIndisponible|@@coursRepriseIndisponible"
               >
-                Vos réponses déjà envoyées n’ont pas pu être relues : elles restent enregistrées et
-                réapparaîtront au prochain chargement.
+                Vos réponses déjà envoyées n’ont pas pu être relues&nbsp;: elles restent
+                enregistrées et réapparaîtront au prochain chargement.
               </p>
             }
             @if (refusReponse(); as refus) {
@@ -553,20 +553,20 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 @switch (etat) {
                   @case ('attente_limite') {
                     <span i18n="@@slideReflectionAttenteLimite"
-                      >Le serveur limite les envois : la réflexion est gardée sur cet appareil et
-                      repartira d’elle-même.</span
+                      >Le serveur limite les envois&nbsp;: la réflexion est gardée sur cet appareil
+                      et repartira d’elle-même.</span
                     >
                   }
                   @case ('attente_reseau') {
                     <span i18n="@@slideReflectionAttenteReseau"
-                      >En attente de réseau : la réflexion est gardée sur cet appareil et partira au
-                      retour de la connexion.</span
+                      >En attente de réseau&nbsp;: la réflexion est gardée sur cet appareil et
+                      partira au retour de la connexion.</span
                     >
                   }
                   @default {
                     <span i18n="cours.reflexionEnAttente|@@coursReflexionEnAttente"
-                      >Votre réflexion est gardée sur ce poste : elle partira dès que le formateur
-                      réaffichera l’écran.</span
+                      >Votre réflexion est gardée sur ce poste&nbsp;: elle partira dès que le
+                      formateur réaffichera l’écran.</span
                     >
                   }
                 }
@@ -579,7 +579,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 role="alert"
                 i18n="cours.fileRefusee|@@coursFileRefusee"
               >
-                Ce poste n’a pas pu mettre votre réponse de côté : prévenez votre formateur.
+                Ce poste n’a pas pu mettre votre réponse de côté&nbsp;: prévenez votre formateur.
               </p>
             }
           </section>
@@ -675,7 +675,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   data-testid="etudiant-connexion-formateur"
                   [routerLink]="connexion"
                   i18n="cours.entreeConnexionFormateur|@@coursEntreeConnexionFormateur"
-                  >Vous êtes formateur ? Se connecter</a
+                  >Vous êtes formateur&nbsp;? Se connecter</a
                 >
               }
             </div>
@@ -1352,6 +1352,12 @@ export class CoursEtudiantComponent {
     this.retours.update((existants) => ajouterRetours(existants, screenId, retours));
   }
 
+  private ajouterParEcran(parEcran: Iterable<readonly [string, readonly RetourBrique[]]>): void {
+    for (const [screenId, retours] of parEcran) {
+      this.ajouter(screenId, retours);
+    }
+  }
+
   private ecranDe(identifiant: string): string | null {
     return this.ecransDesIdentifiants().get(identifiant) ?? null;
   }
@@ -1372,9 +1378,7 @@ export class CoursEtudiantComponent {
       const retrouves = retoursDeLEtat(etat, (identifiant) =>
         rappels.has(identifiant) ? ecranDesRappels : this.ecranDe(identifiant),
       );
-      for (const [screenId, retours] of retrouves) {
-        this.ajouter(screenId, retours);
-      }
+      this.ajouterParEcran(retrouves);
       for (const questionId of questionsAuVerdictRetenu(etat)) {
         this.retenirLeVerdict(questionId, vu);
       }
@@ -1681,9 +1685,7 @@ export class CoursEtudiantComponent {
     for (const questionId of servies) {
       this.verdictsRetenus.delete(questionId);
     }
-    for (const [screenId, lot] of retours) {
-      this.ajouter(screenId, lot);
-    }
+    this.ajouterParEcran(retours);
   }
 
   private mettreEnFile(envoi: Envoi): void {

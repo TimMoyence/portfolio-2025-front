@@ -108,10 +108,10 @@ describe('SlideChartComponent', () => {
     expect(textes(rendu, '.slide-chart__data thead th')).toEqual(['Exercice', ...LIBELLES]);
     expect(textes(rendu, '.slide-chart__data tbody tr td')).toContain('132,5');
     expect(textes(marge, '.slide-chart__data tbody tr td')).toEqual([
-      '285 000',
-      '288 000',
-      '289 800',
-      '291 000',
+      '285\u202f000',
+      '288\u202f000',
+      '289\u202f800',
+      '291\u202f000',
     ]);
   });
 
@@ -193,12 +193,12 @@ describe('SlideChartComponent', () => {
       '0%',
     ]);
     expect(textes(marge, '[data-testid="slide-chart-graduation"]')).toEqual([
-      '300 000',
-      '250 000',
-      '200 000',
-      '150 000',
-      '100 000',
-      '50 000',
+      '300\u202f000',
+      '250\u202f000',
+      '200\u202f000',
+      '150\u202f000',
+      '100\u202f000',
+      '50\u202f000',
       '0',
     ]);
   });
@@ -248,10 +248,10 @@ describe('SlideChartComponent', () => {
     );
 
     expect(textes(rendu, '.slide-chart__value')).toEqual([
-      '285 000',
-      '288 000',
-      '289 800',
-      '291 000',
+      '285\u202f000',
+      '288\u202f000',
+      '289\u202f800',
+      '291\u202f000',
     ]);
     expect(variables(rendu, '.slide-chart__value', '--hauteur')).toEqual(
       variables(rendu, '.slide-chart__bar', '--hauteur'),
@@ -540,13 +540,13 @@ describe('SlideChartComponent · QP-02, des libellés qui ne se touchent jamais'
       '870',
       '914',
       '958',
-      '1 002',
-      '1 046',
+      '1\u202f002',
+      '1\u202f046',
       '875,56',
       '928,09',
       '983,78',
-      '1 042,81',
-      '1 105,37',
+      '1\u202f042,81',
+      '1\u202f105,37',
     ]);
   });
 

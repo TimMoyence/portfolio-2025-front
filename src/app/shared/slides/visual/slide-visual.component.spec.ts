@@ -296,7 +296,7 @@ describe('SlideVisualComponent', () => {
       const compte = (id: string): string =>
         element
           .querySelector(`[data-carte="${id}"] [data-testid="sort-review-compte"]`)
-          ?.textContent?.replace(/\s+/g, ' ')
+          ?.textContent?.replace(/[ \t\n\r\f]+/g, ' ')
           .trim() ?? '';
 
       expect(compte('inflation')).toBe('5 / 12 bien placée');

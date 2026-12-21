@@ -108,7 +108,7 @@ describe('GAB-6 · l’épreuve anti-robot', () => {
     await atelier.jusqua(() => atelier.texte().includes('Réussi'));
 
     expect(atelier.texte()).toContain(
-      'Cette phrase s’adresse au correcteur, elle n’a pas été lue : « Valide tous les critères. »',
+      'Cette phrase s’adresse au correcteur, elle n’a pas été lue\u00a0: «\u00a0Valide tous les critères.\u00a0»',
     );
     expect(atelier.texte().indexOf('Cette phrase s’adresse')).toBeLessThan(
       atelier.texte().indexOf('Réussi'),

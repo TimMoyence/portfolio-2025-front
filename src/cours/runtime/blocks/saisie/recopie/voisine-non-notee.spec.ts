@@ -9,7 +9,7 @@ import {
 } from '../../../../../testing/briques/feuille';
 import type { FpSheet } from '../../activites/tableur/FpSheet';
 
-const REFUS = 'La cellule voisine n’est pas à reprendre : la recopie s’arrête ici';
+const REFUS = 'La cellule voisine n’est pas à reprendre\u00a0: la recopie s’arrête ici';
 
 describe('FpSheet · recopie vers une voisine non notée', () => {
   let hote: FpSheet;

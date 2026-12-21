@@ -114,7 +114,7 @@ describe('FpRecall', () => {
     expect(noeudsOmbre(neuve, 'option').length).toBe(0);
     expect(neuve.shadowRoot?.innerHTML).not.toContain(LIBELLE_PREMIERE);
     expect(texteOmbre(neuve, 'compte-a-rebours')).toBe(
-      'Temps d’écriture libre : propositions de réponse dans 8 s',
+      'Temps d’écriture libre\u00a0: propositions de réponse dans 8 s',
     );
     neuve.remove();
   });
@@ -178,10 +178,10 @@ describe('FpRecall', () => {
   });
 
   const PALIERS: ReadonlyArray<{ ecoule: number; annonce: string }> = [
-    { ecoule: 0, annonce: 'Temps d’écriture libre : propositions de réponse dans 8 s' },
-    { ecoule: 1000, annonce: 'Temps d’écriture libre : propositions de réponse dans 7 s' },
-    { ecoule: 5000, annonce: 'Temps d’écriture libre : propositions de réponse dans 3 s' },
-    { ecoule: 7000, annonce: 'Temps d’écriture libre : propositions de réponse dans 1 s' },
+    { ecoule: 0, annonce: 'Temps d’écriture libre\u00a0: propositions de réponse dans 8 s' },
+    { ecoule: 1000, annonce: 'Temps d’écriture libre\u00a0: propositions de réponse dans 7 s' },
+    { ecoule: 5000, annonce: 'Temps d’écriture libre\u00a0: propositions de réponse dans 3 s' },
+    { ecoule: 7000, annonce: 'Temps d’écriture libre\u00a0: propositions de réponse dans 1 s' },
   ];
 
   for (const palier of PALIERS) {
@@ -196,7 +196,7 @@ describe('FpRecall', () => {
     hote.remove();
     document.body.appendChild(hote);
     expect(texteOmbre(hote, 'compte-a-rebours')).toBe(
-      'Temps d’écriture libre : propositions de réponse dans 3 s',
+      'Temps d’écriture libre\u00a0: propositions de réponse dans 3 s',
     );
     jasmine.clock().tick(3000);
     expect(noeudsOmbre<HTMLButtonElement>(hote, 'option').length).toBe(OPTIONS_AVEC_JE_NE_SAIS_PAS);
@@ -350,7 +350,7 @@ describe('FpRecall', () => {
     expect(hote.shadowRoot?.querySelector('legend')?.textContent?.trim()).toBe(QUESTION.enonce);
     expect(texteOmbre(hote, 'consigne')).not.toBe('');
     expect(texteOmbre(hote, 'compte-a-rebours')).toBe(
-      'Temps d’écriture libre : propositions de réponse dans 8 s',
+      'Temps d’écriture libre\u00a0: propositions de réponse dans 8 s',
     );
     expect(noeudOmbre(hote, 'rappel')).toBeNull();
     expect(noeudOmbre(hote, 'retour')).toBeNull();

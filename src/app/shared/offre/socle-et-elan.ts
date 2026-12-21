@@ -18,7 +18,7 @@ export function phasesDeLaMethode(offre: OffreDeSite = OFFRE_DE_SITE): PhaseDeLa
   return [
     {
       titre: $localize`:Phase de la méthode@@methodeCadrerTitre:Cadrer`,
-      phrase: $localize`:@@methodeCadrerPhrase:Vous fixez votre budget et votre date de mise en ligne : le contenu s’ajuste, jamais la date.`,
+      phrase: $localize`:@@methodeCadrerPhrase:Vous fixez votre budget et votre date de mise en ligne\u00a0: le contenu s’ajuste, jamais la date.`,
       livrable: $localize`:@@methodeCadrerLivrable:Le carnet de décisions`,
       duree: $localize`:@@methodeCadrerDuree:jours 1-2`,
     },

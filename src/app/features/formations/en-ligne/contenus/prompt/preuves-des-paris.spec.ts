@@ -28,7 +28,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     const numero = numeroDu(GRAND_PUBLIC, 'tout-dire');
     paris.poser(numero, 'faux');
 
-    for (const attendu of ['39 %', '15 modèles', '9 mai 2025', 'simulés']) {
+    for (const attendu of ['39\u00a0%', '15 modèles', '9 mai 2025', 'simulés']) {
       expect(paris.resultat(numero)).toContain(attendu);
     }
     expect(paris.carte(numero).querySelector('a')?.getAttribute('href')).toBe(
@@ -106,7 +106,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
   });
 });
 
-const sansBlancsDoubles = (texte: string): string => texte.replace(/\s+/g, ' ').trim();
+const sansBlancsDoubles = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
 
 const preuvesRendues = (carte: HTMLElement) =>
   [...carte.querySelectorAll<HTMLElement>('.pari__preuve')].map((preuve) => ({
@@ -152,7 +152,7 @@ describe('RES-1 · le chiffre en grand est tiré de sa mesure', () => {
       repli?.querySelector<HTMLElement>(selecteur),
     );
 
-    expect(rendues.map(({ chiffre }) => chiffre)).toEqual(['46 %', '63 bonnes réponses']);
+    expect(rendues.map(({ chiffre }) => chiffre)).toEqual(['46\u00a0%', '63 bonnes réponses']);
     expect(replies.map((element) => element?.checkVisibility())).toEqual([false, false, false]);
     repli?.setAttribute('open', '');
     expect(replies.map((element) => element?.checkVisibility())).toEqual([true, true, true]);

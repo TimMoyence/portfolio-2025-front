@@ -60,7 +60,7 @@ describe('LegalPageComponent', () => {
     expect(titre.textContent?.trim()).toBe('Politique de confidentialité.');
     expect(getComputedStyle(titre.querySelector('em') as HTMLElement).fontStyle).toBe('italic');
     expect(page.querySelector('.lg-hero .updated')?.textContent).toBe(
-      'Dernière mise à jour : 19 décembre 2026',
+      'Dernière mise à jour\u00a0: 19 décembre 2026',
     );
   });
 

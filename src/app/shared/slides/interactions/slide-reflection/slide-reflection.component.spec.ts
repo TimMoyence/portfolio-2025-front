@@ -39,7 +39,7 @@ import { contrasteDuContour } from '../../../../../testing/rendu/contraste';
 const cleEtudiante = (): string => readIdentity()?.studentKey ?? '';
 
 const REFLEXION_LIMITEE =
-  'Le serveur limite les envois : la réflexion est gardée sur cet appareil et repartira d’elle-même.';
+  'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.';
 
 interface ReflexionServie {
   readonly screenId: string;
@@ -376,7 +376,7 @@ describe('SlideReflectionComponent', () => {
       expect(
         racine(fixture)
           .querySelector('[data-testid="slide-reflection-etat"]')
-          ?.textContent?.replace(/\s+/g, ' ')
+          ?.textContent?.replace(/[ \t\n\r\f]+/g, ' ')
           .trim(),
       ).toBe(REFLEXION_LIMITEE);
       attendreFigee(fixture, 'Envoyée après l attente.');

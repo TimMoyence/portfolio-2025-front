@@ -13,7 +13,7 @@ const SLUG = 'automatiser-avec-ia';
 const REFAIRE = 'automatiser-avec-ia-refaire';
 const EN_ATTENTE = 'Il s’ouvre une fois votre première réponse corrigée.';
 const ATTENTE_AVANT_LE_PREMIER_ENVOI_MS = 150;
-const CONSIGNE_DU_REFAIRE = ATELIERS_SERVIS[REFAIRE].fr.consigne.replace(/\s+/g, ' ');
+const CONSIGNE_DU_REFAIRE = ATELIERS_SERVIS[REFAIRE].fr.consigne.replace(/[ \t\n\r\f]+/g, ' ');
 
 const partieARefaire = (page: HTMLElement): HTMLElement | null =>
   [...page.querySelectorAll<HTMLElement>('section.partie')].find(

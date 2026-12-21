@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { libellesColles } from '../../src/testing/texte/libelles-colles';
+import { COLLEE_EN_FRANCAIS, fautes } from '../../src/testing/texte/typographie';
 import { intercepterApi, servirSansContenu } from '../fixtures';
 
 const PAGES_DU_SITE = (
@@ -12,6 +13,26 @@ const PAGES_DU_SITE = (
   .filter((chemin) => !chemin.includes(':'));
 
 const TEXTE_DESSINE_LETTRE_A_LETTRE = '.nf-code';
+
+test('TYP-SITE · chaque page française porte ses insécables', async ({ page }) => {
+  test.setTimeout(240_000);
+  await intercepterApi(page, (route) => servirSansContenu(route));
+
+  const fautives: Record<string, readonly string[]> = {};
+  for (const chemin of PAGES_DU_SITE) {
+    await page.goto(chemin);
+    await page.waitForLoadState('networkidle');
+    const trouvees = fautes(
+      `${await page.title()}\n${await page.locator('body').innerText()}`,
+      COLLEE_EN_FRANCAIS,
+    );
+    if (trouvees.length > 0) {
+      fautives[chemin] = trouvees;
+    }
+  }
+
+  expect(fautives).toEqual({});
+});
 
 for (const [poste, viewport] of [
   ['ordinateur', { width: 1280, height: 900 }],

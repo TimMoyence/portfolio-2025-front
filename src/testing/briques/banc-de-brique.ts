@@ -94,13 +94,13 @@ export function cliquerOmbre(hote: HTMLElement, repere: string): void {
 }
 
 export function libelleOmbre(hote: HTMLElement, repere: string): string {
-  return texteOmbre(hote, repere).replace(/\s+/g, ' ');
+  return texteOmbre(hote, repere).replace(/[ \t\n\r\f]+/g, ' ');
 }
 
 export function attendreLEnvoiVideRefuse(hote: HTMLElement): void {
   cliquerOmbre(hote, 'valider');
   expect(libelleOmbre(hote, 'retour')).toBe(
-    'Saisissez au moins une valeur ou choisissez « Je ne sais pas »',
+    'Saisissez au moins une valeur ou choisissez «\u00a0Je ne sais pas\u00a0»',
   );
 }
 

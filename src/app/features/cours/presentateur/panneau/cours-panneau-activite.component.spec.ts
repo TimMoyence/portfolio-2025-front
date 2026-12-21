@@ -9,10 +9,7 @@ import {
   INSTANTANES_DES_COURS_SERVIS,
   VOTES_JUMELES_DU_PUPITRE,
 } from '../../../../../testing/fixtures/instantanes-des-cours';
-import {
-  identifiantsDuMontage,
-  planDeMontage,
-} from '../../../../shared/slides/session/lecture-ecran';
+import { identifiantsMontes } from '../../../../shared/slides/session/lecture-ecran';
 import { buildEcranDeVoteJumele } from '../../../../../testing/seance/banc-du-pupitre';
 import { lignesDe } from '../../../../../testing/texte/lignes-de-texte';
 import {
@@ -59,7 +56,7 @@ describe('CoursPanneauActiviteComponent', () => {
   function texte(fixture: Fixture, marque: string): string {
     return (
       cibleMarque(fixture, marque, 'le panneau d activite')
-        .textContent?.replace(/\s+/g, ' ')
+        .textContent?.replace(/[ \t\n\r\f]+/g, ' ')
         .trim() ?? ''
     );
   }
@@ -240,7 +237,7 @@ describe('CoursPanneauActiviteComponent', () => {
         });
 
         expect(libelles).toEqual(
-          intitules.map((intitule) => `Corriger : ${intitule}`.replace(/\s+/g, ' ')),
+          intitules.map((intitule) => `Corriger\u00a0: ${intitule}`.replace(/[ \t\n\r\f]+/g, ' ')),
         );
         expect(commandes).toEqual(
           intitules.map((_, niveau) =>
@@ -522,7 +519,7 @@ describe('CoursPanneauActiviteComponent', () => {
     }
 
     function monterAvecChaqueCle(ecran: EcranDeroule, attendus: readonly Attendu[]): Fixture {
-      const [identifiant = ''] = (planDeMontage(ecran) ?? []).flatMap(identifiantsDuMontage);
+      const [identifiant = ''] = identifiantsMontes(ecran);
       const compte = { total: 2, justes: 1 };
       return monter(ecran, {
         resultats: buildResultatsDuFlux({

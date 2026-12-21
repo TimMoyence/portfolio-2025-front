@@ -597,7 +597,7 @@ describe('FpSheet', () => {
     const marquees = noeudsOmbre(hote, 'cellule-verdict');
     expect(marquees.map((td) => td.getAttribute('data-etat'))).toEqual(['confirme', 'a-revoir']);
     expect(marquees[1].getAttribute('title')).toBe('Référence relative non figée');
-    expect(texteOmbre(hote, 'decompte')).toBe('Cellules justes : 1/2');
+    expect(texteOmbre(hote, 'decompte')).toBe('Cellules justes\u00a0: 1/2');
   });
 
   it('ne publie pour aucun role une valeur attendue tant que la correction n est pas revelee', () => {
@@ -763,7 +763,7 @@ describe('FpSheet', () => {
     cliquerOmbre(hote, 'recopier');
 
     expect(texteOmbre(hote, 'retour')).toBe(
-      'La cellule voisine est déjà juste : la recopie s’arrête ici',
+      'La cellule voisine est déjà juste\u00a0: la recopie s’arrête ici',
     );
     expect(demandes.filter((demande) => demande['recopie'] !== undefined)).toEqual([]);
   });

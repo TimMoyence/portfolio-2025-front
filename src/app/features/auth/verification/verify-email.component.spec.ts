@@ -44,7 +44,7 @@ describe('VerifyEmailComponent', () => {
 
     expect(authService.verifyEmail).toHaveBeenCalledOnceWith('a'.repeat(64));
     fixture.detectChanges();
-    expect(texte()).toContain('Votre adresse e-mail est vérifiée : votre compte est activé.');
+    expect(texte()).toContain('Votre adresse e-mail est vérifiée\u00a0: votre compte est activé.');
     expect(texte()).not.toContain('verifiee avec succes');
     expect(texte()).toContain('Vous allez être redirigé vers la page de connexion…');
     expect(lienDuBouton(fixture)).toBe('/login');
@@ -84,7 +84,9 @@ describe('VerifyEmailComponent', () => {
       );
 
       fixture.detectChanges();
-      expect(texte()).toContain('Votre adresse e-mail est vérifiée : votre compte est activé.');
+      expect(texte()).toContain(
+        'Votre adresse e-mail est vérifiée\u00a0: votre compte est activé.',
+      );
       expect(texte()).not.toContain('Vous allez être redirigé');
       expect(lienDuBouton(fixture)).toBeNull();
       tick(3000);
@@ -158,17 +160,17 @@ describe('VerifyEmailComponent', () => {
     [
       'un lien inconnu, expiré ou déjà utilisé (404)',
       refusDuBack(404, 'Lien invalide ou expiré.'),
-      'La vérification a échoué : le lien est invalide ou a expiré.',
+      'La vérification a échoué\u00a0: le lien est invalide ou a expiré.',
     ],
     [
       'un back injoignable',
       new HttpErrorResponse({ status: 0, url: 'https://asilidesign.fr' }),
-      'La vérification n’a pas pu aboutir pour le moment : réessayez dans un instant.',
+      'La vérification n’a pas pu aboutir pour le moment\u00a0: réessayez dans un instant.',
     ],
     [
       'trop de tentatives (429)',
       refusDuBack(429, 'ThrottlerException: Too Many Requests', { 'Retry-After': '3600' }),
-      'Trop de tentatives en peu de temps : réessayez dans 60 min.',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 60 min.',
     ],
   ] as const) {
     it(`dit ${cas} par un message localisé, jamais par le texte servi`, async () => {
@@ -200,7 +202,7 @@ describe('VerifyEmailComponent', () => {
       fixture.detectChanges();
       expect(authService.verifyEmail).not.toHaveBeenCalled();
       expect(texte()).toContain(
-        'Le lien de vérification est incomplet : ouvrez-le depuis l’e-mail reçu.',
+        'Le lien de vérification est incomplet\u00a0: ouvrez-le depuis l’e-mail reçu.',
       );
     });
   }

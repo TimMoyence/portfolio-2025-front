@@ -82,13 +82,15 @@
                   @if (sujet.image; as image) {
                     <ng-container *ngTemplateOutlet="illustration; context: { $implicit: image }" />
                   }
-                  <h4 class="recit__intertitre" i18n="@@recitPourquoi">Pourquoi on en parle ?</h4>
+                  <h4 class="recit__intertitre" i18n="@@recitPourquoi">
+                    Pourquoi on en parle&nbsp;?
+                  </h4>
                   <p>{{ sujet.pourquoi }}</p>
                   @if (sujet.contexte) {
-                    <h4 class="recit__intertitre" i18n="@@recitContexte">Contexte :</h4>
+                    <h4 class="recit__intertitre" i18n="@@recitContexte">Contexte&nbsp;:</h4>
                     <p>{{ sujet.contexte }}</p>
                   }
-                  <h4 class="recit__intertitre" i18n="@@recitFaits">Dans les faits :</h4>
+                  <h4 class="recit__intertitre" i18n="@@recitFaits">Dans les faits&nbsp;:</h4>
                   <p>{{ sujet.faits }}</p>
                   @if (sujet.graphique; as graphique) {
                     <figure class="graphique">
@@ -110,11 +112,13 @@
                     </figure>
                   }
                   @if (sujet.et_maintenant) {
-                    <h4 class="recit__intertitre" i18n="@@recitEtMaintenant">Et maintenant ?</h4>
+                    <h4 class="recit__intertitre" i18n="@@recitEtMaintenant">
+                      Et maintenant&nbsp;?
+                    </h4>
                     <p>{{ sujet.et_maintenant }}</p>
                   }
                   <p class="recit__bref">
-                    <strong i18n="@@recitEnBref">En bref :</strong> {{ sujet.bref }}
+                    <strong i18n="@@recitEnBref">En bref&nbsp;:</strong> {{ sujet.bref }}
                   </p>
                   <app-provenance [source]="sujet.source" />
                 }
@@ -240,7 +244,7 @@
   <ng-template #rappel let-feuilleton>
     <p class="recit__feuilleton">
       <ng-container i18n="@@recitOnVousEnParlait"
-        >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }} :</ng-container
+        >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }}&nbsp;:</ng-container
       >
       {{ feuilleton.rappel }}
     </p>

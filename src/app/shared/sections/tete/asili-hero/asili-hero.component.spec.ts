@@ -103,7 +103,7 @@ describe('AsiliHeroComponent', () => {
       animations: h1.getAnimations({ subtree: true }).length,
       lignes: (copie.textContent ?? '')
         .split('\n')
-        .map((ligne) => ligne.replace(/\s+/g, ' ').trim()),
+        .map((ligne) => ligne.replace(/[ \t\n\r\f]+/g, ' ').trim()),
       accents: [...h1.querySelectorAll('.accent')].map((accent) => accent.textContent),
     };
     (fixture.nativeElement as HTMLElement).remove();

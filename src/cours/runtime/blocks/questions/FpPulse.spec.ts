@@ -120,7 +120,7 @@ describe('FpPulse', () => {
 
   it('rappelle l etat retenu dans une region live', () => {
     declarer(hote, 'perdu');
-    expect(texteOmbre(hote, 'retour')).toBe('Votre état actuel : Perdu');
+    expect(texteOmbre(hote, 'retour')).toBe('Votre état actuel\u00a0: Perdu');
     expect(hote.shadowRoot?.querySelector('[aria-live="polite"]')).toBeTruthy();
   });
 
@@ -137,7 +137,7 @@ describe('FpPulse', () => {
     expect(
       lignes.map((ligne) => ligne.querySelector('[data-testid="compte"]')?.textContent?.trim()),
     ).toEqual(['4', '11', '7']);
-    expect(texteOmbre(hote, 'total')).toBe('Réponses reçues : 22');
+    expect(texteOmbre(hote, 'total')).toBe('Réponses reçues\u00a0: 22');
     expect(hote.shadowRoot?.innerHTML ?? '').not.toContain(NOM_ETUDIANT);
   });
 
@@ -200,7 +200,7 @@ describe('FpPulse', () => {
     expect(hote.shadowRoot?.querySelector('[data-testid="total"]')).toBeNull();
 
     hote.comptes = { perdu: 1, 'ca-va': 2, clair: 2, total: 5 };
-    expect(texteOmbre(hote, 'total')).toBe('Réponses reçues : 5');
+    expect(texteOmbre(hote, 'total')).toBe('Réponses reçues\u00a0: 5');
     expect(hote.shadowRoot?.querySelector('[data-testid="masque"]')).toBeNull();
   });
 
