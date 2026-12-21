@@ -1,0 +1,187 @@
+@if (contenu(); as contenu) {
+  <article class="formation wrap">
+    <header class="formation__entete">
+      <a class="link-arrow" routerLink="/formations">
+        <span aria-hidden="true">←</span>
+        <ng-container i18n="@@formation.retour">Toutes les formations</ng-container>
+      </a>
+      <h1 class="h-xl">{{ contenu.titre }}</h1>
+      <p class="lead">{{ contenu.accroche }}</p>
+      <p class="formation__signature">
+        <a routerLink="/presentation">Tim Moyence</a> · {{ duree() }} ·
+        <ng-container i18n="@@formation.relue">relu le</ng-container>
+        <time [attr.datetime]="relueLe()"> {{ relueLe() | dateDuSite }}</time>
+      </p>
+    </header>
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.promesse">À la fin, vous saurez</h2>
+      <ul class="formation__liste">
+        @for (promesse of contenu.promesses; track promesse) {
+          <li>{{ promesse }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (contenu.paris; as paris) {
+      <section class="partie">
+        <h2 class="partie__nom" i18n="@@formation.partie.paris">À vous de parier</h2>
+        <app-paris [paris]="paris" />
+      </section>
+    }
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.atelier">À vous de jouer</h2>
+      <app-atelier [slug]="slug()" (fini)="refaireOuvert.set(true)" />
+    </section>
+
+    @if (contenu.cas; as cas) {
+      <section class="partie cas">
+        <h2 class="partie__nom" i18n="@@formation.partie.cas">Le cas réel</h2>
+        <h3>{{ cas.titre }}</h3>
+        <time class="cas__date" [attr.datetime]="cas.date">{{ cas.date | dateDuSite }}</time>
+        @for (paragraphe of cas.avant; track paragraphe) {
+          <p>{{ paragraphe }}</p>
+        }
+        <figure class="cas__piece">
+          <figcaption>{{ cas.piece.titre }}</figcaption>
+          <pre tabindex="0"><code>{{ cas.piece.texte }}</code></pre>
+        </figure>
+        @for (paragraphe of cas.apres; track paragraphe) {
+          <p>{{ paragraphe }}</p>
+        }
+        @if (cas.lien; as lien) {
+          @if (lien.adresse.startsWith('/')) {
+            <a class="link-arrow" [routerLink]="lien.adresse">{{ lien.libelle }}</a>
+          } @else {
+            <a class="link-arrow" [href]="lien.adresse" target="_blank" rel="noopener noreferrer">{{
+              lien.libelle
+            }}</a>
+          }
+        }
+      </section>
+    }
+
+    @if (contenu.explication; as explication) {
+      <section class="partie">
+        <h2 class="partie__nom" i18n="@@formation.partie.explication">Pourquoi ça marche</h2>
+        @for (passage of explication; track passage.titre) {
+          <h3>{{ passage.titre }}</h3>
+          @for (paragraphe of passage.paragraphes; track paragraphe) {
+            <p>{{ paragraphe }}</p>
+          }
+          @if (passage.points; as points) {
+            <ul class="formation__liste">
+              @for (point of points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+          @if (passage.tableau; as tableau) {
+            <table class="mesures">
+              <caption>
+                {{
+                  tableau.legende
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  @for (entete of tableau.entetes; track entete) {
+                    <th scope="col">{{ entete }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (ligne of tableau.lignes; track ligne.intitule) {
+                  <tr>
+                    <th scope="row">{{ ligne.intitule }}</th>
+                    @for (note of ligne.notes; track $index) {
+                      <td>{{ note | noteDuSite }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+      </section>
+    }
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.refaire">À vous de refaire</h2>
+      @if (refaireOuvert()) {
+        <app-atelier [slug]="slugDuRefaire()" />
+      } @else {
+        <p i18n="@@formation.refaire.attente">
+          Il s’ouvre une fois votre première réponse corrigée.
+        </p>
+      }
+    </section>
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.methode">La méthode à copier</h2>
+      <p>{{ contenu.methode.mode }}</p>
+      <pre class="methode" tabindex="0"><code>{{ contenu.methode.aCopier }}</code></pre>
+      <button type="button" class="btn btn-ghost" (click)="copier(contenu.methode.aCopier)">
+        <span aria-live="polite">{{ libelleDeCopie(contenu.methode.aCopier) }}</span>
+      </button>
+    </section>
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.limites">
+        Ce que cette méthode ne fait pas
+      </h2>
+      <ul class="formation__liste">
+        @for (limite of contenu.limites; track limite) {
+          <li>{{ limite }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="partie">
+      <h2 class="partie__nom" i18n="@@formation.partie.sources">Sources</h2>
+      @if (contenu.paris) {
+        <details class="sources">
+          <summary i18n="@@formation.sources.voir">
+            Voir les études citées&nbsp;: leurs titres donnent des réponses
+          </summary>
+          <ng-container [ngTemplateOutlet]="listeDesSources" />
+        </details>
+      } @else {
+        <ng-container [ngTemplateOutlet]="listeDesSources" />
+      }
+    </section>
+
+    <ng-template #listeDesSources>
+      <ul class="formation__liste">
+        @for (source of sources(); track source.lien) {
+          <li class="source">
+            <a
+              [href]="source.lien"
+              [attr.lang]="contenu.paris ? 'en' : null"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ source.titre }}</a
+            >,
+            @if (source.nature === 'publie') {
+              <ng-container i18n="@@formation.source.publiee">publié le</ng-container>
+            } @else {
+              <ng-container i18n="@@formation.source.consultee">consulté le</ng-container>
+            }
+            <time [attr.datetime]="source.date"> {{ source.date | dateDuSite }}</time>
+          </li>
+        }
+      </ul>
+    </ng-template>
+
+    <footer class="formation__fin">
+      <p i18n="@@formation.fin">
+        Je construis ces outils et je forme les équipes qui s’en servent. Si vous avez une tâche
+        précise en tête, décrivez-la-moi.
+      </p>
+      <a class="btn btn-teal" routerLink="/contact" i18n="@@formation.contact"
+        >Me décrire votre tâche</a
+      >
+    </footer>
+  </article>
+}

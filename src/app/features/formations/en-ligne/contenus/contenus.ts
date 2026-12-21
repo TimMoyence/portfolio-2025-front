@@ -1,4 +1,4 @@
-import type { SlugDeFormation } from '../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 import type { ContenuDeFormation } from '../formation.model';
 import { AUDIT_SEO_DIY } from './audit-seo-diy';
 import { AUTOMATISER_AVEC_IA } from './automatiser-avec-ia';

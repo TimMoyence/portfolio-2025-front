@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
-import { ENTREES_DE_FORMATION } from '../../core/config/familles-de-formation';
+import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
 import {
   AsiliCtaBandComponent,

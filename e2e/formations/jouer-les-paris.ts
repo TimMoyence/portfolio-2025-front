@@ -10,7 +10,7 @@ export const pariNumero = (page: Page, rang: number): Locator => page.locator('.
 
 const boutonDePari = (pari: Locator): Locator => pari.locator('.pari__parier');
 
-async function repondre(pari: Locator, reponses: readonly number[]): Promise<void> {
+export async function repondre(pari: Locator, reponses: readonly number[]): Promise<void> {
   const curseur = pari.locator('input[type="range"]');
   if ((await curseur.count()) > 0) {
     await curseur.press('ArrowRight');

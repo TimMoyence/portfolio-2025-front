@@ -4,7 +4,7 @@ import ATELIERS_SERVIS from '../../contrat/ateliers-servis.gen.json';
 import {
   FORMATIONS_EN_LIGNE,
   type SlugDeFormation,
-} from '../../src/app/core/config/formations-en-ligne';
+} from '../../src/app/core/config/formations/formations-en-ligne';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
 import {
   deciderDeChanger,
@@ -16,9 +16,10 @@ import {
 
 const PARTIES = [
   'By the end, you will know',
-  'The real case',
   'Your turn',
+  'The real case',
   'Why it works',
+  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',
@@ -28,6 +29,7 @@ const PARTIES_D_UN_NIVEAU = [
   'By the end, you will know',
   'Place your bets',
   'Your turn',
+  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',

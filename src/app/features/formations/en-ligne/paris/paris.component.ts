@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { PariComponent } from './pari.component';
+import { PariComponent } from './pari/pari.component';
 import type { DecisionDuLecteur, IssueDUnPari, Pari } from './pari.model';
 
 const parisPoses = (poses: number, total: number): string => {

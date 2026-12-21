@@ -45,25 +45,36 @@ export interface Replique {
   readonly texte: string;
 }
 
-interface PariCommun {
-  readonly pratique: string;
-  readonly nom: string;
+interface Mise {
   readonly situation: string;
   readonly echange?: readonly Replique[];
   readonly piece?: { readonly titre: string; readonly texte: string };
+}
+
+interface PariCommun extends Mise {
+  readonly pratique: string;
+  readonly nom: string;
   readonly effet: EffetMesure;
   readonly lecon: string;
   readonly preuves: readonly Preuve[];
 }
 
-export interface PariAOptions extends PariCommun {
-  readonly forme: 'duel' | 'devine' | 'cas' | 'replique' | 'cadrans' | 'inspection';
+export interface RefaireAOptions extends Mise {
   readonly questions: readonly QuestionAOptions[];
 }
 
-export interface PariAuCurseur extends PariCommun {
-  readonly forme: 'curseur';
+export interface RefaireAuCurseur extends Mise {
   readonly curseur: Curseur;
+}
+
+export interface PariAOptions extends PariCommun, RefaireAOptions {
+  readonly forme: 'duel' | 'devine' | 'cas' | 'replique' | 'cadrans' | 'inspection';
+  readonly refaire: RefaireAOptions;
+}
+
+export interface PariAuCurseur extends PariCommun, RefaireAuCurseur {
+  readonly forme: 'curseur';
+  readonly refaire: RefaireAuCurseur;
 }
 
 export type Pari = PariAOptions | PariAuCurseur;

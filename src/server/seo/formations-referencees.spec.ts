@@ -2,7 +2,7 @@ import {
   cheminDeLaFormation,
   FORMATIONS_EN_LIGNE,
   type SlugDeFormation,
-} from '../../app/core/config/formations-en-ligne';
+} from '../../app/core/config/formations/formations-en-ligne';
 import { type BlocJsonLd, jsonLdDeLaPage } from '../../app/core/seo/json-ld';
 import type { SeoPageEntry } from '../../app/core/seo/seo-metadata.model';
 import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';

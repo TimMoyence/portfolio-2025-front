@@ -4,7 +4,7 @@ import {
   zCorrectionRendueDto,
   zEpreuveResponseDto,
 } from '../../contrat/zod.gen';
-import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations-en-ligne';
+import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
 import { AVIS_RENDU } from '../../src/testing/factories/formations/atelier.factory';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
 import { attendreAngular } from '../vitrine/ouvrir';
@@ -66,11 +66,12 @@ test.describe('VUE-2 · la correction vient dans l’écran', () => {
       page,
     }) => {
       await faireCorriger(page, 'automatiser-avec-ia', 'indisponible');
+      const atelier = page.locator('app-atelier').first();
 
-      await expect(page.locator('.atelier__echec')).not.toBeEmpty();
-      await expect(page.locator('.atelier__corrige')).toHaveJSProperty('open', true);
-      await attendreDansLEcran(page, page.locator('.atelier__echec'));
-      await attendreDansLEcran(page, page.locator('.atelier__corrige summary'));
+      await expect(atelier.locator('.atelier__echec')).not.toBeEmpty();
+      await expect(atelier.locator('.atelier__corrige')).toHaveJSProperty('open', true);
+      await attendreDansLEcran(page, atelier.locator('.atelier__echec'));
+      await attendreDansLEcran(page, atelier.locator('.atelier__corrige summary'));
     });
   });
 });

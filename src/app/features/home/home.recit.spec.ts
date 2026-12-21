@@ -2,7 +2,7 @@ import { texteDe as texte } from '../../../testing/texte/textes-dom';
 import { LOCALE_ID, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { pageMontee } from '../../../testing/page/montage-page';
-import { ENTREES_DE_FORMATION } from '../../core/config/familles-de-formation';
+import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
 import { PresentationComponent } from '../presentation/presentation.component';

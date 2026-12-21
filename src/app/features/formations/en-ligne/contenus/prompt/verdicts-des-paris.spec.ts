@@ -4,7 +4,7 @@ import {
   parisDe,
   parisMontes,
 } from '../../../../../../testing/formations/paris-montes';
-import type { SlugDeFormation } from '../../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus';
 
 const resultatPose = (slug: SlugDeFormation, pratique: string): string => {

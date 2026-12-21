@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import ATELIERS_SERVIS from '../../../contrat/ateliers-servis.gen.json';
-import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations-en-ligne';
+import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations/formations-en-ligne';
 
 const REPONSE =
   'I keep a message only if it carries a link and a date from the last 48 hours. I read the list every morning.';
@@ -23,10 +23,11 @@ test.describe('NAV-2 · le même parcours en anglais sur le vrai back', () => {
         await page.locator('#atelier-reponse').pressSequentially(REPONSE, { delay: 20 });
         await page.getByRole('button', { name: 'Mark my answer' }).click();
 
-        await expect(page.locator('.atelier__echec')).toHaveText(
+        const premier = page.locator('app-atelier').first();
+        await expect(premier.locator('.atelier__echec')).toHaveText(
           'Marking is unavailable for now. Compare with the model answer.',
         );
-        await expect(page.locator('.atelier__corrige p')).toHaveText(en.corrige);
+        await expect(premier.locator('.atelier__corrige p')).toHaveText(en.corrige);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       });
     }

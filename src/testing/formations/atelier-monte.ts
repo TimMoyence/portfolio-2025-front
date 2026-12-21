@@ -1,6 +1,6 @@
 import { LOCALE_ID, type Provider } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
-import type { SlugDeFormation } from '../../app/core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 import { ATELIER_PORT, type AtelierPort } from '../../app/core/ports/atelier.port';
 import { AtelierComponent } from '../../app/features/formations/en-ligne/atelier/atelier.component';
 import { setupTestBed } from '../setup-test-bed';
@@ -25,6 +25,16 @@ export interface AtelierMonte {
   readonly envoyerJusquALAvis: () => Promise<void>;
 }
 
+export async function attendreQue(
+  fixture: ComponentFixture<unknown>,
+  condition: () => boolean,
+): Promise<void> {
+  for (let essai = 0; essai < ESSAIS_D_ATTENTE && !condition(); essai += 1) {
+    await new Promise((resoudre) => setTimeout(resoudre, PAS_D_ATTENTE_MS));
+    fixture.detectChanges();
+  }
+}
+
 export function monterLAtelier(
   providers: readonly Provider[],
   slug: SlugDeFormation = 'automatiser-avec-ia',
@@ -44,12 +54,7 @@ export function monterLAtelier(
     bouton()?.click();
     fixture.detectChanges();
   };
-  const jusqua = async (condition: () => boolean) => {
-    for (let essai = 0; essai < ESSAIS_D_ATTENTE && !condition(); essai += 1) {
-      await new Promise((resoudre) => setTimeout(resoudre, PAS_D_ATTENTE_MS));
-      fixture.detectChanges();
-    }
-  };
+  const jusqua = (condition: () => boolean) => attendreQue(fixture, condition);
   return {
     fixture,
     racine,

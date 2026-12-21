@@ -20,7 +20,7 @@ import { reprendreLaSaisieDejaPresente } from '../../../shared/utils/saisie/repr
 import {
   type FamilleDeFormation,
   LIENS_DE_LA_FAMILLE,
-} from '../../../core/config/familles-de-formation';
+} from '../../../core/config/formations/familles-de-formation';
 import { FORMATIONS, PARCOURS, type FormationCard, type Parcours } from './formations-list.data';
 
 const formeCherchable = (texte: string): string =>

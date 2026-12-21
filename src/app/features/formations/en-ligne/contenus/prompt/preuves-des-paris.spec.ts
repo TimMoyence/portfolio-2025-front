@@ -6,7 +6,7 @@ import {
   type ParisMontes,
 } from '../../../../../../testing/formations/paris-montes';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
-import type { SlugDeFormation } from '../../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';

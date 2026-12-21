@@ -3,7 +3,7 @@ import {
   cheminDeLaFormation,
   dureeDeLaFormation,
   type SlugDeFormation,
-} from '../../../core/config/formations-en-ligne';
+} from '../../../core/config/formations/formations-en-ligne';
 import { FORMATIONS_A_PARIER, TITRES } from '../en-ligne/contenus/titres';
 import { PUBLICS } from '../en-ligne/publics';
 

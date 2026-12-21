@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import ATELIERS from '../../../contrat/ateliers-servis.gen.json';
-import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations-en-ligne';
+import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations/formations-en-ligne';
 import { erreursDe } from '../../vitrine/ouvrir';
 
 const REPONSE =
@@ -26,11 +26,12 @@ test.describe('NAV-1 · le parcours d’une formation sur le vrai back', () => {
         await page.getByRole('button', { name: 'Faire corriger ma réponse' }).click();
 
         expect(await (await correction).json()).toEqual({ statut: 'indisponible' });
-        await expect(page.locator('.atelier__echec')).toHaveText(
+        const premier = page.locator('app-atelier').first();
+        await expect(premier.locator('.atelier__echec')).toHaveText(
           'La correction est indisponible pour le moment. Comparez avec le corrigé.',
         );
-        await expect(page.locator('.atelier__corrige p')).toBeVisible();
-        await expect(page.locator('.atelier__corrige p')).toHaveText(atelier.fr.corrige);
+        await expect(premier.locator('.atelier__corrige p')).toBeVisible();
+        await expect(premier.locator('.atelier__corrige p')).toHaveText(atelier.fr.corrige);
         expect(
           await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]),
         ).toEqual([largeur, largeur]);

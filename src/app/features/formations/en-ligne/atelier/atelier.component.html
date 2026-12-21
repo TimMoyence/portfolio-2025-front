@@ -38,19 +38,19 @@
     (input)="antiRobot.website.set(piege.value)"
   />
 
-  <label for="atelier-reponse" i18n="@@atelier.champ">Votre réponse</label>
+  <label [attr.for]="prefixe() + '-reponse'" i18n="@@atelier.champ">Votre réponse</label>
   <textarea
     #zone
-    id="atelier-reponse"
+    [id]="prefixe() + '-reponse'"
     name="reponse"
     rows="10"
-    aria-describedby="atelier-mention atelier-longueur"
+    [attr.aria-describedby]="prefixe() + '-mention ' + prefixe() + '-longueur'"
     [readOnly]="enCours()"
     (input)="ecrire(zone.value)"
   ></textarea>
-  <p id="atelier-longueur" class="atelier__longueur">{{ ecart() }}</p>
+  <p [id]="prefixe() + '-longueur'" class="atelier__longueur">{{ ecart() }}</p>
 
-  <p id="atelier-mention" class="atelier__mention">
+  <p [id]="prefixe() + '-mention'" class="atelier__mention">
     <ng-container i18n="@@atelier.mention"
       >Votre texte est envoyé à OpenAI pour être corrigé. Le site ne le garde pas, seulement le
       résultat de chaque critère. N’y mettez aucune donnée personnelle.</ng-container

@@ -1,0 +1,223 @@
+@use '../../../../../styles-shared/composants/lists';
+@use '../../lecture';
+
+.pari,
+.refaire {
+  @include lecture.carte;
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.refaire {
+  margin-top: var(--s-3);
+}
+
+.pari__nom,
+.refaire__titre {
+  @include lecture.sous-titre;
+}
+
+p {
+  @include lecture.paragraphe;
+}
+
+.pari__echange {
+  @include lists.list-reset;
+  display: grid;
+  gap: var(--s-2);
+
+  li {
+    @include lecture.paragraphe;
+    justify-self: start;
+    max-width: 90%;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--r);
+    background: var(--bg);
+  }
+
+  li[data-de='lecteur'] {
+    justify-self: end;
+    background: var(--sand);
+  }
+
+  b {
+    display: block;
+    color: var(--text-mute);
+    font-size: 0.85rem;
+  }
+}
+
+.pari__piece {
+  figcaption {
+    @include lecture.legende;
+  }
+
+  pre {
+    @include lecture.piece;
+    background: var(--bg);
+  }
+}
+
+.pari__saisie {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+
+  fieldset,
+  .pari__curseur {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+  }
+
+  legend,
+  .pari__curseur label {
+    margin-bottom: 0.6rem;
+    color: var(--text-strong);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  input {
+    accent-color: var(--teal-deep);
+  }
+}
+
+.pari__option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--teal-deep);
+  }
+
+  &:has(input:disabled) {
+    cursor: default;
+  }
+
+  input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+  }
+
+  b {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+}
+
+.pari__curseur input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.pari__bornes {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-mute);
+  font-size: 0.9rem;
+}
+
+.pari__valeur {
+  min-height: 2rem;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.pari__refus {
+  color: var(--danger);
+  font-weight: 600;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.refaire__resultat {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.pari__resultat {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-3);
+  border-left: 3px solid var(--gold-deep);
+
+  &[data-issue='confirme'] {
+    border-left-color: var(--teal-deep);
+  }
+}
+
+.pari__issue,
+.refaire__verdict {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.pari__effet strong {
+  color: var(--text-strong);
+}
+
+.pari__preuves {
+  @include lists.list-reset;
+  display: grid;
+  gap: var(--s-3);
+
+  li {
+    display: grid;
+    gap: 0.5rem;
+  }
+}
+
+.pari__chiffre {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pari__source {
+  summary {
+    @include lecture.repli;
+  }
+
+  p {
+    margin-top: var(--s-2);
+  }
+}
+
+.pari__note {
+  @include lecture.note;
+  overflow-wrap: anywhere;
+}
+
+.pari__decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+
+  [aria-pressed='true'] {
+    @include lecture.choisi;
+  }
+}

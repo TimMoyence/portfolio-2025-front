@@ -1,4 +1,4 @@
-import type { SlugDeFormation } from '../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 
 export const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'prompt-grand-public': $localize`:@@gp.titre:Ce qui marche vraiment dans un prompt, au quotidien`,

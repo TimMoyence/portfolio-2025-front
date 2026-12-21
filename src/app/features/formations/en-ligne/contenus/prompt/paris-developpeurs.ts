@@ -1,4 +1,5 @@
 import type { Pari } from '../../paris/pari.model';
+import { CURSEUR_DE_LA_PART_ENTIERE } from './curseur-de-la-part-entiere';
 import {
   FICHIER_DE_CONTEXTE,
   PLUSIEURS_APPROCHES,
@@ -31,6 +32,31 @@ Tâche terminée.`,
         juste: 1,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dev.fini-quand.refaire.situation:Vous avez demandé à un agent de code un export CSV des factures, lancé depuis la page Factures. Il rend ce compte rendu, inventé pour l’exercice.`,
+      piece: {
+        titre: $localize`:@@dev.fini-quand.refaire.piece:Le compte rendu de l’agent`,
+        texte: $localize`:@@dev.fini-quand.refaire.piece.texte:Export créé\u00a0: src/export/factures.ts
+Bouton «\u00a0Exporter\u00a0» ajouté à la page Factures
+Tests\u00a0: 14 au vert
+Tâche terminée.`,
+      },
+      questions: [
+        {
+          intitule: $localize`:@@dev.fini-quand.refaire.question:Que vérifiez-vous en premier\u00a0?`,
+          options: [
+            {
+              nom: $localize`:@@dev.fini-quand.refaire.rejouer:Si les 14 tests passent sur votre poste`,
+            },
+            {
+              nom: $localize`:@@dev.fini-quand.refaire.appel:Si le bouton appelle bien src/export/factures.ts`,
+            },
+            { nom: $localize`:@@dev.fini-quand.refaire.tableur:Si le CSV s’ouvre dans un tableur` },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'depend',
     lecon: $localize`:@@dev.fini-quand.lecon:Donnez les tests à l’agent\u00a0: sans eux, il s’arrête trop tôt. Ajoutez une fin qu’aucun test ne dit à votre place\u00a0: quelle page appelle quel module.`,
     preuves: [TESTS_A_PORTEE],
@@ -57,6 +83,26 @@ Tâche terminée.`,
         juste: 2,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dev.contexte.refaire.situation:Pour un nouveau dépôt, vous hésitez entre deux fichiers de contexte à donner à l’agent.`,
+      questions: [
+        {
+          intitule: $localize`:@@dev.contexte.refaire.question:Lequel gardez-vous\u00a0?`,
+          options: [
+            {
+              nom: $localize`:@@dev.contexte.avec:Le premier`,
+              texte: $localize`:@@dev.contexte.refaire.genere.texte:trois pages générées par une IA, qui résument l’architecture`,
+            },
+            {
+              nom: $localize`:@@dev.contexte.sans:Le second`,
+              texte: $localize`:@@dev.contexte.refaire.ecrit.texte:dix lignes écrites par vous\u00a0: la commande des tests, la règle de nommage que le code ne montre pas`,
+            },
+            { nom: $localize`:@@dev.contexte.refaire.aucun:Aucun, l’agent lit le code` },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'sans-effet',
     lecon: $localize`:@@dev.contexte.lecon:Écrivez vous-même ce fichier, court, avec ce que le code ne dit pas\u00a0: la commande à lancer, la règle que personne ne devine.`,
     preuves: [FICHIER_DE_CONTEXTE],
@@ -84,6 +130,31 @@ Tâche terminée.`,
         juste: 0,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dev.questions.refaire.situation:Vous confiez une demande floue à un agent, qui se lance aussitôt.`,
+      echange: [
+        { de: 'lecteur', texte: $localize`:@@dev.questions.refaire.1:Accélère la page d’accueil.` },
+        {
+          de: 'ia',
+          texte: $localize`:@@dev.questions.refaire.2:Je commence par compresser les images.`,
+        },
+      ],
+      questions: [
+        {
+          intitule: $localize`:@@dev.questions.refaire.question:Qu’auriez-vous dû écrire en plus\u00a0?`,
+          options: [
+            {
+              nom: $localize`:@@dev.questions.refaire.rien:Rien, l’agent trouvera ce qui est lent`,
+            },
+            {
+              nom: $localize`:@@dev.questions.refaire.interroger:«\u00a0Pose-moi tes questions avant de coder\u00a0: je ne sais pas encore ce qui est lent.\u00a0»`,
+            },
+            { nom: $localize`:@@dev.questions.refaire.vite:«\u00a0Fais au plus vite.\u00a0»` },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'aide',
     lecon: $localize`:@@dev.questions.lecon:Dites à l’agent de vous interroger avant de coder, et nommez ce que vous savez flou. Il ne s’en apercevra pas toujours seul.`,
     preuves: [QUESTIONS_DE_L_AGENT],
@@ -115,6 +186,35 @@ Tâche terminée.`,
         juste: 2,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dev.approches.refaire.situation:Deux tâches attendent l’agent\u00a0: corriger une faute de frappe dans un message d’erreur, et choisir la bibliothèque de paiement du projet.`,
+      questions: [
+        {
+          intitule: $localize`:@@dev.approches.refaire.faute:Pour la faute de frappe, vous demandez`,
+          options: [
+            {
+              nom: $localize`:@@dev.approches.refaire.faute.plusieurs:plusieurs approches comparées`,
+            },
+            {
+              nom: $localize`:@@dev.approches.refaire.faute.dire:la correction, en disant quoi changer`,
+            },
+            { nom: $localize`:@@dev.approches.refaire.faute.refonte:une refonte du module` },
+          ],
+          juste: 1,
+        },
+        {
+          intitule: $localize`:@@dev.approches.refaire.paiement:Pour la bibliothèque de paiement, vous demandez`,
+          options: [
+            { nom: $localize`:@@dev.approches.refaire.paiement.premiere:la première qui marche` },
+            {
+              nom: $localize`:@@dev.approches.refaire.paiement.plusieurs:plusieurs approches comparées`,
+            },
+            { nom: $localize`:@@dev.approches.refaire.paiement.aucune:de ne pas en prendre` },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'dessert',
     lecon: $localize`:@@dev.approches.lecon:Gardez cette consigne pour un choix que vous voulez vraiment trancher. Sur une correction simple, dites plutôt ce qu’il faut changer.`,
     preuves: [PLUSIEURS_APPROCHES],
@@ -132,6 +232,13 @@ Tâche terminée.`,
       unite: $localize`:@@dev.tests-ecrits.unite:bugs`,
       mesure: { min: 0, max: 13 },
       accepte: { min: 0, max: 20 },
+    },
+    refaire: {
+      situation: $localize`:@@dev.tests-ecrits.refaire.situation:Un agent corrige un bug et livre trois tests neufs qui visent ce bug. Vous voulez savoir s’ils protègent vraiment la correction.`,
+      curseur: {
+        ...CURSEUR_DE_LA_PART_ENTIERE,
+        intitule: $localize`:@@dev.tests-ecrits.refaire.question:Quelle part de ces tests doit échouer quand vous retirez la correction\u00a0?`,
+      },
     },
     effet: 'sans-effet',
     lecon: $localize`:@@dev.tests-ecrits.lecon:N’attendez pas de ces tests que l’agent corrige mieux aujourd’hui. Demandez-les pour les garder, et vérifiez qu’ils échouent sans la correction.`,

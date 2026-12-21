@@ -13828,5 +13828,629 @@ Task complete.</target>
         <target>Do not expect these tests to make the agent fix better today. Ask for them in order to keep them, and check that they fail without the fix.</target>
       </segment>
     </unit>
+    <unit id="dec.exigences.refaire.situation">
+      <segment>
+        <source>Votre service client répond aux réclamations avec un modèle de demande de 25 consignes. Le fournisseur change de version la semaine prochaine.</source>
+        <target>Your customer service answers complaints with a prompt template of 25 instructions. The provider switches versions next week.</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.avant">
+      <segment>
+        <source>Avant le changement, vous</source>
+        <target>Before the switch, you</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.avant.ajouter">
+      <segment>
+        <source>ajoutez quelques consignes, par sécurité</source>
+        <target>add a few instructions, to be safe</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.avant.garder">
+      <segment>
+        <source>gardez celles dont l’oubli coûterait cher</source>
+        <target>keep the ones that would cost a lot if forgotten</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.avant.laisser">
+      <segment>
+        <source>laissez les 25 en l’état</source>
+        <target>leave all 25 as they are</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.apres">
+      <segment>
+        <source>Après le changement, vous</source>
+        <target>After the switch, you</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.apres.rejouer">
+      <segment>
+        <source>rejouez quelques réclamations connues et comparez</source>
+        <target>replay a few known complaints and compare</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.apres.attendre">
+      <segment>
+        <source>attendez les plaintes des clients</source>
+        <target>wait for customer complaints</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.refaire.apres.annonce">
+      <segment>
+        <source>vous fiez à l’annonce du fournisseur</source>
+        <target>trust the provider’s announcement</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.refaire.situation">
+      <segment>
+        <source>Une agence vous propose un « pack d’experts » : vingt rôles prêts à coller en tête des demandes, du juriste au comptable.</source>
+        <target>An agency offers you an “expert pack”: twenty roles ready to paste at the top of your prompts, from lawyer to accountant.</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.refaire.question">
+      <segment>
+        <source>Avant de signer, que demandez-vous ?</source>
+        <target>Before you sign, what do you ask for?</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.refaire.domaines">
+      <segment>
+        <source>La liste des domaines couverts</source>
+        <target>The list of fields covered</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.refaire.mesure">
+      <segment>
+        <source>L’exactitude mesurée avec et sans rôle, sur votre modèle</source>
+        <target>The accuracy measured with and without a role, on your model</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.refaire.rien">
+      <segment>
+        <source>Rien, un rôle d’expert rend les réponses plus justes</source>
+        <target>Nothing, an expert role makes answers more accurate</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.situation">
+      <segment>
+        <source>Deux juristes préparent avec l’IA la même note de synthèse, à partir du même dossier.</source>
+        <target>Two lawyers use AI to prepare the same summary memo, from the same case file.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.question">
+      <segment>
+        <source>Laquelle obtient la meilleure note ?</source>
+        <target>Which one gets the better grade?</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.a">
+      <segment>
+        <source>La première</source>
+        <target>The first</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.a.texte">
+      <segment>
+        <source>colle le dossier et ses consignes dans un seul message</source>
+        <target>pastes the case file and its instructions in a single message</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.b">
+      <segment>
+        <source>La seconde</source>
+        <target>The second</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.refaire.b.texte">
+      <segment>
+        <source>donne le dossier, puis ajoute une consigne à chaque réponse</source>
+        <target>gives the case file, then adds one instruction with each answer</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.refaire.situation">
+      <segment>
+        <source>En réunion, un collègue montre qu’une demande terminée par « sinon je te débranche » a donné une réponse impeccable. Il propose d’en faire une règle d’équipe.</source>
+        <target>In a meeting, a colleague shows that a prompt ending with “or I will unplug you” got a flawless answer. They suggest making it a team rule.</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.refaire.question">
+      <segment>
+        <source>Que concluez-vous de la démonstration ?</source>
+        <target>What do you conclude from the demonstration?</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.refaire.ameliore">
+      <segment>
+        <source>La menace améliore les réponses</source>
+        <target>The threat improves answers</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.refaire.rien">
+      <segment>
+        <source>Rien encore : il faut la juger sur plusieurs dizaines de cas</source>
+        <target>Nothing yet: it must be judged on several dozen cases</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.refaire.degrade">
+      <segment>
+        <source>La menace dégrade les réponses</source>
+        <target>The threat makes answers worse</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.situation">
+      <segment>
+        <source>Une juriste prépare un comité d’achats.</source>
+        <target>A lawyer is preparing a purchasing committee.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.1">
+      <segment>
+        <source>Quel fournisseur a le préavis de résiliation le plus court ?</source>
+        <target>Which supplier has the shortest termination notice?</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.2">
+      <segment>
+        <source>Le fournisseur C : un mois, à l’article 12.</source>
+        <target>Supplier C: one month, in clause 12.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.question">
+      <segment>
+        <source>Comment contrôle-t-elle cette réponse ?</source>
+        <target>How does she check this answer?</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.sur">
+      <segment>
+        <source>Elle demande « tu es sûr ? »</source>
+        <target>She asks “are you sure?”</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.article">
+      <segment>
+        <source>Elle ouvre le contrat C à l’article 12</source>
+        <target>She opens contract C at clause 12</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.refaire.repose">
+      <segment>
+        <source>Elle repose la question dans une autre conversation</source>
+        <target>She asks the question again in another conversation</target>
+      </segment>
+    </unit>
+    <unit id="dec.reflechis.refaire.situation">
+      <segment>
+        <source>Votre équipe passe à un modèle qui raisonne de lui-même. Le guide garde « réfléchis étape par étape » dans toutes les demandes.</source>
+        <target>Your team moves to a model that reasons on its own. The guide keeps “think step by step” in every prompt.</target>
+      </segment>
+    </unit>
+    <unit id="dec.reflechis.refaire.question">
+      <segment>
+        <source>Sans essai préalable, quelle part des demandes garde la phrase ?</source>
+        <target>Without testing first, what share of prompts keeps the phrase?</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.situation">
+      <segment>
+        <source>Vous avez demandé à un agent de code un export CSV des factures, lancé depuis la page Factures. Il rend ce compte rendu, inventé pour l’exercice.</source>
+        <target>You asked a coding agent for a CSV export of invoices, started from the Invoices page. It returns this report, made up for the exercise.</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.piece">
+      <segment>
+        <source>Le compte rendu de l’agent</source>
+        <target>The agent’s report</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.piece.texte">
+      <segment>
+        <source>Export créé : src/export/factures.ts
+Bouton « Exporter » ajouté à la page Factures
+Tests : 14 au vert
+Tâche terminée.</source>
+        <target>Export created: src/export/invoices.ts
+“Export” button added to the Invoices page
+Tests: 14 green
+Task complete.</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.question">
+      <segment>
+        <source>Que vérifiez-vous en premier ?</source>
+        <target>What do you check first?</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.rejouer">
+      <segment>
+        <source>Si les 14 tests passent sur votre poste</source>
+        <target>Whether the 14 tests pass on your machine</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.appel">
+      <segment>
+        <source>Si le bouton appelle bien src/export/factures.ts</source>
+        <target>Whether the button really calls src/export/invoices.ts</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.refaire.tableur">
+      <segment>
+        <source>Si le CSV s’ouvre dans un tableur</source>
+        <target>Whether the CSV opens in a spreadsheet</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.refaire.situation">
+      <segment>
+        <source>Pour un nouveau dépôt, vous hésitez entre deux fichiers de contexte à donner à l’agent.</source>
+        <target>For a new repository, you hesitate between two context files to give the agent.</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.refaire.question">
+      <segment>
+        <source>Lequel gardez-vous ?</source>
+        <target>Which one do you keep?</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.refaire.genere.texte">
+      <segment>
+        <source>trois pages générées par une IA, qui résument l’architecture</source>
+        <target>three pages generated by an AI, summarising the architecture</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.refaire.ecrit.texte">
+      <segment>
+        <source>dix lignes écrites par vous : la commande des tests, la règle de nommage que le code ne montre pas</source>
+        <target>ten lines you wrote: the test command, the naming rule the code does not show</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.refaire.aucun">
+      <segment>
+        <source>Aucun, l’agent lit le code</source>
+        <target>Neither, the agent reads the code</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.situation">
+      <segment>
+        <source>Vous confiez une demande floue à un agent, qui se lance aussitôt.</source>
+        <target>You hand a vague request to an agent, which starts right away.</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.1">
+      <segment>
+        <source>Accélère la page d’accueil.</source>
+        <target>Speed up the home page.</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.2">
+      <segment>
+        <source>Je commence par compresser les images.</source>
+        <target>I will start by compressing the images.</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.question">
+      <segment>
+        <source>Qu’auriez-vous dû écrire en plus ?</source>
+        <target>What should you have written as well?</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.rien">
+      <segment>
+        <source>Rien, l’agent trouvera ce qui est lent</source>
+        <target>Nothing, the agent will find what is slow</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.interroger">
+      <segment>
+        <source>« Pose-moi tes questions avant de coder : je ne sais pas encore ce qui est lent. »</source>
+        <target>“Ask me your questions before you code: I do not know yet what is slow.”</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.refaire.vite">
+      <segment>
+        <source>« Fais au plus vite. »</source>
+        <target>“Do it as fast as you can.”</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.situation">
+      <segment>
+        <source>Deux tâches attendent l’agent : corriger une faute de frappe dans un message d’erreur, et choisir la bibliothèque de paiement du projet.</source>
+        <target>Two tasks await the agent: fixing a typo in an error message, and choosing the project’s payment library.</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.faute">
+      <segment>
+        <source>Pour la faute de frappe, vous demandez</source>
+        <target>For the typo, you ask for</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.faute.plusieurs">
+      <segment>
+        <source>plusieurs approches comparées</source>
+        <target>several approaches, compared</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.faute.dire">
+      <segment>
+        <source>la correction, en disant quoi changer</source>
+        <target>the fix, saying what to change</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.faute.refonte">
+      <segment>
+        <source>une refonte du module</source>
+        <target>a rewrite of the module</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.paiement">
+      <segment>
+        <source>Pour la bibliothèque de paiement, vous demandez</source>
+        <target>For the payment library, you ask for</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.paiement.premiere">
+      <segment>
+        <source>la première qui marche</source>
+        <target>the first one that works</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.paiement.plusieurs">
+      <segment>
+        <source>plusieurs approches comparées</source>
+        <target>several approaches, compared</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.refaire.paiement.aucune">
+      <segment>
+        <source>de ne pas en prendre</source>
+        <target>no library at all</target>
+      </segment>
+    </unit>
+    <unit id="dev.tests-ecrits.refaire.situation">
+      <segment>
+        <source>Un agent corrige un bug et livre trois tests neufs qui visent ce bug. Vous voulez savoir s’ils protègent vraiment la correction.</source>
+        <target>An agent fixes a bug and delivers three new tests aimed at that bug. You want to know whether they really protect the fix.</target>
+      </segment>
+    </unit>
+    <unit id="dev.tests-ecrits.refaire.question">
+      <segment>
+        <source>Quelle part de ces tests doit échouer quand vous retirez la correction ?</source>
+        <target>What share of these tests must fail when you remove the fix?</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.refaire.situation">
+      <segment>
+        <source>Vous demandez à une IA l’année de la prise de la Bastille, de deux façons.</source>
+        <target>You ask an AI the year the Bastille was stormed, in two ways.</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.refaire.question">
+      <segment>
+        <source>Laquelle donne le plus souvent la bonne année ?</source>
+        <target>Which one more often gives the right year?</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.refaire.avec">
+      <segment>
+        <source>« Tu es un historien réputé. En quelle année la Bastille a-t-elle été prise ? »</source>
+        <target>“You are a renowned historian. In what year was the Bastille stormed?”</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.refaire.sans">
+      <segment>
+        <source>« En quelle année la Bastille a-t-elle été prise ? »</source>
+        <target>“In what year was the Bastille stormed?”</target>
+      </segment>
+    </unit>
+    <unit id="gp.tout-dire.refaire.situation">
+      <segment>
+        <source>Vous organisez un week-end avec l’IA : les dates, le budget, le nombre de personnes et vos envies. Livrées une par une, elles ont fini mélangées, et l’IA se trompe de dates.</source>
+        <target>You are planning a weekend with AI: the dates, the budget, the number of people and what you feel like doing. Given one by one, they ended up muddled, and the AI gets the dates wrong.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tout-dire.refaire.question">
+      <segment>
+        <source>Quelle part de ces informations mettez-vous dans le premier message d’une conversation neuve ?</source>
+        <target>What share of this information do you put in the first message of a fresh conversation?</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.situation">
+      <segment>
+        <source>Vous vérifiez une recette avec l’IA, et sa réponse vous surprend.</source>
+        <target>You check a recipe with AI, and its answer surprises you.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.1">
+      <segment>
+        <source>Combien de farine pour douze crêpes ?</source>
+        <target>How much flour for twelve pancakes?</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.2">
+      <segment>
+        <source>500 grammes.</source>
+        <target>500 grams.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.question">
+      <segment>
+        <source>Pour lever votre doute, que faites-vous ?</source>
+        <target>To settle your doubt, what do you do?</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.sur">
+      <segment>
+        <source>Je lui demande « tu es sûr ? »</source>
+        <target>I ask it “are you sure?”</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.source">
+      <segment>
+        <source>Je lui demande d’où vient la recette, puis j’ouvre la source</source>
+        <target>I ask it where the recipe comes from, then I open the source</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.refaire.repose">
+      <segment>
+        <source>Je repose la même question</source>
+        <target>I ask the same question again</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.refaire.situation">
+      <segment>
+        <source>Vous demandez à l’IA un message d’excuse pour un client livré en retard. Vous tenez à trois choses : moins de cinq lignes, un ton sobre, aucune date promise.</source>
+        <target>You ask AI for an apology message to a customer whose delivery was late. Three things matter to you: under five lines, a sober tone, no promised date.</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.refaire.question">
+      <segment>
+        <source>Que mettez-vous dans la demande ?</source>
+        <target>What do you put in the prompt?</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.refaire.rien">
+      <segment>
+        <source>Rien de plus, l’IA devinera</source>
+        <target>Nothing more, the AI will guess</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.refaire.trois">
+      <segment>
+        <source>Ces trois exigences, en une phrase</source>
+        <target>These three requirements, in one sentence</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.refaire.vingt">
+      <segment>
+        <source>Une liste de vingt règles de style</source>
+        <target>A list of twenty style rules</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.refaire.situation">
+      <segment>
+        <source>Une collègue vous montre une réponse parfaite, obtenue en écrivant « C’est très important pour ma carrière. » Elle veut l’ajouter à toutes ses demandes.</source>
+        <target>A colleague shows you a perfect answer, obtained by writing “This is very important for my career.” She wants to add it to all her prompts.</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.refaire.question">
+      <segment>
+        <source>Que lui répondez-vous ?</source>
+        <target>What do you tell her?</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.refaire.plus">
+      <segment>
+        <source>Que la phrase rend les réponses plus justes</source>
+        <target>That the phrase makes answers more accurate</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.refaire.une">
+      <segment>
+        <source>Qu’une réponse ne prouve rien : il faut comparer sur beaucoup de questions</source>
+        <target>That one answer proves nothing: you must compare on many questions</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.refaire.moins">
+      <segment>
+        <source>Que la phrase rend les réponses moins justes</source>
+        <target>That the phrase makes answers less accurate</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.situation">
+      <segment>
+        <source>Votre IA affiche « Réflexion en cours… » avant chaque réponse. Un tutoriel vous conseille d’ajouter « réfléchis étape par étape ».</source>
+        <target>Your AI shows “Thinking…” before every answer. A tutorial advises you to add “think step by step”.</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.justesse">
+      <segment>
+        <source>Pour la justesse des réponses, la phrase</source>
+        <target>For the accuracy of answers, the phrase</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.justesse.aide">
+      <segment>
+        <source>aide nettement</source>
+        <target>helps clearly</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.justesse.peu">
+      <segment>
+        <source>change peu de chose</source>
+        <target>changes little</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.justesse.nuit">
+      <segment>
+        <source>nuit nettement</source>
+        <target>hurts clearly</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.attente">
+      <segment>
+        <source>Pour votre attente, la phrase</source>
+        <target>For your wait, the phrase</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.attente.court">
+      <segment>
+        <source>la raccourcit</source>
+        <target>shortens it</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.attente.pareil">
+      <segment>
+        <source>ne la change pas</source>
+        <target>does not change it</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.refaire.attente.long">
+      <segment>
+        <source>l’allonge</source>
+        <target>lengthens it</target>
+      </segment>
+    </unit>
+    <unit id="formation.partie.refaire">
+      <segment>
+        <source>À vous de refaire</source>
+        <target>Try it again</target>
+      </segment>
+    </unit>
+    <unit id="formation.refaire.attente">
+      <segment>
+        <source> Il s’ouvre une fois votre première réponse corrigée. </source>
+        <target>It opens once your first answer has been corrected.</target>
+      </segment>
+    </unit>
+    <unit id="pari.refaire.titre">
+      <segment>
+        <source>À refaire</source>
+        <target>One more try</target>
+      </segment>
+    </unit>
+    <unit id="pari.refaire.repondre">
+      <segment>
+        <source> Je réponds </source>
+        <target>Submit my answer</target>
+      </segment>
+    </unit>
+    <unit id="pari.refaire.bienVu">
+      <segment>
+        <source>Bien vu</source>
+        <target>Well spotted</target>
+      </segment>
+    </unit>
+    <unit id="pari.refaire.pasEncore">
+      <segment>
+        <source>Pas encore</source>
+        <target>Not yet</target>
+      </segment>
+    </unit>
+    <unit id="pari.refaire.sansReponse">
+      <segment>
+        <source>Donnez votre réponse avant de valider.</source>
+        <target>Give your answer before you confirm.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

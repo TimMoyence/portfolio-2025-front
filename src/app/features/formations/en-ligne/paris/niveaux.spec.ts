@@ -7,7 +7,7 @@ import { texteDe } from '../../../../../testing/texte/textes-dom';
 import {
   cheminDeLaFormation,
   FORMATIONS_EN_LIGNE,
-} from '../../../../core/config/formations-en-ligne';
+} from '../../../../core/config/formations/formations-en-ligne';
 import { FORMATIONS } from '../../catalogue/formations-list.data';
 import { CONTENUS } from '../contenus/contenus';
 

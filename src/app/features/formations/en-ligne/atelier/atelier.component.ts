@@ -5,6 +5,7 @@ import {
   type ElementRef,
   inject,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -13,7 +14,10 @@ import ATELIERS_SERVIS from '../../../../../../contrat/ateliers-servis.gen.json'
 import type { CorrectionRendueDto } from '../../../../../../contrat/types.gen';
 import { zCorrigerUnAtelierRequestDto } from '../../../../../../contrat/zod.gen';
 import { longueurDeLaSaisie } from '../../../../../cours/runtime/core/texte/longueur-de-texte';
-import type { SlugDeFormation } from '../../../../core/config/formations-en-ligne';
+import {
+  type SlugDAtelier,
+  SUFFIXE_DU_REFAIRE,
+} from '../../../../core/config/formations/formations-en-ligne';
 import { injecterLocaleDeLaPage } from '../../../../core/config/locale-de-la-page';
 import { limiteDeLaReponse } from '../../../../core/http/limite-de-debit';
 import { HoneypotDirective } from '../../../../shared/directives/honeypot.directive';
@@ -55,7 +59,8 @@ function ecartDeLongueur(reponse: string): string {
   styleUrl: './atelier.component.scss',
 })
 export class AtelierComponent {
-  readonly slug = input.required<SlugDeFormation>();
+  readonly slug = input.required<SlugDAtelier>();
+  readonly fini = output();
 
   private readonly zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
   private readonly correcteur = inject(CorrecteurDAtelier);
@@ -70,6 +75,9 @@ export class AtelierComponent {
 
   protected readonly enonce = computed(() => ATELIERS_SERVIS[this.slug()][this.langue]);
   protected readonly ecart = computed(() => ecartDeLongueur(this.reponse()));
+  protected readonly prefixe = computed(() =>
+    this.slug().endsWith(SUFFIXE_DU_REFAIRE) ? 'refaire' : 'atelier',
+  );
 
   constructor() {
     reprendreLaSaisieDejaPresente(this.zone, this.reponse);
@@ -106,6 +114,7 @@ export class AtelierComponent {
       this.renvoyerAuCorrige(limiteDeLaReponse(erreur) === null ? INDISPONIBLE : TROP_D_ENVOIS);
     } finally {
       this.enCours.set(false);
+      this.fini.emit();
     }
   }
 

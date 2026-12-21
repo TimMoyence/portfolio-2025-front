@@ -22,6 +22,13 @@ export function reponseEnClair(pari: Pari, reponse: readonly number[]): string {
   return $localize`:@@pari.deux-reponses:${une}:une:\u00a0; ${autre}:autre:`;
 }
 
+export function pariARefaire(pari: Pari): Pari {
+  const { situation, echange, piece } = pari.refaire;
+  return pari.forme === 'curseur'
+    ? { ...pari, situation, echange, piece, curseur: pari.refaire.curseur }
+    : { ...pari, situation, echange, piece, questions: pari.refaire.questions };
+}
+
 export function issueDuPari(pari: Pari, reponse: readonly number[]): IssueDUnPari {
   const rejointLaMesure =
     pari.forme === 'curseur'

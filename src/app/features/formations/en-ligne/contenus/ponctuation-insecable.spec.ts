@@ -3,7 +3,7 @@ import { of } from 'rxjs';
 import {
   FORMATIONS_EN_LIGNE,
   type SlugDeFormation,
-} from '../../../../core/config/formations-en-ligne';
+} from '../../../../core/config/formations/formations-en-ligne';
 import { ATELIER_PORT } from '../../../../core/ports/atelier.port';
 import {
   AVIS_RENDU,

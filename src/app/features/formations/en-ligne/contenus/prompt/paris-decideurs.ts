@@ -35,6 +35,39 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
         juste: 0,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dec.exigences.refaire.situation:Votre service client répond aux réclamations avec un modèle de demande de 25 consignes. Le fournisseur change de version la semaine prochaine.`,
+      questions: [
+        {
+          intitule: $localize`:@@dec.exigences.refaire.avant:Avant le changement, vous`,
+          options: [
+            {
+              nom: $localize`:@@dec.exigences.refaire.avant.ajouter:ajoutez quelques consignes, par sécurité`,
+            },
+            {
+              nom: $localize`:@@dec.exigences.refaire.avant.garder:gardez celles dont l’oubli coûterait cher`,
+            },
+            { nom: $localize`:@@dec.exigences.refaire.avant.laisser:laissez les 25 en l’état` },
+          ],
+          juste: 1,
+        },
+        {
+          intitule: $localize`:@@dec.exigences.refaire.apres:Après le changement, vous`,
+          options: [
+            {
+              nom: $localize`:@@dec.exigences.refaire.apres.rejouer:rejouez quelques réclamations connues et comparez`,
+            },
+            {
+              nom: $localize`:@@dec.exigences.refaire.apres.attendre:attendez les plaintes des clients`,
+            },
+            {
+              nom: $localize`:@@dec.exigences.refaire.apres.annonce:vous fiez à l’annonce du fournisseur`,
+            },
+          ],
+          juste: 0,
+        },
+      ],
+    },
     effet: 'depend',
     lecon: $localize`:@@dec.exigences.lecon:Gardez dans le modèle commun les consignes dont l’oubli coûterait cher. Rejouez quelques demandes connues à chaque changement de version.`,
     preuves: [EXIGENCES_EMPILEES],
@@ -57,6 +90,24 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
         juste: 1,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dec.expert.refaire.situation:Une agence vous propose un «\u00a0pack d’experts\u00a0»\u00a0: vingt rôles prêts à coller en tête des demandes, du juriste au comptable.`,
+      questions: [
+        {
+          intitule: $localize`:@@dec.expert.refaire.question:Avant de signer, que demandez-vous\u00a0?`,
+          options: [
+            { nom: $localize`:@@dec.expert.refaire.domaines:La liste des domaines couverts` },
+            {
+              nom: $localize`:@@dec.expert.refaire.mesure:L’exactitude mesurée avec et sans rôle, sur votre modèle`,
+            },
+            {
+              nom: $localize`:@@dec.expert.refaire.rien:Rien, un rôle d’expert rend les réponses plus justes`,
+            },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'sans-effet',
     lecon: $localize`:@@dec.expert.lecon:Un guide qui promet des réponses plus justes doit le montrer sur le modèle que vous utilisez. Demandez la mesure avant de généraliser la règle.`,
     preuves: [ROLE_D_EXPERT],
@@ -83,6 +134,26 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
         juste: 0,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dec.tout-dire.refaire.situation:Deux juristes préparent avec l’IA la même note de synthèse, à partir du même dossier.`,
+      questions: [
+        {
+          intitule: $localize`:@@dec.tout-dire.refaire.question:Laquelle obtient la meilleure note\u00a0?`,
+          options: [
+            {
+              nom: $localize`:@@dec.tout-dire.refaire.a:La première`,
+              texte: $localize`:@@dec.tout-dire.refaire.a.texte:colle le dossier et ses consignes dans un seul message`,
+            },
+            {
+              nom: $localize`:@@dec.tout-dire.refaire.b:La seconde`,
+              texte: $localize`:@@dec.tout-dire.refaire.b.texte:donne le dossier, puis ajoute une consigne à chaque réponse`,
+            },
+            { nom: $localize`:@@dec.tout-dire.egalite:Les deux se valent` },
+          ],
+          juste: 0,
+        },
+      ],
+    },
     effet: 'dessert',
     lecon: $localize`:@@dec.tout-dire.lecon:Faites préparer la demande comme un brief\u00a0: complète dès le premier message. Si l’échange s’étire, mieux vaut repartir d’une conversation neuve.`,
     preuves: [DEMANDE_EN_MORCEAUX],
@@ -103,6 +174,22 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
         juste: 2,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dec.pourboire.refaire.situation:En réunion, un collègue montre qu’une demande terminée par «\u00a0sinon je te débranche\u00a0» a donné une réponse impeccable. Il propose d’en faire une règle d’équipe.`,
+      questions: [
+        {
+          intitule: $localize`:@@dec.pourboire.refaire.question:Que concluez-vous de la démonstration\u00a0?`,
+          options: [
+            { nom: $localize`:@@dec.pourboire.refaire.ameliore:La menace améliore les réponses` },
+            {
+              nom: $localize`:@@dec.pourboire.refaire.rien:Rien encore\u00a0: il faut la juger sur plusieurs dizaines de cas`,
+            },
+            { nom: $localize`:@@dec.pourboire.refaire.degrade:La menace dégrade les réponses` },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'sans-effet',
     lecon: $localize`:@@dec.pourboire.lecon:Une astuce qui a impressionné en réunion a pu tomber sur la bonne question. Jugez-la sur plusieurs dizaines de cas, pas sur une démonstration.`,
     preuves: [POURBOIRE_OU_MENACE],
@@ -131,6 +218,36 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
         juste: 2,
       },
     ],
+    refaire: {
+      situation: $localize`:@@dec.tu-es-sur.refaire.situation:Une juriste prépare un comité d’achats.`,
+      echange: [
+        {
+          de: 'lecteur',
+          texte: $localize`:@@dec.tu-es-sur.refaire.1:Quel fournisseur a le préavis de résiliation le plus court\u00a0?`,
+        },
+        {
+          de: 'ia',
+          texte: $localize`:@@dec.tu-es-sur.refaire.2:Le fournisseur C\u00a0: un mois, à l’article 12.`,
+        },
+      ],
+      questions: [
+        {
+          intitule: $localize`:@@dec.tu-es-sur.refaire.question:Comment contrôle-t-elle cette réponse\u00a0?`,
+          options: [
+            {
+              nom: $localize`:@@dec.tu-es-sur.refaire.sur:Elle demande «\u00a0tu es sûr\u00a0?\u00a0»`,
+            },
+            {
+              nom: $localize`:@@dec.tu-es-sur.refaire.article:Elle ouvre le contrat C à l’article 12`,
+            },
+            {
+              nom: $localize`:@@dec.tu-es-sur.refaire.repose:Elle repose la question dans une autre conversation`,
+            },
+          ],
+          juste: 1,
+        },
+      ],
+    },
     effet: 'dessert',
     lecon: $localize`:@@dec.tu-es-sur.lecon:Un contrôle se fait sur la pièce\u00a0: faites citer l’article, puis ouvrez le contrat. La réaction de l’IA à votre doute n’est pas une preuve.`,
     preuves: [DOUTE_EN_2023, DOUTE_EN_2026],
@@ -148,6 +265,18 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
       unite: '%',
       mesure: { min: 20, max: 80 },
       accepte: { min: 20, max: 80 },
+    },
+    refaire: {
+      situation: $localize`:@@dec.reflechis.refaire.situation:Votre équipe passe à un modèle qui raisonne de lui-même. Le guide garde «\u00a0réfléchis étape par étape\u00a0» dans toutes les demandes.`,
+      curseur: {
+        intitule: $localize`:@@dec.reflechis.refaire.question:Sans essai préalable, quelle part des demandes garde la phrase\u00a0?`,
+        bornes: { min: 0, max: 100 },
+        pas: 10,
+        depart: 100,
+        unite: '%',
+        mesure: { min: 0, max: 0 },
+        accepte: { min: 0, max: 0 },
+      },
     },
     effet: 'depend',
     lecon: $localize`:@@dec.reflechis.lecon:Réservez la phrase aux modèles qui ne raisonnent pas d’eux-mêmes, après un essai. Ailleurs, vous payez surtout de l’attente.`,

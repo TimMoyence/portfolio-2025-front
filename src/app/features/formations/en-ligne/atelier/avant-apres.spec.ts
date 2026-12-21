@@ -3,7 +3,7 @@ import type { CorrectionRendueDto } from '../../../../../../contrat/types.gen';
 import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import { texteDe } from '../../../../../testing/texte/textes-dom';
-import type { SlugDeFormation } from '../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 
