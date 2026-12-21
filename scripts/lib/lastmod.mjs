@@ -25,6 +25,17 @@ export const SOURCES_DES_PAGES = {
       ),
     ]),
   ),
+  ...Object.fromEntries(
+    ['decideurs', 'developpeurs'].map((niveau) => [
+      `/formations/ia-contredit-ia-${niveau}`,
+      [
+        'titres',
+        `contredire/ia-contredit-ia-${niveau}`,
+        `contredire/paris-${niveau}`,
+        'contredire/preuves',
+      ].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
+    ]),
+  ),
   '/terms': ['src/app/features/annexes/terms'],
   '/privacy': ['src/app/features/annexes/privacy'],
   '/login': ['src/app/features/auth'],

@@ -74,10 +74,15 @@ describe('CAT-04 · puces de parcours', () => {
 });
 
 describe('CAT-2 · le filtre vit dans l’adresse', () => {
-  const DECIDEURS = ['/formations/prompt-decideurs', '/formations/audit-seo-diy'];
+  const DECIDEURS = [
+    '/formations/prompt-decideurs',
+    '/formations/audit-seo-diy',
+    '/formations/ia-contredit-ia-decideurs',
+  ];
   const DEVELOPPEURS = [
     '/formations/prompt-developpeurs',
     '/formations/prouver-son-code-avec-une-ia',
+    '/formations/ia-contredit-ia-developpeurs',
   ];
   let catalogue: CatalogueRoute;
   const pressees = (): readonly string[] =>

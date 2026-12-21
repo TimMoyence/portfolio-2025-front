@@ -144,6 +144,13 @@ export const FORMATIONS: readonly FormationCard[] = [
     parcours: 'decideurs',
   }),
   formationEnLigne({
+    slug: 'ia-contredit-ia-decideurs',
+    assistants: NOMS_D_ASSISTANTS,
+    badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
+    description: $localize`:@@formations-list.icd.dec.description:Faire départager deux offres par une IA, lui demander de revoir sa réponse\u00a0: pariez sur cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.`,
+    parcours: 'decideurs',
+  }),
+  formationEnLigne({
     slug: 'prompt-developpeurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dev.badge:Agents de code`,
@@ -154,6 +161,13 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'prouver-son-code-avec-une-ia',
     badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
     description: $localize`:@@formations-list.prouver.description:Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel\u00a0: un calcul d’horaires qui oubliait la pause de midi.`,
+    parcours: 'developpeurs',
+  }),
+  formationEnLigne({
+    slug: 'ia-contredit-ia-developpeurs',
+    assistants: NOMS_D_ASSISTANTS,
+    badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
+    description: $localize`:@@formations-list.icd.dev.description:Une IA relit le code d’une autre, se corrige, départage deux correctifs\u00a0: pariez sur cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.`,
     parcours: 'developpeurs',
   }),
   coursEnSeance({

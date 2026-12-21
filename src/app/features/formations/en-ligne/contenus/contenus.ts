@@ -2,6 +2,8 @@ import type { SlugDeFormation } from '../../../../core/config/formations/formati
 import type { ContenuDeFormation } from '../formation.model';
 import { AUDIT_SEO_DIY } from './audit-seo-diy';
 import { AUTOMATISER_AVEC_IA } from './automatiser-avec-ia';
+import { IA_CONTREDIT_IA_DECIDEURS } from './contredire/ia-contredit-ia-decideurs';
+import { IA_CONTREDIT_IA_DEVELOPPEURS } from './contredire/ia-contredit-ia-developpeurs';
 import { PROMPT_GRAND_PUBLIC } from './prompt/prompt-grand-public';
 import { PROMPT_DECIDEURS } from './prompt/prompt-decideurs';
 import { PROMPT_DEVELOPPEURS } from './prompt/prompt-developpeurs';
@@ -14,4 +16,6 @@ export const CONTENUS: Readonly<Record<SlugDeFormation, ContenuDeFormation>> = {
   'automatiser-avec-ia': AUTOMATISER_AVEC_IA,
   'audit-seo-diy': AUDIT_SEO_DIY,
   'prouver-son-code-avec-une-ia': PROUVER_SON_CODE_AVEC_UNE_IA,
+  'ia-contredit-ia-decideurs': IA_CONTREDIT_IA_DECIDEURS,
+  'ia-contredit-ia-developpeurs': IA_CONTREDIT_IA_DEVELOPPEURS,
 };

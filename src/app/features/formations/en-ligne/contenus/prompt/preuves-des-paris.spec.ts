@@ -1,12 +1,12 @@
 import { formationMontee } from '../../../../../../testing/formations/formation-montee';
 import {
-  NIVEAUX_DU_PROMPT,
   parisDe,
   parisMontes,
   type ParisMontes,
 } from '../../../../../../testing/formations/paris-montes';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
+import { FORMATIONS_A_PARIER } from '../titres';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
@@ -62,7 +62,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     );
   });
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → aucun résultat sans mesure, modèles, date, limite et lien arXiv`, () => {
       expect(parisDe(slug).length).toBeGreaterThan(4);
       for (const { preuves } of parisDe(slug)) {
@@ -122,7 +122,7 @@ const preuvesPosees = (paris: ParisMontes, slug: SlugDeFormation, pratique: stri
 };
 
 describe('RES-1 · le chiffre en grand est tiré de sa mesure', () => {
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → chaque preuve posée montre son chiffre tiré de sa mesure, puis replie sa limite et sa source`, () => {
       const paris = parisMontes(parisDe(slug));
 

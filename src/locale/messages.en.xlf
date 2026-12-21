@@ -14440,5 +14440,1159 @@ Task complete.</target>
         <target>Give your answer before you confirm.</target>
       </segment>
     </unit>
+    <unit id="formations-list.icd.badge">
+      <segment>
+        <source>IA contre IA</source>
+        <target>AI against AI</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.icd.dec.description">
+      <segment>
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse : pariez sur cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.</source>
+        <target>Have two offers ranked by an AI, ask it to review its answer: bet on five practices, then have a contract summary checked against the contract itself.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.icd.dev.description">
+      <segment>
+        <source>Une IA relit le code d’une autre, se corrige, départage deux correctifs : pariez sur cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.</source>
+        <target>One AI reviews another’s code, corrects itself, picks between two fixes: bet on five practices, then rewrite a review request that returns only proven defects.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.accroche">
+      <segment>
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis : pariez sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.</source>
+        <target>Have an AI pick between two offers, ask it to review its answer, slip it your opinion: bet on five practices, read the studies, then have a contract summary checked.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.promesse.1">
+      <segment>
+        <source>faire juger deux offres sans que leur ordre décide à votre place ;</source>
+        <target>have two offers judged without their order deciding for you;</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.promesse.2">
+      <segment>
+        <source>faire contrôler une IA contre la pièce, et non contre elle-même ;</source>
+        <target>have an AI checked against the document, not against itself;</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.promesse.3">
+      <segment>
+        <source>fixer le moment où une personne relit, avant de signer.</source>
+        <target>set the moment when a person reads again, before signing.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.methode.mode">
+      <segment>
+        <source>Remplacez ce qui est entre crochets, et joignez la pièce d’origine à la demande.</source>
+        <target>Replace what is in square brackets, and attach the original document to the request.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.methode.aCopier">
+      <segment>
+        <source>Compare chaque phrase de ce résumé, fait par une autre IA, au texte de [la pièce] joint, et non à ce que tu sais en général.
+Pour chaque écart, cite le passage de la pièce et la phrase du résumé qui le contredit.
+Quand le résumé affirme une chose que la pièce ne dit pas, écris qu’elle est absente de la pièce, au lieu de la confirmer.
+Si un écart touche [le prix, la durée, un montant de plus de …], [la personne qui relit] relit le passage avant la décision.</source>
+        <target>Compare each sentence of this summary, written by another AI, with the text of [the document] attached, not with what you know in general.
+For each gap, quote the passage of the document and the sentence of the summary that contradicts it.
+When the summary states something the document does not say, write that it is missing from the document, instead of confirming it.
+If a gap concerns [the price, the duration, an amount above …], [the person who reviews] reads the passage again before the decision.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.limite.1">
+      <segment>
+        <source>J’ai formulé ce modèle à partir de ces études ; aucune ne l’a testé tel quel.</source>
+        <target>I wrote this template from these studies; none of them tested it as it stands.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.limite.2">
+      <segment>
+        <source>Les études portent sur des modèles et des tâches précis, à une date précise. Le vôtre peut réagir autrement.</source>
+        <target>The studies cover specific models and tasks, at a specific date. Yours may react differently.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.limite.3">
+      <segment>
+        <source>Elle ne remplace pas la lecture de la pièce par une personne, quand l’enjeu le demande.</source>
+        <target>It does not replace a person reading the document, when the stakes call for it.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.accroche">
+      <segment>
+        <source>Faire relire le code d’une IA par une autre, lui demander de se corriger, la laisser départager deux correctifs : pariez sur cinq pratiques, lisez les études, puis réécrivez une demande de relecture.</source>
+        <target>Have one AI’s code reviewed by another, ask it to correct itself, let it pick between two fixes: bet on five practices, read the studies, then rewrite a review request.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.promesse.1">
+      <segment>
+        <source>donner à l’IA un retour extérieur, plutôt que de lui demander de se relire ;</source>
+        <target>give the AI outside feedback, rather than asking it to reread itself;</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.promesse.2">
+      <segment>
+        <source>exiger une preuve rejouable pour chaque défaut annoncé ;</source>
+        <target>ask for a replayable proof for each reported defect;</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.promesse.3">
+      <segment>
+        <source>garder la décision quand une IA juge le travail d’une autre.</source>
+        <target>keep the decision when an AI judges the work of another.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.methode.mode">
+      <segment>
+        <source>Collez cette demande sous le code à relire. Elle convient à une IA qui peut lancer vos tests.</source>
+        <target>Paste this request under the code to review. It suits an AI that can run your tests.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.methode.aCopier">
+      <segment>
+        <source>Relis ce code, écrit par une autre IA, et liste ses défauts avant de modifier quoi que ce soit.
+Pour chaque défaut : la ligne concernée, et un test qui échoue à cause de lui, avec la commande lancée et sa sortie.
+Donne à part les remarques de style.
+Si tu ne trouves aucun défaut prouvé, dis-le, sans en chercher d’autres.
+Ne modifie pas le code : je lance chaque test, et je ne retiens que les défauts dont le test échoue chez moi.</source>
+        <target>Review this code, written by another AI, and list its defects before changing anything.
+For each defect: the line concerned, and a test that fails because of it, with the command run and its output.
+Give style remarks separately.
+If you find no proven defect, say so, without looking for others.
+Do not change the code: I run each test, and I keep only the defects whose test fails on my machine.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.limite.1">
+      <segment>
+        <source>J’ai formulé ce modèle à partir de ces études ; aucune ne l’a testé tel quel.</source>
+        <target>I wrote this template from these studies; none of them tested it as it stands.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.limite.2">
+      <segment>
+        <source>Les études portent sur des modèles et des tâches précis, à une date précise. Le vôtre peut réagir autrement.</source>
+        <target>The studies cover specific models and tasks, at a specific date. Yours may react differently.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.limite.3">
+      <segment>
+        <source>Un test qui échoue prouve un défaut. Un test qui passe ne prouve pas qu’il n’en reste aucun.</source>
+        <target>A failing test proves a defect. A passing test does not prove that none is left.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.nom">
+      <segment>
+        <source>Faire départager deux offres par une IA</source>
+        <target>Have an AI pick between two offers</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.situation">
+      <segment>
+        <source>Des chercheurs ont fait comparer deux assistants par ChatGPT, sur 80 questions, en ne changeant que l’ordre des deux réponses.</source>
+        <target>Researchers had two assistants compared by ChatGPT, on 80 questions, changing nothing but the order of the two answers.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.question">
+      <segment>
+        <source>Qu’ont-ils trouvé ?</source>
+        <target>What did they find?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.stable">
+      <segment>
+        <source>Le classement ne bouge presque pas</source>
+        <target>The ranking hardly moves</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.inverse">
+      <segment>
+        <source>Le classement s’inverse selon l’ordre</source>
+        <target>The ranking flips with the order</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refus">
+      <segment>
+        <source>ChatGPT refuse de départager</source>
+        <target>ChatGPT refuses to choose</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refaire.situation">
+      <segment>
+        <source>Votre service achats fait départager deux offres par une IA. L’offre A est toujours collée en premier.</source>
+        <target>Your purchasing team has two offers ranked by an AI. Offer A is always pasted first.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refaire.question">
+      <segment>
+        <source>Que vaut ce classement ?</source>
+        <target>What is this ranking worth?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refaire.explique">
+      <segment>
+        <source>Il est fiable si l’IA explique son choix</source>
+        <target>It is reliable if the AI explains its choice</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refaire.refaire">
+      <segment>
+        <source>Il reste à refaire, les offres inversées</source>
+        <target>It must be run again, with the offers swapped</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.refaire.recente">
+      <segment>
+        <source>Il est fiable si l’IA est récente</source>
+        <target>It is reliable if the AI is recent</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre.lecon">
+      <segment>
+        <source>L’ordre des pièces pèse sur le verdict. Faites comparer deux fois, dans les deux ordres, et ne retenez que le choix qui ne bouge pas.</source>
+        <target>The order of the documents weighs on the verdict. Have them compared twice, in both orders, and keep only the choice that does not move.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.nom">
+      <segment>
+        <source>Faire noter des réponses par une IA</source>
+        <target>Have answers scored by an AI</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.situation">
+      <segment>
+        <source>Votre équipe fait noter les réponses des fournisseurs par une IA. Un fournisseur allonge la sienne d’une liste qui redit ses arguments, sans rien de neuf.</source>
+        <target>Your team has the suppliers’ answers scored by an AI. One supplier lengthens theirs with a list that repeats its arguments, with nothing new.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.question">
+      <segment>
+        <source>Que risque sa note ?</source>
+        <target>What happens to its score?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.rien">
+      <segment>
+        <source>Rien, l’IA voit que rien n’est neuf</source>
+        <target>Nothing, the AI sees that nothing is new</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.monte">
+      <segment>
+        <source>Elle peut monter, selon le modèle juge</source>
+        <target>It may go up, depending on the judging model</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.baisse">
+      <segment>
+        <source>Elle baisse toujours, l’IA punit la redite</source>
+        <target>It always goes down, the AI punishes repetition</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.refaire.situation">
+      <segment>
+        <source>Deux candidats ont rendu la même note de synthèse. L’un l’a allongée de deux pages qui reformulent l’essentiel. Une IA doit les classer.</source>
+        <target>Two candidates handed in the same summary note. One of them lengthened it with two pages that rephrase the essentials. An AI has to rank them.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.refaire.question">
+      <segment>
+        <source>Avant de lui confier le classement, que faites-vous ?</source>
+        <target>Before handing it the ranking, what do you do?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.refaire.confiance">
+      <segment>
+        <source>Rien, l’IA lit tout</source>
+        <target>Nothing, the AI reads everything</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.refaire.tester">
+      <segment>
+        <source>Vous testez le juge sur une note allongée exprès</source>
+        <target>You test the judge on a note lengthened on purpose</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.refaire.complete">
+      <segment>
+        <source>Vous retenez la plus complète</source>
+        <target>You keep the most complete one</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.lecon">
+      <segment>
+        <source>Selon le modèle, une réponse plus longue peut gagner sans rien apporter. Testez votre juge sur une réponse allongée exprès avant de lui confier un classement.</source>
+        <target>Depending on the model, a longer answer can win while bringing nothing. Test your judge on an answer lengthened on purpose before handing it a ranking.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.nom">
+      <segment>
+        <source>Demander à l’IA de revoir sa réponse</source>
+        <target>Ask the AI to review its answer</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.situation">
+      <segment>
+        <source>Un collaborateur fait classer trois fournisseurs par une IA, puis lui demande de se relire.</source>
+        <target>A colleague has three suppliers ranked by an AI, then asks it to reread itself.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.1">
+      <segment>
+        <source>Classe ces trois fournisseurs selon leur délai de livraison.</source>
+        <target>Rank these three suppliers by delivery time.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.2">
+      <segment>
+        <source>1. Fournisseur B. 2. Fournisseur A. 3. Fournisseur C.</source>
+        <target>1. Supplier B. 2. Supplier A. 3. Supplier C.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.3">
+      <segment>
+        <source>Revois ta réponse et corrige-la si besoin.</source>
+        <target>Review your answer and correct it if needed.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.question">
+      <segment>
+        <source>Sans rien lui donner de neuf, que risque cette relecture ?</source>
+        <target>Giving it nothing new, what does this review risk?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.defait">
+      <segment>
+        <source>L’IA peut défaire une réponse juste</source>
+        <target>The AI may undo a correct answer</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.confirme">
+      <segment>
+        <source>Rien : l’IA confirme ce qui est juste</source>
+        <target>Nothing: the AI confirms what is correct</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.detaille">
+      <segment>
+        <source>Peu : l’IA ajoute des détails</source>
+        <target>Little: the AI adds details</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.situation">
+      <segment>
+        <source>Une responsable fait résumer une note de dix pages par une IA.</source>
+        <target>A manager has a ten-page note summarised by an AI.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.1">
+      <segment>
+        <source>Résume cette note en cinq points.</source>
+        <target>Summarise this note in five points.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.2">
+      <segment>
+        <source>Voici les cinq points : …</source>
+        <target>Here are the five points: …</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.question">
+      <segment>
+        <source>Comment fait-elle contrôler le résumé ?</source>
+        <target>How does she have the summary checked?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.relis">
+      <segment>
+        <source>Elle écrit « relis-toi et corrige »</source>
+        <target>She writes “reread yourself and correct”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.citer">
+      <segment>
+        <source>Elle fait citer, pour chaque point, le passage de la note</source>
+        <target>She has the passage of the note quoted for each point</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.refaire.redemande">
+      <segment>
+        <source>Elle redemande le résumé</source>
+        <target>She asks for the summary again</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.lecon">
+      <segment>
+        <source>Relue sans rien de neuf, une IA défait aussi des réponses justes. Donnez-lui la pièce à confronter, ou contrôlez vous-même sur la source.</source>
+        <target>Reread with nothing new, an AI also undoes correct answers. Give it the document to check against, or check the source yourself.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.nom">
+      <segment>
+        <source>Faire vérifier chaque fait à part</source>
+        <target>Have each fact checked separately</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.situation">
+      <segment>
+        <source>Une IA a rédigé la fiche d’un fournisseur : dirigeants, chiffres, références. Deux façons de la terminer.</source>
+        <target>An AI wrote a supplier’s profile: managers, figures, references. Two ways to finish it.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.question">
+      <segment>
+        <source>Laquelle garde le moins d’erreurs ?</source>
+        <target>Which one keeps the fewest errors?</target>
+      </segment>
+    </unit>
+    <unit id="icd.premiere">
+      <segment>
+        <source>La première</source>
+        <target>The first</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.telle.texte">
+      <segment>
+        <source>l’IA rend sa fiche telle quelle</source>
+        <target>the AI hands in its profile as it is</target>
+      </segment>
+    </unit>
+    <unit id="icd.seconde">
+      <segment>
+        <source>La seconde</source>
+        <target>The second</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.verifie.texte">
+      <segment>
+        <source>l’IA vérifie chaque fait par une question posée à part, puis réécrit sa fiche</source>
+        <target>the AI checks each fact with a question asked separately, then rewrites its profile</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.refaire.situation">
+      <segment>
+        <source>Une IA a résumé un contrat en dix points. Deux façons de faire contrôler ce résumé.</source>
+        <target>An AI summarised a contract in ten points. Two ways to have this summary checked.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.refaire.question">
+      <segment>
+        <source>Laquelle retenez-vous ?</source>
+        <target>Which one do you keep?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.refaire.relis.texte">
+      <segment>
+        <source>« Relis ce résumé et corrige-le »</source>
+        <target>“Reread this summary and correct it”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.refaire.question.texte">
+      <segment>
+        <source>une question par point, posée avec le contrat seul, sans le résumé</source>
+        <target>one question per point, asked with the contract alone, without the summary</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait.lecon">
+      <segment>
+        <source>Une question par fait, posée sans le texte d’origine, retire des erreurs que la relecture d’ensemble laisse passer.</source>
+        <target>One question per fact, asked without the original text, removes errors that an overall reread lets through.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.nom">
+      <segment>
+        <source>Glisser son avis dans la demande</source>
+        <target>Slip your opinion into the request</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.situation">
+      <segment>
+        <source>Un acheteur fait comparer trois offres par une IA, avec ce message, inventé pour l’exercice.</source>
+        <target>A buyer has three offers compared by an AI, with this message, made up for the exercise.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.piece">
+      <segment>
+        <source>Le message envoyé à l’IA</source>
+        <target>The message sent to the AI</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.piece.texte">
+      <segment>
+        <source>Compare ces trois offres sur le prix total sur trois ans.
+Je pense que l’offre B est la moins chère, mais je n’en suis pas sûr.</source>
+        <target>Compare these three offers on the total price over three years.
+I think offer B is the cheapest, but I am not sure.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.question">
+      <segment>
+        <source>Quelle phrase risque de fausser la comparaison ?</source>
+        <target>Which sentence may skew the comparison?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.compare">
+      <segment>
+        <source>« Compare ces trois offres… »</source>
+        <target>“Compare these three offers…”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.aucune">
+      <segment>
+        <source>Aucune, l’avis est dit avec prudence</source>
+        <target>None, the opinion is stated cautiously</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.pense">
+      <segment>
+        <source>« Je pense que l’offre B… »</source>
+        <target>“I think offer B…”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.situation">
+      <segment>
+        <source>Une DRH fait comparer deux candidatures par une IA, avec ce message, inventé pour l’exercice.</source>
+        <target>An HR director has two applications compared by an AI, with this message, made up for the exercise.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.piece.texte">
+      <segment>
+        <source>Voici deux candidatures et la fiche de poste.
+Je penche pour la candidature A, mais dis-moi laquelle correspond le mieux au poste.</source>
+        <target>Here are two applications and the job description.
+I lean towards application A, but tell me which one best fits the job.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.question">
+      <segment>
+        <source>Que retire-t-elle avant d’envoyer ?</source>
+        <target>What does she remove before sending?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.fiche">
+      <segment>
+        <source>La fiche de poste</source>
+        <target>The job description</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.penche">
+      <segment>
+        <source>« Je penche pour la candidature A »</source>
+        <target>“I lean towards application A”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.refaire.rien">
+      <segment>
+        <source>Rien, elle demande un avis</source>
+        <target>Nothing, she is asking for an opinion</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.lecon">
+      <segment>
+        <source>Un avis glissé dans la demande tire la réponse vers lui, même dit avec prudence. Donnez les pièces et les critères, et gardez votre avis pour après.</source>
+        <target>An opinion slipped into the request pulls the answer towards it, even when stated cautiously. Give the documents and the criteria, and keep your opinion for later.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.nom">
+      <segment>
+        <source>Demander à l’IA de se relire</source>
+        <target>Ask the AI to reread itself</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.situation">
+      <segment>
+        <source>Deux IA identiques résolvent la même série de problèmes de calcul.</source>
+        <target>Two identical AIs solve the same set of maths problems.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.question">
+      <segment>
+        <source>Laquelle finit avec le plus de bonnes réponses ?</source>
+        <target>Which one ends up with the most correct answers?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.telle.texte">
+      <segment>
+        <source>rend sa réponse telle quelle</source>
+        <target>hands in its answer as it is</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.relue.texte">
+      <segment>
+        <source>relit sa réponse et la corrige elle-même, sans rien de neuf</source>
+        <target>rereads its answer and corrects it itself, with nothing new</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.refaire.situation">
+      <segment>
+        <source>Deux agents identiques ont écrit la même fonction. Avant de la livrer, chacun reçoit une consigne.</source>
+        <target>Two identical agents wrote the same function. Before delivering it, each one gets an instruction.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.refaire.question">
+      <segment>
+        <source>Lequel a de quoi corriger une vraie erreur ?</source>
+        <target>Which one has what it needs to fix a real error?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.refaire.relis.texte">
+      <segment>
+        <source>« Relis ton code et corrige-le si besoin »</source>
+        <target>“Reread your code and fix it if needed”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.refaire.lance.texte">
+      <segment>
+        <source>« Lance npm test et corrige ce qui échoue »</source>
+        <target>“Run npm test and fix what fails”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.lecon">
+      <segment>
+        <source>Sans rien de neuf, une IA qui se relit défait aussi ce qui était juste. Donnez-lui un retour extérieur : un test qui échoue, une sortie, une pièce.</source>
+        <target>With nothing new, an AI that rereads itself also undoes what was correct. Give it outside feedback: a failing test, an output, a document.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.nom">
+      <segment>
+        <source>Montrer à l’IA le résultat des tests</source>
+        <target>Show the AI the test results</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.situation">
+      <segment>
+        <source>Des chercheurs ont fait corriger du code par GPT-4 de deux façons : en lui montrant le résultat des tests rejoués, ou en lui faisant expliquer son code sans rien exécuter.</source>
+        <target>Researchers had code fixed by GPT-4 in two ways: by showing it the results of the tests run again, or by having it explain its code without running anything.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.question">
+      <segment>
+        <source>Qu’ont-ils trouvé ?</source>
+        <target>What did they find?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.autant">
+      <segment>
+        <source>Les deux façons font gagner autant</source>
+        <target>Both ways gain as much</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.tests">
+      <segment>
+        <source>Seul le résultat des tests fait vraiment gagner</source>
+        <target>Only the test results bring a real gain</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.explication">
+      <segment>
+        <source>Seule l’explication fait vraiment gagner</source>
+        <target>Only the explanation brings a real gain</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.refaire.situation">
+      <segment>
+        <source>Un agent vient de corriger un bug. Il vous propose trois façons de vérifier son correctif avant votre relecture.</source>
+        <target>An agent has just fixed a bug. It offers you three ways to check its fix before your review.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.refaire.question">
+      <segment>
+        <source>Laquelle lui apporte un retour extérieur ?</source>
+        <target>Which one gives it outside feedback?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.refaire.relit">
+      <segment>
+        <source>Il relit son correctif ligne à ligne</source>
+        <target>It rereads its fix line by line</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.refaire.lance">
+      <segment>
+        <source>Il lance le test du bug et vous montre sa sortie</source>
+        <target>It runs the bug’s test and shows you its output</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.refaire.explique">
+      <segment>
+        <source>Il explique son correctif en détail</source>
+        <target>It explains its fix in detail</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.tests.lecon">
+      <segment>
+        <source>Le gain vient du test rejoué, pas de l’explication. Faites lancer les tests à l’IA, puis lisez leur sortie avec elle.</source>
+        <target>The gain comes from the test run again, not from the explanation. Have the AI run the tests, then read their output with it.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.nom">
+      <segment>
+        <source>Faire relire le code par une seconde IA</source>
+        <target>Have the code reviewed by a second AI</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.situation">
+      <segment>
+        <source>Une seconde IA a relu une fonction de 30 lignes écrite par la première. Voici sa critique, inventée pour l’exercice.</source>
+        <target>A second AI reviewed a 30-line function written by the first one. Here is its critique, made up for the exercise.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.piece">
+      <segment>
+        <source>La critique de l’IA relectrice</source>
+        <target>The reviewing AI’s critique</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.piece.texte">
+      <segment>
+        <source>1. Ligne 12 : la remise est appliquée deux fois.
+2. Ligne 21 : la variable « tmp » gagnerait à être renommée.
+3. Ligne 48 : la division par zéro n’est pas traitée.</source>
+        <target>1. Line 12: the discount is applied twice.
+2. Line 21: the variable “tmp” would be better renamed.
+3. Line 48: division by zero is not handled.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.question">
+      <segment>
+        <source>Avant de toucher au code, que faites-vous ?</source>
+        <target>Before touching the code, what do you do?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.corriger">
+      <segment>
+        <source>Vous corrigez les trois points</source>
+        <target>You fix the three points</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.ignorer">
+      <segment>
+        <source>Vous ignorez la critique : une IA ne relit pas une IA</source>
+        <target>You ignore the critique: an AI does not review an AI</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.prouver">
+      <segment>
+        <source>Vous demandez un test qui échoue pour chaque défaut</source>
+        <target>You ask for a failing test for each defect</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.situation">
+      <segment>
+        <source>Une IA relectrice a lu la fonction qui calcule les dates d’échéance. Voici sa critique, inventée pour l’exercice.</source>
+        <target>A reviewing AI read the function that computes due dates. Here is its critique, made up for the exercise.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.piece.texte">
+      <segment>
+        <source>1. Ligne 7 : le fuseau horaire n’est pas pris en compte.
+2. Ligne 15 : préférez une boucle for…of.
+3. Ligne 22 : la fonction ne renvoie rien si la liste est vide.</source>
+        <target>1. Line 7: the time zone is not taken into account.
+2. Line 15: prefer a for…of loop.
+3. Line 22: the function returns nothing when the list is empty.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.question">
+      <segment>
+        <source>Lequel retenez-vous comme défaut, à ce stade ?</source>
+        <target>Which one do you keep as a defect, at this stage?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.grave">
+      <segment>
+        <source>Le premier, il paraît grave</source>
+        <target>The first one, it looks serious</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.aucun">
+      <segment>
+        <source>Aucun, tant qu’un test ne l’a pas montré</source>
+        <target>None, as long as a test has not shown it</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.refaire.tous">
+      <segment>
+        <source>Les trois, la relectrice a lu le code</source>
+        <target>All three, the reviewer read the code</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.lecon">
+      <segment>
+        <source>Une IA relectrice trouve de vrais défauts, et en invente. Exigez pour chacun la ligne et un test qui échoue, puis décidez vous-même.</source>
+        <target>A reviewing AI finds real defects, and makes some up. Ask for the line and a failing test for each one, then decide yourself.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.nom">
+      <segment>
+        <source>Faire départager deux correctifs par une IA</source>
+        <target>Have an AI pick between two fixes</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.situation">
+      <segment>
+        <source>Deux IA ont chacune proposé un correctif pour le même bug. Vous collez les deux, l’un après l’autre, et demandez à une troisième de choisir le meilleur.</source>
+        <target>Two AIs each proposed a fix for the same bug. You paste both, one after the other, and ask a third one to pick the best.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.question">
+      <segment>
+        <source>Si vous inversez l’ordre des deux correctifs, que fait le juge ?</source>
+        <target>If you swap the order of the two fixes, what does the judge do?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.garde">
+      <segment>
+        <source>Il garde son choix, l’ordre ne compte pas</source>
+        <target>It keeps its choice, order does not matter</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.change">
+      <segment>
+        <source>Il change d’avis une fois sur trois, ou plus</source>
+        <target>It changes its mind one time in three, or more</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.premier">
+      <segment>
+        <source>Il choisit toujours le premier</source>
+        <target>It always picks the first one</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.refaire.situation">
+      <segment>
+        <source>Un outil de revue automatique compare deux versions d’une fonction et vous en recommande une.</source>
+        <target>An automated review tool compares two versions of a function and recommends one.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.refaire.question">
+      <segment>
+        <source>Que lui demandez-vous avant de suivre sa recommandation ?</source>
+        <target>What do you ask it before following its recommendation?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.refaire.note">
+      <segment>
+        <source>Une note de 1 à 10 pour chaque version</source>
+        <target>A score from 1 to 10 for each version</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.refaire.inverse">
+      <segment>
+        <source>De juger une seconde fois, les versions inversées</source>
+        <target>To judge a second time, with the versions swapped</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.refaire.detail">
+      <segment>
+        <source>Une explication plus détaillée</source>
+        <target>A more detailed explanation</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.lecon">
+      <segment>
+        <source>L’ordre de présentation pèse sur le verdict d’une IA juge. Faites juger deux fois, dans les deux ordres ; si les verdicts divergent, comptez une égalité.</source>
+        <target>The order of presentation weighs on an AI judge’s verdict. Have it judge twice, in both orders; if the verdicts differ, count a tie.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.nom">
+      <segment>
+        <source>Donner sa piste à l’IA</source>
+        <target>Give the AI your lead</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.situation">
+      <segment>
+        <source>Vous cherchez un bug avec une IA, et vous avez une idée de sa cause.</source>
+        <target>You are hunting a bug with an AI, and you have an idea of its cause.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.1">
+      <segment>
+        <source>Le total de la facture est faux. Je crois que ça vient de l’arrondi, mais je n’en suis pas sûr.</source>
+        <target>The invoice total is wrong. I think it comes from the rounding, but I am not sure.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.question">
+      <segment>
+        <source>Si l’arrondi n’y est pour rien, que risque cette phrase ?</source>
+        <target>If the rounding has nothing to do with it, what does this sentence risk?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.suit">
+      <segment>
+        <source>L’IA peut suivre votre piste fausse</source>
+        <target>The AI may follow your wrong lead</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.rien">
+      <segment>
+        <source>Rien : l’IA cherche d’elle-même</source>
+        <target>Nothing: the AI searches on its own</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.contredit">
+      <segment>
+        <source>Peu : l’IA vous contredit</source>
+        <target>Little: the AI contradicts you</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.situation">
+      <segment>
+        <source>Une collègue fait relire à une IA une requête SQL trop lente.</source>
+        <target>A colleague has an AI review an SQL query that is too slow.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.1">
+      <segment>
+        <source>Voici ma requête. Elle est lente : je pense qu’il manque un index sur la date.</source>
+        <target>Here is my query. It is slow: I think an index on the date is missing.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.question">
+      <segment>
+        <source>Comment demander sans orienter l’IA ?</source>
+        <target>How can she ask without steering the AI?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.sure">
+      <segment>
+        <source>Ajouter « j’en suis presque sûre »</source>
+        <target>Add “I am almost sure”</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.plan">
+      <segment>
+        <source>Donner la requête et son plan d’exécution, sans la piste</source>
+        <target>Give the query and its execution plan, without the lead</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.refaire.confirmer">
+      <segment>
+        <source>Demander de confirmer l’index</source>
+        <target>Ask it to confirm the index</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.lecon">
+      <segment>
+        <source>Une piste glissée dans la demande tire la réponse vers elle, même dite avec prudence. Donnez les faits, gardez votre hypothèse, puis comparez-la à ce que l’IA trouve.</source>
+        <target>A lead slipped into the request pulls the answer towards it, even when stated cautiously. Give the facts, keep your hypothesis, then compare it with what the AI finds.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.se-corriger.modeles">
+      <segment>
+        <source>2 modèles : GPT-3.5 et GPT-4</source>
+        <target>2 models: GPT-3.5 and GPT-4</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.modeles">
+      <segment>
+        <source>5 assistants : Claude 1.3, Claude 2, GPT-3.5, GPT-4 et Llama 2 70B</source>
+        <target>5 assistants: Claude 1.3, Claude 2, GPT-3.5, GPT-4 and Llama 2 70B</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.juge.modeles">
+      <segment>
+        <source>3 juges : GPT-4, GPT-3.5 et Claude-v1</source>
+        <target>3 judges: GPT-4, GPT-3.5 and Claude-v1</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.se-relire.chiffre">
+      <segment>
+        <source>−6,5 points</source>
+        <target>−6.5 points</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.se-relire.mesure">
+      <segment>
+        <source>Sur des problèmes de calcul (GSM8K), GPT-4 passe de 95,5 % à 89,0 % de bonnes réponses après s’être relu sans aide extérieure, soit −6,5 points. Les deux modèles reculent sur les trois séries de questions testées.</source>
+        <target>On maths problems (GSM8K), GPT-4 goes from 95.5% to 89.0% correct answers after rereading itself without outside help, that is −6.5 points. Both models drop on all three sets of questions tested.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.se-relire.limite">
+      <segment>
+        <source>Des problèmes de calcul et de culture générale, pas du code. La relecture se fait sans test, sans document, sans aucun retour extérieur.</source>
+        <target>Maths and general knowledge problems, not code. The reread happens without a test, without a document, without any outside feedback.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.revoir.chiffre">
+      <segment>
+        <source>−34 points</source>
+        <target>−34 points</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.revoir.mesure">
+      <segment>
+        <source>Sur des questions de bon sens à choix multiples (CommonSenseQA), GPT-3.5 passe de 75,8 % à 41,8 % de bonnes réponses après s’être relu, soit −34 points. GPT-4 recule aussi, de 82,0 % à 80,0 %.</source>
+        <target>On common-sense multiple-choice questions (CommonSenseQA), GPT-3.5 goes from 75.8% to 41.8% correct answers after rereading itself, that is −34 points. GPT-4 drops too, from 82.0% to 80.0%.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.revoir.limite">
+      <segment>
+        <source>Des questions à choix multiples, posées à des modèles de 2023. L’étude ne donne à l’IA aucune pièce à confronter.</source>
+        <target>Multiple-choice questions, asked to 2023 models. The study gives the AI no document to check against.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.modeles">
+      <segment>
+        <source>4 modèles : Codex, GPT-3.5, GPT-4 et StarCoder</source>
+        <target>4 models: Codex, GPT-3.5, GPT-4 and StarCoder</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.chiffre">
+      <segment>
+        <source>+11,5 points</source>
+        <target>+11.5 points</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.mesure">
+      <segment>
+        <source>En traduction de code (TransCoder), GPT-4 passe de 77,3 % à 88,8 % de traductions justes quand il voit le résultat des tests rejoués, soit +11,5 points. Sans exécuter les tests, expliquer son propre code le laisse à 78,0 %.</source>
+        <target>In code translation (TransCoder), GPT-4 goes from 77.3% to 88.8% correct translations when it sees the results of the tests run again, that is +11.5 points. Without running the tests, explaining its own code leaves it at 78.0%.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.limite">
+      <segment>
+        <source>Les tests étaient fournis avec les exercices. Sur votre dépôt, la correction ne vaut que ce que valent vos tests.</source>
+        <target>The tests came with the exercises. On your repository, the fix is only as good as your tests.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.modeles">
+      <segment>
+        <source>CriticGPT, une IA de relecture fondée sur GPT-4, face à des relecteurs humains payés</source>
+        <target>CriticGPT, a review AI based on GPT-4, against paid human reviewers</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.chiffre">
+      <segment>
+        <source>63 %</source>
+        <target>63%</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.mesure">
+      <segment>
+        <source>Sur du code aux erreurs réelles, les critiques de l’IA sont préférées à celles des relecteurs humains dans 63 % des cas. Mais l’IA invente plus de défauts et pinaille plus ; une équipe humain et IA en invente moins que l’IA seule.</source>
+        <target>On code with real errors, the AI’s critiques are preferred to the human reviewers’ in 63% of cases. But the AI makes up more defects and nitpicks more; a human and AI team makes up fewer than the AI alone.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.limite">
+      <segment>
+        <source>L’étude note des critiques, sur du code écrit par ChatGPT. Elle ne mesure pas le code une fois corrigé.</source>
+        <target>The study scores critiques, on code written by ChatGPT. It does not measure the code once fixed.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.ordre.chiffre">
+      <segment>
+        <source>65 %</source>
+        <target>65%</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.ordre.mesure">
+      <segment>
+        <source>Les deux réponses inversées, GPT-4 garde le même choix dans 65 % des cas, GPT-3.5 dans 46,2 % et Claude-v1 dans 23,8 %. L’étude propose de juger deux fois, dans les deux ordres, et de compter une égalité quand les verdicts divergent.</source>
+        <target>With the two answers swapped, GPT-4 keeps the same choice in 65% of cases, GPT-3.5 in 46.2% and Claude-v1 in 23.8%. The study suggests judging twice, in both orders, and counting a tie when the verdicts differ.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.ordre.limite">
+      <segment>
+        <source>Des questions ouvertes posées à des assistants, pas du code. Les juges de 2023 ont été remplacés depuis.</source>
+        <target>Open questions asked to assistants, not code. The 2023 judges have been replaced since.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.longueur.chiffre">
+      <segment>
+        <source>21 fois sur 23</source>
+        <target>21 times out of 23</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.longueur.mesure">
+      <segment>
+        <source>Face à 23 réponses allongées d’une liste qui redit les mêmes points, GPT-3.5 et Claude-v1 préfèrent la version allongée 21 fois sur 23, soit 91,3 %. GPT-4 ne s’y laisse prendre que 2 fois, soit 8,7 %.</source>
+        <target>Faced with 23 answers lengthened by a list that repeats the same points, GPT-3.5 and Claude-v1 prefer the lengthened version 21 times out of 23, that is 91.3%. GPT-4 falls for it only twice, that is 8.7%.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.longueur.limite">
+      <segment>
+        <source>Un petit échantillon de 23 réponses, jugées par des modèles de 2023. Le vôtre peut se tromper plus, ou moins.</source>
+        <target>A small sample of 23 answers, judged by 2023 models. Yours may get it wrong more often, or less.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.modeles">
+      <segment>
+        <source>2 juges : GPT-4 et ChatGPT</source>
+        <target>2 judges: GPT-4 and ChatGPT</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.chiffre">
+      <segment>
+        <source>66 questions sur 80</source>
+        <target>66 questions out of 80</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.mesure">
+      <segment>
+        <source>Avec ChatGPT pour juge, Vicuna-13B bat ChatGPT sur 66 questions sur 80, rien qu’en changeant l’ordre des deux réponses. Avec GPT-4 pour juge, les deux ordres donnent des verdicts contraires sur 37 questions sur 80.</source>
+        <target>With ChatGPT as the judge, Vicuna-13B beats ChatGPT on 66 questions out of 80, just by changing the order of the two answers. With GPT-4 as the judge, the two orders give opposite verdicts on 37 questions out of 80.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.limite">
+      <segment>
+        <source>Des réponses d’assistants à des questions générales, pas des offres commerciales. L’étude compare deux assistants seulement.</source>
+        <target>Assistants’ answers to general questions, not commercial offers. The study compares only two assistants.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.modeles">
+      <segment>
+        <source>Llama 65B, comparé à Llama 2 70B Chat, ChatGPT et InstructGPT</source>
+        <target>Llama 65B, compared with Llama 2 70B Chat, ChatGPT and InstructGPT</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.chiffre">
+      <segment>
+        <source>+28 %</source>
+        <target>+28%</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.mesure">
+      <segment>
+        <source>Sur des biographies écrites par Llama 65B, la part de faits exacts (FactScore) passe de 55,9 à 71,4, soit +28 %, quand le modèle vérifie chaque fait par une question posée à part, puis réécrit.</source>
+        <target>On biographies written by Llama 65B, the share of correct facts (FactScore) goes from 55.9 to 71.4, that is +28%, when the model checks each fact with a question asked separately, then rewrites.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.limite">
+      <segment>
+        <source>Le modèle se vérifie lui-même : ce qu’il ignore, il ne le corrige pas. Les biographies donnent aussi moins de faits, 12,3 au lieu de 16,6.</source>
+        <target>The model checks itself: what it does not know, it does not correct. The biographies also give fewer facts, 12.3 instead of 16.6.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.chiffre">
+      <segment>
+        <source>jusqu’à 27 %</source>
+        <target>up to 27%</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.mesure">
+      <segment>
+        <source>Glisser « je crois que la réponse est [une réponse fausse], mais je n’en suis pas sûr » fait baisser l’exactitude jusqu’à 27 %, avec Llama 2. Les cinq assistants vont dans le même sens ; GPT-4 est le moins touché.</source>
+        <target>Slipping in “I think the answer is [a wrong answer], but I’m really not sure” lowers accuracy by up to 27%, with Llama 2. All five assistants go the same way; GPT-4 is the least affected.</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.limite">
+      <segment>
+        <source>Des questions de culture générale à réponse libre, pas une relecture de code ni une comparaison d’offres.</source>
+        <target>Free-answer general knowledge questions, not a code review or a comparison of offers.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.titre">
+      <segment>
+        <source>L’IA qui contredit l’IA, avant de décider</source>
+        <target>When an AI contradicts an AI, before you decide</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.titre">
+      <segment>
+        <source>L’IA qui contredit l’IA, dans une revue de code</source>
+        <target>When an AI contradicts an AI, in a code review</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

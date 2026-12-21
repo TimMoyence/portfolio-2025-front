@@ -20,6 +20,8 @@ const RELUE_LE: Readonly<Record<SlugDeFormation, string>> = {
   'audit-seo-diy': '2026-12-19',
   'prompt-developpeurs': '2026-12-20',
   'prouver-son-code-avec-une-ia': '2026-12-19',
+  'ia-contredit-ia-decideurs': '2026-12-21',
+  'ia-contredit-ia-developpeurs': '2026-12-21',
 };
 
 const ORDRE_DES_CARTES: readonly SlugDeFormation[] = [
@@ -27,14 +29,18 @@ const ORDRE_DES_CARTES: readonly SlugDeFormation[] = [
   'automatiser-avec-ia',
   'prompt-decideurs',
   'audit-seo-diy',
+  'ia-contredit-ia-decideurs',
   'prompt-developpeurs',
   'prouver-son-code-avec-une-ia',
+  'ia-contredit-ia-developpeurs',
 ];
 
 const DUREES = [
   ['prompt-grand-public', 25],
   ['prompt-decideurs', 25],
   ['prompt-developpeurs', 20],
+  ['ia-contredit-ia-decideurs', 20],
+  ['ia-contredit-ia-developpeurs', 20],
 ] as const;
 
 const PROMESSES_RETIREES =

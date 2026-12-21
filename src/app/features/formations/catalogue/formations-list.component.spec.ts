@@ -42,7 +42,7 @@ describe('FormationsListComponent', () => {
     expect(liensAffiches(fixture.nativeElement as HTMLElement)).toEqual(
       jasmine.arrayWithExactContents(FORMATIONS.map(({ link }) => link)),
     );
-    expect(FORMATIONS.length - enSeance.length).toBe(6);
+    expect(FORMATIONS.length - enSeance.length).toBe(8);
     expect(enSeance.length).toBe(COURS_EN_SEANCE.length);
   });
 

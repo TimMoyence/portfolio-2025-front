@@ -4,12 +4,9 @@ import {
   buildCurseur,
   buildDuel,
 } from '../../../../../../testing/factories/formations/pari.factory';
-import {
-  NIVEAUX_DU_PROMPT,
-  parisDe,
-  parisMontes,
-} from '../../../../../../testing/formations/paris-montes';
+import { parisDe, parisMontes } from '../../../../../../testing/formations/paris-montes';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
+import { FORMATIONS_A_PARIER } from '../../contenus/titres';
 
 const SANS_CHOIX = 'Choisissez une réponse avant de parier.';
 const CADRANS_INCOMPLETS = 'Répondez aux deux questions avant de parier.';
@@ -166,7 +163,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     expect(formulaires.flatMap((f) => [...f.querySelectorAll('input:checked')])).toEqual([]);
   });
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → tous les paris posés, rien n’est envoyé ni gardé`, () => {
       const requetes = [spyOn(window, 'fetch'), spyOn(XMLHttpRequest.prototype, 'open')];
       const avant = contenuDuStockage();

@@ -28,7 +28,7 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
   it('AGENTS.md écrit par l’agent : aucune différence sur les tâches → « Ça ne change rien »', () => {
     const resultat = resultatPose('prompt-developpeurs', 'contexte');
 
-    expect(resultat).toContain('La mesure : Aucune différence fiable');
+    expect(resultat).toContain('La mesure\u00a0: Aucune différence fiable');
     expect(resultat).toContain('Ça ne change rien');
   });
 

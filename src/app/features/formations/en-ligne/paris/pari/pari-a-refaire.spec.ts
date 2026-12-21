@@ -1,9 +1,6 @@
-import {
-  NIVEAUX_DU_PROMPT,
-  parisDe,
-  parisMontes,
-} from '../../../../../../testing/formations/paris-montes';
+import { parisDe, parisMontes } from '../../../../../../testing/formations/paris-montes';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
+import { FORMATIONS_A_PARIER } from '../../contenus/titres';
 import { pariARefaire } from '../issue-d-un-pari';
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ');
@@ -14,7 +11,7 @@ const formeRendue = (zone: HTMLElement | null): string => {
 };
 
 describe('ETA-1 · chaque pari se refait sur un cas neuf', () => {
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     const paris = parisDe(slug);
 
     paris.forEach((pari, rang) => {

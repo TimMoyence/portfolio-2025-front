@@ -4,6 +4,7 @@ import {
   buildDuel,
 } from '../../../../../testing/factories/formations/pari.factory';
 import { NIVEAUX_DU_PROMPT, parisDe } from '../../../../../testing/formations/paris-montes';
+import { FORMATIONS_A_PARIER } from '../contenus/titres';
 import { intervalleEnClair, issueDuPari, pariARefaire, reponseEnClair } from './issue-d-un-pari';
 
 describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comprises', () => {
@@ -94,7 +95,7 @@ describe('ETA-1 · pariARefaire pose le cas neuf dans la forme du pari', () => {
     expect(issueDuPari(aRefaire, [40])).toBe('dementi');
   });
 
-  const publies = NIVEAUX_DU_PROMPT.flatMap(parisDe);
+  const publies = FORMATIONS_A_PARIER.flatMap(parisDe);
 
   for (const pari of publies) {
     it(`${pari.pratique} (${pari.forme}) → un cas neuf, sa réponse juste confirmée, son départ démenti`, () => {

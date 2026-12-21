@@ -4,6 +4,8 @@ export const NIVEAUX_JOUES: Readonly<Record<string, number>> = {
   'prompt-grand-public': 6,
   'prompt-decideurs': 6,
   'prompt-developpeurs': 5,
+  'ia-contredit-ia-decideurs': 5,
+  'ia-contredit-ia-developpeurs': 5,
 };
 
 export const pariNumero = (page: Page, rang: number): Locator => page.locator('.pari').nth(rang);

@@ -3,6 +3,7 @@ import { devoileUnResultat } from '../../../../../../testing/formations/resultat
 import { FORMATIONS } from '../../../catalogue/formations-list.data';
 import type { Pari } from '../../paris/pari.model';
 import { CONTENUS } from '../contenus';
+import { FORMATIONS_A_PARIER } from '../titres';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
@@ -42,7 +43,7 @@ describe('PAR-4 · aucun motif ne se devine d’un pari à l’autre', () => {
     expect(plusLongueSuite([])).toBe(0);
   });
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → formes mêlées, jamais deux voisines identiques`, () => {
       const formes = parisDe(slug).map(({ forme }) => forme);
 

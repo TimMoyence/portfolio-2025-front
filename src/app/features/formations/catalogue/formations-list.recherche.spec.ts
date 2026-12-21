@@ -21,6 +21,8 @@ const B3_02 = '/formations/b3-02-formules-et-ia-analyste';
 const AUTOMATISER = '/formations/automatiser-avec-ia';
 const AUDIT = '/formations/audit-seo-diy';
 const PROUVER = '/formations/prouver-son-code-avec-une-ia';
+const IA_DECIDEURS = '/formations/ia-contredit-ia-decideurs';
+const IA_DEVELOPPEURS = '/formations/ia-contredit-ia-developpeurs';
 
 describe('CAT-03 · recherche dans le catalogue', () => {
   const page = montagePage(FormationsListComponent);
@@ -52,8 +54,8 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(droite).toEqual([B2_01]);
-    expect(typographique).toEqual([PROUVER, B3_02]);
-    expect(liensAffiches(racine())).toEqual([PROUVER, B3_02]);
+    expect(typographique).toEqual([IA_DECIDEURS, PROUVER, IA_DEVELOPPEURS, B3_02]);
+    expect(liensAffiches(racine())).toEqual(typographique);
   });
 
   it('CAT-03 · réduit les espaces internes de la saisie à un seul', () => {
@@ -85,16 +87,17 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
-      ['Toutes', 2],
+      ['Toutes', 4],
       ['Grand public', 0],
-      ['Décideurs', 0],
-      ['Développeurs', 1],
+      ['Décideurs', 1],
+      ['Développeurs', 2],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
       ['Bachelor 3', 1],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
-      ['Développeurs', 1],
+      ['Décideurs', 1],
+      ['Développeurs', 2],
       ['Bachelor 3', 1],
     ]);
   });
@@ -108,19 +111,21 @@ describe('CAT-03 · recherche dans le catalogue', () => {
   });
 });
 
-describe('CAT-1 · le nom d’un assistant trouve les formations prompt', () => {
+describe('CAT-1 · le nom d’un assistant trouve les formations à parier', () => {
   const page = montagePage(FormationsListComponent);
-  const LES_TROIS_PROMPTS = [
+  const A_PARIER = [
     '/formations/prompt-grand-public',
     '/formations/prompt-decideurs',
+    IA_DECIDEURS,
     '/formations/prompt-developpeurs',
+    IA_DEVELOPPEURS,
   ];
 
   for (const assistant of ['ChatGPT', 'chatgpt', 'Claude', 'Copilot', 'Mistral', 'Gemini']) {
-    it(`« ${assistant} » → exactement les trois formations prompt`, () => {
+    it(`« ${assistant} » → exactement les formations à parier`, () => {
       saisir(page(), assistant);
 
-      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(LES_TROIS_PROMPTS);
+      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(A_PARIER);
     });
   }
 });

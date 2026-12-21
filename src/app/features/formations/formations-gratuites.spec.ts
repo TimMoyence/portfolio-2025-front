@@ -17,11 +17,13 @@ const DEVELOPPEURS = '/formations/prompt-developpeurs';
 const AUTOMATISER = '/formations/automatiser-avec-ia';
 const AUDIT = '/formations/audit-seo-diy';
 const PROUVER = '/formations/prouver-son-code-avec-une-ia';
+const IA_DECIDEURS = '/formations/ia-contredit-ia-decideurs';
+const IA_DEVELOPPEURS = '/formations/ia-contredit-ia-developpeurs';
 
 const PARCOURS_GRATUITS = [
   ['Grand public', 2, [GRAND_PUBLIC, AUTOMATISER]],
-  ['Décideurs', 2, [DECIDEURS, AUDIT]],
-  ['Développeurs', 2, [DEVELOPPEURS, PROUVER]],
+  ['Décideurs', 3, [DECIDEURS, AUDIT, IA_DECIDEURS]],
+  ['Développeurs', 3, [DEVELOPPEURS, PROUVER, IA_DEVELOPPEURS]],
 ];
 
 describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rangées par public', () => {
@@ -41,15 +43,17 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
     });
 
     it('CAT-1 · chaque carte gratuite porte le titre de sa page et promet un atelier corrigé', () => {
-      const cartes = Array.from(racine().querySelectorAll('.formation')).slice(0, 6);
+      const cartes = Array.from(racine().querySelectorAll('.formation')).slice(0, 8);
 
       expect(cartes.map((carte) => carte.querySelector('h3')?.textContent?.trim())).toEqual([
         CONTENUS['prompt-grand-public'].titre,
         CONTENUS['automatiser-avec-ia'].titre,
         CONTENUS['prompt-decideurs'].titre,
         CONTENUS['audit-seo-diy'].titre,
+        CONTENUS['ia-contredit-ia-decideurs'].titre,
         CONTENUS['prompt-developpeurs'].titre,
         CONTENUS['prouver-son-code-avec-une-ia'].titre,
+        CONTENUS['ia-contredit-ia-developpeurs'].titre,
       ]);
       expect(cartes.filter((carte) => !/atelier corrigé/i.test(carte.textContent ?? ''))).toEqual(
         [],
@@ -63,7 +67,7 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
     });
 
     it('PUB-1 · la carte d’un niveau porte son format', () => {
-      const formats = [GRAND_PUBLIC, DECIDEURS, DEVELOPPEURS].map(
+      const formats = [GRAND_PUBLIC, DECIDEURS, IA_DECIDEURS, DEVELOPPEURS, IA_DEVELOPPEURS].map(
         (lien) =>
           racine().querySelector(`a[href="${lien}"]`)?.closest('.formation')?.textContent ?? '',
       );
@@ -89,6 +93,7 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
       expect(liensAffiches(racine())).toEqual([
         DEVELOPPEURS,
         PROUVER,
+        IA_DEVELOPPEURS,
         ...COURS_EN_SEANCE.map((slug) => `/formations/${slug}`),
       ]);
     });
@@ -109,7 +114,7 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
       avantRendu: (fixture) => fixture.componentRef.setInput('famille', 'digitale'),
     });
 
-    it('CAT-1 · PUB-1 · la page digitale sert les six formations, par public', () => {
+    it('CAT-1 · PUB-1 · la page digitale sert les huit formations, par public', () => {
       expect(
         sectionsRendues(page().nativeElement as HTMLElement).map(({ titre, nombre, liens }) => [
           titre,
@@ -132,10 +137,10 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
     });
   }
 
-  it('CAT-1 · PUB-1 · la navigation compte six formations', () => {
+  it('CAT-1 · PUB-1 · la navigation compte huit formations', () => {
     const digitale = ENTREES_DE_FORMATION.find(({ lien }) => lien === '/formations/digitale');
 
-    expect(digitale?.detail).toContain('6 formations');
+    expect(digitale?.detail).toContain('8 formations');
   });
 
   it('CAT-1 · le plan du site ne cite ni IA solopreneurs ni toolkit', () => {

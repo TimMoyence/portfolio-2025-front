@@ -15,8 +15,10 @@ const FORMATIONS = [
   { slug: 'automatiser-avec-ia', dureeEnMinutes: 25, relueLe: '2026-12-19' },
   { slug: 'prompt-decideurs', dureeEnMinutes: 25, relueLe: '2026-12-20' },
   { slug: 'audit-seo-diy', dureeEnMinutes: 20, relueLe: '2026-12-19' },
+  { slug: 'ia-contredit-ia-decideurs', dureeEnMinutes: 20, relueLe: '2026-12-21' },
   { slug: 'prompt-developpeurs', dureeEnMinutes: 20, relueLe: '2026-12-20' },
   { slug: 'prouver-son-code-avec-une-ia', dureeEnMinutes: 30, relueLe: '2026-12-19' },
+  { slug: 'ia-contredit-ia-developpeurs', dureeEnMinutes: 20, relueLe: '2026-12-21' },
 ] as const satisfies readonly FormationDuSite[];
 
 export type SlugDeFormation = (typeof FORMATIONS)[number]['slug'];

@@ -42,6 +42,8 @@ const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'prompt-grand-public': 'What really works in a prompt, day to day',
   'prompt-decideurs': 'What really works in a prompt, when you decide',
   'prompt-developpeurs': 'What really works in a prompt, with a coding agent',
+  'ia-contredit-ia-decideurs': 'When an AI contradicts an AI, before you decide',
+  'ia-contredit-ia-developpeurs': 'When an AI contradicts an AI, in a code review',
 };
 
 const MOTS_FRANCAIS =

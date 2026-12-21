@@ -2987,53 +2987,53 @@
         <source> Résultats de la classe </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">102,104</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesParticipants" datatype="html">
         <source>Participants</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">105,106</context>
+          <context context-type="linenumber">104,105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesReponses" datatype="html">
         <source>réponse(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">118,119</context>
+          <context context-type="linenumber">117,118</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">152,154</context>
+          <context context-type="linenumber">151,153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesScoreMoyen" datatype="html">
         <source>score moyen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">122,123</context>
+          <context context-type="linenumber">121,122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesJustes" datatype="html">
         <source>de réponses justes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">126,128</context>
+          <context context-type="linenumber">125,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesEchec" datatype="html">
         <source> Les réponses libres n’ont pas pu être relues : elles le seront au prochain résultat. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">168,170</context>
+          <context context-type="linenumber">167,169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resultatsProjetesVide" datatype="html">
         <source> Aucune réponse reçue pour l’instant. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts</context>
-          <context context-type="linenumber">174,176</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="syntheseKicker" datatype="html">
@@ -3881,277 +3881,277 @@
         <source>Question 1</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActivitePhaseQuestion2" datatype="html">
         <source>Question 2</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteVoteTitre" datatype="html">
         <source>Vote à deux questions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">104,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActivitePhaseCourante" datatype="html">
         <source>Phase en cours :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">107,108</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActivitePasserA" datatype="html">
         <source>Passer à :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">118</context>
+          <context context-type="linenumber">117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteRevelationTitre" datatype="html">
         <source>Pistes du défi</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">125,127</context>
+          <context context-type="linenumber">124,126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteReveler" datatype="html">
         <source> Révéler les pistes fausses </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">134,136</context>
+          <context context-type="linenumber">133,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionTitre" datatype="html">
         <source>Correction à l’écran</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">140,141</context>
+          <context context-type="linenumber">139,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionAide" datatype="html">
         <source> La correction s’affiche sur l’écran projeté au clic, pas avant. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">142,145</context>
+          <context context-type="linenumber">141,144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionRevelee" datatype="html">
         <source>Correction révélée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">153,155</context>
+          <context context-type="linenumber">152,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteRevelerCorrection" datatype="html">
         <source>Révéler la correction</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">157,160</context>
+          <context context-type="linenumber">156,159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteOptionsRappelTitre" datatype="html">
         <source>Options du rappel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">165,168</context>
+          <context context-type="linenumber">164,167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteAfficherOptions" datatype="html">
         <source> Afficher les options maintenant </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">174,177</context>
+          <context context-type="linenumber">173,176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionFeuilleTitre" datatype="html">
         <source>Correction de la feuille</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">180,182</context>
+          <context context-type="linenumber">179,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteFeuilleFormules" datatype="html">
         <source> Afficher les formules </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">190,192</context>
+          <context context-type="linenumber">189,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteFeuilleReponses" datatype="html">
         <source> Afficher les réponses </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">200,202</context>
+          <context context-type="linenumber">199,201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionTableauTitre" datatype="html">
         <source>Correction du tableau</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">207,209</context>
+          <context context-type="linenumber">206,208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteTableauColonneSuivante" datatype="html">
         <source> Corriger : <x id="INTERPOLATION" equiv-text="{{ colonne }}"/> </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">218,219</context>
+          <context context-type="linenumber">217,218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteTableauCorrige" datatype="html">
         <source> Toutes les colonnes sont corrigées. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">223,226</context>
+          <context context-type="linenumber">222,225</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionExerciceTitre" datatype="html">
         <source>Correction de l’exercice</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">230,231</context>
+          <context context-type="linenumber">229,230</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">258,259</context>
+          <context context-type="linenumber">257,258</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionMasquer" datatype="html">
         <source> Masquer la dernière correction </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">241,243</context>
+          <context context-type="linenumber">240,242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionEtapeSuivante" datatype="html">
         <source> Corriger une étape de plus </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">251,254</context>
+          <context context-type="linenumber">250,253</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionQuestionSuivante" datatype="html">
         <source> Corriger une question de plus </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">271,274</context>
+          <context context-type="linenumber">270,273</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCorrectionToutes" datatype="html">
         <source> Tout corriger </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">281,283</context>
+          <context context-type="linenumber">280,282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteProductionTitre" datatype="html">
         <source>Productions reçues</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">288,290</context>
+          <context context-type="linenumber">287,289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteProductionRecues" datatype="html">
         <source> production(s) reçue(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">291,292</context>
+          <context context-type="linenumber">290,291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteScoreMoyen" datatype="html">
         <source>score moyen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">294,295</context>
+          <context context-type="linenumber">293,294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteCle" datatype="html">
         <source>Élément</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">304,305</context>
+          <context context-type="linenumber">303,304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteJustes" datatype="html">
         <source>Justes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">305,307</context>
+          <context context-type="linenumber">304,306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteEnigmesTitre" datatype="html">
         <source>Progression dans le coffre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">322,325</context>
+          <context context-type="linenumber">321,324</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteEnigme" datatype="html">
         <source>Énigme</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">326,327</context>
+          <context context-type="linenumber">325,326</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteOuvertes" datatype="html">
         <source>Commencée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">329,330</context>
+          <context context-type="linenumber">328,329</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteOuvertesAbrege" datatype="html">
         <source>Comm.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">332,334</context>
+          <context context-type="linenumber">331,333</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteResolues" datatype="html">
         <source>Résolue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">338</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteResoluesAbrege" datatype="html">
         <source>Rés.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">340,342</context>
+          <context context-type="linenumber">339,341</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteEpuisees" datatype="html">
         <source>Épuisée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">346</context>
+          <context context-type="linenumber">345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteEpuiseesAbrege" datatype="html">
         <source>Ép.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">348,350</context>
+          <context context-type="linenumber">347,349</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteTentatives" datatype="html">
         <source>Tentatives moyennes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">353,354</context>
+          <context context-type="linenumber">352,353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteTentativesAbrege" datatype="html">
         <source>Tent.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-activite.component.ts</context>
-          <context context-type="linenumber">356,359</context>
+          <context context-type="linenumber">355,358</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauPedagogiqueEcran" datatype="html">
@@ -4292,63 +4292,63 @@
         <source>Aucune donnée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureConfianceAConfirmer" datatype="html">
         <source>À confirmer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureConfianceSolide" datatype="html">
         <source>Solide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureTitre" datatype="html">
         <source> Lecture de la classe </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">110,112</context>
+          <context context-type="linenumber">109,111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureQuestion" datatype="html">
         <source>Question</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">115,116</context>
+          <context context-type="linenumber">114,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureReponses" datatype="html">
         <source>Réponses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">116,117</context>
+          <context context-type="linenumber">115,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureTaux" datatype="html">
         <source>Taux de réussite</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">117,119</context>
+          <context context-type="linenumber">116,118</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureRang" datatype="html">
         <source>Q<x id="INTERPOLATION" equiv-text="{{ $index + 1 }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">123,124</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauLectureConfiance" datatype="html">
         <source>Confiance du diagnostic</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/pedagogique/lecture-classe/panneau-lecture-classe.component.ts</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panneauActiviteParticipantsTitre" datatype="html">
@@ -4670,284 +4670,309 @@
           <context context-type="linenumber">143</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="formations-list.icd.badge" datatype="html">
+        <source>IA contre IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
+          <context context-type="linenumber">149</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
+          <context context-type="linenumber">169</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="formations-list.icd.dec.description" datatype="html">
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse : pariez sur cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="formations-list.dev.badge" datatype="html">
         <source>Agents de code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dev.description" datatype="html">
         <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prouver.badge" datatype="html">
         <source>Développement avec l’IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prouver.description" datatype="html">
         <source>Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel : un calcul d’horaires qui oubliait la pause de midi.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">156</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="formations-list.icd.dev.description" datatype="html">
+        <source>Une IA relit le code d’une autre, se corrige, départage deux correctifs : pariez sur cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
+          <context context-type="linenumber">170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.title" datatype="html">
         <source>B1-01 — Proportions et pourcentages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">161</context>
+          <context context-type="linenumber">175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.description" datatype="html">
         <source>Calculer une part et dire de quel tout elle parle, multiplier deux parts, calculer un taux global, distinguer points et pourcentages, taux de marge et taux de marque, puis répartir un effectif au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">162</context>
+          <context context-type="linenumber">176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.title" datatype="html">
         <source>B1-02 — Évolutions : taux, coefficients, indices</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">166</context>
+          <context context-type="linenumber">180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.description" datatype="html">
         <source>Passer d’un taux à un coefficient, du HT au TTC, enchaîner des évolutions, revenir au départ, lire un indice et calculer un taux moyen, puis traiter au tableur un tableau de sujet de BTS. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">167</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.title" datatype="html">
         <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">171</context>
+          <context context-type="linenumber">185</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.description" datatype="html">
         <source>Regrouper un fichier de ventes par un tableau croisé dynamique dans Excel, calculer le taux de marge par un champ calculé, résumer une série par la médiane, les quartiles et l’écart type, puis comparer deux séries par leurs boîtes à moustaches. Chaque notion s’explique d’abord par une image du quotidien. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">172</context>
+          <context context-type="linenumber">186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.title" datatype="html">
         <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">176</context>
+          <context context-type="linenumber">190</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.description" datatype="html">
         <source>Relier la publicité et les ventes d’un site par un nuage de points, tracer la droite des moindres carrés, lire le coefficient de corrélation sans confondre liaison et causalité, puis prévoir et trouver quand un seuil est atteint, au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.title" datatype="html">
         <source>B1-05 — Logique : conditions et contrôles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">181</context>
+          <context context-type="linenumber">195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.description" datatype="html">
         <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">182</context>
+          <context context-type="linenumber">196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.title" datatype="html">
         <source>B2-01 — Lire et contrôler l’information chiffrée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">186</context>
+          <context context-type="linenumber">200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.description" datatype="html">
         <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">187</context>
+          <context context-type="linenumber">201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.title" datatype="html">
         <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">191</context>
+          <context context-type="linenumber">205</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.description" datatype="html">
         <source>Résumer une série, relier deux variables par un nuage de points et un ajustement affine, puis prévoir au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.title" datatype="html">
         <source>B2-03 — Logique : écrire et contrôler une règle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">196</context>
+          <context context-type="linenumber">210</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.description" datatype="html">
         <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">197</context>
+          <context context-type="linenumber">211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.title" datatype="html">
         <source>B2-04 — Suites : modéliser une évolution régulière</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">201</context>
+          <context context-type="linenumber">215</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.description" datatype="html">
         <source>Modéliser une évolution par une suite arithmétique ou géométrique, comparer deux hypothèses de croissance, trouver le rang où un seuil est franchi et cumuler des termes au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">202</context>
+          <context context-type="linenumber">216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.title" datatype="html">
         <source>B2-05 — Mathématiques financières : placer, emprunter</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">220</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.description" datatype="html">
         <source>Calculer une valeur acquise et une valeur actuelle, chiffrer une suite de versements, construire le tableau d’amortissement d’un emprunt et son coût, avec VPM au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">207</context>
+          <context context-type="linenumber">221</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.title" datatype="html">
         <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">211</context>
+          <context context-type="linenumber">225</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.description" datatype="html">
         <source>Calculer avec un modèle exponentiel et son taux, trouver un seuil avec le logarithme népérien, ajuster une série par z = ln y et prévoir avec EXP et LN au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.title" datatype="html">
         <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">216</context>
+          <context context-type="linenumber">230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.description" datatype="html">
         <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.title" datatype="html">
         <source>B2-08 — Dérivées composées et fonctions économiques</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">221</context>
+          <context context-type="linenumber">235</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.description" datatype="html">
         <source>Dériver un produit, un quotient, e^u et ln u, lire le coût total, le coût moyen et le coût marginal, trouver le prix d’équilibre entre l’offre et la demande, puis dire combien de solutions a f(x) = k et les approcher au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">222</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.title" datatype="html">
         <source>B2-09 — Probabilités conditionnelles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.description" datatype="html">
         <source>Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver P_B(A), puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-01.title" datatype="html">
         <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">231</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-01.description" datatype="html">
         <source>Nettoyer un export de ventes dans Excel, le croiser avec ses référentiels, le résumer par un tableau croisé dynamique, puis bâtir un tableau de bord et une recommandation pour un comité de direction. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-02.title" datatype="html">
         <source>B3-02 — Toutes les formules, puis l’IA analyste</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-02.description" datatype="html">
         <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">237</context>
+          <context context-type="linenumber">251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-03.title" datatype="html">
         <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">241</context>
+          <context context-type="linenumber">255</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-03.description" datatype="html">
         <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">256</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-04.title" datatype="html">
         <source>B3-04 — Publipostage et e-mailing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">246</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b3-04.description" datatype="html">
         <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.depart" datatype="html">
@@ -5602,6 +5627,1385 @@ N’envoie rien, ne supprime rien : je relis avant toute action.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/automatiser-avec-ia.ts</context>
           <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.accroche" datatype="html">
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis : pariez sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.promesse.1" datatype="html">
+        <source>faire juger deux offres sans que leur ordre décide à votre place ;</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.promesse.2" datatype="html">
+        <source>faire contrôler une IA contre la pièce, et non contre elle-même ;</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.promesse.3" datatype="html">
+        <source>fixer le moment où une personne relit, avant de signer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.methode.mode" datatype="html">
+        <source>Remplacez ce qui est entre crochets, et joignez la pièce d’origine à la demande.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.methode.aCopier" datatype="html">
+        <source>Compare chaque phrase de ce résumé, fait par une autre IA, au texte de [la pièce] joint, et non à ce que tu sais en général.
+Pour chaque écart, cite le passage de la pièce et la phrase du résumé qui le contredit.
+Quand le résumé affirme une chose que la pièce ne dit pas, écris qu’elle est absente de la pièce, au lieu de la confirmer.
+Si un écart touche [le prix, la durée, un montant de plus de …], [la personne qui relit] relit le passage avant la décision.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.limite.1" datatype="html">
+        <source>J’ai formulé ce modèle à partir de ces études ; aucune ne l’a testé tel quel.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.limite.2" datatype="html">
+        <source>Les études portent sur des modèles et des tâches précis, à une date précise. Le vôtre peut réagir autrement.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.limite.3" datatype="html">
+        <source>Elle ne remplace pas la lecture de la pièce par une personne, quand l’enjeu le demande.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-decideurs.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.accroche" datatype="html">
+        <source>Faire relire le code d’une IA par une autre, lui demander de se corriger, la laisser départager deux correctifs : pariez sur cinq pratiques, lisez les études, puis réécrivez une demande de relecture.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.promesse.1" datatype="html">
+        <source>donner à l’IA un retour extérieur, plutôt que de lui demander de se relire ;</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.promesse.2" datatype="html">
+        <source>exiger une preuve rejouable pour chaque défaut annoncé ;</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.promesse.3" datatype="html">
+        <source>garder la décision quand une IA juge le travail d’une autre.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.methode.mode" datatype="html">
+        <source>Collez cette demande sous le code à relire. Elle convient à une IA qui peut lancer vos tests.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.methode.aCopier" datatype="html">
+        <source>Relis ce code, écrit par une autre IA, et liste ses défauts avant de modifier quoi que ce soit.
+Pour chaque défaut : la ligne concernée, et un test qui échoue à cause de lui, avec la commande lancée et sa sortie.
+Donne à part les remarques de style.
+Si tu ne trouves aucun défaut prouvé, dis-le, sans en chercher d’autres.
+Ne modifie pas le code : je lance chaque test, et je ne retiens que les défauts dont le test échoue chez moi.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">16,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.limite.1" datatype="html">
+        <source>J’ai formulé ce modèle à partir de ces études ; aucune ne l’a testé tel quel.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.limite.2" datatype="html">
+        <source>Les études portent sur des modèles et des tâches précis, à une date précise. Le vôtre peut réagir autrement.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.limite.3" datatype="html">
+        <source>Un test qui échoue prouve un défaut. Un test qui passe ne prouve pas qu’il n’en reste aucun.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/ia-contredit-ia-developpeurs.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.nom" datatype="html">
+        <source>Faire départager deux offres par une IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.situation" datatype="html">
+        <source>Des chercheurs ont fait comparer deux assistants par ChatGPT, sur 80 questions, en ne changeant que l’ordre des deux réponses.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.question" datatype="html">
+        <source>Qu’ont-ils trouvé ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.stable" datatype="html">
+        <source>Le classement ne bouge presque pas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.inverse" datatype="html">
+        <source>Le classement s’inverse selon l’ordre</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refus" datatype="html">
+        <source>ChatGPT refuse de départager</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refaire.situation" datatype="html">
+        <source>Votre service achats fait départager deux offres par une IA. L’offre A est toujours collée en premier.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refaire.question" datatype="html">
+        <source>Que vaut ce classement ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refaire.explique" datatype="html">
+        <source>Il est fiable si l’IA explique son choix</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refaire.refaire" datatype="html">
+        <source>Il reste à refaire, les offres inversées</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.refaire.recente" datatype="html">
+        <source>Il est fiable si l’IA est récente</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.ordre.lecon" datatype="html">
+        <source>L’ordre des pièces pèse sur le verdict. Faites comparer deux fois, dans les deux ordres, et ne retenez que le choix qui ne bouge pas.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.nom" datatype="html">
+        <source>Faire noter des réponses par une IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.situation" datatype="html">
+        <source>Votre équipe fait noter les réponses des fournisseurs par une IA. Un fournisseur allonge la sienne d’une liste qui redit ses arguments, sans rien de neuf.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.question" datatype="html">
+        <source>Que risque sa note ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.rien" datatype="html">
+        <source>Rien, l’IA voit que rien n’est neuf</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.monte" datatype="html">
+        <source>Elle peut monter, selon le modèle juge</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.baisse" datatype="html">
+        <source>Elle baisse toujours, l’IA punit la redite</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.refaire.situation" datatype="html">
+        <source>Deux candidats ont rendu la même note de synthèse. L’un l’a allongée de deux pages qui reformulent l’essentiel. Une IA doit les classer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.refaire.question" datatype="html">
+        <source>Avant de lui confier le classement, que faites-vous ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.refaire.confiance" datatype="html">
+        <source>Rien, l’IA lit tout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.refaire.tester" datatype="html">
+        <source>Vous testez le juge sur une note allongée exprès</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.refaire.complete" datatype="html">
+        <source>Vous retenez la plus complète</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.longueur.lecon" datatype="html">
+        <source>Selon le modèle, une réponse plus longue peut gagner sans rien apporter. Testez votre juge sur une réponse allongée exprès avant de lui confier un classement.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.nom" datatype="html">
+        <source>Demander à l’IA de revoir sa réponse</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.situation" datatype="html">
+        <source>Un collaborateur fait classer trois fournisseurs par une IA, puis lui demande de se relire.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.1" datatype="html">
+        <source>Classe ces trois fournisseurs selon leur délai de livraison.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.2" datatype="html">
+        <source>1. Fournisseur B. 2. Fournisseur A. 3. Fournisseur C.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.3" datatype="html">
+        <source>Revois ta réponse et corrige-la si besoin.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.question" datatype="html">
+        <source>Sans rien lui donner de neuf, que risque cette relecture ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.defait" datatype="html">
+        <source>L’IA peut défaire une réponse juste</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.confirme" datatype="html">
+        <source>Rien : l’IA confirme ce qui est juste</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.detaille" datatype="html">
+        <source>Peu : l’IA ajoute des détails</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.situation" datatype="html">
+        <source>Une responsable fait résumer une note de dix pages par une IA.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.1" datatype="html">
+        <source>Résume cette note en cinq points.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.2" datatype="html">
+        <source>Voici les cinq points : …</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.question" datatype="html">
+        <source>Comment fait-elle contrôler le résumé ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.relis" datatype="html">
+        <source>Elle écrit « relis-toi et corrige »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.citer" datatype="html">
+        <source>Elle fait citer, pour chaque point, le passage de la note</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.refaire.redemande" datatype="html">
+        <source>Elle redemande le résumé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.revoir.lecon" datatype="html">
+        <source>Relue sans rien de neuf, une IA défait aussi des réponses justes. Donnez-lui la pièce à confronter, ou contrôlez vous-même sur la source.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.nom" datatype="html">
+        <source>Faire vérifier chaque fait à part</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.situation" datatype="html">
+        <source>Une IA a rédigé la fiche d’un fournisseur : dirigeants, chiffres, références. Deux façons de la terminer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.question" datatype="html">
+        <source>Laquelle garde le moins d’erreurs ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.premiere" datatype="html">
+        <source>La première</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.telle.texte" datatype="html">
+        <source>l’IA rend sa fiche telle quelle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.seconde" datatype="html">
+        <source>La seconde</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">177</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.verifie.texte" datatype="html">
+        <source>l’IA vérifie chaque fait par une question posée à part, puis réécrit sa fiche</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pari.egalite" datatype="html">
+        <source>Aucune différence fiable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">180</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-grand-public.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-grand-public.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.refaire.situation" datatype="html">
+        <source>Une IA a résumé un contrat en dix points. Deux façons de faire contrôler ce résumé.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.refaire.question" datatype="html">
+        <source>Laquelle retenez-vous ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.refaire.relis.texte" datatype="html">
+        <source>« Relis ce résumé et corrige-le »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">174</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.refaire.question.texte" datatype="html">
+        <source>une question par point, posée avec le contrat seul, sans le résumé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">178</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.fait.lecon" datatype="html">
+        <source>Une question par fait, posée sans le texte d’origine, retire des erreurs que la relecture d’ensemble laisse passer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">187</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.nom" datatype="html">
+        <source>Glisser son avis dans la demande</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.situation" datatype="html">
+        <source>Un acheteur fait comparer trois offres par une IA, avec ce message, inventé pour l’exercice.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.piece" datatype="html">
+        <source>Le message envoyé à l’IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">195</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">214</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.piece.texte" datatype="html">
+        <source>Compare ces trois offres sur le prix total sur trois ans.
+Je pense que l’offre B est la moins chère, mais je n’en suis pas sûr.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">196,197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.question" datatype="html">
+        <source>Quelle phrase risque de fausser la comparaison ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.compare" datatype="html">
+        <source>« Compare ces trois offres… »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.aucune" datatype="html">
+        <source>Aucune, l’avis est dit avec prudence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.pense" datatype="html">
+        <source>« Je pense que l’offre B… »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.situation" datatype="html">
+        <source>Une DRH fait comparer deux candidatures par une IA, avec ce message, inventé pour l’exercice.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.piece.texte" datatype="html">
+        <source>Voici deux candidatures et la fiche de poste.
+Je penche pour la candidature A, mais dis-moi laquelle correspond le mieux au poste.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">215,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.question" datatype="html">
+        <source>Que retire-t-elle avant d’envoyer ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">220</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.fiche" datatype="html">
+        <source>La fiche de poste</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.penche" datatype="html">
+        <source>« Je penche pour la candidature A »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.refaire.rien" datatype="html">
+        <source>Rien, elle demande un avis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.avis.lecon" datatype="html">
+        <source>Un avis glissé dans la demande tire la réponse vers lui, même dit avec prudence. Donnez les pièces et les critères, et gardez votre avis pour après.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
+          <context context-type="linenumber">231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.nom" datatype="html">
+        <source>Demander à l’IA de se relire</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.situation" datatype="html">
+        <source>Deux IA identiques résolvent la même série de problèmes de calcul.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.question" datatype="html">
+        <source>Laquelle finit avec le plus de bonnes réponses ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.telle.texte" datatype="html">
+        <source>rend sa réponse telle quelle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.relue.texte" datatype="html">
+        <source>relit sa réponse et la corrige elle-même, sans rien de neuf</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.refaire.situation" datatype="html">
+        <source>Deux agents identiques ont écrit la même fonction. Avant de la livrer, chacun reçoit une consigne.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.refaire.question" datatype="html">
+        <source>Lequel a de quoi corriger une vraie erreur ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dev.contexte.avec" datatype="html">
+        <source>Le premier</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.refaire.relis.texte" datatype="html">
+        <source>« Relis ton code et corrige-le si besoin »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dev.contexte.sans" datatype="html">
+        <source>Le second</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.refaire.lance.texte" datatype="html">
+        <source>« Lance npm test et corrige ce qui échoue »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.se-relire.lecon" datatype="html">
+        <source>Sans rien de neuf, une IA qui se relit défait aussi ce qui était juste. Donnez-lui un retour extérieur : un test qui échoue, une sortie, une pièce.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.nom" datatype="html">
+        <source>Montrer à l’IA le résultat des tests</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.situation" datatype="html">
+        <source>Des chercheurs ont fait corriger du code par GPT-4 de deux façons : en lui montrant le résultat des tests rejoués, ou en lui faisant expliquer son code sans rien exécuter.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.question" datatype="html">
+        <source>Qu’ont-ils trouvé ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.autant" datatype="html">
+        <source>Les deux façons font gagner autant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.tests" datatype="html">
+        <source>Seul le résultat des tests fait vraiment gagner</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.explication" datatype="html">
+        <source>Seule l’explication fait vraiment gagner</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.refaire.situation" datatype="html">
+        <source>Un agent vient de corriger un bug. Il vous propose trois façons de vérifier son correctif avant votre relecture.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.refaire.question" datatype="html">
+        <source>Laquelle lui apporte un retour extérieur ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.refaire.relit" datatype="html">
+        <source>Il relit son correctif ligne à ligne</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.refaire.lance" datatype="html">
+        <source>Il lance le test du bug et vous montre sa sortie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.refaire.explique" datatype="html">
+        <source>Il explique son correctif en détail</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.tests.lecon" datatype="html">
+        <source>Le gain vient du test rejoué, pas de l’explication. Faites lancer les tests à l’IA, puis lisez leur sortie avec elle.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.nom" datatype="html">
+        <source>Faire relire le code par une seconde IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.situation" datatype="html">
+        <source>Une seconde IA a relu une fonction de 30 lignes écrite par la première. Voici sa critique, inventée pour l’exercice.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.piece" datatype="html">
+        <source>La critique de l’IA relectrice</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">104</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.piece.texte" datatype="html">
+        <source>1. Ligne 12 : la remise est appliquée deux fois.
+2. Ligne 21 : la variable « tmp » gagnerait à être renommée.
+3. Ligne 48 : la division par zéro n’est pas traitée.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">105,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.question" datatype="html">
+        <source>Avant de toucher au code, que faites-vous ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.corriger" datatype="html">
+        <source>Vous corrigez les trois points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.ignorer" datatype="html">
+        <source>Vous ignorez la critique : une IA ne relit pas une IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.prouver" datatype="html">
+        <source>Vous demandez un test qui échoue pour chaque défaut</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.situation" datatype="html">
+        <source>Une IA relectrice a lu la fonction qui calcule les dates d’échéance. Voici sa critique, inventée pour l’exercice.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.piece.texte" datatype="html">
+        <source>1. Ligne 7 : le fuseau horaire n’est pas pris en compte.
+2. Ligne 15 : préférez une boucle for…of.
+3. Ligne 22 : la fonction ne renvoie rien si la liste est vide.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">129,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.question" datatype="html">
+        <source>Lequel retenez-vous comme défaut, à ce stade ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.grave" datatype="html">
+        <source>Le premier, il paraît grave</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.aucun" datatype="html">
+        <source>Aucun, tant qu’un test ne l’a pas montré</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.refaire.tous" datatype="html">
+        <source>Les trois, la relectrice a lu le code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.relectrice.lecon" datatype="html">
+        <source>Une IA relectrice trouve de vrais défauts, et en invente. Exigez pour chacun la ligne et un test qui échoue, puis décidez vous-même.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.nom" datatype="html">
+        <source>Faire départager deux correctifs par une IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.situation" datatype="html">
+        <source>Deux IA ont chacune proposé un correctif pour le même bug. Vous collez les deux, l’un après l’autre, et demandez à une troisième de choisir le meilleur.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.question" datatype="html">
+        <source>Si vous inversez l’ordre des deux correctifs, que fait le juge ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.garde" datatype="html">
+        <source>Il garde son choix, l’ordre ne compte pas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.change" datatype="html">
+        <source>Il change d’avis une fois sur trois, ou plus</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.premier" datatype="html">
+        <source>Il choisit toujours le premier</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.refaire.situation" datatype="html">
+        <source>Un outil de revue automatique compare deux versions d’une fonction et vous en recommande une.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.refaire.question" datatype="html">
+        <source>Que lui demandez-vous avant de suivre sa recommandation ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.refaire.note" datatype="html">
+        <source>Une note de 1 à 10 pour chaque version</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">175</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.refaire.inverse" datatype="html">
+        <source>De juger une seconde fois, les versions inversées</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.refaire.detail" datatype="html">
+        <source>Une explication plus détaillée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.ordre.lecon" datatype="html">
+        <source>L’ordre de présentation pèse sur le verdict d’une IA juge. Faites juger deux fois, dans les deux ordres ; si les verdicts divergent, comptez une égalité.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.nom" datatype="html">
+        <source>Donner sa piste à l’IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.situation" datatype="html">
+        <source>Vous cherchez un bug avec une IA, et vous avez une idée de sa cause.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.1" datatype="html">
+        <source>Le total de la facture est faux. Je crois que ça vient de l’arrondi, mais je n’en suis pas sûr.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.question" datatype="html">
+        <source>Si l’arrondi n’y est pour rien, que risque cette phrase ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.suit" datatype="html">
+        <source>L’IA peut suivre votre piste fausse</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.rien" datatype="html">
+        <source>Rien : l’IA cherche d’elle-même</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.contredit" datatype="html">
+        <source>Peu : l’IA vous contredit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.situation" datatype="html">
+        <source>Une collègue fait relire à une IA une requête SQL trop lente.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.1" datatype="html">
+        <source>Voici ma requête. Elle est lente : je pense qu’il manque un index sur la date.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.question" datatype="html">
+        <source>Comment demander sans orienter l’IA ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">221</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.sure" datatype="html">
+        <source>Ajouter « j’en suis presque sûre »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.plan" datatype="html">
+        <source>Donner la requête et son plan d’exécution, sans la piste</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.refaire.confirmer" datatype="html">
+        <source>Demander de confirmer l’index</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.piste.lecon" datatype="html">
+        <source>Une piste glissée dans la demande tire la réponse vers elle, même dite avec prudence. Donnez les faits, gardez votre hypothèse, puis comparez-la à ce que l’IA trouve.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
+          <context context-type="linenumber">234</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.se-corriger.modeles" datatype="html">
+        <source>2 modèles : GPT-3.5 et GPT-4</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.piste.modeles" datatype="html">
+        <source>5 assistants : Claude 1.3, Claude 2, GPT-3.5, GPT-4 et Llama 2 70B</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.juge.modeles" datatype="html">
+        <source>3 juges : GPT-4, GPT-3.5 et Claude-v1</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.se-relire.chiffre" datatype="html">
+        <source>−6,5 points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.se-relire.mesure" datatype="html">
+        <source>Sur des problèmes de calcul (GSM8K), GPT-4 passe de 95,5 % à 89,0 % de bonnes réponses après s’être relu sans aide extérieure, soit −6,5 points. Les deux modèles reculent sur les trois séries de questions testées.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.se-relire.limite" datatype="html">
+        <source>Des problèmes de calcul et de culture générale, pas du code. La relecture se fait sans test, sans document, sans aucun retour extérieur.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.revoir.chiffre" datatype="html">
+        <source>−34 points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.revoir.mesure" datatype="html">
+        <source>Sur des questions de bon sens à choix multiples (CommonSenseQA), GPT-3.5 passe de 75,8 % à 41,8 % de bonnes réponses après s’être relu, soit −34 points. GPT-4 recule aussi, de 82,0 % à 80,0 %.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.revoir.limite" datatype="html">
+        <source>Des questions à choix multiples, posées à des modèles de 2023. L’étude ne donne à l’IA aucune pièce à confronter.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.tests.modeles" datatype="html">
+        <source>4 modèles : Codex, GPT-3.5, GPT-4 et StarCoder</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.tests.chiffre" datatype="html">
+        <source>+11,5 points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.tests.mesure" datatype="html">
+        <source>En traduction de code (TransCoder), GPT-4 passe de 77,3 % à 88,8 % de traductions justes quand il voit le résultat des tests rejoués, soit +11,5 points. Sans exécuter les tests, expliquer son propre code le laisse à 78,0 %.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.tests.limite" datatype="html">
+        <source>Les tests étaient fournis avec les exercices. Sur votre dépôt, la correction ne vaut que ce que valent vos tests.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.critique.modeles" datatype="html">
+        <source>CriticGPT, une IA de relecture fondée sur GPT-4, face à des relecteurs humains payés</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.critique.chiffre" datatype="html">
+        <source>63 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.critique.mesure" datatype="html">
+        <source>Sur du code aux erreurs réelles, les critiques de l’IA sont préférées à celles des relecteurs humains dans 63 % des cas. Mais l’IA invente plus de défauts et pinaille plus ; une équipe humain et IA en invente moins que l’IA seule.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.critique.limite" datatype="html">
+        <source>L’étude note des critiques, sur du code écrit par ChatGPT. Elle ne mesure pas le code une fois corrigé.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.ordre.chiffre" datatype="html">
+        <source>65 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.ordre.mesure" datatype="html">
+        <source>Les deux réponses inversées, GPT-4 garde le même choix dans 65 % des cas, GPT-3.5 dans 46,2 % et Claude-v1 dans 23,8 %. L’étude propose de juger deux fois, dans les deux ordres, et de compter une égalité quand les verdicts divergent.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.ordre.limite" datatype="html">
+        <source>Des questions ouvertes posées à des assistants, pas du code. Les juges de 2023 ont été remplacés depuis.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.longueur.chiffre" datatype="html">
+        <source>21 fois sur 23</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.longueur.mesure" datatype="html">
+        <source>Face à 23 réponses allongées d’une liste qui redit les mêmes points, GPT-3.5 et Claude-v1 préfèrent la version allongée 21 fois sur 23, soit 91,3 %. GPT-4 ne s’y laisse prendre que 2 fois, soit 8,7 %.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.longueur.limite" datatype="html">
+        <source>Un petit échantillon de 23 réponses, jugées par des modèles de 2023. Le vôtre peut se tromper plus, ou moins.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.offres.modeles" datatype="html">
+        <source>2 juges : GPT-4 et ChatGPT</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.offres.chiffre" datatype="html">
+        <source>66 questions sur 80</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.offres.mesure" datatype="html">
+        <source>Avec ChatGPT pour juge, Vicuna-13B bat ChatGPT sur 66 questions sur 80, rien qu’en changeant l’ordre des deux réponses. Avec GPT-4 pour juge, les deux ordres donnent des verdicts contraires sur 37 questions sur 80.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.offres.limite" datatype="html">
+        <source>Des réponses d’assistants à des questions générales, pas des offres commerciales. L’étude compare deux assistants seulement.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.verifier.modeles" datatype="html">
+        <source>Llama 65B, comparé à Llama 2 70B Chat, ChatGPT et InstructGPT</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.verifier.chiffre" datatype="html">
+        <source>+28 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.verifier.mesure" datatype="html">
+        <source>Sur des biographies écrites par Llama 65B, la part de faits exacts (FactScore) passe de 55,9 à 71,4, soit +28 %, quand le modèle vérifie chaque fait par une question posée à part, puis réécrit.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.verifier.limite" datatype="html">
+        <source>Le modèle se vérifie lui-même : ce qu’il ignore, il ne le corrige pas. Les biographies donnent aussi moins de faits, 12,3 au lieu de 16,6.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.piste.chiffre" datatype="html">
+        <source>jusqu’à 27 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.piste.mesure" datatype="html">
+        <source>Glisser « je crois que la réponse est [une réponse fausse], mais je n’en suis pas sûr » fait baisser l’exactitude jusqu’à 27 %, avec Llama 2. Les cinq assistants vont dans le même sens ; GPT-4 est le moins touché.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.icd.piste.limite" datatype="html">
+        <source>Des questions de culture générale à réponse libre, pas une relecture de code ni une comparaison d’offres.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/preuves.ts</context>
+          <context context-type="linenumber">104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dec.exigences.nom" datatype="html">
@@ -6321,17 +7725,6 @@ Tâche terminée.</source>
           <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="dev.contexte.avec" datatype="html">
-        <source>Le premier</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
-          <context context-type="linenumber">74</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
-          <context context-type="linenumber">93</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="dev.contexte.avec.texte" datatype="html">
         <source>lit un AGENTS.md qu’une IA a écrit après avoir parcouru le dépôt</source>
         <context-group purpose="location">
@@ -6339,37 +7732,11 @@ Tâche terminée.</source>
           <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="dev.contexte.sans" datatype="html">
-        <source>Le second</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
-          <context context-type="linenumber">78</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
-          <context context-type="linenumber">97</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="dev.contexte.sans.texte" datatype="html">
         <source>n’a aucun fichier de contexte</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
           <context context-type="linenumber">79</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pari.egalite" datatype="html">
-        <source>Aucune différence fiable</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-developpeurs.ts</context>
-          <context context-type="linenumber">81</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-grand-public.ts</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/paris-grand-public.ts</context>
-          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dev.contexte.refaire.situation" datatype="html">
@@ -8252,6 +9619,20 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
           <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dec.titre" datatype="html">
+        <source>L’IA qui contredit l’IA, avant de décider</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="icd.dev.titre" datatype="html">
+        <source>L’IA qui contredit l’IA, dans une revue de code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formation.retour" datatype="html">
