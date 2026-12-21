@@ -10,7 +10,7 @@ export const pariNumero = (page: Page, rang: number): Locator => page.locator('.
 
 const boutonDePari = (pari: Locator): Locator => pari.locator('.pari__parier');
 
-async function repondre(pari: Locator, option: number): Promise<void> {
+async function repondre(pari: Locator, reponses: readonly number[]): Promise<void> {
   const curseur = pari.locator('input[type="range"]');
   if ((await curseur.count()) > 0) {
     await curseur.press('ArrowRight');
@@ -18,14 +18,21 @@ async function repondre(pari: Locator, option: number): Promise<void> {
     await curseur.press('ArrowLeft');
     return;
   }
-  for (const question of await pari.locator('fieldset').all()) {
-    await question.getByRole('radio').nth(option).check();
+  for (const [rang, question] of (await pari.locator('fieldset').all()).entries()) {
+    await question
+      .getByRole('radio')
+      .nth(reponses[rang] ?? reponses[0])
+      .check();
   }
 }
 
-export async function poserLePari(page: Page, rang: number, option: number): Promise<void> {
+export async function poserLePari(
+  page: Page,
+  rang: number,
+  option: number | readonly number[],
+): Promise<void> {
   const pari = pariNumero(page, rang);
-  await repondre(pari, option);
+  await repondre(pari, typeof option === 'number' ? [option] : option);
   await boutonDePari(pari).click();
   await expect(pari.locator('.pari__resultat')).toBeVisible();
 }

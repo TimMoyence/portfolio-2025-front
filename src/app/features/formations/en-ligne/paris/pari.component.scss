@@ -177,6 +177,24 @@ p {
   }
 }
 
+.pari__chiffre {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pari__source {
+  summary {
+    @include lecture.repli;
+  }
+
+  p {
+    margin-top: var(--s-2);
+  }
+}
+
 .pari__note {
   @include lecture.note;
   overflow-wrap: anywhere;

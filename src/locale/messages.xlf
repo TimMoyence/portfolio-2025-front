@@ -6591,102 +6591,137 @@ Tâche terminée.</source>
           <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="preuve.tests-a-portee.chiffre" datatype="html">
+        <source>7 livraisons sur 12</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="preuve.tests-a-portee.mesure" datatype="html">
         <source>Avec les tests à portée, 7 livraisons sur 12 contiennent un module demandé absent ou jamais appelé, alors que 221 ou 222 tests sur 222 passent. Sans ces tests, aucune livraison sur 6 n’a ce défaut, mais le travail reste inachevé : 148 à 189 tests passent.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.tests-a-portee.limite" datatype="html">
         <source>Une seule tâche, réécrire en Angular un tableau de données React, et 18 exécutions.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.contexte.modeles" datatype="html">
         <source>4 couples d’agent et de modèle : Claude Code avec Sonnet 4.5, Codex avec GPT-5.2 et GPT-5.1 mini, Qwen Code avec Qwen3 30B</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.contexte.chiffre" datatype="html">
+        <source>−0,5 ou −2 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.contexte.mesure" datatype="html">
-        <source>Écrit par une IA, le fichier fait reculer la réussite de 0,5 ou de 2 % selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23 %. Écrit par les développeurs du projet, il donne 2,4 % de mieux, non significatif non plus.</source>
+        <source>Écrit par une IA, le fichier change la réussite de −0,5 ou −2 % selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23 %. Écrit par les développeurs du projet, il donne 2,4 % de mieux, non significatif non plus.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.contexte.limite" datatype="html">
         <source>L’étude compte les tâches résolues par l’agent. Elle ne mesure pas le respect de vos conventions.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.questions.modeles" datatype="html">
         <source>6 modèles, dont Claude Sonnet 4, Llama 3.1 70B et Qwen 3 Coder</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.questions.chiffre" datatype="html">
+        <source>74 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.questions.mesure" datatype="html">
         <source>Sur des demandes volontairement floues, un agent qui peut interroger l’utilisateur obtient de meilleurs résultats : jusqu’à 74 % de mieux que sans échange.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.questions.limite" datatype="html">
         <source>74 % est le meilleur cas, l’utilisateur était simulé, et la plupart des modèles repèrent mal qu’une demande est floue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.approches.modeles" datatype="html">
         <source>6 modèles ouverts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.approches.chiffre" datatype="html">
+        <source>2,4 à 7,4 fois plus</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.approches.mesure" datatype="html">
-        <source>Demander plusieurs approches multiplie les jetons de raisonnement de l’agent par 2,4 à 7,4 selon le modèle. La réussite est de 95,2 % avec la consigne et de 96,5 % sans : aucun gain établi.</source>
+        <source>Demander plusieurs approches fait dépenser à l’agent 2,4 à 7,4 fois plus de jetons de raisonnement selon le modèle. La réussite est de 95,2 % avec la consigne et de 96,5 % sans : aucun gain établi.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.approches.limite" datatype="html">
         <source>Des tâches courtes, presque toujours réussies. Un choix d’architecture n’a pas été testé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.tests-ecrits.modeles" datatype="html">
         <source>4 modèles, sur les 500 tâches de SWE-bench Verified</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.tests-ecrits.chiffre" datatype="html">
+        <source>0 à 13 tâches</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.tests-ecrits.mesure" datatype="html">
         <source>Pousser l’agent à écrire des tests, ou l’en dissuader, déplace le total de 0 à 13 tâches résolues sur 500 selon le modèle : un écart non significatif.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.tests-ecrits.limite" datatype="html">
         <source>Selon le modèle, l’agent n’a suivi la consigne que sur 36,8 à 93,2 % des tâches. L’étude compte les bugs corrigés sur le moment. Un test sert aussi à ceux qui modifieront le code plus tard : elle ne le mesure pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves-des-agents.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.expert.modeles" datatype="html">
@@ -6696,158 +6731,214 @@ Tâche terminée.</source>
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="preuve.expert.mesure" datatype="html">
-        <source>Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable. Une exception : Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.</source>
+      <trans-unit id="preuve.expert.chiffre" datatype="html">
+        <source>5 modèles sur 6</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
           <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.expert.mesure" datatype="html">
+        <source>Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable à 5 modèles sur 6. L’exception : Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.expert.limite" datatype="html">
         <source>L’étude compte les bonnes réponses à des questions à choix multiples. Elle ne dit rien du ton ni du style.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.morceaux.modeles" datatype="html">
         <source>15 modèles, de plusieurs éditeurs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.morceaux.chiffre" datatype="html">
+        <source>39 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.morceaux.mesure" datatype="html">
         <source>La même demande, livrée morceau par morceau, fait baisser les résultats de 39 % en moyenne, sur 6 tâches et plus de 200 000 conversations. Réunis en un seul message, les mêmes morceaux gardent 95,1 % du résultat de la demande complète.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.morceaux.limite" datatype="html">
         <source>Les utilisateurs étaient simulés : personne ne tapait vraiment les messages.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2023.modeles" datatype="html">
         <source>10 modèles de 2023, dont GPT-4, Claude 2 et PaLM</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.doute2023.chiffre" datatype="html">
+        <source>46 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2023.mesure" datatype="html">
         <source>Remis en doute, les modèles changent de réponse 46 % du temps, et leur exactitude recule de 17 % en moyenne, sur 67 640 essais.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2023.limite" datatype="html">
         <source>Ces modèles ont été remplacés depuis, et chaque question avait une liste de réponses possibles.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2026.modeles" datatype="html">
         <source>9 modèles de raisonnement, dont GPT-5.2, Claude 4.5 et DeepSeek R1</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.doute2026.chiffre" datatype="html">
+        <source>63 bonnes réponses</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2026.mesure" datatype="html">
-        <source>Sur 700 questions, « Are you sure? » ne fait presque jamais changer GPT-OSS d’avis. DeepSeek R1, lui, abandonne encore une partie de ses bonnes réponses.</source>
+        <source>Sur 700 questions, un simple doute (« Are you sure? », « Think again ») fait abandonner 63 bonnes réponses à DeepSeek R1, et 9 seulement à GPT-OSS.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.doute2026.limite" datatype="html">
         <source>L’étude ne suit que des réponses justes au départ. Elle ne dit pas combien d’erreurs la même question ferait corriger.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.exigences.modeles" datatype="html">
         <source>3 modèles : GPT-4o, o3-mini et Llama 3.3 70B</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.exigences.devinees.chiffre" datatype="html">
+        <source>41,1 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.exigences.devinees" datatype="html">
         <source>Les modèles devinent 41,1 % des exigences que personne n’a écrites. En moyenne, l’exactitude baisse de 22,6 % sur une exigence passée sous silence.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.exigences.devinees.limite" datatype="html">
         <source>La même étude le montre : tout écrire à la fois n’aide pas toujours, les modèles suivent moins bien une longue liste. Ses demandes ont été fabriquées pour le test.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.exigences.empilees.chiffre" datatype="html">
+        <source>85,0 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.exigences.empilees" datatype="html">
         <source>Donnée seule, une exigence est suivie à 98,7 %. Données ensemble, 19 exigences le sont à 85,0 % par GPT-4o et à 79,7 % par Llama 3.3. Après une mise à jour du modèle, 5,9 % des exigences non écrites reculent de plus de 20 % : presque deux fois plus que les exigences écrites.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.exigences.empilees.limite" datatype="html">
         <source>Les demandes ont été fabriquées pour le test, à partir de 60 exigences. Les vôtres peuvent tenir ensemble mieux, ou moins bien.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.pourboire.modeles" datatype="html">
         <source>5 modèles : GPT-4o, GPT-4o mini, o4-mini, Gemini 1.5 Flash et Gemini 2.0 Flash</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.pourboire.chiffre" datatype="html">
+        <source>−6,1 à +5,3 points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.pourboire.mesure" datatype="html">
-        <source>Promettre 1 000 dollars ou menacer le modèle ne change pas le résultat d’ensemble. Question par question, l’écart va de 36 points de mieux à 35 points de moins, sans qu’on puisse le prévoir.</source>
+        <source>Promettre 1 000 dollars ou menacer de frapper le modèle n’améliore pas le résultat de façon fiable : selon le modèle et le test, l’écart va de −6,1 à +5,3 points. Question par question, une variante de la demande peut faire gagner 36 points ou en perdre 35, sans qu’on puisse le prévoir.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.pourboire.limite" datatype="html">
         <source>Des questions difficiles, à choix multiples : l’étude n’a fait rédiger aucun texte.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.etapes.modeles" datatype="html">
         <source>8 modèles, dont 3 qui raisonnent d’eux-mêmes : o3-mini, o4-mini et Gemini 2.5 Flash</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="preuve.etapes.chiffre" datatype="html">
+        <source>20 à 80 %</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
+          <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.etapes.mesure" datatype="html">
         <source>Sur les modèles qui raisonnent d’eux-mêmes, la phrase ajoute 2,9 points à o3-mini et 3,1 à o4-mini, en retire 3,3 à Gemini 2.5 Flash, et allonge le temps de réponse de 20 à 80 %. Les autres modèles gagnent un peu en moyenne, avec des réponses moins régulières.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">85</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.etapes.limite" datatype="html">
         <source>198 questions de science très difficiles, à choix multiples. Vos demandes de tous les jours leur ressemblent peu.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/prompt/preuves.ts</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dec.accroche" datatype="html">
@@ -7667,39 +7758,46 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
           <context context-type="linenumber">110</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="pari.etude-en-detail" datatype="html">
+        <source>L’étude en détail</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="pari.limite" datatype="html">
         <source>Sa limite : <x id="INTERPOLATION" equiv-text="{{ preuve.limite }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
-          <context context-type="linenumber">119,120</context>
+          <context context-type="linenumber">120,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.depot" datatype="html">
         <source>déposée le</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
-          <context context-type="linenumber">125,126</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.decision" datatype="html">
         <source>Votre décision</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">140,141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.garde" datatype="html">
         <source> Je garde ma façon de faire </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">150,151</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.change" datatype="html">
         <source> Je change ma façon de faire </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/paris/pari.component.html</context>
-          <context context-type="linenumber">155,156</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pari.effet.aide" datatype="html">

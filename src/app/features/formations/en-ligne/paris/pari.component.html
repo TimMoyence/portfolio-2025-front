@@ -98,8 +98,8 @@
           <ng-container i18n="@@pari.dementi">Pari démenti</ng-container>
         }
       </h4>
-      <p i18n="@@pari.votre">Votre pari&nbsp;: {{ resultat.reponse }}</p>
-      <p i18n="@@pari.mesure">La mesure&nbsp;: {{ resultat.mesure }}</p>
+      <p class="pari__votre" i18n="@@pari.votre">Votre pari&nbsp;: {{ resultat.reponse }}</p>
+      <p class="pari__releve" i18n="@@pari.mesure">La mesure&nbsp;: {{ resultat.mesure }}</p>
       @if (resultat.accepte) {
         <p class="pari__note" i18n="@@pari.tolerance">
           Votre pari était accepté {{ resultat.accepte }}&nbsp;: c’est ma tolérance, pas un chiffre
@@ -110,25 +110,29 @@
         <ng-container i18n="@@pari.effet">Ce que vaut cette pratique&nbsp;:</ng-container>&ngsp;
         <strong>{{ resultat.effet }}</strong>
       </p>
-      <p>{{ pari().lecon }}</p>
-
       <ul class="pari__preuves">
         @for (preuve of pari().preuves; track preuve.etude.lien) {
-          <li>
-            <p>{{ preuve.mesure }}</p>
-            <p i18n="@@pari.limite">Sa limite&nbsp;: {{ preuve.limite }}</p>
-            <p class="pari__note">
-              <a [href]="preuve.etude.lien" lang="en" target="_blank" rel="noopener noreferrer">{{
-                preuve.etude.titre
-              }}</a
-              >,
-              <ng-container i18n="@@pari.depot">déposée le</ng-container>
-              <time [attr.datetime]="preuve.etude.date"> {{ preuve.etude.date | dateDuSite }}</time
-              >. {{ preuve.etude.modeles }}.
-            </p>
+          <li class="pari__preuve">
+            <p class="pari__chiffre">{{ preuve.chiffre }}</p>
+            <details class="pari__source">
+              <summary i18n="@@pari.etude-en-detail">L’étude en détail</summary>
+              <p class="pari__mesure">{{ preuve.mesure }}</p>
+              <p class="pari__limite" i18n="@@pari.limite">Sa limite&nbsp;: {{ preuve.limite }}</p>
+              <p class="pari__note">
+                <a [href]="preuve.etude.lien" lang="en" target="_blank" rel="noopener noreferrer">{{
+                  preuve.etude.titre
+                }}</a
+                >,
+                <ng-container i18n="@@pari.depot">déposée le</ng-container>
+                <time [attr.datetime]="preuve.etude.date">
+                  {{ preuve.etude.date | dateDuSite }}</time
+                >. {{ preuve.etude.modeles }}.
+              </p>
+            </details>
           </li>
         }
       </ul>
+      <p class="pari__lecon">{{ pari().lecon }}</p>
 
       <div
         class="pari__decision"

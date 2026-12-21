@@ -24,6 +24,7 @@ const COMMUN = {
   preuves: [
     {
       etude: buildEtude(),
+      chiffre: '498 questions',
       mesure: '498 questions, aucun gain fiable.',
       limite: 'Le ton n’est pas mesuré.',
     },

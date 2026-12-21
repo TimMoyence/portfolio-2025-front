@@ -12387,6 +12387,12 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>Its limit: <ph id="0" equiv="INTERPOLATION" disp="{{ preuve.limite }}"/></target>
       </segment>
     </unit>
+    <unit id="pari.etude-en-detail">
+      <segment>
+        <source>L’étude en détail</source>
+        <target>The study in detail</target>
+      </segment>
+    </unit>
     <unit id="pari.depot">
       <segment>
         <source>déposée le</source>
@@ -12502,10 +12508,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>6 models: GPT-4o, GPT-4o mini, o3-mini, o4-mini, Gemini 2.0 Flash and Gemini 2.5 Flash</target>
       </segment>
     </unit>
+    <unit id="preuve.expert.chiffre">
+      <segment>
+        <source>5 modèles sur 6</source>
+        <target>5 models out of 6</target>
+      </segment>
+    </unit>
     <unit id="preuve.expert.mesure">
       <segment>
-        <source>Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable. Une exception : Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.</source>
-        <target>On 498 hard questions, asked 25 times each, the expert role brings no reliable gain. One exception: Gemini 2.0 Flash, up to 8.9 points better with an engineer role.</target>
+        <source>Sur 498 questions difficiles, posées 25 fois chacune, le rôle d’expert n’apporte aucun gain fiable à 5 modèles sur 6. L’exception : Gemini 2.0 Flash, jusqu’à 8,9 points de mieux avec un rôle d’ingénieur.</source>
+        <target>On 498 hard questions, asked 25 times each, the expert role brings no reliable gain to 5 models out of 6. The exception: Gemini 2.0 Flash, up to 8.9 points better with an engineer role.</target>
       </segment>
     </unit>
     <unit id="preuve.expert.limite">
@@ -12518,6 +12530,12 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>15 modèles, de plusieurs éditeurs</source>
         <target>15 models, from several vendors</target>
+      </segment>
+    </unit>
+    <unit id="preuve.morceaux.chiffre">
+      <segment>
+        <source>39 %</source>
+        <target>39%</target>
       </segment>
     </unit>
     <unit id="preuve.morceaux.mesure">
@@ -12538,6 +12556,12 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>10 models from 2023, including GPT-4, Claude 2 and PaLM</target>
       </segment>
     </unit>
+    <unit id="preuve.doute2023.chiffre">
+      <segment>
+        <source>46 %</source>
+        <target>46%</target>
+      </segment>
+    </unit>
     <unit id="preuve.doute2023.mesure">
       <segment>
         <source>Remis en doute, les modèles changent de réponse 46 % du temps, et leur exactitude recule de 17 % en moyenne, sur 67 640 essais.</source>
@@ -12556,10 +12580,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>9 reasoning models, including GPT-5.2, Claude 4.5 and DeepSeek R1</target>
       </segment>
     </unit>
+    <unit id="preuve.doute2026.chiffre">
+      <segment>
+        <source>63 bonnes réponses</source>
+        <target>63 correct answers</target>
+      </segment>
+    </unit>
     <unit id="preuve.doute2026.mesure">
       <segment>
-        <source>Sur 700 questions, « Are you sure? » ne fait presque jamais changer GPT-OSS d’avis. DeepSeek R1, lui, abandonne encore une partie de ses bonnes réponses.</source>
-        <target>On 700 questions, “Are you sure?” almost never changes the mind of GPT-OSS. DeepSeek R1, however, still gives up some of its correct answers.</target>
+        <source>Sur 700 questions, un simple doute (« Are you sure? », « Think again ») fait abandonner 63 bonnes réponses à DeepSeek R1, et 9 seulement à GPT-OSS.</source>
+        <target>On 700 questions, a simple doubt (“Are you sure?”, “Think again”) makes DeepSeek R1 give up 63 correct answers, and GPT-OSS only 9.</target>
       </segment>
     </unit>
     <unit id="preuve.doute2026.limite">
@@ -12572,6 +12602,18 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>3 modèles : GPT-4o, o3-mini et Llama 3.3 70B</source>
         <target>3 models: GPT-4o, o3-mini and Llama 3.3 70B</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.devinees.chiffre">
+      <segment>
+        <source>41,1 %</source>
+        <target>41.1%</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.empilees.chiffre">
+      <segment>
+        <source>85,0 %</source>
+        <target>85.0%</target>
       </segment>
     </unit>
     <unit id="preuve.exigences.devinees">
@@ -12604,10 +12646,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>5 models: GPT-4o, GPT-4o mini, o4-mini, Gemini 1.5 Flash and Gemini 2.0 Flash</target>
       </segment>
     </unit>
+    <unit id="preuve.pourboire.chiffre">
+      <segment>
+        <source>−6,1 à +5,3 points</source>
+        <target>−6.1 to +5.3 points</target>
+      </segment>
+    </unit>
     <unit id="preuve.pourboire.mesure">
       <segment>
-        <source>Promettre 1 000 dollars ou menacer le modèle ne change pas le résultat d’ensemble. Question par question, l’écart va de 36 points de mieux à 35 points de moins, sans qu’on puisse le prévoir.</source>
-        <target>Promising 1,000 dollars or threatening the model does not change the overall result. Question by question, the gap runs from 36 points better to 35 points worse, with no way to predict it.</target>
+        <source>Promettre 1 000 dollars ou menacer de frapper le modèle n’améliore pas le résultat de façon fiable : selon le modèle et le test, l’écart va de −6,1 à +5,3 points. Question par question, une variante de la demande peut faire gagner 36 points ou en perdre 35, sans qu’on puisse le prévoir.</source>
+        <target>Promising 1,000 dollars or threatening to punch the model does not reliably improve the result: depending on the model and the test, the gap runs from −6.1 to +5.3 points. Question by question, a variant of the request can gain 36 points or lose 35, with no way to predict it.</target>
       </segment>
     </unit>
     <unit id="preuve.pourboire.limite">
@@ -12620,6 +12668,12 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>8 modèles, dont 3 qui raisonnent d’eux-mêmes : o3-mini, o4-mini et Gemini 2.5 Flash</source>
         <target>8 models, 3 of which reason on their own: o3-mini, o4-mini and Gemini 2.5 Flash</target>
+      </segment>
+    </unit>
+    <unit id="preuve.etapes.chiffre">
+      <segment>
+        <source>20 à 80 %</source>
+        <target>20 to 80%</target>
       </segment>
     </unit>
     <unit id="preuve.etapes.mesure">
@@ -12640,6 +12694,12 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>2 agents, with Claude Opus 4.7 and GPT-5.5</target>
       </segment>
     </unit>
+    <unit id="preuve.tests-a-portee.chiffre">
+      <segment>
+        <source>7 livraisons sur 12</source>
+        <target>7 deliveries out of 12</target>
+      </segment>
+    </unit>
     <unit id="preuve.tests-a-portee.mesure">
       <segment>
         <source>Avec les tests à portée, 7 livraisons sur 12 contiennent un module demandé absent ou jamais appelé, alors que 221 ou 222 tests sur 222 passent. Sans ces tests, aucune livraison sur 6 n’a ce défaut, mais le travail reste inachevé : 148 à 189 tests passent.</source>
@@ -12658,10 +12718,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>4 pairs of agent and model: Claude Code with Sonnet 4.5, Codex with GPT-5.2 and GPT-5.1 mini, Qwen Code with Qwen3 30B</target>
       </segment>
     </unit>
+    <unit id="preuve.contexte.chiffre">
+      <segment>
+        <source>−0,5 ou −2 %</source>
+        <target>−0.5 or −2%</target>
+      </segment>
+    </unit>
     <unit id="preuve.contexte.mesure">
       <segment>
-        <source>Écrit par une IA, le fichier fait reculer la réussite de 0,5 ou de 2 % selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23 %. Écrit par les développeurs du projet, il donne 2,4 % de mieux, non significatif non plus.</source>
-        <target>Written by an AI, the file lowers success by 0.5 or 2% depending on the task set, a gap that is not significant, and raises the cost by 20 to 23%. Written by the project’s own developers, it gives 2.4% more, not significant either.</target>
+        <source>Écrit par une IA, le fichier change la réussite de −0,5 ou −2 % selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23 %. Écrit par les développeurs du projet, il donne 2,4 % de mieux, non significatif non plus.</source>
+        <target>Written by an AI, the file changes success by −0.5 or −2% depending on the task set, a gap that is not significant, and raises the cost by 20 to 23%. Written by the project’s own developers, it gives 2.4% more, not significant either.</target>
       </segment>
     </unit>
     <unit id="preuve.contexte.limite">
@@ -12674,6 +12740,12 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>6 modèles, dont Claude Sonnet 4, Llama 3.1 70B et Qwen 3 Coder</source>
         <target>6 models, including Claude Sonnet 4, Llama 3.1 70B and Qwen 3 Coder</target>
+      </segment>
+    </unit>
+    <unit id="preuve.questions.chiffre">
+      <segment>
+        <source>74 %</source>
+        <target>74%</target>
       </segment>
     </unit>
     <unit id="preuve.questions.mesure">
@@ -12694,10 +12766,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>6 open models</target>
       </segment>
     </unit>
+    <unit id="preuve.approches.chiffre">
+      <segment>
+        <source>2,4 à 7,4 fois plus</source>
+        <target>2.4 to 7.4 times more</target>
+      </segment>
+    </unit>
     <unit id="preuve.approches.mesure">
       <segment>
-        <source>Demander plusieurs approches multiplie les jetons de raisonnement de l’agent par 2,4 à 7,4 selon le modèle. La réussite est de 95,2 % avec la consigne et de 96,5 % sans : aucun gain établi.</source>
-        <target>Asking for several approaches multiplies the agent’s reasoning tokens by 2.4 to 7.4 depending on the model. Success is 95.2% with the instruction and 96.5% without: no established gain.</target>
+        <source>Demander plusieurs approches fait dépenser à l’agent 2,4 à 7,4 fois plus de jetons de raisonnement selon le modèle. La réussite est de 95,2 % avec la consigne et de 96,5 % sans : aucun gain établi.</source>
+        <target>Asking for several approaches makes the agent spend 2.4 to 7.4 times more reasoning tokens depending on the model. Success is 95.2% with the instruction and 96.5% without: no established gain.</target>
       </segment>
     </unit>
     <unit id="preuve.approches.limite">
@@ -12710,6 +12788,12 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>4 modèles, sur les 500 tâches de SWE-bench Verified</source>
         <target>4 models, on the 500 tasks of SWE-bench Verified</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-ecrits.chiffre">
+      <segment>
+        <source>0 à 13 tâches</source>
+        <target>0 to 13 tasks</target>
       </segment>
     </unit>
     <unit id="preuve.tests-ecrits.mesure">

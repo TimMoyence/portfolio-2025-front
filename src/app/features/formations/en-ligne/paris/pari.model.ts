@@ -9,6 +9,7 @@ export interface Etude {
 
 export interface Preuve {
   readonly etude: Etude;
+  readonly chiffre: string;
   readonly mesure: string;
   readonly limite: string;
 }

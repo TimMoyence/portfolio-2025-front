@@ -6,7 +6,13 @@ import {
   type SlugDeFormation,
 } from '../../src/app/core/config/formations-en-ligne';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
-import { deciderDeChanger, NIVEAUX_JOUES, poserLePari, poserTousLesParis } from './jouer-les-paris';
+import {
+  deciderDeChanger,
+  NIVEAUX_JOUES,
+  pariNumero,
+  poserLePari,
+  poserTousLesParis,
+} from './jouer-les-paris';
 
 const PARTIES = [
   'By the end, you will know',
@@ -46,6 +52,9 @@ const texteHorsCitationFrancaise = (page: Page): Promise<string> =>
     return (copie.textContent ?? '').replace(/\s+/g, ' ');
   });
 
+const ouvrirEnAnglais = (page: Page, slug: string) =>
+  page.goto(`${baseAnglaise}/en/formations/${slug}`, { waitUntil: 'networkidle' });
+
 const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
   const blocs = await page.locator('script[type="application/ld+json"]').allTextContents();
   return blocs
@@ -77,7 +86,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
 
   for (const [slug, total] of Object.entries(NIVEAUX_JOUES)) {
     test(`${slug} → paris, résultats, refus et bilan en anglais`, async ({ page }) => {
-      await page.goto(`${baseAnglaise}/en/formations/${slug}`, { waitUntil: 'networkidle' });
+      await ouvrirEnAnglais(page, slug);
       const bilan = page.locator('.paris__bilan');
 
       await expect(bilan).toHaveText(`0 bets placed out of ${total}`);
@@ -96,9 +105,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
   test('deux paris dont un démenti, une pratique changée → le bilan en anglais', async ({
     page,
   }) => {
-    await page.goto(`${baseAnglaise}/en/formations/prompt-grand-public`, {
-      waitUntil: 'networkidle',
-    });
+    await ouvrirEnAnglais(page, 'prompt-grand-public');
     await poserLePari(page, 0, 0);
     await poserLePari(page, 2, 0);
     await deciderDeChanger(page, 0, 'I will change my habit');
@@ -125,5 +132,46 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
     const cas = page.locator('.cas');
     await expect(cas).toContainText('2,930 impressions');
     await expect(cas).toContainText('10.7');
+  });
+});
+
+const chiffresEtMesures = (page: Page): Promise<{ chiffre: string; mesure: string }[]> =>
+  page.locator('.pari__preuve').evaluateAll((preuves) =>
+    preuves.map((preuve) => {
+      const texte = (selecteur: string) =>
+        (preuve.querySelector(selecteur)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return { chiffre: texte('.pari__chiffre'), mesure: texte('.pari__mesure') };
+    }),
+  );
+
+test.describe('RES-3 · en anglais, chaque chiffre en grand est dans sa mesure', () => {
+  exigerLaPorteSsr({ anglaise: true });
+
+  for (const slug of Object.keys(NIVEAUX_JOUES)) {
+    test(`${slug} → chaque pari posé montre, par preuve, un chiffre écrit dans sa mesure anglaise`, async ({
+      page,
+    }) => {
+      await ouvrirEnAnglais(page, slug);
+      await poserTousLesParis(page);
+
+      const preuves = await chiffresEtMesures(page);
+      expect(preuves.length).toBeGreaterThan(4);
+      for (const { chiffre, mesure } of preuves) {
+        expect(chiffre).toMatch(/\d/);
+        expect(mesure).toContain(chiffre);
+      }
+    });
+  }
+
+  test('prompt-grand-public, « Are you sure? » posé → 46% puis 63 correct answers', async ({
+    page,
+  }) => {
+    await ouvrirEnAnglais(page, 'prompt-grand-public');
+    await poserLePari(page, 2, 0);
+
+    await expect(pariNumero(page, 2).locator('.pari__chiffre')).toHaveText([
+      '46%',
+      '63 correct answers',
+    ]);
   });
 });

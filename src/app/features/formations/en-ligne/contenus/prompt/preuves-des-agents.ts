@@ -7,6 +7,7 @@ export const TESTS_A_PORTEE: Preuve = {
     date: '2026-06-26',
     modeles: $localize`:@@preuve.tests-a-portee.modeles:2 agents, avec Claude Opus 4.7 et GPT-5.5`,
   },
+  chiffre: $localize`:@@preuve.tests-a-portee.chiffre:7 livraisons sur 12`,
   mesure: $localize`:@@preuve.tests-a-portee.mesure:Avec les tests à portée, 7 livraisons sur 12 contiennent un module demandé absent ou jamais appelé, alors que 221 ou 222 tests sur 222 passent. Sans ces tests, aucune livraison sur 6 n’a ce défaut, mais le travail reste inachevé\u00a0: 148 à 189 tests passent.`,
   limite: $localize`:@@preuve.tests-a-portee.limite:Une seule tâche, réécrire en Angular un tableau de données React, et 18 exécutions.`,
 };
@@ -18,7 +19,8 @@ export const FICHIER_DE_CONTEXTE: Preuve = {
     date: '2026-02-12',
     modeles: $localize`:@@preuve.contexte.modeles:4 couples d’agent et de modèle\u00a0: Claude Code avec Sonnet 4.5, Codex avec GPT-5.2 et GPT-5.1 mini, Qwen Code avec Qwen3 30B`,
   },
-  mesure: $localize`:@@preuve.contexte.mesure:Écrit par une IA, le fichier fait reculer la réussite de 0,5 ou de 2\u00a0% selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23\u00a0%. Écrit par les développeurs du projet, il donne 2,4\u00a0% de mieux, non significatif non plus.`,
+  chiffre: $localize`:@@preuve.contexte.chiffre:−0,5 ou −2\u00a0%`,
+  mesure: $localize`:@@preuve.contexte.mesure:Écrit par une IA, le fichier change la réussite de −0,5 ou −2\u00a0% selon le jeu de tâches, un écart non significatif, et augmente le coût de 20 à 23\u00a0%. Écrit par les développeurs du projet, il donne 2,4\u00a0% de mieux, non significatif non plus.`,
   limite: $localize`:@@preuve.contexte.limite:L’étude compte les tâches résolues par l’agent. Elle ne mesure pas le respect de vos conventions.`,
 };
 
@@ -29,6 +31,7 @@ export const QUESTIONS_DE_L_AGENT: Preuve = {
     date: '2025-02-18',
     modeles: $localize`:@@preuve.questions.modeles:6 modèles, dont Claude Sonnet 4, Llama 3.1 70B et Qwen 3 Coder`,
   },
+  chiffre: $localize`:@@preuve.questions.chiffre:74\u00a0%`,
   mesure: $localize`:@@preuve.questions.mesure:Sur des demandes volontairement floues, un agent qui peut interroger l’utilisateur obtient de meilleurs résultats\u00a0: jusqu’à 74\u00a0% de mieux que sans échange.`,
   limite: $localize`:@@preuve.questions.limite:74\u00a0% est le meilleur cas, l’utilisateur était simulé, et la plupart des modèles repèrent mal qu’une demande est floue.`,
 };
@@ -41,7 +44,8 @@ export const PLUSIEURS_APPROCHES: Preuve = {
     date: '2026-08-02',
     modeles: $localize`:@@preuve.approches.modeles:6 modèles ouverts`,
   },
-  mesure: $localize`:@@preuve.approches.mesure:Demander plusieurs approches multiplie les jetons de raisonnement de l’agent par 2,4 à 7,4 selon le modèle. La réussite est de 95,2\u00a0% avec la consigne et de 96,5\u00a0% sans\u00a0: aucun gain établi.`,
+  chiffre: $localize`:@@preuve.approches.chiffre:2,4 à 7,4 fois plus`,
+  mesure: $localize`:@@preuve.approches.mesure:Demander plusieurs approches fait dépenser à l’agent 2,4 à 7,4 fois plus de jetons de raisonnement selon le modèle. La réussite est de 95,2\u00a0% avec la consigne et de 96,5\u00a0% sans\u00a0: aucun gain établi.`,
   limite: $localize`:@@preuve.approches.limite:Des tâches courtes, presque toujours réussies. Un choix d’architecture n’a pas été testé.`,
 };
 
@@ -53,6 +57,7 @@ export const TESTS_ECRITS_PAR_L_AGENT: Preuve = {
     date: '2026-02-08',
     modeles: $localize`:@@preuve.tests-ecrits.modeles:4 modèles, sur les 500 tâches de SWE-bench Verified`,
   },
+  chiffre: $localize`:@@preuve.tests-ecrits.chiffre:0 à 13 tâches`,
   mesure: $localize`:@@preuve.tests-ecrits.mesure:Pousser l’agent à écrire des tests, ou l’en dissuader, déplace le total de 0 à 13 tâches résolues sur 500 selon le modèle\u00a0: un écart non significatif.`,
   limite: $localize`:@@preuve.tests-ecrits.limite:Selon le modèle, l’agent n’a suivi la consigne que sur 36,8 à 93,2\u00a0% des tâches. L’étude compte les bugs corrigés sur le moment. Un test sert aussi à ceux qui modifieront le code plus tard\u00a0: elle ne le mesure pas.`,
 };
