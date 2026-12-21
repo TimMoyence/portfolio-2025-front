@@ -3478,7 +3478,7 @@
         <note category="location">src/app/shared/components/cadre/cookie-banner/cookie-banner.component.html:13,17</note>
       </notes>
       <segment>
-        <source>Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement : aucun cookie de mesure d’audience ni de publicité.</source>
+        <source>Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement : aucun cookie de mesure d’audience ni de publicité.</source>
         <target>This site only uses cookies that are strictly necessary for it to work: no audience measurement or advertising cookies.</target>
       </segment>
     </unit>
