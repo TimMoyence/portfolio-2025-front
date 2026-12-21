@@ -32,6 +32,7 @@ import type { FormatDeContact } from '../../../shared/directives/format-de-conta
 import { FormatDeContactDirective } from '../../../shared/directives/format-de-contact.directive';
 import { MotDePasseNeufDirective } from '../../../shared/directives/mot-de-passe-neuf.directive';
 import { AuthShellComponent } from '../../../shared/components/auth/auth-shell/auth-shell.component';
+import { DansLaVueDirective } from '../../../shared/directives/dans-la-vue.directive';
 import { FieldErrorsComponent } from '../../../shared/components/field-errors/field-errors.component';
 
 const INSCRIPTION = zInscriptionDto.shape;
@@ -68,6 +69,7 @@ interface PanneauAuth {
   selector: 'app-auth',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     FormsModule,
     RouterModule,

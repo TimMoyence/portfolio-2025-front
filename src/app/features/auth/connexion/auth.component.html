@@ -199,10 +199,10 @@
         </button>
 
         @if (panneau.erreur) {
-          <p class="auth-msg err" role="alert">{{ panneau.erreur }}</p>
+          <p class="auth-msg err" role="alert" appDansLaVue>{{ panneau.erreur }}</p>
         }
         @if (panneau.succes) {
-          <p class="auth-msg ok" role="status">{{ panneau.succes }}</p>
+          <p class="auth-msg ok" role="status" appDansLaVue>{{ panneau.succes }}</p>
         }
       </form>
 

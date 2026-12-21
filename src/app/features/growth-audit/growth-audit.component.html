@@ -132,10 +132,12 @@
       </button>
 
       @if (errorMessage) {
-        <p class="text-sm text-scheme-danger" role="alert">{{ errorMessage }}</p>
+        <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>{{ errorMessage }}</p>
       }
       @if (successMessage) {
-        <p class="text-sm text-scheme-success" role="status">{{ successMessage }}</p>
+        <p class="text-sm text-scheme-success" role="status" appDansLaVue>
+          {{ successMessage }}
+        </p>
       }
 
       @if (auditId) {

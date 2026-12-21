@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { of } from 'rxjs';
 import type { CorrectionRendueDto } from '../../../../contrat/types.gen';
 import type { AtelierPort } from '../../../app/core/ports/atelier.port';
@@ -29,5 +28,3 @@ export function createAtelierPortStub(): jasmine.SpyObj<AtelierPort> {
   port.corriger.and.returnValue(of(AVIS_RENDU));
   return port;
 }
-
-export const refusHttp = (status: number): HttpErrorResponse => new HttpErrorResponse({ status });

@@ -78,7 +78,7 @@
         }}&nbsp;»
       </p>
     }
-    <ul>
+    <ul appDansLaVue>
       @for (critere of rendu.criteres; track critere.id) {
         <li class="avis__critere" [attr.data-etat]="critere.etat">
           @switch (critere.etat) {
@@ -133,6 +133,6 @@
   [open]="corrigeOuvert()"
   (toggle)="corrigeOuvert.set(corrige.open)"
 >
-  <summary i18n="@@atelier.corrige">Voir un corrigé rédigé</summary>
+  <summary [appDansLaVue]="echec() !== ''" i18n="@@atelier.corrige">Voir un corrigé rédigé</summary>
   <p>{{ enonce().corrige }}</p>
 </details>

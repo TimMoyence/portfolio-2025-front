@@ -17,6 +17,7 @@ import type { SlugDeFormation } from '../../../../core/config/formations-en-lign
 import { injecterLocaleDeLaPage } from '../../../../core/config/locale-de-la-page';
 import { limiteDeLaReponse } from '../../../../core/http/limite-de-debit';
 import { HoneypotDirective } from '../../../../shared/directives/honeypot.directive';
+import { DansLaVueDirective } from '../../../../shared/directives/dans-la-vue.directive';
 import { bornesDu } from '../../../../shared/utils/saisie/regles-de-saisie';
 import { reprendreLaSaisieDejaPresente } from '../../../../shared/utils/saisie/reprise-de-la-saisie';
 import { saisieAntiRobot } from '../../../../shared/utils/saisie/saisie-anti-robot';
@@ -47,7 +48,7 @@ function ecartDeLongueur(reponse: string): string {
 @Component({
   selector: 'app-atelier',
   standalone: true,
-  imports: [HoneypotDirective, RouterLink],
+  imports: [DansLaVueDirective, HoneypotDirective, RouterLink],
   providers: [CorrecteurDAtelier],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './atelier.component.html',

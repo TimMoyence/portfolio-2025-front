@@ -51,6 +51,7 @@ import {
   formatTaskLabel,
   sectionBadgeClass as sectionBadgeClassFn,
 } from './growth-audit-format.utils';
+import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { PILIERS } from './piliers';
 
 function formulaireVierge(): AuditRequestPayload {
@@ -66,6 +67,7 @@ function formulaireVierge(): AuditRequestPayload {
   selector: 'app-growth-audit',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     FormsModule,
     AsiliHeroComponent,

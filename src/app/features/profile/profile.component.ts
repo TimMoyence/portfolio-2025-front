@@ -27,6 +27,7 @@ import { initialeDe } from '../../shared/utils/initiale.utils';
 import type { Locale } from '../../../../contrat/types.gen';
 import { zChangePasswordDto, zUpdateProfileDto } from '../../../../contrat/zod.gen';
 import { bornesDu, REGLE_D_UN_MOT_DE_PASSE } from '../../shared/utils/saisie/regles-de-saisie';
+import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { telephoneFacultatif } from '../../shared/utils/telephone.utils';
 
 const PROFIL = zUpdateProfileDto.shape;
@@ -37,6 +38,7 @@ const CHANGEMENT_DE_MOT_DE_PASSE_REFUSE = $localize`:@@profileChangePasswordErre
   selector: 'app-profile',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     FormsModule,
     RouterModule,

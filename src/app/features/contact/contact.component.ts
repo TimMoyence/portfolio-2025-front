@@ -33,6 +33,7 @@ import {
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import type { FormatDeContact } from '../../shared/directives/format-de-contact.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
+import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
 
 const SAISIE_DE_CONTACT = zContactRequestDto.shape;
@@ -60,6 +61,7 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
   selector: 'app-contact',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     RouterModule,
     FormsModule,

@@ -3,8 +3,8 @@ import type { AtelierPort } from '../../../../core/ports/atelier.port';
 import {
   AVIS_RENDU,
   createAtelierPortStub,
-  refusHttp,
 } from '../../../../../testing/factories/formations/atelier.factory';
+import { refusDuBack } from '../../../../../testing/factories/serveur/probleme-http.factory';
 import { annonces } from '../../../../../testing/dom/annonces';
 import {
   type AtelierMonte,
@@ -23,13 +23,13 @@ const ECHECS: readonly (readonly [string, (port: jasmine.SpyObj<AtelierPort>) =>
         [
           statut === 0 ? 'réseau coupé' : `réponse ${statut}`,
           (port: jasmine.SpyObj<AtelierPort>) =>
-            port.corriger.and.returnValue(throwError(() => refusHttp(statut))),
+            port.corriger.and.returnValue(throwError(() => refusDuBack(statut))),
           INDISPONIBLE,
         ] as const,
     ),
     [
       'trop d’envois',
-      (port) => port.corriger.and.returnValue(throwError(() => refusHttp(429))),
+      (port) => port.corriger.and.returnValue(throwError(() => refusDuBack(429))),
       TROP_D_ENVOIS,
     ],
     [
@@ -44,12 +44,12 @@ const ECHECS: readonly (readonly [string, (port: jasmine.SpyObj<AtelierPort>) =>
     ],
     [
       'épreuve refusée par la limite',
-      (port) => port.epreuve.and.returnValue(throwError(() => refusHttp(429))),
+      (port) => port.epreuve.and.returnValue(throwError(() => refusDuBack(429))),
       TROP_D_ENVOIS,
     ],
     [
       'épreuve injoignable',
-      (port) => port.epreuve.and.returnValue(throwError(() => refusHttp(0))),
+      (port) => port.epreuve.and.returnValue(throwError(() => refusDuBack(0))),
       INDISPONIBLE,
     ],
   ];
@@ -71,7 +71,7 @@ async function atelierRenvoyeAuCorrige(port: AtelierPort, message: string): Prom
 function portQuiRefusePuisCorrige(statut: number): jasmine.SpyObj<AtelierPort> {
   const port = createAtelierPortStub();
   port.corriger.and.returnValues(
-    throwError(() => refusHttp(statut)),
+    throwError(() => refusDuBack(statut)),
     of(AVIS_RENDU),
   );
   return port;
@@ -109,7 +109,7 @@ describe('GAB-4 · la correction impossible', () => {
 
   it('deux 403 de suite → message d’indisponibilité, jamais un troisième envoi', async () => {
     const port = createAtelierPortStub();
-    port.corriger.and.returnValue(throwError(() => refusHttp(403)));
+    port.corriger.and.returnValue(throwError(() => refusDuBack(403)));
 
     await atelierRenvoyeAuCorrige(port, INDISPONIBLE);
 
@@ -120,7 +120,7 @@ describe('GAB-4 · la correction impossible', () => {
     it(`épreuve refusée (${statut}) pendant l’écriture → aucun message, aucune relance par frappe, nouvelle demande au clic`, async () => {
       const port = createAtelierPortStub();
       port.epreuve.and.returnValues(
-        throwError(() => refusHttp(statut)),
+        throwError(() => refusDuBack(statut)),
         of({ jeton: 'second-jeton', difficulte: 1 }),
       );
       const atelier = monterAvecLePort(port);
