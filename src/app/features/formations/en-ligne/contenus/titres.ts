@@ -8,3 +8,9 @@ export const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'audit-seo-diy': $localize`:@@trouve.titre:Votre site est-il trouvé\u00a0?`,
   'prouver-son-code-avec-une-ia': $localize`:@@prouver.titre:Faire prouver son code à une IA`,
 };
+
+export const FORMATIONS_A_PARIER: readonly SlugDeFormation[] = [
+  'prompt-grand-public',
+  'prompt-decideurs',
+  'prompt-developpeurs',
+];

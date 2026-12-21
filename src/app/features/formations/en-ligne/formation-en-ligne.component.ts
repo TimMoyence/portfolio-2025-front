@@ -14,7 +14,6 @@ import { CONTENUS } from './contenus/contenus';
 import type { SourceDatee } from './formation.model';
 import type { Pari } from './paris/pari.model';
 import { ParisComponent } from './paris/paris.component';
-import { NIVEAUX } from './publics';
 
 const LIBELLES_DE_COPIE = {
   repos: $localize`:@@formation.methode.copier:Copier la méthode`,
@@ -54,9 +53,6 @@ export class FormationEnLigneComponent {
   private readonly pressePapiers = inject(PressePapiersService);
 
   protected readonly contenu = computed(() => CONTENUS[this.slug()]);
-  protected readonly niveaux = computed(() =>
-    NIVEAUX.some(({ slug }) => slug === this.slug()) ? NIVEAUX : [],
-  );
   protected readonly sources = computed(() => {
     const { sources, paris } = this.contenu();
     return sources ?? etudesDesParis(paris);

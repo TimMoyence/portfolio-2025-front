@@ -12243,12 +12243,6 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>“Done when the tests pass”, a polished AGENTS.md, several approaches: bet on five tips, then rewrite the request made to a coding agent.</target>
       </segment>
     </unit>
-    <unit id="formation.niveaux">
-      <segment>
-        <source>Choisir son public</source>
-        <target>Choose your audience</target>
-      </segment>
-    </unit>
     <unit id="formation.partie.paris">
       <segment>
         <source>À vous de parier</source>

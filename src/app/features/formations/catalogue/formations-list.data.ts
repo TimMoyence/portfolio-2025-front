@@ -4,8 +4,8 @@ import {
   dureeDeLaFormation,
   type SlugDeFormation,
 } from '../../../core/config/formations-en-ligne';
-import { TITRES } from '../en-ligne/contenus/titres';
-import { NIVEAUX, PUBLICS } from '../en-ligne/publics';
+import { FORMATIONS_A_PARIER, TITRES } from '../en-ligne/contenus/titres';
+import { PUBLICS } from '../en-ligne/publics';
 
 interface FormationMeta {
   key: string;
@@ -111,7 +111,7 @@ function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): Formatio
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
     duree: dureeDeLaFormation(slug),
-    format: NIVEAUX.some((niveau) => niveau.slug === slug) ? FORMAT_A_PARIER : FORMAT_A_LIRE,
+    format: FORMATIONS_A_PARIER.includes(slug) ? FORMAT_A_PARIER : FORMAT_A_LIRE,
     variant: 'default',
   });
 }

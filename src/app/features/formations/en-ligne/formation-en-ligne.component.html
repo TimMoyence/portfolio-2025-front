@@ -5,21 +5,6 @@
         <span aria-hidden="true">←</span>
         <ng-container i18n="@@formation.retour">Toutes les formations</ng-container>
       </a>
-      @if (niveaux().length > 0) {
-        <nav class="niveaux" aria-label="Choisir son public" i18n-aria-label="@@formation.niveaux">
-          <ul>
-            @for (niveau of niveaux(); track niveau.slug) {
-              <li>
-                @if (niveau.slug === slug()) {
-                  <span aria-current="page">{{ niveau.nom }}</span>
-                } @else {
-                  <a [routerLink]="'/formations/' + niveau.slug">{{ niveau.nom }}</a>
-                }
-              </li>
-            }
-          </ul>
-        </nav>
-      }
       <h1 class="h-xl">{{ contenu.titre }}</h1>
       <p class="lead">{{ contenu.accroche }}</p>
       <p class="formation__signature">

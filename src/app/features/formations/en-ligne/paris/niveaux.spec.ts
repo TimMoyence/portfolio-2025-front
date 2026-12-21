@@ -4,32 +4,36 @@ import {
 } from '../../../../../testing/formations/formation-servie';
 import { NIVEAUX_DU_PROMPT } from '../../../../../testing/formations/paris-montes';
 import { texteDe } from '../../../../../testing/texte/textes-dom';
+import {
+  cheminDeLaFormation,
+  FORMATIONS_EN_LIGNE,
+} from '../../../../core/config/formations-en-ligne';
+import { FORMATIONS } from '../../catalogue/formations-list.data';
+import { CONTENUS } from '../contenus/contenus';
 
-const bandeauDe = (page: HTMLElement) =>
-  [...page.querySelectorAll('.niveaux li')].map((niveau) => ({
-    nom: texteDe(niveau),
-    lien: niveau.querySelector('a')?.getAttribute('href') ?? null,
-    courant: niveau.querySelector('[aria-current="page"]') !== null,
-  }));
+const formatDeLaCarte = (lien: string): string | undefined =>
+  FORMATIONS.find(({ link }) => link === lien)?.meta.find(({ key }) => key === 'Format')?.value;
 
-describe('PUB-2 · le lecteur choisit son niveau en tête de page', () => {
-  it('décideurs → les trois publics, le sien marqué et sans lien', async () => {
-    expect(bandeauDe(await formationServie('prompt-decideurs'))).toEqual([
-      { nom: 'Grand public', lien: '/formations/prompt-grand-public', courant: false },
-      { nom: 'Décideurs', lien: null, courant: true },
-      { nom: 'Développeurs', lien: '/formations/prompt-developpeurs', courant: false },
-    ]);
-  });
+describe('NIV-1 · aucun lien entre niveaux', () => {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
+    it(`${slug} → aucun lien vers une autre formation, le retour au catalogue reste`, async () => {
+      const liens = [
+        ...(await formationServie(slug)).querySelectorAll('a[href^="/formations"]'),
+      ].map((lien) => lien.getAttribute('href'));
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
-    it(`${slug} → un seul public marqué`, async () => {
-      const niveaux = bandeauDe(await formationServie(slug));
+      expect(liens.filter((lien) => lien !== '/formations')).toEqual([]);
+      expect(liens).toContain('/formations');
+    });
 
-      expect(niveaux.length).toBe(3);
-      expect(niveaux.filter(({ courant }) => courant).length).toBe(1);
+    it(`carte ${slug} → « Paris + atelier corrigé » si et seulement si la formation a des paris`, () => {
+      expect(formatDeLaCarte(cheminDeLaFormation(slug))).toBe(
+        CONTENUS[slug].paris === undefined ? 'À lire + atelier corrigé' : 'Paris + atelier corrigé',
+      );
     });
   }
+});
 
+describe('PUB-2 · chaque niveau est une page à part', () => {
   it('les trois niveaux → trois titres différents, au même début', async () => {
     const ouvrir = await formationsServies();
     const titres: string[] = [];
@@ -43,7 +47,7 @@ describe('PUB-2 · le lecteur choisit son niveau en tête de page', () => {
     ).toEqual([]);
   });
 
-  it('changer de niveau → une page neuve, sans pari ni texte repris', async () => {
+  it('ouvrir un autre niveau → une page neuve, sans pari ni texte repris', async () => {
     const ouvrir = await formationsServies();
     const page = await ouvrir('prompt-grand-public');
     page.querySelector<HTMLInputElement>('.pari input[type="radio"]')?.click();
@@ -55,12 +59,5 @@ describe('PUB-2 · le lecteur choisit son niveau en tête de page', () => {
 
     expect(texteDe(decideurs.querySelector('.paris__bilan'))).toBe('0 pari posé sur 6');
     expect(decideurs.querySelector('textarea')?.value).toBe('');
-  });
-
-  it('une formation sans niveaux → aucun bandeau', async () => {
-    const page = await formationServie('automatiser-avec-ia');
-
-    expect(texteDe(page.querySelector('h1'))).not.toBe('');
-    expect(page.querySelector('.niveaux')).toBeNull();
   });
 });

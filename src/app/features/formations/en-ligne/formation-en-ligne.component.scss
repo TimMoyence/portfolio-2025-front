@@ -1,5 +1,4 @@
 @use '../../../styles-shared/mise-en-page/mono';
-@use '../../../styles-shared/composants/lists';
 @use './lecture';
 
 .formation {
@@ -16,28 +15,6 @@
 
 .formation__signature {
   @include lecture.note;
-}
-
-.niveaux ul {
-  @include lists.list-reset;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-
-  a,
-  span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-strong);
-  }
-
-  [aria-current='page'] {
-    @include lecture.choisi;
-  }
 }
 
 .partie {
