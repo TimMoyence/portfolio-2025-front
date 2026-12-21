@@ -23,6 +23,7 @@ import type { DropdownSection, NavLink } from '../../../models/navbar.model';
 import { A11yDialogService } from '../../../services/a11y-dialog.service';
 import { initialeDe } from '../../../utils/initiale.utils';
 import { SvgIconComponent } from '../../svg-icon.component';
+import { PictoComponent } from '../../picto/picto.component';
 import { MarqueComponent } from '../marque/marque.component';
 import { ENTREES_DE_FORMATION } from '../../../../core/config/formations/familles-de-formation';
 import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../../../core/seo/site-servi';
@@ -37,7 +38,7 @@ const lienDuMenu = (href: string): NavLink => ({ label: nomCourtServi(href), hre
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule, SvgIconComponent, MarqueComponent],
+  imports: [CommonModule, RouterModule, SvgIconComponent, MarqueComponent, PictoComponent],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,7 +63,6 @@ export class NavbarComponent {
   readonly closeMenuLabel = $localize`:navbar.menu.close|Burger button label@@navMenuClose:Fermer le menu principal`;
   readonly mobileNavHeading = $localize`:navbar.menu.heading|Mobile nav heading@@navMenuHeading:Menu principal`;
   readonly closeMenuIconLabel = $localize`:navbar.menu.icon.close|Icon label@@navMenuCloseIcon:Fermer le menu`;
-  readonly openMenuIconLabel = $localize`:navbar.menu.icon.open|Icon label@@navMenuOpenIcon:Ouvrir le menu`;
   readonly currentLocale = inject(LOCALE_ID);
   readonly authState = inject(AuthStateService);
   private readonly breakpointService = inject(BreakpointService);

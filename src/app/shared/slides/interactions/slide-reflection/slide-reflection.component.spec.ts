@@ -34,6 +34,7 @@ import {
 import { presentationDe } from '../../visual/presentation-v2';
 import type { ReflectionInteraction } from './slide-reflection.component';
 import { SlideReflectionComponent } from './slide-reflection.component';
+import { contrasteDuContour } from '../../../../../testing/rendu/contraste';
 
 const cleEtudiante = (): string => readIdentity()?.studentKey ?? '';
 
@@ -106,6 +107,13 @@ describe('SlideReflectionComponent', () => {
       'Pourquoi comparer les bases ?',
     );
     expect(racine(fixture).querySelector('textarea')).toBeTruthy();
+  });
+
+  it('FIN-5 · le contour de la réflexion se voit à 3:1 sur son fond', () => {
+    const zone = racine(monterEnSeance('apercu', null)).querySelector('textarea');
+    if (!zone) throw new Error('réflexion sans zone de saisie');
+
+    expect(contrasteDuContour(zone)).toBeGreaterThanOrEqual(3);
   });
 
   it('sans seance, se presente en apercu : rien n est envoye, rien ne reste en attente', () => {

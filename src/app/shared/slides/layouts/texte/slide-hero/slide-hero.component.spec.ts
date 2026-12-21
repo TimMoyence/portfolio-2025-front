@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { fauxGras } from '../../../../../../testing/rendu/faux-gras';
 import { SlideHeroComponent } from './slide-hero.component';
 
 function rendre(entrees: Readonly<Record<string, unknown>> = {}): HTMLElement {
@@ -20,6 +21,10 @@ const imageDe = (racine: HTMLElement): HTMLImageElement | null =>
   racine.querySelector('.slide-hero__bg img');
 
 describe('SlideHeroComponent', () => {
+  it('FIN-7 · aucun texte en Instrument Serif au-delà de 400', () => {
+    expect(fauxGras(rendre())).toEqual([]);
+  });
+
   it('rend le titre principal', () => {
     expect(rendre().querySelector('h1')?.textContent).toContain('Lire un chiffre');
   });

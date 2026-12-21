@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { buildSortCorrectionProps } from '../../../../../../testing/factories/formations/visual-slide.factory';
+import { fauxGras } from '../../../../../../testing/rendu/faux-gras';
 import { setupTestBed } from '../../../../../../testing/setup-test-bed';
 import { SlideSortReviewComponent } from './slide-sort-review.component';
 
@@ -25,6 +26,10 @@ function carte(element: HTMLElement, id: string): HTMLElement | null {
 
 describe('SlideSortReviewComponent', () => {
   beforeEach(() => setupTestBed({ http: false, imports: [SlideSortReviewComponent] }));
+
+  it('FIN-7 · aucun texte en Instrument Serif au-delà de 400', () => {
+    expect(fauxGras(monter())).toEqual([]);
+  });
 
   it('L4 · reprend les zones du tri et range chaque carte dans sa bonne categorie', () => {
     const element = monter();

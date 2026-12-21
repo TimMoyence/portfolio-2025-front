@@ -715,9 +715,9 @@
   line-height: 1.4;
 }
 
-.student-entry__field--code input {
+.student-entry .student-entry__field--code input {
   max-width: 18rem;
-  border-color: rgba(var(--teal-rgb), 0.45);
+  border-color: var(--teal-deep);
   background: rgba(var(--teal-rgb), 0.06);
   @include mono.police;
   font-size: 1.35rem;
@@ -801,7 +801,7 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-champ);
   border-radius: var(--r);
   background: var(--cream);
   color: var(--ink);
@@ -1013,7 +1013,7 @@
     grid-column: auto;
   }
 
-  .student-entry__field--code input {
+  .student-entry .student-entry__field--code input {
     max-width: none;
   }
 

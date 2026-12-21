@@ -2,6 +2,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { poserLesEntrees } from '../../../../../../testing/page/montage-page';
 import { debordementADroite } from '../../../../../../testing/rendu/debordement';
+import { fauxGras } from '../../../../../../testing/rendu/faux-gras';
 import { setupTestBed } from '../../../../../../testing/setup-test-bed';
 import { uneImage } from '../../../../../../testing/texte/deux-images';
 import { textes } from '../../../../../../testing/texte/textes-dom';
@@ -57,6 +58,10 @@ describe('SlideScatterComponent', () => {
     const racine = monter();
     expect(racine.querySelector('[data-testid="slide-scatter-moyen"]')).toBeNull();
     expect(racine.querySelector('[data-testid="slide-scatter-droite"]')).toBeNull();
+  });
+
+  it('FIN-7 · aucun texte en Instrument Serif au-delà de 400, point moyen compris', () => {
+    expect(fauxGras(monter({ meanPoint: { x: 3.5, y: 718 } }))).toEqual([]);
   });
 
   it('marque le point moyen G a sa place', () => {

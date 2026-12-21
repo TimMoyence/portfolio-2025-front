@@ -32,11 +32,7 @@
       @if (mobileMenuOpen) {
         <app-svg-icon [ariaLabel]="closeMenuIconLabel" name="close" [size]="1.4"></app-svg-icon>
       } @else {
-        <app-svg-icon
-          [ariaLabel]="openMenuIconLabel"
-          name="burger-menu"
-          [size]="1.4"
-        ></app-svg-icon>
+        <svg appPicto="menu" [taille]="22" aria-hidden="true"></svg>
       }
     </button>
   </div>

@@ -1720,18 +1720,6 @@
       </segment>
     </unit>
 
-    <unit id="navMenuOpenIcon">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:38</note>
-        <note category="description">Icon label</note>
-        <note category="meaning">navbar.menu.icon.open</note>
-      </notes>
-      <segment>
-        <source>Ouvrir le menu</source>
-        <target>Open menu</target>
-      </segment>
-    </unit>
-
 
 
     <unit id="skipLinkLabel">

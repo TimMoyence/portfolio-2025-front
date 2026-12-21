@@ -60,7 +60,7 @@ function prochainIdDuTitre(): string {
               required
               [value]="email()"
               (input)="email.set(readInputValue($event))"
-              class="mt-1 w-full rounded-lg border border-scheme-border px-3 py-2 text-sm text-scheme-text"
+              class="mt-1 w-full rounded-lg border border-[color:var(--line-champ)] px-3 py-2 text-sm text-scheme-text"
             />
           </label>
           <fieldset class="flex gap-4 text-sm">

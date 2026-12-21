@@ -2,6 +2,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import type { AnnotationFormateur } from '../../../../../../core/ports/formations.port';
 import { buildAnnotationFormateur } from '../../../../../../../testing/factories/formations/formations.factory';
+import { contrasteDuContour } from '../../../../../../../testing/rendu/contraste';
 import type { EtatSauvegarde, SaisieAnnotation } from './panneau-annotation.component';
 import { PanneauAnnotationComponent } from './panneau-annotation.component';
 
@@ -124,5 +125,9 @@ describe('PanneauAnnotationComponent', () => {
         .querySelector('[data-testid="annotation-etat"]')
         ?.textContent?.trim(),
     ).toBe('');
+  });
+
+  it('FIN-4 · le contour de la note se voit à 3:1 sur son fond et sur celui du panneau', () => {
+    expect(contrasteDuContour(note(monter()))).toBeGreaterThanOrEqual(3);
   });
 });

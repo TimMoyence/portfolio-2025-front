@@ -9,6 +9,7 @@ import {
 } from '../../../../../testing/factories/newsletter.factory';
 import { refusDuBack } from '../../../../../testing/factories/serveur/probleme-http.factory';
 import { setupTestBed } from '../../../../../testing/setup-test-bed';
+import { contrasteDuContour } from '../../../../../testing/rendu/contraste';
 import { NewsletterFormComponent } from './newsletter-form.component';
 
 async function monter(
@@ -108,5 +109,11 @@ describe('NewsletterFormComponent', () => {
 
     expect(element(hote, '[data-newsletter-erreur]').textContent?.trim()).not.toBe('');
     expect(element<HTMLInputElement>(hote, 'input[type="email"]').value).toBe('jane@mail.com');
+  });
+
+  it('FIN-5 · le contour du champ d’adresse se voit à 3:1 sur son fond', async () => {
+    const hote = (await monter(createNewsletterPortStub(), 'fr')).nativeElement as HTMLElement;
+
+    expect(contrasteDuContour(element(hote, 'input[type="email"]'))).toBeGreaterThanOrEqual(3);
   });
 });

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type NomDePicto = 'coche' | 'enveloppe' | 'courrier' | 'cadenas' | 'alerte';
+export type NomDePicto = 'coche' | 'enveloppe' | 'courrier' | 'cadenas' | 'alerte' | 'menu';
 
 @Component({
   selector: 'svg[appPicto]',
@@ -68,6 +68,14 @@ export type NomDePicto = 'coche' | 'enveloppe' | 'courrier' | 'cadenas' | 'alert
           d="M12 7v6M12 16.5v.5"
           stroke="currentColor"
           stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      }
+      @case ('menu') {
+        <svg:path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          stroke-width="2"
           stroke-linecap="round"
         />
       }

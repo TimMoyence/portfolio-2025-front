@@ -11628,21 +11628,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Parler de mon site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">129,132</context>
+          <context context-type="linenumber">125,128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
         <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">139,140</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navUserMenuLabel" datatype="html">
         <source>Menu utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">155,156</context>
+          <context context-type="linenumber">151,152</context>
         </context-group>
         <note priority="1" from="description">User dropdown label</note>
         <note priority="1" from="meaning">navbar.user.label</note>
@@ -11651,7 +11651,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Espace utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">200,201</context>
+          <context context-type="linenumber">196,197</context>
         </context-group>
         <note priority="1" from="description">Auth button label</note>
         <note priority="1" from="meaning">navbar.auth.label</note>
@@ -11660,21 +11660,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Profil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">310,313</context>
+          <context context-type="linenumber">306,309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogoutLabel" datatype="html">
         <source>Déconnexion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">318,320</context>
+          <context context-type="linenumber">314,316</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFormationsLabel" datatype="html">
         <source>Formation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">54</context>
         </context-group>
         <note priority="1" from="description">Formations dropdown label</note>
         <note priority="1" from="meaning">navbar.formations.label</note>
@@ -11683,7 +11683,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Ouvrir le menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">62</context>
         </context-group>
         <note priority="1" from="description">Burger button label</note>
         <note priority="1" from="meaning">navbar.menu.open</note>
@@ -11692,7 +11692,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Fermer le menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">63</context>
         </context-group>
         <note priority="1" from="description">Burger button label</note>
         <note priority="1" from="meaning">navbar.menu.close</note>
@@ -11701,7 +11701,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">64</context>
         </context-group>
         <note priority="1" from="description">Mobile nav heading</note>
         <note priority="1" from="meaning">navbar.menu.heading</note>
@@ -11710,19 +11710,10 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Fermer le menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">64</context>
-        </context-group>
-        <note priority="1" from="description">Icon label</note>
-        <note priority="1" from="meaning">navbar.menu.icon.close</note>
-      </trans-unit>
-      <trans-unit id="navMenuOpenIcon" datatype="html">
-        <source>Ouvrir le menu</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
           <context context-type="linenumber">65</context>
         </context-group>
         <note priority="1" from="description">Icon label</note>
-        <note priority="1" from="meaning">navbar.menu.icon.open</note>
+        <note priority="1" from="meaning">navbar.menu.icon.close</note>
       </trans-unit>
       <trans-unit id="authErrorRequired" datatype="html">
         <source>Ce champ est obligatoire.</source>

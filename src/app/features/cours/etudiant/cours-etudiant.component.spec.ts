@@ -1,4 +1,5 @@
 import { texteDe } from '../../../../testing/texte/textes-dom';
+import { contrasteDuContour } from '../../../../testing/rendu/contraste';
 import type { DebugElement } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
@@ -492,6 +493,30 @@ describe('CoursEtudiantComponent', () => {
     );
     expect(entree?.textContent).toContain('Pas de compte à créer');
     expect(entree?.querySelector('[data-testid="cours-galerie"]')).toBeNull();
+  });
+
+  it('FIN-4 · le contour de chaque champ de l’entrée se voit à 3:1 sur son fond et sur celui de l’entrée', () => {
+    const champs = [...(lire(monter(), 'etudiant-entree')?.querySelectorAll('input') ?? [])];
+
+    expect(champs.length).toBeGreaterThan(1);
+    expect(
+      champs
+        .map((champ) => [champ.id, contrasteDuContour(champ)] as const)
+        .filter(([, rapport]) => rapport < 3),
+    ).toEqual([]);
+  });
+
+  it('FIN-6 · le code de séance se saisit en chiffres mono, gras et grands, sur un fond sarcelle', () => {
+    const champ = lire(monter(), 'etudiant-entree')?.querySelector('#etudiant-code');
+    if (!champ) throw new Error('entrée sans champ de code');
+    const style = getComputedStyle(champ);
+
+    expect([style.fontFamily.split(',')[0], style.fontWeight, style.fontSize]).toEqual([
+      '"Geist Mono"',
+      '700',
+      '21.6px',
+    ]);
+    expect(style.backgroundColor).toBe('rgba(39, 116, 101, 0.06)');
   });
 
   it('MET-01 · les étapes de l entrée de séance portent le rond plein de Socle & Élan, en 30 px', () => {

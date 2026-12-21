@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { fauxGras } from '../../../../../../testing/rendu/faux-gras';
 import { type ComparisonColumn, SlideComparisonComponent } from './slide-comparison.component';
 
 @Component({
@@ -48,6 +49,13 @@ class HostNoToneComponent {
 }
 
 describe('SlideComparisonComponent', () => {
+  it('FIN-7 · aucun texte en Instrument Serif au-delà de 400', () => {
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+
+    expect(fauxGras(fixture.nativeElement as HTMLElement)).toEqual([]);
+  });
+
   it('rend deux colonnes avec leurs items', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
