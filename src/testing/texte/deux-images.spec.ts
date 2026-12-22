@@ -1,15 +1,4 @@
-import { empreinteSurDeuxImages, uneImage } from './deux-images';
-
-describe('uneImage', () => {
-  it('rend les images d une page immobile sans attendre la cadence de l écran, 60 par seconde', async () => {
-    const depart = performance.now();
-    for (let image = 0; image < 60; image += 1) {
-      await uneImage();
-    }
-
-    expect(performance.now() - depart).toBeLessThan(500);
-  });
-});
+import { empreinteSurDeuxImages } from './deux-images';
 
 describe('empreinteSurDeuxImages', () => {
   const lire = (mesures: readonly string[]): string[] => {

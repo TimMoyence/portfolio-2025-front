@@ -44,7 +44,6 @@ module.exports = function configureKarma(config) {
           '--no-sandbox',
           '--headless',
           '--disable-gpu',
-          '--disable-frame-rate-limit',
           '--disable-dev-shm-usage',
           '--disable-background-timer-throttling',
           '--disable-renderer-backgrounding',
