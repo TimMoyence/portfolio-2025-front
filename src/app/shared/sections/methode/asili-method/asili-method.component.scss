@@ -28,7 +28,7 @@
 
 .step .num {
   @include ronds.rond(60px);
-  font-size: 13px;
+  font-size: 0.8125rem;
   @include survol.en-mouvement {
     transition:
       border-color 0.4s,
@@ -47,14 +47,14 @@
 
 .step .ix {
   @include mono.police;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--teal-deep);
   display: inline-block;
   margin-top: 22px;
 }
 
 .step h3 {
-  font-size: 24px;
+  font-size: 1.5rem;
   margin: 22px 0 8px;
 }
 
@@ -67,7 +67,7 @@
   @include mono.police;
   display: inline-block;
   margin-top: 22px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--teal-deep);
 }
 
@@ -75,12 +75,12 @@
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
 .step p {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-mute);
 }
 

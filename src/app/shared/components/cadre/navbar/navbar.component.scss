@@ -44,7 +44,7 @@
   margin-left: auto;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .asili-nav__links {
     display: flex;
   }
@@ -61,7 +61,7 @@
   padding: 9px 14px;
   border-radius: var(--r-pill);
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   font-weight: 500;
   color: var(--ink-soft);
   background: transparent;
@@ -88,7 +88,7 @@
 .asili-nav__trigger {
   font: inherit;
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   font-weight: 500;
 }
 
@@ -167,12 +167,12 @@
 .asili-drop-item__title {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   color: var(--ink);
 }
 
 .asili-drop-item__desc {
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   line-height: 1.4;
   color: var(--ink-mute);
 }
@@ -183,7 +183,7 @@
   gap: 12px;
   padding: 10px 14px;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   background: transparent;
   border: 0;
@@ -217,12 +217,12 @@
 .asili-user-head__name {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink);
 }
 
 .asili-user-head__email {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--ink-mute);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -237,14 +237,14 @@
 
 .asili-nav__cta {
   padding: 9px 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .asili-lang {
   display: inline-flex;
   align-items: stretch;
   @include mono.police;
-  font-size: 12px;
+  font-size: 0.75rem;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   overflow: hidden;
@@ -317,7 +317,7 @@
 .asili-avatar__initials {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1;
   user-select: none;
 }
@@ -335,7 +335,7 @@
   cursor: pointer;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .asili-burger {
     display: none;
   }
@@ -397,7 +397,7 @@
   border-radius: 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 400;
   color: var(--ink);
 }
@@ -425,7 +425,7 @@
 
 .asili-drawer__sublink {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink-soft);
   padding: 6px 0;
 }
@@ -486,14 +486,14 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
   .asili-nav__inner {
     gap: var(--s-2);
   }
 
   .asili-nav__link {
     padding: 9px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .asili-nav__side {

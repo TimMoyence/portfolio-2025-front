@@ -38,7 +38,7 @@
   align-items: center;
   gap: 9px;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 1.375rem;
   color: #fff;
 }
 .auth-aside .auth-logo .dot {
@@ -50,7 +50,7 @@
 }
 .auth-aside .auth-logo small {
   @include mono.police;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.5);
 }
 .auth-aside-mid {
@@ -69,7 +69,7 @@
 .auth-aside-mid h2 {
   color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(32px, 3.6vw, 52px);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin-top: 20px;
@@ -81,7 +81,7 @@
 }
 .auth-aside-mid p {
   color: rgba(251, 243, 230, 0.66);
-  font-size: 16px;
+  font-size: 1rem;
   margin-top: 20px;
   max-width: 42ch;
 }
@@ -89,7 +89,7 @@
   display: flex;
   gap: 26px;
   @include mono.police;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.45);
   flex-wrap: wrap;
 }
@@ -107,7 +107,7 @@
 }
 h1 {
   font-family: var(--font-display);
-  font-size: clamp(30px, 3.4vw, 40px);
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -116,7 +116,7 @@ h1 em {
   color: var(--teal-deep);
 }
 .sub {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-mute);
   margin-top: 10px;
 }
@@ -132,7 +132,7 @@ h1 em {
   border-radius: var(--r);
   background: var(--cream);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
@@ -154,7 +154,7 @@ h1 em {
   gap: 16px;
   margin: 22px 0;
   color: var(--ink-mute);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .auth-or::before,
 .auth-or::after {
@@ -198,12 +198,12 @@ h1 em {
   padding: 0;
 }
 .auth-field .hint {
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--ink-mute);
   margin-top: 7px;
 }
 .auth-field .err {
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   color: var(--danger);
   margin-top: 7px;
 }
@@ -233,7 +233,7 @@ h1 em {
   background: var(--teal-deep);
 }
 .pw-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--ink-mute);
   margin-top: 6px;
 }
@@ -250,7 +250,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   cursor: pointer;
 }
@@ -273,7 +273,7 @@ h1 em {
 }
 .auth-alt {
   text-align: center;
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   color: var(--ink-mute);
   margin-top: 24px;
 }

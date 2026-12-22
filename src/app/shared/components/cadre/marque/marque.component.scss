@@ -25,9 +25,10 @@
 
 .asili-logo__metier {
   @include mono.capitales-mono(0.625rem, 0.14em, var(--ink-mute));
+  white-space: normal;
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (max-width: 22.4375rem), (min-width: 64rem) and (max-width: 79.9375rem) {
   :host-context(.asili-nav__inner) .asili-logo__metier {
     display: none;
   }

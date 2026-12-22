@@ -19,7 +19,7 @@
 
   .k {
     @include mono.police;
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-mute);
@@ -28,7 +28,7 @@
   .v {
     font-weight: 600;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: right;
   }
 }

@@ -71,7 +71,7 @@
 }
 
 .cas__date {
-  @include mono.capitales-mono(12px, 0.12em, var(--text-mute));
+  @include mono.capitales-mono(0.75rem, 0.12em, var(--text-mute));
   display: block;
   margin-top: 0.5rem;
 }

@@ -3,7 +3,7 @@
 @mixin field-label {
   display: block;
   @include mono.police;
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-mute);
@@ -13,7 +13,7 @@
 @mixin field-input($padding: 13px 15px) {
   width: 100%;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink);
   background: transparent;
   border: 1px solid var(--line-champ);
@@ -30,7 +30,7 @@
   box-shadow: 0 0 0 4px rgba(var(--teal-rgb), 0.14);
 }
 
-@mixin text-button($font-size: 14px) {
+@mixin text-button($font-size: 0.875rem) {
   font-size: $font-size;
   color: var(--teal-deep);
   font-weight: 600;

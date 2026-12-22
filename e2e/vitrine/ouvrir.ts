@@ -20,6 +20,19 @@ export const attendreAngular = async (page: Page): Promise<void> => {
   await page.waitForFunction(() => document.querySelector('app-root[ng-version]') !== null);
 };
 
+export async function ouvrirLeTiroir(page: Page): Promise<void> {
+  await attendreAngular(page);
+  await expect(page.locator('button.asili-burger')).toBeVisible();
+  await page.locator('button.asili-burger').click();
+  await expect(page.locator('.asili-drawer')).toBeVisible();
+}
+
+export async function ouvrirLeTiroirDeplie(page: Page): Promise<void> {
+  await ouvrirLeTiroir(page);
+  await page.locator('.asili-drawer .asili-nav__trigger').click();
+  await expect(page.locator('.asili-drawer__sublist')).toBeVisible();
+}
+
 export async function ouvrirLaFormation(page: Page, slug: string): Promise<void> {
   await sansContenu(page);
   await page.goto(`/formations/${slug}`);

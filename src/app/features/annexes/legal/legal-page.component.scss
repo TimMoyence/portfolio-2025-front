@@ -25,7 +25,7 @@
 }
 .lg-toc .toc-k {
   @include mono.police;
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
@@ -39,7 +39,7 @@
 }
 .lg-toc a {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   padding: 8px 12px;
   border-radius: var(--r-sm);
@@ -53,7 +53,7 @@
 .lg-toc a::before {
   content: counter(toc, decimal-leading-zero) '  ';
   @include mono.police;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--ink-mute);
 }
 .lg-toc a {
@@ -72,18 +72,18 @@
 }
 .lg-body ::ng-deep h2 {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   line-height: 1.1;
   letter-spacing: -0.015em;
   margin-bottom: 20px;
 }
 .lg-body ::ng-deep h3 {
-  font-size: 19px;
+  font-size: 1.1875rem;
   margin: 26px 0 10px;
   color: var(--ink);
 }
 .lg-body ::ng-deep p {
-  font-size: 16.5px;
+  font-size: 1.03125rem;
   line-height: 1.7;
   color: var(--ink-soft);
   margin-bottom: 18px;
@@ -98,7 +98,7 @@
 .lg-body ::ng-deep ul li {
   display: flex;
   gap: 12px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -130,7 +130,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 20px 22px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 

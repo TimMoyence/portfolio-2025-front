@@ -63,6 +63,10 @@
   gap: var(--s-4);
 }
 
+.hero-sub .lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+}
+
 .hero-cta {
   display: flex;
   gap: 12px;

@@ -36,7 +36,7 @@
 }
 
 .asili-footer__baseline {
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   line-height: 1.5;
   color: var(--ink-mute);
   max-width: 32ch;
@@ -83,7 +83,7 @@
 }
 
 .asili-footer__heading {
-  @include mono.capitales-mono(11px, 0.14em, var(--ink-mute));
+  @include mono.capitales-mono(0.6875rem, 0.14em, var(--ink-mute));
   font-weight: 500;
   margin-bottom: 16px;
 }
@@ -96,7 +96,7 @@
 
 .asili-footer__link {
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   color: var(--ink-soft);
   transition: color 0.2s var(--ease);
 }
@@ -168,7 +168,7 @@
   margin-top: var(--s-4);
   padding-top: 20px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ink-mute);
 }
 
@@ -182,7 +182,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
 }
 
 .asili-footer__legal-link {
