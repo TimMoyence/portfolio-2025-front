@@ -21,7 +21,7 @@
 
   h3 {
     margin: 0;
-    font-size: clamp(26px, 2.6vw, 36px);
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
   }
 
   .btn {
@@ -37,7 +37,7 @@
 .formule-prix {
   @include mono.police;
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--teal-deep);
 }
 
@@ -65,7 +65,7 @@
 
   h3 {
     margin: 0;
-    font-size: clamp(22px, 2.2vw, 30px);
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
     line-height: 1.15;
   }
 
@@ -89,7 +89,7 @@
   .arrow {
     grid-row: 1 / span 2;
     grid-column: 2;
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 
   &:focus-visible {
@@ -112,7 +112,7 @@
 
 .diagnostic-titre {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 40px);
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
   line-height: 1.1;
 }
 

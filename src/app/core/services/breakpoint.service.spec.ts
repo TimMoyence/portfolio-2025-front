@@ -19,7 +19,7 @@ describe('BreakpointService', () => {
     } as unknown as MediaQueryList);
     const service = serviceSur('browser');
 
-    expect(requete).toHaveBeenCalledWith('(max-width: 1024px)');
+    expect(requete).toHaveBeenCalledWith('(max-width: 64rem)');
     expect(service.isTabletOrBelow()).toBeFalse();
     changer(true);
     expect(service.isTabletOrBelow()).toBeTrue();

@@ -19,7 +19,7 @@
 
 .intro-body {
   p {
-    font-size: clamp(18px, 1.5vw, 21px);
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
     line-height: 1.6;
     color: var(--ink-soft);
     margin-bottom: 20px;
@@ -35,7 +35,7 @@
 .signature {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 30px;
+  font-size: 1.875rem;
   color: var(--teal-deep);
   margin-top: 10px;
 }
@@ -60,12 +60,12 @@
   }
 
   h3 {
-    font-size: 25px;
+    font-size: 1.5625rem;
     margin-bottom: 10px;
   }
 
   p {
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--ink-mute);
   }
 
@@ -78,7 +78,7 @@
 
   .stack span {
     @include mono.police;
-    font-size: 11px;
+    font-size: 0.6875rem;
     @include badges.pastille-opaque(var(--teal-deep));
     padding: 4px 10px;
   }
@@ -105,18 +105,18 @@
 
   .tl-year {
     @include mono.police;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--teal-deep);
     padding-top: 6px;
   }
 
   h3 {
-    font-size: 27px;
+    font-size: 1.6875rem;
     margin-bottom: 8px;
   }
 
   p {
-    font-size: 15.5px;
+    font-size: 0.96875rem;
     color: var(--ink-mute);
     max-width: 60ch;
   }
@@ -130,7 +130,7 @@
 
   .tl-tags span {
     @include mono.police;
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--ink-mute);
     border: 1px solid var(--line);
     padding: 3px 9px;

@@ -11,7 +11,7 @@ export class BreakpointService {
 
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
-      const requete = window.matchMedia('(max-width: 1024px)');
+      const requete = window.matchMedia('(max-width: 64rem)');
       this.tabletteOuMoins.set(requete.matches);
       requete.addEventListener('change', ({ matches }) => this.tabletteOuMoins.set(matches));
     }

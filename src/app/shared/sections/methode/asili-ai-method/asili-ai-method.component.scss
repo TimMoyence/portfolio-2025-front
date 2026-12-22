@@ -80,17 +80,17 @@
 
 .ai-n {
   @include ronds.rond(36px);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .ai-t {
   font-weight: 600;
   color: #fff;
-  font-size: 15.5px;
+  font-size: 0.96875rem;
 }
 
 .ai-d {
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   color: rgba(251, 243, 230, 0.6);
   margin-top: 3px;
 }
@@ -106,7 +106,7 @@
 
 .ai-rule p {
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 50px);
+  font-size: clamp(1.75rem, 4vw, 3.125rem);
   line-height: 1.12;
   color: #fff;
   letter-spacing: -0.015em;
@@ -114,7 +114,7 @@
 
 .ai-rule-who {
   @include mono.police;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: rgba(251, 243, 230, 0.55);
   margin-top: 20px;
   letter-spacing: 0.04em;

@@ -19,7 +19,7 @@
 }
 
 .manchette__marque {
-  @include mono.capitales-mono(12px, 0.22em, var(--teal-deep));
+  @include mono.capitales-mono(0.75rem, 0.22em, var(--teal-deep));
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -59,7 +59,7 @@
 }
 
 .une__surtitre {
-  @include mono.capitales-mono(12px, 0.16em, var(--text-mute));
+  @include mono.capitales-mono(0.75rem, 0.16em, var(--text-mute));
   @include edition.rangee;
   margin: 0;
 }
@@ -122,7 +122,7 @@
 }
 
 .archives__titre {
-  @include mono.capitales-mono(12px, 0.18em, var(--text-mute));
+  @include mono.capitales-mono(0.75rem, 0.18em, var(--text-mute));
   margin: 0 0 1.5rem;
 }
 
@@ -142,7 +142,7 @@
 }
 
 .precedente__date {
-  @include mono.capitales-mono(11px, 0.14em, var(--text-mute));
+  @include mono.capitales-mono(0.6875rem, 0.14em, var(--text-mute));
 }
 
 .precedente__titre {

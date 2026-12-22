@@ -73,14 +73,14 @@ import { bornerEntre } from '../../../../cours/runtime/core/texte/valeurs';
       .nf-kicker {
         font-family: var(--font-mono);
         font-variant-ligatures: none;
-        font-size: 12px;
+        font-size: 0.75rem;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--teal-deep);
       }
       .nf-code {
         font-family: var(--font-display);
-        font-size: clamp(120px, 22vw, 260px);
+        font-size: clamp(7.5rem, 22vw, 16.25rem);
         line-height: 0.9;
         color: var(--ink);
         letter-spacing: -0.04em;
@@ -105,7 +105,7 @@ import { bornerEntre } from '../../../../cours/runtime/core/texte/valeurs';
       }
       .nf-inner h1 {
         font-family: var(--font-display);
-        font-size: clamp(28px, 3.4vw, 42px);
+        font-size: clamp(1.75rem, 3.4vw, 2.625rem);
         margin: 18px 0 14px;
       }
       .nf-inner h1 em {
@@ -113,7 +113,7 @@ import { bornerEntre } from '../../../../cours/runtime/core/texte/valeurs';
         color: var(--teal-deep);
       }
       .nf-inner p {
-        font-size: 17px;
+        font-size: 1.0625rem;
         color: var(--ink-soft);
         max-width: 44ch;
         margin: 0 auto 30px;
@@ -127,7 +127,7 @@ import { bornerEntre } from '../../../../cours/runtime/core/texte/valeurs';
       .nf-hint {
         font-family: var(--font-mono);
         font-variant-ligatures: none;
-        font-size: 12px;
+        font-size: 0.75rem;
         color: var(--ink-mute);
         margin-top: 30px;
       }

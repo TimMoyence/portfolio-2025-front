@@ -12,7 +12,7 @@
 }
 
 @mixin kicker($couleur) {
-  @include capitales-mono(12px, 0.18em, $couleur);
+  @include capitales-mono(0.75rem, 0.18em, $couleur);
   display: inline-flex;
   align-items: center;
   gap: 10px;
