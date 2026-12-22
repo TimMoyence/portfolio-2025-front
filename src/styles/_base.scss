@@ -147,7 +147,7 @@
 :root:has(app-asili-hero) .sous-le-menu {
   background: var(--night);
 }
-.sous-le-menu:not(:has(section)) ~ * {
+.sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);
 }
 .display {
