@@ -26,7 +26,8 @@
   --gold-soft: #f4d18a;
   --gold-deep: #b8822c;
 
-  --night: #0a0e12;
+  --menthe: #a9e5d8;
+  --night: #070c16;
   --night-2: #0e141b;
   --glass: rgba(255, 255, 255, 0.05);
   --glass-line: rgba(255, 255, 255, 0.12);
@@ -53,6 +54,7 @@
   --maxw: 1280px;
   --gutter: clamp(20px, 5vw, 72px);
   --bas-de-l-entete: 97px;
+  --sous-le-menu: 7rem;
 
   --r-sm: 8px;
   --r: 12px;
@@ -77,7 +79,8 @@
   --border: var(--line);
 }
 
-.theme-night {
+.theme-night,
+:root:has(app-asili-hero):not(:has(.asili-nav.apres-la-tete)) .asili-nav {
   --bg: var(--night);
   --surface: var(--night-2);
   --text: rgba(255, 255, 255, 0.86);

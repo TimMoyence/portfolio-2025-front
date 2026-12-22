@@ -64,7 +64,7 @@ const MARGE_DE_REBOUCLAGE = 20;
 const DUREE_DE_L_ONDE = 0.8;
 const OPACITE_D_UN_TRAIT_POUSSE = 0.43;
 const BLOCS_DE_TEXTE =
-  '.kicker, .cta-title, .cta-lead, .ai-method-title, .ai-method-lead, .ai-rule, .ai-step';
+  '.kicker, .hero-title, .hero-sub, .cta-title, .cta-lead, .ai-method-title, .ai-method-lead, .ai-rule, .ai-step';
 const CADENCE = 60;
 const LENTEUR = 0.24;
 

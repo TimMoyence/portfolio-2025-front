@@ -49,9 +49,17 @@ export function contrastesInsuffisants(racine: Element): readonly string[] {
   const parentDe = ({ parentElement, parentNode }: Element): Element | null =>
     parentNode instanceof ShadowRoot ? parentNode.host : parentElement;
 
+  const derriere = (element: Element): Element | null => {
+    if (getComputedStyle(element).position !== 'fixed') return parentDe(element);
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const pile = document.elementsFromPoint(left + width / 2, top + height / 2);
+    const dernier = pile.map((e) => element.contains(e)).lastIndexOf(true);
+    return pile[dernier + 1] ?? parentDe(element);
+  };
+
   const fondDe = (element: Element): Couleur | null => {
     const couches: Couleur[] = [];
-    for (let e: Element | null = element; e !== null; e = parentDe(e)) {
+    for (let e: Element | null = element; e !== null; e = derriere(e)) {
       const style = getComputedStyle(e);
       if (style.backgroundImage !== 'none') {
         const grain =

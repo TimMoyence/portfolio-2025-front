@@ -7,7 +7,7 @@ sansMouvement();
 
 const COUCHE = '.ai-method canvas.couche-de-nuit';
 const DEMI_PERIODE_DU_POINTILLE = 4;
-const NUIT = [10, 14, 18];
+const NUIT = [7, 12, 22];
 const BLANC_FROID = 'rgb(246, 249, 252)';
 
 const formeDuRond = (rond: Locator) =>

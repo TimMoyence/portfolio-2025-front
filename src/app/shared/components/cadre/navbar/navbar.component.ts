@@ -12,9 +12,13 @@ import {
   LOCALE_ID,
   PLATFORM_ID,
   ViewChild,
+  Injector,
+  afterNextRender,
   inject,
 } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter } from 'rxjs';
 import { LOCALES_DU_SITE, langueDuSite } from '../../../../core/config/locales';
 import { cheminEnLocale } from '../../../../core/seo/pages/chemins';
 import { BreakpointService } from '../../../../core/services/breakpoint.service';
@@ -66,6 +70,8 @@ export class NavbarComponent {
   readonly currentLocale = inject(LOCALE_ID);
   readonly authState = inject(AuthStateService);
   private readonly breakpointService = inject(BreakpointService);
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly injector = inject(Injector);
 
   readonly userInitials = computed(() => {
     const user = this.authState.user();
@@ -85,6 +91,7 @@ export class NavbarComponent {
   });
 
   scrolled = false;
+  apresLaTete = false;
   mobileMenuOpen = false;
   userDropdownOpen = false;
 
@@ -121,13 +128,20 @@ export class NavbarComponent {
     });
     if (isPlatformBrowser(this.platformId)) {
       const defilement = inject(ViewportScroller);
-      const hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-      defilement.setOffset(() => [
-        0,
-        hote.querySelector('nav')?.getBoundingClientRect().bottom ?? 0,
-      ]);
+      defilement.setOffset(() => [0, this.basDuMenu()]);
       inject(DestroyRef).onDestroy(() => defilement.setOffset([0, 0]));
+      afterNextRender(() => this.situerLeMenu());
+      inject(Router)
+        .events.pipe(
+          filter((evenement) => evenement instanceof NavigationEnd),
+          takeUntilDestroyed(),
+        )
+        .subscribe(() => afterNextRender(() => this.situerLeMenu(), { injector: this.injector }));
     }
+  }
+
+  private basDuMenu(): number {
+    return this.hote.querySelector('nav')?.getBoundingClientRect().bottom ?? 0;
   }
 
   getAlternateLocaleUrl(): string {
@@ -141,11 +155,14 @@ export class NavbarComponent {
   }
 
   @HostListener('window:scroll', [])
-  onWindowScroll() {
+  @HostListener('window:resize', [])
+  situerLeMenu(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    const wasScrolled = this.scrolled;
+    const { scrolled, apresLaTete } = this;
+    const tete = document.querySelector('app-asili-hero');
     this.scrolled = window.scrollY > 50;
-    if (this.scrolled !== wasScrolled) {
+    this.apresLaTete = tete !== null && tete.getBoundingClientRect().bottom <= this.basDuMenu();
+    if (this.scrolled !== scrolled || this.apresLaTete !== apresLaTete) {
       this.cdr.markForCheck();
     }
   }

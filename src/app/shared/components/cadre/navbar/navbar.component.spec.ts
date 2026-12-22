@@ -55,13 +55,13 @@ describe('NavbarComponent', () => {
 
     it('devrait mettre scrolled a true quand scrollY > 50', () => {
       spyOnProperty(window, 'scrollY', 'get').and.returnValue(100);
-      component.onWindowScroll();
+      component.situerLeMenu();
       expect(component.scrolled).toBeTrue();
     });
 
     it('devrait mettre scrolled a false quand scrollY <= 50', () => {
       spyOnProperty(window, 'scrollY', 'get').and.returnValue(10);
-      component.onWindowScroll();
+      component.situerLeMenu();
       expect(component.scrolled).toBeFalse();
     });
 
@@ -225,8 +225,8 @@ describe('NavbarComponent', () => {
       expect(component).toBeTruthy();
     });
 
-    it('onWindowScroll ne devrait pas crasher en SSR', () => {
-      expect(() => component.onWindowScroll()).not.toThrow();
+    it('situerLeMenu ne devrait pas crasher en SSR', () => {
+      expect(() => component.situerLeMenu()).not.toThrow();
     });
 
     it('handleGlobalKeydown ne devrait pas crasher en SSR', () => {

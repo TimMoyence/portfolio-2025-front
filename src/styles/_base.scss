@@ -140,6 +140,16 @@
     transition: none;
   }
 }
+.sous-le-menu {
+  display: flow-root;
+  padding-top: var(--sous-le-menu);
+}
+:root:has(app-asili-hero) .sous-le-menu {
+  background: var(--night);
+}
+.sous-le-menu:not(:has(section)) ~ * {
+  --haut-de-la-tete: var(--sous-le-menu);
+}
 .display {
   font-size: clamp(3rem, min(5vw, 9.5svh), 5rem);
   line-height: 0.96;

@@ -11,17 +11,13 @@
   inset: 0 0 auto 0;
   z-index: 100;
   border-bottom: 1px solid transparent;
-  transition:
-    background 0.5s var(--ease),
-    border-color 0.5s var(--ease),
-    backdrop-filter 0.5s var(--ease);
 }
 
 .asili-nav.scrolled {
-  background: rgba(246, 249, 252, 0.82);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  border-bottom-color: var(--line);
+  border-bottom-color: var(--border);
 }
 
 .asili-nav__inner {
@@ -63,25 +59,27 @@
   font-family: var(--font-sans);
   font-size: 0.90625rem;
   font-weight: 500;
-  color: var(--ink-soft);
+  color: var(--text);
   background: transparent;
   border: 0;
   cursor: pointer;
   white-space: nowrap;
-  transition:
-    background 0.25s var(--ease),
-    color 0.25s var(--ease);
 }
 
 .asili-nav__link {
   @include survol.survol-ou-focus {
-    background: var(--brume);
-    color: var(--ink);
+    background: var(--surface);
+    color: var(--text-strong);
+    @include survol.en-mouvement {
+      transition:
+        background 0.25s var(--ease),
+        color 0.25s var(--ease);
+    }
   }
 }
 
 .asili-nav__link.active {
-  color: var(--ink);
+  color: var(--text-strong);
   font-weight: 600;
 }
 
@@ -245,7 +243,7 @@
   align-items: stretch;
   @include mono.police;
   font-size: 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
   overflow: hidden;
 }
@@ -257,25 +255,27 @@
   justify-content: center;
   padding: 6px 11px;
   letter-spacing: 0.04em;
-  transition:
-    background 0.2s var(--ease),
-    color 0.2s var(--ease);
 }
 
 .asili-lang__current {
-  background: var(--ink);
-  color: var(--givre);
+  background: var(--text-strong);
+  color: var(--bg);
   cursor: default;
 }
 
 .asili-lang__switch {
-  color: var(--ink-mute);
+  color: var(--text-mute);
 }
 
 .asili-lang__switch {
   @include survol.survol-ou-focus {
-    color: var(--ink);
-    background: var(--brume);
+    color: var(--text-strong);
+    background: var(--surface);
+    @include survol.en-mouvement {
+      transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease);
+    }
   }
 }
 
@@ -295,16 +295,16 @@
 }
 
 .asili-avatar--login {
-  background: var(--givre);
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
   box-shadow: none;
 }
 
 .asili-avatar--login {
   @include survol.survol {
-    background: var(--brume);
-    color: var(--ink);
+    background: var(--surface);
+    color: var(--text-strong);
   }
 }
 
@@ -329,9 +329,9 @@
   height: 42px;
   margin-left: auto;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--givre);
-  color: var(--ink);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-strong);
   cursor: pointer;
 }
 
@@ -506,13 +506,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .asili-nav,
-  .asili-nav__link,
   .asili-nav__chevron,
   .asili-drop-item,
-  .asili-lang__current,
-  .asili-lang__switch,
   .asili-dropdown,
+  .asili-dropdown.open,
   .asili-drawer,
   .asili-drawer__backdrop {
     transition: none;
