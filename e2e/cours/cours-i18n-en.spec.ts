@@ -20,6 +20,8 @@ const ROUTES_EN = [
   '/en/formations/b2-01-traitement-information-chiffree',
   '/en/formations/cours',
   '/en/formations/digitale',
+  '/en/formations/ia-contredit-ia-decideurs',
+  '/en/formations/ia-contredit-ia-developpeurs',
   '/en/formations/prompt-decideurs',
   '/en/formations/prompt-developpeurs',
   '/en/formations/prompt-grand-public',

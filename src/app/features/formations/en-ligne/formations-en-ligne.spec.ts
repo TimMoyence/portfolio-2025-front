@@ -3,7 +3,7 @@ import {
   dureeDeLaFormation,
   formationEnLigne,
   type SlugDeFormation,
-} from '../../../core/config/formations-en-ligne';
+} from '../../../core/config/formations/formations-en-ligne';
 import { resoudreLEpreuve } from './atelier/preuve-de-calcul';
 
 describe('la fiche d’une formation en ligne', () => {

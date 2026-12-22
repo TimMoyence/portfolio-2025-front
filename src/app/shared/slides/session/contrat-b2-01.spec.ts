@@ -517,7 +517,7 @@ describe('Contrats figés du cours B2-01 côté front', () => {
           },
         ],
       } satisfies EscapeParcoursPublic;
-      // @ts-expect-error « je ne sais pas » ne s’envoie qu’à vrai
+      // @ts-expect-error «\u00a0je ne sais pas\u00a0» ne s’envoie qu’à vrai
       const productionRefusee = { type: 'tableau', neSaitPas: false } satisfies ValeurProduction;
       // @ts-expect-error la boîte de Leitner va de 1 à 3
       const rappelRefuse = { ...SPACED, boite: 4 } satisfies SpacedQuestionPublique;

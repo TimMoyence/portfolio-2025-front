@@ -33,12 +33,12 @@ describe('Graphique v2 servi par le catalogue (F13, intégration)', () => {
     expect(graphique).not.toBeNull();
     expect(textes(graphique!, 'h2')).toEqual([G1.title]);
     expect(textes(graphique!, '[data-testid="slide-chart-graduation"]')).toEqual([
-      '300 000',
-      '250 000',
-      '200 000',
-      '150 000',
-      '100 000',
-      '50 000',
+      '300\u202f000',
+      '250\u202f000',
+      '200\u202f000',
+      '150\u202f000',
+      '100\u202f000',
+      '50\u202f000',
       '0',
     ]);
     expect(
@@ -49,10 +49,10 @@ describe('Graphique v2 servi par le catalogue (F13, intégration)', () => {
     expect(textes(graphique!, '[data-testid="slide-chart-description"]')).toEqual([G1.description]);
     expect(textes(graphique!, '.slide-chart__data summary')).toEqual(['Voir les données']);
     expect(textes(graphique!, '.slide-chart__data tbody td')).toEqual([
-      '285 000',
-      '288 000',
-      '289 800',
-      '291 000',
+      '285\u202f000',
+      '288\u202f000',
+      '289\u202f800',
+      '291\u202f000',
     ]);
   });
 });

@@ -17,7 +17,7 @@ import { CREATEUR_FLUX_FORMATEUR, ouvrirLeFluxFormateur } from '../cours-flux.to
 import { type Chargement, lectureSuivie, suivreLaDestruction } from '../lecture-suivie';
 import { pleinEcranDeLaPage } from '../../../shared/slides/deck/plein-ecran/plein-ecran-de-la-page';
 import { CoursPresentationComponent } from '../../../shared/slides/session/cours-presentation.component';
-import { ecranAuRang, ecranDIdentifiant } from '../../../shared/slides/session/lecture-ecran';
+import { ecranDIdentifiant, ecranDuDeroule } from '../../../shared/slides/session/lecture-ecran';
 import { annexeFormateurDeLEcran } from './livret/annexe-formateur';
 import { chantierApresRendu } from './chantier-apres-rendu';
 import { directDeLEcranCourant } from '../direct-de-l-ecran';
@@ -345,14 +345,9 @@ export class CoursSceneComponent {
     return suivi?.etat === 'refuse' ? suivi.statut : null;
   });
 
-  readonly ecranDuDeroule = computed<EcranDeroule | null>(
-    () => ecranAuRang(this.deroule(), this.ecran()) ?? null,
-  );
+  readonly ecranDuDeroule = computed(() => ecranDuDeroule(this.deroule(), this.ecran()));
 
-  readonly ecranCourant = computed<EcranContent | null>(() => {
-    const ecran = this.ecranDuDeroule();
-    return ecran === null ? null : ecranProjete(ecran);
-  });
+  readonly ecranCourant = computed<EcranContent | null>(() => this.surLEcran(ecranProjete));
 
   readonly ecranRenvoye = computed<EcranContent | null>(() => {
     const renvoi = this.ecranDuDeroule()?.renvoi;
@@ -371,10 +366,12 @@ export class CoursSceneComponent {
     correctionsAffichees(this.ecranDuDeroule() ?? undefined),
   );
 
-  readonly annexeDeLEcran = computed(() => {
+  readonly annexeDeLEcran = computed(() => this.surLEcran(annexeFormateurDeLEcran));
+
+  private surLEcran<T>(lire: (ecran: EcranDeroule) => T): T | null {
     const ecran = this.ecranDuDeroule();
-    return ecran === null ? null : annexeFormateurDeLEcran(ecran);
-  });
+    return ecran === null ? null : lire(ecran);
+  }
 
   readonly direct = computed(() =>
     directDeLEcranCourant(this.ecranCourant(), this.pilotage(), this.resultats(), SEUIL_D_ANONYMAT),

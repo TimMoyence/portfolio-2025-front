@@ -34,7 +34,7 @@ export class LegalPageComponent {
 
   protected readonly misAJour = computed(
     () =>
-      $localize`:legal.hero.updated@@legalMetaLastUpdated:Dernière mise à jour : ${dateDuSite(VERSIONS_DES_TEXTES_LEGAUX[this.texte()], this.locale)}:date:`,
+      $localize`:legal.hero.updated@@legalMetaLastUpdated:Dernière mise à jour\u00a0: ${dateDuSite(VERSIONS_DES_TEXTES_LEGAUX[this.texte()], this.locale)}:date:`,
   );
 }
 

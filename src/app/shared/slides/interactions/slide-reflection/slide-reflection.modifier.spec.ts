@@ -101,7 +101,7 @@ describe('la réflexion gardée se modifie jusqu’à la correction', () => {
     expect(zone(fixture).value).toBe(GARDE);
     expect(bouton(fixture, '.slide-reflection__save')).toBeNull();
     expect(racine(fixture).textContent).toContain(
-      'Correction révélée : le formateur lit la réponse envoyée.',
+      'Correction révélée\u00a0: le formateur lit la réponse envoyée.',
     );
     expect(formations.enregistrerReponseLibre).not.toHaveBeenCalled();
   });
@@ -110,17 +110,17 @@ describe('la réflexion gardée se modifie jusqu’à la correction', () => {
     [
       'séance terminée',
       new ReponseLibreRefusee('seance-terminee', 409),
-      'La séance est terminée : le formateur lit la réponse envoyée.',
+      'La séance est terminée\u00a0: le formateur lit la réponse envoyée.',
     ],
     [
       'écran révélé',
       new ReponseLibreRefusee('phase-fermee', 409),
-      'Correction révélée : le formateur lit la réponse envoyée.',
+      'Correction révélée\u00a0: le formateur lit la réponse envoyée.',
     ],
     [
       'autre cause',
       new ReponseLibreRefusee('refusee', 400),
-      'Modification refusée : le formateur lit la réponse envoyée.',
+      'Modification refusée\u00a0: le formateur lit la réponse envoyée.',
     ],
   ];
 

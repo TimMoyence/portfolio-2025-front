@@ -125,7 +125,7 @@ describe('SlideArbreComponent', () => {
     expect(description?.textContent).toContain('Arbre pondéré à deux générations.');
     expect(arbre?.getAttribute('aria-describedby')).toBe(description?.id ?? 'absent');
     expect(texteDe(racine, '.slide-arbre__reading')).toContain(
-      'Lecture professionnelleM : le client paie sur mobile',
+      'Lecture professionnelleM\u00a0: le client paie sur mobile',
     );
   });
 

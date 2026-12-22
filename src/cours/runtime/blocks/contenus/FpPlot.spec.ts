@@ -306,7 +306,7 @@ describe('FpPlot', () => {
       `2${ESPACE_FINE}191,12`,
       `1${ESPACE_FINE}800`,
     ]);
-    expect(texteDe(hote, 'synthese')).toContain('Écart entre les deux courbes : 391,12');
+    expect(texteDe(hote, 'synthese')).toContain('Écart entre les deux courbes\u00a0: 391,12');
   });
 
   it('redessine la courbe et la synthese quand la demonstration est lancée', () => {

@@ -15,7 +15,7 @@ describe('DateDuSitePipe', () => {
   it('suit l heure d hiver de Paris', () => {
     const pipe = pipeEn('fr');
 
-    expect(pipe.transform('2026-12-31T23:30:00Z')).toBe('1 janvier 2027');
+    expect(pipe.transform('2026-12-31T23:30:00Z')).toBe('1er janvier 2027');
     expect(pipe.transform('2026-12-31T22:30:00Z')).toBe('31 décembre 2026');
   });
 

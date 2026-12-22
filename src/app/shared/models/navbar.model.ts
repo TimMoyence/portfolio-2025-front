@@ -1,4 +1,4 @@
-import type { EntreeDeFormation } from '../../core/config/familles-de-formation';
+import type { EntreeDeFormation } from '../../core/config/formations/familles-de-formation';
 
 export type NavLink = {
   label: string;

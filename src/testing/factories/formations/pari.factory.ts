@@ -24,6 +24,7 @@ const COMMUN = {
   preuves: [
     {
       etude: buildEtude(),
+      chiffre: '498 questions',
       mesure: '498 questions, aucun gain fiable.',
       limite: 'Le ton n’est pas mesuré.',
     },
@@ -41,6 +42,10 @@ export function buildDuel(surcharge: Partial<PariAOptions> = {}): PariAOptions {
     ...COMMUN,
     forme: 'duel',
     questions: [question('Laquelle répond juste le plus souvent ?', 2)],
+    refaire: {
+      situation: 'Deux autres demandes, une autre question.',
+      questions: [question('Laquelle donne la bonne date ?', 2)],
+    },
     ...surcharge,
   };
 }
@@ -51,7 +56,29 @@ export function buildCadrans(surcharge: Partial<PariAOptions> = {}): PariAOption
     pratique: 'reflechis',
     nom: 'Écrire « réfléchis étape par étape »',
     forme: 'cadrans',
-    questions: [question('Bonnes réponses', 1), question('Temps de réponse', 2)],
+    questions: [
+      {
+        intitule: 'Les bonnes réponses sont',
+        options: [
+          { nom: 'plus nombreuses' },
+          { nom: 'aussi nombreuses' },
+          { nom: 'moins nombreuses' },
+        ],
+        juste: 1,
+      },
+      {
+        intitule: 'Le temps de réponse est',
+        options: [{ nom: 'plus court' }, { nom: 'inchangé' }, { nom: 'plus long' }],
+        juste: 2,
+      },
+    ],
+    refaire: {
+      situation: 'Votre IA affiche déjà sa réflexion.',
+      questions: [
+        question('Pour la justesse, la phrase', 1),
+        question('Pour l’attente, la phrase', 2),
+      ],
+    },
     ...surcharge,
   };
 }
@@ -72,6 +99,18 @@ export function buildCurseur(surcharge: Partial<Curseur> = {}): PariAuCurseur {
       mesure: { min: 39, max: 39 },
       accepte: { min: 35, max: 45 },
       ...surcharge,
+    },
+    refaire: {
+      situation: 'Vos informations sont arrivées une par une.',
+      curseur: {
+        intitule: 'Quelle part mettez-vous dans le premier message ?',
+        bornes: { min: 0, max: 100 },
+        pas: 25,
+        depart: 0,
+        unite: '%',
+        mesure: { min: 100, max: 100 },
+        accepte: { min: 100, max: 100 },
+      },
     },
   };
 }

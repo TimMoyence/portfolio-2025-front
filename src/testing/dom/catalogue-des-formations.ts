@@ -24,8 +24,22 @@ type SectionAttendue = readonly [string, readonly string[]];
 
 export const SECTIONS_GRATUITES: readonly SectionAttendue[] = [
   ['Grand public', ['/formations/prompt-grand-public', '/formations/automatiser-avec-ia']],
-  ['Décideurs', ['/formations/prompt-decideurs', '/formations/audit-seo-diy']],
-  ['Développeurs', ['/formations/prompt-developpeurs', '/formations/prouver-son-code-avec-une-ia']],
+  [
+    'Décideurs',
+    [
+      '/formations/prompt-decideurs',
+      '/formations/audit-seo-diy',
+      '/formations/ia-contredit-ia-decideurs',
+    ],
+  ],
+  [
+    'Développeurs',
+    [
+      '/formations/prompt-developpeurs',
+      '/formations/prouver-son-code-avec-une-ia',
+      '/formations/ia-contredit-ia-developpeurs',
+    ],
+  ],
 ];
 
 export const SECTIONS_DES_COURS: readonly SectionAttendue[] = [
@@ -47,7 +61,7 @@ const libelleDe = (element: Element): string =>
     .filter((noeud) => noeud.nodeType === Node.TEXT_NODE)
     .map((noeud) => noeud.textContent ?? '')
     .join('')
-    .replace(/\s+/g, ' ')
+    .replace(/[ \t\n\r\f]+/g, ' ')
     .trim();
 
 const nombreDe = (element: Element): number =>

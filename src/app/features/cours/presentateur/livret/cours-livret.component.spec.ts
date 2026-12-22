@@ -192,7 +192,7 @@ describe('CoursLivretComponent', () => {
     const { fixture } = await monter(of(LIVRET_B2_02));
 
     expect(annonce(fixture)).toEqual([
-      '14 fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse ; les plus longues en occupent plusieurs',
+      '14 fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse\u00a0; les plus longues en occupent plusieurs',
     ]);
 
     basculerSurLeCorrige(fixture);
@@ -243,7 +243,7 @@ describe('CoursLivretComponent', () => {
 
   describe('briques imprimées sur le vrai B2-02', () => {
     function ombreDe(brique: HTMLElement): string {
-      return brique.shadowRoot?.textContent?.replace(/\s+/g, ' ') ?? '';
+      return brique.shadowRoot?.textContent?.replace(/[ \t\n\r\f]+/g, ' ') ?? '';
     }
 
     function briqueDeLaPage(ecran: string, balise: string): string {
@@ -381,7 +381,7 @@ describe('CoursLivretComponent', () => {
 
     expect(un(fixture, 'livret-echec')?.getAttribute('role')).toBe('alert');
     expect(un(fixture, 'livret-echec')?.textContent?.trim()).toBe(
-      'Trop de tentatives en peu de temps : réessayez dans 2 min.',
+      'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.',
     );
   });
 });

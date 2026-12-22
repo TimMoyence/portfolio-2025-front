@@ -1,14 +1,25 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import ATELIERS_SERVIS from '../../contrat/ateliers-servis.gen.json';
+import {
+  FORMATIONS_EN_LIGNE,
+  type SlugDeFormation,
+} from '../../src/app/core/config/formations/formations-en-ligne';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
-import { deciderDeChanger, NIVEAUX_JOUES, poserLePari, poserTousLesParis } from './jouer-les-paris';
+import {
+  deciderDeChanger,
+  NIVEAUX_JOUES,
+  pariNumero,
+  poserLePari,
+  poserTousLesParis,
+} from './jouer-les-paris';
 
 const PARTIES = [
   'By the end, you will know',
-  'The real case',
   'Your turn',
+  'The real case',
   'Why it works',
+  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',
@@ -18,18 +29,21 @@ const PARTIES_D_UN_NIVEAU = [
   'By the end, you will know',
   'Place your bets',
   'Your turn',
+  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',
 ];
 
-const TITRES: Readonly<Record<keyof typeof ATELIERS_SERVIS, string>> = {
+const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'automatiser-avec-ia': 'Automate a task without losing control',
   'audit-seo-diy': 'Can people find your site?',
   'prouver-son-code-avec-une-ia': 'Make an AI prove its code',
   'prompt-grand-public': 'What really works in a prompt, day to day',
   'prompt-decideurs': 'What really works in a prompt, when you decide',
   'prompt-developpeurs': 'What really works in a prompt, with a coding agent',
+  'ia-contredit-ia-decideurs': 'When an AI contradicts an AI, before you decide',
+  'ia-contredit-ia-developpeurs': 'When an AI contradicts an AI, in a code review',
 };
 
 const MOTS_FRANCAIS =
@@ -41,6 +55,9 @@ const texteHorsCitationFrancaise = (page: Page): Promise<string> =>
     copie.querySelectorAll('[lang="fr"]').forEach((citation) => citation.remove());
     return (copie.textContent ?? '').replace(/\s+/g, ' ');
   });
+
+const ouvrirEnAnglais = (page: Page, slug: string) =>
+  page.goto(`${baseAnglaise}/en/formations/${slug}`, { waitUntil: 'networkidle' });
 
 const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
   const blocs = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -54,15 +71,16 @@ const nomDuCoursReference = async (page: Page): Promise<string | undefined> => {
 test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', () => {
   exigerLaPorteSsr({ anglaise: true });
 
-  for (const [slug, { en }] of Object.entries(ATELIERS_SERVIS)) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
+    const { en } = ATELIERS_SERVIS[slug];
     test(`${slug} → titre, parties, atelier et corrigé en anglais`, async ({ page }) => {
       await page.goto(`${baseAnglaise}/en/formations/${slug}`);
 
-      await expect(page.locator('h1')).toHaveText([TITRES[slug as keyof typeof TITRES]]);
+      await expect(page.locator('h1')).toHaveText([TITRES[slug]]);
       await expect(page.locator('.partie__nom')).toHaveText(
         slug in NIVEAUX_JOUES ? PARTIES_D_UN_NIVEAU : PARTIES,
       );
-      expect(await nomDuCoursReference(page)).toBe(TITRES[slug as keyof typeof TITRES]);
+      expect(await nomDuCoursReference(page)).toBe(TITRES[slug]);
       const texte = await texteHorsCitationFrancaise(page);
       expect(texte).toContain(en.consigne.replace(/\s+/g, ' '));
       expect(texte).toContain(en.corrige.replace(/\s+/g, ' '));
@@ -72,7 +90,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
 
   for (const [slug, total] of Object.entries(NIVEAUX_JOUES)) {
     test(`${slug} → paris, résultats, refus et bilan en anglais`, async ({ page }) => {
-      await page.goto(`${baseAnglaise}/en/formations/${slug}`, { waitUntil: 'networkidle' });
+      await ouvrirEnAnglais(page, slug);
       const bilan = page.locator('.paris__bilan');
 
       await expect(bilan).toHaveText(`0 bets placed out of ${total}`);
@@ -91,9 +109,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
   test('deux paris dont un démenti, une pratique changée → le bilan en anglais', async ({
     page,
   }) => {
-    await page.goto(`${baseAnglaise}/en/formations/prompt-grand-public`, {
-      waitUntil: 'networkidle',
-    });
+    await ouvrirEnAnglais(page, 'prompt-grand-public');
     await poserLePari(page, 0, 0);
     await poserLePari(page, 2, 0);
     await deciderDeChanger(page, 0, 'I will change my habit');
@@ -120,5 +136,46 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
     const cas = page.locator('.cas');
     await expect(cas).toContainText('2,930 impressions');
     await expect(cas).toContainText('10.7');
+  });
+});
+
+const chiffresEtMesures = (page: Page): Promise<{ chiffre: string; mesure: string }[]> =>
+  page.locator('.pari__preuve').evaluateAll((preuves) =>
+    preuves.map((preuve) => {
+      const texte = (selecteur: string) =>
+        (preuve.querySelector(selecteur)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return { chiffre: texte('.pari__chiffre'), mesure: texte('.pari__mesure') };
+    }),
+  );
+
+test.describe('RES-3 · en anglais, chaque chiffre en grand est dans sa mesure', () => {
+  exigerLaPorteSsr({ anglaise: true });
+
+  for (const slug of Object.keys(NIVEAUX_JOUES)) {
+    test(`${slug} → chaque pari posé montre, par preuve, un chiffre écrit dans sa mesure anglaise`, async ({
+      page,
+    }) => {
+      await ouvrirEnAnglais(page, slug);
+      await poserTousLesParis(page);
+
+      const preuves = await chiffresEtMesures(page);
+      expect(preuves.length).toBeGreaterThan(4);
+      for (const { chiffre, mesure } of preuves) {
+        expect(chiffre).toMatch(/\d/);
+        expect(mesure).toContain(chiffre);
+      }
+    });
+  }
+
+  test('prompt-grand-public, « Are you sure? » posé → 46% puis 63 correct answers', async ({
+    page,
+  }) => {
+    await ouvrirEnAnglais(page, 'prompt-grand-public');
+    await poserLePari(page, 2, 0);
+
+    await expect(pariNumero(page, 2).locator('.pari__chiffre')).toHaveText([
+      '46%',
+      '63 correct answers',
+    ]);
   });
 });

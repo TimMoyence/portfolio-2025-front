@@ -15,6 +15,7 @@ import {
 import { ecransDuPupitreDe } from '../../../../../../../testing/fixtures/instantane-de-cours';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../../../../testing/fixtures/instantanes-des-cours';
 import { ecranNomme } from '../../../../../../../testing/page/montage-d-instantane';
+import { texteDe } from '../../../../../../../testing/texte/textes-dom';
 import { PanneauLectureClasseComponent } from './panneau-lecture-classe.component';
 
 type Fixture = ComponentFixture<PanneauLectureClasseComponent>;
@@ -56,14 +57,10 @@ function monter(ecran: EcranDeroule, classe: Classe): Fixture {
   return fixture;
 }
 
-function texte(element: Element | null): string {
-  return (element?.textContent ?? '').replace(/\s+/g, ' ').replace(/ %/g, '%').trim();
-}
-
 function lignes(fixture: Fixture): readonly (readonly string[])[] {
   return Array.from(
     (fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid="lecture-classe-ligne"]'),
-    (ligne) => Array.from(ligne.querySelectorAll('th, td'), texte),
+    (ligne) => Array.from(ligne.querySelectorAll('th, td'), texteDe),
   );
 }
 
@@ -71,7 +68,7 @@ function confiance(fixture: Fixture): string | null {
   const element = (fixture.nativeElement as HTMLElement).querySelector(
     '[data-testid="lecture-classe-confiance"]',
   );
-  return element === null ? null : texte(element);
+  return element === null ? null : texteDe(element);
 }
 
 function classeEntiere(ecran: EcranDeroule): Required<Classe> {
@@ -139,8 +136,8 @@ describe('PanneauLectureClasseComponent', () => {
     });
 
     expect(lignes(fixture)).toEqual([
-      ['Q1', '2 / 2', '50%'],
-      ['Q2', '1 / 2', '100%'],
+      ['Q1', '2 / 2', '50\u00a0%'],
+      ['Q2', '1 / 2', '100\u00a0%'],
     ]);
     expect(confiance(fixture)).toBe('À confirmer');
   });
@@ -183,7 +180,7 @@ describe('PanneauLectureClasseComponent', () => {
       ],
     });
 
-    expect(lignes(fixture)).toEqual([['Q1', '2 / 2', '75%']]);
+    expect(lignes(fixture)).toEqual([['Q1', '2 / 2', '75\u00a0%']]);
   });
 
   it('lit chaque enigme du coffre par la progression de la classe dans son parcours', () => {
@@ -216,9 +213,9 @@ describe('PanneauLectureClasseComponent', () => {
     });
 
     expect(lignes(fixture)).toEqual([
-      ['Q1', '1 / 2', '100%'],
-      ['Q2', '2 / 2', '50%'],
-      ['Q3', '1 / 2', '0%'],
+      ['Q1', '1 / 2', '100\u00a0%'],
+      ['Q2', '2 / 2', '50\u00a0%'],
+      ['Q3', '1 / 2', '0\u00a0%'],
       ['Q4', '0 / 2', '—'],
     ]);
   });
@@ -284,7 +281,7 @@ describe('PanneauLectureClasseComponent', () => {
         const classe = classeEntiere(ecran);
         const fixture = monter(ecran, classe);
         const attendues = [
-          ...ecran.questions.map(() => '50%'),
+          ...ecran.questions.map(() => '50\u00a0%'),
           ...classe.reponsesLibres.filter((_, rang) => rang % 2 === 0).map(() => ''),
         ];
 

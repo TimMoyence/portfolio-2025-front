@@ -17,6 +17,7 @@ import { HoneypotDirective } from '../../../directives/honeypot.directive';
 import { erreurDeFormat } from '../../../directives/format-de-contact.directive';
 import { readCheckboxChecked, readInputValue } from '../../../utils/dom-event.utils';
 import { handleFormSubmit, INFORMATIONS_REFUSEES } from '../../../utils/form-submit.utils';
+import { DansLaVueDirective } from '../../../directives/dans-la-vue.directive';
 import { saisieAntiRobot } from '../../../utils/saisie/saisie-anti-robot';
 
 type EtatDuFormulaire = 'saisie' | 'envoi' | 'succes' | 'erreur';
@@ -31,7 +32,7 @@ function prochainIdDuTitre(): string {
 @Component({
   selector: 'app-newsletter-form',
   standalone: true,
-  imports: [HoneypotDirective, RouterLink],
+  imports: [DansLaVueDirective, HoneypotDirective, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="space-y-3" [attr.aria-labelledby]="idDuTitre">
@@ -39,7 +40,9 @@ function prochainIdDuTitre(): string {
         Newsletter
       </h2>
       @if (etat() === 'succes') {
-        <p role="status" data-newsletter-succes class="text-sm">{{ messageServi() }}</p>
+        <p role="status" data-newsletter-succes class="text-sm" appDansLaVue>
+          {{ messageServi() }}
+        </p>
       } @else {
         <form (submit)="$event.preventDefault(); sAbonner()" class="space-y-3">
           <input
@@ -57,7 +60,7 @@ function prochainIdDuTitre(): string {
               required
               [value]="email()"
               (input)="email.set(readInputValue($event))"
-              class="mt-1 w-full rounded-lg border border-scheme-border px-3 py-2 text-sm text-scheme-text"
+              class="mt-1 w-full rounded-lg border border-[color:var(--line-champ)] px-3 py-2 text-sm text-scheme-text"
             />
           </label>
           <fieldset class="flex gap-4 text-sm">
@@ -96,7 +99,7 @@ function prochainIdDuTitre(): string {
             >
           </label>
           @if (etat() === 'erreur') {
-            <p role="alert" data-newsletter-erreur class="text-sm text-scheme-danger">
+            <p role="alert" data-newsletter-erreur class="text-sm text-scheme-danger" appDansLaVue>
               {{ erreur() }}
             </p>
           }

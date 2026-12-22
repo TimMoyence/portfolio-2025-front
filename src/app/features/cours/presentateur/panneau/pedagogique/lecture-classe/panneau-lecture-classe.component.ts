@@ -9,8 +9,7 @@ import type { ReponseLibreFormateur } from '../../../../../../core/ports/formati
 import {
   deLaQuestion,
   enoncesDesActivites,
-  identifiantsDuMontage,
-  planDeMontage,
+  identifiantsMontes,
 } from '../../../../../../shared/slides/session/lecture-ecran';
 import { formaterPart } from '../../../../../../../cours/runtime/core/texte/typographie';
 
@@ -67,7 +66,7 @@ function ligneDActivite(
 }
 
 function lireLaClasse(ecran: EcranDeroule, sources: SourcesDeLecture): readonly LigneDeLecture[] {
-  const parcours = new Set((planDeMontage(ecran) ?? []).flatMap(identifiantsDuMontage));
+  const parcours = new Set(identifiantsMontes(ecran));
   const questionIds = ecran.questions.map((question) => question.id);
   const activites = [...enoncesDesActivites(ecran).keys()].filter(
     (activityId) => !questionIds.includes(activityId),

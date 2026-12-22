@@ -1,8 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
 import { COURS_EN_SEANCE } from '../../src/app/core/config/cours-en-seance';
+import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
 import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../porte-ssr';
 
-const CARTES = COURS_EN_SEANCE.length + 6;
+const CARTES = COURS_EN_SEANCE.length + FORMATIONS_EN_LIGNE.length;
 
 const ouvrirHydrate = async (page: Page, adresse: string): Promise<void> => {
   await page.goto(adresse, { waitUntil: 'networkidle' });

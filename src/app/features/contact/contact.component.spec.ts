@@ -146,12 +146,12 @@ describe('ContactComponent', () => {
       [
         'un refus du DTO ou de l anti-robot (400)',
         refusDuBack(400, ['message must be longer than or equal to 10 characters']),
-        'Votre message n’a pas été accepté : vérifiez les champs et réessayez.',
+        'Votre message n’a pas été accepté\u00a0: vérifiez les champs et réessayez.',
       ],
       [
         'la limite horaire (429)',
         refusDuBack(429, 'ThrottlerException: Too Many Requests', { 'Retry-After': '45' }),
-        'Trop de tentatives en peu de temps : réessayez dans 1 min.',
+        'Trop de tentatives en peu de temps\u00a0: réessayez dans 1 min.',
       ],
       [
         'un back injoignable',

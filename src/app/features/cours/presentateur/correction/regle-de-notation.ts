@@ -31,21 +31,21 @@ function phraseDuBareme(bareme: ResumeBareme | null): string {
   }
   const notes = typesOu(bareme, ({ notees }) => notees > 0);
   const exclus = typesOu(bareme, ({ notees, nonNotees }) => notees === 0 && nonNotees > 0);
-  const phrase = $localize`:@@presentateurNotationBareme:sur ${bareme.questionsNotees}:questionsNotees: questions notées comptent (${notes}:typesNotes:) ; une production vide est refusée.`;
+  const phrase = $localize`:@@presentateurNotationBareme:sur ${bareme.questionsNotees}:questionsNotees: questions notées comptent (${notes}:typesNotes:)\u00a0; une production vide est refusée.`;
   if (exclus === '') {
     return ` ${phrase}`;
   }
-  const exclusion = $localize`:@@presentateurNotationExclus:Ne comptent pas : ${exclus}:typesExclus:.`;
+  const exclusion = $localize`:@@presentateurNotationExclus:Ne comptent pas\u00a0: ${exclus}:typesExclus:.`;
   return ` ${phrase} ${exclusion}`;
 }
 
 export function phraseDeNotation(regle: RegleNotation, bareme: ResumeBareme | null = null): string {
   const neSaitPas = regle.neSaitPasCompteCommeReponse
-    ? $localize`:@@presentateurNotationNeSaitPasCompte:« je ne sais pas » compte comme une réponse`
-    : $localize`:@@presentateurNotationNeSaitPasNeComptePas:« je ne sais pas » ne compte pas comme une réponse`;
+    ? $localize`:@@presentateurNotationNeSaitPasCompte:«\u00a0je ne sais pas\u00a0» compte comme une réponse`
+    : $localize`:@@presentateurNotationNeSaitPasNeComptePas:«\u00a0je ne sais pas\u00a0» ne compte pas comme une réponse`;
   const libres = regle.reponsesLibresNotees
     ? $localize`:@@presentateurNotationLibresNotees:les réponses libres sont notées`
     : $localize`:@@presentateurNotationLibresNonNotees:les réponses libres ne sont pas notées`;
-  const phrase = $localize`:@@presentateurRegleDeSuivi:L’avancement d’un étudiant est la part des questions du barème auxquelles il a répondu. ${neSaitPas}:neSaitPas: ; une non-réponse vaut ${regle.pointsNonReponse}:pointsNonReponse: point ; ${libres}:libres:. Une question est problématique sous ${formaterPart(regle.seuilQuestionProbleme)}:seuilProbleme: de réussite.`;
+  const phrase = $localize`:@@presentateurRegleDeSuivi:L’avancement d’un étudiant est la part des questions du barème auxquelles il a répondu. ${neSaitPas}:neSaitPas:\u00a0; une non-réponse vaut ${regle.pointsNonReponse}:pointsNonReponse: point\u00a0; ${libres}:libres:. Une question est problématique sous ${formaterPart(regle.seuilQuestionProbleme)}:seuilProbleme: de réussite.`;
   return `${phrase}${phraseDuBareme(bareme)}`;
 }

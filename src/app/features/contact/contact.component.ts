@@ -33,6 +33,7 @@ import {
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import type { FormatDeContact } from '../../shared/directives/format-de-contact.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
+import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
 
 const SAISIE_DE_CONTACT = zContactRequestDto.shape;
@@ -60,6 +61,7 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
   selector: 'app-contact',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     RouterModule,
     FormsModule,
@@ -106,7 +108,7 @@ export class ContactComponent {
 
   readonly contactSection = {
     leadParagraphs: [
-      $localize`:home.contact.lead.1|Home contact lead paragraph@@homeContactLead1:Vous avez un besoin, une contrainte ou une idée à clarifier ?`,
+      $localize`:home.contact.lead.1|Home contact lead paragraph@@homeContactLead1:Vous avez un besoin, une contrainte ou une idée à clarifier\u00a0?`,
       $localize`:home.contact.lead.2|Home contact lead paragraph@@homeContactLead2:Un premier échange permet de comprendre votre contexte et de définir la suite la plus pertinente.`,
     ],
   };
@@ -163,7 +165,7 @@ export class ContactComponent {
 
   private buildAccessRequestMessage(app: string): string {
     const appLabel = this.appLabel(app.trim().toLowerCase());
-    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m'expliquer les modalités ? Merci.`;
+    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m'expliquer les modalités\u00a0? Merci.`;
   }
 
   protected readonly bornesDuMessage = bornesDu(SAISIE_DE_CONTACT.message);
@@ -239,7 +241,7 @@ export class ContactComponent {
     handleFormSubmit(this.contactPort.contact(payload), this.cdr, {
       fallbackError: $localize`:contact.form.error.generic@@contactFormErrorGeneric:Une erreur est survenue. Veuillez réessayer plus tard.`,
       refus: {
-        400: $localize`:@@contactFormErreurRefus:Votre message n’a pas été accepté : vérifiez les champs et réessayez.`,
+        400: $localize`:@@contactFormErreurRefus:Votre message n’a pas été accepté\u00a0: vérifiez les champs et réessayez.`,
       },
       onSuccess: () => {
         this.contactSuccessMessage = $localize`:contact.form.success@@contactFormSuccess:Message envoyé. Je reviens vers vous rapidement.`;

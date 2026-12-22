@@ -14,7 +14,7 @@ const monter = (id: string, largeur = '64rem'): Promise<HTMLElement> =>
   monterUnRendu(SlidePageComponent, proprietesServies(INSTANTANE_B3_03, id, 'page'), largeur);
 
 const propre = (texte: string | null | undefined): string =>
-  (texte ?? '').replace(/\s+/g, ' ').trim();
+  (texte ?? '').replace(/[ \t\n\r\f]+/g, ' ').trim();
 
 const textes = (racine: Element, selecteur: string): string[] =>
   [...racine.querySelectorAll(selecteur)].map((element) => propre(element.textContent));
@@ -135,7 +135,7 @@ describe('SlidePageComponent', () => {
     expect(
       [...(tableau?.querySelectorAll('tbody tr') ?? [])].map((ligne) => textes(ligne, 'td')),
     ).toEqual([
-      ['Baguette', '4 210', '3 980', '4 450'],
+      ['Baguette', '4\u202f210', '3\u202f980', '4\u202f450'],
       ['Brioche', '610', '590', '720'],
     ]);
     expect(textes(feuille ?? racine, PASTILLE)).toEqual(['3', '2']);
@@ -148,11 +148,13 @@ describe('SlidePageComponent', () => {
     const feuille = racine.querySelector(FEUILLE);
     const texte = racine.querySelector('[data-testid="slide-page-texte"]');
 
-    expect(propre(texte?.querySelector('h2')?.textContent)).toBe('Page : en-tête et pied de page');
-    expect(texte?.querySelector('.slide-page__subtitle')).toBeNull();
-    expect(textes(texte ?? racine, '.slide-page__paragraphe').map((p) => p.split(' :')[0])).toEqual(
-      ['Syntaxe', 'Le piège', 'Exemple'],
+    expect(propre(texte?.querySelector('h2')?.textContent)).toBe(
+      'Page\u00a0: en-tête et pied de page',
     );
+    expect(texte?.querySelector('.slide-page__subtitle')).toBeNull();
+    expect(
+      textes(texte ?? racine, '.slide-page__paragraphe').map((p) => p.split('\u00a0:')[0]),
+    ).toEqual(['Syntaxe', 'Le piège', 'Exemple']);
     expect(textes(texte ?? racine, '.slide-page__correspondances li')).toEqual([
       'Pastille 1 → l’en-tête, répété sur chaque page',
       'Pastille 2 → le corps, que l’en-tête ne touche pas',

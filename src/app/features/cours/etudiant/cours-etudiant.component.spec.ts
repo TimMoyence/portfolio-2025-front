@@ -1,4 +1,5 @@
 import { texteDe } from '../../../../testing/texte/textes-dom';
+import { contrasteDuContour } from '../../../../testing/rendu/contraste';
 import type { DebugElement } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
@@ -25,7 +26,7 @@ import {
   sousHorlogeArreteeA,
   UNE_HEURE_MS,
 } from '../../../../testing/environnement/horloge-simulee';
-import { identifiantsDuMontage, planDeMontage } from '../../../shared/slides/session/lecture-ecran';
+import { identifiantsMontes } from '../../../shared/slides/session/lecture-ecran';
 import { presentationDe } from '../../../shared/slides/visual/presentation-v2';
 import {
   etatDeLaReflexion,
@@ -110,13 +111,13 @@ interface ReponseSlide {
 
 const JETON = 'jeton-participant-7f3a91';
 const SESSION = 'sess-42';
-const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps : réessayez dans 2 min.';
+const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.';
 const ATTENTE_DU_RESEAU =
   'Votre réponse est enregistrée sur ce poste et partira au retour du réseau.';
 const REPONSE_LIMITEE =
-  'Votre réponse est gardée sur ce poste : le serveur limite les envois, elle repartira d’elle-même.';
+  'Votre réponse est gardée sur ce poste\u00a0: le serveur limite les envois, elle repartira d’elle-même.';
 const ECRAN_LIMITE =
-  'L’écran n’a pas encore pu être chargé : le serveur limite les demandes, il s’affichera de lui-même.';
+  'L’écran n’a pas encore pu être chargé\u00a0: le serveur limite les demandes, il s’affichera de lui-même.';
 
 const LIMITE_DE_DEUX_MINUTES: LimiteDeDebit = { minutes: 2 };
 
@@ -494,6 +495,30 @@ describe('CoursEtudiantComponent', () => {
     expect(entree?.querySelector('[data-testid="cours-galerie"]')).toBeNull();
   });
 
+  it('FIN-4 · le contour de chaque champ de l’entrée se voit à 3:1 sur son fond et sur celui de l’entrée', () => {
+    const champs = [...(lire(monter(), 'etudiant-entree')?.querySelectorAll('input') ?? [])];
+
+    expect(champs.length).toBeGreaterThan(1);
+    expect(
+      champs
+        .map((champ) => [champ.id, contrasteDuContour(champ)] as const)
+        .filter(([, rapport]) => rapport < 3),
+    ).toEqual([]);
+  });
+
+  it('FIN-6 · le code de séance se saisit en chiffres mono, gras et grands, sur un fond sarcelle', () => {
+    const champ = lire(monter(), 'etudiant-entree')?.querySelector('#etudiant-code');
+    if (!champ) throw new Error('entrée sans champ de code');
+    const style = getComputedStyle(champ);
+
+    expect([style.fontFamily.split(',')[0], style.fontWeight, style.fontSize]).toEqual([
+      '"Geist Mono"',
+      '700',
+      '21.6px',
+    ]);
+    expect(style.backgroundColor).toBe('rgba(39, 116, 101, 0.06)');
+  });
+
   it('MET-01 · les étapes de l entrée de séance portent le rond plein de Socle & Élan, en 30 px', () => {
     const fixture = monter();
     const rond = lire(fixture, 'etudiant-entree')?.querySelector('.student-entry__steps li > span');
@@ -840,7 +865,7 @@ describe('CoursEtudiantComponent', () => {
 
     expect(refus?.getAttribute('data-motif')).toBe('saturation');
     expect(texteDe(refus)).toBe(
-      'Le suivi en direct est momentanément saturé (statut 429) : il reprendra de lui-même, sans rien à faire de votre côté.',
+      'Le suivi en direct est momentanément saturé (statut 429)\u00a0: il reprendra de lui-même, sans rien à faire de votre côté.',
     );
   });
 
@@ -1005,7 +1030,7 @@ describe('CoursEtudiantComponent', () => {
     {
       cause: 'un cours modifie',
       refus: new SujetRefuse('cours-modifie', 409),
-      message: 'Le cours a changé depuis l’ouverture de la séance : prévenez votre formateur.',
+      message: 'Le cours a changé depuis l’ouverture de la séance\u00a0: prévenez votre formateur.',
     },
   ];
 
@@ -1257,11 +1282,10 @@ describe('CoursEtudiantComponent', () => {
 
   describe('l etat d une reflexion se dit une seule fois au poste des cours servis', () => {
     const REFLEXION_LIMITEE =
-      'Le serveur limite les envois : la réflexion est gardée sur cet appareil et repartira d’elle-même.';
+      'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.';
 
     function foisDitesAuPoste(fixture: Fixture): number {
-      const texte = (fixture.nativeElement as HTMLElement).textContent?.replace(/\s+/g, ' ') ?? '';
-      return texte.split(REFLEXION_LIMITEE).length - 1;
+      return texteDe(fixture.nativeElement as HTMLElement).split(REFLEXION_LIMITEE).length - 1;
     }
 
     it('trouve la brique de reflexion dans les cours servis', () => {
@@ -2335,7 +2359,7 @@ describe('CoursEtudiantComponent', () => {
     const VOTES: readonly VoteServi[] = INSTANTANES_DES_COURS_SERVIS.flatMap(
       ([cours, instantane]) =>
         instantane.sujet.ecrans.flatMap((ecran, rang) => {
-          const identifiants = (planDeMontage(ecran) ?? []).flatMap(identifiantsDuMontage);
+          const identifiants = identifiantsMontes(ecran);
           const principale = identifiants.at(0);
           return ecran.type !== 'fp-vote' || principale === undefined
             ? []
@@ -2612,7 +2636,7 @@ describe('CoursEtudiantComponent', () => {
         cas: 'garde le repli des rappels quand le serveur est en panne',
         refus: new ReponseRefusee('reseau', 503),
         message:
-          'Les questions à revoir ne sont pas arrivées : réessayez dans un instant, rien n’est perdu',
+          'Les questions à revoir ne sont pas arrivées\u00a0: réessayez dans un instant, rien n’est perdu',
       },
     ]) {
       it(cas, async () => {
@@ -2754,9 +2778,9 @@ describe('CoursEtudiantComponent', () => {
     }
 
     const TENTATIVE_A_REPROPOSER =
-      'Tentative non envoyée : vérifiez la connexion et proposez-la de nouveau';
+      'Tentative non envoyée\u00a0: vérifiez la connexion et proposez-la de nouveau';
     const CELLULE_A_REVALIDER =
-      'Calcul non reçu : vérifiez la connexion et validez de nouveau la cellule';
+      'Calcul non reçu\u00a0: vérifiez la connexion et validez de nouveau la cellule';
 
     const ENVOIS_A_REPROPOSER: readonly {
       readonly nature: string;
@@ -2802,7 +2826,7 @@ describe('CoursEtudiantComponent', () => {
             of(buildSortiesMachine()),
           ),
         evenement: EVALUATION_A_VINGT_ANS,
-        coupure: 'Calcul non reçu : vérifiez la connexion et réglez de nouveau la machine',
+        coupure: 'Calcul non reçu\u00a0: vérifiez la connexion et réglez de nouveau la machine',
         genre: 'machine-evaluee',
       },
       {
@@ -2950,21 +2974,21 @@ describe('CoursEtudiantComponent', () => {
         refus: new ReponseLibreRefusee('reseau', 429, { minutes: 2 }),
         etat: 'attente_limite',
         message:
-          'Le serveur limite les envois : la réflexion est gardée sur cet appareil et repartira d’elle-même.',
+          'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.',
       },
       {
         cause: 'le reseau',
         refus: new ReponseLibreRefusee('reseau', 0),
         etat: 'attente_reseau',
         message:
-          'En attente de réseau : la réflexion est gardée sur cet appareil et partira au retour de la connexion.',
+          'En attente de réseau\u00a0: la réflexion est gardée sur cet appareil et partira au retour de la connexion.',
       },
       {
         cause: 'un ecran plus servi',
         refus: new ReponseLibreRefusee('ecran-non-servi', 404),
         etat: 'ecran_non_servi',
         message:
-          'Votre réflexion est gardée sur ce poste : elle partira dès que le formateur réaffichera l’écran.',
+          'Votre réflexion est gardée sur ce poste\u00a0: elle partira dès que le formateur réaffichera l’écran.',
       },
     ];
 

@@ -18,8 +18,7 @@ import type { ReponseLibreFormateur } from '../../../../core/ports/formations.po
 import { FORMATIONS_PORT } from '../../../../core/ports/formations.port';
 import {
   enoncesDesActivites,
-  identifiantsDuMontage,
-  planDeMontage,
+  identifiantsMontes,
   questionsDeLEcran,
 } from '../../../../shared/slides/session/lecture-ecran';
 import { part } from '../../../../../cours/runtime/core/texte/valeurs';
@@ -75,7 +74,7 @@ function resultatsProjetes(
   const identifiants = new Set([
     ...enonces.keys(),
     ...ecran.corriges.map(({ questionId }) => questionId),
-    ...(planDeMontage(ecran) ?? []).flatMap(identifiantsDuMontage),
+    ...identifiantsMontes(ecran),
   ]);
   return (resultats?.questions ?? [])
     .filter(({ questionId }) => identifiants.has(questionId))
@@ -165,7 +164,8 @@ function resultatsProjetes(
                 data-testid="resultats-projetes-echec"
                 i18n="@@resultatsProjetesEchec"
               >
-                Les réponses libres n’ont pas pu être relues : elles le seront au prochain résultat.
+                Les réponses libres n’ont pas pu être relues&nbsp;: elles le seront au prochain
+                résultat.
               </p>
             }
             @if (questions().length === 0 && groupes().length === 0) {

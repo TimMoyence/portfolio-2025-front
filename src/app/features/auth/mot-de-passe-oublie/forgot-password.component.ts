@@ -27,7 +27,7 @@ export class ForgotPasswordComponent extends FormulaireDeMotDePasse {
       {
         succes: $localize`:@@authForgotSucces:Si un compte existe avec cette adresse, un lien de réinitialisation vient de vous être envoyé.`,
         refus: {
-          400: $localize`:@@authForgotErreurAdresse:Cette adresse e-mail n’a pas été acceptée : vérifiez-la et réessayez.`,
+          400: $localize`:@@authForgotErreurAdresse:Cette adresse e-mail n’a pas été acceptée\u00a0: vérifiez-la et réessayez.`,
         },
         repli: $localize`:auth.forgot.error.generic@@authForgotErrorGeneric:Impossible d'envoyer le lien pour le moment.`,
       },

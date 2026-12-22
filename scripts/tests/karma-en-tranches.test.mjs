@@ -108,11 +108,11 @@ test('une passe nomme une seule fois chaque fichier qu une spec demande et que l
   assert.deepEqual(ressourcesAbsentes(['Executed 2 of 2 SUCCESS']), []);
 });
 
-test('les tranches refusent une spec ciblée, qu ng test joindrait à toute la suite sans le dire', () => {
+test('les tranches refusent une spec ciblée, qu ng test joindrait à toute la suite sans le dire, et la renvoient vers npm test, qui n empile pas un cache disque par sélection', () => {
   assert.throws(
     () =>
       lancementsDesTranches(2, ['--include=src/a.spec.ts'], '/couverture', '1', ['src/b.spec.ts']),
-    /--include.*ng test --include/,
+    /--include.*npm test -- --watch=false --include/,
   );
 });
 

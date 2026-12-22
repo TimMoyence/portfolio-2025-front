@@ -8,6 +8,7 @@ import type {
   ResultatsSeance,
 } from '../../../../cours/content/types';
 import type { EtatSession } from '../../../../cours/runtime/core/reseau/sync';
+import { formaterPart } from '../../../../cours/runtime/core/texte/typographie';
 import {
   attendreAucunEnTeteSansSession,
   buildEcranDeMission,
@@ -276,7 +277,7 @@ describe('CoursSceneComponent', () => {
     expect(double.flux.onResultats).toHaveBeenCalled();
     expect(apercu(fixture)?.resultats()).toEqual(jasmine.objectContaining({ ...resultats }));
     expect(texte).not.toContain('Réponses des élèves');
-    expect(texte).not.toContain('70 %');
+    expect(texte).not.toContain(formaterPart(0.7));
   });
 
   it('remplace la projection precedente au changement de type d ecran', async () => {
@@ -423,7 +424,7 @@ describe('CoursSceneComponent', () => {
   function bandeauDeLaToile(fixture: Fixture): string | undefined {
     return (fixture.nativeElement as HTMLElement)
       .querySelector('[data-testid="cours-toile"] [data-testid="cours-correction"]')
-      ?.textContent?.replace(/\s+/g, ' ');
+      ?.textContent?.replace(/[ \t\n\r\f]+/g, ' ');
   }
 
   it('R1 · projette dans la toile la réponse attendue une fois la correction révélée, pas avant', async () => {

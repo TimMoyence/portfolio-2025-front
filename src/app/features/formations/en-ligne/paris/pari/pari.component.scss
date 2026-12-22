@@ -1,15 +1,39 @@
-@use '../../../../styles-shared/composants/lists';
-@use '../lecture';
+@use '../../../../../styles-shared/composants/lists';
+@use '../../lecture';
 
-.pari {
+.pari,
+.refaire {
   @include lecture.carte;
+  @include lecture.vitre;
   display: grid;
   gap: var(--s-3);
   min-width: 0;
 }
 
-.pari__nom {
+.refaire {
+  margin-top: var(--s-3);
+}
+
+.pari,
+.refaire {
+  @include lecture.deux-colonnes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+}
+
+.pari__cas,
+.pari__jeu {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.pari__nom,
+.refaire__titre {
   @include lecture.sous-titre;
+  grid-column: 1 / -1;
 }
 
 p {
@@ -87,7 +111,7 @@ p {
   align-items: flex-start;
   min-height: 44px;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line-champ);
   border-radius: var(--r-sm);
   background: var(--bg);
   color: var(--text);
@@ -144,6 +168,11 @@ p {
   }
 }
 
+.refaire__resultat {
+  display: grid;
+  gap: var(--s-3);
+}
+
 .pari__resultat {
   display: grid;
   gap: var(--s-2);
@@ -155,7 +184,8 @@ p {
   }
 }
 
-.pari__issue {
+.pari__issue,
+.refaire__verdict {
   color: var(--text-strong);
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -174,6 +204,24 @@ p {
   li {
     display: grid;
     gap: 0.5rem;
+  }
+}
+
+.pari__chiffre {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pari__source {
+  summary {
+    @include lecture.repli;
+  }
+
+  p {
+    margin-top: var(--s-2);
   }
 }
 

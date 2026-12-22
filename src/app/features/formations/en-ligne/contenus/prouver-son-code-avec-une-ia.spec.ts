@@ -17,7 +17,11 @@ describe('FOR-3 · faire prouver son code à une IA', () => {
     const cas = texteDe(page.querySelector('.cas'));
 
     expect(texteDe(page.querySelector('h1'))).toBe('Faire prouver son code à une IA');
-    for (const fait of ['de 9 h à 12 h puis de 14 h à 19 h', '10 heures', '8 heures']) {
+    for (const fait of [
+      'de 9\u00a0h à 12\u00a0h puis de 14\u00a0h à 19\u00a0h',
+      '10 heures',
+      '8 heures',
+    ]) {
       expect(cas).toContain(fait);
     }
     expect(

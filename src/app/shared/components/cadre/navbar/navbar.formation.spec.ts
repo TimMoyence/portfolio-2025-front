@@ -4,7 +4,7 @@ import {
   FORMATIONS,
   type Parcours,
 } from '../../../../features/formations/catalogue/formations-list.data';
-import { formationsComptees } from '../../../../core/config/familles-de-formation';
+import { formationsComptees } from '../../../../core/config/formations/familles-de-formation';
 import { navbarMontee } from '../../../../../testing/page/navbar-montee';
 
 const compter = (parcours: readonly Parcours[]): number =>

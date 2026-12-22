@@ -111,7 +111,7 @@
       @if (meanPoint()) {
         <li>
           <span class="slide-scatter__legend-mean"></span
-          ><ng-container i18n="@@slideScatterLegendePointMoyen">G : point moyen</ng-container>
+          ><ng-container i18n="@@slideScatterLegendePointMoyen">G&nbsp;: point moyen</ng-container>
         </li>
       }
       @if (line()?.label) {
@@ -148,6 +148,6 @@
   </app-donnees-de-figure>
 
   @if (source()) {
-    <p class="slide-scatter__source" i18n="@@slideScatterSource">Source : {{ source() }}</p>
+    <p class="slide-scatter__source" i18n="@@slideScatterSource">Source&nbsp;: {{ source() }}</p>
   }
 </figure>

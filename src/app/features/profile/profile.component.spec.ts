@@ -318,10 +318,10 @@ describe('ProfileComponent', () => {
     });
 
     for (const [statut, attendu] of [
-      [400, 'Certaines informations ont été refusées : vérifiez les champs et réessayez.'],
+      [400, 'Certaines informations ont été refusées\u00a0: vérifiez les champs et réessayez.'],
       [
         403,
-        'Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.',
+        'Votre adresse e-mail n’est pas encore vérifiée\u00a0: ouvrez le lien reçu par e-mail pour activer votre compte.',
       ],
       [500, 'Impossible de mettre à jour le profil pour le moment.'],
     ] as const) {
@@ -405,9 +405,12 @@ describe('ProfileComponent', () => {
     for (const [statut, attendu] of [
       [
         409,
-        'Un mot de passe est déjà défini pour ce compte : utilisez « Changer le mot de passe ».',
+        'Un mot de passe est déjà défini pour ce compte\u00a0: utilisez «\u00a0Changer le mot de passe\u00a0».',
       ],
-      [400, 'Le nouveau mot de passe n’a pas été accepté : il doit respecter la règle indiquée.'],
+      [
+        400,
+        'Le nouveau mot de passe n’a pas été accepté\u00a0: il doit respecter la règle indiquée.',
+      ],
     ] as const) {
       it(`setPassword dit un refus ${statut} par un message localisé`, () => {
         authService.setPassword.and.returnValue(

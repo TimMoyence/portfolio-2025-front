@@ -18,7 +18,7 @@ const FIGURE: NonNullable<Lecon['figure']> = {
     { x: 15, y: 155 },
   ],
   tangents: [
-    { x: 10, y: 205, slope: 0, label: 'sommet : f(10) = 205' },
+    { x: 10, y: 205, slope: 0, label: 'sommet\u00a0: f(10) = 205' },
     { x: 5, y: 155, slope: 20 },
   ],
   zone: { from: 12, to: 15, label: 'contrainte x ≥ 12' },
@@ -66,7 +66,7 @@ describe('leçon avec figure (RET-04)', () => {
       expect(droite.pente).withContext(`pente ${rang}`).toBeCloseTo(tangente.slope, 2);
       expect(droite.hauteurEn(tangente.x)).withContext(`point ${rang}`).toBeCloseTo(tangente.y, 1);
     }
-    expect(textes(racine, '.slide-scatter__point-label')).toEqual(['sommet : f(10) = 205']);
+    expect(textes(racine, '.slide-scatter__point-label')).toEqual(['sommet\u00a0: f(10) = 205']);
   });
 
   it('RET-04 · marque la zone permise de son début à sa fin, avec son libellé', () => {

@@ -68,7 +68,7 @@ const LIEN_EXPIRE_OU_FAUX = 404;
         @default {
           @if (jeton === null) {
             <p role="alert" i18n="@@newsletterLienIncomplet">
-              Ce lien est incomplet : ouvrez-le depuis l’email reçu.
+              Ce lien est incomplet&nbsp;: ouvrez-le depuis l’email reçu.
             </p>
           } @else {
             @if (etat() === 'panne') {
@@ -110,7 +110,7 @@ export class LienDeLaNewsletterComponent {
     this.etat.set('envoi');
     handleFormSubmit(this.page.action(this.port, this.jeton), this.cdr, {
       refus: { [LIEN_EXPIRE_OU_FAUX]: this.page.refus },
-      fallbackError: $localize`:@@newsletterLienIndisponible:Le lien n’a pas pu être pris en compte pour le moment : réessayez dans un instant.`,
+      fallbackError: $localize`:@@newsletterLienIndisponible:Le lien n’a pas pu être pris en compte pour le moment\u00a0: réessayez dans un instant.`,
       onSuccess: () => this.etat.set('fait'),
       onError: (message, statut) => {
         this.erreur.set(message);

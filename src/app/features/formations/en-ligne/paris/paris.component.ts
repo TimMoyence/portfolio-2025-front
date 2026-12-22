@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { PariComponent } from './pari.component';
+import { PariComponent } from './pari/pari.component';
 import type { DecisionDuLecteur, IssueDUnPari, Pari } from './pari.model';
 
 const parisPoses = (poses: number, total: number): string => {
@@ -18,8 +18,8 @@ const parisDementis = (dementis: number): string =>
 
 const pratiquesChangees = (noms: readonly string[]): string =>
   noms.length === 1
-    ? $localize`:@@paris.bilan.pratique:Vous changez 1 pratique : ${noms[0]}:pratique:`
-    : $localize`:@@paris.bilan.pratiques:Vous changez ${noms.length}:nombre: pratiques : ${noms.join(', ')}:pratiques:`;
+    ? $localize`:@@paris.bilan.pratique:Vous changez 1 pratique\u00a0: ${noms[0]}:pratique:`
+    : $localize`:@@paris.bilan.pratiques:Vous changez ${noms.length}:nombre: pratiques\u00a0: ${noms.join(', ')}:pratiques:`;
 
 @Component({
   selector: 'app-paris',

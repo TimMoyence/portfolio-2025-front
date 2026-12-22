@@ -18,8 +18,13 @@ const citeUnChiffreUneHeureUneMinuteOuUnePause = (texte) =>
     forme.test(texte),
   );
 
+const telleQueRendue = (source) =>
+  source.replace(/\\u([\da-f]{4})/giu, (_, code) =>
+    String.fromCodePoint(Number.parseInt(code, 16)),
+  );
+
 const descriptions = (fichier, motif) =>
-  [...lireTexte(fichier).matchAll(motif)].map(([, carte, texte]) => [carte, texte]);
+  [...lireTexte(fichier).matchAll(motif)].map(([, carte, texte]) => [carte, telleQueRendue(texte)]);
 
 test('PUB-01 · aucune description de carte de cours, telle que la carte la rend en français et en anglais, ne contient de chiffre ni ne cite une heure, une minute ou une pause, que seule la méta annonce', () => {
   const parLangue = {

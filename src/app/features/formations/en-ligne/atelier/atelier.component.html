@@ -1,133 +1,144 @@
-<p class="atelier__consigne">{{ enonce().consigne }}</p>
+<div class="atelier__enonce">
+  <p class="atelier__consigne">{{ enonce().consigne }}</p>
 
-@if (enonce().demandeDeDepart; as demande) {
-  <div class="atelier__depart">
-    <h3 i18n="@@atelier.depart">La demande de départ</h3>
-    <blockquote>{{ demande }}</blockquote>
-  </div>
-}
-
-<ol class="atelier__matiere">
-  @for (piece of enonce().matiere; track piece.titre) {
-    <li>
-      <h3>{{ piece.titre }}</h3>
-      @if (piece.code) {
-        <pre tabindex="0"><code>{{ piece.texte }}</code></pre>
-      } @else {
-        <p>{{ piece.texte }}</p>
-      }
-    </li>
+  @if (enonce().demandeDeDepart; as demande) {
+    <div class="atelier__depart">
+      <h3 i18n="@@atelier.depart">La demande de départ</h3>
+      <blockquote>{{ demande }}</blockquote>
+    </div>
   }
-</ol>
 
-<div class="atelier__grille">
-  <h3 i18n="@@atelier.grille">Votre réponse sera relue sur ces points</h3>
-  <ul>
-    @for (critere of enonce().criteres; track critere.id) {
-      <li>{{ critere.intitule }}</li>
+  <ol class="atelier__matiere">
+    @for (piece of enonce().matiere; track piece.titre) {
+      <li>
+        <h3>{{ piece.titre }}</h3>
+        @if (piece.code) {
+          <pre tabindex="0"><code>{{ piece.texte }}</code></pre>
+        } @else {
+          <p>{{ piece.texte }}</p>
+        }
+      </li>
     }
-  </ul>
-</div>
+  </ol>
 
-<form class="atelier__saisie" (submit)="$event.preventDefault(); envoyer()">
-  <input
-    #piege
-    appHoneypot
-    name="website"
-    [value]="antiRobot.website()"
-    (input)="antiRobot.website.set(piege.value)"
-  />
-
-  <label for="atelier-reponse" i18n="@@atelier.champ">Votre réponse</label>
-  <textarea
-    #zone
-    id="atelier-reponse"
-    name="reponse"
-    rows="10"
-    aria-describedby="atelier-mention atelier-longueur"
-    [readOnly]="enCours()"
-    (input)="ecrire(zone.value)"
-  ></textarea>
-  <p id="atelier-longueur" class="atelier__longueur">{{ ecart() }}</p>
-
-  <p id="atelier-mention" class="atelier__mention">
-    <ng-container i18n="@@atelier.mention"
-      >Votre texte est envoyé à OpenAI pour être corrigé. Le site ne le garde pas, seulement le
-      résultat de chaque critère. N’y mettez aucune donnée personnelle.</ng-container
-    >&ngsp;
-    <a routerLink="/privacy" i18n="@@atelier.confidentialite">Politique de confidentialité</a>
-  </p>
-
-  <button type="submit" class="btn btn-teal" [disabled]="enCours() || ecart() !== ''">
-    @if (enCours()) {
-      <ng-container i18n="@@atelier.enCours">Correction en cours</ng-container>
-    } @else {
-      <ng-container i18n="@@atelier.envoyer">Faire corriger ma réponse</ng-container>
-    }
-  </button>
-</form>
-
-<p class="atelier__echec" role="alert">{{ echec() }}</p>
-
-<div class="avis" role="status">
-  @if (avis(); as rendu) {
-    @for (passage of rendu.passagesEcartes; track $index) {
-      <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
-        Cette phrase s’adresse au correcteur, elle n’a pas été lue : « {{ passage }} »
-      </p>
-    }
+  <div class="atelier__grille">
+    <h3 i18n="@@atelier.grille">Votre réponse sera relue sur ces points</h3>
     <ul>
-      @for (critere of rendu.criteres; track critere.id) {
-        <li class="avis__critere" [attr.data-etat]="critere.etat">
-          @switch (critere.etat) {
-            @case ('reussi') {
-              <strong i18n="@@atelier.reussi">Réussi</strong>
-            }
-            @case ('a_revoir') {
-              <strong i18n="@@atelier.aRevoir">À revoir</strong>
-            }
-            @case ('a_verifier') {
-              <strong i18n="@@atelier.aVerifier">À vérifier vous-même</strong>
-            }
-          }
-          &ngsp;<span class="avis__intitule">{{ critere.intitule }}</span
-          >&ngsp;
-          @if (enonce().demandeDeDepart) {
-            @if (departDe(critere.id); as depart) {
-              <p class="avis__depart" i18n="@@atelier.departDisait">
-                La demande de départ disait : « {{ depart }} »
-              </p>
-            } @else {
-              <p class="avis__depart" i18n="@@atelier.departTaisait">
-                La demande de départ n’en disait rien
-              </p>
-            }
-          }
-          @switch (critere.etat) {
-            @case ('reussi') {
-              <p i18n="@@atelier.citation">Vous écrivez : « {{ critere.citation }} »</p>
-            }
-            @case ('a_revoir') {
-              <p>{{ critere.conseil }}</p>
-            }
-            @case ('a_verifier') {
-              <p i18n="@@atelier.sansPreuve">
-                Le correcteur n’a pas trouvé de preuve nette : relisez ce point avec le corrigé.
-              </p>
-            }
-          }
-        </li>
+      @for (critere of enonce().criteres; track critere.id) {
+        <li>{{ critere.intitule }}</li>
       }
     </ul>
-  }
+  </div>
 </div>
 
-<details
-  #corrige
-  class="atelier__corrige"
-  [open]="corrigeOuvert()"
-  (toggle)="corrigeOuvert.set(corrige.open)"
->
-  <summary i18n="@@atelier.corrige">Voir un corrigé rédigé</summary>
-  <p>{{ enonce().corrige }}</p>
-</details>
+<div class="atelier__reponse">
+  <form class="atelier__saisie" (submit)="$event.preventDefault(); envoyer()">
+    <input
+      #piege
+      appHoneypot
+      name="website"
+      [value]="antiRobot.website()"
+      (input)="antiRobot.website.set(piege.value)"
+    />
+
+    <label [attr.for]="prefixe() + '-reponse'" i18n="@@atelier.champ">Votre réponse</label>
+    <textarea
+      #zone
+      [id]="prefixe() + '-reponse'"
+      name="reponse"
+      rows="10"
+      [attr.aria-describedby]="prefixe() + '-mention ' + prefixe() + '-longueur'"
+      [readOnly]="enCours()"
+      (input)="ecrire(zone.value)"
+    ></textarea>
+    <p [id]="prefixe() + '-longueur'" class="atelier__longueur">{{ ecart() }}</p>
+
+    <p [id]="prefixe() + '-mention'" class="atelier__mention">
+      <ng-container i18n="@@atelier.mention"
+        >Votre texte est envoyé à OpenAI pour être corrigé. Le site ne le garde pas, seulement le
+        résultat de chaque critère. N’y mettez aucune donnée personnelle.</ng-container
+      >&ngsp;
+      <a routerLink="/privacy" i18n="@@atelier.confidentialite">Politique de confidentialité</a>
+    </p>
+
+    <button type="submit" class="btn btn-teal" [disabled]="enCours() || ecart() !== ''">
+      @if (enCours()) {
+        <ng-container i18n="@@atelier.enCours">Correction en cours</ng-container>
+      } @else {
+        <ng-container i18n="@@atelier.envoyer">Faire corriger ma réponse</ng-container>
+      }
+    </button>
+  </form>
+
+  <p class="atelier__echec" role="alert">{{ echec() }}</p>
+
+  <div class="avis" role="status">
+    @if (avis(); as rendu) {
+      @for (passage of rendu.passagesEcartes; track $index) {
+        <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
+          Cette phrase s’adresse au correcteur, elle n’a pas été lue&nbsp;: «&nbsp;{{
+            passage
+          }}&nbsp;»
+        </p>
+      }
+      <ul appDansLaVue>
+        @for (critere of rendu.criteres; track critere.id) {
+          <li class="avis__critere" [attr.data-etat]="critere.etat">
+            @switch (critere.etat) {
+              @case ('reussi') {
+                <strong i18n="@@atelier.reussi">Réussi</strong>
+              }
+              @case ('a_revoir') {
+                <strong i18n="@@atelier.aRevoir">À revoir</strong>
+              }
+              @case ('a_verifier') {
+                <strong i18n="@@atelier.aVerifier">À vérifier vous-même</strong>
+              }
+            }
+            &ngsp;<span class="avis__intitule">{{ critere.intitule }}</span
+            >&ngsp;
+            @if (enonce().demandeDeDepart) {
+              @if (departDe(critere.id); as depart) {
+                <p class="avis__depart" i18n="@@atelier.departDisait">
+                  La demande de départ disait&nbsp;: «&nbsp;{{ depart }}&nbsp;»
+                </p>
+              } @else {
+                <p class="avis__depart" i18n="@@atelier.departTaisait">
+                  La demande de départ n’en disait rien
+                </p>
+              }
+            }
+            @switch (critere.etat) {
+              @case ('reussi') {
+                <p i18n="@@atelier.citation">
+                  Vous écrivez&nbsp;: «&nbsp;{{ critere.citation }}&nbsp;»
+                </p>
+              }
+              @case ('a_revoir') {
+                <p>{{ critere.conseil }}</p>
+              }
+              @case ('a_verifier') {
+                <p i18n="@@atelier.sansPreuve">
+                  Le correcteur n’a pas trouvé de preuve nette&nbsp;: relisez ce point avec le
+                  corrigé.
+                </p>
+              }
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <details
+    #corrige
+    class="atelier__corrige"
+    [open]="corrigeOuvert()"
+    (toggle)="corrigeOuvert.set(corrige.open)"
+  >
+    <summary [appDansLaVue]="echec() !== ''" i18n="@@atelier.corrige">
+      Voir un corrigé rédigé
+    </summary>
+    <p>{{ enonce().corrige }}</p>
+  </details>
+</div>

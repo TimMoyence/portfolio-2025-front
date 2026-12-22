@@ -45,9 +45,9 @@ import { CREATEUR_FLUX_FORMATEUR, ouvrirLeFluxFormateur } from '../cours-flux.to
 import { type Chargement, lectureSuivie, suivreLaDestruction } from '../lecture-suivie';
 import type { EvenementBrique } from '../../../shared/slides/session/contrat-hote';
 import {
-  ecranAuRang,
   ecranDIdentifiant,
   enoncesDuDeroule,
+  ecranDuDeroule,
 } from '../../../shared/slides/session/lecture-ecran';
 import {
   CoursPresentationComponent,
@@ -191,8 +191,8 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
           @switch (etatDuFlux()) {
             @case ('reconnexion') {
               <span i18n="presentateur.fluxReconnexion|@@presentateurFluxReconnexion"
-                >Suivi de la séance interrompu : reconnexion en cours. Les résultats et la scène
-                peuvent être en retard.</span
+                >Suivi de la séance interrompu&nbsp;: reconnexion en cours. Les résultats et la
+                scène peuvent être en retard.</span
               >
             }
             @case ('refuse') {
@@ -200,21 +200,22 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
                 @switch (refus.motif) {
                   @case ('session') {
                     <span i18n="presentateur.fluxRefusSession|@@presentateurFluxRefusSession"
-                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }}) :
-                      rechargez le pupitre, reconnectez-vous si la connexion est demandée ; la
+                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }})&nbsp;:
+                      rechargez le pupitre, reconnectez-vous si la connexion est demandée&nbsp;; la
                       séance reprendra.</span
                     >
                   }
                   @case ('saturation') {
                     <span i18n="presentateur.fluxRefusSaturation|@@presentateurFluxRefusSaturation"
-                      >Trop de connexions au suivi de cette séance (statut {{ refus.statut }}) :
-                      fermez les onglets en trop ; nouvel essai automatique.</span
+                      >Trop de connexions au suivi de cette séance (statut
+                      {{ refus.statut }})&nbsp;: fermez les onglets en trop&nbsp;; nouvel essai
+                      automatique.</span
                     >
                   }
                   @default {
                     <span i18n="presentateur.fluxRefus|@@presentateurFluxRefus"
-                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }}) : nouvel
-                      essai automatique.</span
+                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }})&nbsp;:
+                      nouvel essai automatique.</span
                     >
                   }
                 }
@@ -525,7 +526,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
                         role="status"
                         i18n="@@presentateurMaitriseEchec"
                       >
-                        La carte de maîtrise n’a pas pu être lue : elle sera relue au prochain
+                        La carte de maîtrise n’a pas pu être lue&nbsp;: elle sera relue au prochain
                         résultat.
                       </p>
                     }
@@ -633,7 +634,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
             id="presentateur-cloture-question"
             i18n="presentateur.clotureQuestion|@@presentateurClotureQuestion"
           >
-            Clôturer la séance maintenant ? Les participants ne pourront plus répondre.
+            Clôturer la séance maintenant&nbsp;? Les participants ne pourront plus répondre.
           </p>
           <button
             type="button"
@@ -662,7 +663,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
           role="status"
           i18n="presentateur.terminee|@@presentateurTerminee"
         >
-          La séance est close : la synthèse est disponible.
+          La séance est close&nbsp;: la synthèse est disponible.
         </p>
         <button
           type="button"
@@ -732,9 +733,7 @@ export class CoursPresentateurComponent {
 
   protected readonly avancementDuCurseur = computed(() => part(this.ecran(), this.dernierEcran()));
 
-  readonly ecranCourant = computed<EcranDeroule | null>(
-    () => ecranAuRang(this.deroule(), this.ecran()) ?? null,
-  );
+  readonly ecranCourant = computed(() => ecranDuDeroule(this.deroule(), this.ecran()));
 
   readonly annexeDeLEcran = computed(() => {
     const ecran = this.ecranCourant();

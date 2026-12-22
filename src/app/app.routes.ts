@@ -4,7 +4,7 @@ import {
   cleSeoDuCoursEnSeance,
   COURS_EN_SEANCE,
 } from './core/config/cours-en-seance';
-import { FORMATIONS_EN_LIGNE } from './core/config/formations-en-ligne';
+import { FORMATIONS_EN_LIGNE } from './core/config/formations/formations-en-ligne';
 import { authGuard } from './core/guards/auth.guard';
 import { coursEntreeGuard } from './core/guards/cours-entree.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -203,7 +203,7 @@ export const routes: Routes = [
   ...FORMATIONS_EN_LIGNE.map(({ slug }) => ({
     path: `formations/${slug}`,
     loadComponent: () =>
-      import('./features/formations/en-ligne/formation-en-ligne.component').then(
+      import('./features/formations/en-ligne/page/formation-en-ligne.component').then(
         (m) => m.FormationEnLigneComponent,
       ),
     data: {

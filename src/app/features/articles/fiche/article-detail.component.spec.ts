@@ -122,7 +122,7 @@ describe('ArticleDetailComponent — d’une édition à l’autre sans repasser
   const seoProvisoire = (slug: string) => ({
     title: 'Édition du Morning Brief — Asili Design',
     description:
-      'Une édition du Morning Brief : la veille IA de la nuit, triée, sourcée et expliquée.',
+      'Une édition du Morning Brief\u00a0: la veille IA de la nuit, triée, sourcée et expliquée.',
     ogUrl: `https://example.com/fr/articles/${slug}`,
     index: false,
   });

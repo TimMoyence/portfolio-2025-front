@@ -1,6 +1,6 @@
 @if (visible()) {
   <section
-    class="cookie-banner fixed inset-x-0 bottom-0 z-50 border-t border-scheme-border bg-scheme-surface/95 backdrop-blur"
+    class="cookie-banner fixed inset-x-0 bottom-0 z-50 border-t border-scheme-border bg-scheme-surface"
     role="region"
     aria-label="Cookies"
     i18n-aria-label="@@cookieBannerRegion"
@@ -8,8 +8,8 @@
     <div class="wrap flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
       <p class="text-sm md:text-base text-scheme-text">
         <span i18n="@@cookieBannerInformation"
-          >Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement : aucun
-          cookie de mesure d’audience ni de publicité.</span
+          >Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement&nbsp;:
+          aucun cookie de mesure d’audience ni de publicité.</span
         >&ngsp;
         <a
           routerLink="/privacy"

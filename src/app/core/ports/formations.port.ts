@@ -111,20 +111,20 @@ export function limiteDuRefus(erreur: unknown): LimiteDeDebit | null {
 }
 
 const MESSAGES_REFUS_RATTACHEMENT: Readonly<Record<MotifRefusRattachement, string>> = {
-  'code-inconnu': $localize`:cours.refusCodeInconnu|@@coursRefusCodeInconnu:Ce code de séance n'existe pas : vérifiez les caractères dictés.`,
-  'seance-complete': $localize`:cours.refusSeanceComplete|@@coursRefusSeanceComplete:Cette séance a atteint sa capacité : demandez à votre formateur de libérer une place.`,
-  'seance-terminee': $localize`:cours.refusSeanceTerminee|@@coursRefusSeanceTerminee:Cette séance est terminée : elle n’accepte plus de nouveau participant.`,
-  'place-deja-prise': $localize`:cours.refusPlaceDejaPrise|@@coursRefusPlaceDejaPrise:Votre place est déjà ouverte sur un autre appareil : demandez au formateur de libérer votre poste.`,
-  'participant-evince': $localize`:cours.refusParticipantEvince|@@coursRefusParticipantEvince:Le formateur vous a retiré de cette séance : adressez-vous à lui pour être réadmis.`,
+  'code-inconnu': $localize`:cours.refusCodeInconnu|@@coursRefusCodeInconnu:Ce code de séance n'existe pas\u00a0: vérifiez les caractères dictés.`,
+  'seance-complete': $localize`:cours.refusSeanceComplete|@@coursRefusSeanceComplete:Cette séance a atteint sa capacité\u00a0: demandez à votre formateur de libérer une place.`,
+  'seance-terminee': $localize`:cours.refusSeanceTerminee|@@coursRefusSeanceTerminee:Cette séance est terminée\u00a0: elle n’accepte plus de nouveau participant.`,
+  'place-deja-prise': $localize`:cours.refusPlaceDejaPrise|@@coursRefusPlaceDejaPrise:Votre place est déjà ouverte sur un autre appareil\u00a0: demandez au formateur de libérer votre poste.`,
+  'participant-evince': $localize`:cours.refusParticipantEvince|@@coursRefusParticipantEvince:Le formateur vous a retiré de cette séance\u00a0: adressez-vous à lui pour être réadmis.`,
   'rattachement-impossible': $localize`:cours.refusRattachementImpossible|@@coursRefusRattachementImpossible:Le rattachement à la séance a échoué.`,
 };
 
 export type MotifRefusSurLePoste = 'seance-complete' | 'graine-reprise' | 'action-impossible';
 
 export const MESSAGES_REFUS_SUR_LE_POSTE: Readonly<Record<MotifRefusSurLePoste, string>> = {
-  'seance-complete': $localize`:cours.refusPosteSeanceComplete|@@coursRefusPosteSeanceComplete:La séance est complète : libérez une place avant de réadmettre ce poste.`,
-  'graine-reprise': $localize`:cours.refusPosteGraineReprise|@@coursRefusPosteGraineReprise:Le sujet de ce poste a été attribué à un autre poste depuis son éviction : la réadmission est impossible.`,
-  'action-impossible': $localize`:cours.refusPosteActionImpossible|@@coursRefusPosteActionImpossible:L’action sur ce poste n’a pas abouti : réessayez.`,
+  'seance-complete': $localize`:cours.refusPosteSeanceComplete|@@coursRefusPosteSeanceComplete:La séance est complète\u00a0: libérez une place avant de réadmettre ce poste.`,
+  'graine-reprise': $localize`:cours.refusPosteGraineReprise|@@coursRefusPosteGraineReprise:Le sujet de ce poste a été attribué à un autre poste depuis son éviction\u00a0: la réadmission est impossible.`,
+  'action-impossible': $localize`:cours.refusPosteActionImpossible|@@coursRefusPosteActionImpossible:L’action sur ce poste n’a pas abouti\u00a0: réessayez.`,
 };
 
 export class ActionSurLePosteRefusee extends RefusDuServeur<MotifRefusSurLePoste> {
@@ -142,7 +142,7 @@ export class RattachementRefuse extends RefusDuServeur<MotifRefusRattachement> {
 export type MotifRefusSujet = 'cours-modifie' | 'sujet-indisponible';
 
 const MESSAGES_REFUS_SUJET: Readonly<Record<MotifRefusSujet, string>> = {
-  'cours-modifie': $localize`:cours.refusCoursModifie|@@coursRefusCoursModifie:Le cours a changé depuis l’ouverture de la séance : prévenez votre formateur.`,
+  'cours-modifie': $localize`:cours.refusCoursModifie|@@coursRefusCoursModifie:Le cours a changé depuis l’ouverture de la séance\u00a0: prévenez votre formateur.`,
   'sujet-indisponible': $localize`:cours.refusSujetIndisponible|@@coursRefusSujetIndisponible:Le sujet de la séance n’a pas pu être chargé.`,
 };
 
@@ -168,19 +168,19 @@ export type MotifRefusReponse =
   | 'refusee';
 
 const MESSAGES_REFUS_REPONSE: Readonly<Record<MotifRefusReponse, string>> = {
-  reseau: $localize`:cours.reponseReseau|@@coursReponseReseau:Votre réponse n’a pas pu partir : ce poste la renverra dès que le serveur répondra.`,
+  reseau: $localize`:cours.reponseReseau|@@coursReponseReseau:Votre réponse n’a pas pu partir\u00a0: ce poste la renverra dès que le serveur répondra.`,
   'deja-repondue': $localize`:cours.reponseDejaRepondue|@@coursReponseDejaRepondue:Votre réponse à cette question était déjà enregistrée.`,
-  'seance-non-demarree': $localize`:cours.reponseSeanceNonDemarree|@@coursReponseSeanceNonDemarree:La séance n’a pas encore démarré : votre réponse n’a pas été enregistrée. Attendez le signal de votre formateur.`,
-  'seance-terminee': $localize`:cours.reponseSeanceTerminee|@@coursReponseSeanceTerminee:La séance est terminée : votre réponse n’a pas été enregistrée.`,
+  'seance-non-demarree': $localize`:cours.reponseSeanceNonDemarree|@@coursReponseSeanceNonDemarree:La séance n’a pas encore démarré\u00a0: votre réponse n’a pas été enregistrée. Attendez le signal de votre formateur.`,
+  'seance-terminee': $localize`:cours.reponseSeanceTerminee|@@coursReponseSeanceTerminee:La séance est terminée\u00a0: votre réponse n’a pas été enregistrée.`,
   'ecran-non-servi': $localize`:cours.reponseEcranNonServi|@@coursReponseEcranNonServi:Cet écran n’est pas encore ouvert`,
   'phase-fermee': $localize`:cours.reponsePhaseFermee|@@coursReponsePhaseFermee:Le vote est fermé pour cette question`,
-  'enigme-verrouillee': $localize`:cours.reponseEnigmeVerrouillee|@@coursReponseEnigmeVerrouillee:Verrouillée : l’énigme précédente l’ouvrira`,
-  'tentatives-epuisees': $localize`:cours.reponseTentativesEpuisees|@@coursReponseTentativesEpuisees:Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment`,
-  'reprises-epuisees': $localize`:cours.reponseReprisesEpuisees|@@coursReponseReprisesEpuisees:Production déjà envoyée trois fois : votre dernière version reste enregistrée jusqu’à la correction.`,
-  'production-vide': $localize`:cours.reponseProductionVide|@@coursReponseProductionVide:Saisissez au moins une valeur ou choisissez « Je ne sais pas »`,
+  'enigme-verrouillee': $localize`:cours.reponseEnigmeVerrouillee|@@coursReponseEnigmeVerrouillee:Verrouillée\u00a0: l’énigme précédente l’ouvrira`,
+  'tentatives-epuisees': $localize`:cours.reponseTentativesEpuisees|@@coursReponseTentativesEpuisees:Tentatives épuisées\u00a0: l’énigme suivante s’ouvre, sans fragment`,
+  'reprises-epuisees': $localize`:cours.reponseReprisesEpuisees|@@coursReponseReprisesEpuisees:Production déjà envoyée trois fois\u00a0: votre dernière version reste enregistrée jusqu’à la correction.`,
+  'production-vide': $localize`:cours.reponseProductionVide|@@coursReponseProductionVide:Saisissez au moins une valeur ou choisissez «\u00a0Je ne sais pas\u00a0»`,
   'saisie-non-numerique': $localize`:cours.reponseSaisieNonNumerique|@@coursRuntimeSaisieNonNumerique:Saisissez un nombre — la virgule décimale est acceptée`,
-  evince: $localize`:cours.reponseEvince|@@coursReponseEvince:Votre formateur a retiré ce poste de la séance : votre réponse n’a pas été enregistrée.`,
-  refusee: $localize`:cours.reponseRefusee|@@coursReponseRefusee:Votre réponse n’a pas été acceptée par le serveur : prévenez votre formateur.`,
+  evince: $localize`:cours.reponseEvince|@@coursReponseEvince:Votre formateur a retiré ce poste de la séance\u00a0: votre réponse n’a pas été enregistrée.`,
+  refusee: $localize`:cours.reponseRefusee|@@coursReponseRefusee:Votre réponse n’a pas été acceptée par le serveur\u00a0: prévenez votre formateur.`,
 };
 
 export class ReponseRefusee extends RefusDuServeur<MotifRefusReponse> {

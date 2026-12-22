@@ -1,4 +1,4 @@
-import { APP_BASE_HREF } from '@angular/common';
+import { APP_BASE_HREF, Location } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -168,6 +168,18 @@ describe('AppComponent', () => {
   });
 });
 
+const suivreLeLienDEvitement = async (
+  compiled: HTMLElement,
+  router: Router,
+): Promise<string | null | undefined> => {
+  const lien = compiled.querySelector<HTMLAnchorElement>('a.skip-link');
+  const href = lien?.getAttribute('href');
+  const navigation = spyOn(router, 'navigateByUrl').and.callThrough();
+  expect(cliquerSansQuitterLaPage(lien as HTMLElement).priseParLeRouteur).toBeTrue();
+  await navigation.calls.mostRecent()?.returnValue;
+  return href;
+};
+
 describe("AppComponent : le lien d'evitement", () => {
   beforeEach(() =>
     preparerLApplication(
@@ -178,14 +190,10 @@ describe("AppComponent : le lien d'evitement", () => {
 
   it('mene au contenu principal de la page courante, dans sa langue, et le contenu peut prendre le focus', async () => {
     const { compiled, router } = await ouvrirLaRoute('/formations?ref=menu');
-    const lien = compiled.querySelector<HTMLAnchorElement>('a.skip-link');
 
-    expect(lien?.getAttribute('href')).toBe('/en/formations?ref=menu#main-content');
-
-    const navigation = spyOn(router, 'navigateByUrl').and.callThrough();
-    expect(cliquerSansQuitterLaPage(lien as HTMLElement).priseParLeRouteur).toBeTrue();
-    await navigation.calls.mostRecent()?.returnValue;
-
+    expect(await suivreLeLienDEvitement(compiled, router)).toBe(
+      '/en/formations?ref=menu#main-content',
+    );
     expect(router.url).toBe('/formations?ref=menu#main-content');
     const contenu = compiled.querySelector<HTMLElement>('main#main-content');
     document.body.appendChild(compiled);
@@ -193,4 +201,20 @@ describe("AppComponent : le lien d'evitement", () => {
     expect(document.activeElement).toBe(contenu);
     compiled.remove();
   });
+
+  const ADRESSES_REECRITES = [
+    ['/formations?public=decideurs', '', '/formations#main-content'],
+    ['/formations', 'public=decideurs', '/formations?public=decideurs#main-content'],
+  ] as const;
+
+  for (const [depart, requete, attendue] of ADRESSES_REECRITES) {
+    it(`${depart} réécrite sans le routeur en « ${requete} » → mène à ${attendue}`, async () => {
+      const { fixture, compiled, router } = await ouvrirLaRoute(depart);
+      TestBed.inject(Location).replaceState('/formations', requete);
+      fixture.detectChanges();
+
+      expect(await suivreLeLienDEvitement(compiled, router)).toBe(`/en${attendue}`);
+      expect(router.url).toBe(attendue);
+    });
+  }
 });

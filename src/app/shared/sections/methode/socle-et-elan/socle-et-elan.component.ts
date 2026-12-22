@@ -9,7 +9,7 @@ import { AsiliMethodComponent } from '../asili-method/asili-method.component';
   template: `
     <app-asili-method [steps]="etapes" [kicker]="kicker()">
       <h2 heading class="h-lg method-head__title" i18n="@@homePlanTitre">
-        Socle &amp; Élan : votre site en ligne, puis plus fort.
+        Socle &amp; Élan&nbsp;: votre site en ligne, puis plus fort.
       </h2>
     </app-asili-method>
   `,

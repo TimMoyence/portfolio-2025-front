@@ -153,10 +153,10 @@
           }
 
           @if (editProfileSuccess) {
-            <p class="pf-msg ok" role="status">{{ editProfileSuccess }}</p>
+            <p class="pf-msg ok" role="status" appDansLaVue>{{ editProfileSuccess }}</p>
           }
           @if (editProfileError) {
-            <p class="pf-msg err" role="alert">{{ editProfileError }}</p>
+            <p class="pf-msg err" role="alert" appDansLaVue>{{ editProfileError }}</p>
           }
         </article>
 
@@ -214,10 +214,10 @@
               </button>
 
               @if (setPasswordSuccess) {
-                <p class="pf-msg ok" role="status">{{ setPasswordSuccess }}</p>
+                <p class="pf-msg ok" role="status" appDansLaVue>{{ setPasswordSuccess }}</p>
               }
               @if (setPasswordError) {
-                <p class="pf-msg err" role="alert">{{ setPasswordError }}</p>
+                <p class="pf-msg err" role="alert" appDansLaVue>{{ setPasswordError }}</p>
               }
             </form>
           </article>
@@ -232,7 +232,7 @@
               Mettez à jour votre mot de passe régulièrement.
             </p>
             @if (setPasswordSuccess) {
-              <p class="pf-msg ok" role="status">{{ setPasswordSuccess }}</p>
+              <p class="pf-msg ok" role="status" appDansLaVue>{{ setPasswordSuccess }}</p>
             }
 
             <form
@@ -307,10 +307,10 @@
               </button>
 
               @if (changePasswordSuccess) {
-                <p class="pf-msg ok" role="status">{{ changePasswordSuccess }}</p>
+                <p class="pf-msg ok" role="status" appDansLaVue>{{ changePasswordSuccess }}</p>
               }
               @if (changePasswordError) {
-                <p class="pf-msg err" role="alert">{{ changePasswordError }}</p>
+                <p class="pf-msg err" role="alert" appDansLaVue>{{ changePasswordError }}</p>
               }
             </form>
           </article>

@@ -29,7 +29,11 @@ function noeuds(hote: FpSpaced, nom: string): Element[] {
 }
 
 function libelleDe(hote: FpSpaced, nom: string): string {
-  return noeud(hote, nom)?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+  return (
+    noeud(hote, nom)
+      ?.textContent?.trim()
+      .replace(/[ \t\n\r\f]+/g, ' ') ?? ''
+  );
 }
 
 function verdictsSurLaPremiere(correcte: boolean): VerdictDeReponse[] {
@@ -144,7 +148,7 @@ describe('FpSpaced', () => {
     const ligne = (question: string): string =>
       hote.shadowRoot
         ?.querySelector(`[data-question="${question}"]`)
-        ?.textContent?.replace(/\s+/g, ' ') ?? '';
+        ?.textContent?.replace(/[ \t\n\r\f]+/g, ' ') ?? '';
 
     expect(noeuds(hote, 'option')).toEqual([]);
     expect(noeuds(hote, 'ligne').length).toBe(DUES.length);
@@ -168,7 +172,7 @@ describe('FpSpaced', () => {
     );
     expect(bonnes[0].className).toBe('fp-spaced__bonne');
     expect(bonnes[0].hasAttribute('data-etat')).toBeFalse();
-    expect(bonnes[0].textContent).toBe('Bonne réponse : Non, il detruit de la valeur');
+    expect(bonnes[0].textContent).toBe('Bonne réponse\u00a0: Non, il detruit de la valeur');
   });
 
   it('T9 · sans revelation, ne montre aucune bonne reponse et garde les options', () => {
@@ -213,7 +217,7 @@ describe('FpSpaced', () => {
     for (let rang = 0; rang < DUES.length; rang += 1) {
       repondre(hote, 0);
     }
-    expect(libelleDe(hote, 'termine')).toBe('Révision terminée : vos réponses sont parties');
+    expect(libelleDe(hote, 'termine')).toBe('Révision terminée\u00a0: vos réponses sont parties');
     expect(libelleDe(hote, 'annonce')).toBe('');
   });
 

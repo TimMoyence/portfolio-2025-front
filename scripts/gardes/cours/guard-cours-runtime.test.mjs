@@ -305,7 +305,7 @@ void test('AD-4 : le reste de src/app n est pas dans le perimetre de la surface 
   assert.equal(estSurfaceCours('src/cours/content/b1-09.ts'), true);
   assert.equal(estSurfaceCours('src/cours/runtime/blocks/questions/FpVote.ts'), false);
   assert.equal(
-    estSurfaceCours('src/app/features/formations/en-ligne/formation-en-ligne.component.ts'),
+    estSurfaceCours('src/app/features/formations/en-ligne/page/formation-en-ligne.component.ts'),
     false,
   );
   assert.equal(

@@ -1,5 +1,5 @@
 import { chaineDe } from '../../../cours/runtime/core/texte/valeurs';
-import { cheminDeLaFormation, FORMATIONS_EN_LIGNE } from '../config/formations-en-ligne';
+import { cheminDeLaFormation, FORMATIONS_EN_LIGNE } from '../config/formations/formations-en-ligne';
 import { urlLocalisee } from './pages/chemins';
 import { URL_DU_SITE } from './pages/nom-du-site';
 import { nomCourt } from './noms-courts';

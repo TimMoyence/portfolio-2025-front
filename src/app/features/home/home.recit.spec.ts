@@ -2,7 +2,7 @@ import { texteDe as texte } from '../../../testing/texte/textes-dom';
 import { LOCALE_ID, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { pageMontee } from '../../../testing/page/montage-page';
-import { ENTREES_DE_FORMATION } from '../../core/config/familles-de-formation';
+import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
 import { PresentationComponent } from '../presentation/presentation.component';
@@ -17,7 +17,7 @@ describe('REC-06 · l accueil raconte l histoire du client dans l ordre', () => 
     expect([...page.racine.querySelectorAll('h2')].map(texte)).toEqual([
       'Un site qui ne dit rien ne vous rapporte rien.',
       'Je suis Tim, et j’explique sans jargon.',
-      'Socle & Élan : votre site en ligne, puis plus fort.',
+      'Socle & Élan\u00a0: votre site en ligne, puis plus fort.',
       'Des réalisations, pas des promesses.',
       'Après la mise en ligne, je vous rends autonome.',
       'Vos questions, avant de vous lancer.',
@@ -50,7 +50,7 @@ describe('REC-06 · l accueil raconte l histoire du client dans l ordre', () => 
     ]);
 
     expect(texte(plan.querySelector('h2'))).toBe(
-      'Socle & Élan : votre site en ligne, puis plus fort.',
+      'Socle & Élan\u00a0: votre site en ligne, puis plus fort.',
     );
     expect(texte(plan.querySelector('h2'))).not.toMatch(/trois|quatre|three|four/i);
     expect(etapes).toEqual([

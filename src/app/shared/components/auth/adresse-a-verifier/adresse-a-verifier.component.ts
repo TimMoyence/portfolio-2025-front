@@ -78,7 +78,7 @@ export class AdresseAVerifierComponent {
       onSuccess: () => {
         this.authState.relireLeCompte().subscribe(() => {
           if (!this.adresseAVerifier()) return;
-          this.retour = $localize`:@@adresseAVerifierEnvoye:Demande reçue : un nouveau lien part vers votre adresse, sauf si trois liens sont déjà partis dans l’heure ; ouvrez alors le plus récent.`;
+          this.retour = $localize`:@@adresseAVerifierEnvoye:Demande reçue\u00a0: un nouveau lien part vers votre adresse, sauf si trois liens sont déjà partis dans l’heure\u00a0; ouvrez alors le plus récent.`;
           this.cdr.markForCheck();
         });
       },
@@ -88,7 +88,7 @@ export class AdresseAVerifierComponent {
       finalement: () => {
         this.envoiEnCours = false;
       },
-      fallbackError: $localize`:@@adresseAVerifierIndisponible:Le lien n’a pas pu être renvoyé pour le moment : réessayez dans un instant.`,
+      fallbackError: $localize`:@@adresseAVerifierIndisponible:Le lien n’a pas pu être renvoyé pour le moment\u00a0: réessayez dans un instant.`,
     });
   }
 }

@@ -104,7 +104,7 @@ test.describe('AC-33 : reprise d’un poste étudiant rechargé', () => {
 
     await expect(page.locator('fp-recall [data-testid="verdict"]')).toContainText(CONFUSION);
     await expect(page.locator('fp-recall [data-testid="deja-repondu"]')).toHaveText(
-      'Réponse déjà enregistrée : voici votre verdict',
+      'Réponse déjà enregistrée\u00a0: voici votre verdict',
     );
     await expect(page.locator('fp-recall [data-testid="rappel"]')).toBeDisabled();
   });

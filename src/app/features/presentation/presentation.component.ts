@@ -143,7 +143,7 @@ export class PresentationComponent {
     {
       icon: 'chart',
       title: $localize`:@@presentationSkill3Title:Conseil & stratégie`,
-      desc: $localize`:@@presentationSkill3Desc:Avant la technique, la direction. Diagnostic, cadrage, priorisation : je vous aide à décider quoi construire — et surtout quoi ne pas construire.`,
+      desc: $localize`:@@presentationSkill3Desc:Avant la technique, la direction. Diagnostic, cadrage, priorisation\u00a0: je vous aide à décider quoi construire — et surtout quoi ne pas construire.`,
       stack: [
         $localize`:@@presentationSkill3Stack1:Diagnostic`,
         $localize`:@@presentationSkill3Stack2:Cadrage`,
@@ -154,7 +154,7 @@ export class PresentationComponent {
 
   protected readonly aiMethodKicker = $localize`:@@presentationAiMethodKicker:Ma manière de travailler avec l'IA`;
 
-  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:Je travaille avec plusieurs agents IA : un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.`;
+  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:Je travaille avec plusieurs agents IA\u00a0: un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.`;
 
   protected readonly aiMethodSteps: readonly AsiliAiMethodStep[] = [
     {
@@ -165,7 +165,7 @@ export class PresentationComponent {
     {
       num: '02',
       title: $localize`:@@presentationAiMethodStep2Title:Revue croisée`,
-      desc: $localize`:@@presentationAiMethodStep2Desc:Les agents se relisent ; rien ne passe sans contrôle.`,
+      desc: $localize`:@@presentationAiMethodStep2Desc:Les agents se relisent\u00a0; rien ne passe sans contrôle.`,
     },
     {
       num: '03',
@@ -175,11 +175,11 @@ export class PresentationComponent {
     {
       num: '04',
       title: $localize`:@@presentationAiMethodStep4Title:Test d’abord, code qui dure`,
-      desc: $localize`:@@presentationAiMethodStep4Desc:Un test qui échoue d’abord ; une architecture qui tient ensuite.`,
+      desc: $localize`:@@presentationAiMethodStep4Desc:Un test qui échoue d’abord\u00a0; une architecture qui tient ensuite.`,
     },
   ];
 
-  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:« L'IA génère du contenu.<br/><em>Un expert génère des résultats.</em> »`;
+  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L'IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
   protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
 
@@ -191,7 +191,7 @@ export class PresentationComponent {
     {
       year: $localize`:@@presentationMilestone1Year:2026 →`,
       title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
-      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif : <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
+      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
       tags: [
         $localize`:@@presentationMilestone1Tag2:Musées`,
         $localize`:@@presentationMilestone1Tag3:IA`,
@@ -200,7 +200,7 @@ export class PresentationComponent {
     {
       year: $localize`:@@presentationMilestone2Year:2025`,
       title: $localize`:@@presentationMilestone2Title:Plateforme SaaS multi-apps`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un socle commun qui réunit plusieurs apps en production : le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.`,
+      descHtml: $localize`:@@presentationMilestone2Desc:Un socle commun qui réunit plusieurs apps en production\u00a0: le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.`,
       tags: [
         $localize`:@@presentationMilestone2Tag1:Plusieurs apps`,
         $localize`:@@presentationMilestone2Tag2:En production`,
@@ -209,7 +209,7 @@ export class PresentationComponent {
     {
       year: $localize`:@@presentationMilestone3Year:2023`,
       title: $localize`:@@presentationMilestone3Title:Reconversion au code`,
-      descHtml: $localize`:@@presentationMilestone3Desc:Du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.`,
+      descHtml: $localize`:@@presentationMilestone3Desc:Du management au développement, avec d’emblée une exigence forte\u00a0: un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.`,
       tags: [
         $localize`:@@presentationMilestone3Tag1:Exigence`,
         $localize`:@@presentationMilestone3Tag2:Tests`,
@@ -219,7 +219,7 @@ export class PresentationComponent {
     {
       year: $localize`:@@presentationMilestone4Year:2017–23`,
       title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain : leadership, équipes, priorités, décisions concrètes. La matière première de ma façon de cadrer un projet aujourd'hui.`,
+      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: leadership, équipes, priorités, décisions concrètes. La matière première de ma façon de cadrer un projet aujourd'hui.`,
       tags: [
         $localize`:@@presentationMilestone4Tag1:Leadership`,
         $localize`:@@presentationMilestone4Tag2:Terrain`,
@@ -233,25 +233,25 @@ export class PresentationComponent {
       title: $localize`:@@presentationFaqTitle:Ce qu'on me demande souvent.`,
       items: [
         {
-          question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens ?`,
+          question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens\u00a0?`,
           reponse: $localize`:@@presentationFaq1A:Absolument — c'est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n'avez pas besoin de comprendre le code pour piloter un bon projet.`,
         },
         {
-          question: $localize`:@@presentationFaq2Q:Quels types de projets prenez-vous ?`,
+          question: $localize`:@@presentationFaq2Q:Quels types de projets prenez-vous\u00a0?`,
           reponse: $localize`:@@presentationFaq2A:Des interventions ciblées aux projets structurants, en passant par l'accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.`,
         },
         {
-          question: $localize`:@@presentationFaq3Q:L'IA est-elle obligatoire dans vos projets ?`,
+          question: $localize`:@@presentationFaq3Q:L'IA est-elle obligatoire dans vos projets\u00a0?`,
           reponse: $localize`:@@presentationFaq3A:Jamais. L'IA est un levier parmi d'autres. Si elle apporte une valeur mesurable, on l'intègre proprement. Sinon, on s'en passe — la sobriété est une qualité.`,
         },
         {
-          question: $localize`:@@presentationFaq4Q:Comment démarre-t-on ?`,
-          reponse: $localize`:@@presentationFaq4A:Par une conversation. Décrivez votre situation via la page contact ; je reviens vers vous avec un regard honnête et une proposition de cadrage — pas un devis générique.`,
+          question: $localize`:@@presentationFaq4Q:Comment démarre-t-on\u00a0?`,
+          reponse: $localize`:@@presentationFaq4A:Par une conversation. Décrivez votre situation via la page contact\u00a0; je reviens vers vous avec un regard honnête et une proposition de cadrage — pas un devis générique.`,
         },
       ],
     },
     cta: {
-      kicker: $localize`:@@presentationCtaKicker:On en parle ?`,
+      kicker: $localize`:@@presentationCtaKicker:On en parle\u00a0?`,
       title: $localize`:@@presentationCtaTitle:Votre projet mérite d'être clarifié avant d'être construit.`,
       actions: [
         {

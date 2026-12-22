@@ -2020,7 +2020,7 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
     }).toEqual({
       balise: 'P',
       liens: 0,
-      texte: `Sur votre poste : ${PIECE_JOINTE.libelle}`,
+      texte: `Sur votre poste\u00a0: ${PIECE_JOINTE.libelle}`,
     });
     monte.detruire();
   });
@@ -2076,8 +2076,8 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
     }
 
     const ALERTES_D_ECHEC = {
-      etudiant: 'Téléchargement impossible : réessayez, ou demandez le classeur au formateur.',
-      formateur: 'Téléchargement impossible : réessayez.',
+      etudiant: 'Téléchargement impossible\u00a0: réessayez, ou demandez le classeur au formateur.',
+      formateur: 'Téléchargement impossible\u00a0: réessayez.',
     } as const;
 
     const alerteDEchec = (monte: EcranCadre): HTMLElement | null =>
@@ -2101,7 +2101,7 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
       };
     };
 
-    const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps : réessayez dans 2 min.';
+    const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.';
 
     const REFUS_SIGNALES: readonly {
       readonly cas: string;
@@ -2170,7 +2170,7 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
 
       expect(retenue).toEqual({
         annonce:
-          'Classeur pas encore disponible : réessayez quand votre formateur aura révélé les activités qu’il reprend.',
+          'Classeur pas encore disponible\u00a0: réessayez quand votre formateur aura révélé les activités qu’il reprend.',
         role: 'status',
         echec: null,
         desactive: false,
@@ -2273,7 +2273,7 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
       }).toEqual({
         balise: 'P',
         boutons: 0,
-        texte: `Sur votre poste : ${PIECE_RESERVEE.libelle}`,
+        texte: `Sur votre poste\u00a0: ${PIECE_RESERVEE.libelle}`,
       });
       monte.detruire();
     });

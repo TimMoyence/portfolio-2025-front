@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, NgZone } from '@angular/core';
 import { firstValueFrom, type ObservedValueOf } from 'rxjs';
 import type { CorrigerUnAtelierRequestDto } from '../../../../../../contrat/types.gen';
-import type { SlugDeFormation } from '../../../../core/config/formations-en-ligne';
+import type { SlugDAtelier } from '../../../../core/config/formations/formations-en-ligne';
 import { ATELIER_PORT, type AtelierPort } from '../../../../core/ports/atelier.port';
 import { resoudreLEpreuve } from './preuve-de-calcul';
 
@@ -21,11 +21,11 @@ export class CorrecteurDAtelier {
   private readonly zone = inject(NgZone);
   private enPreparation: Promise<EpreuveResolue | null> | null = null;
 
-  preparer(atelier: SlugDeFormation): void {
+  preparer(atelier: SlugDAtelier): void {
     this.enPreparation ??= this.resoudre(atelier).catch(() => null);
   }
 
-  async corriger(atelier: SlugDeFormation, saisie: Saisie): Promise<Correction> {
+  async corriger(atelier: SlugDAtelier, saisie: Saisie): Promise<Correction> {
     try {
       return await this.envoyer(atelier, saisie);
     } catch (erreur) {
@@ -36,14 +36,14 @@ export class CorrecteurDAtelier {
     }
   }
 
-  private async envoyer(atelier: SlugDeFormation, saisie: Saisie): Promise<Correction> {
+  private async envoyer(atelier: SlugDAtelier, saisie: Saisie): Promise<Correction> {
     const preparee = await this.enPreparation;
     this.enPreparation = null;
     const epreuve = preparee ?? (await this.resoudre(atelier));
     return firstValueFrom(this.port.corriger(atelier, { ...saisie, ...epreuve }));
   }
 
-  private async resoudre(atelier: SlugDeFormation): Promise<EpreuveResolue> {
+  private async resoudre(atelier: SlugDAtelier): Promise<EpreuveResolue> {
     const epreuve = await firstValueFrom(this.port.epreuve(atelier));
     const solution = await this.zone.runOutsideAngular(() => resoudreLEpreuve(epreuve));
     return { epreuve: epreuve.jeton, solution };

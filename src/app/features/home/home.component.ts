@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
-import { ENTREES_DE_FORMATION } from '../../core/config/familles-de-formation';
+import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
 import {
   AsiliCtaBandComponent,
@@ -49,7 +49,7 @@ export class HomeComponent {
 
   protected readonly heroChip = $localize`:@@homeHeroKicker:Création de sites web · Bordeaux`;
 
-  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
+  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée le site des artisans, commerces et indépendants\u00a0: clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
 
   protected readonly planKicker = $localize`:@@homePlanKicker:Le plan`;
 

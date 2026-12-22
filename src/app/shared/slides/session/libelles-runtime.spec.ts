@@ -9,7 +9,7 @@ describe('libellés des briques runtime', () => {
     expect(texte('spaced-consigne')).toBe(
       'Quelques questions sur ce que vous avez travaillé plus tôt.',
     );
-    expect(texte('deja-repondu')).toBe('Réponse déjà enregistrée : voici votre verdict');
+    expect(texte('deja-repondu')).toBe('Réponse déjà enregistrée\u00a0: voici votre verdict');
   });
 
   it('passe par $localize : une traduction chargée remplace le libellé à l’appel suivant', () => {

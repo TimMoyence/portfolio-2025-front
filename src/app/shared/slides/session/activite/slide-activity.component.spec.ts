@@ -672,7 +672,7 @@ describe('SlideActivityComponent : hôte des briques runtime', () => {
     const numerique = await brique(fixture, 'fp-numeric');
 
     expect(noeudOmbre(numerique, 'deja-repondu')?.textContent).toBe(
-      'Réponse déjà enregistrée : voici votre verdict',
+      'Réponse déjà enregistrée\u00a0: voici votre verdict',
     );
     expect((noeudOmbre(numerique, 'champ') as HTMLInputElement).disabled).toBeTrue();
   });
@@ -715,7 +715,7 @@ describe('SlideActivityComponent : hôte des briques runtime', () => {
     expect(numerique.hasAttribute('data-apercu')).toBeTrue();
     expect(recus).toEqual([]);
     expect(noeudOmbre(numerique, 'retour')?.textContent).toBe(
-      'Aperçu : les réponses s’envoient pendant la séance',
+      'Aperçu\u00a0: les réponses s’envoient pendant la séance',
     );
     expect(brouillons.lire).not.toHaveBeenCalled();
   });
@@ -808,8 +808,8 @@ describe('SlideActivityComponent : hôte des briques runtime', () => {
       '[data-testid="slide-activity-verrouille"]',
     );
 
-    expect(verrou?.textContent?.replace(/\s+/g, ' ')).toContain('Atelier 3');
-    expect(verrou?.textContent?.replace(/\s+/g, ' ')).toContain(
+    expect(verrou?.textContent?.replace(/[ \t\n\r\f]+/g, ' ')).toContain('Atelier 3');
+    expect(verrou?.textContent?.replace(/[ \t\n\r\f]+/g, ' ')).toContain(
       '12 min · Disponible pendant la séance',
     );
   });

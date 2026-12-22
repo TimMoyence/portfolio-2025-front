@@ -6,12 +6,12 @@ import type {
   CorrigerUnAtelierRequestDto,
   EpreuveResponseDto,
 } from '../../../../contrat/types.gen';
-import type { SlugDeFormation } from '../config/formations-en-ligne';
+import type { SlugDAtelier } from '../config/formations/formations-en-ligne';
 
 export interface AtelierPort {
-  epreuve(atelier: SlugDeFormation): Observable<EpreuveResponseDto>;
+  epreuve(atelier: SlugDAtelier): Observable<EpreuveResponseDto>;
   corriger(
-    atelier: SlugDeFormation,
+    atelier: SlugDAtelier,
     demande: CorrigerUnAtelierRequestDto,
   ): Observable<CorrectionRendueDto | CorrectionIndisponibleDto>;
 }

@@ -1,5 +1,5 @@
 export function texteDe(element: Element | null | undefined): string {
-  return (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  return (element?.textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ').trim();
 }
 
 function etiquettesDeLaFigureRendue(racine: HTMLElement): HTMLElement[] {
@@ -22,6 +22,6 @@ export function etiquettesMasquees(racine: HTMLElement): string[] {
 
 export function textes(racine: HTMLElement, selecteur: string): (string | undefined)[] {
   return Array.from(racine.querySelectorAll(selecteur)).map((noeud) =>
-    noeud.textContent?.replace(/\s+/g, ' ').trim(),
+    noeud.textContent?.replace(/[ \t\n\r\f]+/g, ' ').trim(),
   );
 }

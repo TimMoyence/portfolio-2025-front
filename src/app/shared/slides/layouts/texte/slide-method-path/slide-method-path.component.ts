@@ -58,7 +58,7 @@ export class SlideMethodPathComponent {
   }
 
   protected libelleEtape(index: number, titre: string): string {
-    return $localize`:@@slideMethodPathEtape:Étape ${index + 1}:numero: : ${titre}:titre:`;
+    return $localize`:@@slideMethodPathEtape:Étape ${index + 1}:numero:\u00a0: ${titre}:titre:`;
   }
 
   protected isCurrent(index: number): boolean {

@@ -107,7 +107,7 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
           ['Ce que j’ai construit', realisation.recit.construit],
           ['Le résultat', realisation.recit.resultat],
         ]);
-        expect(texte(appel)).toBe('Un projet comparable ? Parlons de votre site');
+        expect(texte(appel)).toBe('Un projet comparable\u00a0? Parlons de votre site');
         expect(appel?.getAttribute('href')).toBe(`/contact?besoin=${besoin}`);
       });
     }

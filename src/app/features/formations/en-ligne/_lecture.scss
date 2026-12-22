@@ -15,7 +15,6 @@
 @mixin sous-titre {
   color: var(--text-strong);
   font-size: 1.2rem;
-  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -46,6 +45,12 @@
   font-size: 0.9rem;
 }
 
+@mixin deux-colonnes {
+  @media (min-width: 64rem) {
+    @content;
+  }
+}
+
 @mixin manipulation {
   display: grid;
   gap: var(--s-4);
@@ -63,6 +68,12 @@
   border: 1px solid var(--border);
   border-radius: var(--r);
   background: var(--surface);
+}
+
+@mixin vitre {
+  background: linear-gradient(160deg, rgba(251, 243, 230, 0.9), rgba(255, 250, 242, 0.72));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 @mixin piece {

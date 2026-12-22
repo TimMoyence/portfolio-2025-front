@@ -32,6 +32,7 @@ import type { FormatDeContact } from '../../../shared/directives/format-de-conta
 import { FormatDeContactDirective } from '../../../shared/directives/format-de-contact.directive';
 import { MotDePasseNeufDirective } from '../../../shared/directives/mot-de-passe-neuf.directive';
 import { AuthShellComponent } from '../../../shared/components/auth/auth-shell/auth-shell.component';
+import { DansLaVueDirective } from '../../../shared/directives/dans-la-vue.directive';
 import { FieldErrorsComponent } from '../../../shared/components/field-errors/field-errors.component';
 
 const INSCRIPTION = zInscriptionDto.shape;
@@ -68,6 +69,7 @@ interface PanneauAuth {
   selector: 'app-auth',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     FormsModule,
     RouterModule,
@@ -299,7 +301,7 @@ export class AuthComponent {
       fallbackError: $localize`:auth.genericError|Generic error message@@authGenericError:Une erreur est survenue. Veuillez réessayer.`,
       refus: { 400: IDENTIFIANTS_REFUSES, 401: IDENTIFIANTS_REFUSES },
       onSuccess: (session) => {
-        this.loginSuccessMessage = $localize`:auth.login.success|Login success message@@authLoginSuccess:Bienvenue ${session.user.firstName} !`;
+        this.loginSuccessMessage = $localize`:auth.login.success|Login success message@@authLoginSuccess:Bienvenue ${session.user.firstName}\u00a0!`;
         this.ouvrirLaSession(session);
       },
       onError: (message) => {

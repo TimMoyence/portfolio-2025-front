@@ -162,8 +162,19 @@ function questionsDuMontage(montage: Montage): readonly QuestionDeLEcran[] {
   );
 }
 
+function parMontage<T>(
+  ecran: EcranContent,
+  lire: (montage: Montage) => readonly T[],
+): readonly T[] {
+  return (planDeMontage(ecran) ?? []).flatMap(lire);
+}
+
 export function questionsDeLEcran(ecran: EcranContent): readonly QuestionDeLEcran[] {
-  return (planDeMontage(ecran) ?? []).flatMap(questionsDuMontage);
+  return parMontage(ecran, questionsDuMontage);
+}
+
+export function identifiantsMontes(ecran: EcranContent): readonly string[] {
+  return parMontage(ecran, identifiantsDuMontage);
 }
 
 export function titreDeLEcran(ecran: EcranContent): string | null {
@@ -196,6 +207,15 @@ function entreesPortees(
   });
 }
 
+function entreesDuPorteur(
+  donnees: Donnees,
+  porteur: string,
+  liste: string,
+  champEnonce: string,
+): ReadonlyMap<string, string> {
+  return new Map(entreesPortees(objet(donnees[porteur])?.[liste], champEnonce));
+}
+
 function activitesDuTravaille(donnees: Donnees): readonly (readonly [string, string])[] {
   const exemple = donnees['exemple'];
   const id = chaineDe(exemple, 'id');
@@ -218,7 +238,7 @@ export function enoncesDesActivites(ecran: EcranContent): ReadonlyMap<string, st
   const donnees = ecran.donnees ?? {};
   switch (ecran.type) {
     case 'fp-pro':
-      return new Map(entreesPortees(objet(donnees['cas'])?.['questionsLibres'], 'question'));
+      return entreesDuPorteur(donnees, 'cas', 'questionsLibres', 'question');
     case 'fp-worked':
       return new Map(activitesDuTravaille(donnees));
     case 'fp-recall':
@@ -254,9 +274,9 @@ export function libellesDesElements(ecran: EcranContent): ReadonlyMap<string, st
   const donnees = ecran.donnees ?? {};
   switch (ecran.type) {
     case 'fp-cardsort':
-      return new Map(entreesPortees(objet(donnees['plan'])?.['cartes'], 'libelle'));
+      return entreesDuPorteur(donnees, 'plan', 'cartes', 'libelle');
     case 'fp-escape':
-      return new Map(entreesPortees(objet(donnees['parcours'])?.['enigmes'], 'intitule'));
+      return entreesDuPorteur(donnees, 'parcours', 'enigmes', 'intitule');
     case 'fp-table-build':
       return new Map(cellulesDuTableau(objet(donnees['plan'])));
     default:
@@ -267,10 +287,7 @@ export function libellesDesElements(ecran: EcranContent): ReadonlyMap<string, st
 export function ecransDesIdentifiants(cours: CoursContent): ReadonlyMap<string, string> {
   const ecrans = new Map<string, string>();
   for (const ecran of cours.ecrans) {
-    const identifiants = [
-      ...identifiantsDesQuestions(ecran),
-      ...(planDeMontage(ecran) ?? []).flatMap(identifiantsDuMontage),
-    ];
+    const identifiants = [...identifiantsDesQuestions(ecran), ...identifiantsMontes(ecran)];
     for (const identifiant of identifiants) {
       ecrans.set(identifiant, ecran.id);
     }
@@ -290,6 +307,10 @@ export function ecranAuRang<T extends EcranContent>(
   rang: number,
 ): T | undefined {
   return contenu?.ecrans[rang];
+}
+
+export function ecranDuDeroule(deroule: DerouleCours | null, rang: number): EcranDeroule | null {
+  return ecranAuRang(deroule, rang) ?? null;
 }
 
 export function deLaQuestion<T extends { readonly questionId: string }>(

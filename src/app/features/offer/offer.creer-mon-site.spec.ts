@@ -7,7 +7,7 @@ import { faqRendue } from '../../../testing/page/faq-rendue';
 import { pageMontee } from '../../../testing/page/montage-page';
 import { OfferComponent } from './offer.component';
 
-const lisible = (valeur: string): string => valeur.replace(/\s+/g, ' ').trim();
+const lisible = (valeur: string): string => valeur.replace(/[ \t\n\r\f]+/g, ' ').trim();
 
 const MONTANTS_ET_DELAIS: readonly RegExp[] = [
   /priceSpecification/,

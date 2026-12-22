@@ -6,9 +6,12 @@ function auFuseauDuSite(
   options: Intl.DateTimeFormatOptions,
 ): (instant: string, locale: string) => string {
   return (instant, locale) =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: FUSEAU_DU_SITE }).format(
-      new Date(instant),
-    );
+    new Intl.DateTimeFormat(locale, { ...options, timeZone: FUSEAU_DU_SITE })
+      .formatToParts(new Date(instant))
+      .map(({ type, value }) =>
+        type === 'day' && value === '1' && locale.startsWith('fr') ? '1er' : value,
+      )
+      .join('');
 }
 
 export const dateDuSite = auFuseauDuSite({ dateStyle: 'long' });

@@ -52,7 +52,7 @@ describe('OUV-3 · la mission se modifie tant que l écran n est pas révélé',
     expect(champs().every((champ) => champ.disabled)).toBeTrue();
     expect(cible('valider')).toBeNull();
     expect(cible('retour')?.textContent?.trim()).toBe(
-      'Correction révélée : le formateur lit la réponse envoyée.',
+      'Correction révélée\u00a0: le formateur lit la réponse envoyée.',
     );
     expect(envois).toEqual([]);
   });

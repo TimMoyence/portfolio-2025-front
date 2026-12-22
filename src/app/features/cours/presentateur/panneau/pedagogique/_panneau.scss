@@ -35,7 +35,7 @@
 @mixin champ {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid rgba(12, 9, 2, 0.16);
+  border: 1px solid var(--line-champ, #8f8169);
   border-radius: 0.55rem;
   background: var(--ivory, #fbf3e6);
   color: var(--ink, #0c0902);

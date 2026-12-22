@@ -179,7 +179,7 @@ describe('FpBlock', () => {
     expect(noeudOmbre(hote, 'erreur')?.getAttribute('role')).toBe('alert');
     expect(noeudOmbre(hote, 'erreur')?.textContent).toContain('pas encore');
     expect(noeudOmbre(hote, 'deja-repondu')?.textContent).toBe(
-      'Réponse déjà enregistrée : voici votre verdict',
+      'Réponse déjà enregistrée\u00a0: voici votre verdict',
     );
 
     hote.erreur = null;

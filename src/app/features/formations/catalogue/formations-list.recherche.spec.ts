@@ -5,7 +5,10 @@ import {
   saisir,
   sectionsRendues,
 } from '../../../../testing/dom/catalogue-des-formations';
+import { catalogueRoute } from '../../../../testing/dom/catalogue-route';
 import { montagePage } from '../../../../testing/page/montage-page';
+import { COLLEE_EN_FRANCAIS, fautes } from '../../../../testing/texte/typographie';
+import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
 import { FormationsListComponent } from './formations-list.component';
 import { FORMATIONS } from './formations-list.data';
 
@@ -18,6 +21,8 @@ const B3_02 = '/formations/b3-02-formules-et-ia-analyste';
 const AUTOMATISER = '/formations/automatiser-avec-ia';
 const AUDIT = '/formations/audit-seo-diy';
 const PROUVER = '/formations/prouver-son-code-avec-une-ia';
+const IA_DECIDEURS = '/formations/ia-contredit-ia-decideurs';
+const IA_DEVELOPPEURS = '/formations/ia-contredit-ia-developpeurs';
 
 describe('CAT-03 · recherche dans le catalogue', () => {
   const page = montagePage(FormationsListComponent);
@@ -49,8 +54,8 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(droite).toEqual([B2_01]);
-    expect(typographique).toEqual([PROUVER, B3_02]);
-    expect(liensAffiches(racine())).toEqual([PROUVER, B3_02]);
+    expect(typographique).toEqual([IA_DECIDEURS, PROUVER, IA_DEVELOPPEURS, B3_02]);
+    expect(liensAffiches(racine())).toEqual(typographique);
   });
 
   it('CAT-03 · réduit les espaces internes de la saisie à un seul', () => {
@@ -82,16 +87,17 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
-      ['Toutes', 2],
+      ['Toutes', 4],
       ['Grand public', 0],
-      ['Décideurs', 0],
-      ['Développeurs', 1],
+      ['Décideurs', 1],
+      ['Développeurs', 2],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
       ['Bachelor 3', 1],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
-      ['Développeurs', 1],
+      ['Décideurs', 1],
+      ['Développeurs', 2],
       ['Bachelor 3', 1],
     ]);
   });
@@ -102,5 +108,52 @@ describe('CAT-03 · recherche dans le catalogue', () => {
 
     expect(auChargement).toBe(`${FORMATIONS.length} formations`);
     expect(statut()).toBe('1 formation');
+  });
+});
+
+describe('CAT-1 · le nom d’un assistant trouve les formations à parier', () => {
+  const page = montagePage(FormationsListComponent);
+  const A_PARIER = [
+    '/formations/prompt-grand-public',
+    '/formations/prompt-decideurs',
+    IA_DECIDEURS,
+    '/formations/prompt-developpeurs',
+    IA_DEVELOPPEURS,
+  ];
+
+  for (const assistant of ['ChatGPT', 'chatgpt', 'Claude', 'Copilot', 'Mistral', 'Gemini']) {
+    it(`« ${assistant} » → exactement les formations à parier`, () => {
+      saisir(page(), assistant);
+
+      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(A_PARIER);
+    });
+  }
+});
+
+describe('CAT-4 · le catalogue en français garde ses insécables', () => {
+  const CATALOGUES = ['/formations', '/formations/digitale', '/formations/cours'];
+
+  for (const chemin of CATALOGUES) {
+    it(`${chemin} : aucune espace simple avant « : ; ? ! », aucun guillemet collé`, async () => {
+      const catalogue = await catalogueRoute();
+      await catalogue.ouvrir(chemin);
+
+      expect(fautes(catalogue.racine().textContent ?? '', COLLEE_EN_FRANCAIS)).toEqual([]);
+    });
+
+    it(`${chemin} : ses métadonnées françaises aussi`, () => {
+      const page = METADONNEES_DU_SITE.pages.find(({ path }) => path === chemin);
+
+      expect(page).toBeDefined();
+      expect(fautes(JSON.stringify(page?.locales['fr']), COLLEE_EN_FRANCAIS)).toEqual([]);
+    });
+  }
+
+  it('recherche sans résultat : le message cite le texte entre guillemets insécables', async () => {
+    const catalogue = await catalogueRoute();
+    await catalogue.ouvrir('/formations');
+    saisir(catalogue.fixture, 'zzz');
+
+    expect(fautes(catalogue.racine().textContent ?? '', COLLEE_EN_FRANCAIS)).toEqual([]);
   });
 });

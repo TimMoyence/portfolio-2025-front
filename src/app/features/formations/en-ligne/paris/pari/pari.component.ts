@@ -11,9 +11,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { DateDuSitePipe } from '../../../../shared/pipes/date-du-site.pipe';
-import { intervalleEnClair, issueDuPari, reponseEnClair } from './issue-d-un-pari';
-import type { DecisionDuLecteur, EffetMesure, IssueDUnPari, Pari } from './pari.model';
+import { DansLaVueDirective } from '../../../../../shared/directives/dans-la-vue.directive';
+import { DateDuSitePipe } from '../../../../../shared/pipes/date-du-site.pipe';
+import { intervalleEnClair, issueDuPari, pariARefaire, reponseEnClair } from '../issue-d-un-pari';
+import type { DecisionDuLecteur, EffetMesure, IssueDUnPari, Pari } from '../pari.model';
 
 const EFFETS: Readonly<Record<EffetMesure, string>> = {
   aide: $localize`:@@pari.effet.aide:Ça aide`,
@@ -24,11 +25,12 @@ const EFFETS: Readonly<Record<EffetMesure, string>> = {
 
 const SANS_CHOIX = $localize`:@@pari.sansChoix:Choisissez une réponse avant de parier.`;
 const CADRANS_INCOMPLETS = $localize`:@@pari.cadransIncomplets:Répondez aux deux questions avant de parier.`;
+const REFAIRE_SANS_REPONSE = $localize`:@@pari.refaire.sansReponse:Donnez votre réponse avant de valider.`;
 
 @Component({
   selector: 'app-pari',
   standalone: true,
-  imports: [DateDuSitePipe],
+  imports: [DansLaVueDirective, DateDuSitePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pari.component.html',
   styleUrl: './pari.component.scss',
@@ -36,6 +38,7 @@ const CADRANS_INCOMPLETS = $localize`:@@pari.cadransIncomplets:Répondez aux deu
 export class PariComponent {
   readonly pari = input.required<Pari>();
   readonly decision = input<DecisionDuLecteur>();
+  readonly refaire = input(false);
 
   readonly pose = output<IssueDUnPari>();
   readonly decide = output<DecisionDuLecteur>();
@@ -47,6 +50,8 @@ export class PariComponent {
   protected readonly valeur = signal<number | null>(null);
   protected readonly refus = signal('');
   private readonly reponse = signal<readonly number[] | null>(null);
+
+  protected readonly aRefaire = computed(() => pariARefaire(this.pari()));
 
   protected readonly questions = computed(() => {
     const pari = this.pari();
@@ -84,7 +89,7 @@ export class PariComponent {
   }
 
   protected nomDuChamp(rang: number): string {
-    return `pari-${this.pari().pratique}-${rang}`;
+    return `${this.refaire() ? 'refaire' : 'pari'}-${this.pari().pratique}-${rang}`;
   }
 
   protected enClair(valeur: number): string {
@@ -97,13 +102,20 @@ export class PariComponent {
     }
     const reponse = this.lire(formulaire);
     if (reponse === null) {
-      this.refus.set(this.questions().length > 1 ? CADRANS_INCOMPLETS : SANS_CHOIX);
+      this.refus.set(this.refusDeLaSaisie());
       return;
     }
     this.refus.set('');
     this.reponse.set(reponse);
     this.pose.emit(issueDuPari(this.pari(), reponse));
     afterNextRender(() => this.titre()?.nativeElement.focus(), { injector: this.injecteur });
+  }
+
+  private refusDeLaSaisie(): string {
+    if (this.refaire()) {
+      return REFAIRE_SANS_REPONSE;
+    }
+    return this.questions().length > 1 ? CADRANS_INCOMPLETS : SANS_CHOIX;
   }
 
   private lire(formulaire: HTMLFormElement): readonly number[] | null {

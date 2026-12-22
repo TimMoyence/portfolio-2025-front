@@ -1,10 +1,12 @@
 import { formationMontee } from '../../../../../../testing/formations/formation-montee';
 import {
-  NIVEAUX_DU_PROMPT,
   parisDe,
   parisMontes,
+  type ParisMontes,
 } from '../../../../../../testing/formations/paris-montes';
-import type { SlugDeFormation } from '../../../../../core/config/formations-en-ligne';
+import { texteDe } from '../../../../../../testing/texte/textes-dom';
+import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
+import { FORMATIONS_A_PARIER } from '../titres';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
@@ -26,7 +28,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     const numero = numeroDu(GRAND_PUBLIC, 'tout-dire');
     paris.poser(numero, 'faux');
 
-    for (const attendu of ['39 %', '15 modèles', '9 mai 2025', 'simulés']) {
+    for (const attendu of ['39\u00a0%', '15 modèles', '9 mai 2025', 'simulés']) {
       expect(paris.resultat(numero)).toContain(attendu);
     }
     expect(paris.carte(numero).querySelector('a')?.getAttribute('href')).toBe(
@@ -60,7 +62,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     );
   });
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → aucun résultat sans mesure, modèles, date, limite et lien arXiv`, () => {
       expect(parisDe(slug).length).toBeGreaterThan(4);
       for (const { preuves } of parisDe(slug)) {
@@ -102,4 +104,70 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     expect(page.querySelector('details.sources')).toBeNull();
     expect(page.querySelectorAll('.source').length).toBeGreaterThan(0);
   });
+});
+
+const sansBlancsDoubles = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
+
+const preuvesRendues = (carte: HTMLElement) =>
+  [...carte.querySelectorAll<HTMLElement>('.pari__preuve')].map((preuve) => ({
+    chiffre: texteDe(preuve.querySelector('.pari__chiffre')),
+    mesure: texteDe(preuve.querySelector('details.pari__source .pari__mesure')),
+    repli: preuve.querySelector<HTMLDetailsElement>('details.pari__source'),
+  }));
+
+const preuvesPosees = (paris: ParisMontes, slug: SlugDeFormation, pratique: string) => {
+  const numero = numeroDu(slug, pratique);
+  paris.poser(numero, 'faux');
+  return preuvesRendues(paris.carte(numero));
+};
+
+describe('RES-1 · le chiffre en grand est tiré de sa mesure', () => {
+  for (const slug of FORMATIONS_A_PARIER) {
+    it(`${slug} → chaque preuve posée montre son chiffre tiré de sa mesure, puis replie sa limite et sa source`, () => {
+      const paris = parisMontes(parisDe(slug));
+
+      parisDe(slug).forEach(({ preuves }, rang) => {
+        paris.poser(rang + 1, 'faux');
+        const rendues = preuvesRendues(paris.carte(rang + 1));
+
+        expect(rendues.length)
+          .withContext(`pari ${rang + 1}`)
+          .toBe(preuves.length);
+        rendues.forEach(({ chiffre, mesure, repli }, index) => {
+          const { etude, limite } = preuves[index];
+          expect(chiffre).withContext(etude.lien).toMatch(/\d/);
+          expect(mesure).withContext(etude.lien).toContain(chiffre);
+          expect(repli?.open).withContext(etude.lien).toBe(false);
+          expect(texteDe(repli)).withContext(etude.lien).toContain(sansBlancsDoubles(limite));
+          expect(repli?.querySelector('a')?.getAttribute('href')).toBe(etude.lien);
+        });
+      });
+    });
+  }
+
+  it('« Tu es sûr ? » → 46 % puis 63 bonnes réponses, la mesure et la limite cachées tant que le repli est fermé', () => {
+    const rendues = preuvesPosees(parisMontes(parisDe(GRAND_PUBLIC)), GRAND_PUBLIC, 'tu-es-sur');
+    const repli = rendues[0]?.repli;
+    const replies = ['.pari__mesure', '.pari__limite', 'a'].map((selecteur) =>
+      repli?.querySelector<HTMLElement>(selecteur),
+    );
+
+    expect(rendues.map(({ chiffre }) => chiffre)).toEqual(['46\u00a0%', '63 bonnes réponses']);
+    expect(replies.map((element) => element?.checkVisibility())).toEqual([false, false, false]);
+    repli?.setAttribute('open', '');
+    expect(replies.map((element) => element?.checkVisibility())).toEqual([true, true, true]);
+  });
+
+  for (const slug of [GRAND_PUBLIC, DECIDEURS] as const) {
+    it(`${slug} → un effet nul montre son résultat d’ensemble, jamais l’exception`, () => {
+      const paris = parisMontes(parisDe(slug));
+
+      expect(preuvesPosees(paris, slug, 'expert').map(({ chiffre }) => chiffre)).toEqual([
+        '5 modèles sur 6',
+      ]);
+      expect(preuvesPosees(paris, slug, 'pourboire').map(({ chiffre }) => chiffre)).toEqual([
+        '−6,1 à +5,3 points',
+      ]);
+    });
+  }
 });

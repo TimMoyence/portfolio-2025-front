@@ -131,7 +131,7 @@ interface MontageActif extends MontageIdentifie {
         data-testid="slide-activity-unknown"
         i18n="cours.ecranInconnu|@@coursEcranInconnu"
       >
-        Cet écran ne peut pas être affiché : son contenu n’est pas reconnu.
+        Cet écran ne peut pas être affiché&nbsp;: son contenu n’est pas reconnu.
       </p>
     }
     @if (error()) {
@@ -350,9 +350,13 @@ export class SlideActivityComponent {
   }
 
   protected showError(): void {
-    this.error.set(true);
-    this.unknown.set(false);
+    this.viderLHote(false, true);
+  }
+
+  private viderLHote(inconnu: boolean, erreur: boolean): void {
     this.clearHost();
+    this.unknown.set(inconnu);
+    this.error.set(erreur);
   }
 
   private registerAfterRender(): Promise<boolean> {
@@ -366,9 +370,7 @@ export class SlideActivityComponent {
 
   private scheduleMount(slide: EcranContent, role: Role, apercu: boolean): void {
     if (aUnePresentation(slide) || slide.type === ECRAN_VERROUILLE) {
-      this.clearHost();
-      this.unknown.set(false);
-      this.error.set(false);
+      this.viderLHote(false, false);
       return;
     }
     void this.registered.then((registered) => {
@@ -386,9 +388,7 @@ export class SlideActivityComponent {
   private mount(slide: EcranContent, role: Role, apercu: boolean): void {
     const plan = planDeMontage(slide);
     if (plan === null) {
-      this.clearHost();
-      this.unknown.set(true);
-      this.error.set(false);
+      this.viderLHote(true, false);
       return;
     }
     const cle = `${slide.id}|${role}|${String(apercu)}|${String(this.papier())}|${plan.map((montage) => montage.brique).join(',')}`;

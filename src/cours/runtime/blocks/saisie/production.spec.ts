@@ -88,7 +88,7 @@ describe('QA-06 · « je ne sais pas » à chaque production des cours servis', 
       });
 
       expect(envois.map((envoi) => envoi['neSaitPas'])).toEqual([true]);
-      expect(libelleOmbre(hote, 'verdict')).toBe('Vous avez répondu « Je ne sais pas ».');
+      expect(libelleOmbre(hote, 'verdict')).toBe('Vous avez répondu «\u00a0Je ne sais pas\u00a0».');
       expect(noeudOmbre(hote, 'decompte')).toBeNull();
       expect(noeudOmbre(hote, 'score')).toBeNull();
       expect(reperes(hote, '[data-etat="a-revoir"], [data-etat="confirme"]')).toEqual([]);
@@ -113,11 +113,11 @@ describe('QP-05 · une production des cours servis n est « Juste » que toute j
       });
 
       hote.verdict = buildVerdictDeProduction({ questionId: plan.id, correcte: false, score: 0.8 });
-      expect(verdictAffiche(hote)).toEqual(['a-revoir', 'À revoir', 'Score : 80 %']);
+      expect(verdictAffiche(hote)).toEqual(['a-revoir', 'À revoir', 'Score\u00a0: 80\u00a0%']);
       expect(noeudOmbre(hote, 'score')?.textContent).toContain('80 %');
 
       hote.verdict = buildVerdictDeProduction({ questionId: plan.id, correcte: true, score: 1 });
-      expect(verdictAffiche(hote)).toEqual(['confirme', 'Juste', 'Score : 100 %']);
+      expect(verdictAffiche(hote)).toEqual(['confirme', 'Juste', 'Score\u00a0: 100\u00a0%']);
       expect(noeudOmbre(hote, 'score')?.textContent).toContain('100 %');
       hote.remove();
     });

@@ -48,7 +48,7 @@ import { bornerEntre } from '../../../../cours/runtime/core/texte/valeurs';
           </a>
         </div>
         <div class="nf-hint" i18n="@@notFoundHint">
-          Astuce : le « 0 » aime suivre votre curseur. Survolez-le.
+          Astuce&nbsp;: le «&nbsp;0&nbsp;» aime suivre votre curseur. Survolez-le.
         </div>
       </div>
     </section>

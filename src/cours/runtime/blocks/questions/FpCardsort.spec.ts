@@ -185,7 +185,7 @@ describe('FpCardsort', () => {
   it('annonce chaque deplacement dans une region aria-live', () => {
     expect(noeudOmbre(hote, 'annonce')?.getAttribute('aria-live')).toBe('polite');
     activerAuClavier(carte(hote, MATIERES));
-    expect(texteOmbre(hote, 'annonce')).toBe('Carte choisie : Achat de matieres premieres');
+    expect(texteOmbre(hote, 'annonce')).toBe('Carte choisie\u00a0: Achat de matieres premieres');
     viserAuClavier(hote, VARIABLE);
     activerAuClavier(noeudOmbre(hote, 'deplacer'));
     expect(texteOmbre(hote, 'annonce')).toBe(
@@ -233,7 +233,7 @@ describe('FpCardsort', () => {
     carte(hote, LOYER).dispatchEvent(new DragEvent('dragend', { bubbles: true }));
     expect(zoneDe(hote, LOYER)).toBe(FIXE);
     expect(texteOmbre(hote, 'annonce')).toBe(
-      'Dépôt hors d’une catégorie : la carte est revenue à sa place',
+      'Dépôt hors d’une catégorie\u00a0: la carte est revenue à sa place',
     );
   });
 
@@ -317,7 +317,7 @@ describe('FpCardsort', () => {
     expect(carte(hote, MATIERES).getAttribute('data-correction')).toBe('fausse');
     expect(carte(hote, 'assurance').hasAttribute('data-correction')).toBeFalse();
     expect(texteOmbre(hote, 'confusion')).toBe('Charge liée au volume');
-    expect(texteOmbre(hote, 'decompte')).toBe('Cartes bien placées : 1/6');
+    expect(texteOmbre(hote, 'decompte')).toBe('Cartes bien placées\u00a0: 1/6');
     expect(zoneDe(hote, MATIERES)).toBe(FIXE);
   });
 
@@ -349,11 +349,13 @@ describe('FpCardsort', () => {
 
   it('decompte le temps de jeu quand le plan en fixe un, sans bloquer l envoi a echeance', () => {
     hote.plan = buildCardsortPlan({ id: 'K-CHARGES-CHRONO', dureeJeuMs: 90_000 });
-    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant : 1:30');
+    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant\u00a0: 1:30');
     jasmine.clock().tick(31_000);
-    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant : 0:59');
+    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant\u00a0: 0:59');
     jasmine.clock().tick(60_000);
-    expect(texteOmbre(hote, 'chrono')).toBe('Le temps est écoulé : vous pouvez encore envoyer');
+    expect(texteOmbre(hote, 'chrono')).toBe(
+      'Le temps est écoulé\u00a0: vous pouvez encore envoyer',
+    );
     expect(noeudOmbre(hote, 'valider')?.hasAttribute('disabled')).toBeFalse();
   });
 
@@ -545,9 +547,9 @@ describe('FpCardsort', () => {
   it('decompte aussi le temps de jeu en projection', () => {
     hote.setAttribute('data-cours-role', 'presentateur');
     hote.plan = buildCardsortPlan({ id: 'K-CHARGES-CHRONO-SCENE', dureeJeuMs: 90_000 });
-    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant : 1:30');
+    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant\u00a0: 1:30');
     jasmine.clock().tick(31_000);
-    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant : 0:59');
+    expect(texteOmbre(hote, 'chrono')).toBe('Temps restant\u00a0: 0:59');
   });
 
   it('couvre par une regle de la feuille chaque classe fp emise', () => {

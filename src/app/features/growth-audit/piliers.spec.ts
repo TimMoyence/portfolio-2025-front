@@ -14,7 +14,7 @@ import { GrowthAuditComponent } from './growth-audit.component';
 const LA_TABLE = [
   [
     'Clarté et appels',
-    'Ce que vous faites, dit en une phrase ; le bouton qui fait appeler ; un contact sans effort ; l’affichage sur téléphone.',
+    'Ce que vous faites, dit en une phrase\u00a0; le bouton qui fait appeler\u00a0; un contact sans effort\u00a0; l’affichage sur téléphone.',
   ],
   ['Vitesse', 'Le temps d’affichage de vos pages, le poids des images, la fluidité sur téléphone.'],
   [
@@ -32,7 +32,7 @@ const LA_TABLE = [
   ],
   [
     'Matière à citer',
-    'Sources, preuves, questions fréquentes : ce que Google et les IA peuvent reprendre de vos pages.',
+    'Sources, preuves, questions fréquentes\u00a0: ce que Google et les IA peuvent reprendre de vos pages.',
   ],
 ];
 
@@ -80,7 +80,7 @@ const rapportServi = (): HTMLElement =>
     quickWins: [
       { title: 'Alléger les photos', businessImpact: 'Pages plus rapides', effort: 'low' },
     ],
-    cta: { title: 'On en parle ?', description: 'Un appel suffit.', actionLabel: 'Réserver' },
+    cta: { title: 'On en parle\u00a0?', description: 'Un appel suffit.', actionLabel: 'Réserver' },
   });
 
 const afficherLeResume = (
@@ -202,9 +202,9 @@ describe('DIAG-02 · la page Diagnostic gratuit parle sans mot technique', () =>
     ]);
   });
 
-  it('DIAG-02 · la FAQ « Que contient le diagnostic ? » nomme les sept points par leurs noms', () => {
+  it('DIAG-02 · la FAQ « Que contient le diagnostic\u00a0? » nomme les sept points par leurs noms', () => {
     expect(page.racine.textContent).toContain(
-      'Le diagnostic passe en revue sept points : clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.',
+      'Le diagnostic passe en revue sept points\u00a0: clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.',
     );
   });
 

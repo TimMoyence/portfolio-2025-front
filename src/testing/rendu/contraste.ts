@@ -41,12 +41,28 @@ export function rapportDeContraste(avant: string, arriere: string): number {
   return (claire + 0.05) / (sombre + 0.05);
 }
 
-export function fondEffectif(element: Element): string {
-  for (let courant: Element | null = element; courant !== null; courant = courant.parentElement) {
-    const fond = getComputedStyle(courant).backgroundColor;
-    if (canauxDe(fond)[3] > 0) {
-      return fond;
-    }
+export const couleursDe = (texte: string): readonly string[] =>
+  texte.match(/rgba?\([^)]+\)/g) ?? [];
+
+export const alphaDe = (couleur: string): number => canauxDe(couleur)[3];
+
+export function poserSur(dessus: string, dessous: string): string {
+  const [rouge, vert, bleu] = superposer(canauxDe(dessus), canauxDe(dessous));
+  return `rgb(${rouge}, ${vert}, ${bleu})`;
+}
+
+export function contrasteDuContour(champ: Element): number {
+  const contour = getComputedStyle(champ).borderTopColor;
+  return Math.min(
+    rapportDeContraste(contour, fondEffectif(champ)),
+    rapportDeContraste(contour, fondEffectif(champ.parentElement)),
+  );
+}
+
+export function fondEffectif(element: Element | null): string {
+  if (element === null) {
+    return 'rgb(255, 255, 255)';
   }
-  return 'rgb(255, 255, 255)';
+  const fond = getComputedStyle(element).backgroundColor;
+  return alphaDe(fond) === OPAQUE ? fond : poserSur(fond, fondEffectif(element.parentElement));
 }

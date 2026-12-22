@@ -135,7 +135,7 @@
           <div class="auth-row">
             <span></span>
             <a class="auth-link" routerLink="/forgot-password" i18n="@@authLoginForgotPassword"
-              >Mot de passe oublié ?</a
+              >Mot de passe oublié&nbsp;?</a
             >
           </div>
         } @else {
@@ -199,21 +199,21 @@
         </button>
 
         @if (panneau.erreur) {
-          <p class="auth-msg err" role="alert">{{ panneau.erreur }}</p>
+          <p class="auth-msg err" role="alert" appDansLaVue>{{ panneau.erreur }}</p>
         }
         @if (panneau.succes) {
-          <p class="auth-msg ok" role="status">{{ panneau.succes }}</p>
+          <p class="auth-msg ok" role="status" appDansLaVue>{{ panneau.succes }}</p>
         }
       </form>
 
       <p class="auth-alt">
         @if (onglet === 'log-in') {
-          <span i18n="@@authAltNoAccount">Pas encore de compte ?</span>
+          <span i18n="@@authAltNoAccount">Pas encore de compte&nbsp;?</span>
           <button type="button" (click)="selectTab('sign-up')" i18n="@@authAltCreate">
             Créer un compte
           </button>
         } @else {
-          <span i18n="@@authAltHasAccount">Déjà inscrit ?</span>
+          <span i18n="@@authAltHasAccount">Déjà inscrit&nbsp;?</span>
           <button type="button" (click)="selectTab('log-in')" i18n="@@authAltLogin">
             Se connecter
           </button>

@@ -128,7 +128,7 @@ decrireLeMontageDeLInstantane('B2-07', INSTANTANE_B2_07, {
 
       it('B207-M5 · garde lisible l étiquette du sommet à côté de la contrainte, sur la toile comme au téléphone', async () => {
         expect(textes(lecon().nativeElement as HTMLElement, '.slide-scatter__point-label')).toEqual(
-          ['sommet : f(10) = 205'],
+          ['sommet\u00a0: f(10) = 205'],
         );
         expect(await masqueesAuxLargeurs(lecon)).toEqual(SANS_ETIQUETTE_MASQUEE);
       });

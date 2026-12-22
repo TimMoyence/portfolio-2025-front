@@ -6,11 +6,11 @@ import { messageDeLaLimiteAtteinte } from '../../core/http/limite-de-debit';
 
 export type MessagesDeRefus = Readonly<Partial<Record<number, string>>>;
 
-export const INFORMATIONS_REFUSEES = $localize`:@@formulaireRefusInformations:Certaines informations ont été refusées : vérifiez les champs et réessayez.`;
+export const INFORMATIONS_REFUSEES = $localize`:@@formulaireRefusInformations:Certaines informations ont été refusées\u00a0: vérifiez les champs et réessayez.`;
 
-export const MOT_DE_PASSE_NEUF_REFUSE = $localize`:@@formulaireRefusMotDePasseNeuf:Le nouveau mot de passe n’a pas été accepté : il doit respecter la règle indiquée.`;
+export const MOT_DE_PASSE_NEUF_REFUSE = $localize`:@@formulaireRefusMotDePasseNeuf:Le nouveau mot de passe n’a pas été accepté\u00a0: il doit respecter la règle indiquée.`;
 
-export const ADRESSE_NON_VERIFIEE = $localize`:@@formulaireRefusAdresseNonVerifiee:Votre adresse e-mail n’est pas encore vérifiée : ouvrez le lien reçu par e-mail pour activer votre compte.`;
+export const ADRESSE_NON_VERIFIEE = $localize`:@@formulaireRefusAdresseNonVerifiee:Votre adresse e-mail n’est pas encore vérifiée\u00a0: ouvrez le lien reçu par e-mail pour activer votre compte.`;
 
 const REFUS_COMMUNS: MessagesDeRefus = {
   403: ADRESSE_NON_VERIFIEE,

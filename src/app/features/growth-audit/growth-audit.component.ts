@@ -51,6 +51,7 @@ import {
   formatTaskLabel,
   sectionBadgeClass as sectionBadgeClassFn,
 } from './growth-audit-format.utils';
+import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { PILIERS } from './piliers';
 
 function formulaireVierge(): AuditRequestPayload {
@@ -66,6 +67,7 @@ function formulaireVierge(): AuditRequestPayload {
   selector: 'app-growth-audit',
   standalone: true,
   imports: [
+    DansLaVueDirective,
     CommonModule,
     FormsModule,
     AsiliHeroComponent,
@@ -116,11 +118,11 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
 
   protected readonly heroTitre: readonly MorceauDeTitre[] = [
     {
-      texte: $localize`:audit.hero.title@@auditHeroTitle:Diagnostic gratuit : ce qui freine votre site, et quoi corriger d’abord`,
+      texte: $localize`:audit.hero.title@@auditHeroTitle:Diagnostic gratuit\u00a0: ce qui freine votre site, et quoi corriger d’abord`,
     },
   ];
 
-  protected readonly heroLead = $localize`:audit.hero.description@@auditHeroDescription:Vous laissez l’adresse de votre site. Une première analyse automatique passe vos pages en revue : visibilité sur Google et dans les IA, vitesse, clarté, appels à l’action. Sous 24 h, je relis tout moi-même et je vous envoie une note claire, un rapport détaillé et les corrections à faire en premier.`;
+  protected readonly heroLead = $localize`:audit.hero.description@@auditHeroDescription:Vous laissez l’adresse de votre site. Une première analyse automatique passe vos pages en revue\u00a0: visibilité sur Google et dans les IA, vitesse, clarté, appels à l’action. Sous 24 h, je relis tout moi-même et je vous envoie une note claire, un rapport détaillé et les corrections à faire en premier.`;
 
   readonly steps = [
     {
@@ -144,23 +146,23 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   readonly faqKicker = $localize`:@@auditFaqKicker:Questions fréquentes`;
   readonly faqItems: readonly QuestionDeFaq[] = [
     {
-      question: $localize`:audit.faq.q1@@auditFaqQ1:Comment se déroule le diagnostic gratuit en 24 heures ?`,
+      question: $localize`:audit.faq.q1@@auditFaqQ1:Comment se déroule le diagnostic gratuit en 24 heures\u00a0?`,
       reponse: $localize`:audit.faq.a1@@auditFaqA1:Vous laissez l’adresse de votre site et votre contact. Une première analyse automatique passe vos pages en revue en quelques minutes. Puis, sous 24 h, je relis tout moi-même et vous envoie une note claire, un rapport détaillé et les corrections classées par priorité.`,
     },
     {
-      question: $localize`:audit.faq.q2@@auditFaqQ2:Que contient le diagnostic ?`,
-      reponse: $localize`:audit.faq.a2@@auditFaqA2:Le diagnostic passe en revue sept points : clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.`,
+      question: $localize`:audit.faq.q2@@auditFaqQ2:Que contient le diagnostic\u00a0?`,
+      reponse: $localize`:audit.faq.a2@@auditFaqA2:Le diagnostic passe en revue sept points\u00a0: clarté et appels, vitesse, être trouvé sur Google, confiance, solidité du site, visibilité dans les IA et matière à citer. Vous recevez une note point par point, les corrections rapides d’abord, puis les priorités.`,
     },
     {
-      question: $localize`:audit.faq.q3@@auditFaqQ3:Le diagnostic est-il vraiment gratuit ?`,
-      reponse: $localize`:audit.faq.a3@@auditFaqA3:Oui, totalement. Aucun engagement, aucune carte bancaire. Je limite à 5 diagnostics par semaine pour relire chacun moi-même sous 24 h. Le but : vous être utile tout de suite, et ouvrir un échange si vous le souhaitez.`,
+      question: $localize`:audit.faq.q3@@auditFaqQ3:Le diagnostic est-il vraiment gratuit\u00a0?`,
+      reponse: $localize`:audit.faq.a3@@auditFaqA3:Oui, totalement. Aucun engagement, aucune carte bancaire. Je limite à 5 diagnostics par semaine pour relire chacun moi-même sous 24 h. Le but\u00a0: vous être utile tout de suite, et ouvrir un échange si vous le souhaitez.`,
     },
     {
-      question: $localize`:audit.faq.q4@@auditFaqQ4:Qui réalise le diagnostic : une IA ou un humain ?`,
+      question: $localize`:audit.faq.q4@@auditFaqQ4:Qui réalise le diagnostic\u00a0: une IA ou un humain\u00a0?`,
       reponse: $localize`:audit.faq.a4@@auditFaqA4:Les deux. Une première analyse automatique tourne tout de suite. Ensuite, je relis le diagnostic moi-même pour classer les priorités et formuler des recommandations adaptées à votre situation.`,
     },
     {
-      question: $localize`:audit.faq.q5@@auditFaqQ5:Pour quels sites le diagnostic est-il utile ?`,
+      question: $localize`:audit.faq.q5@@auditFaqQ5:Pour quels sites le diagnostic est-il utile\u00a0?`,
       reponse: $localize`:audit.faq.a5@@auditFaqA5:Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, indépendants et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.`,
     },
   ];
@@ -179,11 +181,11 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     emailPlaceholder: $localize`:audit.form.emailPlaceholder@@auditFormEmailPlaceholder:ex. hello@votresite.fr`,
     phonePlaceholder: $localize`:audit.form.phonePlaceholder@@auditFormPhonePlaceholder:ex. ${COORDONNEES_DU_SITE.telephone}:telephone:`,
     submit: $localize`:audit.form.submit@@auditFormSubmit:Demander mon diagnostic (analyse immédiate, relue par moi sous 24 h)`,
-    success: $localize`:audit.form.success@@auditFormSuccess:Merci ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
+    success: $localize`:audit.form.success@@auditFormSuccess:Merci\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
     confirmationEnvoyee: (heures: number) =>
-      $localize`:@@auditFormConfirmationEnvoyee:Vérifiez votre boîte e-mail : le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable ${heures}:heures: heures.`,
-    confirmee: $localize`:@@auditFormConfirmee:Adresse confirmée ! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
-    lienDeConfirmationRefuse: $localize`:@@auditFormLienDeConfirmationRefuse:Ce lien de confirmation est invalide ou a expiré : refaites la demande de diagnostic.`,
+      $localize`:@@auditFormConfirmationEnvoyee:Vérifiez votre boîte e-mail\u00a0: le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable ${heures}:heures: heures.`,
+    confirmee: $localize`:@@auditFormConfirmee:Adresse confirmée\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
+    lienDeConfirmationRefuse: $localize`:@@auditFormLienDeConfirmationRefuse:Ce lien de confirmation est invalide ou a expiré\u00a0: refaites la demande de diagnostic.`,
     error: $localize`:audit.form.error@@auditFormError:Impossible d'envoyer la demande. Réessayez dans un instant.`,
     rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J'accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
     rgpdError: $localize`:audit.form.rgpdError@@auditFormRgpdError:Votre consentement est obligatoire pour lancer le diagnostic.`,
@@ -267,7 +269,7 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     handleFormSubmit(this.auditService.submit(payload), this.cdr, {
       fallbackError: this.formLabels.error,
       refus: {
-        400: $localize`:@@auditFormErreurRefus:La demande n’a pas été acceptée : vérifiez l’adresse du site et votre moyen de contact.`,
+        400: $localize`:@@auditFormErreurRefus:La demande n’a pas été acceptée\u00a0: vérifiez l’adresse du site et votre moyen de contact.`,
       },
       onSuccess: (response) => {
         if (response.heuresDeValiditeDeLaConfirmation !== null) {

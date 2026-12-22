@@ -1,19 +1,26 @@
+import { Location } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
-  type ElementRef,
+  ElementRef,
+  inject,
+  Injector,
   input,
+  linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import { readInputValue } from '../../../shared/utils/dom-event.utils';
 import { reprendreLaSaisieDejaPresente } from '../../../shared/utils/saisie/reprise-de-la-saisie';
 import {
   type FamilleDeFormation,
   LIENS_DE_LA_FAMILLE,
-} from '../../../core/config/familles-de-formation';
+} from '../../../core/config/formations/familles-de-formation';
 import { FORMATIONS, PARCOURS, type FormationCard, type Parcours } from './formations-list.data';
 
 const formeCherchable = (texte: string): string =>
@@ -25,10 +32,19 @@ const formeCherchable = (texte: string): string =>
     .trim()
     .toLowerCase();
 
-const texteVisible = ({ badge, title, description, meta, price }: FormationCard): string =>
-  formeCherchable([badge, title, description, ...meta.map(({ value }) => value), price].join(' '));
+const texteCherchable = ({
+  badge,
+  title,
+  description,
+  meta,
+  price,
+  assistants = [],
+}: FormationCard): string =>
+  formeCherchable(
+    [badge, title, description, ...meta.map(({ value }) => value), price, ...assistants].join(' '),
+  );
 
-const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, texte: texteVisible(carte) }));
+const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, texte: texteCherchable(carte) }));
 
 const TETES: Readonly<
   Record<FamilleDeFormation | 'toutes', { readonly titre: string; readonly phrase: string }>
@@ -39,7 +55,7 @@ const TETES: Readonly<
   },
   digitale: {
     titre: $localize`:@@formations.digitale.titre:Formation digitale`,
-    phrase: $localize`:@@formations.digitale.phrase:Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.`,
+    phrase: $localize`:@@formations.digitale.phrase:Des formations gratuites pour trois publics\u00a0: grand public, décideurs et développeurs. Chacune contient un atelier corrigé.`,
   },
   cours: {
     titre: $localize`:@@formations.cours.titre:Formation cours`,
@@ -57,6 +73,16 @@ const TETES: Readonly<
 })
 export class FormationsListComponent {
   readonly famille = input<FamilleDeFormation>();
+
+  private readonly router = inject(Router);
+  private readonly arrivee = toSignal(
+    this.router.events.pipe(
+      filter((evenement): evenement is NavigationEnd => evenement instanceof NavigationEnd),
+    ),
+  );
+  private readonly location = inject(Location);
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injecteur = inject(Injector);
 
   protected readonly tete = computed(() => TETES[this.famille() ?? 'toutes']);
 
@@ -91,7 +117,14 @@ export class FormationsListComponent {
     })),
   );
 
-  protected readonly choisi = signal<Parcours | null>(null);
+  protected readonly choisi = linkedSignal<Parcours | null>(() => {
+    const arrivee = this.arrivee();
+    const demandes = arrivee
+      ? this.router.parseUrl(arrivee.urlAfterRedirects).queryParamMap.getAll('public')
+      : [];
+    const [demande] = demandes.length === 1 ? demandes : [];
+    return this.parcoursServis().find(({ id }) => id === demande)?.id ?? null;
+  });
 
   protected readonly sections = computed(() =>
     this.parcours().filter(
@@ -110,21 +143,36 @@ export class FormationsListComponent {
   }
 
   protected chercher(evenement: Event): void {
-    this.choisi.set(null);
+    this.noterLePublic(null);
     this.recherche.set(readInputValue(evenement));
   }
 
   protected readonly texteCite = computed(() => this.recherche().trim());
 
   protected choisir(parcours: Parcours | null): void {
-    this.choisi.set(parcours);
+    this.noterLePublic(parcours);
+    afterNextRender(() => this.montrerLaPremiereSection(), { injector: this.injecteur });
   }
 
   protected toutAfficher(): void {
-    this.choisi.set(null);
+    this.noterLePublic(null);
     this.recherche.set('');
     const champ = this.champ().nativeElement;
     champ.value = '';
     champ.focus();
+  }
+
+  private noterLePublic(parcours: Parcours | null): void {
+    this.choisi.set(parcours);
+    const [chemin] = this.location.path().split(/[?#]/u);
+    this.location.replaceState(chemin, parcours ? `public=${parcours}` : '');
+  }
+
+  private montrerLaPremiereSection(): void {
+    const section = this.hote.nativeElement.querySelector<HTMLElement>('.parcours');
+    const fenetre = section?.ownerDocument.defaultView;
+    if (section && fenetre && section.getBoundingClientRect().top > fenetre.innerHeight / 2) {
+      section.scrollIntoView({ block: 'start' });
+    }
   }
 }

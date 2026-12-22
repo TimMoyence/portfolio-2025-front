@@ -3,13 +3,10 @@ import {
   buildCadrans,
   buildCurseur,
   buildDuel,
-} from '../../../../../testing/factories/formations/pari.factory';
-import {
-  NIVEAUX_DU_PROMPT,
-  parisDe,
-  parisMontes,
-} from '../../../../../testing/formations/paris-montes';
-import { texteDe } from '../../../../../testing/texte/textes-dom';
+} from '../../../../../../testing/factories/formations/pari.factory';
+import { parisDe, parisMontes } from '../../../../../../testing/formations/paris-montes';
+import { texteDe } from '../../../../../../testing/texte/textes-dom';
+import { FORMATIONS_A_PARIER } from '../../contenus/titres';
 
 const SANS_CHOIX = 'Choisissez une réponse avant de parier.';
 const CADRANS_INCOMPLETS = 'Répondez aux deux questions avant de parier.';
@@ -43,7 +40,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     const paris = parierSurLaPremiere();
     const carte = paris.carte(1);
 
-    expect(paris.resultat(1)).toContain('Votre pari : La première');
+    expect(paris.resultat(1)).toContain('Votre pari\u00a0: La première');
     expect(paris.resultat(1)).toContain('Pari démenti');
     expect(paris.resultat(1)).toContain('Ça ne change rien');
     expect(paris.resultat(1)).toContain(buildDuel().preuves[0].mesure);
@@ -59,7 +56,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
   it('un pari démenti dit ce qui a été mesuré', () => {
     const paris = parierSurLaPremiere();
 
-    expect(paris.resultat(1)).toContain('La mesure : Aucune différence');
+    expect(paris.resultat(1)).toContain('La mesure\u00a0: Aucune différence');
   });
 
   it('le focus va au titre du résultat', async () => {
@@ -75,9 +72,9 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     paris.parier(2);
 
     expect(paris.resultat(2)).toContain('Pari confirmé');
-    expect(paris.resultat(2)).toContain('Votre pari : 35 %');
-    expect(paris.resultat(2)).toContain('La mesure : 39 %');
-    expect(paris.resultat(2)).toContain('accepté de 35 à 45 %');
+    expect(paris.resultat(2)).toContain('Votre pari\u00a0: 35\u00a0%');
+    expect(paris.resultat(2)).toContain('La mesure\u00a0: 39\u00a0%');
+    expect(paris.resultat(2)).toContain('accepté de 35 à 45\u00a0%');
   });
 
   it('curseur jamais déplacé → refusé, sans valeur affichée', () => {
@@ -96,11 +93,11 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     paris.repondre(2, [20]);
     paris.repondre(2, [0]);
 
-    expect(texteDe(paris.carte(2).querySelector('output'))).toBe('0 %');
+    expect(texteDe(paris.carte(2).querySelector('output'))).toBe('0\u00a0%');
 
     paris.parier(2);
 
-    expect(paris.resultat(2)).toContain('Votre pari : 0 %');
+    expect(paris.resultat(2)).toContain('Votre pari\u00a0: 0\u00a0%');
     expect(paris.resultat(2)).toContain('Pari démenti');
   });
 
@@ -136,7 +133,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     option.checked = true;
     paris.parier(1);
 
-    expect(paris.resultat(1)).toContain('Votre pari : La seconde');
+    expect(paris.resultat(1)).toContain('Votre pari\u00a0: La seconde');
   });
 
   it('curseur déplacé avant que la page réponde → il compte', () => {
@@ -145,7 +142,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     curseur.value = '40';
     paris.parier(2);
 
-    expect(paris.resultat(2)).toContain('Votre pari : 40 %');
+    expect(paris.resultat(2)).toContain('Votre pari\u00a0: 40\u00a0%');
   });
 
   it('page neuve → rien de coché, et le navigateur n’a pas à restaurer les champs', () => {
@@ -166,7 +163,7 @@ describe('PAR-1 · un pari cache son résultat, puis se verrouille', () => {
     expect(formulaires.flatMap((f) => [...f.querySelectorAll('input:checked')])).toEqual([]);
   });
 
-  for (const slug of NIVEAUX_DU_PROMPT) {
+  for (const slug of FORMATIONS_A_PARIER) {
     it(`${slug} → tous les paris posés, rien n’est envoyé ni gardé`, () => {
       const requetes = [spyOn(window, 'fetch'), spyOn(XMLHttpRequest.prototype, 'open')];
       const avant = contenuDuStockage();

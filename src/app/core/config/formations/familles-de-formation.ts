@@ -1,5 +1,5 @@
-import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../seo/site-servi';
-import { cheminDuCoursEnSeance, COURS_EN_SEANCE } from './cours-en-seance';
+import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../seo/site-servi';
+import { cheminDuCoursEnSeance, COURS_EN_SEANCE } from '../cours-en-seance';
 import { cheminDeLaFormation, FORMATIONS_EN_LIGNE } from './formations-en-ligne';
 
 export type FamilleDeFormation = 'digitale' | 'cours';

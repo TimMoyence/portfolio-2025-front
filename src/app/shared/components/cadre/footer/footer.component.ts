@@ -27,7 +27,7 @@ export class FooterComponent {
 
   protected readonly carte = COORDONNEES_DU_SITE.carte;
 
-  readonly brandBaseline = $localize`:footer.brand.baseline|Footer brand baseline@@footerBrandBaseline:« Asili » — la racine, l'essentiel : des sites et des apps qui disent votre métier, et qu'on trouve.`;
+  readonly brandBaseline = $localize`:footer.brand.baseline|Footer brand baseline@@footerBrandBaseline:«\u00a0Asili\u00a0» — la racine, l'essentiel\u00a0: des sites et des apps qui disent votre métier, et qu'on trouve.`;
 
   readonly copyright = $localize`:footer.copyright.asili|Footer copyright line@@footerCopyrightAsili:© 2026 ${NOM_DU_SITE}:marque: — Sites web & apps mobiles · Bordeaux`;
 

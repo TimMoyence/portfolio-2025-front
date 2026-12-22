@@ -4,7 +4,7 @@ import {
   parisDe,
   parisMontes,
 } from '../../../../../../testing/formations/paris-montes';
-import type { SlugDeFormation } from '../../../../../core/config/formations-en-ligne';
+import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus';
 
 const resultatPose = (slug: SlugDeFormation, pratique: string): string => {
@@ -19,8 +19,8 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
   it('plusieurs approches : autant de réussites, plus du double de jetons → « Ça nuit »', () => {
     const resultat = resultatPose('prompt-developpeurs', 'approches');
 
-    expect(resultat).toContain('À peu près autant');
-    expect(resultat).toContain('Plus du double');
+    expect(resultat).toContain('à peu près aussi nombreuses');
+    expect(resultat).toContain('plus de deux fois plus nombreux');
     expect(resultat).toContain('Ça nuit');
     expect(resultat).not.toContain('Ça ne change rien');
   });
@@ -28,7 +28,7 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
   it('AGENTS.md écrit par l’agent : aucune différence sur les tâches → « Ça ne change rien »', () => {
     const resultat = resultatPose('prompt-developpeurs', 'contexte');
 
-    expect(resultat).toContain('La mesure : Aucune différence fiable');
+    expect(resultat).toContain('La mesure\u00a0: Aucune différence fiable');
     expect(resultat).toContain('Ça ne change rien');
   });
 

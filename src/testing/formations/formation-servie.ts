@@ -1,3 +1,5 @@
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -6,7 +8,8 @@ import { ATELIER_PORT } from '../../app/core/ports/atelier.port';
 import { setupTestBed } from '../setup-test-bed';
 import { createAtelierPortStub } from '../factories/formations/atelier.factory';
 
-export async function formationsServies(): Promise<(slug: string) => Promise<HTMLElement>> {
+export function harnaisDuSite(): Promise<RouterTestingHarness> {
+  registerLocaleData(localeFr);
   setupTestBed({
     providers: [
       provideRouter(routes, withComponentInputBinding()),
@@ -14,7 +17,11 @@ export async function formationsServies(): Promise<(slug: string) => Promise<HTM
       { provide: ATELIER_PORT, useFactory: createAtelierPortStub },
     ],
   });
-  const harnais = await RouterTestingHarness.create();
+  return RouterTestingHarness.create();
+}
+
+export async function formationsServies(): Promise<(slug: string) => Promise<HTMLElement>> {
+  const harnais = await harnaisDuSite();
   return async (slug) => {
     await harnais.navigateByUrl(`/formations/${slug}`);
     harnais.detectChanges();

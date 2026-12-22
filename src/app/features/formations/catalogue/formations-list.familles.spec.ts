@@ -67,8 +67,8 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
     it('REC-04 · la recherche ne fouille que les cours', () => {
       saisir(page(), 'référencement');
 
-      expect((racineDe(page()).textContent ?? '').replace(/\s+/g, ' ')).toContain(
-        'Aucune formation ne correspond à « référencement »',
+      expect((racineDe(page()).textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ')).toContain(
+        'Aucune formation ne correspond à «\u00a0référencement\u00a0»',
       );
     });
   });

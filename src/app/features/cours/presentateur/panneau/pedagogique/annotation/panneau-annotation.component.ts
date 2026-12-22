@@ -63,8 +63,8 @@ function noteDe(source: SourceDuBrouillon): string {
           }
           @case ('echec') {
             <span i18n="@@panneauAnnotationEchec"
-              >La note n’a pas pu être enregistrée : elle reste affichée ici, reprenez la saisie
-              pour réessayer.</span
+              >La note n’a pas pu être enregistrée&nbsp;: elle reste affichée ici, reprenez la
+              saisie pour réessayer.</span
             >
           }
         }

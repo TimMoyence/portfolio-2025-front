@@ -75,10 +75,10 @@ export class ResetPasswordComponent extends FormulaireDeMotDePasse implements On
     this.envoyer(
       this.authService.resetPassword({ token: this.token, newPassword }),
       {
-        succes: $localize`:@@authResetSucces:Mot de passe réinitialisé : vous pouvez maintenant vous connecter.`,
+        succes: $localize`:@@authResetSucces:Mot de passe réinitialisé\u00a0: vous pouvez maintenant vous connecter.`,
         refus: {
           400: MOT_DE_PASSE_NEUF_REFUSE,
-          404: $localize`:@@authResetErreurLienExpire:Ce lien de réinitialisation est invalide ou a expiré : demandez-en un nouveau.`,
+          404: $localize`:@@authResetErreurLienExpire:Ce lien de réinitialisation est invalide ou a expiré\u00a0: demandez-en un nouveau.`,
         },
         repli: $localize`:auth.reset.error.generic@@authResetErrorGeneric:Impossible de réinitialiser le mot de passe.`,
       },

@@ -46,9 +46,9 @@ describe('GAB-3 · la réponse du lecteur et son avis', () => {
     const { port, atelier } = await atelierCorrige();
 
     expect(textes(atelier.racine, '.avis__critere')).toEqual([
-      'Réussi Vous dites quelle preuve un message doit porter pour entrer Vous écrivez : « un lien vers l’article »',
+      'Réussi Vous dites quelle preuve un message doit porter pour entrer Vous écrivez\u00a0: «\u00a0un lien vers l’article\u00a0»',
       'À revoir Vous dites ce qui est écarté d’office Nommez un type de message à écarter.',
-      'À vérifier vous-même Vous dites quoi faire en cas de doute Le correcteur n’a pas trouvé de preuve nette : relisez ce point avec le corrigé.',
+      'À vérifier vous-même Vous dites quoi faire en cas de doute Le correcteur n’a pas trouvé de preuve nette\u00a0: relisez ce point avec le corrigé.',
     ]);
     expect(port.corriger).toHaveBeenCalledOnceWith(
       'automatiser-avec-ia',

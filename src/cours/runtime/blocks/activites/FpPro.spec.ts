@@ -93,7 +93,7 @@ describe('FpPro', () => {
   });
 
   it('annonce la portee du geste quand la consequence est renseignee', () => {
-    expect(lu(hote, 'consequence')).toBe(`Sur le terrain : ${CAS.consequence}`);
+    expect(lu(hote, 'consequence')).toBe(`Sur le terrain\u00a0: ${CAS.consequence}`);
   });
 
   it('n affiche aucune consequence quand elle n est pas renseignee', () => {
@@ -114,7 +114,7 @@ describe('FpPro', () => {
     expect(lu(hote, 'metier')).toBe(CHARGE_XSS);
     expect(lu(hote, 'situation')).toBe(CHARGE_XSS);
     expect(lu(hote, 'geste')).toBe(CHARGE_XSS);
-    expect(lu(hote, 'consequence')).toBe(`Sur le terrain : ${CHARGE_XSS}`);
+    expect(lu(hote, 'consequence')).toBe(`Sur le terrain\u00a0: ${CHARGE_XSS}`);
     expect(hote.shadowRoot?.innerHTML ?? '').toContain('&lt;img');
   });
 
@@ -438,9 +438,9 @@ describe('FpPro', () => {
       });
 
       const REFUS: readonly (readonly [string, string])[] = [
-        ['seance_terminee', 'La séance est terminée : le formateur lit la réponse envoyée.'],
-        ['phase_fermee', 'Correction révélée : le formateur lit la réponse envoyée.'],
-        ['echec', 'Modification refusée : le formateur lit la réponse envoyée.'],
+        ['seance_terminee', 'La séance est terminée\u00a0: le formateur lit la réponse envoyée.'],
+        ['phase_fermee', 'Correction révélée\u00a0: le formateur lit la réponse envoyée.'],
+        ['echec', 'Modification refusée\u00a0: le formateur lit la réponse envoyée.'],
       ];
 
       for (const [etat, message] of REFUS) {

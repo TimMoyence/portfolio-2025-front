@@ -171,17 +171,17 @@ describe('L4-F18 · cible révélée d’une question', () => {
 
 describe('L4-F14 · bonne réponse révélée', () => {
   it('écrit la phrase commune dans un encadré confirmé, ou rien avant la révélation', () => {
-    expect(bonneReponseRevelee('Bonne réponse :', '1 400 €')).toBe(
-      '<p class="fp-encadre" data-etat="confirme" data-testid="bonne-reponse">Bonne réponse : 1 400 €</p>',
+    expect(bonneReponseRevelee('Bonne réponse\u00a0:', '1 400 €')).toBe(
+      '<p class="fp-encadre" data-etat="confirme" data-testid="bonne-reponse">Bonne réponse\u00a0: 1 400 €</p>',
     );
-    expect(bonneReponseRevelee('Bonne réponse :', null)).toBe('');
+    expect(bonneReponseRevelee('Bonne réponse\u00a0:', null)).toBe('');
   });
 
   it('garde la phrase et l’échappement sous une autre forme', () => {
     expect(
-      bonneReponseRevelee('Bonne réponse :', '<b>Non</b>', safeHtml`class="fp-spaced__bonne"`),
+      bonneReponseRevelee('Bonne réponse\u00a0:', '<b>Non</b>', safeHtml`class="fp-spaced__bonne"`),
     ).toBe(
-      '<p class="fp-spaced__bonne" data-testid="bonne-reponse">Bonne réponse : &lt;b&gt;Non&lt;/b&gt;</p>',
+      '<p class="fp-spaced__bonne" data-testid="bonne-reponse">Bonne réponse\u00a0: &lt;b&gt;Non&lt;/b&gt;</p>',
     );
   });
 });
