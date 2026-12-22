@@ -45,6 +45,8 @@ const POSTES = ['cours-etudiant', 'cours-presentateur'] as const;
 
 const IMAGES_DU_MONTAGE = 30;
 
+const ECRANS_MONTES_ENSEMBLE = 6;
+
 const COURS_MESURES = INSTANTANES_DES_COURS_SERVIS.map(([code, instantane]) => ({
   code,
   instantane,
@@ -146,6 +148,10 @@ function monterAuTelephone(ecran: EcranContent, renvoi: EcranContent | null): Pr
   return monterDans(page, cadre, ecran, 'etudiant', renvoi);
 }
 
+function garderAuMontageSuivant(racineDeTest: HTMLElement): void {
+  racineDeTest.removeAttribute('id');
+}
+
 async function monterDans(
   page: HTMLElement,
   cadre: HTMLElement,
@@ -157,6 +163,7 @@ async function monterDans(
 ): Promise<EcranCadre> {
   document.body.appendChild(page);
   const fixture = TestBed.createComponent(CoursPresentationComponent);
+  garderAuMontageSuivant(fixture.nativeElement as HTMLElement);
   cadre.appendChild(fixture.nativeElement as HTMLElement);
   fixture.componentRef.setInput('mode', mode);
   fixture.componentRef.setInput('slide', ecran);
@@ -282,16 +289,18 @@ async function fautesDesEcrans(
   monter: (ecran: EcranContent, renvoi: EcranContent | null) => Promise<EcranCadre>,
   constater: (ecran: EcranContent, monte: EcranCadre) => Promise<string | null> | string | null,
 ): Promise<string[]> {
-  const fautes: string[] = [];
-  for (const ecran of ecrans) {
+  const fauteDe = async (ecran: EcranContent): Promise<string | null> => {
     const monte = await monter(ecran, ecranDIdentifiant(pupitre, ecran.renvoi) ?? null);
     const faute = await constater(ecran, monte);
-    if (faute !== null) {
-      fautes.push(faute);
-    }
     monte.detruire();
+    return faute;
+  };
+  const fautes: (string | null)[] = [];
+  for (let rang = 0; rang < ecrans.length; rang += ECRANS_MONTES_ENSEMBLE) {
+    const ensemble = ecrans.slice(rang, rang + ECRANS_MONTES_ENSEMBLE);
+    fautes.push(...(await Promise.all(ensemble.map(fauteDe))));
   }
-  return fautes;
+  return fautes.filter((faute) => faute !== null);
 }
 
 function itSansEcranFautif(
