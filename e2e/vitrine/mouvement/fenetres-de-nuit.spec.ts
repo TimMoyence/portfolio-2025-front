@@ -1,10 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { NUIT } from '../../palette/nuit';
 import { ouvrir } from '../ouvrir';
-import { TOILE_DE_FOND, exigerUnPointSurChaque, placer, sansMouvement, surLaToile } from './toile';
-
-const COUCHE_DE_LA_BANDE = '.cta canvas.couche-de-nuit';
-const COUCHE_DE_LA_METHODE = '.ai-method canvas.couche-de-nuit';
+import {
+  COUCHE_DE_LA_BANDE,
+  COUCHE_DE_LA_METHODE,
+  TOILE_DE_FOND,
+  exigerUnPointSurChaque,
+  placer,
+  sansMouvement,
+  surLaToile,
+} from './toile';
 
 surLaToile();
 

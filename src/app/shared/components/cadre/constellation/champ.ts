@@ -7,7 +7,6 @@ export interface Point {
   vx: number;
   vy: number;
   rayon: number;
-  lumineux: boolean;
   phase: number;
   ne: boolean;
   opacite: number;
@@ -50,7 +49,6 @@ const nouveauPoint = (largeur: number, hauteur: number, hasard: () => number): P
   vx: (hasard() - 0.5) * 0.2,
   vy: (hasard() - 0.5) * 0.2,
   rayon: hasard() * 2.04 + 1.2,
-  lumineux: hasard() < 0.14,
   phase: hasard() * Math.PI * 2,
   ne: false,
   opacite: 1,
@@ -63,7 +61,6 @@ const naitre = ({ x, y }: Position): Point => ({
   vx: 0,
   vy: 0,
   rayon: RAYON_D_UN_POINT_NE,
-  lumineux: false,
   phase: 0,
   ne: true,
   opacite: 0,
@@ -122,6 +119,10 @@ export const tenirLesFormes = (champ: Champ, demandes: readonly Demande[]): void
   const gardees = champ.formes.filter((forme) => {
     const demande = retenues.find(({ cle }) => cle === forme.cle);
     if (demande?.sommets.length === forme.points.length) {
+      forme.points.forEach((point, index) => {
+        point.x += demande.sommets[index].x - forme.sommets[index].x;
+        point.y += demande.sommets[index].y - forme.sommets[index].y;
+      });
       forme.sommets = demande.sommets;
       return true;
     }
@@ -136,15 +137,17 @@ export const tenirLesFormes = (champ: Champ, demandes: readonly Demande[]): void
   champ.formes = formes;
 };
 
-const RESSORT = 0.12;
+const RESTE_PAR_IMAGE = 0.88;
+const IMAGES_PAR_SECONDE = 60;
 
 export const rapprocher = (
   point: { x: number; y: number },
   { x, y }: Position,
-  reduit: boolean,
+  secondes: number,
 ): void => {
-  point.x = reduit ? x : point.x + (x - point.x) * RESSORT;
-  point.y = reduit ? y : point.y + (y - point.y) * RESSORT;
+  const reste = RESTE_PAR_IMAGE ** (secondes * IMAGES_PAR_SECONDE);
+  point.x = x - (x - point.x) * reste;
+  point.y = y - (y - point.y) * reste;
 };
 
 interface Fondant {
@@ -227,9 +230,13 @@ export const redimensionner = (
 ): void => {
   const echelleX = largeur / champ.largeur;
   const echelleY = hauteur / champ.hauteur;
-  for (const point of [...champ.points, ...champ.partants]) {
+  const tenus = pointsTenus(champ.formes);
+  for (const point of new Set([...champ.points, ...tenus, ...champ.partants])) {
     point.x *= echelleX;
     point.y *= echelleY;
+  }
+  for (const forme of champ.formes) {
+    forme.sommets = forme.sommets.map(({ x, y }) => ({ x: x * echelleX, y: y * echelleY }));
   }
   champ.largeur = largeur;
   champ.hauteur = hauteur;

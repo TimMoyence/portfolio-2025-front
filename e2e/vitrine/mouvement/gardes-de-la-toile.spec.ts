@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { erreursDe, ouvrir } from '../ouvrir';
 import {
+  COUCHE_DE_LA_TETE,
+  TOILE_DE_FOND,
   contourDeLaPremiereCarteSurvolee,
   image,
   passerEnMouvementReduit,
@@ -38,15 +40,48 @@ test('CON-06 · un navigateur qui refuse le dessin 2D ne lève aucune erreur', a
   expect(erreurs).toEqual([]);
 });
 
+test('NUI-4 · un cadre de taille nulle : aucune erreur, et le ciel revient quand il reprend une taille', async ({
+  page,
+}) => {
+  const erreurs = erreursDe(page);
+  await ouvrir(page, '/privacy');
+  await page.evaluate(() => {
+    const cadre = document.createElement('iframe');
+    cadre.id = 'cadre';
+    cadre.src = '/terms';
+    cadre.style.cssText = 'position: fixed; inset: 0 auto auto 0; border: 0; width: 0; height: 0';
+    document.body.append(cadre);
+  });
+  const toile = page.frameLocator('#cadre').locator(TOILE_DE_FOND);
+  await expect(toile).toHaveCount(1);
+  await page.clock.runFor(500);
+  expect(erreurs).toEqual([]);
+
+  await page.locator('#cadre').evaluate((cadre) => {
+    cadre.style.width = '800px';
+    cadre.style.height = '600px';
+  });
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(100);
+      return toile.evaluate((element: HTMLCanvasElement) => {
+        const donnees = element.getContext('2d')?.getImageData(400, 300, 400, 300).data ?? [];
+        return donnees.some((valeur) => valeur > 0);
+      });
+    })
+    .toBe(true);
+  expect(erreurs).toEqual([]);
+});
+
 test('CON-07 · passer à « réduire » en cours de visite fige l image', async ({ page }) => {
   await ouvrir(page, '/');
   await page.clock.runFor(300);
   await passerEnMouvementReduit(page);
   await page.clock.runFor(100);
 
-  const figee = await image(page);
+  const figee = await image(page, COUCHE_DE_LA_TETE);
   await page.clock.runFor(1000);
-  expect(await image(page)).toBe(figee);
+  expect(await image(page, COUCHE_DE_LA_TETE)).toBe(figee);
 });
 
 test.describe('sans mouvement', () => {

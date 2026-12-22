@@ -16,227 +16,27 @@ import {
   REQUETE_MOUVEMENT_REDUIT,
   ecranASurvol,
 } from '../../../../../cours/runtime/core/ecran/mouvement';
+import type { Demande } from './champ';
+import { PORTEE_DU_VOILE, ouvrirLaCarte, tailler } from './ciel/carte';
+import { figureDeLaPage, figureDeLaSection, sectionActive } from './ciel/ciel';
+import { JOUR, NUIT } from './ciel/marques';
 import {
-  creerChamp,
-  dureeDuFondu,
-  estomper,
-  pointsLibres,
-  rapprocher,
-  redimensionner,
-  tenirLesFormes,
-  type Champ,
-  type Demande,
-  type Point,
-} from './champ';
-import { figureDeLaPage, figureDeLaSection, sectionActive, sommetsDuCiel } from './ciel/ciel';
-import { cielVide, dessinerLeCiel, suivreLeCiel, type Ciel, type Place } from './ciel/etoiles';
-import { ANNEAU } from './ciel/figures';
-import { estTenue, liensDesEtapes, sommetsDuContour, voile, type Boite } from './formes';
-import {
-  POINTEUR_INACTIF,
-  attirerVersLAnneau,
-  ondeDuPointeur,
-  pousserParLOnde,
-  suivreLePointeur,
-  type EtatDuPointeur,
-  type Onde,
-} from './pointeur';
-import { opaciteDuTrait, traitsParGrille, type Position } from './voisins';
+  agrandirLeMonde,
+  avancer,
+  creerLeMonde,
+  marquesDuMonde,
+  type DemandeDessinee,
+  type PlaceDansLEcran,
+} from './ciel/scene';
+import { estTenue, liensDesEtapes, sommetsDuContour, type Boite } from './formes';
+import { POINTEUR_INACTIF, ondeDuPointeur, suivreLePointeur } from './pointeur';
+import type { Position } from './voisins';
 
-interface DemandeDessinee extends Demande {
-  readonly chaine: boolean;
-}
-
-interface Monde {
-  readonly champ: Champ;
-  readonly ciel: Ciel;
-  pointeur: EtatDuPointeur;
-  ondes: Onde[];
-  temps: number;
-}
-
-interface Couleurs {
-  readonly trait: string;
-  readonly lueur: string;
-}
-
-const MARGE_DE_REBOUCLAGE = 20;
-const DUREE_DE_L_ONDE = 0.8;
-const OPACITE_D_UN_TRAIT_POUSSE = 0.43;
-const BLOCS_DE_TEXTE =
-  '.kicker, .hero-title, .hero-sub, .cta-title, .cta-lead, .ai-method-title, .ai-method-lead, .ai-rule, .ai-step';
-const CADENCE = 60;
-const LENTEUR = 0.24;
-
-const deriver = (point: Point, temps: number, images: number): void => {
-  point.x += (point.vx + Math.sin(temps + point.phase) * 0.05) * images;
-  point.y += (point.vy + Math.cos(temps * 0.8 + point.phase) * 0.05) * images;
-};
-
-const reboucler = (point: Point, largeur: number, hauteur: number): void => {
-  if (point.x < -MARGE_DE_REBOUCLAGE) point.x = largeur + MARGE_DE_REBOUCLAGE;
-  else if (point.x > largeur + MARGE_DE_REBOUCLAGE) point.x = -MARGE_DE_REBOUCLAGE;
-  if (point.y < -MARGE_DE_REBOUCLAGE) point.y = hauteur + MARGE_DE_REBOUCLAGE;
-  else if (point.y > hauteur + MARGE_DE_REBOUCLAGE) point.y = -MARGE_DE_REBOUCLAGE;
-};
-
-const sommetsTenus = (champ: Champ): Map<Point, Position> =>
-  new Map(
-    champ.formes.flatMap(({ points, sommets }) =>
-      points.map((point, index): [Point, Position] => [point, sommets[index]]),
-    ),
-  );
-
-const avancer = (
-  monde: Monde,
-  demandes: readonly Demande[],
-  secondes: number,
-  reduit: boolean,
-): void => {
-  const { champ } = monde;
-  tenirLesFormes(champ, demandes);
-  estomper(champ, dureeDuFondu(secondes, reduit));
-  const tenus = sommetsTenus(champ);
-  if (reduit) {
-    tenus.forEach((sommet, point) => rapprocher(point, sommet, reduit));
-    return;
-  }
-  monde.temps += secondes * LENTEUR;
-  const images = secondes * CADENCE;
-  for (const point of pointsLibres(champ)) {
-    deriver(point, monde.temps, images);
-    attirerVersLAnneau(point, monde.pointeur);
-    reboucler(point, champ.largeur, champ.hauteur);
-  }
-  tenus.forEach((sommet, point) => {
-    rapprocher(point, sommet, reduit);
-    attirerVersLAnneau(point, monde.pointeur);
-  });
-  for (const onde of monde.ondes) pousserParLOnde(onde, champ.points, secondes);
-  monde.ondes = monde.ondes.filter(({ age }) => age < DUREE_DE_L_ONDE);
-};
-
-const tracer = (
-  contexte: CanvasRenderingContext2D,
-  depart: Position,
-  arrivee: Position,
-  couleur: string,
-  opacite: number,
-): void => {
-  contexte.globalAlpha = opacite;
-  contexte.strokeStyle = couleur;
-  contexte.beginPath();
-  contexte.moveTo(depart.x, depart.y);
-  contexte.lineTo(arrivee.x, arrivee.y);
-  contexte.stroke();
-};
-
-const dessinerLesTraits = (
-  contexte: CanvasRenderingContext2D,
-  monde: Monde,
-  points: readonly Point[],
-  couleurs: Couleurs,
-  voiles: readonly Boite[],
-): void => {
-  const positions: Position[] = monde.pointeur.actif ? [...points, monde.pointeur] : [...points];
-  const pousses = new Set(
-    monde.ondes.flatMap(({ poussees }) => [...poussees].map((index) => monde.champ.points[index])),
-  );
-  for (const { a, b, distance } of traitsParGrille(positions)) {
-    const premier = points.at(a);
-    const second = b < points.length ? points[b] : undefined;
-    const pousse = (premier && pousses.has(premier)) || (second && pousses.has(second));
-    const opacite =
-      (pousse ? OPACITE_D_UN_TRAIT_POUSSE : opaciteDuTrait(distance)) *
-      (premier?.opacite ?? 1) *
-      (second?.opacite ?? 1) *
-      voile(positions[a], positions[b], voiles);
-    const lueur = premier?.lumineux || second?.lumineux;
-    tracer(contexte, positions[a], positions[b], lueur ? couleurs.lueur : couleurs.trait, opacite);
-  }
-};
-
-const dessinerLesFormes = (
-  contexte: CanvasRenderingContext2D,
-  monde: Monde,
-  demandes: readonly DemandeDessinee[],
-  couleurs: Couleurs,
-): void => {
-  for (const { cle, points, sommets } of monde.champ.formes) {
-    const chaine = demandes.find((demande) => demande.cle === cle)?.chaine ?? false;
-    if (chaine) {
-      liensDesEtapes(sommets, monde.champ.hauteur).forEach((lien, index) => {
-        contexte.setLineDash(lien === 'plein' ? [] : [3, 5]);
-        tracer(
-          contexte,
-          points[index],
-          points[index + 1],
-          couleurs.trait,
-          lien === 'plein' ? 0.6 : 0.4,
-        );
-      });
-      contexte.setLineDash([]);
-    } else {
-      points.forEach((point, index) =>
-        tracer(
-          contexte,
-          point,
-          points[(index + 1) % points.length],
-          couleurs.trait,
-          0.45 * point.opacite,
-        ),
-      );
-    }
-  }
-};
-
-const dessinerLesPoints = (
-  contexte: CanvasRenderingContext2D,
-  monde: Monde,
-  points: readonly Point[],
-  couleurs: Couleurs,
-  reduit: boolean,
-): void => {
-  for (const point of points) {
-    const pulsation = reduit ? 1 : 0.7 + Math.sin(monde.temps * 2 + point.phase) * 0.3;
-    contexte.globalAlpha = (point.lumineux ? 1 : 0.6) * point.opacite;
-    contexte.fillStyle = point.lumineux ? couleurs.lueur : couleurs.trait;
-    contexte.shadowColor = couleurs.lueur;
-    contexte.shadowBlur = point.lumineux ? 12 : 0;
-    contexte.beginPath();
-    contexte.arc(point.x, point.y, point.rayon * pulsation, 0, Math.PI * 2);
-    contexte.fill();
-  }
-  contexte.shadowBlur = 0;
-  contexte.globalAlpha = 1;
-};
-
-const dessiner = (
-  contexte: CanvasRenderingContext2D,
-  monde: Monde,
-  demandes: readonly DemandeDessinee[],
-  couleurs: Couleurs,
-  reduit: boolean,
-  voiles: readonly Boite[],
-): void => {
-  const { champ } = monde;
-  const points = [
-    ...champ.points,
-    ...champ.formes.flatMap((forme) => forme.points.filter(({ ne }) => ne)),
-    ...champ.partants,
-  ];
-  contexte.save();
-  contexte.setTransform(1, 0, 0, 1, 0, 0);
-  contexte.clearRect(0, 0, contexte.canvas.width, contexte.canvas.height);
-  contexte.restore();
-  contexte.lineWidth = 1;
-  dessinerLeCiel(contexte, monde.ciel, couleurs.trait, reduit, voiles);
-  dessinerLesTraits(contexte, monde, points, couleurs, voiles);
-  dessinerLesFormes(contexte, monde, demandes, couleurs);
-  dessinerLesPoints(contexte, monde, points, couleurs, reduit);
-};
-
-const SECONDES_MAXIMALES = 0.05;
+const TEXTES = 'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, .ai-t, .ai-d';
+const SECONDES_MAXIMALES = 0.5;
+const TRAVAIL_SOUPLE = 8;
+const REPOS_PAR_TRAVAIL = 2;
+const REPOS_AU_PLUS = 250;
 
 const hasard = (): number => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 
@@ -247,38 +47,42 @@ const centre = (element: Element): Position => {
 
 const densite = (): number => Math.min(devicePixelRatio || 1, 2);
 
-const lireLesCouleurs = (): { readonly jour: Couleurs; readonly nuit: Couleurs } => {
-  const styles = getComputedStyle(document.documentElement);
-  const lueur = styles.getPropertyValue('--glow').trim() || '#5b8cff';
-  return {
-    jour: { trait: styles.getPropertyValue('--teal').trim() || '#4fb3a2', lueur },
-    nuit: { trait: styles.getPropertyValue('--givre').trim() || '#f6f9fc', lueur },
-  };
+const etendueDe = (toile: HTMLCanvasElement) => ({
+  largeur: Math.max(1, toile.clientWidth),
+  hauteur: Math.max(1, toile.clientHeight),
+});
+
+const aLEcran = ({ top, bottom, width }: DOMRect, hauteur: number, marge = 0): boolean =>
+  width > 0 && bottom > -marge && top < hauteur + marge;
+
+const lireLesTextes = (hauteur: number): Boite[] => {
+  const etendue = document.createRange();
+  return [...document.querySelectorAll(TEXTES)].flatMap((bloc) => {
+    if (
+      !aLEcran(bloc.getBoundingClientRect(), hauteur, PORTEE_DU_VOILE) ||
+      getComputedStyle(bloc).visibility === 'hidden'
+    ) {
+      return [];
+    }
+    etendue.selectNodeContents(bloc);
+    const boite = etendue.getBoundingClientRect();
+    return boite.width > 0 ? [boite] : [];
+  });
 };
 
-const dessinerLesNuits = (
-  monde: Monde,
-  demandes: readonly DemandeDessinee[],
-  nuit: Couleurs,
-  reduit: boolean,
+const couvreLEcran = ({ left, top, right, bottom }: DOMRect): boolean =>
+  left <= 0 && top <= 0 && right >= innerWidth && bottom >= innerHeight;
+
+const recopier = (
+  source: HTMLCanvasElement | null,
+  toile: HTMLCanvasElement,
+  { left, top, width, height }: Boite,
 ): void => {
-  for (const couche of document.querySelectorAll<HTMLCanvasElement>('canvas.couche-de-nuit')) {
-    const bande = couche.getBoundingClientRect();
-    const contexte = couche.getContext('2d');
-    if (!contexte || bande.width === 0 || bande.bottom <= 0 || bande.top >= innerHeight) continue;
-    const echelle = densite();
-    const largeur = Math.round(bande.width * echelle);
-    const hauteur = Math.round(bande.height * echelle);
-    if (couche.width !== largeur || couche.height !== hauteur) {
-      couche.width = largeur;
-      couche.height = hauteur;
-    }
-    contexte.setTransform(echelle, 0, 0, echelle, -bande.left * echelle, -bande.top * echelle);
-    const voiles = [
-      ...(couche.closest('.theme-night')?.querySelectorAll(BLOCS_DE_TEXTE) ?? []),
-    ].map((bloc) => bloc.getBoundingClientRect());
-    dessiner(contexte, monde, demandes, nuit, reduit, voiles);
-  }
+  const contexte = toile.getContext('2d');
+  if (!contexte) return;
+  tailler(toile, width, height);
+  contexte.clearRect(0, 0, width, height);
+  if (source) contexte.drawImage(source, -left, -top);
 };
 
 @Component({
@@ -320,12 +124,16 @@ export class ConstellationComponent {
     return nouvelle;
   }
 
-  private lireLesFormes(reduit: boolean, largeur: number, hauteur: number): DemandeDessinee[] {
+  private lireLesFormes(reduit: boolean): DemandeDessinee[] {
     const sections: DemandeDessinee[] = [];
     for (const hote of document.querySelectorAll('app-asili-method, app-asili-ai-method')) {
       const sommets = [...hote.querySelectorAll('.num, .ai-n')].map(centre);
-      if (sommets.length > 1 && estTenue(sommets, largeur, hauteur)) {
-        sections.push({ cle: this.cle(hote), sommets, chaine: true });
+      if (sommets.length > 1 && estTenue(sommets, innerWidth, innerHeight)) {
+        sections.push({
+          cle: this.cle(hote),
+          sommets,
+          liens: liensDesEtapes(sommets, innerHeight),
+        });
       }
     }
     const haut = ({ sommets }: Demande): number => Math.min(...sommets.map(({ y }) => y));
@@ -337,17 +145,13 @@ export class ConstellationComponent {
             {
               cle: this.cle(survolee),
               sommets: sommetsDuContour(survolee.getBoundingClientRect()),
-              chaine: false,
             },
           ]
         : [];
     return [...carte, ...sections];
   }
 
-  private lireLeCiel(
-    largeur: number,
-    hauteur: number,
-  ): (Place & { readonly boite: Boite }) | undefined {
+  private lireLeCiel(): PlaceDansLEcran | undefined {
     const page = figureDeLaPage(this.router.url);
     const sections = [
       ...document.querySelectorAll('main router-outlet + * section:not(section section)'),
@@ -356,58 +160,77 @@ export class ConstellationComponent {
     if (page === undefined || bande < 0) return undefined;
     const active = sectionActive(
       sections.map((section) => section.getBoundingClientRect().top),
-      hauteur / 2,
+      innerHeight / 2,
     );
     const cta = active === bande ? sections[bande].querySelector('.cta') : null;
     return {
       figure: figureDeLaSection(page, active, bande),
       section: `${page}·${active}`,
-      boite: cta?.getBoundingClientRect() ?? { left: 0, top: 0, width: largeur, height: hauteur },
+      boite: cta?.getBoundingClientRect() ?? {
+        left: 0,
+        top: 0,
+        width: innerWidth,
+        height: innerHeight,
+      },
     };
   }
 
   private demarrer(): void {
     const toile = this.toile()?.nativeElement;
-    const contexte = toile?.getContext('2d');
-    if (!toile || !contexte) return;
+    if (!toile) return;
     const mouvement = matchMedia(REQUETE_MOUVEMENT_REDUIT);
-    const couleurs = lireLesCouleurs();
-    const monde: Monde = {
-      champ: creerChamp(innerWidth, innerHeight, hasard),
-      ciel: cielVide(),
-      pointeur: POINTEUR_INACTIF,
-      ondes: [],
-      temps: 0,
-    };
+    const { largeur, hauteur } = etendueDe(toile);
+    const monde = creerLeMonde(largeur, hauteur, scrollY, hasard);
+    const carte = ouvrirLaCarte(() => image(0));
+    if (!carte) return;
     let reduit = mouvement.matches;
     let boucle = 0;
     let precedent = 0;
+    let repos = 0;
 
-    const dimensionner = (): void => {
-      const echelle = densite();
-      toile.width = innerWidth * echelle;
-      toile.height = innerHeight * echelle;
-      contexte.setTransform(echelle, 0, 0, echelle, 0, 0);
-    };
     const image = (secondes: number): void => {
-      const demandes = this.lireLesFormes(reduit, innerWidth, innerHeight);
-      avancer(monde, demandes, secondes, reduit);
-      const ciel = this.lireLeCiel(innerWidth, innerHeight);
-      suivreLeCiel(
-        monde.ciel,
-        ciel,
-        ciel ? sommetsDuCiel(ANNEAU[ciel.figure], ciel.boite) : [],
-        secondes,
-        reduit,
+      if (toile.clientWidth === 0 || toile.clientHeight === 0) return;
+      const { largeur, hauteur } = etendueDe(toile);
+      const demandes = this.lireLesFormes(reduit);
+      monde.but.defile = scrollY;
+      avancer(monde, demandes, this.lireLeCiel(), secondes, reduit);
+      const echelle = densite();
+      carte.preparer(
+        { largeur, hauteur, densite: echelle },
+        marquesDuMonde(monde, demandes, reduit),
+        lireLesTextes(hauteur),
       );
-      dessiner(contexte, monde, demandes, couleurs.jour, reduit, []);
-      dessinerLesNuits(monde, demandes, couleurs.nuit, reduit);
+      const nuits = [
+        ...document.querySelectorAll<HTMLCanvasElement>('canvas.couche-de-nuit'),
+      ].flatMap((couche) => {
+        const bande = couche.getBoundingClientRect();
+        return aLEcran(bande, innerHeight) ? [{ couche, bande }] : [];
+      });
+      if (nuits.length > 0) carte.peindre(NUIT);
+      for (const { couche, bande } of nuits) {
+        recopier(carte.toile, couche, {
+          left: Math.round(bande.left * echelle),
+          top: Math.round(bande.top * echelle),
+          width: Math.round(bande.width * echelle),
+          height: Math.round(bande.height * echelle),
+        });
+      }
+      const couvert = nuits.some(({ bande }) => couvreLEcran(bande));
+      if (!couvert) carte.peindre(JOUR);
+      const { width, height } = carte.toile;
+      recopier(couvert ? null : carte.toile, toile, { left: 0, top: 0, width, height });
     };
     const tourner = (instant: number): void => {
+      boucle = requestAnimationFrame(tourner);
+      if (instant < repos) return;
       const secondes = precedent ? Math.min((instant - precedent) / 1000, SECONDES_MAXIMALES) : 0;
       precedent = instant;
+      const debut = performance.now();
       image(secondes);
-      boucle = requestAnimationFrame(tourner);
+      const fin = performance.now();
+      const travail = fin - debut;
+      repos =
+        travail > TRAVAIL_SOUPLE ? fin + Math.min(travail * REPOS_PAR_TRAVAIL, REPOS_AU_PLUS) : 0;
     };
     const lancer = (): void => {
       if (reduit || document.hidden || boucle) return;
@@ -424,6 +247,10 @@ export class ConstellationComponent {
     const suivre = (evenement: PointerEvent): void => {
       if (reduit) return;
       monde.pointeur = suivreLePointeur(monde.pointeur, evenement);
+      if (evenement.pointerType === 'mouse') {
+        monde.but.x = evenement.clientX / innerWidth - 0.5;
+        monde.but.y = evenement.clientY / innerHeight - 0.5;
+      }
       const onde = ondeDuPointeur(evenement);
       if (onde) monde.ondes.push(onde);
     };
@@ -433,9 +260,8 @@ export class ConstellationComponent {
         window,
         'resize',
         () => {
-          redimensionner(monde.champ, innerWidth, innerHeight, hasard);
-          monde.ondes = [];
-          dimensionner();
+          const { largeur, hauteur } = etendueDe(toile);
+          agrandirLeMonde(monde, largeur, hauteur, hasard);
           poser();
         },
       ],
@@ -467,12 +293,12 @@ export class ConstellationComponent {
       .pipe(filter((evenement) => evenement instanceof NavigationEnd))
       .subscribe(() => afterNextRender(poser, { injector: this.injector }));
 
-    dimensionner();
     if (reduit) image(0);
     else lancer();
 
     this.destroyRef.onDestroy(() => {
       arreter();
+      carte.liberer();
       for (const [cible, type, ecoute] of ecoutes) cible.removeEventListener(type, ecoute);
       taille.disconnect();
       navigations.unsubscribe();

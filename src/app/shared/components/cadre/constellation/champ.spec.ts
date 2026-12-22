@@ -67,17 +67,26 @@ describe('CON-03 · un point rejoint sa place par ressort et apparaît en fondu'
   it('CON-03 · chaque image parcourt 12 % du chemin restant, dans les deux sens', () => {
     const point = { x: 0, y: 100 };
 
-    rapprocher(point, { x: 100, y: 0 }, false);
+    rapprocher(point, { x: 100, y: 0 }, 1 / 60);
     expect(point).toEqual({ x: 12, y: 88 });
 
-    rapprocher(point, { x: 12, y: 88 }, false);
+    rapprocher(point, { x: 12, y: 88 }, 1 / 60);
     expect(point).toEqual({ x: 12, y: 88 });
+  });
+
+  it('CON-03 · la course dépend du temps écoulé, pas du nombre d images', () => {
+    const fluide = { x: 0, y: 0 };
+    const saccade = { x: 0, y: 0 };
+    for (let image = 0; image < 30; image++) rapprocher(fluide, { x: 100, y: 0 }, 1 / 60);
+    for (let image = 0; image < 2; image++) rapprocher(saccade, { x: 100, y: 0 }, 1 / 4);
+
+    expect(saccade.x).toBeCloseTo(fluide.x, 6);
   });
 
   it('CON-03 · avec « réduire », le point est posé sur sa place exacte', () => {
     const point = { x: 0.1, y: 100 };
 
-    rapprocher(point, { x: 0.3, y: -7.25 }, true);
+    rapprocher(point, { x: 0.3, y: -7.25 }, Infinity);
 
     expect(point).toEqual({ x: 0.3, y: -7.25 });
   });

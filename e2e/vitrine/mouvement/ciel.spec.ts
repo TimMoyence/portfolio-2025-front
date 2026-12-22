@@ -1,31 +1,28 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { zPublishedArticleResponseDto } from '../../../contrat/zod.gen';
-import { sommetsDuCiel } from '../../../src/app/shared/components/cadre/constellation/ciel/ciel';
 import { ANNEAU } from '../../../src/app/shared/components/cadre/constellation/ciel/figures';
 import { buildRecitDuMatin } from '../../../src/testing/factories/article.factory';
 import { intercepterApi, servirJson, servirSansContenu } from '../../fixtures';
 import { ouvrir } from '../ouvrir';
+import type { Boite } from '../../../src/app/shared/components/cadre/constellation/formes';
 import {
-  traverse,
-  type Boite,
-} from '../../../src/app/shared/components/cadre/constellation/formes';
-import {
+  COUCHE_DE_LA_BANDE,
+  COUCHE_DE_LA_TETE,
   TOILE_DE_FOND,
+  afficherLaBarreDAdresse,
+  cadresDesTextes,
+  distanceAuxTextes,
+  ecranDe as ecran,
+  figureDuCiel,
   opaciteAutour,
   placer,
   redimensionnerLEcran,
   sansMouvement,
-  surLaToile,
+  surUneToileSansSemis,
 } from './toile';
 
-const COUCHE_DE_LA_BANDE = '.cta canvas.couche-de-nuit';
-const TEXTES_DE_LA_BANDE = '.cta .kicker, .cta .cta-title, .cta .cta-lead';
+const PORTEE_DU_VOILE = 23;
 
-const boites = (elements: Element[]): Boite[] =>
-  elements.map((element) => {
-    const { left, top, width, height } = element.getBoundingClientRect();
-    return { left, top, width, height };
-  });
 const ARTICLE = buildRecitDuMatin({ slug: 'recit-du-ciel' });
 const ETOILES: Record<string, number> = {
   'Grande Ourse': 20,
@@ -38,16 +35,8 @@ const ETOILES: Record<string, number> = {
   Lion: 9,
 };
 
-surLaToile();
+surUneToileSansSemis();
 sansMouvement();
-
-const indexDe = (nom: string): number => ANNEAU.findIndex((figure) => figure.nom === nom);
-
-const ecran = (page: Page): Boite => {
-  const taille = page.viewportSize();
-  if (!taille) throw new Error('écran sans taille');
-  return { left: 0, top: 0, width: taille.width, height: taille.height };
-};
 
 const boiteDeLaBande = async (page: Page): Promise<Boite> => {
   const bande = await page.locator('.cta').first().boundingBox();
@@ -61,11 +50,10 @@ const etoilesAllumees = async (
   nom: string,
   boite: Boite,
 ): Promise<number> => {
-  const textes =
-    toile === COUCHE_DE_LA_BANDE ? await page.locator(TEXTES_DE_LA_BANDE).evaluateAll(boites) : [];
+  const textes = await cadresDesTextes(page);
   let allumees = 0;
-  for (const etoile of sommetsDuCiel(ANNEAU[indexDe(nom)], boite)) {
-    const seuil = textes.some((texte) => traverse(etoile, etoile, texte)) ? 20 : 60;
+  for (const etoile of figureDuCiel(nom, boite).sommets) {
+    const seuil = distanceAuxTextes(etoile, textes) < PORTEE_DU_VOILE ? 20 : 60;
     const { x, y } = etoile;
     if (y >= 0 && y < ecran(page).height && (await opaciteAutour(page, toile, x, y, 2)) >= seuil) {
       allumees += 1;
@@ -75,7 +63,7 @@ const etoilesAllumees = async (
 };
 
 async function exigerLaFigure(page: Page, toile: string, nom: string, boite: Boite) {
-  expect(sommetsDuCiel(ANNEAU[indexDe(nom)], boite).length, nom).toBe(ETOILES[nom]);
+  expect(figureDuCiel(nom, boite).sommets.length, nom).toBe(ETOILES[nom]);
   expect(await etoilesAllumees(page, toile, nom, boite), nom).toBe(ETOILES[nom]);
 }
 
@@ -96,7 +84,7 @@ test('CIEL-01 · CIEL-02 · accueil : Cassiopée au chargement, Lion sur la FAQ,
 }) => {
   await ouvrir(page, '/');
   await page.clock.runFor(200);
-  await exigerLaFigure(page, TOILE_DE_FOND, 'Cassiopée', ecran(page));
+  await exigerLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée', ecran(page));
 
   await placerEtVoir(page, 'app-asili-faq section', 300);
   await exigerLaFigure(page, TOILE_DE_FOND, 'Lion', ecran(page));
@@ -117,6 +105,16 @@ test('CIEL-01 · CIEL-02 · accueil : Cassiopée au chargement, Lion sur la FAQ,
     if ((await opaciteAutour(page, COUCHE_DE_LA_BANDE, x, y, 2)) >= 120) branches += 1;
   }
   expect(branches).toBeLessThan(3);
+});
+
+test('NUI-3 · /offer, barre d adresse affichée : le Cocher tient entier dans l écran visible', async ({
+  page,
+}) => {
+  const visible = await afficherLaBarreDAdresse(page);
+  await ouvrir(page, '/offer');
+  await placerEtVoir(page, 'main section:not(section section) >> nth=5', 200);
+
+  await exigerLaFigure(page, TOILE_DE_FOND, 'Cocher', visible);
 });
 
 test('CIEL-01 · /offer à mi-page : le diagnostic au-dessus du milieu porte le Cocher', async ({
@@ -160,7 +158,7 @@ test.describe('mobile', () => {
     const bande = await boiteDeLaBande(page);
     const marge = 0.1 * Math.min(bande.width, bande.height);
 
-    for (const { x, y } of sommetsDuCiel(ANNEAU[indexDe('Grande Ourse')], bande)) {
+    for (const { x, y } of figureDuCiel('Grande Ourse', bande).sommets) {
       expect(x).toBeGreaterThanOrEqual(bande.left + marge - 0.01);
       expect(x).toBeLessThanOrEqual(bande.left + bande.width - marge + 0.01);
       expect(y).toBeGreaterThanOrEqual(bande.top + marge - 0.01);
@@ -181,10 +179,10 @@ test('CIEL-07 · /contact : le réseau est dessiné, aucune figure du ciel', asy
       return donnees
         ? donnees.filter((_, index) => index % 4 === 3 && donnees[index] > 0).length
         : 0;
-    }, TOILE_DE_FOND),
+    }, COUCHE_DE_LA_TETE),
   ).toBeGreaterThan(0);
   for (const { nom, etoiles } of ANNEAU) {
-    expect(await etoilesAllumees(page, TOILE_DE_FOND, nom, ecran(page)), nom).toBeLessThan(
+    expect(await etoilesAllumees(page, COUCHE_DE_LA_TETE, nom, ecran(page)), nom).toBeLessThan(
       etoiles.length,
     );
   }
@@ -198,7 +196,7 @@ test('CIEL-07 · un redimensionnement garde la figure du héros, réajustée à 
   await redimensionnerLEcran(page, { width: 412, height: 823 });
   await page.clock.runFor(200);
 
-  await exigerLaFigure(page, TOILE_DE_FOND, 'Cassiopée', ecran(page));
+  await exigerLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée', ecran(page));
 });
 
 test.describe('CIEL-07 · avec mouvement', () => {
@@ -212,7 +210,7 @@ test.describe('CIEL-07 · avec mouvement', () => {
     await redimensionnerLEcran(page, { width: 412, height: 823 });
     await page.clock.runFor(17);
 
-    await exigerLaFigure(page, TOILE_DE_FOND, 'Cassiopée', ecran(page));
+    await exigerLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée', ecran(page));
   });
 
   test('CIEL-07 · avec mouvement, la bande défile de 40 px : la Grande Ourse la suit à l image suivante', async ({
