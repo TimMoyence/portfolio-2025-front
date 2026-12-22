@@ -37,7 +37,7 @@ export function specsDuFront() {
 export function lancementsDesTranches(total, options, dossierDeCouverture, graine, specs) {
   if (options.some((option) => option.startsWith('--include'))) {
     throw new Error(
-      'test:ci joue toute la suite et refuse --include : une spec ciblée se joue par npm exec -- ng test --include=<spec>',
+      'test:ci joue toute la suite et refuse --include : une spec ciblée se joue par npm test -- --watch=false --include=<spec>',
     );
   }
   return Array.from({ length: total }, (_, rang) => ({

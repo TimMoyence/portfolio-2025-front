@@ -5,15 +5,20 @@ import {
 } from '@angular/platform-browser-dynamic/testing';
 import { CLE_DE_LA_FENETRE } from '../app/core/services/fenetre-de-renouvellement';
 import { chargerLesPolicesDeLApplication } from '../testing/rendu/polices';
+import { donnerSigneDeVie } from '../testing/environnement/signe-de-vie';
 import { jouerLaTranche } from '../testing/environnement/tranche-de-la-suite';
 
 interface ClientKarma {
-  readonly __karma__?: { readonly config?: { readonly tranche?: string } };
+  readonly __karma__?: {
+    readonly config?: { readonly tranche?: string };
+    readonly info: (info: Readonly<Record<string, never>>) => void;
+  };
 }
 
-jouerLaTranche(jasmine.getEnv(), (window as ClientKarma).__karma__?.config?.tranche, (ligne) =>
-  console.log(ligne),
-);
+const karma = (window as ClientKarma).__karma__;
+
+jouerLaTranche(jasmine.getEnv(), karma?.config?.tranche, (ligne) => console.log(ligne));
+donnerSigneDeVie(jasmine.getEnv(), (info) => karma?.info(info));
 
 getTestBed().initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting(), {
   errorOnUnknownElements: true,
