@@ -30,7 +30,7 @@
 
 .slide-comparison__note {
   margin: 1.5rem auto 0;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-weight: 600;
 }
 
@@ -104,9 +104,9 @@
     }
   }
   &.tone-warning {
-    border-top-color: var(--teal-dark);
+    border-top-color: var(--teal-deep);
     h3 {
-      color: var(--teal-dark);
+      color: var(--teal-deep);
     }
   }
   &.tone-neutral {

@@ -14,7 +14,7 @@
     padding-bottom: 14px;
     border-left: 0;
     padding-left: 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
   }
 
   .k {
@@ -22,12 +22,12 @@
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-mute);
+    color: var(--text-mute);
   }
 
   .v {
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text-strong);
     font-size: 0.9375rem;
     text-align: right;
   }

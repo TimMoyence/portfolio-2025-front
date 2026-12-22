@@ -38,7 +38,7 @@ export const spaced = `
 :where(.fp-root) .fp-spaced__origine {
   display: inline-flex;
   gap: 0.35em;
-  background: var(--fp-sand);
+  background: var(--fp-embrun);
   color: var(--fp-texte-fort);
 }
 
@@ -91,7 +91,7 @@ export const spaced = `
 :where(.fp-root) .fp-spaced__vide {
   padding: var(--fp-s-3);
   border-radius: var(--fp-r);
-  background: var(--fp-ivory);
+  background: var(--fp-brume);
   color: var(--fp-texte-fort);
 }
 

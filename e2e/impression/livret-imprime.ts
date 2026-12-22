@@ -55,6 +55,14 @@ export async function servirLeLivret(page: Page, cours: string): Promise<string>
   return sujet.id;
 }
 
+export async function ouvrirLeLivret(page: Page, cours: string, vue: Vue): Promise<void> {
+  const slug = await servirLeLivret(page, cours);
+  await page.goto(`/cours/presenter/${slug}/livret`);
+  await page.getByTestId(`livret-vue-${vue}`).click();
+  await expect(page.locator('[data-ecran]').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+}
+
 export async function imprimerLeLivret(
   page: Page,
   slug: string,

@@ -28,10 +28,10 @@ h2 {
   columns: 2 22rem;
   column-gap: clamp(1rem, 2.4cqi, 2rem);
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  border-left: 0.3rem solid #277c70;
+  border-left: 0.3rem solid #277465;
   border-radius: 0.5rem;
-  background-color: color-mix(in srgb, #277c70 6%, #fffaf2);
-  color: var(--ink, #0c0902);
+  background-color: color-mix(in srgb, #277465 6%, #f6f9fc);
+  color: var(--ink, #0a1220);
   font-size: clamp(0.78rem, 1.1cqi, 0.95rem);
   line-height: 1.5;
   white-space: pre-wrap;
@@ -43,14 +43,14 @@ h2 {
   padding: 0.6rem 1.2rem;
   border: 0;
   border-radius: 999px;
-  background-color: #277c70;
+  background-color: #277465;
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--ink, #0c0902);
+    outline: 2px solid var(--ink, #0a1220);
     outline-offset: 3px;
   }
 }

@@ -49,7 +49,7 @@ export const plot = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-sm);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -257,7 +257,7 @@ export const plot = `
 
 :where(.fp-root) .fp-plot__prereglage:hover {
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-plot__prereglage:focus-visible {

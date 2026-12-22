@@ -60,7 +60,7 @@ export const worked = `
 :where(.fp-root) .fp-worked__champ {
   width: 100%;
   padding: var(--fp-s-2);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r-sm);
   background: var(--fp-surface);
   color: var(--fp-texte-fort);
@@ -96,7 +96,7 @@ export const worked = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-pill);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;
 }

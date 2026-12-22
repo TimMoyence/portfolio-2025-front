@@ -64,6 +64,27 @@ describe('contrastesInsuffisants — rapport de contraste du texte réellement a
     ).toEqual([]);
   });
 
+  it('lit le texte d’un shadow DOM, sur le fond et sous l’opacité de son hôte', () => {
+    scene.innerHTML = '<div style="background:#000000"></div><div style="opacity:0.3"></div>';
+    const [sombre, pale] = [...scene.children].map((hote) => hote.attachShadow({ mode: 'open' }));
+    sombre.innerHTML = '<p style="color:#ffffff">clair</p><p style="color:#333333">sombre</p>';
+    pale.innerHTML = '<p style="color:#000000">effacé</p>';
+
+    expect(contrastesInsuffisants(scene).map((ecart) => ecart.split(' ')[1])).toEqual([
+      'sombre',
+      'effacé',
+    ]);
+  });
+
+  it('lit le texte d’un cadre fixe transparent sur ce qui passe dessous', () => {
+    const cadre = (couleur: string): string =>
+      `<div style="position:fixed;inset:0 0 auto 0;height:40px;background:#070c16"></div>
+      <nav style="position:fixed;inset:0 0 auto 0;height:40px"><a style="color:${couleur}">lien</a></nav>`;
+
+    expect(poser(cadre('#ffffff'))).toEqual([]);
+    expect(poser(cadre('#344152'))).toEqual([jasmine.stringContaining('« lien »')]);
+  });
+
   it('dit quand rien n’a pu être mesuré, plutôt que de passer en silence', () => {
     expect(
       poser('<p style="background-image:linear-gradient(#fff,#fff);color:#000">sur image</p>'),

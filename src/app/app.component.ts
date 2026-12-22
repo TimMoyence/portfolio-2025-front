@@ -47,11 +47,12 @@ function porteLaCoquille(racine: ActivatedRouteSnapshot): boolean {
         <app-navbar></app-navbar>
       }
       <main id="main-content" role="main" tabindex="-1">
-        @if (coquille()) {
-          <div class="pt-24 lg:pt-28"></div>
-          <app-adresse-a-verifier />
-        }
-        <app-session-retry />
+        <div [class.sous-le-menu]="coquille()">
+          @if (coquille()) {
+            <app-adresse-a-verifier />
+          }
+          <app-session-retry />
+        </div>
         <router-outlet></router-outlet>
       </main>
       @if (coquille()) {

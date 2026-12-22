@@ -1,9 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
+import { NUIT } from '../../palette/nuit';
 import { ouvrir } from '../ouvrir';
-import { TOILE_DE_FOND, exigerUnPointSurChaque, placer, sansMouvement, surLaToile } from './toile';
-
-const COUCHE_DE_LA_BANDE = '.cta canvas.couche-de-nuit';
-const COUCHE_DE_LA_METHODE = '.ai-method canvas.couche-de-nuit';
+import {
+  COUCHE_DE_LA_BANDE,
+  COUCHE_DE_LA_METHODE,
+  TOILE_DE_FOND,
+  exigerUnPointSurChaque,
+  placer,
+  sansMouvement,
+  surLaToile,
+} from './toile';
 
 surLaToile();
 
@@ -52,7 +58,7 @@ test.describe('sans mouvement', () => {
         (toile) => getComputedStyle(toile).pointerEvents,
       ),
     );
-    expect(pointage).toEqual(['none', 'none']);
+    expect(pointage).toEqual(['none', 'none', 'none']);
     await rendreCliquable();
     await sousLeTexte(['.cta .cta-title', '.cta .btn-teal']);
 
@@ -70,7 +76,7 @@ test.describe('sans mouvement', () => {
 
     await expect(page.locator(COUCHE_DE_LA_BANDE)).toHaveCount(1);
     await expect(page.locator(COUCHE_DE_LA_BANDE)).toHaveAttribute('aria-hidden', 'true');
-    expect(await fondDe(page, '.cta')).toBe('rgb(12, 9, 2)');
+    expect(await fondDe(page, '.cta')).toBe(NUIT);
   });
 
   test('CON-06 · CON-05 · les étapes de /presentation se dessinent sur la couche de la fenêtre de nuit', async ({
@@ -80,7 +86,7 @@ test.describe('sans mouvement', () => {
     await placer(page, '.ai-steps', 200);
     await page.clock.runFor(300);
 
-    expect(await fondDe(page, '.ai-method')).toBe('rgb(10, 14, 18)');
+    expect(await fondDe(page, '.ai-method')).toBe(NUIT);
     await exigerUnPointSurChaque(page, '.ai-method .ai-n', COUCHE_DE_LA_METHODE);
   });
 });

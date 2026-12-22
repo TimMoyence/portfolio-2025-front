@@ -74,7 +74,7 @@ export const tableBuild = `
   width: 100%;
   min-width: calc(6rem * var(--fp-echelle));
   padding: var(--fp-s-1) var(--fp-s-2);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r-sm);
   background: var(--fp-surface);
   color: var(--fp-texte-fort);
@@ -134,7 +134,7 @@ export const tableBuild = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-pill);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;
 }
@@ -194,7 +194,7 @@ export const tableBuild = `
   padding: var(--fp-s-2) var(--fp-s-3);
   border: 1px solid var(--fp-line);
   border-radius: var(--fp-r);
-  background: var(--fp-ivory);
+  background: var(--fp-brume);
 }
 
 :where(.fp-root) .fp-table-build__titre {

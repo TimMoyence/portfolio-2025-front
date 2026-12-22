@@ -1,7 +1,7 @@
 import { dureeDuFondu, fondre, fondreLesPartants, rapprocher } from '../champ';
-import { voile, type Boite } from '../formes';
 import type { Sommet } from './ciel';
 import { ANNEAU } from './figures';
+import type { Marque } from './marques';
 
 export interface EtoileDuCiel {
   x: number;
@@ -21,9 +21,11 @@ export interface Ciel {
   temps: number;
 }
 
-const OPACITE_DES_TRAITS = 0.2;
-const OPACITE_DES_ETOILES = 0.5;
-const SCINTILLEMENT = 0.1;
+const OPACITE_DES_TRAITS = 0.5;
+const PART_DE_LA_MONTEE = 1 / 3;
+const DEMI_TRAIT = 0.7;
+const RAYONS_DU_HALO = 5.5;
+const SCINTILLEMENT = 0.08;
 const CADENCE_DU_SCINTILLEMENT = 1.6;
 const ANGLE_D_OR = Math.PI * (3 - Math.sqrt(5));
 const DUREE_DU_TRACE = 1.5;
@@ -76,7 +78,7 @@ export const suivreLeCiel = (
     etoile.x += sommet.x - ancienne.x;
     etoile.y += sommet.y - ancienne.y;
     etoile.rayon = sommet.rayon;
-    rapprocher(etoile, sommet, reduit);
+    rapprocher(etoile, sommet, duree);
     fondre(etoile, duree);
   });
   ciel.partantes = fondreLesPartants(ciel.partantes, duree);
@@ -84,49 +86,44 @@ export const suivreLeCiel = (
   ciel.temps += reduit ? 0 : secondes;
 };
 
-const tracerLesSegments = (
-  { figure, etoiles, trace }: Ciel,
-  contexte: CanvasRenderingContext2D,
-  voiles: readonly Boite[],
-) => {
-  if (figure === undefined) return;
+const marquesDesSegments = ({ figure, etoiles, trace }: Ciel): Marque[] => {
+  if (figure === undefined) return [];
   const { segments } = ANNEAU[figure];
-  segments.forEach(([depart, arrivee], index) => {
+  return segments.flatMap(([depart, arrivee], index): Marque[] => {
     const part = Math.min(1, trace * segments.length - index);
-    if (part <= 0) return;
+    if (part <= 0) return [];
     const de = etoiles[depart];
-    const vers = {
-      x: de.x + (etoiles[arrivee].x - de.x) * part,
-      y: de.y + (etoiles[arrivee].y - de.y) * part,
-    };
-    contexte.globalAlpha =
-      OPACITE_DES_TRAITS * Math.min(de.opacite, etoiles[arrivee].opacite) * voile(de, vers, voiles);
-    contexte.beginPath();
-    contexte.moveTo(de.x, de.y);
-    contexte.lineTo(vers.x, vers.y);
-    contexte.stroke();
+    const vers = etoiles[arrivee];
+    return [
+      {
+        de,
+        vers: { x: de.x + (vers.x - de.x) * part, y: de.y + (vers.y - de.y) * part },
+        demiCote: DEMI_TRAIT,
+        opacite: OPACITE_DES_TRAITS * Math.min(de.opacite, vers.opacite, trace / PART_DE_LA_MONTEE),
+        genre: 'trait',
+        teinte: 'figure',
+        voilee: true,
+      },
+    ];
   });
 };
 
-export const dessinerLeCiel = (
-  contexte: CanvasRenderingContext2D,
-  ciel: Ciel,
-  couleur: string,
-  reduit: boolean,
-  voiles: readonly Boite[],
-): void => {
-  contexte.strokeStyle = couleur;
-  contexte.fillStyle = couleur;
-  tracerLesSegments(ciel, contexte, voiles);
-  [...ciel.etoiles, ...ciel.partantes].forEach((etoile, index) => {
-    const { x, y, rayon, opacite } = etoile;
+export const marquesDuCiel = (ciel: Ciel, reduit: boolean): Marque[] => [
+  ...marquesDesSegments(ciel),
+  ...[...ciel.etoiles, ...ciel.partantes].map((etoile, index): Marque => {
     const scintillement = reduit
-      ? 0
-      : SCINTILLEMENT * Math.sin(ciel.temps * CADENCE_DU_SCINTILLEMENT + index * ANGLE_D_OR);
-    contexte.globalAlpha =
-      (OPACITE_DES_ETOILES + scintillement) * opacite * voile(etoile, etoile, voiles);
-    contexte.beginPath();
-    contexte.arc(x, y, rayon, 0, Math.PI * 2);
-    contexte.fill();
-  });
-};
+      ? 1
+      : 1 -
+        SCINTILLEMENT +
+        SCINTILLEMENT * Math.sin(ciel.temps * CADENCE_DU_SCINTILLEMENT + index * ANGLE_D_OR);
+    return {
+      de: etoile,
+      vers: etoile,
+      demiCote: etoile.rayon * RAYONS_DU_HALO,
+      opacite: scintillement * etoile.opacite,
+      genre: 'halo',
+      teinte: 'etoile',
+      voilee: true,
+    };
+  }),
+];

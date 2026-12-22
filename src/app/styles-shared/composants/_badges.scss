@@ -11,7 +11,7 @@
 
 @mixin pastille-opaque($couleur) {
   border-radius: var(--r-pill);
-  background: var(--cream);
+  background: var(--givre);
   border: 1px solid color-mix(in srgb, #{$couleur} 30%, transparent);
   color: $couleur;
 }

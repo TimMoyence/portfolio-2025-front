@@ -23,7 +23,7 @@ h2 {
 }
 
 .slide-scatter__plot {
-  --teinte: #277c70;
+  --teinte: #277465;
   --graduations-y: clamp(2.8rem, 6cqi, 3.8rem);
   display: grid;
   grid-template-columns: var(--graduations-y) minmax(0, 1fr);
@@ -34,7 +34,7 @@ h2 {
 
 .slide-scatter__y-label,
 .slide-scatter__x-label {
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-size: clamp(0.8rem, 1.2cqi, 0.95rem);
   font-weight: 700;
 }
@@ -57,7 +57,7 @@ h2 {
 
 .slide-scatter__y-axis {
   grid-row: 2;
-  border-right: 2px solid var(--ink-soft, #3c3529);
+  border-right: 2px solid var(--ink-soft, #344152);
 }
 
 .slide-scatter__area {
@@ -72,7 +72,7 @@ h2 {
 .slide-scatter__x-axis {
   grid-row: 3;
   grid-column: 2;
-  border-top: 2px solid var(--ink-soft, #3c3529);
+  border-top: 2px solid var(--ink-soft, #344152);
 }
 
 .slide-scatter__y-tick {
@@ -140,7 +140,7 @@ h2 {
   bottom: 100%;
   left: 50%;
   margin-bottom: 0.25rem;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   transform: translateX(-50%);
   translate: var(--recul, 0px) 0;
 }
@@ -164,8 +164,8 @@ h2 {
   &::before {
     position: absolute;
     inset: 0;
-    border: 2.5px solid var(--ink, #0c0902);
-    background-color: var(--cream, #fffaf2);
+    border: 2.5px solid var(--ink, #0a1220);
+    background-color: var(--givre, #f6f9fc);
     box-sizing: border-box;
     content: '';
     transform: rotate(45deg);
@@ -176,7 +176,7 @@ h2 {
   position: absolute;
   bottom: 100%;
   left: 100%;
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   font-family: var(--font-display, Georgia, serif);
   font-size: 1.1rem;
   line-height: 1;

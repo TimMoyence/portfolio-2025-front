@@ -22,7 +22,7 @@ export const recall = `
   width: 100%;
   min-height: calc(6rem * var(--fp-echelle));
   padding: var(--fp-s-3);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r);
   background: var(--fp-surface);
   color: var(--fp-texte-fort);

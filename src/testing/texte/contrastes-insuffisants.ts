@@ -46,9 +46,20 @@ export function contrastesInsuffisants(racine: Element): readonly string[] {
     return { r: (v[4] ?? 0) * 255, g: (v[9] ?? 0) * 255, b: (v[14] ?? 0) * 255, a: alpha };
   };
 
+  const parentDe = ({ parentElement, parentNode }: Element): Element | null =>
+    parentNode instanceof ShadowRoot ? parentNode.host : parentElement;
+
+  const derriere = (element: Element): Element | null => {
+    if (getComputedStyle(element).position !== 'fixed') return parentDe(element);
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const pile = document.elementsFromPoint(left + width / 2, top + height / 2);
+    const dernier = pile.map((e) => element.contains(e)).lastIndexOf(true);
+    return pile[dernier + 1] ?? parentDe(element);
+  };
+
   const fondDe = (element: Element): Couleur | null => {
     const couches: Couleur[] = [];
-    for (let e: Element | null = element; e !== null; e = e.parentElement) {
+    for (let e: Element | null = element; e !== null; e = derriere(e)) {
       const style = getComputedStyle(e);
       if (style.backgroundImage !== 'none') {
         const grain =
@@ -68,7 +79,7 @@ export function contrastesInsuffisants(racine: Element): readonly string[] {
 
   const opaciteDe = (element: Element): number => {
     let opacite = 1;
-    for (let e: Element | null = element; e !== null; e = e.parentElement) {
+    for (let e: Element | null = element; e !== null; e = parentDe(e)) {
       opacite *= Number(getComputedStyle(e).opacity);
     }
     return opacite;
@@ -103,6 +114,7 @@ export function contrastesInsuffisants(racine: Element): readonly string[] {
   const parcourir = (noeud: Node): void => {
     for (const enfant of noeud.childNodes) {
       if (enfant instanceof Element) {
+        if (enfant.shadowRoot !== null) parcourir(enfant.shadowRoot);
         parcourir(enfant);
         continue;
       }

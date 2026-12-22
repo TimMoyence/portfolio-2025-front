@@ -532,7 +532,7 @@ describe('CoursEtudiantComponent', () => {
       style.borderRadius,
       style.backgroundColor,
       `${style.borderTopWidth} ${style.borderTopStyle} ${style.borderTopColor}`,
-    ]).toEqual([30, 30, '50%', 'rgb(255, 250, 242)', '1px solid rgb(228, 216, 196)']);
+    ]).toEqual([30, 30, '50%', 'rgb(246, 249, 252)', '1px solid rgb(213, 223, 232)']);
   });
 
   it('F03 · propose au formateur de se connecter puis de revenir au pupitre du cours vise', async () => {

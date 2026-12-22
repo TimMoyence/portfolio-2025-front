@@ -33,7 +33,7 @@ export const story = `
 
 :where(.fp-root) .fp-story__visuel figcaption {
   padding: 0 var(--fp-s-2) var(--fp-s-2);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
   font-size: calc(0.68rem * var(--fp-echelle));
@@ -51,7 +51,7 @@ export const story = `
 
 :where(.fp-root) .fp-story__video-titre {
   padding: var(--fp-s-3) var(--fp-s-3) 0;
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-size: calc(0.9rem * var(--fp-echelle));
   font-weight: 700;
 }
@@ -69,6 +69,7 @@ export const story = `
   margin-inline: auto;
   padding: clamp(1rem, 2cqi, 1.5rem);
   background: var(--fp-ink);
+  color: var(--fp-givre);
   border-radius: var(--fp-r-lg);
   box-shadow: var(--fp-shadow-card);
 }
@@ -82,7 +83,7 @@ export const story = `
 
 :where(.fp-root) .fp-story__transcription {
   margin-inline: var(--fp-s-3);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-story__transcription summary {
@@ -92,7 +93,7 @@ export const story = `
 
 :where(.fp-root) .fp-story__transcription p {
   padding: var(--fp-s-2) 0;
-  color: var(--fp-sand);
+  color: var(--fp-embrun);
 }
 
 :where(.fp-root) .fp-story__plan {
@@ -105,14 +106,14 @@ export const story = `
 
 :where(.fp-root) .fp-story__licence {
   padding: 0 var(--fp-s-3) var(--fp-s-3);
-  color: var(--fp-sand);
+  color: var(--fp-embrun);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
   font-size: calc(0.68rem * var(--fp-echelle));
 }
 
 :where(.fp-root) .fp-story__licence a {
-  color: var(--fp-cream);
+  color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-story__paragraphe:first-child::first-letter {
@@ -139,8 +140,8 @@ export const pro = `
 }
 
 :where(.fp-root) .fp-pro__metier {
-  background: var(--fp-gold-deep);
-  color: var(--fp-cream);
+  background: var(--fp-gold-ink);
+  color: var(--fp-givre);
   text-transform: uppercase;
 }
 
@@ -207,7 +208,7 @@ export const pro = `
   font: inherit;
   color: var(--fp-texte-fort);
   background: var(--fp-surface);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r-sm);
   resize: vertical;
 }
@@ -227,7 +228,7 @@ export const pro = `
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-4);
   font-weight: 600;
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   background: var(--fp-teal-deep);
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-pill);
@@ -270,7 +271,7 @@ export const pro = `
 :where(.fp-root) .fp-pro__geste {
   padding: clamp(1rem, 2cqi, 1.5rem);
   border-left-width: 0.35rem;
-  background: var(--fp-ivory);
+  background: var(--fp-brume);
 }
 
 @container (min-width: 60rem) {

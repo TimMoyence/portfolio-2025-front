@@ -45,7 +45,7 @@ h2 {
 }
 
 .slide-lesson__block {
-  --teinte: #277c70;
+  --teinte: #277465;
   display: grid;
   align-content: start;
   gap: 0.55rem;
@@ -53,12 +53,12 @@ h2 {
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
   border-left: 0.3rem solid var(--teinte);
   border-radius: 0.5rem;
-  background-color: color-mix(in srgb, var(--teinte) 7%, #fffaf2);
+  background-color: color-mix(in srgb, var(--teinte) 7%, #f6f9fc);
   overflow-wrap: anywhere;
 }
 
 .slide-lesson__block--property {
-  --teinte: #3c3529;
+  --teinte: #344152;
 }
 
 .slide-lesson__block--method {
@@ -91,8 +91,8 @@ h3 {
   padding: 0.45rem 0.8rem;
   border: 1px solid rgba(var(--ink-rgb), 0.18);
   border-radius: 0.35rem;
-  background-color: #fffaf2;
-  color: var(--ink, #0c0902);
+  background-color: #f6f9fc;
+  color: var(--ink, #0a1220);
   font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Times New Roman', serif;
   font-size: clamp(1.1rem, 1.9cqi, 1.45rem);
   font-variant-numeric: tabular-nums;
@@ -105,7 +105,7 @@ h3 {
   gap: 0.3rem;
   margin: 0;
   padding-left: 1.4rem;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-size: clamp(0.92rem, 1.3cqi, 1.05rem);
   line-height: 1.45;
 

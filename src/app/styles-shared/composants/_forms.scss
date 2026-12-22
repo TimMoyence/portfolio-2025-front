@@ -41,7 +41,7 @@
   font-family: var(--font-sans);
 }
 
-@mixin icon-tile($size, $radius, $background: var(--sand)) {
+@mixin icon-tile($size, $radius, $background: var(--embrun)) {
   width: $size;
   height: $size;
   border-radius: $radius;

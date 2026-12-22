@@ -9,7 +9,7 @@
   align-items: center;
   gap: 2rem;
   padding: 2rem;
-  color: var(--text, #0c0902);
+  color: var(--text, #0a1220);
 
   @include toile.large-ou-imprimee(768px) {
     grid-template-columns: 1fr 1fr;
@@ -41,7 +41,7 @@
   @include slide.sous-titre-projete(slide-image) {
     font-size: clamp(1.05rem, 1.4cqi, 1.25rem);
     font-weight: 600;
-    color: var(--teal-dark);
+    color: var(--teal-deep);
     margin: 0 0 1.5rem;
   }
 }

@@ -19,7 +19,7 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--text);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .11 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .21 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     font-weight: 400;
     letter-spacing: -0.005em;
     overflow-x: hidden;
@@ -44,7 +44,7 @@
     text-wrap: pretty;
   }
   /* Champs de saisie : fond transparent pour épouser la surface qui les porte
-     (page cream, carte ivoire, panneau sombre) au lieu du blanc impose par
+     (page givre, carte brume, panneau sombre) au lieu du blanc impose par
      defaut par le navigateur.
 
      Les cases a cocher et boutons radio sont exclus pour garder leur rendu
@@ -84,7 +84,7 @@
   }
   ::selection {
     background: var(--teal-deep);
-    color: var(--cream);
+    color: var(--givre);
   }
   :focus-visible {
     outline: 2px solid var(--glow);
@@ -139,6 +139,16 @@
     transform: none;
     transition: none;
   }
+}
+.sous-le-menu {
+  display: flow-root;
+  padding-top: var(--sous-le-menu);
+}
+:root:has(app-asili-hero) .sous-le-menu {
+  background: var(--night);
+}
+.sous-le-menu:not(:has(section)) ~ * app-asili-hero {
+  --haut-de-la-tete: var(--sous-le-menu);
 }
 .display {
   font-size: clamp(3rem, min(5vw, 9.5svh), 5rem);

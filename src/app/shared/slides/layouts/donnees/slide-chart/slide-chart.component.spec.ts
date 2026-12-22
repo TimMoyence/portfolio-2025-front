@@ -344,7 +344,7 @@ describe('SlideChartComponent', () => {
 
     for (const configuration of configurations) {
       const rendu = element(monter(configuration));
-      rendu.style.backgroundColor = 'var(--cream)';
+      rendu.style.backgroundColor = 'var(--givre)';
       const textesMesures = Array.from(
         rendu.querySelectorAll(
           '.slide-chart__eyebrow, .slide-chart__unit, [data-testid="slide-chart-graduation"], .slide-chart__labels span, .slide-chart__value, .slide-chart__point-value, .slide-chart__serie-label, .slide-chart__legend li, .slide-chart__data summary',

@@ -44,7 +44,7 @@ export const concept4 = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-sm);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -75,7 +75,7 @@ export const concept4 = `
 :where(.fp-root) .fp-concept4__prereglage:hover,
 :where(.fp-root) .fp-concept4__prereglage[aria-pressed='true'] {
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-concept4__prereglage:focus-visible {
@@ -189,7 +189,7 @@ export const concept4 = `
 
 :where(.fp-root) .fp-concept4__point {
   fill: var(--fp-gold-deep);
-  stroke: var(--fp-cream);
+  stroke: var(--fp-givre);
   stroke-width: 2;
 }
 

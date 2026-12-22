@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CoucheDeNuitComponent } from '../../../components/cadre/couche-de-nuit/couche-de-nuit.component';
 
 export interface AsiliHeroMetaRow {
   readonly key: string;
@@ -14,6 +15,7 @@ export interface MorceauDeTitre {
 @Component({
   selector: 'app-asili-hero',
   standalone: true,
+  imports: [CoucheDeNuitComponent],
   templateUrl: './asili-hero.component.html',
   styleUrls: ['./asili-hero.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

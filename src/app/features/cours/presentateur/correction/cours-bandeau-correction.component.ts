@@ -39,8 +39,8 @@ import type { CorrectionAffichee } from './corrections-affichees';
       padding: 1rem 1.25rem;
       border-inline-start: 0.375rem solid var(--success, #2f7d4f);
       border-radius: 0.75rem;
-      background: var(--ivory, #fbf3e6);
-      box-shadow: 0 0.5rem 1.5rem rgba(12, 9, 2, 0.18);
+      background: var(--brume, #eef3f8);
+      box-shadow: 0 0.5rem 1.5rem rgba(10, 18, 32, 0.18);
     }
 
     .cours-correction__titre {

@@ -79,10 +79,10 @@ h3 {
 
   button {
     padding: 0.45rem 1rem;
-    border: 2px solid var(--ink, #0c0902);
+    border: 2px solid var(--ink, #0a1220);
     border-radius: 999px;
     background: transparent;
-    color: var(--ink, #0c0902);
+    color: var(--ink, #0a1220);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -93,7 +93,7 @@ h3 {
     }
 
     &:focus-visible {
-      outline: 3px solid #277c70;
+      outline: 3px solid #277465;
       outline-offset: 2px;
     }
   }

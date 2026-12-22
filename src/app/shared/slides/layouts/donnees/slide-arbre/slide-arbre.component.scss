@@ -24,7 +24,7 @@ h2 {
 
 .slide-arbre__arbre,
 .slide-arbre__feuilles {
-  --trait: 2px solid var(--ink-soft, #3c3529);
+  --trait: 2px solid var(--ink-soft, #344152);
   --amorce: 1.5rem;
   display: grid;
   gap: 0.6rem;
@@ -64,18 +64,18 @@ h2 {
 }
 
 .slide-arbre__evenement {
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   font-weight: 700;
 }
 
 .slide-arbre__probabilite {
   @include figure.police;
-  color: #277c70;
+  color: #277465;
 }
 
 .slide-arbre__produit {
   @include figure.police;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-weight: 700;
 }
 

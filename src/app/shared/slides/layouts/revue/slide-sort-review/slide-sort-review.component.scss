@@ -20,11 +20,11 @@
   padding: 0.85rem;
   border: 2px dashed var(--border, rgba(var(--ink-rgb), 0.16));
   border-radius: 1rem;
-  background: var(--ivory, #faf6ee);
+  background: var(--brume, #f6f9fc);
 
   h3 {
     margin: 0 0 0.6rem;
-    color: var(--teal-dark);
+    color: var(--teal-deep);
     font-family: var(--font-sans);
     font-size: 0.9rem;
     font-weight: 700;
@@ -54,7 +54,7 @@
 }
 
 .slide-sort-review__carte--erreur {
-  border-color: #c0563c;
+  border-color: #a4402b;
 }
 
 .slide-sort-review__carte--juste {
@@ -78,14 +78,14 @@
 
 .slide-sort-review__signal {
   margin-top: 0.5rem;
-  color: #c0563c;
+  color: #a4402b;
   font-size: 0.85rem;
   font-weight: 700;
 }
 
 .slide-sort-review__compte {
   margin-top: 0.5rem;
-  color: var(--teal-dark);
+  color: var(--teal-deep);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;

@@ -58,7 +58,7 @@
 }
 .lg-toc a {
   @include survol.survol {
-    background: var(--ivory);
+    background: var(--brume);
     color: var(--ink);
   }
 }
@@ -126,7 +126,7 @@
   font-weight: 600;
 }
 .lg-body ::ng-deep .lg-note {
-  background: var(--ivory);
+  background: var(--brume);
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 20px 22px;

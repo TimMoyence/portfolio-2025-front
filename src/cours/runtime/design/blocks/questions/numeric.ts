@@ -26,7 +26,7 @@ export const numeric = `
   inline-size: 10rem;
   min-width: 0;
   padding: var(--fp-s-3) var(--fp-s-4);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r);
   background: var(--fp-surface);
   color: var(--fp-texte-fort);
@@ -43,7 +43,7 @@ export const numeric = `
 }
 
 :where(.fp-root) .fp-numeric__champ:disabled {
-  background: var(--fp-sand);
+  background: var(--fp-embrun);
   color: var(--fp-ink-mute);
 }
 
@@ -61,7 +61,7 @@ export const numeric = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-pill);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-size: var(--fp-corps);
   font-weight: 600;
   cursor: pointer;

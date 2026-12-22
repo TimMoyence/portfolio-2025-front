@@ -26,7 +26,7 @@ export const sheet = `
   padding: var(--fp-s-1) var(--fp-s-2);
   border: 1px solid var(--fp-bordure);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-sand);
+  background: var(--fp-embrun);
   color: var(--fp-teal-ink);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
@@ -38,7 +38,7 @@ export const sheet = `
   flex: 1 1 auto;
   min-width: 0;
   padding: var(--fp-s-1) var(--fp-s-2);
-  border: 1px solid var(--fp-bordure);
+  border: 1px solid var(--fp-line-champ);
   border-radius: var(--fp-r-sm);
   background: var(--fp-surface);
   color: var(--fp-texte-fort);
@@ -65,8 +65,8 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__entete {
   padding: var(--fp-s-1) var(--fp-s-2);
-  border: 1px solid var(--fp-bordure);
-  background: var(--fp-sand);
+  border: 1px solid var(--fp-line-champ);
+  background: var(--fp-embrun);
   color: var(--fp-texte-fort);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
@@ -84,8 +84,8 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__rang {
   padding: var(--fp-s-1) var(--fp-s-2);
-  border: 1px solid var(--fp-bordure);
-  background: var(--fp-sand);
+  border: 1px solid var(--fp-line-champ);
+  background: var(--fp-embrun);
   color: var(--fp-texte-fort);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
@@ -140,6 +140,7 @@ export const sheet = `
 }
 
 :where(.fp-root) .fp-sheet__cellule--saisie {
+  border-color: var(--fp-line-champ);
   width: calc((var(--fp-sheet-largeur, 8) + 1) * 0.6 * var(--fp-corps) + 2 * var(--fp-s-2));
 }
 
@@ -210,7 +211,7 @@ export const sheet = `
   border: 1px solid var(--fp-teal-deep);
   border-radius: var(--fp-r-pill);
   background: var(--fp-teal-deep);
-  color: var(--fp-cream);
+  color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;
 }

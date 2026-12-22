@@ -10,7 +10,7 @@ import {
   servirJson,
   servirSansContenu,
 } from '../fixtures';
-import { parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import { ouvrirEtParcourir, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
 import { attendreAngular } from '../vitrine/ouvrir';
 
 const ARTICLE = buildRecitDuMatin({ slug: 'morning-brief-2026-11-10' });
@@ -53,9 +53,7 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 const ouvrir = async (page: Page, chemin: string): Promise<void> => {
   await intercepterApi(page, servir);
-  await page.goto(chemin);
-  await expect(page.locator('main h1, main h2').first()).toBeVisible();
-  await parcourir(page);
+  await ouvrirEtParcourir(page, chemin);
 };
 
 test.describe('REC-16 · hors vitrine, le survol attend (hover: hover) et l accent tient 4,5:1', () => {

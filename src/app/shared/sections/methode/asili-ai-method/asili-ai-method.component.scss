@@ -11,7 +11,7 @@
 .ai-method {
   position: relative;
   background: var(--night);
-  color: var(--ivory);
+  color: var(--brume);
   border-radius: var(--r-xl);
   padding: clamp(36px, 5vw, 72px);
   overflow: hidden;
@@ -44,7 +44,7 @@
 
 .ai-method-lead {
   margin-top: 22px;
-  color: rgba(251, 243, 230, 0.66);
+  color: rgba(238, 243, 248, 0.66);
 }
 
 .ai-steps {
@@ -91,7 +91,7 @@
 
 .ai-d {
   font-size: 0.84375rem;
-  color: rgba(251, 243, 230, 0.6);
+  color: rgba(238, 243, 248, 0.6);
   margin-top: 3px;
 }
 
@@ -115,7 +115,7 @@
 .ai-rule-who {
   @include mono.police;
   font-size: 0.75rem;
-  color: rgba(251, 243, 230, 0.55);
+  color: rgba(238, 243, 248, 0.55);
   margin-top: 20px;
   letter-spacing: 0.04em;
 }

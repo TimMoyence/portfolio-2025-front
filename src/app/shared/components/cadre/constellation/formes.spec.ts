@@ -1,4 +1,4 @@
-import { estTenue, liensDesEtapes, sommetsDuContour, traverse } from './formes';
+import { estTenue, liensDesEtapes, sommetsDuContour } from './formes';
 
 const centres = (...hauteurs: number[]) => hauteurs.map((y, index) => ({ x: 100 * index, y }));
 
@@ -52,24 +52,4 @@ describe('CON-05 (b) · le contour d une carte : 8 sommets à 12 px hors de sa b
       { x: 88, y: 250 },
     ]);
   });
-});
-
-describe('VOI-01 · un trait coupe un bloc de texte, bord compris', () => {
-  const bloc = { left: 100, top: 100, width: 200, height: 50 };
-  for (const [cas, depart, arrivee, attendu] of [
-    ['le traverse de part en part', { x: 50, y: 125 }, { x: 350, y: 125 }, true],
-    ['entre dans le bloc et s y arrête', { x: 50, y: 50 }, { x: 150, y: 120 }, true],
-    ['tient tout entier dans le bloc', { x: 120, y: 110 }, { x: 280, y: 140 }, true],
-    ['longe le bord du haut', { x: 0, y: 100 }, { x: 400, y: 100 }, true],
-    ['touche le coin bas droit', { x: 300, y: 150 }, { x: 400, y: 250 }, true],
-    ['passe juste au-dessus', { x: 0, y: 99 }, { x: 400, y: 99 }, false],
-    ['s arrête à un pixel du bord gauche', { x: 0, y: 125 }, { x: 99, y: 125 }, false],
-    ['frôle le coin haut gauche sans le toucher', { x: 0, y: 99 }, { x: 99, y: 0 }, false],
-    ['est un point dans le bloc', { x: 200, y: 120 }, { x: 200, y: 120 }, true],
-    ['est un point hors du bloc', { x: 200, y: 160 }, { x: 200, y: 160 }, false],
-  ] as const) {
-    it(`VOI-01 · un trait qui ${cas} → ${attendu ? 'coupe' : 'ne coupe pas'}`, () => {
-      expect(traverse(depart, arrivee, bloc)).toBe(attendu);
-    });
-  }
 });

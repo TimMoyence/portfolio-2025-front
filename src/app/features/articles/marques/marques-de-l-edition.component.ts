@@ -26,7 +26,7 @@ import { identiteDeRubrique } from '../edition/identite-des-rubriques';
       width: 62%;
       height: 62%;
       fill: none;
-      stroke: var(--cream);
+      stroke: var(--givre);
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;

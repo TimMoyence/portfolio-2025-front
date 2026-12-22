@@ -25,7 +25,7 @@ describe('Identité des rubriques — couleur et picto par rubrique du récit', 
 
   it('donne le neutre à une rubrique inconnue ou vide', () => {
     const neutre = identiteDeRubrique('');
-    expect(neutre.couleur).toBe('#9c9384');
+    expect(neutre.couleur).toBe('#8491a0');
     expect(identiteDeRubrique('cuisine')).toEqual(neutre);
     expect(identiteDeRubrique('hasOwnProperty')).toEqual(neutre);
     expect(RUBRIQUES.map((id) => identiteDeRubrique(id).picto)).not.toContain(neutre.picto);

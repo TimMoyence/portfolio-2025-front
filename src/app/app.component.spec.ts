@@ -53,7 +53,7 @@ describe('AppComponent sur une route sans coquille', () => {
     'app-navbar',
     'app-footer',
     'app-skip-link',
-    'main .pt-24',
+    'main .sous-le-menu',
     'main app-adresse-a-verifier',
   ];
 
@@ -99,6 +99,12 @@ describe('AppComponent sur une route sans coquille', () => {
   });
 });
 
+const rendreLaCoquille = (): HTMLElement => {
+  const fixture = TestBed.createComponent(AppComponent);
+  fixture.detectChanges();
+  return fixture.nativeElement as HTMLElement;
+};
+
 describe('AppComponent', () => {
   beforeEach(async () => {
     await setupTestBed({
@@ -121,48 +127,38 @@ describe('AppComponent', () => {
   });
 
   it('should render the navbar and router outlet shell', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    const compiled = rendreLaCoquille();
     expect(compiled.querySelector('app-navbar')).not.toBeNull();
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 
   it("devrait afficher le skip-link d'accessibilite", () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    const compiled = rendreLaCoquille();
     const skipLink = compiled.querySelector('app-skip-link');
     expect(skipLink).not.toBeNull();
   });
 
   it('devrait contenir un landmark main avec le bon role', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    const compiled = rendreLaCoquille();
     const main = compiled.querySelector('main[role="main"]');
     expect(main).not.toBeNull();
     expect(main?.id).toBe('main-content');
   });
 
   it('place l ecran de nouvel essai de session juste avant la page routee', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('main app-session-retry + router-outlet')).not.toBeNull();
+    const compiled = rendreLaCoquille();
+    expect(
+      compiled.querySelector('main > div:has(> app-session-retry:last-child) + router-outlet'),
+    ).not.toBeNull();
   });
 
   it('devrait contenir le gestionnaire SEO', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    const compiled = rendreLaCoquille();
     expect(compiled.querySelector('app-seo-manager')).not.toBeNull();
   });
 
   it("devrait rendre le footer immediatement (pas de defer pour que SSR/prerender l'inclue)", () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    const compiled = rendreLaCoquille();
     const footerElement = compiled.querySelector('app-footer');
     expect(footerElement).not.toBeNull();
   });

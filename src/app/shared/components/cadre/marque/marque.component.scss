@@ -24,7 +24,7 @@
 }
 
 .asili-logo__metier {
-  @include mono.capitales-mono(0.625rem, 0.14em, var(--ink-mute));
+  @include mono.capitales-mono(0.625rem, 0.14em, var(--text-mute));
   white-space: normal;
 }
 

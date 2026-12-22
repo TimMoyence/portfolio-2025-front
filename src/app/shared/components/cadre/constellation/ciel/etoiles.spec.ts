@@ -1,6 +1,5 @@
-import type { Boite } from '../formes';
 import type { Sommet } from './ciel';
-import { cielVide, dessinerLeCiel, suivreLeCiel, type Ciel, type Place } from './etoiles';
+import { cielVide, marquesDuCiel, suivreLeCiel, type Ciel, type Place } from './etoiles';
 import { ANNEAU } from './figures';
 
 const IMAGE = 1 / 60;
@@ -19,21 +18,15 @@ const pose = (figure: number, sommets: readonly Sommet[]): Ciel => {
   return ciel;
 };
 
-const journal = (ciel: Ciel, reduit: boolean, voiles: readonly Boite[] = []) => {
-  const contexte = document.createElement('canvas').getContext('2d');
-  if (!contexte) throw new Error('pas de contexte 2D');
-  const traits: number[] = [];
-  const etoiles: number[] = [];
-  const longueurs: number[] = [];
-  let depart = { x: 0, y: 0 };
-  spyOn(contexte, 'moveTo').and.callFake((x, y) => (depart = { x, y }));
-  spyOn(contexte, 'lineTo').and.callFake((x, y) =>
-    longueurs.push(Math.round(Math.hypot(x - depart.x, y - depart.y))),
-  );
-  spyOn(contexte, 'stroke').and.callFake(() => traits.push(contexte.globalAlpha));
-  spyOn(contexte, 'fill').and.callFake(() => etoiles.push(contexte.globalAlpha));
-  dessinerLeCiel(contexte, ciel, '#277465', reduit, voiles);
-  return { traits, etoiles, longueurs };
+const journal = (ciel: Ciel, reduit: boolean) => {
+  const marques = marquesDuCiel(ciel, reduit);
+  const segments = marques.filter(({ genre }) => genre === 'trait');
+  return {
+    traits: segments.map(({ opacite }) => opacite),
+    etoiles: marques.filter(({ genre }) => genre === 'halo').map(({ opacite }) => opacite),
+    longueurs: segments.map(({ de, vers }) => Math.round(Math.hypot(vers.x - de.x, vers.y - de.y))),
+    voilees: marques.every(({ voilee }) => voilee),
+  };
 };
 
 describe('CIEL-05 · le passage d une figure à la suivante', () => {
@@ -93,37 +86,6 @@ describe('CIEL-05 · le passage d une figure à la suivante', () => {
   });
 });
 
-describe('VOI-02 · sur la nuit, le ciel passe au quart sous le texte', () => {
-  it('VOI-02 · Cassiopée en rangée, un bloc de texte sur la 3e étoile : ses deux traits et elle au quart, le reste intact', () => {
-    const bloc: Boite = { left: 150, top: -10, width: 100, height: 20 };
-
-    const { traits, etoiles } = journal(pose(CASSIOPEE, rangee(5, 0)), true, [bloc]);
-
-    expect(traits).toEqual([0.2, 0.05, 0.05, 0.2]);
-    expect(etoiles).toEqual([0.5, 0.5, 0.125, 0.5, 0.5]);
-  });
-
-  it('VOI-02 · un segment au tiers de son tracé n atteint pas encore le bloc : intact, puis voilé une fois tracé', () => {
-    const bloc: Boite = { left: 380, top: -10, width: 10, height: 20 };
-    const ciel = pose(DAUPHIN, rangee(5, 0));
-    suivreLeCiel(ciel, en(CASSIOPEE), rangee(5, 0), (1.5 * (3 + 1 / 3)) / 4, false);
-
-    expect(journal(ciel, true, [bloc]).traits).toEqual([0.2, 0.2, 0.2, 0.2]);
-
-    suivreLeCiel(ciel, en(CASSIOPEE), rangee(5, 0), 1, false);
-
-    expect(journal(ciel, true, [bloc]).traits).toEqual([0.2, 0.2, 0.2, 0.05]);
-  });
-
-  it('VOI-02 · c est le centre de l étoile qui décide : à 1 px hors du bloc, elle reste à 0,5', () => {
-    const bloc: Boite = { left: 201, top: -10, width: 40, height: 20 };
-
-    const { etoiles } = journal(pose(CASSIOPEE, rangee(5, 0)), true, [bloc]);
-
-    expect(etoiles).toEqual([0.5, 0.5, 0.5, 0.5, 0.5]);
-  });
-});
-
 describe('CIEL-07 · la figure reste collée à sa boîte', () => {
   it('CIEL-07 · même section, boîte décalée de 40 px pendant le tracé : chaque étoile est à sa nouvelle place à l image suivante, tracé et opacités intacts', () => {
     const ciel = cielVide();
@@ -176,14 +138,15 @@ describe('CIEL-05 · les traits se tracent en 1,5 s, segment après segment', ()
 });
 
 describe('CIEL-04 · CIEL-05 · un décor en fondu qui scintille', () => {
-  it('CIEL-04 · posée : traits à 0,2, étoiles à 0,5', () => {
-    const { traits, etoiles } = journal(pose(CASSIOPEE, rangee(5, 0)), true);
+  it('NUI-3 · posée : traits à 0,5, étoiles entières, toutes voilées derrière le texte', () => {
+    const { traits, etoiles, voilees } = journal(pose(CASSIOPEE, rangee(5, 0)), true);
 
-    expect(traits).toEqual([0.2, 0.2, 0.2, 0.2]);
-    expect(etoiles).toEqual([0.5, 0.5, 0.5, 0.5, 0.5]);
+    expect(traits).toEqual([0.5, 0.5, 0.5, 0.5]);
+    expect(etoiles).toEqual([1, 1, 1, 1, 1]);
+    expect(voilees).toBeTrue();
   });
 
-  it('CIEL-05 · sans réduire, chaque étoile scintille à son rythme entre 0,4 et 0,6', () => {
+  it('CIEL-05 · sans réduire, chaque étoile scintille à son rythme entre 0,84 et 1', () => {
     const ciel = pose(CASSIOPEE, rangee(5, 0));
     suivreLeCiel(ciel, en(CASSIOPEE), rangee(5, 0), 0.7, false);
     const avant = journal(ciel, false).etoiles;
@@ -191,8 +154,8 @@ describe('CIEL-04 · CIEL-05 · un décor en fondu qui scintille', () => {
     const apres = journal(ciel, false).etoiles;
 
     for (const opacite of [...avant, ...apres]) {
-      expect(opacite).toBeGreaterThanOrEqual(0.4 - 1e-9);
-      expect(opacite).toBeLessThanOrEqual(0.6 + 1e-9);
+      expect(opacite).toBeGreaterThanOrEqual(0.84 - 1e-9);
+      expect(opacite).toBeLessThanOrEqual(1 + 1e-9);
     }
     expect(new Set(avant.map((opacite) => opacite.toFixed(4))).size).toBe(5);
     expect(apres).not.toEqual(avant);
