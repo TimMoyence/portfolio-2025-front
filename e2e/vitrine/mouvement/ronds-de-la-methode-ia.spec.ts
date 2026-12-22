@@ -8,7 +8,7 @@ sansMouvement();
 const COUCHE = '.ai-method canvas.couche-de-nuit';
 const DEMI_PERIODE_DU_POINTILLE = 4;
 const NUIT = [10, 14, 18];
-const CREME = 'rgb(255, 250, 242)';
+const BLANC_FROID = 'rgb(246, 249, 252)';
 
 const formeDuRond = (rond: Locator) =>
   rond.evaluate((element) => {
@@ -52,13 +52,13 @@ const pixelALEcran = async (page: Page, { x, y }: { x: number; y: number }): Pro
   );
 };
 
-test('MET-01 · /projets : le rond de Socle & Élan est plein, 60 px, sur le crème', async ({
+test('MET-01 · /projets : le rond de Socle & Élan est plein, 60 px, sur le blanc froid', async ({
   page,
 }) => {
   await ouvrir(page, '/projets');
 
   expect(await formeDuRond(page.locator('app-asili-method .num').first())).toEqual(
-    expect.objectContaining({ largeur: 60, hauteur: 60, arrondi: '50%', fond: CREME }),
+    expect.objectContaining({ largeur: 60, hauteur: 60, arrondi: '50%', fond: BLANC_FROID }),
   );
 });
 

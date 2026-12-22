@@ -22,8 +22,8 @@
   padding: 2.2rem 2.4rem;
   aspect-ratio: 210 / 297;
   background: #fff;
-  border: 1px solid var(--rule, #d8d2c4);
-  box-shadow: 0 1.2rem 2.5rem rgba(12, 9, 2, 0.12);
+  border: 1px solid var(--rule, #d5dfe8);
+  box-shadow: 0 1.2rem 2.5rem rgba(10, 18, 32, 0.12);
   color: #1f1f1f;
   font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
   font-size: clamp(0.72rem, 1.3cqi, 0.95rem);
@@ -118,7 +118,7 @@
 }
 
 .slide-page__morceau[data-ton='accent'] {
-  color: #277c70;
+  color: #277465;
 }
 
 .slide-page__morceau[data-ton='alert'] {
@@ -126,7 +126,7 @@
 }
 
 .slide-page__morceau[data-ton='muted'] {
-  color: #7f7f7f;
+  color: #595959;
 }
 
 .slide-page__marque {

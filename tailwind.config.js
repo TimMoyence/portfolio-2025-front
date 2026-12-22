@@ -7,10 +7,11 @@ module.exports = {
       colors: {
         'scheme-background': 'var(--bg)',
         'scheme-surface': 'var(--surface)',
-        'scheme-surface-hover': 'var(--ivory)',
+        'scheme-surface-hover': 'var(--brume)',
         'scheme-text': 'var(--text-strong)',
         'scheme-text-muted': 'var(--text-mute)',
         'scheme-border': 'var(--border)',
+        'scheme-champ': 'var(--line-champ)',
         'scheme-accent': 'var(--accent)',
         'scheme-accent-hover': 'var(--ink)',
         'scheme-accent-active': 'var(--ink)',

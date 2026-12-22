@@ -2,17 +2,17 @@ import { ID_JE_NE_SAIS_PAS } from '../blocks/rendu/projection';
 
 export const tokens = `
 :where(.fp-root) {
-  --fp-cream: #fffaf2;
-  --fp-ivory: #fbf3e6;
-  --fp-sand: #f1e7d6;
-  --fp-line: #e4d8c4;
+  --fp-givre: #f6f9fc;
+  --fp-brume: #eef3f8;
+  --fp-embrun: #e1e9f1;
+  --fp-line: #d5dfe8;
 
-  --fp-ink: #0c0902;
-  --fp-ink-soft: #3c3529;
-  --fp-ink-mute: #756c5d;
+  --fp-ink: #0a1220;
+  --fp-ink-soft: #344152;
+  --fp-ink-mute: #566476;
 
   --fp-teal: #4fb3a2;
-  --fp-teal-deep: #2f8a78;
+  --fp-teal-deep: #277465;
   --fp-teal-ink: #1c5a50;
   --fp-gold: #e6aa46;
   --fp-gold-deep: #b8822c;
@@ -21,12 +21,12 @@ export const tokens = `
   --fp-confirme: var(--fp-teal-ink);
   --fp-confirme-fond: #eaf6f3;
   --fp-a-revoir: var(--fp-gold-ink);
-  --fp-a-revoir-fond: #fdf4e3;
+  --fp-a-revoir-fond: #fdf0cc;
   --fp-en-cours: var(--fp-ink-soft);
-  --fp-en-cours-fond: var(--fp-sand);
+  --fp-en-cours-fond: var(--fp-embrun);
   --fp-en-attente: var(--fp-ink-mute);
-  --fp-en-attente-fond: var(--fp-cream);
-  --fp-erreur: #c0563c;
+  --fp-en-attente-fond: var(--fp-givre);
+  --fp-erreur: #a4402b;
   --fp-erreur-fond: #fbeae5;
   --fp-juste: #2e7d4f;
   --fp-juste-fond: #e7f4ec;
@@ -46,7 +46,7 @@ export const tokens = `
   --fp-r-lg: 1.25rem;
   --fp-r-pill: 999px;
 
-  --fp-shadow-card: 0 0.25rem 0.875rem rgba(28, 22, 10, 0.06), 0 1.375rem 3.125rem rgba(28, 22, 10, 0.09);
+  --fp-shadow-card: 0 0.25rem 0.875rem rgba(16, 32, 56, 0.06), 0 1.375rem 3.125rem rgba(16, 32, 56, 0.09);
   --fp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --fp-echelle: var(--fp-echelle-imposee, 1.125);
@@ -55,13 +55,14 @@ export const tokens = `
   --fp-marge-carte: var(--fp-marge-carte-imposee, var(--fp-s-4));
   --fp-hauteur-de-toile: var(--fp-hauteur-de-toile-imposee, 100cqh);
 
-  --fp-fond: var(--fp-cream);
+  --fp-fond: var(--fp-givre);
   --fp-surface: #ffffff;
   --fp-texte: var(--fp-ink-soft);
   --fp-texte-fort: var(--fp-ink);
   --fp-bordure: var(--fp-line);
+  --fp-line-champ: #6f7e90;
 
-  --fp-piste: var(--fp-sand);
+  --fp-piste: var(--fp-embrun);
   --fp-remplissage: var(--fp-teal-deep);
 
   --defileur-fond: var(--fp-surface);
@@ -206,7 +207,7 @@ export const base = `
   font-size: 0.75em;
   font-weight: 600;
   letter-spacing: 0.02em;
-  background: var(--fp-sand);
+  background: var(--fp-embrun);
   color: var(--fp-texte-fort);
 }
 
@@ -215,7 +216,7 @@ export const base = `
   border-left-width: var(--fp-s-1);
   border-radius: var(--fp-r);
   padding: var(--fp-s-3);
-  background: var(--fp-ivory);
+  background: var(--fp-brume);
 }
 
 :where(.fp-root) .fp-explications {
@@ -358,8 +359,9 @@ export const base = `
 export const impression = `
 @media print {
   :where(.fp-root) {
-    --fp-cream: #ffffff;
-    --fp-ivory: #ffffff;
+    --fp-givre: #ffffff;
+    --fp-brume: #ffffff;
+    --fp-embrun: #ffffff;
     --fp-a-revoir-fond: #ffffff;
   }
 
@@ -369,6 +371,13 @@ export const impression = `
 
   :where(.fp-root) textarea {
     block-size: auto !important;
+  }
+
+  :where(.fp-root) :is(.fp-story__video, .fp-pro__metier) {
+    --fp-ink: #ffffff;
+    --fp-gold-ink: #ffffff;
+    --fp-givre: var(--fp-ink-soft);
+    --fp-embrun: var(--fp-ink-soft);
   }
 
   :where(.fp-root) [data-testid='valider'],

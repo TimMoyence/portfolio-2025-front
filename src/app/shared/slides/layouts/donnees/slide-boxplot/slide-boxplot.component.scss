@@ -49,7 +49,7 @@ h2 {
 }
 
 .slide-boxplot__label {
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   @include figure.police;
   font-size: clamp(0.78rem, 1.2cqi, 0.95rem);
   font-weight: 700;
@@ -61,13 +61,13 @@ h2 {
 }
 
 .tone-teal {
-  --teinte: #277c70;
+  --teinte: #277465;
 }
 .tone-gold {
   --teinte: #8a5e00;
 }
 .tone-ink {
-  --teinte: #3c3529;
+  --teinte: #344152;
 }
 
 .slide-boxplot__whisker,
@@ -105,7 +105,7 @@ h2 {
   inset-block: 0;
   border: 2px solid var(--teinte);
   border-radius: 0.3rem;
-  background-color: color-mix(in srgb, var(--teinte) 22%, #fffaf2);
+  background-color: color-mix(in srgb, var(--teinte) 36%, #f6f9fc);
   box-sizing: border-box;
 }
 
@@ -119,15 +119,15 @@ h2 {
 .slide-boxplot__median {
   inset-block: -0.2rem;
   width: 0.28rem;
-  background-color: var(--ink, #0c0902);
+  background-color: var(--ink, #0a1220);
 }
 
 .slide-boxplot__mean {
   top: 50%;
   width: 0.8rem;
   height: 0.8rem;
-  border: 2px solid var(--ink, #0c0902);
-  background-color: var(--cream, #fffaf2);
+  border: 2px solid var(--ink, #0a1220);
+  background-color: var(--givre, #f6f9fc);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -135,7 +135,7 @@ h2 {
   position: relative;
   height: 1.4rem;
   margin-left: var(--libelle);
-  border-top: 2px solid var(--ink-soft, #3c3529);
+  border-top: 2px solid var(--ink-soft, #344152);
 }
 
 .slide-boxplot__tick {
@@ -158,13 +158,13 @@ h2 {
 .slide-boxplot__legend-box {
   width: 1.2rem;
   height: 0.8rem;
-  border: 2px solid #277c70;
+  border: 2px solid #277465;
 }
 
 .slide-boxplot__legend-median {
   width: 0.25rem;
   height: 1rem;
-  background-color: var(--ink, #0c0902);
+  background-color: var(--ink, #0a1220);
 }
 
 .slide-boxplot__legend-mean {
@@ -174,7 +174,7 @@ h2 {
 .slide-boxplot__legend-whisker {
   width: 1.2rem;
   height: 2px;
-  background-color: #277c70;
+  background-color: #277465;
 }
 
 .slide-boxplot__reading {

@@ -332,7 +332,7 @@ export async function installerLaSeanceDeSortie(
 
 export async function ouvrirEcranEtudiantB2(
   page: Page,
-  ecrans: readonly EcranCatalogue[],
+  ecrans: readonly object[],
   ecranCourant: number,
 ): Promise<void> {
   const { sessionId, participantId, jeton, code } = SEANCE_B2;

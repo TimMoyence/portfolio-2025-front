@@ -19,7 +19,7 @@
         </label>
 
         <div
-          class="rounded-form border border-scheme-border w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-down.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
+          class="rounded-form border border-scheme-champ w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-down.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
           [class.border-scheme-danger]="enErreur(besoinCtrl)"
         >
           <select
@@ -74,7 +74,7 @@
               id="{{ role }}"
               [attr.aria-invalid]="enErreur(activite) || null"
               [attr.aria-describedby]="enErreur(activite) ? 'role-erreur' : null"
-              class="size-5 border-scheme-border"
+              class="size-5 border-scheme-champ"
             />
           </label>
         }
@@ -102,7 +102,7 @@
               [appBornesDeSaisie]="field.bornes ?? null"
               [appFormatDeContact]="field.format ?? null"
               placeholder=" "
-              class="peer block w-full rounded-form border border-scheme-border px-3 py-2 focus:border-scheme-accent focus:outline-none"
+              class="peer block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
               #control="ngModel"
               [attr.aria-invalid]="enErreur(control) || null"
               [attr.aria-describedby]="enErreur(control) ? field.key + '-erreur' : null"
@@ -151,7 +151,7 @@
           [appBornesDeSaisie]="bornesDuMessage"
           [(ngModel)]="contactForm.message"
           placeholder=" "
-          class="peer block w-full min-h-[11.25rem] md:min-h-[17rem] rounded-form border border-scheme-border px-3 py-2 focus:border-scheme-accent focus:outline-none"
+          class="peer block w-full min-h-[11.25rem] md:min-h-[17rem] rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
           #messageCtrl="ngModel"
           [attr.aria-invalid]="enErreur(messageCtrl) || null"
           [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"

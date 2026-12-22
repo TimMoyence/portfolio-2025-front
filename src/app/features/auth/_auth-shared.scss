@@ -8,13 +8,13 @@
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   min-height: clamp(620px, 88vh, 920px);
-  background: var(--cream);
+  background: var(--givre);
 }
 
 .auth-aside {
   position: relative;
   background: var(--night);
-  color: var(--ivory);
+  color: var(--brume);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -80,7 +80,7 @@
   color: var(--teal-deep);
 }
 .auth-aside-mid p {
-  color: rgba(251, 243, 230, 0.66);
+  color: rgba(238, 243, 248, 0.66);
   font-size: 1rem;
   margin-top: 20px;
   max-width: 42ch;
@@ -98,7 +98,7 @@
   display: grid;
   place-items: center;
   padding: clamp(40px, 6vh, 80px) clamp(24px, 5vw, 80px);
-  background: var(--cream);
+  background: var(--givre);
   position: relative;
 }
 .auth-card {
@@ -130,7 +130,7 @@ h1 em {
   padding: 13px;
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: var(--cream);
+  background: var(--givre);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -144,7 +144,7 @@ h1 em {
 }
 .auth-google {
   @include survol.survol {
-    background: var(--ivory);
+    background: var(--brume);
     box-shadow: var(--shadow-soft);
   }
 }

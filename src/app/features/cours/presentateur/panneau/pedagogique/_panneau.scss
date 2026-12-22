@@ -4,12 +4,12 @@
   display: grid;
   gap: 0.45rem;
   padding-block-start: 0.85rem;
-  border-block-start: 1px solid rgba(12, 9, 2, 0.12);
+  border-block-start: 1px solid rgba(10, 18, 32, 0.12);
 }
 
 @mixin intitule {
   margin: 0;
-  color: var(--teal-deep, #277c70);
+  color: var(--teal-deep, #277465);
   @include mono.police;
   font-size: 0.67rem;
   letter-spacing: 0.08em;
@@ -18,15 +18,15 @@
 
 @mixin discret {
   margin: 0;
-  color: var(--ink-mute, #766f63);
+  color: var(--ink-mute, #566476);
   font-size: 0.72rem;
 }
 
 @mixin bouton {
-  border: 1px solid rgba(12, 9, 2, 0.16);
+  border: 1px solid rgba(10, 18, 32, 0.16);
   border-radius: 0.45rem;
   background: var(--teal, #4fb3a2);
-  color: var(--ivory, #fbf3e6);
+  color: var(--brume, #eef3f8);
   cursor: pointer;
   font: inherit;
   padding: 0.45rem 0.65rem;
@@ -35,10 +35,10 @@
 @mixin champ {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid var(--line-champ, #8f8169);
+  border: 1px solid var(--line-champ, #6f7e90);
   border-radius: 0.55rem;
-  background: var(--ivory, #fbf3e6);
-  color: var(--ink, #0c0902);
+  background: var(--brume, #eef3f8);
+  color: var(--ink, #0a1220);
   font: inherit;
   padding: 0.6rem 0.7rem;
 

@@ -70,7 +70,7 @@ test.describe('sans mouvement', () => {
 
     await expect(page.locator(COUCHE_DE_LA_BANDE)).toHaveCount(1);
     await expect(page.locator(COUCHE_DE_LA_BANDE)).toHaveAttribute('aria-hidden', 'true');
-    expect(await fondDe(page, '.cta')).toBe('rgb(12, 9, 2)');
+    expect(await fondDe(page, '.cta')).toBe('rgb(10, 18, 32)');
   });
 
   test('CON-06 · CON-05 · les étapes de /presentation se dessinent sur la couche de la fenêtre de nuit', async ({

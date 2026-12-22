@@ -29,7 +29,7 @@
 .slide-reflection__context {
   max-width: 50rem;
   margin: 0;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-size: 1.05rem;
   line-height: 1.55;
   text-align: center;
@@ -85,14 +85,14 @@
   margin-top: 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   line-height: 1.55;
   text-align: left;
 }
 
 .slide-reflection__debrief summary {
   cursor: pointer;
-  color: var(--teal-dark);
+  color: var(--teal-deep);
   font-weight: 700;
 }
 

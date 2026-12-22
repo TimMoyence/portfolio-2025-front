@@ -38,7 +38,7 @@ $hauteur-de-toile-imprimee: math.div($largeur-imprimee * 9, 16);
   gap: 0.5rem;
 
   [aria-pressed='true'] {
-    outline: 2px solid var(--teal-deep, #277c70);
+    outline: 2px solid var(--teal-deep, #277465);
     outline-offset: 2px;
   }
 }

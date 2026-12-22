@@ -22,7 +22,17 @@ import {
 
 const FENETRE_ETROITE = { width: 700, height: 600 } as const;
 
-const TEINTES_DE_PAPIER = ['rgb(255, 250, 242)', 'rgb(251, 243, 230)', 'rgb(253, 244, 227)'];
+const BLANC_FROID = 'rgb(246, 249, 252)';
+
+const TEINTES_DE_PAPIER = [
+  BLANC_FROID,
+  'rgb(238, 243, 248)',
+  'rgb(225, 233, 241)',
+  'rgb(253, 240, 204)',
+  'rgb(255, 250, 242)',
+  'rgb(251, 243, 230)',
+  'rgb(253, 244, 227)',
+];
 
 const DEFILEMENT_DU_PARCOURS_MS = 2600;
 
@@ -188,7 +198,7 @@ test.describe('livret papier imprimé', () => {
   });
 
   for (const vue of ['sujet', 'corrige'] as const) {
-    test(`le ${vue} s’imprime sur fond blanc, sans aplat crème ni ivoire qu’une impression en série multiplierait`, async ({
+    test(`PAL-3 · le ${vue} s’imprime sur fond blanc, sans aucun aplat de papier ni d’ambre`, async ({
       page,
     }) => {
       await imprimerEnFenetreLarge(page, 'b2-02', vue);
@@ -201,6 +211,11 @@ test.describe('livret papier imprimé', () => {
 
       expect(elements.length).toBeGreaterThan(0);
       expect([...new Set(aplats)]).toEqual([]);
+      await expect(page.locator('body')).toHaveCSS('background-image', 'none');
+
+      await page.emulateMedia({ media: 'screen' });
+      const { elements: aLEcran } = await livretImprime(page);
+      expect(aLEcran.map(({ fond }) => fond)).toContain(BLANC_FROID);
     });
   }
 

@@ -64,6 +64,18 @@ describe('contrastesInsuffisants — rapport de contraste du texte réellement a
     ).toEqual([]);
   });
 
+  it('lit le texte d’un shadow DOM, sur le fond et sous l’opacité de son hôte', () => {
+    scene.innerHTML = '<div style="background:#000000"></div><div style="opacity:0.3"></div>';
+    const [sombre, pale] = [...scene.children].map((hote) => hote.attachShadow({ mode: 'open' }));
+    sombre.innerHTML = '<p style="color:#ffffff">clair</p><p style="color:#333333">sombre</p>';
+    pale.innerHTML = '<p style="color:#000000">effacé</p>';
+
+    expect(contrastesInsuffisants(scene).map((ecart) => ecart.split(' ')[1])).toEqual([
+      'sombre',
+      'effacé',
+    ]);
+  });
+
   it('dit quand rien n’a pu être mesuré, plutôt que de passer en silence', () => {
     expect(
       poser('<p style="background-image:linear-gradient(#fff,#fff);color:#000">sur image</p>'),

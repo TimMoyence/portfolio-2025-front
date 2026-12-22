@@ -55,8 +55,8 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       box-sizing: border-box;
       inline-size: 100%;
       block-size: 100dvh;
-      background: var(--cream, #fffaf2);
-      color: var(--ink, #0c0902);
+      background: var(--givre, #f6f9fc);
+      color: var(--ink, #0a1220);
       overflow: hidden;
     }
 
@@ -82,7 +82,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-toolbar__eyebrow {
-      color: var(--teal-deep, #277c70);
+      color: var(--teal-deep, #277465);
       font-family: var(--font-mono, monospace);
       font-variant-ligatures: none;
       font-size: 0.68rem;
@@ -91,7 +91,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-toolbar__title {
-      color: var(--ink, #0c0902);
+      color: var(--ink, #0a1220);
       font-family: var(--font-display, Georgia, serif);
       font-size: clamp(1.4rem, 2.4vw, 2.2rem);
     }
@@ -106,10 +106,10 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       position: fixed;
       inset: auto 1rem 1rem auto;
       z-index: 10;
-      color: var(--ink-mute, #766f63);
-      background: rgba(251, 243, 230, 0.9);
+      color: var(--ink-mute, #566476);
+      background: rgba(238, 243, 248, 0.9);
       padding: 0.35rem 0.7rem;
-      border: 1px solid rgba(12, 9, 2, 0.12);
+      border: 1px solid rgba(10, 18, 32, 0.12);
       border-radius: 999px;
       backdrop-filter: blur(10px);
       font-family: var(--font-mono, monospace);
@@ -123,10 +123,10 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       inline-size: 2.5rem;
       block-size: 2.5rem;
       padding: 0;
-      border: 1px solid rgba(12, 9, 2, 0.16);
+      border: 1px solid rgba(10, 18, 32, 0.16);
       border-radius: 999px;
-      background: var(--ivory, #fbf3e6);
-      color: var(--teal-deep, #277c70);
+      background: var(--brume, #eef3f8);
+      color: var(--teal-deep, #277465);
       font: inherit;
       font-size: 0;
       cursor: pointer;
@@ -151,7 +151,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       box-sizing: border-box;
       margin-inline: auto;
       padding: clamp(1rem, 3vw, 2.5rem);
-      background: var(--cream, #fffaf2);
+      background: var(--givre, #f6f9fc);
       overflow: hidden;
     }
 
@@ -197,7 +197,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-flux[data-etat='refuse'] {
-      background-color: var(--danger, #c0563c);
+      background-color: var(--danger, #a4402b);
       opacity: 1;
     }
   `,

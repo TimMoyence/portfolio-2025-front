@@ -75,7 +75,7 @@ export const pulse = `
   gap: var(--fp-s-2);
   padding: var(--fp-s-2) var(--fp-s-3);
   border-radius: var(--fp-r);
-  background: var(--fp-ivory);
+  background: var(--fp-brume);
 }
 
 :where(.fp-root) .fp-pulse__compte {

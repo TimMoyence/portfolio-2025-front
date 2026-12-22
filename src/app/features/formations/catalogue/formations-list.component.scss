@@ -54,7 +54,7 @@
   &[aria-pressed='true'] {
     background: var(--teal-deep);
     border-color: var(--teal-deep);
-    color: var(--cream);
+    color: var(--givre);
 
     .nombre {
       color: inherit;
@@ -115,7 +115,7 @@
 .formation {
   border-radius: var(--r-xl);
   border: 1px solid var(--line);
-  background: rgba(255, 250, 242, 0.6);
+  background: rgba(246, 249, 252, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: clamp(28px, 3.5vw, 44px);
@@ -129,11 +129,11 @@
     border-color: rgba(var(--teal-rgb), 0.42);
     background:
       radial-gradient(circle at 88% 8%, rgba(var(--teal-rgb), 0.16), transparent 30%),
-      rgba(255, 250, 242, 0.78);
+      rgba(246, 249, 252, 0.78);
 
     .badge {
       background: var(--teal-deep);
-      color: var(--cream);
+      color: var(--givre);
     }
 
     .price {

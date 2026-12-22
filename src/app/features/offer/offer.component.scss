@@ -13,7 +13,7 @@
   display: grid;
   grid-template-rows: auto 1fr auto auto;
   gap: 14px;
-  @include cartes.carte-ivoire(clamp(24px, 3vw, 36px));
+  @include cartes.carte-brume(clamp(24px, 3vw, 36px));
 
   &:first-child {
     border-color: var(--teal-deep);
@@ -83,7 +83,7 @@
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--r-lg);
   background: var(--ink);
-  color: var(--ivory);
+  color: var(--brume);
   text-decoration: none;
 
   .arrow {
@@ -117,7 +117,7 @@
 }
 
 .diagnostic-texte {
-  color: rgba(251, 243, 230, 0.78);
+  color: rgba(238, 243, 248, 0.78);
   max-width: 60ch;
 }
 

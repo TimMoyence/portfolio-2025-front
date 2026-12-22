@@ -49,7 +49,7 @@ ${colonnesFixes} {
 }
 
 ${colonnesFixesApresDefilement} {
-  box-shadow: 0.5rem 0 0.5rem -0.375rem rgba(12, 9, 2, 0.22);
+  box-shadow: 0.5rem 0 0.5rem -0.375rem rgba(10, 18, 32, 0.22);
 }
 
 ${defileur}::after {
@@ -60,7 +60,7 @@ ${defileur}::after {
   right: 0;
   z-index: 2;
   inline-size: 1.75rem;
-  background: linear-gradient(to left, rgba(12, 9, 2, 0.18), rgba(12, 9, 2, 0));
+  background: linear-gradient(to left, rgba(10, 18, 32, 0.18), rgba(10, 18, 32, 0));
   opacity: 0;
   pointer-events: none;
 }

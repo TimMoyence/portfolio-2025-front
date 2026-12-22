@@ -1,24 +1,15 @@
-import { readFileSync } from 'node:fs';
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { zContactResponseDto } from '../../contrat/zod.gen';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirJson, servirRefus, servirSansContenu } from '../fixtures';
-import { parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import { FICHES_DES_PROJETS, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
 import { ouvrir as ouvrirLaPage, sansContenu } from './ouvrir';
-
-const FICHES = (
-  JSON.parse(readFileSync('src/assets/seo/seo-metadata.json', 'utf8')) as {
-    pages: readonly { id: string; path: string }[];
-  }
-).pages
-  .filter(({ id }) => id.startsWith('projet-'))
-  .map(({ path }) => path);
 
 const PAGES_VITRINE = [
   '/',
   '/offer',
   '/projets',
-  ...FICHES,
+  ...FICHES_DES_PROJETS,
   '/presentation',
   '/formations',
   '/formations/cours',
@@ -32,7 +23,7 @@ const tealHorsAccent = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const AUTRES_TEALS = ['79, 179, 162', '108, 195, 180', '47, 127, 116', '28, 90, 80'];
     const ACCENT = '39, 116, 101';
-    const CREME = 'rgb(255, 250, 242)';
+    const BLANC_FROID = 'rgb(246, 249, 252)';
     const canaux = (couleur: string): string =>
       /^rgba?\((\d+), (\d+), (\d+)/.exec(couleur)?.slice(1, 4).join(', ') ?? '';
     const ecarts: string[] = [];
@@ -51,7 +42,7 @@ const tealHorsAccent = (page: Page): Promise<string[]> =>
       if (action && AUTRES_TEALS.includes(fond)) {
         ecarts.push(`action ${nom} sur ${style.backgroundColor}`);
       }
-      if (action && fond === ACCENT && style.color !== CREME) {
+      if (action && fond === ACCENT && style.color !== BLANC_FROID) {
         ecarts.push(`action ${nom} en ${style.color} sur l accent`);
       }
     }
@@ -76,12 +67,12 @@ test.describe('REC-16 · les pages de vente se lisent à 4,5:1', () => {
       const sonde = document.createElement('p');
       sonde.id = 'sonde';
       sonde.textContent = 'sonde';
-      sonde.style.cssText = 'color: #8a8172; font-size: 16px; font-weight: 400';
+      sonde.style.cssText = 'color: #7d8896; font-size: 16px; font-weight: 400';
       document.body.append(sonde);
     });
 
     expect(await page.locator('#sonde').evaluate(contrastesInsuffisants)).toEqual([
-      '« sonde » 3.24:1 < 4.5:1',
+      '« sonde » 3.10:1 < 4.5:1',
     ]);
   });
 
@@ -93,7 +84,7 @@ test.describe('REC-16 · les pages de vente se lisent à 4,5:1', () => {
       expect(await violationsAxe(page)).toEqual([]);
     });
 
-    test(`REC-16 · ${chemin} : un seul accent, crème dessus`, async ({ page }) => {
+    test(`REC-16 · ${chemin} : un seul accent, blanc froid dessus`, async ({ page }) => {
       await ouvrir(page, chemin);
 
       expect(await tealHorsAccent(page)).toEqual([]);

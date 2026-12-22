@@ -29,7 +29,7 @@ const MARQUES: Readonly<Record<string, IdentiteDeRubrique>> = {
 };
 
 const NEUTRE: IdentiteDeRubrique = {
-  couleur: '#9c9384',
+  couleur: '#8491a0',
   picto: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4',
 };
 

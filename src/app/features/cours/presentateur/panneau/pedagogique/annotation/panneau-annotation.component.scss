@@ -8,7 +8,7 @@
   @include panneau.bloc;
 
   label {
-    color: var(--ink-mute, #766f63);
+    color: var(--ink-mute, #566476);
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -33,6 +33,6 @@
   min-height: 1rem;
 
   &[data-etat='echec'] {
-    color: var(--danger, #c0563c);
+    color: var(--danger, #a4402b);
   }
 }

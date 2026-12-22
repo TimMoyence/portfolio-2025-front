@@ -19,7 +19,7 @@
 
 .slide-chart__eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--teal-dark);
+  color: var(--teal-deep);
   @include figure.police;
   font-size: 0.73rem;
   font-weight: 700;
@@ -30,7 +30,7 @@
 h2 {
   max-width: 22ch;
   margin: 0;
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(2.25rem, 5cqi, 4.7rem);
   font-weight: 400;
@@ -41,7 +41,7 @@ h2 {
 .slide-chart__context {
   max-width: 58ch;
   margin: 1rem 0 0;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-size: clamp(1rem, 1.4cqi, 1.15rem);
   line-height: 1.5;
 }
@@ -53,12 +53,12 @@ h2 {
 .slide-chart__description {
   margin: 0;
   max-width: 72ch;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   line-height: 1.5;
 }
 
 .slide-chart__defileur {
-  --defileur-fond: var(--cream, #fffaf2);
+  --defileur-fond: var(--givre, #f6f9fc);
   container-type: normal;
 }
 
@@ -116,7 +116,7 @@ h2 {
 
 .slide-chart__axis-title {
   bottom: calc(100% + 1rem);
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   font-weight: 800;
 }
 
@@ -147,7 +147,7 @@ h2 {
 .slide-chart__base {
   bottom: 0;
   height: 2px;
-  background-color: var(--ink-soft, #3c3529);
+  background-color: var(--ink-soft, #344152);
   transform: translateY(50%);
 }
 
@@ -179,8 +179,8 @@ h2 {
   left: 0;
   height: var(--hauteur);
   border-radius: 0.35rem 0.35rem 0 0;
-  background-color: var(--bar, #277c70);
-  opacity: 0.15;
+  background-color: var(--bar, #277465);
+  opacity: 0;
   transform: scaleY(0.06);
   transform-origin: bottom;
   transition:
@@ -196,7 +196,7 @@ h2 {
 .slide-chart__value,
 .slide-chart__point-value {
   position: absolute;
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   @include figure.police;
   font-weight: 700;
   line-height: 1;
@@ -257,7 +257,7 @@ h2 {
   flex: none;
   width: 0.8rem;
   height: 0.8rem;
-  background-color: var(--bar, #277c70);
+  background-color: var(--bar, #277465);
 }
 
 .slide-chart__marqueur[data-marqueur='rond'] {
@@ -271,7 +271,7 @@ h2 {
 .slide-chart__marqueur--barre,
 .slide-chart__point {
   position: absolute;
-  opacity: 0.15;
+  opacity: 0;
   transition: opacity 240ms ease;
 }
 
@@ -291,7 +291,7 @@ h2 {
   left: var(--x);
   width: 0.95rem;
   height: 0.95rem;
-  box-shadow: 0 0 0 2px var(--cream, #fffaf2);
+  box-shadow: 0 0 0 2px var(--givre, #f6f9fc);
   transform: var(--place);
 }
 
@@ -315,12 +315,12 @@ h2 {
 
 .slide-chart__line {
   fill: none;
-  stroke: var(--bar, #277c70);
+  stroke: var(--bar, #277465);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  opacity: 0.18;
+  opacity: 0;
   transition: opacity 300ms ease;
 }
 
@@ -332,7 +332,7 @@ h2 {
   position: absolute;
   bottom: var(--y);
   left: calc(var(--x) + 1.15rem);
-  color: var(--ink, #0c0902);
+  color: var(--ink, #0a1220);
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: clamp(0.78rem, 1.2cqi, 0.95rem);
   font-weight: 700;
@@ -358,7 +358,7 @@ h2 {
 
 .slide-chart__takeaway {
   margin: 0;
-  color: var(--ink-soft, #3c3529);
+  color: var(--ink-soft, #344152);
   font-size: clamp(1rem, 1.4cqi, 1.2rem);
   font-weight: 650;
   line-height: 1.45;
@@ -391,13 +391,13 @@ h2 {
 }
 
 .tone-teal {
-  --bar: #277c70;
+  --bar: #277465;
 }
 .tone-gold {
   --bar: #8a5e00;
 }
 .tone-ink {
-  --bar: #0c0902;
+  --bar: #0a1220;
 }
 
 @container (max-width: 44rem) {

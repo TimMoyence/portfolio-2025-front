@@ -282,8 +282,8 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       flex-direction: column;
       overflow: hidden;
       transform-origin: 0 0;
-      color: var(--ink, #0c0902);
-      background: var(--cream, #fffaf2);
+      color: var(--ink, #0a1220);
+      background: var(--givre, #f6f9fc);
     }
 
     .cours-toile__scene {
@@ -323,9 +323,9 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       display: inline-block;
       margin: 1rem 0 0;
       padding: 0.6rem 1.1rem;
-      border: 1px solid rgba(12, 9, 2, 0.16);
+      border: 1px solid rgba(10, 18, 32, 0.16);
       border-radius: 0.5rem;
-      color: var(--ink, #0c0902);
+      color: var(--ink, #0a1220);
       background: var(--paper, #ffffff);
       font-family: inherit;
       font-size: 1rem;
@@ -356,7 +356,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
 
     .cours-piece-jointe--lien:hover,
     .cours-piece-jointe--lien:focus-visible {
-      border-color: var(--ink, #0c0902);
+      border-color: var(--ink, #0a1220);
     }
 
     .cours-piece-jointe span {
@@ -390,7 +390,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       gap: 0.5rem;
       box-sizing: border-box;
       padding: 1rem 1.5rem 1rem 1rem;
-      border-inline-start: 1px solid rgba(12, 9, 2, 0.12);
+      border-inline-start: 1px solid rgba(10, 18, 32, 0.12);
     }
 
     :host(.cours-presentation--renvoi-reduit) .cours-renvoi {
@@ -399,7 +399,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
 
     .cours-renvoi__legende {
       margin: 0;
-      color: #6d665b;
+      color: #566476;
       font-size: 0.85rem;
       font-weight: 600;
     }
@@ -411,9 +411,9 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       min-block-size: 0;
       inline-size: 100%;
       overflow: hidden;
-      border: 1px solid rgba(12, 9, 2, 0.16);
+      border: 1px solid rgba(10, 18, 32, 0.16);
       border-radius: 0.5rem;
-      background: var(--cream, #fffaf2);
+      background: var(--givre, #f6f9fc);
     }
 
     .cours-renvoi__toile {

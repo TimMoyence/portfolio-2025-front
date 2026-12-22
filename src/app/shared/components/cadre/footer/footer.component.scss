@@ -10,7 +10,7 @@
 }
 
 .asili-footer {
-  background: rgba(251, 243, 230, 0.5);
+  background: rgba(238, 243, 248, 0.5);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-top: 1px solid var(--line);
@@ -58,7 +58,7 @@
   height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: var(--cream);
+  background: var(--givre);
   color: var(--ink-soft);
   transition:
     background 0.2s var(--ease),
@@ -68,7 +68,7 @@
 
 .asili-footer__social-link {
   @include survol.survol-ou-focus {
-    background: var(--ivory);
+    background: var(--brume);
     color: var(--teal-deep);
     border-color: var(--teal-deep);
   }

@@ -68,9 +68,9 @@ interface LigneDEnigme extends ProgressionEnigme {
       display: grid;
       gap: 0.5rem;
       padding: var(--s-3, 20px);
-      border: 1px solid var(--line, #e4d8c4);
+      border: 1px solid var(--line, #d5dfe8);
       border-radius: 12px;
-      background: var(--ivory, #fbf3e6);
+      background: var(--brume, #eef3f8);
     }
 
     .activite-section h3 {
@@ -87,7 +87,7 @@ interface LigneDEnigme extends ProgressionEnigme {
     .activite-section th,
     .activite-section td {
       padding: 0.25rem 0.4rem;
-      border-bottom: 1px solid var(--line, #e4d8c4);
+      border-bottom: 1px solid var(--line, #d5dfe8);
       text-align: start;
     }
 

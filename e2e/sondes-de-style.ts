@@ -1,6 +1,15 @@
-import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { expect, type Page } from '@playwright/test';
 
 const AXE = 'node_modules/axe-core/axe.min.js';
+
+export const FICHES_DES_PROJETS = (
+  JSON.parse(readFileSync('src/assets/seo/seo-metadata.json', 'utf8')) as {
+    pages: readonly { id: string; path: string }[];
+  }
+).pages
+  .filter(({ id }) => id.startsWith('projet-'))
+  .map(({ path }) => path);
 
 export const parcourir = async (page: Page): Promise<void> => {
   await page.evaluate(async () => {
@@ -11,6 +20,12 @@ export const parcourir = async (page: Page): Promise<void> => {
     window.scrollTo(0, 0);
     await document.fonts.ready;
   });
+};
+
+export const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
+  await page.goto(chemin);
+  await expect(page.locator('main h1, main h2').first()).toBeVisible();
+  await parcourir(page);
 };
 
 export const violationsAxe = async (page: Page, zone?: string): Promise<string[]> => {

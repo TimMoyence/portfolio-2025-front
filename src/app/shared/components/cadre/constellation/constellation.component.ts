@@ -252,7 +252,7 @@ const lireLesCouleurs = (): { readonly jour: Couleurs; readonly nuit: Couleurs }
   const lueur = styles.getPropertyValue('--glow').trim() || '#5b8cff';
   return {
     jour: { trait: styles.getPropertyValue('--teal').trim() || '#4fb3a2', lueur },
-    nuit: { trait: styles.getPropertyValue('--cream').trim() || '#fffaf2', lueur },
+    nuit: { trait: styles.getPropertyValue('--givre').trim() || '#f6f9fc', lueur },
   };
 };
 
