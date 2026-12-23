@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { ouvrir, sansContenu } from './ouvrir';
-import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../porte-ssr';
-import { MOTS_TECHNIQUES_DU_DIAGNOSTIC, motsTrouves } from '../../src/testing/texte/mots-entiers';
+import { ouvrir, sansContenu } from '../ouvrir';
+import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../../porte-ssr';
+import {
+  MOTS_TECHNIQUES_DU_DIAGNOSTIC,
+  motsTrouves,
+} from '../../../src/testing/texte/mots-entiers';
 
 interface PageDuSeo {
   readonly id: string;

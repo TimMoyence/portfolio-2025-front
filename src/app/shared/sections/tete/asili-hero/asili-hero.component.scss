@@ -86,6 +86,16 @@
   display: none;
 }
 
+@include bp.mobile {
+  .hero-texte {
+    gap: 0.75rem;
+  }
+
+  .hero .kicker {
+    letter-spacing: 0.12em;
+  }
+}
+
 @include bp.tablet {
   .hero-grid:has(.hero-visuel > *) {
     grid-template-columns: 1fr;

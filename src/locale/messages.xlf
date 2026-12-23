@@ -6274,21 +6274,21 @@ Je penche pour la candidature A, mais dis-moi laquelle correspond le mieux au po
         <source>« Je penche pour la candidature A »</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dec.avis.refaire.rien" datatype="html">
         <source>Rien, elle demande un avis</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
-          <context context-type="linenumber">224</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dec.avis.lecon" datatype="html">
         <source>Un avis glissé dans la demande tire la réponse vers lui, même dit avec prudence. Donnez les pièces et les critères, et gardez votre avis pour après.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-decideurs.ts</context>
-          <context context-type="linenumber">231</context>
+          <context context-type="linenumber">233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.se-relire.nom" datatype="html">
@@ -6648,126 +6648,126 @@ Je penche pour la candidature A, mais dis-moi laquelle correspond le mieux au po
         <source>Une note de 1 à 10 pour chaque version</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">175</context>
+          <context context-type="linenumber">176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.ordre.refaire.inverse" datatype="html">
         <source>De juger une seconde fois, les versions inversées</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">179</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.ordre.refaire.detail" datatype="html">
         <source>Une explication plus détaillée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">179</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.ordre.lecon" datatype="html">
         <source>L’ordre de présentation pèse sur le verdict d’une IA juge. Faites juger deux fois, dans les deux ordres ; si les verdicts divergent, comptez une égalité.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">186</context>
+          <context context-type="linenumber">188</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.nom" datatype="html">
         <source>Donner sa piste à l’IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">191</context>
+          <context context-type="linenumber">193</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.situation" datatype="html">
         <source>Vous cherchez un bug avec une IA, et vous avez une idée de sa cause.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.1" datatype="html">
         <source>Le total de la facture est faux. Je crois que ça vient de l’arrondi, mais je n’en suis pas sûr.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">196</context>
+          <context context-type="linenumber">198</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.question" datatype="html">
         <source>Si l’arrondi n’y est pour rien, que risque cette phrase ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">202</context>
+          <context context-type="linenumber">204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.suit" datatype="html">
         <source>L’IA peut suivre votre piste fausse</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">204</context>
+          <context context-type="linenumber">206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.rien" datatype="html">
         <source>Rien : l’IA cherche d’elle-même</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">205</context>
+          <context context-type="linenumber">207</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.contredit" datatype="html">
         <source>Peu : l’IA vous contredit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.situation" datatype="html">
         <source>Une collègue fait relire à une IA une requête SQL trop lente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.1" datatype="html">
         <source>Voici ma requête. Elle est lente : je pense qu’il manque un index sur la date.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">216</context>
+          <context context-type="linenumber">218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.question" datatype="html">
         <source>Comment demander sans orienter l’IA ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">221</context>
+          <context context-type="linenumber">223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.sure" datatype="html">
         <source>Ajouter « j’en suis presque sûre »</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.plan" datatype="html">
         <source>Donner la requête et son plan d’exécution, sans la piste</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">225</context>
+          <context context-type="linenumber">229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.refaire.confirmer" datatype="html">
         <source>Demander de confirmer l’index</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="icd.dev.piste.lecon" datatype="html">
         <source>Une piste glissée dans la demande tire la réponse vers elle, même dite avec prudence. Donnez les faits, gardez votre hypothèse, puis comparez-la à ce que l’IA trouve.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/contredire/paris-developpeurs.ts</context>
-          <context context-type="linenumber">234</context>
+          <context context-type="linenumber">238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="preuve.icd.se-corriger.modeles" datatype="html">
@@ -12879,31 +12879,37 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement : aucun cookie de mesure d’audience ni de publicité.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/cookie-banner/cookie-banner.component.html</context>
-          <context context-type="linenumber">11,14</context>
+          <context context-type="linenumber">13,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookieBannerEnSavoirPlus" datatype="html">
         <source>En savoir plus</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/cookie-banner/cookie-banner.component.html</context>
-          <context context-type="linenumber">19,23</context>
+          <context context-type="linenumber">21,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookieBannerCompris" datatype="html">
         <source> J’ai compris </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/cookie-banner/cookie-banner.component.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">31,33</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="footerLogoAlt" datatype="html">
-        <source>Asili Design — accueil</source>
+      <trans-unit id="navLogoHomeAriaLabel" datatype="html">
+        <source>Asili Design Sites web &amp; apps mobiles, accueil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.html</context>
           <context context-type="linenumber">8,9</context>
         </context-group>
-        <note priority="1" from="description">Footer logo alt</note>
-        <note priority="1" from="meaning">footer.logo.alt</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="footerBrandBaseline" datatype="html">
         <source>« Asili » — la racine, l&apos;essentiel : des sites et des apps qui disent votre métier, et qu&apos;on trouve.</source>
@@ -12993,37 +12999,30 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Navigation principale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
         <note priority="1" from="description">Main navigation landmark</note>
         <note priority="1" from="meaning">navbar.landmark</note>
-      </trans-unit>
-      <trans-unit id="navLogoHomeAriaLabel" datatype="html">
-        <source>Asili Design — accueil</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">12,13</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="navCtaParlerDeMonSite" datatype="html">
         <source>Parler de mon site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">125,128</context>
+          <context context-type="linenumber">132,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
         <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">135,136</context>
+          <context context-type="linenumber">142,143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navUserMenuLabel" datatype="html">
         <source>Menu utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">151,152</context>
+          <context context-type="linenumber">158,159</context>
         </context-group>
         <note priority="1" from="description">User dropdown label</note>
         <note priority="1" from="meaning">navbar.user.label</note>
@@ -13032,7 +13031,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Espace utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">196,197</context>
+          <context context-type="linenumber">203,204</context>
         </context-group>
         <note priority="1" from="description">Auth button label</note>
         <note priority="1" from="meaning">navbar.auth.label</note>
@@ -13041,21 +13040,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Profil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">306,309</context>
+          <context context-type="linenumber">313,316</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogoutLabel" datatype="html">
         <source>Déconnexion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">314,316</context>
+          <context context-type="linenumber">321,323</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFormationsLabel" datatype="html">
         <source>Formation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">58</context>
         </context-group>
         <note priority="1" from="description">Formations dropdown label</note>
         <note priority="1" from="meaning">navbar.formations.label</note>
@@ -13064,7 +13063,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Ouvrir le menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">66</context>
         </context-group>
         <note priority="1" from="description">Burger button label</note>
         <note priority="1" from="meaning">navbar.menu.open</note>
@@ -13073,7 +13072,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Fermer le menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">67</context>
         </context-group>
         <note priority="1" from="description">Burger button label</note>
         <note priority="1" from="meaning">navbar.menu.close</note>
@@ -13082,7 +13081,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Menu principal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">68</context>
         </context-group>
         <note priority="1" from="description">Mobile nav heading</note>
         <note priority="1" from="meaning">navbar.menu.heading</note>
@@ -13091,7 +13090,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Fermer le menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">69</context>
         </context-group>
         <note priority="1" from="description">Icon label</note>
         <note priority="1" from="meaning">navbar.menu.icon.close</note>

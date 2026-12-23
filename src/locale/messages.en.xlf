@@ -1530,18 +1530,6 @@
       </segment>
     </unit>
 
-    <unit id="footerLogoAlt">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.html:8,9</note>
-        <note category="description">Footer logo alt</note>
-        <note category="meaning">footer.logo.alt</note>
-      </notes>
-      <segment>
-        <source>Asili Design — accueil</source>
-        <target>Asili Design — home</target>
-      </segment>
-    </unit>
-
     <unit id="footerBrandBaseline">
       <notes>
         <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:34</note>
@@ -7227,8 +7215,8 @@
         <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:12,13</note>
       </notes>
       <segment>
-        <source>Asili Design — accueil</source>
-        <target>Asili Design — home</target>
+        <source>Asili Design Sites web &amp; apps mobiles, accueil</source>
+        <target>Asili Design Websites &amp; mobile apps, home</target>
       </segment>
     </unit>
     <unit id="navLogoAlt">

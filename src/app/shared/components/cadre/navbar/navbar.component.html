@@ -10,7 +10,7 @@
     <a
       class="asili-logo"
       routerLink="/"
-      aria-label="Asili Design — accueil"
+      aria-label="Asili Design Sites web & apps mobiles, accueil"
       i18n-aria-label="@@navLogoHomeAriaLabel"
     >
       <app-marque />
@@ -56,7 +56,13 @@
 
     <div #mobileMenuPanel class="asili-drawer">
       <div class="asili-drawer__top">
-        <a class="asili-logo" routerLink="/" (click)="closeMobileMenu()">
+        <a
+          class="asili-logo"
+          routerLink="/"
+          (click)="closeMobileMenu()"
+          aria-label="Asili Design Sites web & apps mobiles, accueil"
+          i18n-aria-label="@@navLogoHomeAriaLabel"
+        >
           <app-marque />
         </a>
         <button

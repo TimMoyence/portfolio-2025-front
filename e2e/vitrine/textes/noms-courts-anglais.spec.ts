@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { sansContenu } from './ouvrir';
-import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
+import { sansContenu } from '../ouvrir';
+import { baseAnglaise, exigerLaPorteSsr } from '../../porte-ssr';
 
 const ouvrirEnAnglais = async (page: Page, chemin: string): Promise<void> => {
   exigerLaPorteSsr({ anglaise: true });

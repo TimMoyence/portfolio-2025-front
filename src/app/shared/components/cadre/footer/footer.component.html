@@ -5,8 +5,8 @@
         <a
           class="asili-logo"
           routerLink="/"
-          aria-label="Asili Design — accueil"
-          i18n-aria-label="footer.logo.alt|Footer logo alt@@footerLogoAlt"
+          aria-label="Asili Design Sites web & apps mobiles, accueil"
+          i18n-aria-label="@@navLogoHomeAriaLabel"
         >
           <app-marque />
         </a>
@@ -40,7 +40,7 @@
       @for (column of navColumns; track $index) {
         <nav class="asili-footer__col" [attr.aria-label]="column.heading">
           @if (column.heading) {
-            <h4 class="asili-footer__heading">{{ column.heading }}</h4>
+            <h2 class="asili-footer__heading">{{ column.heading }}</h2>
           }
           <ul class="asili-footer__list" data-testid="footer-column">
             @for (link of column.links; track $index) {

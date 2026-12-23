@@ -1,6 +1,9 @@
 import { test as base, type Page } from '@playwright/test';
 
-type JouerEnTexteDe = <T>(taille: 16 | 20, jouer: (page: Page) => Promise<T>) => Promise<T>;
+type JouerEnTexteDe = <T>(
+  taille: 16 | 20 | 24 | 32,
+  jouer: (page: Page) => Promise<T>,
+) => Promise<T>;
 
 export const test = base.extend<{ enTexteDe: JouerEnTexteDe }>({
   enTexteDe: async ({ playwright, baseURL }, use) => {
