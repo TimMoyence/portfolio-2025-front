@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { attendreAngular, sansContenu } from './ouvrir';
-import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../porte-ssr';
+import { attendreAngular, sansContenu } from '../ouvrir';
+import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../../porte-ssr';
 
 const PAGES = ['/', '/offer', '/projets', '/presentation', '/contact'];
 

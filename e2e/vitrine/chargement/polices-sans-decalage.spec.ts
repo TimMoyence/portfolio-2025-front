@@ -1,38 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ECRANS_DE_LIGHTHOUSE, ouvrir, sansContenu } from './ouvrir';
-import { baseSsr, exigerLaPorteSsr } from '../porte-ssr';
+import { SEUIL_DE_LIGHTHOUSE, lireLeCls, mesurerLeCls } from './decalage';
+import { ECRANS_DE_LIGHTHOUSE, ouvrir, sansContenu } from '../ouvrir';
+import { baseSsr, exigerLaPorteSsr } from '../../porte-ssr';
 
 const PAGES_A_HEROS = ['/', '/offer', '/projets', '/presentation', '/articles', '/contact'];
 
 const RETARD_DES_POLICES_MS = 1500;
-
-const SEUIL_DE_LIGHTHOUSE = 0.1;
-
-interface DecalageDeMiseEnPage extends PerformanceEntry {
-  readonly value: number;
-  readonly hadRecentInput: boolean;
-}
-
-interface FenetreQuiMesure extends Window {
-  cls: number;
-}
-
-const mesurerLeCls = (): void => {
-  const fenetre = window as unknown as FenetreQuiMesure;
-  const session = { debut: 0, dernier: 0, somme: 0 };
-  fenetre.cls = 0;
-  new PerformanceObserver((liste) => {
-    for (const entree of liste.getEntries() as DecalageDeMiseEnPage[]) {
-      if (entree.hadRecentInput) continue;
-      const nouvelleSession =
-        entree.startTime - session.dernier > 1000 || entree.startTime - session.debut > 5000;
-      if (nouvelleSession) Object.assign(session, { debut: entree.startTime, somme: 0 });
-      session.dernier = entree.startTime;
-      session.somme += entree.value;
-      fenetre.cls = Math.max(fenetre.cls, session.somme);
-    }
-  }).observe({ type: 'layout-shift', buffered: true });
-};
 
 const clsUneFoisLesPolicesArrivees = async (page: Page): Promise<number> => {
   await page.waitForFunction(
@@ -40,11 +13,7 @@ const clsUneFoisLesPolicesArrivees = async (page: Page): Promise<number> => {
       document.fonts.status === 'loaded' &&
       [...document.fonts].some((police) => police.status === 'loaded'),
   );
-  return page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await new Promise(requestAnimationFrame);
-    return (window as unknown as FenetreQuiMesure).cls;
-  });
+  return lireLeCls(page);
 };
 
 interface FenetreQuiBorne extends Window {

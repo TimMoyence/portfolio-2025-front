@@ -55,6 +55,7 @@ const phraseDe = (etoile: string, levee: boolean): string =>
   imports: [RouterLink],
   templateUrl: './atlas.component.html',
   styleUrl: './atlas.component.scss',
+  host: { '[class.en-attente]': 'vue() === undefined' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AtlasComponent {

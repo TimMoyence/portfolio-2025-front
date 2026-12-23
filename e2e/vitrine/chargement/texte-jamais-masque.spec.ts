@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ouvrir, sansContenu } from './ouvrir';
+import { ouvrir, sansContenu } from '../ouvrir';
 
 const textesTransparents = (page: Page): Promise<string[]> =>
   page.evaluate(() =>

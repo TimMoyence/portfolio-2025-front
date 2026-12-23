@@ -20,15 +20,15 @@ ul {
   }
 }
 
-.atlas[data-vue='attente'] {
+:host(.en-attente) {
   visibility: hidden;
   @media (scripting: none) {
     visibility: visible;
   }
+}
 
-  .atlas__horizon {
-    visibility: hidden;
-  }
+.atlas[data-vue='attente'] .atlas__horizon {
+  visibility: hidden;
 }
 
 .atlas:not([data-vue='liste']) {
