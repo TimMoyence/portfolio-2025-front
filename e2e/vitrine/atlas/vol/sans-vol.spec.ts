@@ -42,6 +42,6 @@ test.describe('VOL-3 · aucun vol en mouvement réduit', () => {
     await exigerLaFiche(page, 'musaium', 'Musaium');
 
     const vol = await instantsDeVol(page);
-    expect(vol.at(-1)!.temps - vol[0].temps).toBeLessThan(1000);
+    expect(vol.filter(({ temps }) => temps - vol[0].temps >= 1000)).toEqual([]);
   });
 });

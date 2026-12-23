@@ -31,6 +31,7 @@ export async function poserAuBasDeLEcran(page: Page, cible: Locator): Promise<vo
         .map((animation) => animation.finished),
     ),
   );
+  await attendreLaFinDuDefilement(page);
   await cible.evaluate((element) => {
     const bandeau = document.querySelector('.cookie-banner');
     const basVisible = bandeau ? bandeau.getBoundingClientRect().top : innerHeight;
