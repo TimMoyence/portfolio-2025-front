@@ -5,8 +5,8 @@
 
 @layer components {
   .btn {
-    --btn-bg: var(--ink);
-    --btn-fg: var(--givre);
+    --btn-bg: var(--text-strong);
+    --btn-fg: var(--bg);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -87,7 +87,7 @@
     font-weight: 600;
     color: var(--text-strong);
     font-size: 0.9375rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 3px;
     @include survol.en-mouvement {
       transition:
@@ -98,7 +98,7 @@
     @include survol.survol {
       gap: 13px;
       border-color: var(--teal-deep);
-      color: var(--teal-deep);
+      color: var(--accent-text);
     }
   }
 
@@ -108,7 +108,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 5px 11px;
-    @include badges.pastille-opaque(var(--teal-deep));
+    @include badges.pastille-opaque(var(--accent-text));
     display: inline-flex;
     gap: 6px;
   }

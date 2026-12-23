@@ -6,7 +6,6 @@ import { FICHES_DES_PROJETS } from '../sondes-de-style';
 import { test } from '../taille-du-texte/navigateur-regle';
 import { PAGES_A_HEROS } from '../taille-du-texte/pages-a-heros';
 import { ouvrir, sansContenu } from '../vitrine/ouvrir';
-import { BLANC_FROID } from './blanc-froid';
 import { NUIT, basDuMenu, fondsAuBordGauche, revenirAlAccueil, servirLaSession } from './nuit';
 
 const PAGES_SANS_TETE_DE_NUIT = [
@@ -120,12 +119,12 @@ test.describe('TET-1 · les pages de vente s ouvrent sur la nuit', () => {
   });
 
   for (const chemin of PAGES_SANS_TETE_DE_NUIT) {
-    test(`TET-1 · ${chemin} : aucune tête de nuit`, async ({ page }) => {
+    test(`TET-1 · ${chemin} : la nuit sous le menu, sans tête`, async ({ page }) => {
       await sansContenu(page);
       await page.goto(chemin);
       await expect(page.locator('main h1, main h2').first()).toBeVisible();
 
-      expect(await fondsAuBordGauche(page, 90)).toEqual([BLANC_FROID]);
+      expect(await fondsAuBordGauche(page, 90)).toEqual([NUIT]);
       await expect(page.locator('.hero')).toHaveCount(0);
     });
   }

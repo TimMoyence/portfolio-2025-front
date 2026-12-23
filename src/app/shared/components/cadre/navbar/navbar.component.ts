@@ -91,7 +91,6 @@ export class NavbarComponent {
   });
 
   scrolled = false;
-  apresLaTete = false;
   mobileMenuOpen = false;
   userDropdownOpen = false;
 
@@ -158,11 +157,9 @@ export class NavbarComponent {
   @HostListener('window:resize', [])
   situerLeMenu(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    const { scrolled, apresLaTete } = this;
-    const tete = document.querySelector('app-asili-hero');
-    this.scrolled = window.scrollY > 50;
-    this.apresLaTete = tete !== null && tete.getBoundingClientRect().bottom <= this.basDuMenu();
-    if (this.scrolled !== scrolled || this.apresLaTete !== apresLaTete) {
+    const scrolled = window.scrollY > 50;
+    if (this.scrolled !== scrolled) {
+      this.scrolled = scrolled;
       this.cdr.markForCheck();
     }
   }

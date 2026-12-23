@@ -52,9 +52,9 @@
   cursor: pointer;
 
   &[aria-pressed='true'] {
-    background: var(--teal-deep);
+    background: var(--accent);
     border-color: var(--teal-deep);
-    color: var(--givre);
+    color: var(--on-accent);
 
     .nombre {
       color: inherit;
@@ -132,8 +132,8 @@
       rgba(246, 249, 252, 0.78);
 
     .badge {
-      background: var(--teal-deep);
-      color: var(--givre);
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     .price {

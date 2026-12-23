@@ -27,8 +27,8 @@
 .proj {
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--brume);
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -94,7 +94,7 @@
 
 .proj p {
   font-size: 0.90625rem;
-  color: var(--ink-mute);
+  color: var(--text-mute);
 }
 
 @include bp.tablet {

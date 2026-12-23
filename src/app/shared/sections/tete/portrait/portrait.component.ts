@@ -8,11 +8,16 @@ import {
   input,
 } from '@angular/core';
 import { variantesDeLargeur } from '../../../images/variantes-de-largeur';
-import { LARGEUR_DU_VISUEL } from '../illustration-du-heros/illustration-du-heros.component';
+import {
+  LARGEUR_DU_CONTENEUR,
+  PLEINE_LARGEUR_SUR_TABLETTE,
+} from '../../fin/asili-projects-grid/asili-projects-grid.component';
 
 const DOSSIER = '/assets/images/portrait';
 
 const LARGEUR_NATURELLE = 1000;
+
+const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CONTENEUR} - 32px) * 0.425)`;
 
 @Component({
   selector: 'app-portrait',
@@ -34,7 +39,7 @@ const LARGEUR_NATURELLE = 1000;
       aspect-ratio: 4 / 5;
       border-radius: var(--r-xl);
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
     }
 
     img {

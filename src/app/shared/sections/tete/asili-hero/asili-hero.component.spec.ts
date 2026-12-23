@@ -74,16 +74,13 @@ describe('AsiliHeroComponent', () => {
     (fixture.nativeElement as HTMLElement).remove();
   });
 
-  it("n'affiche aucun panneau cle/valeur sans lignes, ni zone de visuel vide", () => {
+  it("n'affiche aucun panneau cle/valeur sans lignes", () => {
     setup();
     attachSoGetComputedStyleAppliesTheCascade(fixture);
     fixture.detectChanges();
     const racine = fixture.nativeElement as HTMLElement;
 
     expect(racine.querySelector('.hero-meta-rows')).toBeNull();
-    expect(getComputedStyle(racine.querySelector('.hero-visuel') as HTMLElement).display).toBe(
-      'none',
-    );
     racine.remove();
   });
 
@@ -155,9 +152,6 @@ describe('AsiliHeroComponent', () => {
         <app-asili-hero [titre]="titre">
           <a cta class="btn btn-teal" href="/contact">Parler</a>
           <a cta class="btn btn-ghost" href="/projets">Voir</a>
-          <figure visuel class="capture">
-            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capture" />
-          </figure>
         </app-asili-hero>
       `,
     })
@@ -169,7 +163,7 @@ describe('AsiliHeroComponent', () => {
       ];
     }
 
-    it('rend le titre, projette les CTA et le visuel fournis par la page', () => {
+    it('rend le titre et projette les CTA fournis par la page', () => {
       const host = rendreLHoteNavigateur(HostComponent);
 
       expect(host.querySelector('h1.hero-title .accent')?.textContent).toBe('mieux');
@@ -177,12 +171,9 @@ describe('AsiliHeroComponent', () => {
       expect(
         [...host.querySelectorAll('.hero-cta a[cta]')].map((lien) => lien.getAttribute('href')),
       ).toEqual(['/contact', '/projets']);
-      expect(host.querySelector('.hero-visuel figure.capture img')?.getAttribute('alt')).toBe(
-        'Capture',
-      );
     });
 
-    it('applique le style scope au titre projete et place le visuel en seconde colonne', () => {
+    it('applique le style scope au titre projete', () => {
       const hostFixture = TestBed.configureTestingModule({
         imports: [HostComponent],
         providers: [{ provide: PLATFORM_ID, useValue: 'browser' }],
@@ -194,9 +185,6 @@ describe('AsiliHeroComponent', () => {
       expect(
         getComputedStyle(host.querySelector('.hero-title .accent') as HTMLElement).fontStyle,
       ).toBe('italic');
-      expect(getComputedStyle(host.querySelector('.hero-visuel') as HTMLElement).display).not.toBe(
-        'none',
-      );
 
       hostFixture.destroy();
       host.remove();

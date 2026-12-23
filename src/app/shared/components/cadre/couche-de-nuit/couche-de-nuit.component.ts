@@ -20,6 +20,12 @@ import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angula
       width: 100%;
       height: 100%;
     }
+
+    @media print {
+      :host {
+        display: none;
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

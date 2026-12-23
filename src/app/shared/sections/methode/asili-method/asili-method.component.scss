@@ -48,7 +48,7 @@
 .step .ix {
   @include mono.police;
   font-size: 0.6875rem;
-  color: var(--teal-deep);
+  color: var(--accent-text);
   display: inline-block;
   margin-top: 22px;
 }
@@ -68,20 +68,20 @@
   display: inline-block;
   margin-top: 22px;
   font-size: 0.6875rem;
-  color: var(--teal-deep);
+  color: var(--accent-text);
 }
 
 .step .livrable {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-size: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--text);
 }
 
 .step p {
   font-size: 0.9375rem;
-  color: var(--ink-mute);
+  color: var(--text-mute);
 }
 
 @include bp.tablet {

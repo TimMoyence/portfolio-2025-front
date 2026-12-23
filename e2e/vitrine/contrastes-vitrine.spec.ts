@@ -63,6 +63,9 @@ test.describe('REC-16 · les pages de vente se lisent à 4,5:1', () => {
     page,
   }) => {
     await ouvrir(page, '/');
+    await page.locator('html').evaluate((html) => {
+      html.style.background = 'rgb(246, 249, 252)';
+    });
     await page.evaluate(() => {
       const sonde = document.createElement('p');
       sonde.id = 'sonde';

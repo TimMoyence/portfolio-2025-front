@@ -1336,84 +1336,84 @@
         <source>Morning Brief</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListSectionTitle" datatype="html">
         <source> Lire, comprendre, décider. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">7,9</context>
+          <context context-type="linenumber">8,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListDevise" datatype="html">
         <source> La veille IA de la nuit, triée, sourcée et expliquée chaque matin. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">10,14</context>
+          <context context-type="linenumber">11,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLoading" datatype="html">
         <source>Chargement des articles…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">16,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListError" datatype="html">
         <source> Les articles seront disponibles dans un instant. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListALaUne" datatype="html">
         <source>À la une</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">26,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLireLEdition" datatype="html">
         <source>Lire l’édition</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">36,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListArchives" datatype="html">
         <source> Les éditions précédentes </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">56,58</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLoadMoreError" datatype="html">
         <source> Les éditions précédentes n’ont pas pu être chargées. Réessayez dans un instant. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">83,85</context>
+          <context context-type="linenumber">84,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLoadingMore" datatype="html">
         <source>Chargement…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">95,97</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLoadMore" datatype="html">
         <source>Éditions précédentes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">97,99</context>
+          <context context-type="linenumber">98,100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListEmpty" datatype="html">
         <source>La première édition arrive bientôt.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">103,108</context>
+          <context context-type="linenumber">104,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListHeroTitreDebut" datatype="html">
@@ -1680,7 +1680,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">128,132</context>
+          <context context-type="linenumber">126,130</context>
         </context-group>
         <note priority="1" from="description">Optional field helper</note>
         <note priority="1" from="meaning">auth.field.optional</note>
@@ -2301,126 +2301,126 @@
         <source> Votre besoin </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">16,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormBesoinPlaceholder" datatype="html">
         <source> Choisissez votre besoin </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">37,40</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormActivite" datatype="html">
         <source> Votre activité </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormMessageLabel" datatype="html">
         <source> Votre projet </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">176,179</context>
+          <context context-type="linenumber">174,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormTerms" datatype="html">
         <source>J&apos;accepte les conditions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">201,203</context>
+          <context context-type="linenumber">199,201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSubmit" datatype="html">
         <source>Envoyer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">222,224</context>
+          <context context-type="linenumber">220,222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormLoading" datatype="html">
         <source>Envoi en cours...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">224,226</context>
+          <context context-type="linenumber">222,224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormResponseTime" datatype="html">
         <source> Réponse sous 48 h ouvrées. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">240,243</context>
+          <context context-type="linenumber">238,241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaqHeading" datatype="html">
         <source> Questions fréquentes avant de me contacter </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">257,259</context>
+          <context context-type="linenumber">255,257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq1Q" datatype="html">
         <source> Sous quel délai ai-je une réponse ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">262,263</context>
+          <context context-type="linenumber">260,261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq1A" datatype="html">
         <source> Je réponds sous 48 h ouvrées, du lundi au vendredi. Les demandes reçues le week-end sont traitées le lundi matin. Pour le diagnostic gratuit, la première analyse arrive en quelques minutes et ma relecture sous 24 h. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">268,270</context>
+          <context context-type="linenumber">266,268</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq2Q" datatype="html">
         <source> Quels types de projets acceptez-vous ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">275,276</context>
+          <context context-type="linenumber">273,274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq2A" datatype="html">
         <source> Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, indépendants et PME en priorité. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">281,283</context>
+          <context context-type="linenumber">279,281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq3Q" datatype="html">
         <source> Intervenez-vous en présentiel à Bordeaux ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">288,289</context>
+          <context context-type="linenumber">286,287</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq3A" datatype="html">
         <source> Oui, sur Bordeaux et la métropole pour des ateliers d&apos;équipe ou des réunions de cadrage. Le reste du travail est en remote, avec des points Google Meet réguliers. Possibilité de déplacement au national pour les missions longues (devis personnalisé). </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">294,296</context>
+          <context context-type="linenumber">292,294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq4Q" datatype="html">
         <source> Comment se déroule un premier contact ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">301,302</context>
+          <context context-type="linenumber">299,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq4A" datatype="html">
         <source> Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d&apos;appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">307,309</context>
+          <context context-type="linenumber">305,307</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSubjectAccess" datatype="html">
         <source>Demande d&apos;accès application</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">53</context>
         </context-group>
         <note priority="1" from="description">contact.form.subject.access</note>
       </trans-unit>
@@ -2428,7 +2428,7 @@
         <source>Contact</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">85</context>
         </context-group>
         <note priority="1" from="description">contact.hero.label</note>
       </trans-unit>
@@ -2436,7 +2436,7 @@
         <source>Parlons de votre site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">93</context>
+          <context context-type="linenumber">88</context>
         </context-group>
         <note priority="1" from="description">contact.hero.title</note>
       </trans-unit>
@@ -2444,7 +2444,7 @@
         <source>Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">91</context>
         </context-group>
         <note priority="1" from="description">contact.hero.description</note>
       </trans-unit>
@@ -2452,7 +2452,7 @@
         <source>Artisan</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">94</context>
         </context-group>
         <note priority="1" from="description">Activité du contact</note>
       </trans-unit>
@@ -2460,7 +2460,7 @@
         <source>Commerce</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">100</context>
+          <context context-type="linenumber">95</context>
         </context-group>
         <note priority="1" from="description">Activité du contact</note>
       </trans-unit>
@@ -2468,7 +2468,7 @@
         <source>Indépendant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">101</context>
+          <context context-type="linenumber">96</context>
         </context-group>
         <note priority="1" from="description">Activité du contact</note>
       </trans-unit>
@@ -2476,7 +2476,7 @@
         <source>PME</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">97</context>
         </context-group>
         <note priority="1" from="description">Activité du contact</note>
       </trans-unit>
@@ -2484,7 +2484,7 @@
         <source>Association</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">98</context>
         </context-group>
         <note priority="1" from="description">Activité du contact</note>
       </trans-unit>
@@ -2492,7 +2492,7 @@
         <source>Autre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">99</context>
         </context-group>
         <note priority="1" from="description">contact.form.role.other</note>
       </trans-unit>
@@ -2500,7 +2500,7 @@
         <source>Vous avez un besoin, une contrainte ou une idée à clarifier ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">106</context>
         </context-group>
         <note priority="1" from="description">Home contact lead paragraph</note>
         <note priority="1" from="meaning">home.contact.lead.1</note>
@@ -2509,7 +2509,7 @@
         <source>Un premier échange permet de comprendre votre contexte et de définir la suite la plus pertinente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">107</context>
         </context-group>
         <note priority="1" from="description">Home contact lead paragraph</note>
         <note priority="1" from="meaning">home.contact.lead.2</note>
@@ -2518,7 +2518,7 @@
         <source>l&apos;espace formateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">161</context>
+          <context context-type="linenumber">156</context>
         </context-group>
         <note priority="1" from="description">contact.access.app.teacher</note>
       </trans-unit>
@@ -2526,7 +2526,7 @@
         <source>l&apos;application <x id="app" equiv-text="normalizedApp"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">163</context>
+          <context context-type="linenumber">158</context>
         </context-group>
         <note priority="1" from="description">contact.access.app.generic</note>
       </trans-unit>
@@ -2534,7 +2534,7 @@
         <source>Bonjour Tim, je souhaite un accès à <x id="appLabel" equiv-text="appLabel"/> . Pouvez-vous m&apos;expliquer les modalités ? Merci.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">168</context>
+          <context context-type="linenumber">163</context>
         </context-group>
         <note priority="1" from="description">contact.access.message</note>
       </trans-unit>
@@ -2542,7 +2542,7 @@
         <source>Prénom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">184</context>
+          <context context-type="linenumber">179</context>
         </context-group>
         <note priority="1" from="description">contact.form.field.firstName</note>
       </trans-unit>
@@ -2550,7 +2550,7 @@
         <source>Nom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">187</context>
         </context-group>
         <note priority="1" from="description">contact.form.field.lastName</note>
       </trans-unit>
@@ -2558,7 +2558,7 @@
         <source>Email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">200</context>
+          <context context-type="linenumber">195</context>
         </context-group>
         <note priority="1" from="description">contact.form.field.email</note>
       </trans-unit>
@@ -2566,7 +2566,7 @@
         <source>Téléphone</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">208</context>
+          <context context-type="linenumber">203</context>
         </context-group>
         <note priority="1" from="description">contact.form.field.phone</note>
       </trans-unit>
@@ -2574,7 +2574,7 @@
         <source>Merci de vérifier les champs en rouge.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">231</context>
+          <context context-type="linenumber">226</context>
         </context-group>
         <note priority="1" from="description">contact.form.error.invalid</note>
       </trans-unit>
@@ -2582,7 +2582,7 @@
         <source>Une erreur est survenue. Veuillez réessayer plus tard.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">237</context>
         </context-group>
         <note priority="1" from="description">contact.form.error.generic</note>
       </trans-unit>
@@ -2590,14 +2590,14 @@
         <source>Votre message n’a pas été accepté : vérifiez les champs et réessayez.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">239</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSuccess" datatype="html">
         <source>Message envoyé. Je reviens vers vous rapidement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">242</context>
         </context-group>
         <note priority="1" from="description">contact.form.success</note>
       </trans-unit>
@@ -10264,7 +10264,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source> Comment ça fonctionne </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.html</context>
-          <context context-type="linenumber">286,288</context>
+          <context context-type="linenumber">284,286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auditIaTaskFallback" datatype="html">
@@ -10748,105 +10748,105 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">81,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroVoirMesRealisations" datatype="html">
         <source>Voir mes réalisations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">8,12</context>
+          <context context-type="linenumber">8,11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProblemeKicker" datatype="html">
         <source>Le problème</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">14,15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProblemeTitre" datatype="html">
         <source> Un site qui ne dit rien ne vous rapporte rien. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">16,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme1" datatype="html">
         <source>Il ne dit pas ce que vous faites.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">21,22</context>
+          <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme2" datatype="html">
         <source>On ne le trouve pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">22,23</context>
+          <context context-type="linenumber">20,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme3" datatype="html">
         <source>Il ne fait pas appeler.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">23,26</context>
+          <context context-type="linenumber">21,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideKicker" datatype="html">
         <source>Votre guide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">31,32</context>
+          <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTitre" datatype="html">
         <source> Je suis Tim, et j’explique sans jargon. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">33,35</context>
+          <context context-type="linenumber">31,33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTexte" datatype="html">
         <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du premier coup. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">34,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideLien" datatype="html">
         <source>À propos de mon parcours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">41,42</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeRealisationsTitre" datatype="html">
         <source> Des réalisations, pas des promesses. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationKicker" datatype="html">
         <source>Formation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">64,65</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationTitre" datatype="html">
         <source> Après la mise en ligne, je vous rends autonome. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">66,68</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroTitreDebut" datatype="html">
         <source>Votre métier mérite mieux qu’une page </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">39</context>
         </context-group>
         <note priority="1" from="description">Titre de l’accueil, avant l’accent</note>
       </trans-unit>
@@ -10854,7 +10854,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>qu’on ne trouve pas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">42</context>
         </context-group>
         <note priority="1" from="description">Titre de l’accueil, en accent</note>
       </trans-unit>
@@ -10862,266 +10862,266 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Création de sites web · Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroAccroche" datatype="html">
         <source>Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homePlanKicker" datatype="html">
         <source>Le plan</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProjectsKicker" datatype="html">
         <source>Preuve de savoir-faire</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProjectsHeadLink" datatype="html">
         <source>Voir toutes les réalisations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFaqKicker" datatype="html">
         <source>Questions fréquentes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFaqTitre" datatype="html">
         <source>Vos questions, avant de vous lancer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAppelKicker" datatype="html">
         <source>Votre site, maintenant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAppelTitre" datatype="html">
         <source>Parlons de votre site.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAppelTexte" datatype="html">
         <source>Dites-moi en quelques lignes ce que vous faites et qui vous voulez toucher. Je vous réponds avec une proposition claire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFormulesTitre" datatype="html">
         <source>Les formules</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">7,9</context>
+          <context context-type="linenumber">5,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFormuleLien" datatype="html">
         <source>Parler de ce projet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">22,23</context>
+          <context context-type="linenumber">20,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreApercuTitre" datatype="html">
         <source> Des sites déjà en ligne. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">35,37</context>
+          <context context-type="linenumber">33,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreInclusTitre" datatype="html">
         <source>Inclus</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">39,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreDiagnosticTitre" datatype="html">
         <source>Diagnostic gratuit de votre site actuel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreDiagnosticTexte" datatype="html">
         <source>Vous avez déjà un site ? Je regarde ce qui freine vos visites et vos appels, et je vous dis quoi corriger d’abord.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.html</context>
-          <context context-type="linenumber">60,63</context>
+          <context context-type="linenumber">58,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreTitre" datatype="html">
         <source>Créer mon site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreKicker" datatype="html">
         <source>Votre site, de A à Z</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreAccroche" datatype="html">
         <source>Un site qui dit ce que vous faites, qu’on trouve sur Google et dans les réponses des IA, et qui fait appeler. Je l’écris avec vous, je le construis, puis je vous apprends à le faire vivre.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreSurDevis" datatype="html">
         <source>Sur devis</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreVitrineTitre" datatype="html">
         <source>Site vitrine</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreVitrinePromesse" datatype="html">
         <source>Quelques pages claires qui présentent votre métier et font appeler.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreReservationTitre" datatype="html">
         <source>Site + réservation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreReservationPromesse" datatype="html">
         <source>Votre site, avec la prise de rendez-vous ou la réservation en ligne.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreAppTitre" datatype="html">
         <source>App mobile</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreAppPromesse" datatype="html">
         <source>Une application pour vos clients ou vos équipes, sur iPhone et Android.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreMethodeKicker" datatype="html">
         <source>La méthode</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">76</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreApercuKicker" datatype="html">
         <source>Déjà en ligne</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerFaqKicker" datatype="html">
         <source>Questions fréquentes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerFaqTitle" datatype="html">
         <source>Avant de se lancer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFaqRepriseQuestion" datatype="html">
         <source>Pouvez-vous reprendre mon site actuel ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">93</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFaqRepriseReponse" datatype="html">
         <source>Oui. Je garde ce qui fonctionne, je refais le reste, et vos visiteurs ne perdent pas leurs repères. Le diagnostic gratuit est un bon point de départ.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerFaq4Q" datatype="html">
         <source>Travaillez-vous à distance ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerFaq4A" datatype="html">
         <source>Basé à Bordeaux, je travaille avec des clients partout en France, à distance comme en présentiel selon les besoins. La proximité humaine ne dépend pas de la géographie.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreAppelKicker" datatype="html">
         <source>Prêt à vous lancer ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreAppelTitre" datatype="html">
         <source>Décrivez votre métier. Je vous réponds avec une proposition claire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerCtaPrimary" datatype="html">
         <source>Démarrer la conversation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offerCtaSecondary" datatype="html">
         <source>Voir les réalisations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="presentationIntroP1" datatype="html">
@@ -12904,11 +12904,11 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerBrandBaseline" datatype="html">
@@ -12999,7 +12999,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Navigation principale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">6,7</context>
+          <context context-type="linenumber">5,6</context>
         </context-group>
         <note priority="1" from="description">Main navigation landmark</note>
         <note priority="1" from="meaning">navbar.landmark</note>
@@ -13008,21 +13008,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Parler de mon site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">132,135</context>
+          <context context-type="linenumber">131,134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
         <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">142,143</context>
+          <context context-type="linenumber">141,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navUserMenuLabel" datatype="html">
         <source>Menu utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">158,159</context>
+          <context context-type="linenumber">157,158</context>
         </context-group>
         <note priority="1" from="description">User dropdown label</note>
         <note priority="1" from="meaning">navbar.user.label</note>
@@ -13031,7 +13031,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Espace utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">203,204</context>
+          <context context-type="linenumber">202,203</context>
         </context-group>
         <note priority="1" from="description">Auth button label</note>
         <note priority="1" from="meaning">navbar.auth.label</note>
@@ -13040,14 +13040,14 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Profil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">313,316</context>
+          <context context-type="linenumber">312,315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogoutLabel" datatype="html">
         <source>Déconnexion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">321,323</context>
+          <context context-type="linenumber">320,322</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFormationsLabel" datatype="html">
@@ -13573,18 +13573,11 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
           <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="illustrationDuHerosAlt" datatype="html">
-        <source>Tim Moyence au travail sur son ordinateur portable</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/sections/tete/illustration-du-heros/illustration-du-heros.component.ts</context>
-          <context context-type="linenumber">43</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="presentationPortraitAlt" datatype="html">
         <source>Tim Moyence, fondateur d&apos;Asili Design</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/sections/tete/portrait/portrait.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pressePapiers.echec" datatype="html">

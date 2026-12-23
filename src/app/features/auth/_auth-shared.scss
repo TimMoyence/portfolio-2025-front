@@ -77,7 +77,7 @@
 }
 .auth-aside-mid h2 em {
   font-style: italic;
-  color: var(--teal-deep);
+  color: var(--menthe);
 }
 .auth-aside-mid p {
   color: rgba(238, 243, 248, 0.66);
@@ -300,11 +300,11 @@ h1 em {
   @include forms.success-check;
 }
 
-@media (max-width: 880px) {
+@media print, (max-width: 880px) {
   .auth-split {
     grid-template-columns: 1fr;
   }
   .auth-aside {
-    min-height: 280px;
+    display: none;
   }
 }

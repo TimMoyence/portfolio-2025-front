@@ -25,6 +25,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
     data: {
       seoKey: 'home',
+      fond: 'nuit',
     },
   },
   {
@@ -98,6 +99,7 @@ export const routes: Routes = [
       import('./features/presentation/presentation.component').then((m) => m.PresentationComponent),
     data: {
       seoKey: 'presentation',
+      fond: 'nuit',
     },
   },
   {
@@ -106,6 +108,7 @@ export const routes: Routes = [
       import('./features/projets/projets.component').then((m) => m.ProjetsComponent),
     data: {
       seoKey: 'projets',
+      fond: 'nuit',
     },
   },
   ...REALISATIONS.map(({ slug }) => ({
@@ -114,6 +117,7 @@ export const routes: Routes = [
       import('./features/projets/fiche/realisation.component').then((m) => m.RealisationComponent),
     data: {
       seoKey: cleSeoDeLaRealisation(slug),
+      fond: 'nuit',
       slug,
     },
   })),
@@ -139,6 +143,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/offer/offer.component').then((m) => m.OfferComponent),
     data: {
       seoKey: 'offer',
+      fond: 'nuit',
     },
   },
   {
@@ -147,6 +152,7 @@ export const routes: Routes = [
       import('./features/contact/contact.component').then((m) => m.ContactComponent),
     data: {
       seoKey: 'contact',
+      fond: 'nuit',
     },
   },
   {
@@ -171,6 +177,7 @@ export const routes: Routes = [
       import('./features/growth-audit/growth-audit.component').then((m) => m.GrowthAuditComponent),
     data: {
       seoKey: 'growth-audit',
+      fond: 'nuit',
     },
   },
   {
@@ -231,6 +238,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-presenter',
+      fond: 'jour',
     },
   },
   {
@@ -266,6 +274,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-synthese',
+      fond: 'jour',
     },
   },
   {

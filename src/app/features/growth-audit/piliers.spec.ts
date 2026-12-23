@@ -116,7 +116,7 @@ describe('DIAG-01 · la page nomme les sept points par la table', () => {
 
   it('DIAG-01 · le résumé prêt sans rapport nomme ses notes par la table, jamais par la clé', () => {
     const resume = afficherLeResume(page, { aiVisibility: 30, seo: 42 }).querySelector<HTMLElement>(
-      '.bg-green-50',
+      '[data-testid="resume-du-diagnostic"]',
     );
     if (!resume) throw new Error('résumé absent');
 
@@ -194,7 +194,7 @@ describe('DIAG-02 · la page Diagnostic gratuit parle sans mot technique', () =>
   const page = pageMontee(GrowthAuditComponent, { providers: fournirUnPortDuDiagnostic() });
 
   it('DIAG-02 · l étape 3 promet une note claire et les corrections rapides, en mots simples', () => {
-    expect(textes(page.racine, '.image-background-audit li')).toEqual([
+    expect(textes(page.racine, '[data-testid="etapes-du-diagnostic"] li')).toEqual([
       'Rapport PDF détaillé',
       'Une note claire, point par point',
       'Les corrections rapides d’abord, puis les priorités',

@@ -25,11 +25,7 @@ import { bornesDu } from '../../shared/utils/saisie/regles-de-saisie';
 import { telephoneFacultatif } from '../../shared/utils/telephone.utils';
 import { ContactCtaComponent } from '../../shared/components/sections/cta-contact/cta-contact.component';
 import { FieldErrorsComponent } from '../../shared/components/field-errors/field-errors.component';
-import {
-  AsiliHeroComponent,
-  IllustrationDuHerosComponent,
-  type MorceauDeTitre,
-} from '../../shared/sections';
+import { AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import type { FormatDeContact } from '../../shared/directives/format-de-contact.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
@@ -66,7 +62,6 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
     RouterModule,
     FormsModule,
     AsiliHeroComponent,
-    IllustrationDuHerosComponent,
     ContactCtaComponent,
     FieldErrorsComponent,
     BornesDeSaisieDirective,

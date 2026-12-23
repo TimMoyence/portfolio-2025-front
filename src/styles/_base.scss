@@ -15,6 +15,7 @@
   }
   body {
     margin: 0;
+    accent-color: var(--teal-deep);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -77,6 +78,11 @@
   textarea,
   select {
     background-color: transparent;
+  }
+  .theme-night option,
+  [data-fond='nuit'] option {
+    background-color: var(--surface);
+    color: var(--text-strong);
   }
   a {
     color: inherit;
@@ -144,8 +150,31 @@
   display: flow-root;
   padding-top: var(--sous-le-menu);
 }
-:root:has(app-asili-hero) .sous-le-menu {
-  background: var(--night);
+[data-fond='feuille'] {
+  .feuille,
+  main > router-outlet + :not(:has(.feuille)) {
+    display: flow-root;
+    max-width: calc(var(--maxw) + 5rem);
+    margin: 0 auto var(--s-5);
+    background: var(--bg);
+    border-radius: var(--r-lg);
+    overflow: clip;
+  }
+}
+.feuille {
+  padding-bottom: var(--s-4);
+}
+@media screen {
+  [data-fond='feuille'] {
+    background: var(--night);
+  }
+}
+@media print {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 .sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);

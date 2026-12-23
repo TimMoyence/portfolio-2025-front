@@ -21,13 +21,13 @@
   p {
     font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
     line-height: 1.6;
-    color: var(--ink-soft);
+    color: var(--text);
     margin-bottom: 20px;
     max-width: 54ch;
   }
 
   p strong {
-    color: var(--ink);
+    color: var(--text-strong);
     font-weight: 600;
   }
 }
@@ -36,7 +36,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.875rem;
-  color: var(--teal-deep);
+  color: var(--accent-text);
   margin-top: 10px;
 }
 
@@ -49,8 +49,8 @@
 .skill {
   padding: 30px;
   border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  background: rgba(246, 249, 252, 0.55);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   @include cartes.carte-survolee;
@@ -66,7 +66,7 @@
 
   p {
     font-size: 0.9375rem;
-    color: var(--ink-mute);
+    color: var(--text-mute);
   }
 
   .stack {
@@ -79,7 +79,7 @@
   .stack span {
     @include mono.police;
     font-size: 0.6875rem;
-    @include badges.pastille-opaque(var(--teal-deep));
+    @include badges.pastille-opaque(var(--accent-text));
     padding: 4px 10px;
   }
 }
@@ -96,17 +96,17 @@
   grid-template-columns: 130px 1fr;
   gap: var(--s-4);
   padding: 30px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   align-items: start;
 
   &:last-child {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
   }
 
   .tl-year {
     @include mono.police;
     font-size: 0.8125rem;
-    color: var(--teal-deep);
+    color: var(--accent-text);
     padding-top: 6px;
   }
 
@@ -117,7 +117,7 @@
 
   p {
     font-size: 0.96875rem;
-    color: var(--ink-mute);
+    color: var(--text-mute);
     max-width: 60ch;
   }
 
@@ -131,8 +131,8 @@
   .tl-tags span {
     @include mono.police;
     font-size: 0.6875rem;
-    color: var(--ink-mute);
-    border: 1px solid var(--line);
+    color: var(--text-mute);
+    border: 1px solid var(--border);
     padding: 3px 9px;
     border-radius: var(--r-pill);
   }

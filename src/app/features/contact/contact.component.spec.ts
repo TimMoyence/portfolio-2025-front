@@ -205,7 +205,7 @@ describe('ContactComponent', () => {
     });
   });
 
-  it('VIT2-02 · s ouvre sur le héros de la charte : « Parlons de votre site » et l illustration de Tim au premier plan', () => {
+  it('VIT2-02 · s ouvre sur le héros de la charte : « Parlons de votre site », sans image', () => {
     const heros = page.racine.querySelector('app-asili-hero');
 
     expect(texteDe(heros?.querySelector('.kicker'))).toBe('Contact');
@@ -213,9 +213,7 @@ describe('ContactComponent', () => {
     expect(texteDe(heros?.querySelector('.lead'))).toBe(
       'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.',
     );
-    expect(heros?.querySelector('.hero-visuel img')?.getAttribute('src')).toBe(
-      '/assets/images/audit.webp',
-    );
+    expect(heros?.querySelector('img')).toBeNull();
   });
 
   it('devrait afficher le formulaire de contact avec les champs texte', () => {

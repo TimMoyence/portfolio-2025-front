@@ -326,5 +326,5 @@ export const exigerPerseeEntiere = async (page: Page) => {
   expect(Math.min(...etoiles)).toBeGreaterThan(130);
   expect(traits.length).toBeGreaterThan(10);
   expect(Math.min(...traits)).toBeGreaterThan(45);
-  expect(Math.max(...traits)).toBeLessThanOrEqual(0.275 * 255 + 2);
+  expect(Math.max(...traits)).toBeLessThanOrEqual(0.5 * 255 + 2);
 };

@@ -25,6 +25,12 @@
     radial-gradient(70% 70% at 15% 0, rgba(58, 86, 150, 0.32), transparent 70%);
 }
 
+@media print {
+  .hero-veil {
+    display: none;
+  }
+}
+
 .hero-inner {
   position: relative;
   z-index: 2;
@@ -36,10 +42,6 @@
   grid-template-columns: 1fr;
   gap: var(--s-4);
   align-items: center;
-}
-
-.hero-grid:has(.hero-visuel > *) {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 }
 
 .hero-texte {
@@ -82,10 +84,6 @@
   @include hero.key-value-rows;
 }
 
-.hero-visuel:not(:has(*)) {
-  display: none;
-}
-
 @include bp.mobile {
   .hero-texte {
     gap: 0.75rem;
@@ -97,10 +95,6 @@
 }
 
 @include bp.tablet {
-  .hero-grid:has(.hero-visuel > *) {
-    grid-template-columns: 1fr;
-  }
-
   .hero-meta-rows {
     display: none;
   }

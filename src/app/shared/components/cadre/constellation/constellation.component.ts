@@ -100,6 +100,12 @@ const recopier = (
       z-index: -2;
       pointer-events: none;
     }
+
+    @media print {
+      .asili-field {
+        display: none;
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -206,7 +212,8 @@ export class ConstellationComponent {
         const bande = couche.getBoundingClientRect();
         return aLEcran(bande, innerHeight) ? [{ couche, bande }] : [];
       });
-      if (nuits.length > 0) carte.peindre(NUIT);
+      const deJour = document.documentElement.dataset['fond'] === 'jour';
+      if (nuits.length > 0 || !deJour) carte.peindre(NUIT);
       for (const { couche, bande } of nuits) {
         recopier(carte.toile, couche, {
           left: Math.round(bande.left * echelle),
@@ -216,7 +223,7 @@ export class ConstellationComponent {
         });
       }
       const couvert = nuits.some(({ bande }) => couvreLEcran(bande));
-      if (!couvert) carte.peindre(JOUR);
+      if (!couvert && deJour) carte.peindre(JOUR);
       const { width, height } = carte.toile;
       recopier(couvert ? null : carte.toile, toile, { left: 0, top: 0, width, height });
     };

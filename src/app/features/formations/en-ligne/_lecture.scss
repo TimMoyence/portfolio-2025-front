@@ -59,8 +59,8 @@
 
 @mixin choisi {
   border-color: var(--teal-deep);
-  background: var(--teal-deep);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @mixin carte {

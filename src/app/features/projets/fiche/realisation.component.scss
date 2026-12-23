@@ -39,14 +39,14 @@
 .fiche-visuel img {
   @include cartes.capture-de-site;
   border-radius: var(--r-lg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 
 .fiche-recit {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 4vw, 56px);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   padding-top: clamp(32px, 5vh, 56px);
 }
 

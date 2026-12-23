@@ -4,7 +4,14 @@ import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuf
 import { test } from '../taille-du-texte/navigateur-regle';
 import { attendreAngular, ouvrir, ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
-import { NUIT, basDuMenu, defilerA, revenirAlAccueil, servirLaSession } from './nuit';
+import {
+  NUIT,
+  basDuMenu,
+  defilerA,
+  ouvrirLeMenuFormation,
+  revenirAlAccueil,
+  servirLaSession,
+} from './nuit';
 
 const LIENS = '.asili-nav__links a.asili-nav__link';
 const BURGER = '.asili-nav button.asili-burger';
@@ -96,7 +103,7 @@ const allerParLeLien = (page: Page, chemin: string): Promise<void> =>
 
 test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 1280, height: 720 } });
 
-test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', () => {
+test.describe('TET-2 · le menu est clair sur la nuit, à toute hauteur et sur toute page à menu', () => {
   test('TET-2 · / en haut : textes clairs, menu transparent jusqu à 50 px, posé sur la nuit à 51 et 300 px', async ({
     page,
   }) => {
@@ -116,7 +123,7 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     }
   });
 
-  test('TET-2 · / au bord de la tête : clair un pixel avant le bas du menu, foncé à égalité', async ({
+  test('TET-2 · / au bord de la tête : clair un pixel avant le bas du menu, clair à égalité', async ({
     page,
   }) => {
     await ouvrirEnHaut(page, '/');
@@ -124,21 +131,20 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     const egalite = (await basDeLaTete(page)) - (await basDuMenu(page));
     expect(egalite).toBeGreaterThan(300);
 
-    await defilerA(page, Math.floor(egalite) - 1);
-    await exigerLisibleSur(page, NUIT);
-
-    await defilerA(page, Math.ceil(egalite));
-    await exigerLisibleSur(page, BLANC_FROID);
-    await exigerUnFondProcheDe(page, BLANC_FROID);
+    for (const y of [Math.floor(egalite) - 1, Math.ceil(egalite)]) {
+      await defilerA(page, y);
+      await exigerLisibleSur(page, NUIT);
+      await exigerUnFondProcheDe(page, NUIT);
+    }
   });
 
-  test('TET-2 · / après la tête : foncé sur blanc froid ; rechargée, le menu suit l endroit où elle se rouvre', async ({
+  test('TET-2 · / après la tête : clair sur la nuit ; rechargée, le menu suit l endroit où elle se rouvre', async ({
     page,
   }) => {
     await ouvrirEnHaut(page, '/');
     await passerLaTete(page);
-    await exigerLisibleSur(page, BLANC_FROID);
-    await exigerUnFondProcheDe(page, BLANC_FROID);
+    await exigerLisibleSur(page, NUIT);
+    await exigerUnFondProcheDe(page, NUIT);
 
     await page.reload();
     await attendreAngular(page);
@@ -147,22 +153,23 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     expect(await textesFaibles(page)).toEqual([]);
   });
 
-  test('TET-2 · / ouverte sur une section après la tête : foncé sans défiler', async ({ page }) => {
+  test('TET-2 · / ouverte sur une section après la tête : clair sans défiler', async ({ page }) => {
     await ouvrirEnHaut(page, '/#guide-titre');
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
 
-    await exigerLisibleSur(page, BLANC_FROID);
-    await exigerUnFondProcheDe(page, BLANC_FROID);
+    await exigerLisibleSur(page, NUIT);
+    await exigerUnFondProcheDe(page, NUIT);
     expect(await textesFaibles(page)).toEqual([]);
   });
 
-  test('TET-2 · la navigation relit l état : /terms foncé, retour en haut de / clair', async ({
+  test('TET-2 · la navigation garde l état : /terms clair sur la nuit, retour en haut de / clair', async ({
     page,
   }) => {
     await ouvrirEnHaut(page, '/');
     await allerParLeLien(page, '/terms');
     await expect(page).toHaveURL(/\/terms$/);
-    await exigerLisibleSur(page, BLANC_FROID);
+    await exigerLisibleSur(page, NUIT);
+    expect(await textesFaibles(page)).toEqual([]);
 
     await page.goBack();
     await expect(page.locator('.hero')).toBeVisible();
@@ -170,7 +177,9 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     await exigerLisibleSur(page, NUIT);
   });
 
-  test('TET-2 · un redimensionnement qui fait passer la tête relit l état', async ({ page }) => {
+  test('TET-2 · un redimensionnement qui fait passer la tête garde le menu clair', async ({
+    page,
+  }) => {
     await ouvrirEnHaut(page, '/');
     await page.setViewportSize({ width: 1280, height: 1400 });
     await defilerA(page, 1000);
@@ -178,14 +187,7 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     await exigerLisibleSur(page, NUIT);
 
     await page.setViewportSize({ width: 1280, height: 720 });
-    await exigerLisibleSur(page, BLANC_FROID);
-  });
-
-  test('TET-2 · /terms en haut : jamais de lien clair', async ({ page }) => {
-    await ouvrirEnHaut(page, '/terms');
-
-    await exigerLisibleSur(page, BLANC_FROID);
-    expect(await textesFaibles(page)).toEqual([]);
+    await exigerLisibleSur(page, NUIT);
   });
 
   test('TET-2 · /offer en haut : le lien actif, le survol et le focus se lisent sur la nuit', async ({
@@ -210,10 +212,7 @@ test.describe('TET-2 · le menu est clair sur la nuit, foncé sur blanc froid', 
     page,
   }) => {
     await ouvrirEnHaut(page, '/');
-    await page.locator('.asili-nav__links .asili-nav__trigger').focus();
-    await page.keyboard.press('Enter');
-    const panneau = page.locator('.asili-nav__links .asili-dropdown');
-    await expect(panneau).toHaveCSS('opacity', '1');
+    const panneau = await ouvrirLeMenuFormation(page);
 
     await exigerLisibleSur(page, NUIT);
     expect(await lirePanneau(panneau)).toEqual(FONCE_SUR_CLAIR);

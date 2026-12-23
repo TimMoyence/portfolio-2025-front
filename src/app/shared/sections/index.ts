@@ -4,8 +4,6 @@ export {
   type MorceauDeTitre,
 } from './tete/asili-hero/asili-hero.component';
 
-export { IllustrationDuHerosComponent } from './tete/illustration-du-heros/illustration-du-heros.component';
-
 export { PortraitComponent } from './tete/portrait/portrait.component';
 
 export {
