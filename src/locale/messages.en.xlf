@@ -15780,5 +15780,371 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>Aldebaran</target>
       </segment>
     </unit>
+    <unit id="demoVelosTitre">
+      <segment>
+        <source>Calculez votre location</source>
+        <target>Price your rental</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosNombre">
+      <segment>
+        <source>Nombre de vélos</source>
+        <target>Number of bikes</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosDebut">
+      <segment>
+        <source>Début</source>
+        <target>Start</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosFin">
+      <segment>
+        <source>Fin</source>
+        <target>End</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosTotal">
+      <segment>
+        <source>Total</source>
+        <target>Total</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosDuree">
+      <segment>
+        <source>Durée</source>
+        <target>Duration</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosConsigne">
+      <segment>
+        <source>Chaque vélo coûte <ph id="0" equiv="prix" disp="enEuros(PRIX_PAR_JOUR, this.locale)"/> par jour. Le premier et le dernier jour comptent.</source>
+        <target>Each bike costs <ph id="0" equiv="prix" disp="enEuros(PRIX_PAR_JOUR, this.locale)"/> per day. The first and last days both count.</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosUnJour">
+      <segment>
+        <source>1 jour</source>
+        <target>1 day</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosJours">
+      <segment>
+        <source><ph id="0" equiv="jours" disp="jours"/> jours</source>
+        <target><ph id="0" equiv="jours" disp="jours"/> days</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosRefusNombre">
+      <segment>
+        <source>Choisissez de 1 à 10 vélos.</source>
+        <target>Choose from 1 to 10 bikes.</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosRefusDates">
+      <segment>
+        <source>Choisissez une date de début et une date de fin.</source>
+        <target>Choose a start date and an end date.</target>
+      </segment>
+    </unit>
+    <unit id="demoVelosRefusOrdre">
+      <segment>
+        <source>La fin doit suivre le début : choisissez une date plus tardive.</source>
+        <target>The end must come after the start: choose a later date.</target>
+      </segment>
+    </unit>
+    <unit id="demoMention">
+      <segment>
+        <source>Démonstration, données fictives</source>
+        <target>Demonstration, fictional data</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisTitre">
+      <segment>
+        <source>Composez un assemblage</source>
+        <target>Compose a blend</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisConsigne">
+      <segment>
+        <source>Le lot A contient 300 litres d&apos;eau-de-vie, le lot B en contient 200. Choisissez combien prendre dans chacun.</source>
+        <target>Lot A holds 300 litres of brandy, lot B holds 200. Choose how much to take from each.</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisLotA">
+      <segment>
+        <source>Lot A, en litres</source>
+        <target>Lot A, in litres</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisLotB">
+      <segment>
+        <source>Lot B, en litres</source>
+        <target>Lot B, in litres</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisVolume">
+      <segment>
+        <source>Volume assemblé</source>
+        <target>Blended volume</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisResteA">
+      <segment>
+        <source>Reste dans le lot A</source>
+        <target>Left in lot A</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisResteB">
+      <segment>
+        <source>Reste dans le lot B</source>
+        <target>Left in lot B</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisTrace">
+      <segment>
+        <source>Traçabilité</source>
+        <target>Traceability</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisProvenance">
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L du lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L du lot B </source>
+        <target> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L from lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L from lot B </target>
+      </segment>
+    </unit>
+    <unit id="demoChaisDeuxLots">
+      <segment>
+        <source>Prenez de l&apos;eau-de-vie dans les deux lots pour composer un assemblage.</source>
+        <target>Take brandy from both lots to compose a blend.</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisFormat">
+      <segment>
+        <source>Indiquez un volume en litres entiers, de 0 à <ph id="0" equiv="contenance" disp="contenance"/>.</source>
+        <target>Enter a volume in whole litres, from 0 to <ph id="0" equiv="contenance" disp="contenance"/>.</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisDepassement">
+      <segment>
+        <source>Le lot <ph id="0" equiv="lot" disp="issue.lot"/> n&apos;a que <ph id="1" equiv="contenance" disp="contenance"/> L : prenez-en <ph id="2" equiv="contenance" disp="contenance"/> au plus.</source>
+        <target>Lot <ph id="0" equiv="lot" disp="issue.lot"/> only holds <ph id="1" equiv="contenance" disp="contenance"/> L: take <ph id="2" equiv="contenance" disp="contenance"/> at most.</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaTitre">
+      <segment>
+        <source>Trouvez votre point de départ</source>
+        <target>Find your starting point</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaConsigne">
+      <segment>
+        <source>Maria exerce deux métiers. Trois réponses suffisent pour savoir lequel vous concerne.</source>
+        <target>Maria has two professions. Three answers are enough to know which one is for you.</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaOrientation">
+      <segment>
+        <source>Votre orientation</source>
+        <target>Your direction</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaAttente">
+      <segment>
+        <source>Répondez aux trois questions pour voir votre orientation.</source>
+        <target>Answer the three questions to see your direction.</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaQui">
+      <segment>
+        <source>Qui doit progresser ?</source>
+        <target>Who needs to progress?</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaQuiEquipe">
+      <segment>
+        <source>Mon équipe</source>
+        <target>My team</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaQuiMoi">
+      <segment>
+        <source>Moi</source>
+        <target>Me</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaResultat">
+      <segment>
+        <source>Que voulez-vous obtenir ?</source>
+        <target>What do you want to achieve?</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaResultatEquipe">
+      <segment>
+        <source>Un savoir-faire partagé</source>
+        <target>Shared know-how</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaResultatCap">
+      <segment>
+        <source>Une décision plus claire</source>
+        <target>A clearer decision</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaCommencer">
+      <segment>
+        <source>Par quoi commencer ?</source>
+        <target>Where would you start?</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaCommencerEquipe">
+      <segment>
+        <source>Un programme à construire</source>
+        <target>A programme to design</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaCommencerCap">
+      <segment>
+        <source>Un échange en tête-à-tête</source>
+        <target>A one-to-one conversation</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaConception">
+      <segment>
+        <source>Conception de formations</source>
+        <target>Training design</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaConceptionSuite">
+      <segment>
+        <source>Votre équipe apprend ensemble, sur un programme construit pour elle.</source>
+        <target>Your team learns together, on a programme designed for them.</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaCoaching">
+      <segment>
+        <source>Coaching</source>
+        <target>Coaching</target>
+      </segment>
+    </unit>
+    <unit id="demoMariaCoachingSuite">
+      <segment>
+        <source>Vous avancez en tête-à-tête, à partir de votre situation.</source>
+        <target>You move forward one-to-one, starting from your own situation.</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumTitre">
+      <segment>
+        <source>Demandez l&apos;histoire d&apos;une œuvre</source>
+        <target>Ask for the story of an artwork</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumConsigne">
+      <segment>
+        <source>Choisissez une œuvre et une langue : l&apos;explication s&apos;adapte.</source>
+        <target>Choose an artwork and a language: the explanation adapts.</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumOeuvre">
+      <segment>
+        <source>Œuvre</source>
+        <target>Artwork</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumLangue">
+      <segment>
+        <source>Langue de l&apos;explication</source>
+        <target>Language of the explanation</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumVenus">
+      <segment>
+        <source>Vénus de Milo</source>
+        <target>Venus de Milo</target>
+      </segment>
+    </unit>
+    <unit id="demoMusaiumVictoire">
+      <segment>
+        <source>Victoire de Samothrace</source>
+        <target>Winged Victory of Samothrace</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaTitre">
+      <segment>
+        <source>Testez une activité</source>
+        <target>Test a business</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaConsigne">
+      <segment>
+        <source>Changez une hypothèse : le résultat et la marge se recalculent aussitôt.</source>
+        <target>Change an assumption: profit and margin are recalculated at once.</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaPrestations">
+      <segment>
+        <source>Nombre de prestations</source>
+        <target>Number of services</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaPrix">
+      <segment>
+        <source>Prix d&apos;une prestation, en euros</source>
+        <target>Price per service, in euros</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaCharges">
+      <segment>
+        <source>Charges, en euros</source>
+        <target>Costs, in euros</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaResultat">
+      <segment>
+        <source>Résultat</source>
+        <target>Profit</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaMarge">
+      <segment>
+        <source>Marge</source>
+        <target>Margin</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaSansVente">
+      <segment>
+        <source> Sans vente, la marge ne se calcule pas : ajoutez une prestation. </source>
+        <target> With no sales, the margin cannot be calculated: add a service. </target>
+      </segment>
+    </unit>
+    <unit id="demoRentaVentes">
+      <segment>
+        <source>Ventes</source>
+        <target>Sales</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaBarreCharges">
+      <segment>
+        <source>Charges</source>
+        <target>Costs</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaRefusPositif">
+      <segment>
+        <source>Indiquez un nombre positif.</source>
+        <target>Enter a positive number.</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaRefusEntier">
+      <segment>
+        <source>Indiquez un nombre entier de prestations.</source>
+        <target>Enter a whole number of services.</target>
+      </segment>
+    </unit>
+    <unit id="demoRentaRefusPrix">
+      <segment>
+        <source>Indiquez un prix d&apos;au moins <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</source>
+        <target>Enter a price of at least <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

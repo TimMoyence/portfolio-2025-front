@@ -10762,7 +10762,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Voir mes réalisations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">10,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProblemeKicker" datatype="html">
@@ -12027,6 +12027,441 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         </context-group>
         <note priority="1" from="description">profile.changePassword.success</note>
       </trans-unit>
+      <trans-unit id="demoVelosTitre" datatype="html">
+        <source>Calculez votre location</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosNombre" datatype="html">
+        <source>Nombre de vélos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosDebut" datatype="html">
+        <source>Début</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosFin" datatype="html">
+        <source>Fin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosTotal" datatype="html">
+        <source>Total</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosDuree" datatype="html">
+        <source>Durée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosConsigne" datatype="html">
+        <source>Chaque vélo coûte <x id="prix" equiv-text="enEuros(PRIX_PAR_JOUR, this.locale)"/> par jour. Le premier et le dernier jour comptent.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosUnJour" datatype="html">
+        <source>1 jour</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosJours" datatype="html">
+        <source><x id="jours" equiv-text="jours"/> jours</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosRefusNombre" datatype="html">
+        <source>Choisissez de 1 à 10 vélos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosRefusDates" datatype="html">
+        <source>Choisissez une date de début et une date de fin.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoVelosRefusOrdre" datatype="html">
+        <source>La fin doit suivre le début : choisissez une date plus tardive.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/atlanticbike-demo.component.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMention" datatype="html">
+        <source>Démonstration, données fictives</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/cadre/demo.component.ts</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisTitre" datatype="html">
+        <source>Composez un assemblage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisConsigne" datatype="html">
+        <source>Le lot A contient 300 litres d&apos;eau-de-vie, le lot B en contient 200. Choisissez combien prendre dans chacun.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisLotA" datatype="html">
+        <source>Lot A, en litres</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisLotB" datatype="html">
+        <source>Lot B, en litres</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisVolume" datatype="html">
+        <source>Volume assemblé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisResteA" datatype="html">
+        <source>Reste dans le lot A</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisResteB" datatype="html">
+        <source>Reste dans le lot B</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisTrace" datatype="html">
+        <source>Traçabilité</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">49,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisProvenance" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ assemblage.pris.A }}"/> L du lot A, <x id="INTERPOLATION_1" equiv-text="{{ assemblage.pris.B }}"/> L du lot B </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisDeuxLots" datatype="html">
+        <source>Prenez de l&apos;eau-de-vie dans les deux lots pour composer un assemblage.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisFormat" datatype="html">
+        <source>Indiquez un volume en litres entiers, de 0 à <x id="contenance" equiv-text="contenance"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoChaisDepassement" datatype="html">
+        <source>Le lot <x id="lot" equiv-text="issue.lot"/> n&apos;a que <x id="contenance" equiv-text="contenance"/> L : prenez-en <x id="contenance" equiv-text="contenance"/> au plus.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/chais-demo.component.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaTitre" datatype="html">
+        <source>Trouvez votre point de départ</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaConsigne" datatype="html">
+        <source>Maria exerce deux métiers. Trois réponses suffisent pour savoir lequel vous concerne.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaOrientation" datatype="html">
+        <source>Votre orientation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaAttente" datatype="html">
+        <source>Répondez aux trois questions pour voir votre orientation.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.html</context>
+          <context context-type="linenumber">46,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaQui" datatype="html">
+        <source>Qui doit progresser ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaQuiEquipe" datatype="html">
+        <source>Mon équipe</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaQuiMoi" datatype="html">
+        <source>Moi</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaResultat" datatype="html">
+        <source>Que voulez-vous obtenir ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaResultatEquipe" datatype="html">
+        <source>Un savoir-faire partagé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaResultatCap" datatype="html">
+        <source>Une décision plus claire</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaCommencer" datatype="html">
+        <source>Par quoi commencer ?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaCommencerEquipe" datatype="html">
+        <source>Un programme à construire</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaCommencerCap" datatype="html">
+        <source>Un échange en tête-à-tête</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaConception" datatype="html">
+        <source>Conception de formations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaConceptionSuite" datatype="html">
+        <source>Votre équipe apprend ensemble, sur un programme construit pour elle.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaCoaching" datatype="html">
+        <source>Coaching</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMariaCoachingSuite" datatype="html">
+        <source>Vous avancez en tête-à-tête, à partir de votre situation.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/maria-demo.component.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumTitre" datatype="html">
+        <source>Demandez l&apos;histoire d&apos;une œuvre</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumConsigne" datatype="html">
+        <source>Choisissez une œuvre et une langue : l&apos;explication s&apos;adapte.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumOeuvre" datatype="html">
+        <source>Œuvre</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumLangue" datatype="html">
+        <source>Langue de l&apos;explication</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">26,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumVenus" datatype="html">
+        <source>Vénus de Milo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoMusaiumVictoire" datatype="html">
+        <source>Victoire de Samothrace</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/musaium/musaium-demo.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaTitre" datatype="html">
+        <source>Testez une activité</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaConsigne" datatype="html">
+        <source>Changez une hypothèse : le résultat et la marge se recalculent aussitôt.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaPrestations" datatype="html">
+        <source>Nombre de prestations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaPrix" datatype="html">
+        <source>Prix d&apos;une prestation, en euros</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaCharges" datatype="html">
+        <source>Charges, en euros</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaResultat" datatype="html">
+        <source>Résultat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaMarge" datatype="html">
+        <source>Marge</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaSansVente" datatype="html">
+        <source> Sans vente, la marge ne se calcule pas : ajoutez une prestation. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.html</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaVentes" datatype="html">
+        <source>Ventes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaBarreCharges" datatype="html">
+        <source>Charges</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaRefusPositif" datatype="html">
+        <source>Indiquez un nombre positif.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaRefusEntier" datatype="html">
+        <source>Indiquez un nombre entier de prestations.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="demoRentaRefusPrix" datatype="html">
+        <source>Indiquez un prix d&apos;au moins <x id="minimum" equiv-text="enEuros(1, this.locale)"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/demos/zenfirst-demo.component.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="realisationFicheRetour" datatype="html">
         <source>Toutes les réalisations</source>
         <context-group purpose="location">
@@ -12038,35 +12473,35 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Le défi</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">34,35</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheConstruit" datatype="html">
         <source>Ce que j’ai construit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">38,39</context>
+          <context context-type="linenumber">56,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheResultat" datatype="html">
         <source>Le résultat</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">60,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheAppel" datatype="html">
         <source>Un projet comparable ? Parlons de votre site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">71,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheDepot" datatype="html">
         <source>Voir le code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">62,66</context>
+          <context context-type="linenumber">80,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projetsMethodHeading" datatype="html">
@@ -12841,21 +13276,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">42,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileLevee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, levée sur Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileCouchee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, sous l’horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasChoixDeLaVue" datatype="html">
@@ -12869,7 +13304,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Ciel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/choix-de-la-vue.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">74</context>
         </context-group>
         <note priority="1" from="description">Vue des réalisations en constellations</note>
       </trans-unit>
@@ -12877,7 +13312,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Liste</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/choix-de-la-vue.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">75</context>
         </context-group>
         <note priority="1" from="description">Vue des réalisations en liste</note>
       </trans-unit>
@@ -13148,7 +13583,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">51,53</context>
+          <context context-type="linenumber">52,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerBrandBaseline" datatype="html">
@@ -13248,21 +13683,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Parler de mon site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">116,119</context>
+          <context context-type="linenumber">118,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
         <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">126,127</context>
+          <context context-type="linenumber">128,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navUserMenuLabel" datatype="html">
         <source>Menu utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">142,143</context>
+          <context context-type="linenumber">144,145</context>
         </context-group>
         <note priority="1" from="description">User dropdown label</note>
         <note priority="1" from="meaning">navbar.user.label</note>
@@ -13271,7 +13706,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Espace utilisateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">187,188</context>
+          <context context-type="linenumber">189,190</context>
         </context-group>
         <note priority="1" from="description">Auth button label</note>
         <note priority="1" from="meaning">navbar.auth.label</note>
@@ -13280,14 +13715,14 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Profil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">297,300</context>
+          <context context-type="linenumber">299,302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogoutLabel" datatype="html">
         <source>Déconnexion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">305,307</context>
+          <context context-type="linenumber">307,309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFormationsLabel" datatype="html">

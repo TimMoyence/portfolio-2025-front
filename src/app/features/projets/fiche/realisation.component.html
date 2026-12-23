@@ -29,6 +29,24 @@
       />
     </figure>
 
+    @switch (realisation.slug) {
+      @case ('musaium') {
+        <app-musaium-demo />
+      }
+      @case ('gestion-de-chais') {
+        <app-chais-demo />
+      }
+      @case ('maria-naumenko') {
+        <app-maria-demo />
+      }
+      @case ('atlanticbike') {
+        <app-atlanticbike-demo />
+      }
+      @case ('zenfirst-renta') {
+        <app-zenfirst-demo />
+      }
+    }
+
     <div class="fiche-recit wrap">
       <section class="fiche-partie">
         <h2 i18n="@@realisationFicheDefi">Le défi</h2>

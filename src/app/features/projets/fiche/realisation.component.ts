@@ -10,6 +10,11 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VolDuCiel } from '../../../shared/components/atlas/vol';
+import { AtlanticbikeDemoComponent } from '../demos/atlanticbike-demo.component';
+import { ChaisDemoComponent } from '../demos/chais-demo.component';
+import { MariaDemoComponent } from '../demos/maria-demo.component';
+import { MusaiumDemoComponent } from '../demos/musaium/musaium-demo.component';
+import { ZenfirstDemoComponent } from '../demos/zenfirst-demo.component';
 import {
   familleDeLaRealisation,
   realisationDuSlug,
@@ -19,7 +24,14 @@ import {
 @Component({
   selector: 'app-realisation',
   standalone: true,
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    AtlanticbikeDemoComponent,
+    ChaisDemoComponent,
+    MariaDemoComponent,
+    MusaiumDemoComponent,
+    ZenfirstDemoComponent,
+  ],
   templateUrl: './realisation.component.html',
   styleUrl: './realisation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
