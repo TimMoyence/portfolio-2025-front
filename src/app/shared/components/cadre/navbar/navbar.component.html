@@ -6,14 +6,7 @@
   i18n-aria-label="navbar.landmark|Main navigation landmark@@navLandmark"
 >
   <div class="asili-nav__inner">
-    <a
-      class="asili-logo"
-      routerLink="/"
-      aria-label="Asili Design Sites web & apps mobiles, accueil"
-      i18n-aria-label="@@navLogoHomeAriaLabel"
-    >
-      <app-marque />
-    </a>
+    <a app-marque routerLink="/" i18n="@@NavbarCompanyTitle">Asili Design</a>
 
     <div class="asili-nav__links">
       <ng-container *ngTemplateOutlet="navContent; context: { isMobile: false }"> </ng-container>
@@ -55,15 +48,9 @@
 
     <div #mobileMenuPanel class="asili-drawer">
       <div class="asili-drawer__top">
-        <a
-          class="asili-logo"
-          routerLink="/"
-          (click)="closeMobileMenu()"
-          aria-label="Asili Design Sites web & apps mobiles, accueil"
-          i18n-aria-label="@@navLogoHomeAriaLabel"
+        <a app-marque routerLink="/" (click)="closeMobileMenu()" i18n="@@NavbarCompanyTitle"
+          >Asili Design</a
         >
-          <app-marque />
-        </a>
         <button
           type="button"
           class="asili-burger"

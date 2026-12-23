@@ -140,6 +140,10 @@ export async function redimensionnerLEcran(
 export async function preparerLaToile(page: Page, premiereGraine = 42): Promise<void> {
   await sansContenu(page);
   await page.clock.install();
+  await semer(page, premiereGraine);
+}
+
+export async function semer(page: Page, premiereGraine: number): Promise<void> {
   await page.addInitScript((depart) => {
     let graine = depart;
     Object.defineProperty(crypto, 'getRandomValues', {

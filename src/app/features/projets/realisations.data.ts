@@ -1,4 +1,5 @@
 import { descriptionServie, nomCourtServi } from '../../core/seo/site-servi';
+import type { NomDeConstellation } from '../../shared/components/atlas/constellations';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import type { BesoinDeContact } from '../../shared/offre/besoins';
 import type { AsiliProject } from '../../shared/sections';
@@ -19,6 +20,7 @@ export interface RecitDeRealisation {
 interface EntreeDeRealisation {
   readonly slug: string;
   readonly famille: FamilleDeRealisation;
+  readonly constellation: NomDeConstellation;
   readonly etiquettes: readonly Etiquette[];
   readonly recit: RecitDeRealisation;
   readonly largeurDeLaCapture: number;
@@ -90,6 +92,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'atlanticbike',
     famille: 'sites',
+    constellation: 'Cocher',
     etiquettes: [
       secteur($localize`:@@realisationAtlanticbikeSecteur:Location de vélos`),
       resultat($localize`:@@realisationAtlanticbikeResultat:Mise en ligne en cours`),
@@ -105,6 +108,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'maria-naumenko',
     famille: 'sites',
+    constellation: 'Gémeaux',
     etiquettes: [
       secteur($localize`:@@realisationMariaSecteur:Formation & coaching`),
       ETIQUETTE_EN_LIGNE,
@@ -121,6 +125,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'asilidesign',
     famille: 'sites',
+    constellation: 'Orion',
     etiquettes: [
       secteur($localize`:@@realisationAsiliSecteur:Studio web`),
       ETIQUETTE_EN_LIGNE,
@@ -137,6 +142,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'musaium',
     famille: 'apps',
+    constellation: 'Lyre',
     etiquettes: [
       secteur($localize`:@@realisationMusaiumSecteur:Culture & musées`),
       resultat($localize`:@@realisationMusaiumResultat:App mobile et site vitrine`),
@@ -152,6 +158,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'gestion-de-chais',
     famille: 'sur-mesure',
+    constellation: 'Bouvier',
     etiquettes: [
       secteur($localize`:@@realisationChaisSecteur:Viticulture`),
       ETIQUETTE_EN_PRODUCTION,
@@ -168,6 +175,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'ifs-academy',
     famille: 'sur-mesure',
+    constellation: 'Dauphin',
     etiquettes: [
       secteur($localize`:@@realisationIfsSecteur:Formation en ligne`),
       ETIQUETTE_EN_PRODUCTION,
@@ -184,6 +192,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'zenfirst-renta',
     famille: 'sur-mesure',
+    constellation: 'Taureau',
     etiquettes: [
       secteur($localize`:@@realisationZenfirstSecteur:Expertise comptable`),
       resultat($localize`:@@realisationZenfirstResultat:Calcul de rentabilité vérifiable`),
@@ -199,6 +208,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'morning-brief',
     famille: 'sur-mesure',
+    constellation: 'Aigle',
     etiquettes: [
       secteur($localize`:@@realisationMorningSecteur:Veille & médias`),
       ETIQUETTE_EN_PRODUCTION,
@@ -215,6 +225,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'portail-eg',
     famille: 'sur-mesure',
+    constellation: 'Grande Ourse',
     etiquettes: [
       secteur($localize`:@@realisationPortailSecteur:Expertise comptable`),
       resultat($localize`:@@realisationPortailResultat:Chaque dossier client au même endroit`),
@@ -230,6 +241,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'schema-atlas',
     famille: 'outils',
+    constellation: 'Cygne',
     etiquettes: [
       secteur($localize`:@@realisationSchemaSecteur:Outil de développement`),
       resultat($localize`:@@realisationSchemaResultat:Deux niveaux de lecture`),
@@ -245,6 +257,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'slide-shot',
     famille: 'outils',
+    constellation: 'Couronne boréale',
     etiquettes: [
       secteur($localize`:@@realisationSlideSecteur:Outil libre`),
       resultat($localize`:@@realisationSlideResultat:Tout reste sur votre machine`),
@@ -261,6 +274,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'outillage-claude',
     famille: 'outils',
+    constellation: 'Persée',
     etiquettes: [
       secteur($localize`:@@realisationOutillageSecteur:Outil libre`),
       resultat($localize`:@@realisationOutillageResultat:Chaque livraison prouvée`),
@@ -277,6 +291,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'fourmizzz-suite',
     famille: 'outils',
+    constellation: 'Lion',
     etiquettes: [
       secteur($localize`:@@realisationFourmizzzSecteur:Jeu en ligne`),
       resultat($localize`:@@realisationFourmizzzResultat:Calculs vérifiés sur de vrais rapports`),

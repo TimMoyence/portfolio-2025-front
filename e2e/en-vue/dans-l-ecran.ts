@@ -40,6 +40,7 @@ export async function poserAuBasDeLEcran(page: Page, cible: Locator): Promise<vo
 }
 
 export async function attendreDansLEcran(page: Page, cible: Locator): Promise<void> {
+  await expect.poll(() => placeDe(cible)).toBe(DANS_L_ECRAN);
   await attendreLaFinDuDefilement(page);
   expect(await placeDe(cible)).toBe(DANS_L_ECRAN);
 }

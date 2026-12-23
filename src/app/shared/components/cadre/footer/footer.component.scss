@@ -108,15 +108,6 @@
   color: var(--text);
 }
 
-.asili-footer__link {
-  @include survol.survol-ou-focus {
-    color: var(--accent-text);
-    @include survol.en-mouvement {
-      transition: color 0.2s var(--ease);
-    }
-  }
-}
-
 .asili-footer__newsletter {
   min-width: 0;
 }
@@ -162,15 +153,6 @@
   color: var(--text);
 }
 
-.asili-footer__address-line {
-  @include survol.survol-ou-focus {
-    color: var(--accent-text);
-    @include survol.en-mouvement {
-      transition: color 0.2s var(--ease);
-    }
-  }
-}
-
 .asili-footer__bot {
   display: flex;
   justify-content: space-between;
@@ -202,6 +184,8 @@
   color: var(--text-mute);
 }
 
+.asili-footer__link,
+.asili-footer__address-line,
 .asili-footer__legal-link {
   @include survol.survol-ou-focus {
     color: var(--accent-text);

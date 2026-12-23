@@ -1,14 +1,18 @@
-<app-asili-hero [titre]="titre" [kicker]="heroChip" [lead]="heroLead">
-  <ng-container cta>
-    <a class="btn btn-teal" routerLink="/contact" [queryParams]="{ besoin: 'creer' }">
-      <span i18n="@@homeHeroParlerDeMonSite">Parler de mon site</span>
-      <span class="arrow" aria-hidden="true"> →</span>
-    </a>
-    <a class="btn btn-ghost" routerLink="/projets" i18n="@@homeHeroVoirMesRealisations"
-      >Voir mes réalisations</a
-    >
-  </ng-container>
-</app-asili-hero>
+<div class="arrivee">
+  <app-asili-hero [titre]="titre" [kicker]="heroChip" [lead]="heroLead">
+    <ng-container cta>
+      <a class="btn btn-teal" routerLink="/contact" [queryParams]="{ besoin: 'creer' }">
+        <span i18n="@@homeHeroParlerDeMonSite">Parler de mon site</span>
+        <span class="arrow" aria-hidden="true"> →</span>
+      </a>
+      <app-choix-de-la-vue />
+      <a class="btn btn-ghost" routerLink="/projets" i18n="@@homeHeroVoirMesRealisations"
+        >Voir mes réalisations</a
+      >
+    </ng-container>
+  </app-asili-hero>
+  <app-atlas class="ciel" [familles]="ciel" />
+</div>
 <section class="probleme section-pad" aria-labelledby="probleme-titre">
   <div class="wrap probleme-grille">
     <span class="kicker" i18n="@@homeProblemeKicker">Le problème</span>

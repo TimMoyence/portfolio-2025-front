@@ -13,6 +13,7 @@ import {
 const realisation: Realisation = {
   slug: 'atelier-test',
   famille: 'apps',
+  constellation: 'Lyre',
   titre: 'Atelier test',
   description: 'Une description',
   etiquettes: [

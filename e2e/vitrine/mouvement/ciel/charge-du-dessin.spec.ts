@@ -11,6 +11,7 @@ import {
   placer,
   placerLeProbleme,
   preparerLaToile,
+  semer,
 } from '../toile';
 
 const ETOILES_AU_PLUS = 620;
@@ -92,6 +93,7 @@ test.describe('machine lente, écran 1350×940', () => {
     page,
   }) => {
     await sansContenu(page);
+    await semer(page, 0);
     await ralentirLeDessin(page);
     await ouvrir(page, '/');
     await page.addStyleTag({ content: 'body * { visibility: hidden !important; }' });

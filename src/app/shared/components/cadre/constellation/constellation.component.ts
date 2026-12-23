@@ -16,6 +16,7 @@ import {
   REQUETE_MOUVEMENT_REDUIT,
   ecranASurvol,
 } from '../../../../../cours/runtime/core/ecran/mouvement';
+import { VueDesRealisations } from '../../atlas/vue-des-realisations';
 import type { Demande } from './champ';
 import { PORTEE_DU_VOILE, ouvrirLaCarte, tailler } from './ciel/carte';
 import { figureDeLaPage, figureDeLaSection, sectionActive } from './ciel/ciel';
@@ -115,6 +116,7 @@ export class ConstellationComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly vues = inject(VueDesRealisations);
   private readonly cles = new WeakMap<Element, string>();
   private prochaineCle = 0;
 
@@ -188,6 +190,7 @@ export class ConstellationComponent {
     const { largeur, hauteur } = etendueDe(toile);
     const monde = creerLeMonde(largeur, hauteur, scrollY, hasard);
     const carte = ouvrirLaCarte(() => image(0));
+    this.vues.cielDessine.set(carte !== null);
     if (!carte) return;
     let reduit = mouvement.matches;
     let boucle = 0;

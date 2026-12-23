@@ -1,7 +1,36 @@
 @use '../../styles-shared/mise-en-page/heads' as heads;
 @use '../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../styles-shared/mise-en-page/mise-en-page';
 @use '../../styles-shared/composants/cartes';
 @use '../../styles-shared/composants/survol';
+
+$deux-colonnes: 1024px;
+
+.ciel {
+  @include mise-en-page.conteneur;
+  display: block;
+  padding-block: var(--s-4) var(--s-5);
+}
+
+@media (min-width: $deux-colonnes) {
+  .arrivee {
+    display: grid;
+    --part-du-texte: 48%;
+  }
+
+  .arrivee > * {
+    grid-area: 1 / 1;
+  }
+
+  .ciel {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding-block: 1rem var(--s-4);
+    align-self: center;
+    pointer-events: none;
+  }
+}
 
 .probleme-grille,
 .guide-grille {

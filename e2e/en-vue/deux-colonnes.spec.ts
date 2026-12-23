@@ -27,12 +27,19 @@ const basDeLEnTete = (page: Page): Promise<number> =>
 
 const atelierDe = (page: Page): Locator => page.locator('app-atelier').first();
 
-const situationEtSaisieDe = async (
-  pari: Locator,
-): Promise<{ readonly situation: Boite; readonly saisie: Boite }> => ({
-  situation: await boiteDe(pari.locator('p').first()),
-  saisie: await boiteDe(pari.locator('.pari__saisie')),
-});
+const boitesDuPari = (pari: Locator): Promise<Record<'situation' | 'saisie' | 'resultat', Boite>> =>
+  pari.evaluate((racine) => {
+    const boite = (selecteur: string) => {
+      const { left, right, top, bottom } =
+        racine.querySelector(selecteur)?.getBoundingClientRect() ?? new DOMRect(NaN, NaN, NaN, NaN);
+      return { gauche: left, droite: right, haut: top, bas: bottom };
+    };
+    return {
+      situation: boite('p'),
+      saisie: boite('.pari__saisie'),
+      resultat: boite('.pari__resultat'),
+    };
+  });
 
 async function uneColonne(atelier: Locator): Promise<void> {
   const grille = await boiteDe(atelier.locator('.atelier__grille'));
@@ -98,7 +105,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
         await ouvrirLaFormation(page, slug);
         const pari = pariNumero(page, 0);
 
-        const { situation, saisie } = await situationEtSaisieDe(pari);
+        const { situation, saisie } = await boitesDuPari(pari);
         const bouton = await boiteDe(pari.locator('.pari__parier'));
         expect(situation.droite).toBeLessThanOrEqual(saisie.gauche);
         expect(bouton.gauche).toBeGreaterThanOrEqual(situation.droite);
@@ -108,9 +115,9 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
         await ouvrirLaFormation(page, slug);
         await poserLePari(page, 0, 0);
         const pari = pariNumero(page, 0);
+        await expect(pari.locator('.pari__resultat')).toBeVisible();
 
-        const { situation, saisie } = await situationEtSaisieDe(pari);
-        const resultat = await boiteDe(pari.locator('.pari__resultat'));
+        const { situation, saisie, resultat } = await boitesDuPari(pari);
         expect(resultat.gauche).toBeGreaterThanOrEqual(situation.droite);
         expect(resultat.haut).toBeGreaterThanOrEqual(saisie.bas);
       });

@@ -15576,5 +15576,209 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>When an AI contradicts an AI, in a code review</target>
       </segment>
     </unit>
+    <unit id="atlasEtoileLevee">
+      <segment>
+        <source><ph id="0" equiv="etoile" disp="etoile"/>, levée sur Bordeaux</source>
+        <target><ph id="0" equiv="etoile" disp="etoile"/>, above the Bordeaux horizon</target>
+      </segment>
+    </unit>
+    <unit id="atlasEtoileCouchee">
+      <segment>
+        <source><ph id="0" equiv="etoile" disp="etoile"/>, sous l’horizon de Bordeaux</source>
+        <target><ph id="0" equiv="etoile" disp="etoile"/>, below the Bordeaux horizon</target>
+      </segment>
+    </unit>
+    <unit id="atlasNom">
+      <segment>
+        <source>Les réalisations, une constellation chacune</source>
+        <target>The projects, one constellation each</target>
+      </segment>
+    </unit>
+    <unit id="atlasHorizon">
+      <segment>
+        <source>Horizon de Bordeaux</source>
+        <target>Bordeaux horizon</target>
+      </segment>
+    </unit>
+    <unit id="atlasChoixDeLaVue">
+      <segment>
+        <source>Vue des réalisations</source>
+        <target>Projects view</target>
+      </segment>
+    </unit>
+    <unit id="atlasCiel">
+      <segment>
+        <source>Ciel</source>
+        <target>Sky</target>
+      </segment>
+    </unit>
+    <unit id="atlasListe">
+      <segment>
+        <source>Liste</source>
+        <target>List</target>
+      </segment>
+    </unit>
+    <unit id="privacyCookiesVue">
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Vue des réalisations</pc> : le poste retient si vous préférez le ciel ou la liste, jusqu&apos;à ce que vous effaciez les données du site. </source>
+        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Projects view</pc>: your device remembers whether you prefer the sky or the list, until you clear the site data. </target>
+      </segment>
+    </unit>
+    <unit id="constellationAigle">
+      <segment>
+        <source>constellation de l’Aigle</source>
+        <target>Aquila constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationBouvier">
+      <segment>
+        <source>constellation du Bouvier</source>
+        <target>Boötes constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationCocher">
+      <segment>
+        <source>constellation du Cocher</source>
+        <target>Auriga constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationCouronneBoreale">
+      <segment>
+        <source>constellation de la Couronne boréale</source>
+        <target>Corona Borealis constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationCygne">
+      <segment>
+        <source>constellation du Cygne</source>
+        <target>Cygnus constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationDauphin">
+      <segment>
+        <source>constellation du Dauphin</source>
+        <target>Delphinus constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationGemeaux">
+      <segment>
+        <source>constellation des Gémeaux</source>
+        <target>Gemini constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationGrandeOurse">
+      <segment>
+        <source>constellation de la Grande Ourse</source>
+        <target>Ursa Major constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationLion">
+      <segment>
+        <source>constellation du Lion</source>
+        <target>Leo constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationLyre">
+      <segment>
+        <source>constellation de la Lyre</source>
+        <target>Lyra constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationOrion">
+      <segment>
+        <source>constellation d’Orion</source>
+        <target>Orion constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationPersee">
+      <segment>
+        <source>constellation de Persée</source>
+        <target>Perseus constellation</target>
+      </segment>
+    </unit>
+    <unit id="constellationTaureau">
+      <segment>
+        <source>constellation du Taureau</source>
+        <target>Taurus constellation</target>
+      </segment>
+    </unit>
+    <unit id="etoileAltair">
+      <segment>
+        <source>Altaïr</source>
+        <target>Altair</target>
+      </segment>
+    </unit>
+    <unit id="etoileArcturus">
+      <segment>
+        <source>Arcturus</source>
+        <target>Arcturus</target>
+      </segment>
+    </unit>
+    <unit id="etoileCapella">
+      <segment>
+        <source>Capella</source>
+        <target>Capella</target>
+      </segment>
+    </unit>
+    <unit id="etoileAlphecca">
+      <segment>
+        <source>Alphecca</source>
+        <target>Alphecca</target>
+      </segment>
+    </unit>
+    <unit id="etoileDeneb">
+      <segment>
+        <source>Deneb</source>
+        <target>Deneb</target>
+      </segment>
+    </unit>
+    <unit id="etoileRotanev">
+      <segment>
+        <source>Rotanev</source>
+        <target>Rotanev</target>
+      </segment>
+    </unit>
+    <unit id="etoilePollux">
+      <segment>
+        <source>Pollux</source>
+        <target>Pollux</target>
+      </segment>
+    </unit>
+    <unit id="etoileAlioth">
+      <segment>
+        <source>Alioth</source>
+        <target>Alioth</target>
+      </segment>
+    </unit>
+    <unit id="etoileRegulus">
+      <segment>
+        <source>Régulus</source>
+        <target>Regulus</target>
+      </segment>
+    </unit>
+    <unit id="etoileVega">
+      <segment>
+        <source>Véga</source>
+        <target>Vega</target>
+      </segment>
+    </unit>
+    <unit id="etoileRigel">
+      <segment>
+        <source>Rigel</source>
+        <target>Rigel</target>
+      </segment>
+    </unit>
+    <unit id="etoileMirfak">
+      <segment>
+        <source>Mirfak</source>
+        <target>Mirfak</target>
+      </segment>
+    </unit>
+    <unit id="etoileAldebaran">
+      <segment>
+        <source>Aldébaran</source>
+        <target>Aldebaran</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

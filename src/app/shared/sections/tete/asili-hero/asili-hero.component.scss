@@ -2,17 +2,14 @@
 @use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../../styles-shared/mise-en-page/hero-meta' as hero;
 :host {
-  display: block;
+  display: grid;
 }
 
 .hero {
   position: relative;
-  min-height: 100svh;
   margin-top: calc(-1 * var(--haut-de-la-tete, 0px));
   padding-block: var(--haut-de-la-tete, 0px) var(--s-4);
   background: var(--bg);
-  display: flex;
-  align-items: center;
   overflow: hidden;
 }
 
@@ -23,6 +20,7 @@
   background:
     radial-gradient(90% 60% at 82% 108%, rgba(var(--teal-rgb), 0.5), transparent 70%),
     radial-gradient(70% 70% at 15% 0, rgba(58, 86, 150, 0.32), transparent 70%);
+  mask-image: linear-gradient(#000 78%, transparent);
 }
 
 @media print {
@@ -34,20 +32,21 @@
 .hero-inner {
   position: relative;
   z-index: 2;
-  width: 100%;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--haut-de-la-tete, 0px) - var(--s-4));
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-4);
-  align-items: center;
+  width: 100%;
 }
 
 .hero-texte {
   display: grid;
-  gap: var(--s-4);
+  gap: min(var(--s-4), 3.6svh);
   justify-items: start;
+  max-width: var(--part-du-texte, none);
 }
 
 .hero-title {
@@ -73,6 +72,7 @@
 
 .hero-cta {
   display: flex;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -91,6 +91,20 @@
 
   .hero .kicker {
     letter-spacing: 0.12em;
+  }
+}
+
+@media (max-height: 43.75rem) {
+  :host-context(.arrivee) .hero-inner {
+    align-items: start;
+  }
+
+  :host-context(.arrivee) .hero-texte {
+    gap: clamp(0.5rem, 1.4vw, 1.125rem);
+  }
+
+  :host-context(.arrivee) .hero-title {
+    margin-top: 0;
   }
 }
 

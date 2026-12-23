@@ -1,0 +1,38 @@
+<nav
+  class="atlas"
+  aria-label="Les réalisations, une constellation chacune"
+  i18n-aria-label="@@atlasNom"
+  [attr.data-vue]="vue() ?? 'attente'"
+>
+  @for (famille of ciel(); track famille.titre) {
+    <div class="atlas__famille">
+      <p class="atlas__titre">{{ famille.titre }}</p>
+      <ul>
+        @for (projet of famille.projets; track projet.slug) {
+          <li
+            class="atlas__projet"
+            [class.atlas__projet--couche]="projet.couchee"
+            [style.--altitude]="projet.altitude"
+          >
+            <a
+              [routerLink]="projet.lien"
+              [attr.aria-label]="projet.nomLu"
+              [attr.aria-describedby]="projet.phrase ? 'etoile-' + projet.slug : null"
+            >
+              <svg class="atlas__figure" viewBox="0 0 132 84" aria-hidden="true">
+                <path class="atlas__traits" [attr.d]="projet.dessin.traits" />
+                <path class="atlas__etoiles" [attr.d]="projet.dessin.etoiles" />
+                <path class="atlas__principale" [attr.d]="projet.dessin.principale" />
+              </svg>
+              <span class="atlas__nom">{{ projet.titre }}</span>
+            </a>
+            <span class="atlas__phrase" [id]="'etoile-' + projet.slug">{{ projet.phrase }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+  <p class="atlas__horizon" aria-hidden="true">
+    <span i18n="@@atlasHorizon">Horizon de Bordeaux</span>
+  </p>
+</nav>

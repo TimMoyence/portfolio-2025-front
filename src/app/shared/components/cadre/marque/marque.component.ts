@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-marque',
+  selector: 'a[app-marque]',
   standalone: true,
   template: `
     <img
@@ -18,11 +18,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       i18n-alt="@@navLogoAlt"
     />
     <span class="asili-logo__texte">
-      <span class="asili-logo__name" i18n="@@NavbarCompanyTitle">Asili Design</span>
+      <span class="asili-logo__name"><ng-content /></span>
       <small class="asili-logo__metier" i18n="@@marqueMetier">Sites web & apps mobiles</small>
     </span>
   `,
   styleUrl: './marque.component.scss',
+  host: { class: 'asili-logo', '[attr.aria-label]': 'nomDuLien' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MarqueComponent {}
+export class MarqueComponent {
+  protected readonly nomDuLien = $localize`:@@navLogoHomeAriaLabel:Asili Design Sites web & apps mobiles, accueil`;
+}
