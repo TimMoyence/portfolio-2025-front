@@ -16,10 +16,12 @@ import {
   REQUETE_MOUVEMENT_REDUIT,
   ecranASurvol,
 } from '../../../../../cours/runtime/core/ecran/mouvement';
+import { boiteDeLaFiche } from '../../atlas/trajectoire';
+import { VolDuCiel, type PlaceEnVol } from '../../atlas/vol';
 import { VueDesRealisations } from '../../atlas/vue-des-realisations';
 import type { Demande } from './champ';
 import { PORTEE_DU_VOILE, ouvrirLaCarte, tailler } from './ciel/carte';
-import { figureDeLaPage, figureDeLaSection, sectionActive } from './ciel/ciel';
+import { figureDeLaPage, figureDeLaSection, rangDeLaFigure, sectionActive } from './ciel/ciel';
 import { JOUR, NUIT } from './ciel/marques';
 import {
   agrandirLeMonde,
@@ -117,11 +119,15 @@ export class ConstellationComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly vues = inject(VueDesRealisations);
+  private readonly vols = inject(VolDuCiel);
   private readonly cles = new WeakMap<Element, string>();
   private prochaineCle = 0;
 
   constructor() {
-    afterNextRender(() => this.demarrer());
+    afterNextRender(() => {
+      this.destroyRef.onDestroy(this.vols.suivre());
+      this.demarrer();
+    });
   }
 
   private cle(element: Element): string {
@@ -159,7 +165,23 @@ export class ConstellationComponent {
     return [...carte, ...sections];
   }
 
-  private lireLeCiel(): PlaceDansLEcran | undefined {
+  private lireLeCiel(vol: PlaceEnVol | undefined): PlaceDansLEcran | undefined {
+    if (vol) {
+      return {
+        figure: rangDeLaFigure(vol.constellation),
+        section: vol.cle,
+        boite: vol.boite,
+        enVol: true,
+      };
+    }
+    const fiche = document.querySelector<HTMLElement>('article[data-constellation]');
+    if (fiche) {
+      return {
+        figure: rangDeLaFigure(fiche.dataset['constellation'] ?? ''),
+        section: 'fiche',
+        boite: boiteDeLaFiche(innerWidth, innerHeight, scrollY),
+      };
+    }
     const page = figureDeLaPage(this.router.url);
     const sections = [
       ...document.querySelectorAll('main router-outlet + * section:not(section section)'),
@@ -202,7 +224,9 @@ export class ConstellationComponent {
       const { largeur, hauteur } = etendueDe(toile);
       const demandes = this.lireLesFormes(reduit);
       monde.but.defile = scrollY;
-      avancer(monde, demandes, this.lireLeCiel(), secondes, reduit);
+      const vol = this.vols.place(innerWidth, innerHeight);
+      monde.elan = vol ? Math.sin(Math.PI * vol.part) : 0;
+      avancer(monde, demandes, this.lireLeCiel(vol), secondes, reduit);
       const echelle = densite();
       carte.preparer(
         { largeur, hauteur, densite: echelle },
@@ -225,7 +249,7 @@ export class ConstellationComponent {
           height: Math.round(bande.height * echelle),
         });
       }
-      const couvert = nuits.some(({ bande }) => couvreLEcran(bande));
+      const couvert = !vol && nuits.some(({ bande }) => couvreLEcran(bande));
       if (!couvert && deJour) carte.peindre(JOUR);
       const { width, height } = carte.toile;
       recopier(couvert ? null : carte.toile, toile, { left: 0, top: 0, width, height });

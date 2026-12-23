@@ -93,6 +93,22 @@ export const placerLAstre = (
   };
 };
 
+const AMPLITUDE_DE_L_ELAN = 0.9;
+
+export const pousserParLElan = (
+  { x, y }: Position,
+  { profondeur }: Astre,
+  elan: number,
+  largeur: number,
+  hauteur: number,
+): Position => {
+  const echelle = 1 + elan * AMPLITUDE_DE_L_ELAN * (0.15 + profondeur);
+  return {
+    x: largeur / 2 + (x - largeur / 2) * echelle,
+    y: hauteur / 2 + (y - hauteur / 2) * echelle,
+  };
+};
+
 export const eclatDeLAstre = (
   { opacite, cadence, phase }: Astre,
   temps: number,

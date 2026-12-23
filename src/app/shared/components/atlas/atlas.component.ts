@@ -1,8 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  Injector,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -12,6 +15,7 @@ import { sommetsDuCiel } from '../cadre/constellation/ciel/ciel';
 import type { Figure } from '../cadre/constellation/ciel/figures';
 import { constellationDe, type NomDeConstellation } from './constellations';
 import { estLevee, etoilePrincipale, hauteurSurBordeaux } from './horizon';
+import { VolDuCiel } from './vol';
 import { VueDesRealisations } from './vue-des-realisations';
 
 export interface FamilleDuCiel {
@@ -58,7 +62,11 @@ export class AtlasComponent {
 
   private readonly instant = signal<Date | undefined>(undefined);
   private readonly vues = inject(VueDesRealisations);
+  private readonly vols = inject(VolDuCiel);
+  private readonly injector = inject(Injector);
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
+  protected readonly accueil = this.vols.accueil;
   protected readonly vue = computed(() => (this.instant() ? this.vues.vue() : undefined));
 
   private readonly dessins = computed(() =>
@@ -97,5 +105,18 @@ export class AtlasComponent {
 
   constructor() {
     afterNextRender(() => this.instant.set(new Date()));
+    effect(() => {
+      const constellation = this.vols.aReprendre();
+      if (constellation && this.vue())
+        afterNextRender(() => this.reprendre(constellation), { injector: this.injector });
+    });
+  }
+
+  private reprendre(constellation: NomDeConstellation): void {
+    this.hote
+      .querySelector(`[data-constellation="${constellation}"]`)
+      ?.closest('a')
+      ?.focus({ preventScroll: true });
+    this.vols.aReprendre.set(undefined);
   }
 }

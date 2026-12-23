@@ -218,3 +218,22 @@
 .sec-head h2 {
   margin-top: 16px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    transition: opacity 0.5s var(--ease);
+  }
+  [data-vol='aller'] main {
+    opacity: 0;
+    transition-duration: 0.7s;
+  }
+  [data-vol='retour'] main {
+    animation: apparaitre 0.9s var(--ease);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
+}

@@ -19,6 +19,10 @@
   margin-bottom: clamp(16px, 4vh, 40px);
 }
 
+.fiche-tete h1:focus {
+  outline: none;
+}
+
 .fiche-tete .lead {
   margin: 0;
 }

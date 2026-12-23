@@ -57,6 +57,9 @@ export const figureDeLaPage = (url: string): number | undefined => {
   return /^\/articles\/[^/]+$/.test(chemin) ? PERSEE : FIGURE_DE_LA_PAGE.get(chemin);
 };
 
+export const rangDeLaFigure = (nom: string): number =>
+  ANNEAU.findIndex((figure) => figure.nom === nom);
+
 export const figureDeLaSection = (page: number, section: number, bande: number): number =>
   (((page + section - bande) % ANNEAU.length) + ANNEAU.length) % ANNEAU.length;
 

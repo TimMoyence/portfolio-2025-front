@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { type ActivatedRouteSnapshot, Router, type ViewTransitionInfo } from '@angular/router';
 import { prefereMouvementReduit } from '../../../../cours/runtime/core/ecran/mouvement';
+import { VolDuCiel } from '../../../shared/components/atlas/vol';
 import { REALISATIONS } from '../realisations.data';
 
 export interface NavigationVue {
@@ -42,11 +43,12 @@ const transitionAbandonnee = (): void => undefined;
 export function transitionDeVignette({ transition, from, to }: ViewTransitionInfo): void {
   transition.ready.catch(transitionAbandonnee);
   const navigation = inject(Router).getCurrentNavigation();
-  const retour = navigation?.trigger === 'popstate';
+  const parLHistorique = navigation?.trigger === 'popstate';
+  const retour = parLHistorique && inject(VolDuCiel).aReprendre() === undefined;
   const joue = joueLaTransition({
     depuis: cheminDe(from),
     vers: cheminDe(to),
-    vignette: !retour && navigation?.extras.state?.['vignette'] === true,
+    vignette: !parLHistorique && navigation?.extras.state?.['vignette'] === true,
     retour,
     mouvementReduit: prefereMouvementReduit(),
   });

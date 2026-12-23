@@ -29,6 +29,7 @@ import {
   eclatDeLAstre,
   nombreDAstres,
   placerLAstre,
+  pousserParLElan,
   regardPose,
   semer,
   suivreLeRegard,
@@ -53,6 +54,7 @@ export interface Monde {
   pointeur: EtatDuPointeur;
   ondes: Onde[];
   temps: number;
+  elan: number;
 }
 
 const MARGE_DE_REBOUCLAGE = 20;
@@ -78,6 +80,7 @@ export const creerLeMonde = (
   pointeur: POINTEUR_INACTIF,
   ondes: [],
   temps: 0,
+  elan: 0,
 });
 
 export const agrandirLeMonde = (
@@ -153,9 +156,19 @@ export const avancer = (
   monde.ondes = monde.ondes.filter(({ age }) => age < DUREE_DE_L_ONDE);
 };
 
-const marquesDesAstres = ({ astres, regard, ciel, champ }: Monde, reduit: boolean): Marque[] =>
+const marquesDesAstres = (
+  { astres, regard, ciel, champ, elan }: Monde,
+  reduit: boolean,
+): Marque[] =>
   astres.map((astre) => {
-    const place = placerLAstre(astre, regard, ciel.temps, champ.largeur, champ.hauteur);
+    const { largeur, hauteur } = champ;
+    const place = pousserParLElan(
+      placerLAstre(astre, regard, ciel.temps, largeur, hauteur),
+      astre,
+      elan,
+      largeur,
+      hauteur,
+    );
     return {
       de: place,
       vers: place,

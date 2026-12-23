@@ -13,11 +13,15 @@ import {
   cleSeoDeLaRealisation,
   REALISATIONS,
 } from './features/projets/realisations.data';
+import { apresLeVol } from './shared/components/atlas/vol';
 
 const pageDuLienDeLaNewsletter = () =>
   import('./features/articles/newsletter/lien-de-la-newsletter.component').then(
     (m) => m.LienDeLaNewsletterComponent,
   );
+
+const pageDUneRealisation = () =>
+  import('./features/projets/fiche/realisation.component').then((m) => m.RealisationComponent);
 
 export const routes: Routes = [
   {
@@ -113,8 +117,8 @@ export const routes: Routes = [
   },
   ...REALISATIONS.map(({ slug }) => ({
     path: cheminDeLaFiche(slug),
-    loadComponent: () =>
-      import('./features/projets/fiche/realisation.component').then((m) => m.RealisationComponent),
+    canActivate: [apresLeVol(pageDUneRealisation)],
+    loadComponent: pageDUneRealisation,
     data: {
       seoKey: cleSeoDeLaRealisation(slug),
       fond: 'nuit',

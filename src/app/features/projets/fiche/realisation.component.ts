@@ -1,5 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { VolDuCiel } from '../../../shared/components/atlas/vol';
 import {
   familleDeLaRealisation,
   realisationDuSlug,
@@ -25,4 +35,15 @@ export class RealisationComponent {
   });
 
   protected readonly vignette = vignetteDeLaRealisation;
+
+  private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
+
+  constructor() {
+    const vols = inject(VolDuCiel);
+    if (!vols.vientDOuvrir()) return;
+    afterNextRender(() => {
+      this.titre()?.nativeElement.focus({ preventScroll: true });
+      vols.ouverte();
+    });
+  }
 }

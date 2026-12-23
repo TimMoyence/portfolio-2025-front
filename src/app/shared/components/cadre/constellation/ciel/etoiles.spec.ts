@@ -161,3 +161,18 @@ describe('CIEL-04 · CIEL-05 · un décor en fondu qui scintille', () => {
     expect(apres).not.toEqual(avant);
   });
 });
+
+describe('VOL-1 · la constellation en vol', () => {
+  it('VOL-1 · posée entière dès la première image, sans voile, puis collée à sa boîte', () => {
+    const ciel = pose(CASSIOPEE, rangee(5, 0));
+    const enVol: Place = { figure: LYRE, section: 'aller', enVol: true };
+
+    suivreLeCiel(ciel, enVol, rangee(6, 40), IMAGE, false);
+    expect(ciel.etoiles.map(({ y }) => y)).toEqual([40, 40, 40, 40, 40, 40]);
+    expect(ciel.trace).toBe(1);
+    expect(marquesDuCiel(ciel, true).some(({ voilee }) => !voilee)).toBeTrue();
+
+    suivreLeCiel(ciel, enVol, rangee(6, 90), IMAGE, false);
+    expect(ciel.etoiles.map(({ y }) => y)).toEqual([90, 90, 90, 90, 90, 90]);
+  });
+});

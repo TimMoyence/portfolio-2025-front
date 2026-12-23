@@ -1,6 +1,7 @@
 import {
   figureDeLaPage,
   figureDeLaSection,
+  rangDeLaFigure,
   rayonDeLEtoile,
   sectionActive,
   sommetsDuCiel,
@@ -232,4 +233,10 @@ describe('CIEL-01 · la section active : la dernière dont le haut a passé le m
       expect(sectionActive(hauts, 470)).toBe(attendu);
     });
   }
+});
+
+describe('VOL-1 · une figure retrouvée par son nom', () => {
+  it('VOL-1 · chaque nom rend son rang dans l anneau', () => {
+    expect(ANNEAU.map(({ nom }) => rangDeLaFigure(nom))).toEqual([...ANNEAU.keys()]);
+  });
 });

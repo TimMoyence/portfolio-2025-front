@@ -1,12 +1,12 @@
 @if (realisation(); as realisation) {
-  <article class="fiche">
+  <article class="fiche" [attr.data-constellation]="realisation.constellation">
     <header class="fiche-tete wrap">
       <a class="link-arrow fiche-retour" routerLink="/projets">
         <span aria-hidden="true">←</span>
         <ng-container i18n="@@realisationFicheRetour">Toutes les réalisations</ng-container>
       </a>
       <p class="kicker">{{ famille()?.titre }}</p>
-      <h1 class="h-xl">{{ realisation.titre }}</h1>
+      <h1 #titre class="h-xl" tabindex="-1">{{ realisation.titre }}</h1>
       <p class="lead">{{ realisation.description }}</p>
       <ul class="fiche-etiquettes">
         @for (etiquette of realisation.etiquettes; track etiquette.libelle) {

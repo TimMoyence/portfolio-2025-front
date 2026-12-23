@@ -16,10 +16,16 @@
           >
             <a
               [routerLink]="projet.lien"
+              [state]="{ atlas: vue(), constellation: projet.constellation, accueil: accueil() }"
               [attr.aria-label]="projet.nomLu"
               [attr.aria-describedby]="projet.phrase ? 'etoile-' + projet.slug : null"
             >
-              <svg class="atlas__figure" viewBox="0 0 132 84" aria-hidden="true">
+              <svg
+                class="atlas__figure"
+                viewBox="0 0 132 84"
+                aria-hidden="true"
+                [attr.data-constellation]="projet.constellation"
+              >
                 <path class="atlas__traits" [attr.d]="projet.dessin.traits" />
                 <path class="atlas__etoiles" [attr.d]="projet.dessin.etoiles" />
                 <path class="atlas__principale" [attr.d]="projet.dessin.principale" />
