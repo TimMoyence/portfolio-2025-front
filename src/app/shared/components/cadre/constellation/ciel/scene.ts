@@ -10,7 +10,7 @@ import {
   type Demande,
   type Point,
 } from '../champ';
-import type { Boite, Lien } from '../formes';
+import type { Boite, Lien, Position } from '../formes';
 import {
   POINTEUR_INACTIF,
   attirerVersLAnneau,
@@ -18,7 +18,6 @@ import {
   type EtatDuPointeur,
   type Onde,
 } from '../pointeur';
-import { opaciteDuTrait, traitsParGrille, type Position } from '../voisins';
 import { sommetsDuCiel } from './ciel';
 import { cielVide, marquesDuCiel, suivreLeCiel, type Ciel, type Place } from './etoiles';
 import { ANNEAU } from './figures';
@@ -59,11 +58,9 @@ export interface Monde {
 
 const MARGE_DE_REBOUCLAGE = 20;
 const DUREE_DE_L_ONDE = 0.8;
-const OPACITE_D_UN_TRAIT_POUSSE = 0.43;
 const CADENCE = 60;
 const CREDIT_A_LA_NAISSANCE = 0.05;
 const LENTEUR = 0.24;
-const DEMI_TRAIT_DU_RESEAU = 0.5;
 const DEMI_TRAIT_D_UNE_FORME = 0.6;
 
 export const creerLeMonde = (
@@ -180,29 +177,6 @@ const marquesDesAstres = (
     };
   });
 
-const marquesDuReseau = (monde: Monde, points: readonly Point[]): Marque[] => {
-  const positions: Position[] = monde.pointeur.actif ? [...points, monde.pointeur] : [...points];
-  const pousses = new Set(
-    monde.ondes.flatMap(({ poussees }) => [...poussees].map((index) => monde.champ.points[index])),
-  );
-  return traitsParGrille(positions).map(({ a, b, distance }) => {
-    const bouts = [points.at(a), b < points.length ? points[b] : undefined];
-    const pousse = bouts.some((point) => point && pousses.has(point));
-    return {
-      de: positions[a],
-      vers: positions[b],
-      demiCote: DEMI_TRAIT_DU_RESEAU,
-      opacite: bouts.reduce(
-        (opacite, point) => opacite * (point?.opacite ?? 1),
-        pousse ? OPACITE_D_UN_TRAIT_POUSSE : opaciteDuTrait(distance),
-      ),
-      genre: 'trait',
-      teinte: 'fil',
-      voilee: true,
-    };
-  });
-};
-
 const marquesDesFormes = (monde: Monde, demandes: readonly DemandeDessinee[]): Marque[] =>
   monde.champ.formes.flatMap(({ cle, points }) => {
     const trait = (de: Point, vers: Point, opacite: number, genre: Marque['genre']): Marque => ({
@@ -257,7 +231,6 @@ export const marquesDuMonde = (
   return [
     ...marquesDesAstres(monde, reduit),
     ...marquesDuCiel(monde.ciel, reduit),
-    ...marquesDuReseau(monde, points),
     ...marquesDesFormes(monde, demandes),
     ...marquesDesPoints(monde, points, reduit),
   ];

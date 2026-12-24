@@ -16,12 +16,12 @@ import {
   REQUETE_MOUVEMENT_REDUIT,
   ecranASurvol,
 } from '../../../../../cours/runtime/core/ecran/mouvement';
-import { boiteDeLaFiche } from '../../atlas/trajectoire';
+import { DEUX_COLONNES, boiteDeLaFiche } from '../../atlas/trajectoire';
 import { VolDuCiel, type PlaceEnVol } from '../../atlas/vol';
 import { VueDesRealisations } from '../../atlas/vue-des-realisations';
 import type { Demande } from './champ';
 import { PORTEE_DU_VOILE, ouvrirLaCarte, tailler } from './ciel/carte';
-import { figureDeLaPage, figureDeLaSection, rangDeLaFigure, sectionActive } from './ciel/ciel';
+import { figureDeLaPage, rangDeLaFigure } from './ciel/ciel';
 import { JOUR, NUIT } from './ciel/marques';
 import {
   agrandirLeMonde,
@@ -31,9 +31,8 @@ import {
   type DemandeDessinee,
   type PlaceDansLEcran,
 } from './ciel/scene';
-import { estTenue, liensDesEtapes, sommetsDuContour, type Boite } from './formes';
+import { estTenue, liensDesEtapes, sommetsDuContour, type Boite, type Position } from './formes';
 import { POINTEUR_INACTIF, ondeDuPointeur, suivreLePointeur } from './pointeur';
-import type { Position } from './voisins';
 
 const TEXTES = 'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, .ai-t, .ai-d';
 const SECONDES_MAXIMALES = 0.5;
@@ -175,33 +174,12 @@ export class ConstellationComponent {
       };
     }
     const fiche = document.querySelector<HTMLElement>('article[data-constellation]');
-    if (fiche) {
-      return {
-        figure: rangDeLaFigure(fiche.dataset['constellation'] ?? ''),
-        section: 'fiche',
-        boite: boiteDeLaFiche(innerWidth, innerHeight, scrollY),
-      };
-    }
-    const page = figureDeLaPage(this.router.url);
-    const sections = [
-      ...document.querySelectorAll('main router-outlet + * section:not(section section)'),
-    ];
-    const bande = sections.findIndex((section) => section.querySelector('.cta'));
-    if (page === undefined || bande < 0) return undefined;
-    const active = sectionActive(
-      sections.map((section) => section.getBoundingClientRect().top),
-      innerHeight / 2,
-    );
-    const cta = active === bande ? sections[bande].querySelector('.cta') : null;
+    const nom = fiche ? fiche.dataset['constellation'] : figureDeLaPage(this.router.url);
+    if (nom === undefined || (!fiche && innerWidth < DEUX_COLONNES)) return undefined;
     return {
-      figure: figureDeLaSection(page, active, bande),
-      section: `${page}·${active}`,
-      boite: cta?.getBoundingClientRect() ?? {
-        left: 0,
-        top: 0,
-        width: innerWidth,
-        height: innerHeight,
-      },
+      figure: rangDeLaFigure(nom),
+      section: 'tete',
+      boite: boiteDeLaFiche(innerWidth, innerHeight, scrollY),
     };
   }
 

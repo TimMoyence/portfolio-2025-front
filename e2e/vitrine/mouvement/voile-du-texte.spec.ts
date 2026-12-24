@@ -6,9 +6,9 @@ import {
   COUCHE_DE_LA_TETE,
   TOILE_DE_FOND,
   afficherLaBarreDAdresse,
+  boiteDeTete,
   cadresDesTextes,
   distanceAuxTextes,
-  ecranDe,
   effacerLesTextes,
   exigerUnPointSurChaque,
   figureDuCiel,
@@ -54,10 +54,10 @@ test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
     test('NUI-2 · dans le texte, au plus un quart ; à 10 px, entre les deux ; à 23 px, entière', async ({
       page,
     }) => {
-      await ouvrir(page, '/');
+      await ouvrir(page, '/projets');
       await redessiner(page);
       const cadres = await cadresDesTextes(page);
-      const etoile = figureDuCiel('Cassiopée', ecranDe(page)).sommets.find(
+      const etoile = figureDuCiel('Cassiopée', boiteDeTete(page)).sommets.find(
         (sommet) => distanceAuxTextes(sommet, cadres) > 60,
       );
       if (etoile === undefined) throw new Error('aucune étoile loin du texte');

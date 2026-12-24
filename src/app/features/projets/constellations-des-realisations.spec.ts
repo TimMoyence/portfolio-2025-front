@@ -1,4 +1,6 @@
 import { constellationDe } from '../../shared/components/atlas/constellations';
+import { figureDeLaPage } from '../../shared/components/cadre/constellation/ciel/ciel';
+import { ANNEAU } from '../../shared/components/cadre/constellation/ciel/figures';
 import { REALISATIONS } from './realisations.data';
 
 const ATTENDUES: Readonly<Record<string, string[]>> = {
@@ -29,14 +31,21 @@ describe('CIE-2 · une constellation par réalisation', () => {
     expect(portees).toEqual(ATTENDUES);
   });
 
-  it('CIE-2 · treize réalisations, treize constellations, jamais Pégase, Hercule ni Cassiopée', () => {
+  it('CIE-2 · treize réalisations, treize constellations, jamais Cassiopée', () => {
     const portees = new Set<string>(REALISATIONS.map(({ constellation }) => constellation));
 
     expect(portees.size).toBe(13);
     expect(REALISATIONS).toHaveSize(13);
-    for (const exclue of ['Pégase', 'Hercule', 'Cassiopée']) {
-      expect(portees.has(exclue)).withContext(exclue).toBeFalse();
-    }
+    expect(portees.has('Cassiopée')).toBeFalse();
+  });
+
+  it('CAL-3 · chaque figure du ciel est portée par une page ou par une réalisation', () => {
+    const portees = new Set<unknown>([
+      ...REALISATIONS.map(({ constellation }) => constellation),
+      ...['/offer', '/projets', '/presentation', '/articles'].map(figureDeLaPage),
+    ]);
+
+    expect(ANNEAU.map(({ nom }) => nom).filter((nom) => !portees.has(nom))).toEqual([]);
   });
 
   it('CIE-2 · la figure dessinée est celle de la constellation nommée', () => {

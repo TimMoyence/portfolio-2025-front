@@ -1,4 +1,4 @@
-import type { Position } from '../voisins';
+import type { Position } from '../formes';
 
 export interface Astre {
   readonly x: number;

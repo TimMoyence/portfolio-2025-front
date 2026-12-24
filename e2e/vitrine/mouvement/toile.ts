@@ -7,6 +7,7 @@ import {
   ANNEAU,
   type Figure,
 } from '../../../src/app/shared/components/cadre/constellation/ciel/figures';
+import { boiteDeLaFiche } from '../../../src/app/shared/components/atlas/trajectoire';
 import { sommetsDuContour } from '../../../src/app/shared/components/cadre/constellation/formes';
 import { REQUETE_MOUVEMENT_REDUIT } from '../../../src/cours/runtime/core/ecran/mouvement';
 import { sansContenu } from '../ouvrir';
@@ -283,6 +284,32 @@ export async function contourDeLaPremiereCarteSurvolee(page: Page): Promise<numb
   return sommetsAllumesDuContour(page, '.proj');
 }
 
+export const ETOILES_ET_POINTS = 620 + 80;
+
+export function surUnGrandEcran(): void {
+  test.use({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  test.beforeEach(async ({ page }) => {
+    await compterLesMarques(page);
+    await preparerLaToile(page);
+  });
+}
+
+export const compterLesMarques = (page: Page): Promise<unknown> =>
+  page.addInitScript(() => {
+    const dessins: number[] = [];
+    Object.assign(window, { dessins });
+    const dessiner = WebGL2RenderingContext.prototype.drawArraysInstanced;
+    Object.defineProperty(WebGL2RenderingContext.prototype, 'drawArraysInstanced', {
+      value(this: WebGL2RenderingContext, ...appel: [number, number, number, number]) {
+        dessins.push(appel[3]);
+        return dessiner.apply(this, appel);
+      },
+    });
+  });
+
+export const marquesDessinees = (page: Page): Promise<number[]> =>
+  page.evaluate(() => [...(Reflect.get(window, 'dessins') as number[])]);
+
 const surUneToile = (graine: number): void => {
   test.use({ viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1 });
   test.beforeEach(async ({ page }) => {
@@ -300,8 +327,18 @@ export function sansMouvement(): void {
 
 const LOIN_D_UNE_ETOILE = 25;
 
-export const lireLaFigure = async (page: Page, toile: string, nom: string) => {
-  const { segments, sommets } = figureDuCiel(nom, ecranDe(page));
+export const boiteDeTete = (page: Page, defile = 0): Cadre => {
+  const { width, height } = ecranDe(page);
+  return boiteDeLaFiche(width, height, defile);
+};
+
+export const lireLaFigure = async (
+  page: Page,
+  toile: string,
+  nom: string,
+  boite = boiteDeTete(page),
+) => {
+  const { segments, sommets } = figureDuCiel(nom, boite);
   const etoiles: number[] = [];
   for (const { x, y } of sommets) etoiles.push(await opaciteAutour(page, toile, x, y, 1));
   const traits: number[] = [];
@@ -321,14 +358,20 @@ export const lireLaFigure = async (page: Page, toile: string, nom: string) => {
   return { etoiles, traits };
 };
 
-export const placerLeProbleme = (page: Page): Promise<void> =>
-  placer(page, 'section.probleme', 300);
+export async function allerAuxRealisations(page: Page): Promise<void> {
+  await page
+    .locator('nav.asili-nav a[href$="/projets"]')
+    .first()
+    .evaluate((lien: HTMLAnchorElement) => lien.click());
+  await page.waitForURL(/\/projets$/);
+  await expect(page.locator('app-projets')).toHaveCount(1);
+}
 
-export const exigerPerseeEntiere = async (page: Page) => {
-  const { etoiles, traits } = await lireLaFigure(page, TOILE_DE_FOND, 'Persée');
-  expect(etoiles).toHaveLength(23);
-  expect(Math.min(...etoiles)).toBeGreaterThan(130);
-  expect(traits.length).toBeGreaterThan(10);
-  expect(Math.min(...traits)).toBeGreaterThan(45);
+export const exigerCassiopeeEntiere = async (page: Page, boite = boiteDeTete(page)) => {
+  const { etoiles, traits } = await lireLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée', boite);
+  expect(etoiles).toHaveLength(5);
+  expect(Math.min(...etoiles)).toBeGreaterThan(180);
+  expect(traits).toHaveLength(4);
+  expect(Math.min(...traits)).toBeGreaterThan(0.33 * 255);
   expect(Math.max(...traits)).toBeLessThanOrEqual(0.5 * 255 + 2);
 };

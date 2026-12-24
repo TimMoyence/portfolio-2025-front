@@ -9,7 +9,6 @@ import {
   effacerLesTextes,
   exigerUnPointSurChaque,
   image,
-  opaciteAutour,
   opacitesSurChaque,
   placer,
   sansMouvement,
@@ -115,21 +114,11 @@ test.describe('avec mouvement', () => {
     expect(await contourApresDefilement(page, 20)).toBe(8);
   });
 
-  test('CON-02 · la constellation dérive d une image à l autre', async ({ page }) => {
+  test('CON-02 · le ciel dérive d une image à l autre', async ({ page }) => {
     await ouvrir(page, '/');
     const avant = await image(page, COUCHE_DE_LA_TETE);
     await page.clock.runFor(400);
     expect(await image(page, COUCHE_DE_LA_TETE)).not.toBe(avant);
-  });
-
-  test('CON-03 · le pointeur est un point du réseau : des traits partent de lui', async ({
-    page,
-  }) => {
-    await ouvrir(page, '/');
-    await page.mouse.move(675, 470, { steps: 5 });
-    await page.clock.runFor(1500);
-
-    expect(await opaciteAutour(page, COUCHE_DE_LA_TETE, 675, 470, 2)).toBeGreaterThan(0);
   });
 
   test('CON-05 · une carte survolée porte un contour de 8 points à 12 px de sa boîte', async ({

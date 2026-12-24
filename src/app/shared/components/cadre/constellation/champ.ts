@@ -1,5 +1,5 @@
 import { bornerEntre } from '../../../../../cours/runtime/core/texte/valeurs';
-import type { Position } from './voisins';
+import type { Position } from './formes';
 
 export interface Point {
   x: number;
@@ -110,6 +110,9 @@ const relacher = (champ: Champ, forme: Forme): void => {
   }
 };
 
+const celleDe = <T extends Demande>(liste: readonly T[], { cle }: Demande): T | undefined =>
+  liste.find((candidate) => candidate.cle === cle);
+
 export const tenirLesFormes = (champ: Champ, demandes: readonly Demande[]): void => {
   const cles = new Set(demandes.map(({ cle }) => cle));
   for (const cle of champ.suspendues) {
@@ -117,7 +120,7 @@ export const tenirLesFormes = (champ: Champ, demandes: readonly Demande[]): void
   }
   const retenues = demandes.filter(({ cle }) => !champ.suspendues.has(cle));
   const gardees = champ.formes.filter((forme) => {
-    const demande = retenues.find(({ cle }) => cle === forme.cle);
+    const demande = celleDe(retenues, forme);
     if (demande?.sommets.length === forme.points.length) {
       forme.points.forEach((point, index) => {
         point.x += demande.sommets[index].x - forme.sommets[index].x;
@@ -131,7 +134,7 @@ export const tenirLesFormes = (champ: Champ, demandes: readonly Demande[]): void
   });
   const formes: Forme[] = [];
   for (const demande of retenues) {
-    const gardee = gardees.find(({ cle }) => cle === demande.cle);
+    const gardee = celleDe(gardees, demande);
     formes.push(gardee ?? prendre(champ, demande, [...gardees, ...formes]));
   }
   champ.formes = formes;

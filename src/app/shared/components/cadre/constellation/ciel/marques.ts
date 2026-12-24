@@ -1,4 +1,4 @@
-import type { Position } from '../voisins';
+import type { Position } from '../formes';
 
 export const TEINTES = ['astre', 'accent', 'fil', 'figure', 'etoile', 'repere'] as const;
 export const GENRES = ['trait', 'pointille', 'point', 'halo'] as const;

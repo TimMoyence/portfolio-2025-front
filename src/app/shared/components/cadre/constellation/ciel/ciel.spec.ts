@@ -1,11 +1,4 @@
-import {
-  figureDeLaPage,
-  figureDeLaSection,
-  rangDeLaFigure,
-  rayonDeLEtoile,
-  sectionActive,
-  sommetsDuCiel,
-} from './ciel';
+import { figureDeLaPage, rangDeLaFigure, rayonDeLEtoile, sommetsDuCiel } from './ciel';
 import { ANNEAU, type Etoile, type Figure } from './figures';
 
 const enHeures = (heures: number, declinaison: number): Etoile => [heures * 15, declinaison, 2];
@@ -15,18 +8,16 @@ const arrondi = (valeur: number): number => Math.round(valeur * 100) / 100;
 const positions = (sommets: readonly { x: number; y: number }[]) =>
   sommets.map(({ x, y }) => [arrondi(x), arrondi(y)]);
 
-describe('CIEL-03 · le tracé complet de d3-celestial, sur l anneau de 16', () => {
-  it('CIEL-02 · CIEL-03 · seize figures dans l ordre de l anneau, avec leur nombre d étoiles', () => {
+describe('CIEL-03 · le tracé complet de d3-celestial, sur l anneau de 14', () => {
+  it('CIEL-02 · CIEL-03 · quatorze figures dans l ordre de l anneau, avec leur nombre d étoiles', () => {
     expect(ANNEAU.map(({ nom, etoiles }) => `${nom} ${etoiles.length}`)).toEqual([
       'Grande Ourse 20',
       'Bouvier 12',
       'Couronne boréale 7',
-      'Hercule 17',
       'Lyre 6',
       'Cygne 9',
       'Aigle 8',
       'Dauphin 5',
-      'Pégase 14',
       'Cassiopée 5',
       'Persée 23',
       'Cocher 9',
@@ -86,7 +77,7 @@ describe('CIEL-03 · la projection : est à gauche, nord en haut, centrée, marg
     [375, 667],
     [1350, 940],
   ]) {
-    it(`CIEL-03 · écran ${largeur}×${hauteur} : chaque étoile des 16 figures à la marge du bord`, () => {
+    it(`CIEL-03 · écran ${largeur}×${hauteur} : chaque étoile des 14 figures à la marge du bord`, () => {
       const marge = 0.1 * Math.min(largeur, hauteur);
       for (const uneFigure of ANNEAU) {
         const sommets = sommetsDuCiel(uneFigure, {
@@ -137,100 +128,28 @@ describe('CIEL-06 · le rayon d une étoile suit sa magnitude', () => {
   }
 
   it('CIEL-06 · une étoile projetée porte le rayon de sa magnitude', () => {
-    const lyre = sommetsDuCiel(ANNEAU[4], boite);
+    const lyre = sommetsDuCiel(ANNEAU[rangDeLaFigure('Lyre')], boite);
 
     expect(lyre.map(({ rayon }) => arrondi(rayon))).toEqual([1.2, 1.2, 3.18, 1.2, 1.41, 1.26]);
   });
 });
 
-describe('CIEL-01 · CIEL-02 · la figure de la page et de la section', () => {
+describe('CAL-3 · la figure de la page', () => {
   for (const [url, attendu] of [
-    ['/', 0],
-    ['/offer', 13],
-    ['/projets', 9],
-    ['/presentation', 4],
-    ['/articles', 5],
-    ['/articles/recit-du-matin', 10],
-    ['/offer?utm_source=x#formules', 13],
-    ['/?utm_source=x', 0],
+    ['/', undefined],
+    ['/offer', 'Orion'],
+    ['/projets', 'Cassiopée'],
+    ['/presentation', 'Lyre'],
+    ['/articles', 'Cygne'],
+    ['/articles/recit-du-matin', undefined],
+    ['/offer?utm_source=x#formules', 'Orion'],
+    ['/?utm_source=x', undefined],
     ['/contact', undefined],
     ['/projets/atlantic-bike', undefined],
     ['/articles/un/deux', undefined],
   ] as const) {
-    it(`CIEL-01 · ${url} → ${attendu === undefined ? 'aucune figure' : ANNEAU[attendu].nom}`, () => {
+    it(`CAL-3 · ${url} → ${attendu ?? 'aucune figure'}`, () => {
       expect(figureDeLaPage(url)).toBe(attendu);
-    });
-  }
-
-  const suite = (page: number, sections: number, bande: number): string[] =>
-    Array.from(
-      { length: sections },
-      (_, section) => ANNEAU[figureDeLaSection(page, section, bande)].nom,
-    );
-
-  it('CIEL-02 · accueil, 8 sections, bande en 7', () => {
-    expect(suite(0, 8, 7)).toEqual([
-      'Cassiopée',
-      'Persée',
-      'Cocher',
-      'Taureau',
-      'Orion',
-      'Gémeaux',
-      'Lion',
-      'Grande Ourse',
-    ]);
-  });
-
-  it('CIEL-02 · /offer, 8 sections, bande en 7', () => {
-    expect(suite(13, 8, 7)).toEqual([
-      'Aigle',
-      'Dauphin',
-      'Pégase',
-      'Cassiopée',
-      'Persée',
-      'Cocher',
-      'Taureau',
-      'Orion',
-    ]);
-  });
-
-  it('CIEL-02 · /presentation, 7 sections, bande en 6', () => {
-    expect(suite(4, 7, 6)).toEqual([
-      'Gémeaux',
-      'Lion',
-      'Grande Ourse',
-      'Bouvier',
-      'Couronne boréale',
-      'Hercule',
-      'Lyre',
-    ]);
-  });
-
-  it('CIEL-02 · /articles : la newsletter après la bande porte la figure suivante', () => {
-    expect(suite(5, 4, 2)).toEqual(['Hercule', 'Lyre', 'Cygne', 'Aigle']);
-  });
-
-  it('CIEL-02 · article à 3 parties : édito, parties, bande, newsletter', () => {
-    expect(suite(10, 6, 4)).toEqual([
-      'Aigle',
-      'Dauphin',
-      'Pégase',
-      'Cassiopée',
-      'Persée',
-      'Cocher',
-    ]);
-  });
-});
-
-describe('CIEL-01 · la section active : la dernière dont le haut a passé le milieu', () => {
-  for (const [hauts, attendu] of [
-    [[100, 470, 900], 1],
-    [[100, 471, 900], 0],
-    [[-2000, 300, 900], 1],
-    [[500, 900], 0],
-  ] as const) {
-    it(`CIEL-01 · milieu 470, hauts ${hauts.join(', ')} → section ${attendu}`, () => {
-      expect(sectionActive(hauts, 470)).toBe(attendu);
     });
   }
 });

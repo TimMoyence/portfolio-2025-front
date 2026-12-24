@@ -77,10 +77,11 @@ export const suivreLeCiel = (
   reduit: boolean,
 ): void => {
   const figure = place?.figure;
+  const suitSaBoite = place?.section === ciel.section && figure === ciel.figure;
   ciel.enVol = place?.enVol === true;
   if (place?.enVol && place.section !== ciel.section) poserLaFigure(ciel, place.figure, sommets);
   else if (figure !== ciel.figure) changerDeFigure(ciel, figure, sommets);
-  const anciennes = place?.section === ciel.section ? ciel.places : [];
+  const anciennes = suitSaBoite ? ciel.places : [];
   ciel.section = place?.section;
   ciel.places = sommets;
   const duree = dureeDuFondu(secondes, reduit);
