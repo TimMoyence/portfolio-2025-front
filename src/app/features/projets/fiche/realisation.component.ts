@@ -18,6 +18,8 @@ import { ZenfirstDemoComponent } from '../demos/zenfirst-demo.component';
 import {
   familleDeLaRealisation,
   realisationDuSlug,
+  tientEnGrand,
+  variantesDeLaCapture,
   vignetteDeLaRealisation,
 } from '../realisations.data';
 
@@ -47,6 +49,8 @@ export class RealisationComponent {
   });
 
   protected readonly vignette = vignetteDeLaRealisation;
+  protected readonly variantes = variantesDeLaCapture;
+  protected readonly enGrand = tientEnGrand;
 
   private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
 

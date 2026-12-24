@@ -15,19 +15,33 @@
           </li>
         }
       </ul>
+      @if (realisation.site; as site) {
+        <a
+          class="btn btn-ghost fiche-site"
+          [href]="site"
+          target="_blank"
+          rel="noopener noreferrer"
+          i18n="@@realisationFicheSite"
+          >Voir le site en ligne</a
+        >
+      }
     </header>
 
-    <figure class="fiche-visuel wrap">
-      <img
-        [src]="realisation.image"
-        [alt]="realisation.imageAlt"
-        [style.view-transition-name]="vignette(realisation.slug)"
-        width="1600"
-        height="1000"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </figure>
+    @if (enGrand(realisation)) {
+      <figure class="fiche-visuel wrap">
+        <img
+          sizes="(max-width: 1280px) 90vw, 1152px"
+          [srcset]="variantes(realisation)"
+          [src]="realisation.image"
+          [alt]="realisation.imageAlt"
+          [style.view-transition-name]="vignette(realisation.slug)"
+          width="1600"
+          height="1000"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    }
 
     @switch (realisation.slug) {
       @case ('musaium') {

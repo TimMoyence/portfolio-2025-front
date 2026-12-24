@@ -134,13 +134,13 @@ describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et 
     }
   });
 
-  it('MN-9 · AtlanticBike dit que sa mise en ligne est en cours, sur sa carte comme dans son récit', () => {
+  it('PRE-1 · AtlanticBike dit qu il est en ligne, sur sa carte comme dans son récit', () => {
     const atlanticbike = REALISATIONS.find(({ slug }) => slug === 'atlanticbike');
 
     expect(atlanticbike?.etiquettes.map(({ libelle }) => libelle)).toEqual([
       'Location de vélos',
-      'Mise en ligne en cours',
+      'En ligne',
     ]);
-    expect(atlanticbike?.recit.resultat).toContain('en cours de mise en ligne');
+    expect(atlanticbike?.recit.resultat).toContain('Le nouveau site est en ligne');
   });
 });

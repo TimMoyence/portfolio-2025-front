@@ -9931,12 +9931,6 @@
         <target>Bike rental</target>
       </segment>
     </unit>
-    <unit id="realisationAtlanticbikeResultat">
-      <segment>
-        <source>Mise en ligne en cours</source>
-        <target>Launch in progress</target>
-      </segment>
-    </unit>
     <unit id="realisationAtlanticbikeDefi">
       <segment>
         <source>Les familles cherchaient un vélo pour leurs vacances, mais l&apos;offre et les disponibilités se demandaient encore par téléphone.</source>
@@ -9951,8 +9945,8 @@
     </unit>
     <unit id="realisationAtlanticbikeResultatRecit">
       <segment>
-        <source>La réservation passe en ligne sans perdre le référencement acquis. La nouvelle version est en cours de mise en ligne.</source>
-        <target>Booking moves online without losing the search ranking already earned. The new version is being rolled out.</target>
+        <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, sans perdre le référencement acquis.</source>
+        <target>The new site is live: customers can book at any hour, without losing the search ranking already earned.</target>
       </segment>
     </unit>
     <unit id="realisationAtlanticbikeImageAlt">
@@ -10661,6 +10655,12 @@
       <segment>
         <source>prouvé avant d’être promis.</source>
         <target>proven before it’s promised.</target>
+      </segment>
+    </unit>
+    <unit id="realisationFicheSite">
+      <segment>
+        <source>Voir le site en ligne</source>
+        <target>Visit the live site</target>
       </segment>
     </unit>
     <unit id="realisationFicheDepot">

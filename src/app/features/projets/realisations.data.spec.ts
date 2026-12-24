@@ -6,6 +6,7 @@ import {
   familleDeLaRealisation,
   type Realisation,
   realisationDuSlug,
+  tientEnGrand,
   variantesDeLaCapture,
   vignetteDeLaRealisation,
 } from './realisations.data';
@@ -44,6 +45,19 @@ describe('carteDeRealisation', () => {
       vignette: 'realisation-atelier-test',
     });
   });
+});
+
+describe('tientEnGrand', () => {
+  for (const [largeurDeLaCapture, attendu] of [
+    [627, false],
+    [1151, false],
+    [1152, true],
+    [2304, true],
+  ] as const) {
+    it(`une capture de ${largeurDeLaCapture} px ${attendu ? 'tient' : 'ne tient pas'} dans le grand visuel`, () => {
+      expect(tientEnGrand({ ...realisation, largeurDeLaCapture })).toBe(attendu);
+    });
+  }
 });
 
 describe('variantesDeLaCapture', () => {

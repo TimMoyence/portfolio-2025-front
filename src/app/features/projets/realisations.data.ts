@@ -27,6 +27,7 @@ interface EntreeDeRealisation {
   readonly dossierDeLaCapture?: string;
   readonly imageAlt: string;
   readonly depot?: string;
+  readonly site?: string;
 }
 
 export interface Realisation extends EntreeDeRealisation {
@@ -39,6 +40,11 @@ type CaptureDeRealisation = Pick<
   Realisation,
   'slug' | 'famille' | 'largeurDeLaCapture' | 'dossierDeLaCapture'
 >;
+
+const LARGEUR_DU_GRAND_VISUEL = 1152;
+
+export const tientEnGrand = ({ largeurDeLaCapture }: CaptureDeRealisation): boolean =>
+  largeurDeLaCapture >= LARGEUR_DU_GRAND_VISUEL;
 
 const adresseDeLaCapture = ({
   slug,
@@ -102,14 +108,16 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     constellation: 'Cocher',
     etiquettes: [
       secteur($localize`:@@realisationAtlanticbikeSecteur:Location de vélos`),
-      resultat($localize`:@@realisationAtlanticbikeResultat:Mise en ligne en cours`),
+      ETIQUETTE_EN_LIGNE,
     ],
     recit: {
       defi: $localize`:@@realisationAtlanticbikeDefi:Les familles cherchaient un vélo pour leurs vacances, mais l'offre et les disponibilités se demandaient encore par téléphone.`,
       construit: $localize`:@@realisationAtlanticbikeConstruit:Un site clair, une demande de réservation guidée pas à pas dont le devis se calcule côté serveur, et un espace de gestion pour le parc et l'atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.`,
-      resultat: $localize`:@@realisationAtlanticbikeResultatRecit:La réservation passe en ligne sans perdre le référencement acquis. La nouvelle version est en cours de mise en ligne.`,
+      resultat: $localize`:@@realisationAtlanticbikeResultatRecit:Le nouveau site est en ligne\u00a0: la réservation s'y fait à toute heure, sans perdre le référencement acquis.`,
     },
-    largeurDeLaCapture: 626,
+    largeurDeLaCapture: 2304,
+    dossierDeLaCapture: 'atlanticbike-en-ligne',
+    site: 'https://www.atlanticbike.fr',
     imageAlt: $localize`:@@realisationAtlanticbikeImageAlt:Capture du site AtlanticBike`,
   },
   {
@@ -126,7 +134,9 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       construit: $localize`:@@realisationMariaConstruit:Un site en français, en anglais et en russe qui assume les deux métiers dès l'accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.`,
       resultat: $localize`:@@realisationMariaResultatRecit:Le site est en ligne\u00a0: chaque visiteur voit d'un coup d'œil le métier qui le concerne et la prochaine étape.`,
     },
-    largeurDeLaCapture: 1200,
+    largeurDeLaCapture: 2304,
+    dossierDeLaCapture: 'maria-naumenko-en-ligne',
+    site: 'https://marianaumenko.com',
     imageAlt: $localize`:@@realisationMariaImageAlt:Capture du site de Maria Naumenko`,
   },
   {
@@ -161,6 +171,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationMusaiumResultatRecit:Le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.`,
     },
     largeurDeLaCapture: 1200,
+    site: 'https://musaium.com',
     imageAlt: $localize`:@@realisationMusaiumImageAlt:Capture de l'app mobile Musaium\u00a0: accueil, conversation sur une œuvre et carte des musées`,
   },
   {
