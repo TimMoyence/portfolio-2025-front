@@ -1,6 +1,13 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { attendreAngular, ouvrir, sansContenu } from '../../ouvrir';
 
+export const FAMILLES = [
+  ['Sites web', 3],
+  ['Apps mobiles', 1],
+  ['Sur-mesure', 5],
+  ['Outils', 4],
+];
+
 export const JUILLET = '2027-07-15T21:00:00Z';
 export const JANVIER = '2027-01-15T21:00:00Z';
 

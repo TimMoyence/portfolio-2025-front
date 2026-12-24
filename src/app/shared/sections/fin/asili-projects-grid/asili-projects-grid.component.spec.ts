@@ -120,9 +120,9 @@ describe('AsiliProjectsGridComponent', () => {
         image.getAttribute('height'),
       ]),
     ).toEqual([
-      ['lazy', 'async', '800', '600'],
-      ['lazy', 'async', '800', '600'],
-      ['lazy', 'async', '800', '600'],
+      ['lazy', 'async', '800', '500'],
+      ['lazy', 'async', '800', '500'],
+      ['lazy', 'async', '800', '500'],
     ]);
   });
 
@@ -146,6 +146,43 @@ describe('AsiliProjectsGridComponent', () => {
       ],
     ]);
   });
+
+  it('en liste, aucune capture : le titre porte le lien', () => {
+    fixture = monter('browser', { projects: PROJECTS });
+    fixture.componentRef.setInput('enListe', true);
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+
+    expect(racine.querySelectorAll('img').length).toBe(0);
+    expect(
+      [...racine.querySelectorAll('h3 a')].map((lien) => [
+        lien.textContent?.trim(),
+        lien.getAttribute('href'),
+      ]),
+    ).toEqual(PROJECTS.map(({ title, href }) => [title, href]));
+  });
+
+  for (const [nombre, moities] of [
+    [1, 0],
+    [2, 2],
+    [3, 0],
+    [5, 2],
+    [6, 0],
+  ]) {
+    it(`${nombre} carte(s) : ${moities} en moitié de rangée, à la fin`, () => {
+      const projects = Array.from({ length: nombre }, (_, rang) => ({
+        ...PROJECTS[0],
+        href: `/projets/${rang}`,
+      }));
+      fixture = monter('browser', { projects });
+      fixture.detectChanges();
+      const cartes = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.proj')];
+
+      expect(cartes.map((carte) => carte.classList.contains('proj--moitie'))).toEqual(
+        projects.map((_, rang) => rang >= nombre - moities),
+      );
+    });
+  }
 
   decrireRenduServeur(monter, (racine) => {
     expect(racine.querySelectorAll('.proj').length).toBe(PROJECTS.length);

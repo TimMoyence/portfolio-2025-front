@@ -99,11 +99,11 @@
 }
 
 @media (max-width: 1023.98px) {
-  :host-context(.arrivee) .hero-inner {
+  .hero-inner {
     min-height: 0;
   }
 
-  :host-context(.arrivee) .hero {
+  .hero {
     padding-bottom: var(--s-2);
   }
 }

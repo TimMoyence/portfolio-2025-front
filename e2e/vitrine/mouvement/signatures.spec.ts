@@ -117,13 +117,13 @@ test.describe('REC-17 · trois signatures de mouvement qui ne cachent rien', () 
     await capture.scrollIntoViewIfNeeded();
     const position = () => capture.evaluate((image) => getComputedStyle(image).objectPosition);
 
-    expect(await position()).toBe('50% 0%');
+    expect(await position()).toBe('0% 0%');
 
     await capture.hover();
-    await expect.poll(position).toBe('50% 100%');
+    await expect.poll(position).toBe('0% 100%');
 
     await page.mouse.move(0, 0);
-    await expect.poll(position).toBe('50% 0%');
+    await expect.poll(position).toBe('0% 0%');
   });
 });
 
@@ -155,9 +155,7 @@ test.describe('REC-17 · sous « réduire les animations », tout est dans son �
     const capture = page.locator('.proj-shot img').first();
     await capture.hover();
 
-    expect(await capture.evaluate((image) => getComputedStyle(image).objectPosition)).toBe(
-      '50% 0%',
-    );
+    expect(await capture.evaluate((image) => getComputedStyle(image).objectPosition)).toBe('0% 0%');
     expect(await capture.evaluate((image) => image.getAnimations().length)).toBe(0);
     expect(
       await page
@@ -300,7 +298,7 @@ test.describe('VIT2-07 · toute la carte survolée mène à sa page', () => {
       if (boite === null || destination === null) throw new Error(`${carte} ${texte} absent`);
       await page.mouse.click(boite.x + boite.width / 2, boite.y + boite.height / 2);
 
-      await expect(page).toHaveURL(new RegExp(`${destination.split('/').at(-1)}$`));
+      await expect(page).toHaveURL(({ pathname }) => pathname.endsWith(destination));
     });
   }
 });

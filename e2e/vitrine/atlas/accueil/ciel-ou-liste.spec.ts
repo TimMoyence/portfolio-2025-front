@@ -5,6 +5,7 @@ import { NUIT } from '../../../palette/nuit';
 import { attendreAngular, erreursDe, ouvrir, sansContenu } from '../../ouvrir';
 import {
   atlas,
+  FAMILLES,
   attendreLaVue,
   choix,
   liensDeLAtlas,
@@ -21,13 +22,6 @@ import {
 } from '../../mouvement/ciel/contextes';
 
 const CLE = 'fp.vue-des-realisations';
-
-const FAMILLES = [
-  ['Sites web', 3],
-  ['Apps mobiles', 1],
-  ['Sur-mesure', 5],
-  ['Outils', 4],
-];
 
 const cadresDesBoutons = (page: Page) =>
   page.locator('.hero-cta .btn').evaluateAll((boutons) =>

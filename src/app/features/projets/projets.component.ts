@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { nomCourtServi } from '../../core/seo/site-servi';
 import {
   AsiliCtaBandComponent,
@@ -19,6 +20,7 @@ import { carteDeRealisation, FAMILLES_DE_REALISATIONS, REALISATIONS } from './re
     AsiliProjectsGridComponent,
     AsiliMethodComponent,
     AsiliCtaBandComponent,
+    RouterLink,
   ],
   templateUrl: './projets.component.html',
   styleUrl: './projets.component.scss',
@@ -46,6 +48,8 @@ export class ProjetsComponent {
 
   protected readonly familles = FAMILLES_DE_REALISATIONS.map((famille) => ({
     ...famille,
+    ancre: `famille-${famille.id}`,
+    enListe: famille.id === 'outils',
     cartes: REALISATIONS.filter((realisation) => realisation.famille === famille.id).map(
       (realisation) => carteDeRealisation(realisation),
     ),

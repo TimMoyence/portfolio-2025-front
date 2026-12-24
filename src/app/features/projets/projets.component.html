@@ -1,7 +1,23 @@
-<app-asili-hero [titre]="titre" [kicker]="heroKicker" [lead]="heroLead"> </app-asili-hero>
+<app-asili-hero [titre]="titre" [kicker]="heroKicker" [lead]="heroLead">
+  <nav
+    cta
+    class="sommaire"
+    i18n-aria-label="@@projetsSommaire"
+    aria-label="Familles de réalisations"
+  >
+    @for (famille of familles; track famille.id) {
+      <a [routerLink]="[]" [fragment]="famille.ancre">
+        {{ famille.titre }} <span class="sommaire__nombre">{{ famille.cartes.length }}</span>
+      </a>
+    }
+  </nav>
+</app-asili-hero>
 
 @for (famille of familles; track famille.id) {
   <app-asili-projects-grid
+    [id]="famille.ancre"
+    tabindex="-1"
+    [enListe]="famille.enListe"
     [projects]="famille.cartes"
     [heading]="famille.titre"
     [kicker]="famille.precision ?? null"

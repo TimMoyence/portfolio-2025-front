@@ -12,24 +12,26 @@
       <ng-content select="[headLink]"></ng-content>
     </div>
 
-    <div class="proj-grid">
-      @for (project of projects(); track project.href) {
-        <article class="proj" [class.proj--seule]="seule()">
-          <a class="proj-link" [routerLink]="project.href" [state]="{ vignette: true }">
-            <div class="proj-shot">
-              <img
-                [src]="project.image"
-                [attr.srcset]="project.srcset"
-                [attr.sizes]="sizes()"
-                [alt]="project.imageAlt"
-                [style.view-transition-name]="project.vignette"
-                [attr.width]="cadre.width"
-                [attr.height]="cadre.height"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </a>
+    <div class="proj-grid" [class.proj-grid--liste]="enListe()">
+      @for (project of projects(); track project.href; let rang = $index) {
+        <article class="proj" [class.proj--seule]="seule()" [class.proj--moitie]="enMoitie(rang)">
+          @if (!enListe()) {
+            <a class="proj-link" [routerLink]="project.href" [state]="{ vignette: true }">
+              <div class="proj-shot">
+                <img
+                  [src]="project.image"
+                  [attr.srcset]="project.srcset"
+                  [attr.sizes]="sizes(rang)"
+                  [alt]="project.imageAlt"
+                  [style.view-transition-name]="project.vignette"
+                  [attr.width]="cadre.width"
+                  [attr.height]="cadre.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+          }
 
           <div class="proj-body">
             <div class="proj-meta">
@@ -37,7 +39,13 @@
                 <span class="tag" [class.tag-prod]="tag.prod">{{ tag.label }}</span>
               }
             </div>
-            <h3>{{ project.title }}</h3>
+            <h3>
+              @if (enListe()) {
+                <a class="proj-link" [routerLink]="project.href">{{ project.title }}</a>
+              } @else {
+                {{ project.title }}
+              }
+            </h3>
             <p>{{ project.desc }}</p>
           </div>
         </article>

@@ -40,17 +40,17 @@ describe('ProjetsComponent', () => {
     ).toEqual([]);
   });
 
-  it('VIT2-07 · toutes les cartes ont le même cadre', () => {
-    const cartes = [...page.racine.querySelectorAll<HTMLElement>('.proj')];
+  it('VIT2-07 · toutes les vignettes ont le même cadre, et les outils n en ont pas', () => {
+    const captures = [...page.racine.querySelectorAll<HTMLImageElement>('.proj-shot img')];
     const cadres = new Set(
-      cartes.map((carte) => {
-        const capture = carte.querySelector<HTMLImageElement>('.proj-shot img');
-        return `${capture?.getAttribute('width')} × ${capture?.getAttribute('height')}`;
-      }),
+      captures.map(
+        (capture) => `${capture.getAttribute('width')} × ${capture.getAttribute('height')}`,
+      ),
     );
 
-    expect(cartes.length).toBe(REALISATIONS.length);
-    expect([...cadres]).toEqual(['800 × 600']);
+    expect(page.racine.querySelectorAll('.proj').length).toBe(REALISATIONS.length);
+    expect(captures.length).toBe(REALISATIONS.filter(({ famille }) => famille !== 'outils').length);
+    expect([...cadres]).toEqual(['800 × 500']);
   });
 
   it('should render the four-step method banner (le fil rouge)', () => {

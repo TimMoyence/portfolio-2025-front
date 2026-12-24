@@ -3094,6 +3094,12 @@
       </segment>
     </unit>
 
+    <unit id="projetsSommaire">
+      <segment>
+        <source>Familles de réalisations</source>
+        <target>Project families</target>
+      </segment>
+    </unit>
     <unit id="projetsHeroLead">
       <notes>
         <note category="location">src/app/features/projets/projets.component.ts:54</note>

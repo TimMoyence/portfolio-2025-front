@@ -82,7 +82,9 @@ describe('LegalPageComponent', () => {
   it('projette le corps de la page dans .lg-body et lui applique la typographie legale', () => {
     const section = page.querySelector('.lg-layout .lg-body section#principe') as HTMLElement;
     expect(section).not.toBeNull();
-    expect(getComputedStyle(section).scrollMarginTop).toBe('100px');
+    expect(getComputedStyle(section).scrollMarginTop).toBe(
+      getComputedStyle(document.documentElement).getPropertyValue('--bas-de-l-entete'),
+    );
     expect(getComputedStyle(section.querySelector('h2') as HTMLElement).marginBottom).toBe('20px');
     expect(getComputedStyle(section.querySelector('p') as HTMLElement).lineHeight).not.toBe(
       'normal',

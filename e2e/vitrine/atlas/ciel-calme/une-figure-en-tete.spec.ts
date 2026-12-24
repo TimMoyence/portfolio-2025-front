@@ -39,7 +39,14 @@ async function figureEnTete(page: Page, nom: string) {
       return (await marquesDessinees(page)).length;
     })
     .toBeGreaterThan(0);
-  const { etoiles } = await lireLaFigure(page, COUCHE_DE_LA_TETE, nom);
+  let etoiles: number[] = [];
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(300);
+      ({ etoiles } = await lireLaFigure(page, COUCHE_DE_LA_TETE, nom));
+      return Math.min(...etoiles);
+    })
+    .toBeGreaterThan(-1);
   const mots = await motsDeLaTete(page);
   const ecarts = figureDuCiel(nom, boiteDeTete(page)).sommets.map((etoile) =>
     distanceAuxTextes(etoile, mots),

@@ -256,6 +256,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationPortailResultatRecit:Les collaborateurs suivent chaque dossier au même endroit, et l'expert ne tranche que ce qui demande son jugement.`,
     },
     largeurDeLaCapture: 1200,
+    dossierDeLaCapture: 'portail-eg-cadre',
     imageAlt: $localize`:@@realisationPortailImageAlt:Capture du portail d'un cabinet comptable`,
   },
   {
