@@ -8,6 +8,7 @@ import {
   REALISATIONS,
   type Realisation,
   realisationDuSlug,
+  realisationSuivante,
   tientEnGrand,
   variantesDeLaCapture,
   vignetteDeLaRealisation,
@@ -147,5 +148,16 @@ describe('les repères d une réalisation', () => {
 
   it('rattachent une réalisation au besoin de contact de sa famille', () => {
     expect(familleDeLaRealisation(realisation).besoin).toBe('app-mobile');
+  });
+});
+
+describe('realisationSuivante', () => {
+  it('RYT-4 · mène chaque réalisation à celle qui la suit, et la dernière à la première', () => {
+    const slugs = REALISATIONS.map(({ slug }) => slug);
+
+    expect(REALISATIONS.map((une) => realisationSuivante(une).slug)).toEqual([
+      ...slugs.slice(1),
+      slugs[0],
+    ]);
   });
 });
