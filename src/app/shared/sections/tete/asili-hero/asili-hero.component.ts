@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CoucheDeNuitComponent } from '../../../components/cadre/couche-de-nuit/couche-de-nuit.component';
 
 export interface AsiliHeroMetaRow {
@@ -26,6 +26,8 @@ export class AsiliHeroComponent {
   readonly kicker = input<string | null>(null);
 
   readonly lead = input<string | null>(null);
+
+  readonly courte = input(false, { transform: booleanAttribute });
 
   readonly metaRows = input<readonly AsiliHeroMetaRow[]>([]);
 }

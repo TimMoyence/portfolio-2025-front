@@ -28,9 +28,9 @@
 }
 
 @mixin interaction {
-  @include cadre-centre(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
   max-width: 50rem;
   margin: 0 auto;
+  @include cadre-centre(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
 }
 
 @mixin sous-titre($largeur, $marge, $taille, $interligne) {

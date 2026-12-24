@@ -299,33 +299,7 @@
 
 
 
-    <unit id="homeContactLead1">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.ts:65</note>
-        <note category="location">src/app/features/contact/contact.component.ts:66</note>
-        <note category="location">src/app/features/home/home.component.ts:66</note>
-        <note category="description">Home contact lead paragraph</note>
-        <note category="meaning">home.contact.lead.1</note>
-      </notes>
-      <segment>
-        <source>Vous avez un besoin, une contrainte ou une idée à clarifier ?</source>
-        <target>Do you have a need, a constraint, or an idea to clarify?</target>
-      </segment>
-    </unit>
 
-    <unit id="homeContactLead2">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.ts:66</note>
-        <note category="location">src/app/features/contact/contact.component.ts:67</note>
-        <note category="location">src/app/features/home/home.component.ts:67</note>
-        <note category="description">Home contact lead paragraph</note>
-        <note category="meaning">home.contact.lead.2</note>
-      </notes>
-      <segment>
-        <source>Un premier échange permet de comprendre votre contexte et de définir la suite la plus pertinente.</source>
-        <target>An initial conversation helps us understand your context and define the most relevant next steps.</target>
-      </segment>
-    </unit>
 
 
 
@@ -720,7 +694,7 @@
 
     <unit id="contactHeroDescription">
       <segment>
-        <source>Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.</source>
+        <source>Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.</source>
         <target>Tell me what you do and what you need. I reply within 48 working hours with a clear proposal.</target>
       </segment>
     </unit>
@@ -1451,35 +1425,12 @@
 
 
 
-    <unit id="contactKicker">
-      <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.html:8,10</note>
-        <note category="description">Section small label</note>
-        <note category="meaning">contact.kicker</note>
-      </notes>
-      <segment>
-        <source> Contact </source>
-        <target> Contact </target>
-      </segment>
-    </unit>
 
 
-    <unit id="contactTitle">
-      <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.ts:15</note>
-        <note category="description">Section heading</note>
-        <note category="meaning">contact.title</note>
-      </notes>
-      <segment>
-        <source>Parler de votre situation</source>
-        <target>Talk about your situation</target>
-      </segment>
-    </unit>
 
     <unit id="contactMethodEmailLabel">
       <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.ts:19</note>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:21</note>
+        <note category="location">src/app/shared/data/contact-methods.ts:6</note>
         <note category="description">Contact method label</note>
         <note category="meaning">contact.method.email.label</note>
       </notes>
@@ -1492,8 +1443,7 @@
 
     <unit id="contactMethodPhoneLabel">
       <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.ts:25</note>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:27</note>
+        <note category="location">src/app/shared/data/contact-methods.ts:12</note>
         <note category="description">Contact method label</note>
         <note category="meaning">contact.method.phone.label</note>
       </notes>
@@ -1506,8 +1456,7 @@
 
     <unit id="contactMethodOfficeLabel">
       <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.ts:31</note>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:33</note>
+        <note category="location">src/app/shared/data/contact-methods.ts:22</note>
         <note category="description">Contact method label</note>
         <note category="meaning">contact.method.office.label</note>
       </notes>
@@ -1518,17 +1467,6 @@
     </unit>
 
 
-    <unit id="contactMapAlt">
-      <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.ts:40</note>
-        <note category="description">Map image alt text</note>
-        <note category="meaning">contact.map.alt</note>
-      </notes>
-      <segment>
-        <source>Bordeaux placeholder map image</source>
-        <target>Placeholder map image of Bordeaux</target>
-      </segment>
-    </unit>
 
     <unit id="footerBrandBaseline">
       <notes>
@@ -7196,24 +7134,6 @@
       <segment>
         <source>vous@exemple.fr</source>
         <target>you@example.com</target>
-      </segment>
-    </unit>
-    <unit id="contactCtaInfoAriaLabel">
-      <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.html:5,6</note>
-      </notes>
-      <segment>
-        <source>Coordonnées</source>
-        <target>Contact details</target>
-      </segment>
-    </unit>
-    <unit id="contactCtaMethodsAriaLabel">
-      <notes>
-        <note category="location">src/app/shared/components/sections/cta-contact/cta-contact.component.html:25,26</note>
-      </notes>
-      <segment>
-        <source>Moyens de contact</source>
-        <target>Ways to get in touch</target>
       </segment>
     </unit>
     <unit id="navLogoHomeAriaLabel">

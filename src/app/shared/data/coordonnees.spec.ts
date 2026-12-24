@@ -1,4 +1,3 @@
-import { ContactCtaComponent } from '../components/sections/cta-contact/cta-contact.component';
 import { CONTACT_METHODS } from './contact-methods';
 import { coordonneesDe, profilSur } from './coordonnees';
 
@@ -89,6 +88,5 @@ describe('SEO-6 · les coordonnées affichées se lisent dans l entreprise du r�
       ['Bordeaux, 33100, France', CARTE_DU_SITE],
     ]);
     expect(CONTACT_METHODS.some((methode) => 'schemaProp' in methode)).toBeFalse();
-    expect(new ContactCtaComponent().map.href).toBe(CARTE_DU_SITE);
   });
 });

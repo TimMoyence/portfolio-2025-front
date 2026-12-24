@@ -1,11 +1,24 @@
-<app-asili-hero [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead"></app-asili-hero>
+<app-asili-hero courte [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead">
+  <ul cta class="flex flex-col gap-x-8 gap-y-1 md:flex-row">
+    @for (moyen of moyensDeContact; track moyen.href) {
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center gap-3 hover:underline"
+          [href]="moyen.href"
+          [attr.aria-label]="moyen.label + ': ' + moyen.value"
+        >
+          <app-svg-icon aria-hidden="true" [name]="moyen.icon" [size]="1.25" />
+          {{ moyen.value }}
+        </a>
+      </li>
+    }
+  </ul>
+</app-asili-hero>
 
-<section class="py-6 md:py-8 lg:py-12">
-  <div
-    class="wrap grid grid-cols-1 items-start gap-y-12 md:grid-flow-row md:grid-cols-3 md:gap-x-12 lg:grid-flow-col lg:gap-x-20 lg:gap-y-16"
-  >
+<section class="pb-10 md:pb-12 lg:pb-16">
+  <div class="wrap">
     <form
-      class="col-span-full md:col-span-3 grid md:grid-cols-2 gap-3"
+      class="grid gap-3 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-cols-2 md:p-8"
       #contactFormRef="ngForm"
       (ngSubmit)="handleContactSubmit(contactFormRef)"
     >
@@ -52,7 +65,7 @@
         }
       </div>
 
-      <fieldset class="grid w-full grid-cols-2 gap-x-3 gap-y-5 py-3 md:col-span-2 md:py-4">
+      <fieldset class="flex w-full flex-wrap gap-2 pb-5 pt-3 md:col-span-2">
         <legend class="mb-3 md:mb-4 font-medium text-scheme-text" i18n="@@contactFormActivite">
           Votre activité
         </legend>
@@ -60,9 +73,8 @@
         @for (role of activites; track role) {
           <label
             for="{{ role }}"
-            class="flex items-center justify-between space-x-2 gap-2 rounded border border-scheme-border p-3 text-sm font-medium shadow-sm transition-colors hover:bg-scheme-surface-hover has-checked:border-scheme-accent has-checked:ring-1 has-checked:ring-scheme-accent"
+            class="relative inline-flex min-h-11 items-center rounded-full border border-scheme-champ px-4 text-sm font-medium transition-colors hover:bg-scheme-surface-hover has-[:checked]:border-scheme-accent has-[:checked]:bg-scheme-accent md:px-5"
           >
-            <p class="text-scheme-text">{{ role }}</p>
             <input
               [(ngModel)]="contactForm.role"
               type="radio"
@@ -72,8 +84,12 @@
               id="{{ role }}"
               [attr.aria-invalid]="enErreur(activite) || null"
               [attr.aria-describedby]="enErreur(activite) ? 'role-erreur' : null"
-              class="size-5 border-scheme-champ"
+              class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full"
             />
+            @if (contactForm.role === role) {
+              <span aria-hidden="true" class="absolute left-1 text-xs md:left-1.5">✓</span>
+            }
+            <p class="text-scheme-text">{{ role }}</p>
           </label>
         }
         @if (enErreur(activite)) {
@@ -81,7 +97,7 @@
             appFieldErrors
             role="alert"
             id="role-erreur"
-            class="col-span-2 mt-1 text-sm md:text-base text-scheme-danger"
+            class="mt-1 w-full text-sm md:text-base text-scheme-danger"
             [errors]="activite.errors"
           ></p>
         }
@@ -149,7 +165,7 @@
           [appBornesDeSaisie]="bornesDuMessage"
           [(ngModel)]="contactForm.message"
           placeholder=" "
-          class="peer block w-full min-h-[11.25rem] md:min-h-[17rem] rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+          class="peer block w-full min-h-[11.25rem] rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
           #messageCtrl="ngModel"
           [attr.aria-invalid]="enErreur(messageCtrl) || null"
           [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"
@@ -212,7 +228,7 @@
       <div class="grid col-span-1 md:col-span-2 gap-4">
         <button
           type="submit"
-          class="inline-flex items-center justify-center gap-3 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
+          class="inline-flex items-center justify-center gap-3 md:justify-self-start md:px-16 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
           [disabled]="isContactLoading"
           [attr.aria-busy]="isContactLoading"
         >
@@ -256,7 +272,7 @@
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq1Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq1Q">
           Sous quel délai ai-je une réponse&nbsp;?
         </h3>
         <p
@@ -269,7 +285,7 @@
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq2Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq2Q">
           Quels types de projets acceptez-vous&nbsp;?
         </h3>
         <p
@@ -282,7 +298,7 @@
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq3Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq3Q">
           Intervenez-vous en présentiel à Bordeaux&nbsp;?
         </h3>
         <p
@@ -295,7 +311,7 @@
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq4Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq4Q">
           Comment se déroule un premier contact&nbsp;?
         </h3>
         <p
@@ -310,5 +326,3 @@
     </div>
   </div>
 </section>
-
-<app-cta-contact [leadParagraphs]="contactSection.leadParagraphs"></app-cta-contact>

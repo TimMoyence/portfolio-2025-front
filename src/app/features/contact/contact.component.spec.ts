@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { throwError } from 'rxjs';
 import { CONTACT_PORT, type ContactPort } from '../../core/ports/contact.port';
+import { CONTACT_METHODS } from '../../shared/data/contact-methods';
 import { ContactComponent } from './contact.component';
 import { annonces } from '../../../testing/dom/annonces';
 import { erreursApresSaisie, texteDuBlocDuChamp } from '../../../testing/dom/champ-de-formulaire';
@@ -211,9 +212,17 @@ describe('ContactComponent', () => {
     expect(texteDe(heros?.querySelector('.kicker'))).toBe('Contact');
     expect(texteDe(heros?.querySelector('h1'))).toBe('Parlons de votre site');
     expect(texteDe(heros?.querySelector('.lead'))).toBe(
-      'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.',
+      'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48\u00a0h ouvrées avec une proposition claire.',
     );
     expect(heros?.querySelector('img')).toBeNull();
+  });
+
+  it('chaque moyen de contact est un lien vers son adresse, dans l ouverture', () => {
+    const liens = [...page.racine.querySelectorAll('app-asili-hero a[href]')];
+
+    expect(liens.map((lien) => [lien.getAttribute('href'), texteDe(lien)])).toEqual(
+      CONTACT_METHODS.map(({ href, value }) => [href, value]),
+    );
   });
 
   it('devrait afficher le formulaire de contact avec les champs texte', () => {

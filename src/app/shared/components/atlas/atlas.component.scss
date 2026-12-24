@@ -62,12 +62,11 @@ ul {
 
 .atlas__legende {
   align-self: center;
+  text-align: center;
 
   @media (min-width: 600px) {
     min-height: 2.8em;
   }
-
-  text-align: center;
 }
 
 @media (max-width: 599.98px) {

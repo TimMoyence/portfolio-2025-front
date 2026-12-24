@@ -52,3 +52,14 @@ export async function ouvrir(page: Page, chemin: string): Promise<void> {
   await page.goto(chemin);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 }
+
+export async function ouvrirALaTaille(
+  page: Page,
+  chemin: string,
+  taille: { width: number; height: number },
+): Promise<void> {
+  await page.setViewportSize(taille);
+  await ouvrir(page, chemin);
+  await attendreAngular(page);
+  await page.evaluate(() => document.fonts.ready);
+}

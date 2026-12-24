@@ -23,7 +23,8 @@ import { confirmationIntacte, handleFormSubmit } from '../../shared/utils/form-s
 import type { Bornes } from '../../shared/utils/saisie/regles-de-saisie';
 import { bornesDu } from '../../shared/utils/saisie/regles-de-saisie';
 import { telephoneFacultatif } from '../../shared/utils/telephone.utils';
-import { ContactCtaComponent } from '../../shared/components/sections/cta-contact/cta-contact.component';
+import { SvgIconComponent } from '../../shared/components/svg-icon.component';
+import { CONTACT_METHODS } from '../../shared/data/contact-methods';
 import { FieldErrorsComponent } from '../../shared/components/field-errors/field-errors.component';
 import { AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
@@ -62,7 +63,7 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
     RouterModule,
     FormsModule,
     AsiliHeroComponent,
-    ContactCtaComponent,
+    SvgIconComponent,
     FieldErrorsComponent,
     BornesDeSaisieDirective,
     FormatDeContactDirective,
@@ -88,7 +89,7 @@ export class ContactComponent {
     { texte: $localize`:contact.hero.title@@contactHeroTitle:Parlons de votre site` },
   ];
 
-  protected readonly heroLead = $localize`:contact.hero.description@@contactHeroDescription:Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.`;
+  protected readonly heroLead = $localize`:contact.hero.description@@contactHeroDescription:Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48\u00a0h ouvrées avec une proposition claire.`;
 
   readonly activites = [
     $localize`:Activité du contact@@contactActiviteArtisan:Artisan`,
@@ -101,12 +102,7 @@ export class ContactComponent {
 
   besoins: readonly OptionDeBesoin[] = BESOINS;
 
-  readonly contactSection = {
-    leadParagraphs: [
-      $localize`:home.contact.lead.1|Home contact lead paragraph@@homeContactLead1:Vous avez un besoin, une contrainte ou une idée à clarifier\u00a0?`,
-      $localize`:home.contact.lead.2|Home contact lead paragraph@@homeContactLead2:Un premier échange permet de comprendre votre contexte et de définir la suite la plus pertinente.`,
-    ],
-  };
+  protected readonly moyensDeContact = CONTACT_METHODS;
 
   private readonly defaultContactFormState: ContactFormState = {
     website: '',

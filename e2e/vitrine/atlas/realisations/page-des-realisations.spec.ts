@@ -1,14 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
-import { attendreAngular, ouvrir, sansAnimationNiContenu } from '../../ouvrir';
+import { ouvrirALaTaille, sansAnimationNiContenu } from '../../ouvrir';
 import { FAMILLES } from '../accueil/atlas';
 
-const ouvrirEn = async (page: Page, width: number, height: number, chemin = '/projets') => {
-  await page.setViewportSize({ width, height });
-  await ouvrir(page, chemin);
-  await attendreAngular(page);
-  await page.evaluate(() => document.fonts.ready);
-};
+const ouvrirEn = (page: Page, width: number, height: number, chemin = '/projets') =>
+  ouvrirALaTaille(page, chemin, { width, height });
 
 const famille = (page: Page, nom: string): Locator =>
   page
