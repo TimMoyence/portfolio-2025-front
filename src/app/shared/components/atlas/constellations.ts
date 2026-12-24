@@ -1,4 +1,6 @@
+import { sommetsDuCiel } from '../cadre/constellation/ciel/ciel';
 import { ANNEAU, type Figure } from '../cadre/constellation/ciel/figures';
+import { etoilePrincipale } from './horizon';
 
 const NOMS = {
   Aigle: {
@@ -67,4 +69,20 @@ export const constellationDe = (cle: NomDeConstellation): Constellation => {
   const figure = ANNEAU.find(({ nom }) => nom === cle);
   if (!figure) throw new Error(`aucune figure pour ${cle}`);
   return { ...NOMS[cle], figure };
+};
+
+const CADRE = { left: 0, top: 0, width: 132, height: 84 };
+
+const point = ({ x, y }: { readonly x: number; readonly y: number }): string =>
+  `${x.toFixed(1)} ${y.toFixed(1)}`;
+
+export const dessinDe = (figure: Figure) => {
+  const sommets = sommetsDuCiel(figure, CADRE);
+  return {
+    traits: figure.segments
+      .map(([de, vers]) => `M${point(sommets[de])}L${point(sommets[vers])}`)
+      .join(''),
+    etoiles: sommets.map((sommet) => `M${point(sommet)}h0`).join(''),
+    principale: `M${point(sommets[figure.etoiles.indexOf(etoilePrincipale(figure))])}h0`,
+  };
 };

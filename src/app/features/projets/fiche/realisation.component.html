@@ -95,5 +95,25 @@
         >
       }
     </footer>
+
+    @if (suivante(); as suivante) {
+      <a
+        class="fiche-suivante wrap"
+        [routerLink]="suivante.lien"
+        [state]="{ deFicheEnFiche: true }"
+      >
+        <span class="fiche-suivante__texte">
+          <span class="kicker" i18n="@@realisationFicheSuivante">Constellation suivante</span>&ngsp;
+          <span class="fiche-suivante__titre">{{ suivante.titre }}</span
+          >&ngsp;
+          <span class="fiche-suivante__nom">{{ suivante.nom }}</span>
+        </span>
+        <svg viewBox="0 0 132 84" aria-hidden="true">
+          <path class="traits" [attr.d]="suivante.dessin.traits" />
+          <path class="etoiles" [attr.d]="suivante.dessin.etoiles" />
+          <path class="etoiles principale" [attr.d]="suivante.dessin.principale" />
+        </svg>
+      </a>
+    }
   </article>
 }

@@ -1,5 +1,6 @@
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../styles-shared/composants/cartes';
+@use '../../../styles-shared/composants/survol';
 
 :host {
   display: block;
@@ -74,12 +75,83 @@
   margin-top: clamp(48px, 8vh, 96px);
 }
 
+.fiche-suivante {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: var(--s-4);
+  align-items: center;
+  margin-top: clamp(56px, 12vh, 140px);
+  color: var(--text-strong);
+}
+
+.fiche-suivante__texte {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.fiche-suivante__titre {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8.5vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.fiche-suivante__nom {
+  color: var(--text-mute);
+}
+
+.fiche-suivante svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.fiche-suivante path {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fiche-suivante .traits {
+  stroke: var(--menthe);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.fiche-suivante .etoiles {
+  stroke-width: 6;
+}
+
+.fiche-suivante .principale {
+  stroke-width: 11;
+}
+
+.fiche-suivante {
+  @include survol.survol-ou-focus {
+    .fiche-suivante__titre {
+      color: var(--menthe);
+    }
+
+    .traits {
+      opacity: 1;
+    }
+  }
+}
+
 .fiche-appel {
   white-space: normal;
 }
 
 @include bp.tablet {
-  .fiche-recit {
+  .fiche-recit,
+  .fiche-suivante {
     grid-template-columns: 1fr;
+  }
+
+  .fiche-suivante svg {
+    max-width: 15rem;
   }
 }

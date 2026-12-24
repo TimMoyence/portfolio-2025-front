@@ -81,8 +81,10 @@ export class VolDuCiel {
 
   vientDOuvrir(): boolean {
     const navigation = this.router.getCurrentNavigation();
-    if (navigation?.trigger !== 'imperative' || !this.choixEnCours()) return false;
-    return this.router.navigated || navigation.extras.state?.[REOUVERTE] === true;
+    const etat = navigation?.extras.state;
+    if (navigation?.trigger !== 'imperative') return false;
+    if (this.router.navigated && etat?.['deFicheEnFiche']) return true;
+    return !!this.choixEnCours() && (this.router.navigated || etat?.[REOUVERTE] === true);
   }
 
   ouverte(): void {

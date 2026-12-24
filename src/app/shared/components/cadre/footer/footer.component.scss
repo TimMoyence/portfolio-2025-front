@@ -207,8 +207,24 @@
 }
 
 @include bp.mobile {
+  .asili-footer {
+    padding-top: var(--s-4);
+  }
+  .asili-footer__brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px var(--s-3);
+    align-items: center;
+  }
+  .asili-footer__brand > a {
+    grid-column: 1 / -1;
+  }
+  .asili-footer__baseline,
+  .asili-footer__social {
+    margin: 0;
+  }
   .asili-footer__grid {
-    grid-template-columns: 1fr;
+    gap: var(--s-4) var(--s-3);
   }
   .asili-footer__bot {
     justify-content: flex-start;

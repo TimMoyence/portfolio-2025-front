@@ -12,9 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { sommetsDuCiel } from '../cadre/constellation/ciel/ciel';
-import type { Figure } from '../cadre/constellation/ciel/figures';
-import { constellationDe, type NomDeConstellation } from './constellations';
+import { constellationDe, dessinDe, type NomDeConstellation } from './constellations';
 import { estLevee, etoilePrincipale, hauteurSurBordeaux } from './horizon';
 import { VolDuCiel } from './vol';
 import { VueDesRealisations } from './vue-des-realisations';
@@ -38,22 +36,6 @@ interface Visee {
   readonly geste: 'souris' | 'clavier';
   readonly projet: ProjetDuCiel;
 }
-
-const CADRE = { left: 0, top: 0, width: 132, height: 84 };
-
-const point = ({ x, y }: { readonly x: number; readonly y: number }): string =>
-  `${x.toFixed(1)} ${y.toFixed(1)}`;
-
-const dessinDe = (figure: Figure) => {
-  const sommets = sommetsDuCiel(figure, CADRE);
-  return {
-    traits: figure.segments
-      .map(([de, vers]) => `M${point(sommets[de])}L${point(sommets[vers])}`)
-      .join(''),
-    etoiles: sommets.map((sommet) => `M${point(sommet)}h0`).join(''),
-    principale: `M${point(sommets[figure.etoiles.indexOf(etoilePrincipale(figure))])}h0`,
-  };
-};
 
 const heureDeBordeaux = (instant: Date, langue: string) => {
   const morceaux = new Intl.DateTimeFormat(langue, {

@@ -6,6 +6,9 @@ export const ECRANS_DE_LIGHTHOUSE = [
   { nom: 'ordinateur', viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1 },
 ];
 
+export const ORDINATEUR = { width: 1440, height: 900 };
+export const TELEPHONE = { width: 390, height: 844 };
+
 export const sansContenu = (page: Page): Promise<void> =>
   intercepterApi(page, (route) => servirSansContenu(route));
 

@@ -10106,6 +10106,12 @@
         <target>The result</target>
       </segment>
     </unit>
+    <unit id="realisationFicheSuivante">
+      <segment>
+        <source>Constellation suivante</source>
+        <target>Next constellation</target>
+      </segment>
+    </unit>
     <unit id="realisationFicheAppel">
       <segment>
         <source>Un projet comparable ? Parlons de votre site</source>

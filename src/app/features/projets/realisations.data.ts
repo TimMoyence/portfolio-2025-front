@@ -340,6 +340,11 @@ export function realisationDuSlug(slug: string | undefined): Realisation | undef
   return REALISATIONS.find((realisation) => realisation.slug === slug);
 }
 
+export function realisationSuivante({ slug }: Realisation): Realisation {
+  const rang = REALISATIONS.findIndex((realisation) => realisation.slug === slug);
+  return REALISATIONS[(rang + 1) % REALISATIONS.length];
+}
+
 export function familleDeLaRealisation({ famille }: Realisation): FamilleDeRealisations {
   return FAMILLES_DE_REALISATIONS.find(({ id }) => id === famille) ?? FAMILLES_DE_REALISATIONS[0];
 }

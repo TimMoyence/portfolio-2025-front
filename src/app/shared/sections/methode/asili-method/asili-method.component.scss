@@ -96,7 +96,32 @@
 }
 
 @include bp.mobile {
+  .method-head {
+    margin-bottom: var(--s-4);
+  }
+
   .method-steps {
     grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: var(--s-3);
+    align-content: start;
+    padding: 0;
+  }
+
+  .step > * {
+    grid-column: 2;
+  }
+
+  .step .num {
+    grid-area: 1 / 1 / span 5;
+  }
+
+  .step :is(.ix, .duree, h3:nth-child(2)) {
+    margin-top: 0;
   }
 }

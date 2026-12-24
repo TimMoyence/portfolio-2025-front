@@ -48,7 +48,10 @@ $deux-colonnes: 1024px;
 }
 
 .probleme-grille h2 {
-  max-width: heads.largeur-de-titre(18);
+  max-width: heads.largeur-de-titre(20);
+  font-size: clamp(2.5rem, 9.5vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
 .probleme-liste {

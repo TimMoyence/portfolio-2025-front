@@ -3,10 +3,13 @@ import { rapportDeContraste } from '../../../../src/testing/rendu/contraste';
 import { contrastesInsuffisants } from '../../../../src/testing/texte/contrastes-insuffisants';
 import { NUIT } from '../../../palette/nuit';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
-import { ouvrirALaTaille, ouvrirLeTiroirDeplie, sansAnimationNiContenu } from '../../ouvrir';
-
-const ORDINATEUR = { width: 1440, height: 900 };
-const TELEPHONE = { width: 390, height: 844 };
+import {
+  ORDINATEUR,
+  TELEPHONE,
+  ouvrirALaTaille,
+  ouvrirLeTiroirDeplie,
+  sansAnimationNiContenu,
+} from '../../ouvrir';
 
 const exigerLesEtoiles = async (page: Page): Promise<void> => {
   await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
@@ -52,7 +55,15 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
   });
 
   test(`FIN-4 · aucun surtitre n est collé à son titre, à ${taille.width} px`, async ({ page }) => {
-    for (const chemin of ['/', '/offer', '/projets', '/presentation', '/growth-audit']) {
+    for (const chemin of [
+      '/',
+      '/offer',
+      '/projets',
+      '/projets/asilidesign',
+      '/presentation',
+      '/contact',
+      '/growth-audit',
+    ]) {
       await ouvrirALaTaille(page, chemin, taille);
 
       expect(await surtitresColles(page), chemin).toEqual([]);

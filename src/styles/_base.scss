@@ -124,6 +124,9 @@
 .section-pad {
   position: relative;
   padding-block: clamp(80px, 12vh, 160px);
+  @include bp.mobile {
+    padding-block: 48px;
+  }
 }
 .section-pad::before {
   content: '';

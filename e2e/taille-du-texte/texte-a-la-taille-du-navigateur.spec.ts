@@ -134,9 +134,9 @@ test.describe('REM-1 · chaque texte suit la taille du navigateur', () => {
   test('REM-1 · entre ses bornes, un titre fluide ne rétrécit pas', async ({ page }) => {
     await ouvrirEn(page, { width: 1280, height: 720 });
 
-    expect(await tailleDe(page, '#probleme-titre')).toBe(64);
+    expect(await tailleDe(page, '.projects-head__title')).toBe(64);
     await poserLaRacine(page, 20);
-    expect(await tailleDe(page, '#probleme-titre')).toBe(64);
+    expect(await tailleDe(page, '.projects-head__title')).toBe(64);
 
     await page.setViewportSize(TRES_GRAND_ECRAN);
     expect([await tailleDe(page, '.hero h1'), await tailleDe(page, '.hero .lead')]).toEqual([
