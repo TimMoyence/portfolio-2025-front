@@ -1,0 +1,156 @@
+<p class="invitation">
+  <span i18n="@@maConstellationInvitation">Et si la prochaine portait votre nom&nbsp;?</span>
+  <button
+    #lanceur
+    type="button"
+    class="btn btn-ghost"
+    i18n="@@maConstellationDessiner"
+    (click)="lanceur.focus(); dessiner()"
+  >
+    Dessiner la mienne
+  </button>
+</p>
+
+<dialog #fenetre aria-labelledby="ma-constellation-titre" (close)="oublier()">
+  @if (etape(); as etape) {
+    <div class="fenetre">
+      <header>
+        @if (etape === 'partagee') {
+          <p class="provenance" i18n="@@maConstellationPartagee">
+            Constellation partagée par un visiteur
+          </p>
+        }
+        <h2 #titre id="ma-constellation-titre" tabindex="-1">
+          @if (finie()) {
+            {{ nom() }}
+          } @else {
+            <ng-container i18n="@@maConstellationTitre">Votre constellation</ng-container>
+          }
+        </h2>
+        @if (etape === 'dessiner') {
+          <p i18n="@@maConstellationConsigne">
+            Reliez au moins trois étoiles, puis donnez un nom à votre dessin.
+          </p>
+        }
+      </header>
+
+      @if (etape !== 'illisible') {
+        <div class="ciel">
+          <svg
+            [attr.viewBox]="cadre"
+            [attr.role]="finie() ? 'img' : null"
+            [attr.aria-label]="finie() ? nomDuDessin() : null"
+            [attr.aria-hidden]="finie() ? null : true"
+          >
+            <path data-traits pathLength="1" [class.finis]="finie()" [attr.d]="traits()" />
+            @for (etoile of etoiles(); track etoile.numero) {
+              <circle
+                [class.reliee]="etoile.reliee"
+                [attr.cx]="etoile.x"
+                [attr.cy]="etoile.y"
+                [attr.r]="etoile.rayon"
+              />
+            }
+          </svg>
+          @if (etape === 'dessiner') {
+            @for (etoile of etoiles(); track etoile.numero) {
+              <button
+                type="button"
+                class="etoile"
+                [style.left.%]="etoile.gauche"
+                [style.top.%]="etoile.haut"
+                [attr.aria-label]="etoile.nom"
+                [attr.aria-pressed]="etoile.reliee"
+                (click)="ajouter(etoile.numero)"
+              ></button>
+            }
+          }
+        </div>
+      }
+
+      <div class="suite">
+        @if (etape === 'dessiner') {
+          <form novalidate (submit)="creer($event, champ)">
+            <label for="ma-constellation-nom" i18n="@@maConstellationNom"
+              >Nom de votre constellation</label
+            >
+            <input
+              #champ
+              id="ma-constellation-nom"
+              type="text"
+              autocomplete="off"
+              (input)="nommer(champ)"
+            />
+            <div class="actions">
+              <button type="submit" class="btn btn-teal" i18n="@@maConstellationCreer">
+                Créer ma constellation
+              </button>
+              @if (trace().length > 0) {
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  i18n="@@maConstellationRetirer"
+                  (click)="retirer()"
+                >
+                  Retirer la dernière étoile
+                </button>
+              }
+            </div>
+          </form>
+        }
+
+        <p class="message" role="status">{{ message() }}</p>
+
+        @if (etape === 'mienne') {
+          <label for="ma-constellation-lien" i18n="@@maConstellationLien"
+            >Lien de votre constellation</label
+          >
+          <input
+            #adresse
+            id="ma-constellation-lien"
+            type="text"
+            readonly
+            [value]="lien()"
+            (focus)="adresse.select()"
+          />
+        }
+
+        <div class="actions">
+          @if (etape === 'mienne') {
+            <button type="button" class="btn btn-teal" (click)="copier()">
+              {{ libelleDeCopie() }}
+            </button>
+          }
+          @if (finie()) {
+            <button
+              type="button"
+              class="btn btn-ghost"
+              i18n="@@maConstellationTelecharger"
+              (click)="telecharger()"
+            >
+              Télécharger l’image
+            </button>
+          }
+          @if (etape === 'partagee' || etape === 'illisible') {
+            <button
+              type="button"
+              class="btn btn-teal"
+              i18n="@@maConstellationDessiner"
+              (click)="dessiner()"
+            >
+              Dessiner la mienne
+            </button>
+          }
+          <button
+            type="button"
+            class="btn btn-ghost"
+            i18n="@@maConstellationFermer"
+            (click)="fenetre.close()"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>

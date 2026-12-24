@@ -16146,5 +16146,131 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>Enter a price of at least <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</target>
       </segment>
     </unit>
+    <unit id="maConstellationInvitation">
+      <segment>
+        <source>Et si la prochaine portait votre nom ?</source>
+        <target>What if the next one carried your name?</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationDessiner">
+      <segment>
+        <source> Dessiner la mienne </source>
+        <target> Draw my own </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationPartagee">
+      <segment>
+        <source> Constellation partagée par un visiteur </source>
+        <target> Constellation shared by a visitor </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationTitre">
+      <segment>
+        <source>Votre constellation</source>
+        <target>Your constellation</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationConsigne">
+      <segment>
+        <source> Reliez au moins trois étoiles, puis donnez un nom à votre dessin. </source>
+        <target> Link at least three stars, then give your drawing a name. </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationNom">
+      <segment>
+        <source>Nom de votre constellation</source>
+        <target>Name of your constellation</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationCreer">
+      <segment>
+        <source> Créer ma constellation </source>
+        <target> Create my constellation </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationRetirer">
+      <segment>
+        <source> Retirer la dernière étoile </source>
+        <target> Remove the last star </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationLien">
+      <segment>
+        <source>Lien de votre constellation</source>
+        <target>Link to your constellation</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationTelecharger">
+      <segment>
+        <source> Télécharger l’image </source>
+        <target> Download the image </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationFermer">
+      <segment>
+        <source> Fermer </source>
+        <target> Close </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationUneDePlus">
+      <segment>
+        <source>Reliez une étoile de plus pour former une constellation.</source>
+        <target>Link one more star to form a constellation.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationDeuxDePlus">
+      <segment>
+        <source>Reliez deux étoiles de plus pour former une constellation.</source>
+        <target>Link two more stars to form a constellation.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationTrois">
+      <segment>
+        <source>Reliez trois étoiles pour former une constellation.</source>
+        <target>Link three stars to form a constellation.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationEtoile">
+      <segment>
+        <source>Étoile <ph id="0" equiv="numero" disp="numero"/></source>
+        <target>Star <ph id="0" equiv="numero" disp="numero"/></target>
+      </segment>
+    </unit>
+    <unit id="maConstellationDessin">
+      <segment>
+        <source>Dessin de la constellation <ph id="0" equiv="nom" disp="this.nom()"/></source>
+        <target>Drawing of the constellation <ph id="0" equiv="nom" disp="this.nom()"/></target>
+      </segment>
+    </unit>
+    <unit id="maConstellationCopier">
+      <segment>
+        <source>Copier le lien</source>
+        <target>Copy the link</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationCopie">
+      <segment>
+        <source>Lien copié</source>
+        <target>Link copied</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationIllisible">
+      <segment>
+        <source>Ce lien ne contient pas de constellation lisible.</source>
+        <target>This link does not contain a readable constellation.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationComplete">
+      <segment>
+        <source>Votre tracé est complet : donnez-lui un nom.</source>
+        <target>Your drawing is complete: give it a name.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationSansNom">
+      <segment>
+        <source>Donnez un nom à votre constellation.</source>
+        <target>Give your constellation a name.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
