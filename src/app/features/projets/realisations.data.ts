@@ -24,6 +24,7 @@ interface EntreeDeRealisation {
   readonly etiquettes: readonly Etiquette[];
   readonly recit: RecitDeRealisation;
   readonly largeurDeLaCapture: number;
+  readonly dossierDeLaCapture?: string;
   readonly imageAlt: string;
   readonly depot?: string;
 }
@@ -34,10 +35,16 @@ export interface Realisation extends EntreeDeRealisation {
   readonly image: string;
 }
 
-type CaptureDeRealisation = Pick<Realisation, 'slug' | 'famille' | 'largeurDeLaCapture'>;
+type CaptureDeRealisation = Pick<
+  Realisation,
+  'slug' | 'famille' | 'largeurDeLaCapture' | 'dossierDeLaCapture'
+>;
 
-const dossierDeLaCapture = ({ slug, famille }: CaptureDeRealisation): string =>
-  `/assets/images/projects/${famille}/${slug}`;
+const adresseDeLaCapture = ({
+  slug,
+  famille,
+  dossierDeLaCapture = slug,
+}: CaptureDeRealisation): string => `/assets/images/projects/${famille}/${dossierDeLaCapture}`;
 
 export interface FamilleDeRealisations {
   readonly id: FamilleDeRealisation;
@@ -137,6 +144,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationAsiliResultatRecit:Le site est en ligne et sert de démonstration\u00a0: ce que je promets, il le fait.`,
     },
     largeurDeLaCapture: 1200,
+    dossierDeLaCapture: 'asilidesign-atlas',
     imageAlt: $localize`:@@realisationAsiliImageAlt:Capture du site asilidesign.fr`,
   },
   {
@@ -310,7 +318,7 @@ export const REALISATIONS: readonly Realisation[] = ENTREES.map((entree) => ({
   ...entree,
   titre: nomCourtServi(`/${cheminDeLaFiche(entree.slug)}`),
   description: descriptionServie(`/${cheminDeLaFiche(entree.slug)}`),
-  image: `${dossierDeLaCapture(entree)}/${entree.largeurDeLaCapture}.webp`,
+  image: `${adresseDeLaCapture(entree)}/${entree.largeurDeLaCapture}.webp`,
 }));
 
 export const vignetteDeLaRealisation = (slug: string): string => `realisation-${slug}`;
@@ -337,7 +345,7 @@ export function vitrineDeLAccueil(): readonly Realisation[] {
 }
 
 export const variantesDeLaCapture = (capture: CaptureDeRealisation): string =>
-  variantesDeLargeur(dossierDeLaCapture(capture), capture.largeurDeLaCapture);
+  variantesDeLargeur(adresseDeLaCapture(capture), capture.largeurDeLaCapture);
 
 export function carteDeRealisation(realisation: Realisation): AsiliProject {
   return {
