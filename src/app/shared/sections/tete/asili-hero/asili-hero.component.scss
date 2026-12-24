@@ -49,6 +49,10 @@
   max-width: var(--part-du-texte, none);
 }
 
+.kicker {
+  anchor-name: --surtitre;
+}
+
 .hero-title {
   max-width: heads.largeur-de-titre(16);
   margin-top: 8px;

@@ -16272,5 +16272,17 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>Give your constellation a name.</target>
       </segment>
     </unit>
+    <unit id="sonCouper">
+      <segment>
+        <source>Couper le son</source>
+        <target>Turn sound off</target>
+      </segment>
+    </unit>
+    <unit id="sonActiver">
+      <segment>
+        <source>Activer le son</source>
+        <target>Turn sound on</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

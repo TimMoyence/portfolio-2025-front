@@ -29,3 +29,10 @@
     display: none;
   }
 }
+
+@media (max-width: 24.3125rem) {
+  :host-context(.asili-nav__inner) .asili-logo__metier {
+    max-width: 17ch;
+    line-height: 1.3;
+  }
+}

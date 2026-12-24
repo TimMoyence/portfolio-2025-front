@@ -16,6 +16,7 @@ import {
   PortraitComponent,
   SocleEtElanComponent,
 } from '../../shared/sections';
+import { BoutonDuSonComponent } from './son/bouton-du-son.component';
 import { MaConstellationComponent } from './ma-constellation/ma-constellation.component';
 import {
   FAMILLES_DE_REALISATIONS,
@@ -34,6 +35,7 @@ import {
     AsiliHeroComponent,
     AtlasComponent,
     ChoixDeLaVueComponent,
+    BoutonDuSonComponent,
     MaConstellationComponent,
     PortraitComponent,
     SocleEtElanComponent,

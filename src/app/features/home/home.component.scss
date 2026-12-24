@@ -14,6 +14,7 @@ $deux-colonnes: 1024px;
 
 @media (min-width: $deux-colonnes) {
   .arrivee {
+    position: relative;
     display: grid;
     --part-du-texte: 48%;
   }
