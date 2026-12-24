@@ -1,20 +1,23 @@
 <div class="invitation">
-  @if (placee(); as placee) {
-    <figure #place>
-      <svg [attr.viewBox]="placee.cadre" aria-hidden="true">
-        <path [attr.d]="placee.traits" />
-        @for (etoile of placee.etoiles; track $index) {
-          <circle [attr.cx]="etoile[0]" [attr.cy]="etoile[1]" [attr.r]="etoile[2]" />
-        }
-      </svg>
-      <figcaption>
+  @let dessin = dessinDansLeCiel();
+  <figure #place [class.a-dessiner]="!placee()">
+    <svg [attr.viewBox]="dessin.cadre" aria-hidden="true">
+      <path [attr.d]="dessin.traits" />
+      @for (etoile of dessin.etoiles; track $index) {
+        <circle [attr.cx]="etoile[0]" [attr.cy]="etoile[1]" [attr.r]="etoile[2]" />
+      }
+    </svg>
+    <figcaption>
+      @if (placee(); as placee) {
         <strong>{{ placee.nom }}</strong>
         {{ placee.mention }}
-      </figcaption>
-    </figure>
-  } @else {
-    <span i18n="@@maConstellationInvitation">Et si la prochaine portait votre nom&nbsp;?</span>
-  }
+      } @else {
+        <ng-container i18n="@@maConstellationInvitation"
+          >Et si la prochaine portait votre nom&nbsp;?</ng-container
+        >
+      }
+    </figcaption>
+  </figure>
   <button
     #lanceur
     type="button"

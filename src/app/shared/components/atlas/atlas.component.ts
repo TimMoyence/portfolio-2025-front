@@ -13,7 +13,13 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { constellationDe, dessinDe, type NomDeConstellation } from './constellations';
-import { estLevee, etoilePrincipale, hauteurSurBordeaux } from './horizon';
+import {
+  type PlaceDansLeCiel,
+  estLevee,
+  etoilePrincipale,
+  hauteurSurBordeaux,
+  rangerLeCiel,
+} from './horizon';
 import { VolDuCiel } from './vol';
 import { VueDesRealisations } from './vue-des-realisations';
 
@@ -34,8 +40,13 @@ export interface FamilleDuCiel {
 
 interface Visee {
   readonly geste: 'souris' | 'clavier';
-  readonly projet: ProjetDuCiel;
+  readonly slug: string;
+  readonly cible: Element;
 }
+
+const PLACE_DE_L_APERCU = 220;
+const ETENDUES = { grande: 6, moyenne: 4, petite: 3 };
+const ETENDUE_DE_L_INVITATION = 6;
 
 const heureDeBordeaux = (instant: Date, langue: string) => {
   const morceaux = new Intl.DateTimeFormat(langue, {
@@ -68,7 +79,6 @@ export class AtlasComponent {
   private readonly instant = signal<Date | undefined>(undefined);
   private readonly langue = inject(LOCALE_ID);
   private readonly visees = signal<readonly Visee[]>([]);
-  protected readonly vise = computed(() => this.visees().at(-1)?.projet);
   private readonly vues = inject(VueDesRealisations);
   private readonly vols = inject(VolDuCiel);
   private readonly injector = inject(Injector);
@@ -111,6 +121,37 @@ export class AtlasComponent {
     }));
   });
 
+  protected readonly apercuDessous = signal(false);
+  protected readonly vise = computed(() => {
+    if (this.vue() !== 'ciel') return undefined;
+    const slug = this.visees().at(-1)?.slug;
+    return this.ciel()
+      .flatMap((famille) => famille.projets)
+      .find((projet) => projet.slug === slug);
+  });
+
+  protected readonly carte = computed(() => {
+    const projets = this.ciel().flatMap((famille) => famille.projets);
+    const levees = projets.filter(({ couchee }) => !couchee);
+    const couchees = projets.filter(({ couchee }) => couchee);
+    const haut = rangerLeCiel(
+      [...levees.map(({ taille }) => ETENDUES[taille]), ETENDUE_DE_L_INVITATION],
+      { premierRang: 2, rangeesReduites: 2 },
+    );
+    const bas = rangerLeCiel(
+      couchees.map(({ taille }) => ETENDUES[taille]),
+      { premierRang: haut.rangSuivant + 1, rangeesReduites: 0 },
+    );
+    const places = [...haut.places.slice(0, -1), ...bas.places];
+    return {
+      places: new Map<string, PlaceDansLeCiel>(
+        [...levees, ...couchees].map(({ slug }, rang) => [slug, places[rang]]),
+      ),
+      invitation: haut.places[levees.length],
+      horizon: haut.rangSuivant,
+    };
+  });
+
   protected readonly releve = computed(() => {
     const instant = this.instant();
     if (!instant) return undefined;
@@ -132,16 +173,33 @@ export class AtlasComponent {
     });
   }
 
-  protected viser(geste: Visee['geste'], projet?: ProjetDuCiel): void {
-    this.visees.update((visees) => [
-      ...visees.filter((visee) => visee.geste !== geste),
-      ...(projet ? [{ geste, projet }] : []),
-    ]);
+  protected bordDe(place?: PlaceDansLeCiel): 'gauche' | 'droite' | undefined {
+    if (!place) return undefined;
+    if (place.colonne < 4) return 'gauche';
+    return place.colonne + place.etendue > 21 ? 'droite' : undefined;
   }
 
-  protected viserAuClavier({ target }: FocusEvent, projet: ProjetDuCiel): void {
-    if (target instanceof Element && target.matches(':focus-visible'))
-      this.viser('clavier', projet);
+  protected viser(
+    geste: Visee['geste'],
+    { slug }: ProjetDuCiel,
+    { target }: MouseEvent | FocusEvent,
+  ): void {
+    if (!(target instanceof Element)) return;
+    if (geste === 'clavier' && !target.matches(':focus-visible')) return;
+    this.quitter(geste);
+    this.visees.update((visees) => [...visees, { geste, slug, cible: target }]);
+    this.orienterLApercu();
+    requestAnimationFrame(() => this.orienterLApercu());
+  }
+
+  protected quitter(geste: Visee['geste']): void {
+    this.visees.update((visees) => visees.filter((visee) => visee.geste !== geste));
+    this.orienterLApercu();
+  }
+
+  private orienterLApercu(): void {
+    const cible = this.visees().at(-1)?.cible;
+    if (cible) this.apercuDessous.set(cible.getBoundingClientRect().top < PLACE_DE_L_APERCU);
   }
 
   private reprendre(constellation: NomDeConstellation): void {

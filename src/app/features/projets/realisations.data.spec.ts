@@ -43,11 +43,11 @@ describe('projetDuCiel', () => {
     });
   });
 
-  it('CPA-2 · six projets en grand, trois entre les deux, les quatre outils en petit', () => {
+  it('CPA-2 · trois projets en grand, six entre les deux, les quatre outils en petit', () => {
     const tailles = REALISATIONS.map((projet) => projetDuCiel(projet).taille);
 
-    expect(tailles.filter((taille) => taille === 'grande')).toHaveSize(6);
-    expect(tailles.filter((taille) => taille === 'moyenne')).toHaveSize(3);
+    expect(tailles.filter((taille) => taille === 'grande')).toHaveSize(3);
+    expect(tailles.filter((taille) => taille === 'moyenne')).toHaveSize(6);
     expect(projetDuCiel({ ...realisation, famille: 'outils' }).taille).toBe('petite');
     expect(tailles.filter((taille) => taille === 'petite')).toHaveSize(4);
   });

@@ -10721,7 +10721,7 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">87,88</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroVoirMesRealisations" datatype="html">
@@ -10735,84 +10735,84 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Le problème</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">20,21</context>
+          <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProblemeTitre" datatype="html">
         <source> Un site qui ne dit rien ne vous rapporte rien. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">22,24</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme1" datatype="html">
         <source>Il ne dit pas ce que vous faites.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">24,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme2" datatype="html">
         <source>On ne le trouve pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">26,27</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme3" datatype="html">
         <source>Il ne fait pas appeler.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">27,30</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideKicker" datatype="html">
         <source>Votre guide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTitre" datatype="html">
         <source> Je suis Tim, et j’explique sans jargon. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">37,39</context>
+          <context context-type="linenumber">36,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTexte" datatype="html">
         <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du premier coup. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">40,43</context>
+          <context context-type="linenumber">39,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideLien" datatype="html">
         <source>À propos de mon parcours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeRealisationsTitre" datatype="html">
         <source> Des réalisations, pas des promesses. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">58,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationKicker" datatype="html">
         <source>Formation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationTitre" datatype="html">
         <source> Après la mise en ligne, je vous rends autonome. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">70,72</context>
+          <context context-type="linenumber">69,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroTitreDebut" datatype="html">
@@ -10905,165 +10905,165 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Et si la prochaine portait votre nom ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">16,20</context>
+          <context context-type="linenumber">16,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationDessiner" datatype="html">
         <source> Dessiner la mienne </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">25,29</context>
+          <context context-type="linenumber">28,32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">159,161</context>
+          <context context-type="linenumber">162,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationPartagee" datatype="html">
         <source> Constellation partagée par un visiteur </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">35,38</context>
+          <context context-type="linenumber">38,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationTitre" datatype="html">
         <source>Votre constellation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">42,44</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationConsigne" datatype="html">
         <source> Reliez au moins trois étoiles, puis donnez un nom à votre dessin. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">47,50</context>
+          <context context-type="linenumber">50,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationNom" datatype="html">
         <source>Nom de votre constellation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">93,95</context>
+          <context context-type="linenumber">96,98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationCreer" datatype="html">
         <source> Créer ma constellation </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">104,105</context>
+          <context context-type="linenumber">107,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationRetirer" datatype="html">
         <source> Retirer la dernière étoile </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">113,114</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationLien" datatype="html">
         <source>Lien de votre constellation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">124,126</context>
+          <context context-type="linenumber">127,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationTelecharger" datatype="html">
         <source> Télécharger l’image </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">149,151</context>
+          <context context-type="linenumber">152,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationPlacer" datatype="html">
         <source>La placer dans le ciel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">164,165</context>
+          <context context-type="linenumber">167,168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationFermer" datatype="html">
         <source>Fermer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
-          <context context-type="linenumber">166,168</context>
+          <context context-type="linenumber">169,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationUneDePlus" datatype="html">
         <source>Reliez une étoile de plus pour former une constellation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationDeuxDePlus" datatype="html">
         <source>Reliez deux étoiles de plus pour former une constellation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationTrois" datatype="html">
         <source>Reliez trois étoiles pour former une constellation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationEtoile" datatype="html">
         <source>Étoile <x id="numero" equiv-text="numero"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationDessin" datatype="html">
         <source>Dessin de la constellation <x id="nom" equiv-text="this.nom()"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationCopier" datatype="html">
         <source>Copier le lien</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationCopie" datatype="html">
         <source>Lien copié</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationIllisible" datatype="html">
         <source>Ce lien ne contient pas de constellation lisible.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationComplete" datatype="html">
         <source>Votre tracé est complet : donnez-lui un nom.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">137</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationTraceeLe" datatype="html">
         <source>Tracée le <x id="jour" equiv-text="jour"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">163</context>
+          <context context-type="linenumber">170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationSansNom" datatype="html">
         <source>Donnez un nom à votre constellation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.ts</context>
-          <context context-type="linenumber">166</context>
+          <context context-type="linenumber">173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sonCouper" datatype="html">
@@ -13456,49 +13456,49 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source>Ciel de Bordeaux à <x id="INTERPOLATION" equiv-text="{{ releve.heures }}"/> h <x id="INTERPOLATION_1" equiv-text="{{ releve.minutes }}"/> : <x id="INTERPOLATION_2" equiv-text="{{ releve.levees }}"/> <x id="ICU" equiv-text="{releve.levees, plural, one {constellation levée} other {constellations levées}}" xid="8943569241069145271"/>, <x id="INTERPOLATION_3" equiv-text="{{ releve.couchees }}"/> sous l’horizon.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">11,15</context>
+          <context context-type="linenumber">10,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8943569241069145271" datatype="html">
         <source>{VAR_PLURAL, plural, one {constellation levée} other {constellations levées}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasLegendeConsigne" datatype="html">
         <source>Chaque constellation est un projet : choisissez-en une.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">17,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasVoirLeProjet" datatype="html">
         <source>Voir le projet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasHorizon" datatype="html">
         <source>Horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">103,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileLevee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, levée sur Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileCouchee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, sous l’horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasChoixDeLaVue" datatype="html">

@@ -364,8 +364,10 @@ export function vitrineDeLAccueil(): readonly Realisation[] {
   return VITRINE_DE_L_ACCUEIL.flatMap((slug) => realisationDuSlug(slug) ?? []);
 }
 
+const DOMINANTS_DU_CIEL: readonly string[] = ['atlanticbike', 'maria-naumenko', 'musaium'];
+
 const tailleDansLeCiel = ({ slug, famille }: Realisation): ProjetDuCiel['taille'] => {
-  if (VITRINE_DE_L_ACCUEIL.includes(slug)) return 'grande';
+  if (DOMINANTS_DU_CIEL.includes(slug)) return 'grande';
   return famille === 'outils' ? 'petite' : 'moyenne';
 };
 

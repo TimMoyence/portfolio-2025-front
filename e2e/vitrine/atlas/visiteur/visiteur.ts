@@ -60,5 +60,5 @@ export const titreDuDessin = (page: Page, nom: string): Locator =>
 export async function recevoirLeVoilier(page: Page): Promise<void> {
   await page.goto('about:blank');
   await arriver(page, LE_VOILIER);
-  await expect(titreDuDessin(page, 'Le Voilier')).toBeVisible();
+  await expect(titreDuDessin(page, 'Le Voilier')).toBeFocused();
 }

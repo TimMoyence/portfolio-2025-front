@@ -2,8 +2,6 @@
 @use '../../../styles-shared/composants/lists';
 @use '../../../styles-shared/composants/survol';
 
-$amplitude: 16px;
-
 ul {
   @include lists.list-reset;
 }
@@ -16,12 +14,6 @@ ul {
 
   @media (hover: hover) {
     row-gap: 24px;
-  }
-
-  @media (min-width: 1024px) {
-    width: 49%;
-    margin-left: auto;
-    pointer-events: auto;
   }
 }
 
@@ -47,12 +39,6 @@ ul {
   }
 }
 
-.atlas__lunette {
-  order: -1;
-  display: grid;
-  width: 100%;
-}
-
 .atlas__legende,
 .atlas__apercu {
   margin: 0;
@@ -61,6 +47,8 @@ ul {
 }
 
 .atlas__legende {
+  order: -1;
+  width: 100%;
   align-self: center;
   text-align: center;
 
@@ -80,14 +68,6 @@ ul {
 }
 
 @media (min-width: 1024px) {
-  .atlas__lunette {
-    height: 5.5rem;
-
-    > * {
-      grid-area: 1 / 1;
-    }
-  }
-
   .atlas__legende > span {
     display: block;
   }
@@ -97,11 +77,41 @@ ul {
   }
 
   .atlas__apercu {
+    position: absolute;
+    z-index: 2;
+    grid-area: var(--rang) / var(--colonne) / span 1 / span var(--etendue);
+    bottom: calc(50% + var(--hauteur) / 2 + 24px);
+    left: 50%;
+    translate: -50%;
+    transform: translateY(calc((var(--bascule, 0.5) - var(--altitude)) * var(--amplitude)));
+    width: max-content;
+    max-width: 24rem;
+    padding: 8px 16px 8px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--night);
+    pointer-events: none;
     display: grid;
     grid-template-columns: auto auto;
     justify-content: center;
     align-content: center;
     column-gap: 1rem;
+  }
+
+  .atlas__apercu--dessous {
+    top: calc(50% + var(--hauteur) / 2 + 52px);
+    bottom: auto;
+  }
+
+  .atlas__apercu[data-bord='gauche'] {
+    left: 0;
+    translate: none;
+  }
+
+  .atlas__apercu[data-bord='droite'] {
+    right: 0;
+    left: auto;
+    translate: none;
   }
 
   .atlas__apercu img {
@@ -131,17 +141,20 @@ ul {
   --part: 24%;
   --hauteur: clamp(48px, 8svh, 68px);
   --corps: 0.875rem;
+  --amplitude: 16px;
+  --bascule: 0.5;
 
   position: relative;
   width: var(--part);
   padding-inline: 4px;
-  transform: translateY(calc((0.5 - var(--altitude)) * #{$amplitude}));
+  transform: translateY(calc((var(--bascule) - var(--altitude)) * var(--amplitude)));
 }
 
 .atlas__projet[data-taille='grande'] {
   --part: 33.33%;
   --hauteur: clamp(60px, 14svh - 30px, 96px);
   --corps: 0.9375rem;
+  --etoile: 4;
 }
 
 .atlas__projet[data-taille='petite'] {
@@ -171,8 +184,8 @@ ul {
 }
 
 .atlas__projet--couche {
+  --bascule: -0.5;
   order: 2;
-  transform: translateY(calc((-0.5 - var(--altitude)) * #{$amplitude}));
 }
 
 .atlas__horizon {
@@ -181,21 +194,24 @@ ul {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 10px;
   margin: 16px 0 0;
 
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--menthe));
-    opacity: 0.6;
+  svg {
+    width: 100%;
+    aspect-ratio: 1200 / 90;
+    border-bottom: 1px solid var(--teal-deep);
+    overflow: visible;
   }
 
-  &::after {
-    transform: scaleX(-1);
+  path {
+    fill: rgba(var(--teal-rgb), 0.55);
   }
+}
+
+.atlas__invitation {
+  width: 100%;
 }
 
 .atlas a {
@@ -215,18 +231,24 @@ ul {
   overflow: visible;
 }
 
+.atlas__traits,
+.atlas__etoiles,
+.atlas__principale {
+  vector-effect: non-scaling-stroke;
+}
+
 .atlas__traits {
-  stroke-width: 0.9;
-  opacity: 0.45;
+  stroke-width: 1.5;
+  opacity: 0.7;
 }
 
 .atlas__etoiles {
-  stroke-width: 2.6;
+  stroke-width: var(--etoile, 3);
 }
 
 .atlas__principale {
   stroke: var(--menthe);
-  stroke-width: 6;
+  stroke-width: calc(var(--etoile, 3) * 2.2);
 }
 
 .atlas__projet--couche .atlas__figure {
@@ -296,7 +318,70 @@ ul {
   }
 }
 
+@media (min-width: 1024px) {
+  .atlas:not([data-vue='liste']) {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    row-gap: 40px;
+    padding-inline: var(--gutter);
+
+    &::before {
+      content: '';
+      grid-area: 1 / 1 / span 3 / span 12;
+      height: 36rem;
+    }
+
+    .atlas__legende {
+      grid-area: 1 / 13 / auto / span 12;
+    }
+
+    .atlas__projet,
+    .atlas__invitation {
+      grid-area: var(--rang) / var(--colonne) / auto / span var(--etendue);
+      align-self: center;
+      width: auto;
+    }
+
+    .atlas__projet,
+    .atlas__apercu {
+      --amplitude: 44px;
+      --hauteur: clamp(84px, 14svh, 120px);
+      --corps: 1rem;
+    }
+
+    [data-taille='grande'] {
+      --hauteur: clamp(150px, min(28svh, 15.7vw), 236px);
+      --corps: 1.25rem;
+      --etoile: 6;
+    }
+
+    [data-taille='petite'] {
+      --hauteur: clamp(56px, 8svh, 68px);
+      --corps: 0.875rem;
+    }
+
+    .atlas__horizon {
+      grid-area: var(--rang) / 1 / auto / -1;
+      width: auto;
+      margin-inline: calc(-1 * var(--gutter));
+    }
+  }
+
+  .atlas a,
+  .atlas__projet,
+  .atlas__invitation {
+    pointer-events: auto;
+  }
+}
+
 .atlas[data-vue='liste'] {
+  @media (min-width: 1024px) {
+    width: min(50%, var(--maxw) / 2);
+    margin-left: 50%;
+    padding-inline: 2rem var(--gutter);
+  }
+
   display: grid;
   gap: 20px 8px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
@@ -308,11 +393,15 @@ ul {
     transform: none;
   }
 
-  .atlas__lunette,
+  .atlas__legende,
   .atlas__figure,
   .atlas__phrase,
   .atlas__horizon {
     display: none;
+  }
+
+  .atlas__invitation {
+    grid-column: 1 / -1;
   }
 
   .atlas__titre {

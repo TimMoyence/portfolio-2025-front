@@ -43,9 +43,9 @@ describe('MIE · la fenêtre de la constellation', () => {
     cliquer('.etoile');
     cliquer('.etoile');
 
-    expect(page().querySelector('path')?.getAttribute('d')).toBe('M27 45');
+    expect(page().querySelector('dialog path')?.getAttribute('d')).toBe('M27 45');
     cliquer('form button[type="button"]');
-    expect(page().querySelector('path')?.getAttribute('d')).toBe('');
+    expect(page().querySelector('dialog path')?.getAttribute('d')).toBe('');
   });
 
   it('MIE-3 · un lien abîmé donne le message, un fragment étranger ne fait rien', () => {
@@ -66,7 +66,7 @@ describe('MIE · la fenêtre de la constellation', () => {
     fixture.detectChanges();
 
     expect(texteDe(page().querySelector('h2'))).toBe('Le Voilier');
-    expect(page().querySelector('svg')?.getAttribute('role')).toBe('img');
+    expect(page().querySelector('dialog svg')?.getAttribute('role')).toBe('img');
     expect(page().querySelector('input')).toBeNull();
   });
 });

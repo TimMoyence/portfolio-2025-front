@@ -113,9 +113,17 @@
   }
 }
 
+@media (min-width: 1024px) {
+  :host-context(.arrivee) .hero-inner {
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+}
+
 @media (max-height: 43.75rem) {
   :host-context(.arrivee) .hero-inner {
     align-items: start;
+    padding-top: 0;
   }
 
   :host-context(.arrivee) .hero-texte {

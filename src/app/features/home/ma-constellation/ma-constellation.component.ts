@@ -31,13 +31,11 @@ import {
   nomPropre,
 } from './lien-de-constellation';
 
-interface ConstellationPlacee {
-  readonly nom: string;
+interface ConstellationPlacee extends ConstellationDuVisiteur {
   readonly mention: string;
-  readonly cadre: string;
-  readonly traits: string;
-  readonly etoiles: readonly (typeof ETOILES)[number][];
 }
+
+const TRACE_D_INVITATION = [26, 36, 29, 26, 12, 29];
 
 type Etape = 'dessiner' | 'mienne' | 'partagee' | 'illisible';
 
@@ -74,6 +72,15 @@ export class MaConstellationComponent {
   protected readonly trace = signal<readonly number[]>([]);
   protected readonly mention = signal('');
   protected readonly placee = signal<ConstellationPlacee | undefined>(undefined);
+
+  protected readonly dessinDansLeCiel = computed(() => {
+    const trace = this.placee()?.trace ?? TRACE_D_INVITATION;
+    return {
+      cadre: cadreDe(trace),
+      traits: traitsDe(trace),
+      etoiles: [...new Set(trace)].map((numero) => ETOILES[numero]),
+    };
+  });
 
   protected readonly finie = computed(
     () => this.etape() === 'mienne' || this.etape() === 'partagee',
@@ -186,14 +193,8 @@ export class MaConstellationComponent {
     this.etape.set(undefined);
   }
 
-  private placer({ nom, trace }: ConstellationDuVisiteur): void {
-    this.placee.set({
-      nom,
-      mention: this.mention(),
-      cadre: cadreDe(trace),
-      traits: traitsDe(trace),
-      etoiles: [...new Set(trace)].map((numero) => ETOILES[numero]),
-    });
+  private placer(constellation: ConstellationDuVisiteur): void {
+    this.placee.set({ ...constellation, mention: this.mention() });
     afterNextRender(() => this.rejoindreSaPlace(), { injector: this.injector });
   }
 

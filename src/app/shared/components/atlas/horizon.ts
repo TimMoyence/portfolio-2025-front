@@ -25,3 +25,38 @@ export const hauteurSurBordeaux = (
 };
 
 export const estLevee = (hauteur: number): boolean => hauteur > 0;
+
+export interface PlaceDansLeCiel {
+  readonly rang: number;
+  readonly colonne: number;
+  readonly etendue: number;
+}
+
+const COLONNES = 24;
+
+export function rangerLeCiel(
+  etendues: readonly number[],
+  { premierRang, rangeesReduites }: { premierRang: number; rangeesReduites: number },
+): { places: readonly PlaceDansLeCiel[]; rangSuivant: number } {
+  const ouvrir = (numero: number) => ({
+    numero,
+    libre: numero < rangeesReduites ? COLONNES / 2 : COLONNES,
+    etendues: [] as number[],
+  });
+  const rangees = [ouvrir(0)];
+  for (const etendue of etendues) {
+    if (rangees[rangees.length - 1].libre < etendue) rangees.push(ouvrir(rangees.length));
+    const rangee = rangees[rangees.length - 1];
+    rangee.etendues.push(etendue);
+    rangee.libre -= etendue;
+  }
+  const places = rangees.flatMap(({ numero, libre, etendues: rangee }) => {
+    let bord = numero < rangeesReduites ? 1 + COLONNES / 2 : 1;
+    return rangee.map((etendue, rang) => {
+      const colonne = bord + Math.floor(((rang + 0.5) * libre) / rangee.length);
+      bord += etendue;
+      return { rang: premierRang + numero, colonne, etendue };
+    });
+  });
+  return { places, rangSuivant: premierRang + Math.max(rangees.length, rangeesReduites) };
+}

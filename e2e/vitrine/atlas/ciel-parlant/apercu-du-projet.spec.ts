@@ -119,6 +119,7 @@ test.describe('CPA-3 · une constellation visée montre son projet', () => {
   }
 
   test('CPA-3 · la phrase affichée ne prend pas la souris du lien voisin', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1800 });
     await ouvrirLeCiel(page);
     const voles: (string | undefined)[] = [];
     await page.locator('.hero-cta .btn-ghost').focus();

@@ -3,15 +3,15 @@ import { JANVIER, atlas, choix, ouvrirLeCiel } from '../accueil/atlas';
 import { accueilServi, ouvrirLeCielAnglais } from '../accueil/site-servi';
 
 const TAILLES = {
-  grande: [
-    'atlanticbike',
-    'maria-naumenko',
-    'musaium',
+  grande: ['atlanticbike', 'maria-naumenko', 'musaium'],
+  moyenne: [
+    'asilidesign',
     'gestion-de-chais',
     'ifs-academy',
     'zenfirst-renta',
+    'morning-brief',
+    'portail-eg',
   ],
-  moyenne: ['asilidesign', 'morning-brief', 'portail-eg'],
   petite: ['schema-atlas', 'slide-shot', 'outillage-claude', 'fourmizzz-suite'],
 };
 

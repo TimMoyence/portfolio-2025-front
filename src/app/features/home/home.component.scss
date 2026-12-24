@@ -7,6 +7,10 @@
 
 $deux-colonnes: 1024px;
 
+.arrivee {
+  --eclat-du-fond: 0.55;
+}
+
 .ciel {
   @include mise-en-page.conteneur;
   display: block;
@@ -34,8 +38,9 @@ $deux-colonnes: 1024px;
     position: relative;
     z-index: 3;
     width: 100%;
-    padding-block: 1rem var(--s-4);
-    align-self: center;
+    max-width: none;
+    padding: 1rem 0 var(--s-4);
+    align-self: start;
     pointer-events: none;
   }
 }

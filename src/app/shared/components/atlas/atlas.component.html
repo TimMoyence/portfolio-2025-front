@@ -4,45 +4,59 @@
   i18n-aria-label="@@atlasNom"
   [attr.data-vue]="vue() ?? 'attente'"
 >
-  <div class="atlas__lunette">
-    <p class="atlas__legende" [class.atlas__legende--cedee]="vise()">
-      @if (releve(); as releve) {
-        <span class="atlas__releve" i18n="@@atlasLegendeReleve"
-          >Ciel de Bordeaux à {{ releve.heures }} h {{ releve.minutes }}&nbsp;:
-          {{ releve.levees }}
-          {releve.levees, plural, one {constellation levée} other {constellations levées}},
-          {{ releve.couchees }} sous l’horizon.</span
-        >&ngsp;
-      }
-      <span i18n="@@atlasLegendeConsigne"
-        >Chaque constellation est un projet&nbsp;: choisissez-en une.</span
+  <p class="atlas__legende" [class.atlas__legende--cedee]="vise()">
+    @if (releve(); as releve) {
+      <span class="atlas__releve" i18n="@@atlasLegendeReleve"
+        >Ciel de Bordeaux à {{ releve.heures }} h {{ releve.minutes }}&nbsp;:
+        {{ releve.levees }}
+        {releve.levees, plural, one {constellation levée} other {constellations levées}},
+        {{ releve.couchees }} sous l’horizon.</span
+      >&ngsp;
+    }
+    <span i18n="@@atlasLegendeConsigne"
+      >Chaque constellation est un projet&nbsp;: choisissez-en une.</span
+    >
+  </p>
+  @if (vise(); as projet) {
+    @let place = carte().places.get(projet.slug);
+    <p
+      class="atlas__apercu"
+      aria-hidden="true"
+      [class.atlas__apercu--dessous]="apercuDessous()"
+      [class.atlas__projet--couche]="projet.couchee"
+      [attr.data-taille]="projet.taille"
+      [style.--altitude]="projet.altitude"
+      [style.--rang]="place?.rang"
+      [style.--colonne]="place?.colonne"
+      [style.--etendue]="place?.etendue"
+      [attr.data-bord]="bordDe(place)"
+    >
+      <img [src]="projet.vignette" alt="" width="360" height="225" />
+      <span class="atlas__apercu-titre">{{ projet.titre }}</span>
+      <span>{{ projet.metier }}</span>
+      <span class="atlas__apercu-lien"
+        ><ng-container i18n="@@atlasVoirLeProjet">Voir le projet</ng-container> →</span
       >
     </p>
-    @if (vise(); as projet) {
-      <p class="atlas__apercu" aria-hidden="true">
-        <img [src]="projet.vignette" alt="" width="360" height="225" />
-        <span class="atlas__apercu-titre">{{ projet.titre }}</span>
-        <span>{{ projet.metier }}</span>
-        <span class="atlas__apercu-lien"
-          ><ng-container i18n="@@atlasVoirLeProjet">Voir le projet</ng-container> →</span
-        >
-      </p>
-    }
-  </div>
+  }
   @for (famille of ciel(); track famille.titre) {
     <div class="atlas__famille">
       <p class="atlas__titre">{{ famille.titre }}</p>
       <ul>
         @for (projet of famille.projets; track projet.slug) {
+          @let place = carte().places.get(projet.slug);
           <li
             class="atlas__projet"
             [class.atlas__projet--couche]="projet.couchee"
             [attr.data-taille]="projet.taille"
-            (mouseenter)="viser('souris', projet)"
-            (mouseleave)="viser('souris')"
-            (focusin)="viserAuClavier($event, projet)"
-            (focusout)="viser('clavier')"
+            (mouseenter)="viser('souris', projet, $event)"
+            (mouseleave)="quitter('souris')"
+            (focusin)="viser('clavier', projet, $event)"
+            (focusout)="quitter('clavier')"
             [style.--altitude]="projet.altitude"
+            [style.--rang]="place?.rang"
+            [style.--colonne]="place?.colonne"
+            [style.--etendue]="place?.etendue"
           >
             <a
               [routerLink]="projet.lien"
@@ -68,7 +82,24 @@
       </ul>
     </div>
   }
-  <p class="atlas__horizon" aria-hidden="true">
+  <div
+    class="atlas__invitation"
+    [style.--rang]="carte().invitation.rang"
+    [style.--colonne]="carte().invitation.colonne"
+    [style.--etendue]="carte().invitation.etendue"
+  >
+    <ng-content />
+  </div>
+  <p class="atlas__horizon" aria-hidden="true" [style.--rang]="carte().horizon">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice">
+      <path
+        fill-rule="evenodd"
+        d="M0 90V84Q30 78 62 82V76h18v-5l9-6 9 6v5h26v-8h22l5-6h20l5 6v8h24v-6h16V48l3-3 6-42 6 42 3 3v24h20v-5l12-7 12 7v7h30v-9h26v5h16V50h5V38l5-20 5 20v12h12V38l5-20 5 20v12h5l22 8v10h14V36h2l5-14 5 14h2v32h18v-7h24l6-6h18l6 6v7h30v6h22v6h14V78H776v6h20v-8h30v-6h22v8h26v6h40V90zM590 90v-4a8 8 0 0 1 16 0v4zM610 90v-4a8 8 0 0 1 16 0v4zM630 90v-4a8 8 0 0 1 16 0v4zM650 90v-4a8 8 0 0 1 16 0v4zM670 90v-4a8 8 0 0 1 16 0v4zM690 90v-4a8 8 0 0 1 16 0v4zM710 90v-4a8 8 0 0 1 16 0v4zM730 90v-4a8 8 0 0 1 16 0v4zM750 90v-4a8 8 0 0 1 16 0v4z"
+      />
+      <path
+        d="M928 90C926 76 936 70 946 66C957 61 958 53 954 42C949 28 956 12 973 10C980 10 981 15 977 21C970 31 972 45 981 57C989 67 994 77 992 90zM1020 90v-3h180v3zM1030 74h150v2.5h-150zM1046 90l1.5-62h3l1.5 62zM1080 90l1.5-62h3l1.5 62zM1114 90l1.5-62h3l1.5 62zM1148 90l1.5-62h3l1.5 62z"
+      />
+    </svg>
     <span i18n="@@atlasHorizon">Horizon de Bordeaux</span>
   </p>
 </nav>
