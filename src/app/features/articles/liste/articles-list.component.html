@@ -38,16 +38,7 @@
             </a>
           </div>
           @if (une.image; as image) {
-            <figure class="une__image">
-              <img
-                [src]="image.url"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              />
-              <figcaption>© {{ image.credit }}</figcaption>
-            </figure>
+            <app-image-creditee class="une__image" [image]="image" />
           }
         </article>
 
@@ -106,9 +97,9 @@
     }
   </section>
 
-  <app-articles-cta [kicker]="ctaKicker" [title]="ctaTitle" [lead]="ctaLead" />
-
   <div class="wrap">
     <app-newsletter-form />
   </div>
 </div>
+
+<app-articles-cta [kicker]="ctaKicker" [title]="ctaTitle" [lead]="ctaLead" />

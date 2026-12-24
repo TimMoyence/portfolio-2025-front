@@ -5,6 +5,7 @@ import { ArticleHttpAdapter } from '../../../core/adapters/article-http.adapter'
 import { DateDuSitePipe, JourDuSitePipe } from '../../../shared/pipes/date-du-site.pipe';
 import { AsiliHeroComponent, type MorceauDeTitre } from '../../../shared/sections';
 import { ArticlesCtaComponent } from '../articles-cta.component';
+import { ImageCrediteeComponent, type ImageCreditee } from '../marques/image-creditee.component';
 import { NewsletterFormComponent } from '../../../shared/components/sections/newsletter-form/newsletter-form.component';
 import { injecterLocaleDeLaPage } from '../../../core/config/locale-de-la-page';
 import { blocsDuRecit } from '../edition/recit-du-matin';
@@ -14,7 +15,7 @@ const ARTICLES_PAGE_SIZE = 12;
 interface EditionDuJournal {
   readonly article: PublishedArticle;
   readonly titre: string;
-  readonly image: { readonly url: string; readonly credit: string } | null;
+  readonly image: ImageCreditee | null;
 }
 
 function editionDuJournal(article: PublishedArticle): EditionDuJournal {
@@ -28,6 +29,7 @@ function editionDuJournal(article: PublishedArticle): EditionDuJournal {
     RouterLink,
     AsiliHeroComponent,
     ArticlesCtaComponent,
+    ImageCrediteeComponent,
     DateDuSitePipe,
     JourDuSitePipe,
     NewsletterFormComponent,

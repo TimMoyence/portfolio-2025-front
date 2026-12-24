@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CoucheDeNuitComponent } from '../../../components/cadre/couche-de-nuit/couche-de-nuit.component';
-import { FiletDeSectionDirective } from '../../../directives/filet-de-section.directive';
+import { ToitsDeBordeauxComponent } from '../../../components/cadre/toits-de-bordeaux/toits-de-bordeaux.component';
 
 export interface AsiliCtaAction {
   readonly libelle: string;
@@ -19,7 +19,7 @@ export interface AsiliCta {
 @Component({
   selector: 'app-asili-cta-band',
   standalone: true,
-  imports: [RouterLink, FiletDeSectionDirective, CoucheDeNuitComponent],
+  imports: [RouterLink, CoucheDeNuitComponent, ToitsDeBordeauxComponent],
   templateUrl: './asili-cta-band.component.html',
   styleUrls: ['./asili-cta-band.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

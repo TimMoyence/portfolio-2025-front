@@ -198,15 +198,9 @@ ul {
   gap: 10px;
   margin: 16px 0 0;
 
-  svg {
-    width: 100%;
-    aspect-ratio: 1200 / 90;
+  app-toits-de-bordeaux {
     border-bottom: 1px solid var(--teal-deep);
-    overflow: visible;
-  }
-
-  path {
-    fill: rgba(var(--teal-rgb), 0.55);
+    color: rgba(var(--teal-rgb), 0.55);
   }
 }
 

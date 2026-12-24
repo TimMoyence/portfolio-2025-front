@@ -69,3 +69,24 @@ export async function ouvrirALaTaille(
 
 export const debordement = (page: Page): Promise<number> =>
   page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+
+export const pixelALEcran = async (
+  page: Page,
+  { x, y }: { x: number; y: number },
+): Promise<number[]> => {
+  const capture = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+  return page.evaluate(
+    async (source) => {
+      const vignette = new Image();
+      vignette.src = source;
+      await vignette.decode();
+      const toile = document.createElement('canvas');
+      toile.width = 1;
+      toile.height = 1;
+      const contexte = toile.getContext('2d');
+      contexte?.drawImage(vignette, 0, 0);
+      return [...(contexte?.getImageData(0, 0, 1, 1).data.slice(0, 3) ?? [])];
+    },
+    `data:image/png;base64,${capture.toString('base64')}`,
+  );
+};

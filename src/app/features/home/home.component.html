@@ -14,72 +14,74 @@
   </app-asili-hero>
   <app-atlas class="ciel" [familles]="ciel"><app-ma-constellation /></app-atlas>
 </div>
-<section class="probleme section-pad" aria-labelledby="probleme-titre">
-  <div class="wrap probleme-grille">
-    <span class="kicker" i18n="@@homeProblemeKicker">Le problème</span>
-    <h2 id="probleme-titre" class="h-xl" i18n="@@homeProblemeTitre">
-      Un site qui ne dit rien ne vous rapporte rien.
-    </h2>
-    <ol class="probleme-liste">
-      <li i18n="@@homeProbleme1">Il ne dit pas ce que vous faites.</li>
-      <li i18n="@@homeProbleme2">On ne le trouve pas.</li>
-      <li i18n="@@homeProbleme3">Il ne fait pas appeler.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="guide section-pad" aria-labelledby="guide-titre">
-  <div class="wrap guide-split">
-    <div class="guide-grille">
-      <span class="kicker" i18n="@@homeGuideKicker">Votre guide</span>
-      <h2 id="guide-titre" class="h-lg" i18n="@@homeGuideTitre">
-        Je suis Tim, et j’explique sans jargon.
+<div class="vers-l-aube">
+  <section class="probleme section-pad" aria-labelledby="probleme-titre">
+    <div class="wrap probleme-grille">
+      <span class="kicker" i18n="@@homeProblemeKicker">Le problème</span>
+      <h2 id="probleme-titre" class="h-xl" i18n="@@homeProblemeTitre">
+        Un site qui ne dit rien ne vous rapporte rien.
       </h2>
-      <p class="lead" i18n="@@homeGuideTexte">
-        Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc
-        j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du
-        premier coup.
-      </p>
-      <a class="link-arrow" routerLink="/presentation">
-        <ng-container i18n="@@homeGuideLien">À propos de mon parcours</ng-container>&ngsp;<span
-          aria-hidden="true"
-          >→</span
-        >
-      </a>
+      <ol class="probleme-liste">
+        <li i18n="@@homeProbleme1">Il ne dit pas ce que vous faites.</li>
+        <li i18n="@@homeProbleme2">On ne le trouve pas.</li>
+        <li i18n="@@homeProbleme3">Il ne fait pas appeler.</li>
+      </ol>
     </div>
-    <app-portrait />
-  </div>
-</section>
+  </section>
 
-<app-socle-et-elan [kicker]="planKicker" />
-
-<app-asili-projects-grid [projects]="projects" [kicker]="projectsKicker">
-  <h2 heading class="h-xl projects-head__title" i18n="@@homeRealisationsTitre">
-    Des réalisations, pas des promesses.
-  </h2>
-  <a headLink class="link-arrow" routerLink="/projets">
-    {{ projectsHeadLink }} <span aria-hidden="true">→</span>
-  </a>
-</app-asili-projects-grid>
-
-<section class="formation section-pad" aria-labelledby="formation-titre">
-  <div class="wrap">
-    <span class="kicker" i18n="@@homeFormationKicker">Formation</span>
-    <h2 id="formation-titre" class="h-lg" i18n="@@homeFormationTitre">
-      Après la mise en ligne, je vous rends autonome.
-    </h2>
-    <div class="formation-entrees">
-      @for (entree of formations; track entree.lien) {
-        <a class="formation-entree" [routerLink]="entree.lien">
-          <h3>{{ entree.titre }}</h3>
-          <p>{{ entree.detail }}</p>
+  <section class="guide section-pad" aria-labelledby="guide-titre">
+    <div class="wrap guide-split">
+      <div class="guide-grille">
+        <span class="kicker" i18n="@@homeGuideKicker">Votre guide</span>
+        <h2 id="guide-titre" class="h-lg" i18n="@@homeGuideTitre">
+          Je suis Tim, et j’explique sans jargon.
+        </h2>
+        <p class="lead" i18n="@@homeGuideTexte">
+          Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc
+          j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du
+          premier coup.
+        </p>
+        <a class="link-arrow" routerLink="/presentation">
+          <ng-container i18n="@@homeGuideLien">À propos de mon parcours</ng-container>&ngsp;<span
+            aria-hidden="true"
+            >→</span
+          >
         </a>
-      }
+      </div>
+      <app-portrait largeurAffichee="(min-width: 1024px) min(55vw, 1000px), calc(100vw - 40px)" />
     </div>
-  </div>
-</section>
+  </section>
 
-<app-asili-faq [kicker]="faqKicker" [title]="faqTitre" [items]="faq" />
+  <app-socle-et-elan [kicker]="planKicker" />
+
+  <app-asili-projects-grid [projects]="projects" [kicker]="projectsKicker">
+    <h2 heading class="h-xl projects-head__title" i18n="@@homeRealisationsTitre">
+      Des réalisations, pas des promesses.
+    </h2>
+    <a headLink class="link-arrow" routerLink="/projets">
+      {{ projectsHeadLink }} <span aria-hidden="true">→</span>
+    </a>
+  </app-asili-projects-grid>
+
+  <section class="formation section-pad" aria-labelledby="formation-titre">
+    <div class="wrap">
+      <span class="kicker" i18n="@@homeFormationKicker">Formation</span>
+      <h2 id="formation-titre" class="h-lg" i18n="@@homeFormationTitre">
+        Après la mise en ligne, je vous rends autonome.
+      </h2>
+      <div class="formation-entrees">
+        @for (entree of formations; track entree.lien) {
+          <a class="formation-entree" [routerLink]="entree.lien">
+            <h3>{{ entree.titre }}</h3>
+            <p>{{ entree.detail }}</p>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-asili-faq [kicker]="faqKicker" [title]="faqTitre" [items]="faq" />
+</div>
 
 <app-asili-cta-band [contenu]="appel">
   <a cta class="btn btn-teal" routerLink="/contact" [queryParams]="{ besoin: 'creer' }">

@@ -58,7 +58,7 @@ const ouvrirSansTexte = async (page: Page): Promise<void> => {
   await ouvrir(page, '/privacy');
   await page.clock.runFor(300);
   await page.mouse.move(1340, 900);
-  await page.clock.runFor(3000);
+  await page.clock.runFor(1000);
   await effacerLesTextes(page);
 };
 

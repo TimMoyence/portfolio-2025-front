@@ -266,12 +266,8 @@
 }
 
 .recit__image {
-  @include edition.image-creditee;
+  --hauteur-au-plus: 26rem;
   margin-block: 1.5rem;
-
-  img {
-    max-height: 26rem;
-  }
 }
 
 .graphique {

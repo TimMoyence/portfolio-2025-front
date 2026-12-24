@@ -1,5 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
-import { ouvrir } from '../ouvrir';
+import { expect, test, type Locator } from '@playwright/test';
+import { ouvrir, pixelALEcran } from '../ouvrir';
 import { opaciteAutour, placer, sansMouvement, surLaToile } from './toile';
 
 surLaToile();
@@ -32,24 +32,6 @@ const sousLeChiffre = async (rond: Locator): Promise<{ x: number; y: number }> =
     x: Math.round(boite.x + boite.width / 2),
     y: Math.round(boite.y + boite.height / 2 + boite.height * 0.36),
   };
-};
-
-const pixelALEcran = async (page: Page, { x, y }: { x: number; y: number }): Promise<number[]> => {
-  const capture = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
-  return page.evaluate(
-    async (source) => {
-      const vignette = new Image();
-      vignette.src = source;
-      await vignette.decode();
-      const toile = document.createElement('canvas');
-      toile.width = 1;
-      toile.height = 1;
-      const contexte = toile.getContext('2d');
-      contexte?.drawImage(vignette, 0, 0);
-      return [...(contexte?.getImageData(0, 0, 1, 1).data.slice(0, 3) ?? [])];
-    },
-    `data:image/png;base64,${capture.toString('base64')}`,
-  );
 };
 
 test('MET-01 · /projets : le rond de Socle & Élan est plein, 60 px, sur la nuit', async ({

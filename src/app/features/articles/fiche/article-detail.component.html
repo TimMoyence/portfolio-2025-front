@@ -1,293 +1,292 @@
-@if (isLoading) {
-  <div class="article-state" aria-live="polite" i18n="@@articleDetailLoading">
-    Chargement de l’article…
-  </div>
-} @else if (hasError || !article) {
-  <div class="article-state" role="alert">
-    <h1 i18n="@@articleDetailNotFound">Article introuvable</h1>
-    <a class="link-arrow" routerLink="/articles"
-      ><ng-container i18n="@@articleDetailBackToList">Retour aux articles</ng-container>
-      <span aria-hidden="true">→</span></a
-    >
-  </div>
-} @else if (parties.length) {
-  <div class="edition">
-    <header class="edition__entete wrap">
-      <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
-        >← Tous les articles</a
+<div class="feuille">
+  @if (isLoading) {
+    <div class="article-state" aria-live="polite" i18n="@@articleDetailLoading">
+      Chargement de l’article…
+    </div>
+  } @else if (hasError || !article) {
+    <div class="article-state" role="alert">
+      <h1 i18n="@@articleDetailNotFound">Article introuvable</h1>
+      <a class="link-arrow" routerLink="/articles"
+        ><ng-container i18n="@@articleDetailBackToList">Retour aux articles</ng-container>
+        <span aria-hidden="true">→</span></a
       >
-      <p class="edition__manchette">
-        <span class="edition__marque" i18n="@@articleDetailMarque">Morning Brief</span>
-        <time [attr.datetime]="article.published_at">{{ article.published_at | jourDuSite }}</time>
-      </p>
-      <h1 id="article-title" class="edition__titre">{{ article.title }}</h1>
-      @if (article.reading_time_minutes) {
-        <p class="edition__lecture" i18n="@@articleDetailMinutesDeLecture">
-          {{ article.reading_time_minutes }} min de lecture
-        </p>
-      }
-    </header>
-
-    <div class="edition__corps wrap">
-      <nav
-        class="sommaire"
-        [class.sommaire--ouvert]="sommaireOuvert()"
-        aria-labelledby="sommaire-titre"
-      >
-        <p id="sommaire-titre" class="sommaire__titre" i18n="@@articleDetailSommaire">Sommaire</p>
-        <button
-          type="button"
-          class="sommaire__bascule"
-          aria-controls="sommaire-liste"
-          [attr.aria-expanded]="sommaireOuvert()"
-          (click)="sommaireOuvert.set(!sommaireOuvert())"
+    </div>
+  } @else if (parties.length) {
+    <div class="edition">
+      <header class="edition__entete wrap">
+        <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
+          >← Tous les articles</a
         >
-          <span
-            ><ng-container i18n="@@articleDetailSommaire">Sommaire</ng-container> ·
-            {{ resumeDuSommaire() }}</span
-          >
-          <span class="sommaire__chevron" aria-hidden="true">▾</span>
-        </button>
-        <ol id="sommaire-liste">
-          @for (partie of parties; track partie.ancre) {
-            <li>
-              <a [routerLink]="[]" [fragment]="partie.ancre" (click)="allerA(partie.ancre)">{{
-                partie.titre
-              }}</a>
-            </li>
-          }
-        </ol>
-      </nav>
-
-      <article class="edition__texte recit">
-        @if (blocs.edito; as edito) {
-          <section class="recit__edito">
-            <p class="recit__bonjour" i18n="@@recitBonjour">Bonjour.</p>
-            <p>{{ edito.texte }}</p>
-            <p class="recit__signature">{{ edito.signature }}</p>
-          </section>
+        <p class="edition__manchette">
+          <span class="edition__marque" i18n="@@articleDetailMarque">Morning Brief</span>
+          <time [attr.datetime]="article.published_at">{{
+            article.published_at | jourDuSite
+          }}</time>
+        </p>
+        <h1 id="article-title" class="edition__titre">{{ article.title }}</h1>
+        @if (article.reading_time_minutes) {
+          <p class="edition__lecture" i18n="@@articleDetailMinutesDeLecture">
+            {{ article.reading_time_minutes }} min de lecture
+          </p>
         }
+      </header>
 
-        @for (partie of parties; track partie.ancre) {
-          <section class="recit__partie" [id]="partie.ancre">
-            <h2 class="partie__kicker">{{ partie.titre }}</h2>
-            @switch (partie.kind) {
-              @case ('sujet') {
-                @if (blocs.sujet; as sujet) {
-                  <h3 class="recit__titre">{{ sujet.titre }}</h3>
-                  <p class="recit__accroche">{{ sujet.accroche }}</p>
-                  @if (sujet.feuilleton; as feuilleton) {
-                    <ng-container *ngTemplateOutlet="rappel; context: { $implicit: feuilleton }" />
-                  }
-                  @if (sujet.image; as image) {
-                    <ng-container *ngTemplateOutlet="illustration; context: { $implicit: image }" />
-                  }
-                  <h4 class="recit__intertitre" i18n="@@recitPourquoi">
-                    Pourquoi on en parle&nbsp;?
-                  </h4>
-                  <p>{{ sujet.pourquoi }}</p>
-                  @if (sujet.contexte) {
-                    <h4 class="recit__intertitre" i18n="@@recitContexte">Contexte&nbsp;:</h4>
-                    <p>{{ sujet.contexte }}</p>
-                  }
-                  <h4 class="recit__intertitre" i18n="@@recitFaits">Dans les faits&nbsp;:</h4>
-                  <p>{{ sujet.faits }}</p>
-                  @if (sujet.graphique; as graphique) {
-                    <figure class="graphique">
-                      <figcaption class="graphique__titre">{{ graphique.titre }}</figcaption>
-                      <ul>
-                        @for (barre of graphique.barres; track barre.libelle) {
-                          <li class="graphique__barre">
-                            <span class="graphique__libelle">{{ barre.libelle }}</span>
-                            <span class="graphique__piste" aria-hidden="true"
-                              ><span
-                                class="graphique__remplissage"
-                                [style.width.%]="barre.largeur"
-                              ></span
-                            ></span>
-                            <span class="graphique__valeur">{{ barre.affichage }}</span>
-                          </li>
-                        }
-                      </ul>
-                    </figure>
-                  }
-                  @if (sujet.et_maintenant) {
-                    <h4 class="recit__intertitre" i18n="@@recitEtMaintenant">
-                      Et maintenant&nbsp;?
-                    </h4>
-                    <p>{{ sujet.et_maintenant }}</p>
-                  }
-                  <p class="recit__bref">
-                    <strong i18n="@@recitEnBref">En bref&nbsp;:</strong> {{ sujet.bref }}
-                  </p>
-                  <app-provenance [source]="sujet.source" />
-                }
-              }
-              @case ('shot') {
-                @if (blocs.shot; as shot) {
-                  <ol class="recit__histoires">
-                    @for (histoire of shot.histoires; track histoire.source.url) {
-                      <li class="recit__histoire">
-                        @if (histoire.rubrique; as rubrique) {
-                          <app-picto-de-rubrique class="recit__picto" [id]="rubrique" />
-                        }
-                        <p>
-                          @if (histoire.accroche) {
-                            <strong>{{ histoire.accroche }}</strong
-                            >&ngsp;
-                          }
-                          {{ histoire.texte }}
-                        </p>
-                        @if (histoire.feuilleton; as feuilleton) {
-                          <ng-container
-                            *ngTemplateOutlet="rappel; context: { $implicit: feuilleton }"
-                          />
-                        }
-                        @if (histoire.image; as image) {
-                          <ng-container
-                            *ngTemplateOutlet="illustration; context: { $implicit: image }"
-                          />
-                        }
-                        <app-provenance [source]="histoire.source" [courte]="true" />
-                      </li>
-                    }
-                  </ol>
-                }
-              }
-              @case ('decodeur') {
-                @if (blocs.decodeur; as decodeur) {
-                  <p>
-                    <strong>{{ decodeur.terme }}</strong> — {{ decodeur.explication }}
-                  </p>
-                }
-              }
-              @case ('a_tester') {
-                @if (blocs.a_tester; as outil) {
-                  <p>
-                    <strong>{{ outil.nom }}</strong> — {{ outil.texte }}
-                  </p>
-                  <app-provenance
-                    [source]="outil.source"
-                    [courte]="true"
-                    libelle="Essayer"
-                    i18n-libelle="@@recitEssayer"
-                  />
-                }
-              }
-              @case ('sorties') {
-                @if (blocs.sorties; as sorties) {
-                  <table class="recit__sorties">
-                    <tbody>
-                      @for (ligne of sorties.lignes; track ligne.produit + ligne.version) {
-                        <tr>
-                          <th scope="row">{{ ligne.produit }} {{ ligne.version }}</th>
-                          <td>{{ ligne.changement }}</td>
-                          <td><app-provenance [source]="ligne.source" [courte]="true" /></td>
-                        </tr>
-                      }
-                    </tbody>
-                  </table>
-                }
-              }
-              @case ('chiffre') {
-                @if (blocs.chiffre; as chiffre) {
-                  <p class="recit__chiffre">{{ chiffre.valeur }}</p>
-                  <p>{{ chiffre.texte }}</p>
-                  <app-provenance [source]="chiffre.source" [courte]="true" />
-                }
-              }
-              @case ('citation') {
-                @if (blocs.citation; as citation) {
-                  <blockquote class="recit__citation">
-                    <p>
-                      <em>{{ guillemets[0] }}{{ citation.texte }}{{ guillemets[1] }}</em>
-                      @if (citation.traduite_de) {
-                        <span class="recit__traduction" i18n="@@recitTraduitDe"
-                          >Traduit de {{ citation.traduite_de }}</span
-                        >
-                      }
-                    </p>
-                    <footer>— {{ citation.auteur }}</footer>
-                  </blockquote>
-                  @if (citation.contexte) {
-                    <p>{{ citation.contexte }}</p>
-                  }
-                  <app-provenance [source]="citation.source" [courte]="true" />
-                }
-              }
-              @case ('a_part_ca') {
-                @if (blocs.a_part_ca; as aPartCa) {
-                  <ul class="recit__breves">
-                    @for (breve of aPartCa.breves; track breve.source.url) {
-                      <li>
-                        {{ breve.texte }}&ngsp;
-                        <app-provenance [source]="breve.source" [courte]="true" />
-                      </li>
-                    }
-                  </ul>
-                }
-              }
+      <div class="edition__corps wrap">
+        <nav
+          class="sommaire"
+          [class.sommaire--ouvert]="sommaireOuvert()"
+          aria-labelledby="sommaire-titre"
+        >
+          <p id="sommaire-titre" class="sommaire__titre" i18n="@@articleDetailSommaire">Sommaire</p>
+          <button
+            type="button"
+            class="sommaire__bascule"
+            aria-controls="sommaire-liste"
+            [attr.aria-expanded]="sommaireOuvert()"
+            (click)="sommaireOuvert.set(!sommaireOuvert())"
+          >
+            <span
+              ><ng-container i18n="@@articleDetailSommaire">Sommaire</ng-container> ·
+              {{ resumeDuSommaire() }}</span
+            >
+            <span class="sommaire__chevron" aria-hidden="true">▾</span>
+          </button>
+          <ol id="sommaire-liste">
+            @for (partie of parties; track partie.ancre) {
+              <li>
+                <a [routerLink]="[]" [fragment]="partie.ancre" (click)="allerA(partie.ancre)">{{
+                  partie.titre
+                }}</a>
+              </li>
             }
+          </ol>
+        </nav>
+
+        <article class="edition__texte recit">
+          @if (blocs.edito; as edito) {
+            <section class="recit__edito">
+              <p class="recit__bonjour" i18n="@@recitBonjour">Bonjour.</p>
+              <p>{{ edito.texte }}</p>
+              <p class="recit__signature">{{ edito.signature }}</p>
+            </section>
+          }
+
+          @for (partie of parties; track partie.ancre) {
+            <section class="recit__partie" [id]="partie.ancre">
+              <h2 class="partie__kicker">{{ partie.titre }}</h2>
+              @switch (partie.kind) {
+                @case ('sujet') {
+                  @if (blocs.sujet; as sujet) {
+                    <h3 class="recit__titre">{{ sujet.titre }}</h3>
+                    <p class="recit__accroche">{{ sujet.accroche }}</p>
+                    @if (sujet.feuilleton; as feuilleton) {
+                      <ng-container
+                        *ngTemplateOutlet="rappel; context: { $implicit: feuilleton }"
+                      />
+                    }
+                    @if (sujet.image; as image) {
+                      <app-image-creditee class="recit__image" [image]="image" />
+                    }
+                    <h4 class="recit__intertitre" i18n="@@recitPourquoi">
+                      Pourquoi on en parle&nbsp;?
+                    </h4>
+                    <p>{{ sujet.pourquoi }}</p>
+                    @if (sujet.contexte) {
+                      <h4 class="recit__intertitre" i18n="@@recitContexte">Contexte&nbsp;:</h4>
+                      <p>{{ sujet.contexte }}</p>
+                    }
+                    <h4 class="recit__intertitre" i18n="@@recitFaits">Dans les faits&nbsp;:</h4>
+                    <p>{{ sujet.faits }}</p>
+                    @if (sujet.graphique; as graphique) {
+                      <figure class="graphique">
+                        <figcaption class="graphique__titre">{{ graphique.titre }}</figcaption>
+                        <ul>
+                          @for (barre of graphique.barres; track barre.libelle) {
+                            <li class="graphique__barre">
+                              <span class="graphique__libelle">{{ barre.libelle }}</span>
+                              <span class="graphique__piste" aria-hidden="true"
+                                ><span
+                                  class="graphique__remplissage"
+                                  [style.width.%]="barre.largeur"
+                                ></span
+                              ></span>
+                              <span class="graphique__valeur">{{ barre.affichage }}</span>
+                            </li>
+                          }
+                        </ul>
+                      </figure>
+                    }
+                    @if (sujet.et_maintenant) {
+                      <h4 class="recit__intertitre" i18n="@@recitEtMaintenant">
+                        Et maintenant&nbsp;?
+                      </h4>
+                      <p>{{ sujet.et_maintenant }}</p>
+                    }
+                    <p class="recit__bref">
+                      <strong i18n="@@recitEnBref">En bref&nbsp;:</strong> {{ sujet.bref }}
+                    </p>
+                    <app-provenance [source]="sujet.source" />
+                  }
+                }
+                @case ('shot') {
+                  @if (blocs.shot; as shot) {
+                    <ol class="recit__histoires">
+                      @for (histoire of shot.histoires; track histoire.source.url) {
+                        <li class="recit__histoire">
+                          @if (histoire.rubrique; as rubrique) {
+                            <app-picto-de-rubrique class="recit__picto" [id]="rubrique" />
+                          }
+                          <p>
+                            @if (histoire.accroche) {
+                              <strong>{{ histoire.accroche }}</strong
+                              >&ngsp;
+                            }
+                            {{ histoire.texte }}
+                          </p>
+                          @if (histoire.feuilleton; as feuilleton) {
+                            <ng-container
+                              *ngTemplateOutlet="rappel; context: { $implicit: feuilleton }"
+                            />
+                          }
+                          @if (histoire.image; as image) {
+                            <app-image-creditee class="recit__image" [image]="image" />
+                          }
+                          <app-provenance [source]="histoire.source" [courte]="true" />
+                        </li>
+                      }
+                    </ol>
+                  }
+                }
+                @case ('decodeur') {
+                  @if (blocs.decodeur; as decodeur) {
+                    <p>
+                      <strong>{{ decodeur.terme }}</strong> — {{ decodeur.explication }}
+                    </p>
+                  }
+                }
+                @case ('a_tester') {
+                  @if (blocs.a_tester; as outil) {
+                    <p>
+                      <strong>{{ outil.nom }}</strong> — {{ outil.texte }}
+                    </p>
+                    <app-provenance
+                      [source]="outil.source"
+                      [courte]="true"
+                      libelle="Essayer"
+                      i18n-libelle="@@recitEssayer"
+                    />
+                  }
+                }
+                @case ('sorties') {
+                  @if (blocs.sorties; as sorties) {
+                    <table class="recit__sorties">
+                      <tbody>
+                        @for (ligne of sorties.lignes; track ligne.produit + ligne.version) {
+                          <tr>
+                            <th scope="row">{{ ligne.produit }} {{ ligne.version }}</th>
+                            <td>{{ ligne.changement }}</td>
+                            <td><app-provenance [source]="ligne.source" [courte]="true" /></td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  }
+                }
+                @case ('chiffre') {
+                  @if (blocs.chiffre; as chiffre) {
+                    <p class="recit__chiffre">{{ chiffre.valeur }}</p>
+                    <p>{{ chiffre.texte }}</p>
+                    <app-provenance [source]="chiffre.source" [courte]="true" />
+                  }
+                }
+                @case ('citation') {
+                  @if (blocs.citation; as citation) {
+                    <blockquote class="recit__citation">
+                      <p>
+                        <em>{{ guillemets[0] }}{{ citation.texte }}{{ guillemets[1] }}</em>
+                        @if (citation.traduite_de) {
+                          <span class="recit__traduction" i18n="@@recitTraduitDe"
+                            >Traduit de {{ citation.traduite_de }}</span
+                          >
+                        }
+                      </p>
+                      <footer>— {{ citation.auteur }}</footer>
+                    </blockquote>
+                    @if (citation.contexte) {
+                      <p>{{ citation.contexte }}</p>
+                    }
+                    <app-provenance [source]="citation.source" [courte]="true" />
+                  }
+                }
+                @case ('a_part_ca') {
+                  @if (blocs.a_part_ca; as aPartCa) {
+                    <ul class="recit__breves">
+                      @for (breve of aPartCa.breves; track breve.source.url) {
+                        <li>
+                          {{ breve.texte }}&ngsp;
+                          <app-provenance [source]="breve.source" [courte]="true" />
+                        </li>
+                      }
+                    </ul>
+                  }
+                }
+              }
+            </section>
+          }
+        </article>
+      </div>
+    </div>
+
+    <ng-template #rappel let-feuilleton>
+      <p class="recit__feuilleton">
+        <ng-container i18n="@@recitOnVousEnParlait"
+          >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }}&nbsp;:</ng-container
+        >
+        {{ feuilleton.rappel }}
+      </p>
+    </ng-template>
+  } @else {
+    <div class="article-detail">
+      <header class="article-detail__header wrap">
+        <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
+          >← Tous les articles</a
+        >
+        <div class="article-detail__meta">
+          <time [attr.datetime]="article.published_at">{{
+            article.published_at | jourDuSite
+          }}</time>
+          @if (article.reading_time_minutes) {
+            <span i18n="@@articleDetailReadingTime">{{ article.reading_time_minutes }} min</span>
+          }
+        </div>
+        <h1 id="article-title">{{ article.title }}</h1>
+        <p class="article-detail__excerpt">{{ article.excerpt }}</p>
+      </header>
+
+      <article class="article-detail__content wrap">
+        <div class="article-markdown" [innerHTML]="renderedContent"></div>
+
+        @if (article.sources.length) {
+          <section class="article-sources" aria-labelledby="article-sources-title">
+            <h2 id="article-sources-title" i18n="@@articleDetailSources">Sources</h2>
+            <ul>
+              @for (source of article.sources; track source.url) {
+                <li>
+                  <a [href]="source.url" rel="noopener noreferrer">{{ source.nom }}</a>
+                </li>
+              }
+            </ul>
           </section>
         }
       </article>
     </div>
+  }
+
+  <div class="wrap">
+    <app-newsletter-form />
   </div>
+</div>
 
-  <ng-template #illustration let-image>
-    <figure class="recit__image">
-      <img [src]="image.url" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-      <figcaption>© {{ image.credit }}</figcaption>
-    </figure>
-  </ng-template>
-
-  <ng-template #rappel let-feuilleton>
-    <p class="recit__feuilleton">
-      <ng-container i18n="@@recitOnVousEnParlait"
-        >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }}&nbsp;:</ng-container
-      >
-      {{ feuilleton.rappel }}
-    </p>
-  </ng-template>
-
-  <app-articles-cta [kicker]="ctaKicker" [title]="ctaTitle" [lead]="ctaLead" />
-} @else {
-  <div class="article-detail">
-    <header class="article-detail__header wrap">
-      <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
-        >← Tous les articles</a
-      >
-      <div class="article-detail__meta">
-        <time [attr.datetime]="article.published_at">{{ article.published_at | jourDuSite }}</time>
-        @if (article.reading_time_minutes) {
-          <span i18n="@@articleDetailReadingTime">{{ article.reading_time_minutes }} min</span>
-        }
-      </div>
-      <h1 id="article-title">{{ article.title }}</h1>
-      <p class="article-detail__excerpt">{{ article.excerpt }}</p>
-    </header>
-
-    <article class="article-detail__content wrap">
-      <div class="article-markdown" [innerHTML]="renderedContent"></div>
-
-      @if (article.sources.length) {
-        <section class="article-sources" aria-labelledby="article-sources-title">
-          <h2 id="article-sources-title" i18n="@@articleDetailSources">Sources</h2>
-          <ul>
-            @for (source of article.sources; track source.url) {
-              <li>
-                <a [href]="source.url" rel="noopener noreferrer">{{ source.nom }}</a>
-              </li>
-            }
-          </ul>
-        </section>
-      }
-    </article>
-  </div>
-
+@if (article && !isLoading && !hasError) {
   <app-articles-cta [kicker]="ctaKicker" [title]="ctaTitle" [lead]="ctaLead" />
 }
-
-<div class="wrap">
-  <app-newsletter-form />
-</div>

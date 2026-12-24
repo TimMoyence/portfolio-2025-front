@@ -25,7 +25,7 @@ const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CO
   template: `<img
     [src]="source"
     [attr.srcset]="variantes"
-    [attr.sizes]="largeurAffichee"
+    [attr.sizes]="largeurAffichee()"
     [alt]="description"
     width="1000"
     height="1145"
@@ -54,6 +54,8 @@ const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CO
 export class PortraitComponent implements OnInit {
   readonly priorite = input(false);
 
+  readonly largeurAffichee = input(LARGEUR_DU_VISUEL);
+
   private readonly document = inject(DOCUMENT);
 
   private readonly servi = isPlatformServer(inject(PLATFORM_ID));
@@ -61,8 +63,6 @@ export class PortraitComponent implements OnInit {
   protected readonly source = `${DOSSIER}/${LARGEUR_NATURELLE}.webp`;
 
   protected readonly variantes = variantesDeLargeur(DOSSIER, LARGEUR_NATURELLE);
-
-  protected readonly largeurAffichee = LARGEUR_DU_VISUEL;
 
   protected readonly description = $localize`:@@presentationPortraitAlt:Tim Moyence, fondateur d'Asili Design`;
 
@@ -73,7 +73,7 @@ export class PortraitComponent implements OnInit {
     prechargement.setAttribute('as', 'image');
     prechargement.setAttribute('href', this.source);
     prechargement.setAttribute('imagesrcset', this.variantes);
-    prechargement.setAttribute('imagesizes', this.largeurAffichee);
+    prechargement.setAttribute('imagesizes', this.largeurAffichee());
     prechargement.setAttribute('fetchpriority', 'high');
     this.document.head.appendChild(prechargement);
   }

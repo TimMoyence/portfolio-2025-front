@@ -12,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ToitsDeBordeauxComponent } from '../cadre/toits-de-bordeaux/toits-de-bordeaux.component';
 import { constellationDe, dessinDe, type NomDeConstellation } from './constellations';
 import {
   type PlaceDansLeCiel,
@@ -67,7 +68,7 @@ const phraseDe = (etoile: string, levee: boolean): string =>
 @Component({
   selector: 'app-atlas',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ToitsDeBordeauxComponent],
   templateUrl: './atlas.component.html',
   styleUrl: './atlas.component.scss',
   host: { '[class.en-attente]': 'vue() === undefined' },
@@ -166,6 +167,12 @@ export class AtlasComponent {
 
   constructor() {
     afterNextRender(() => this.instant.set(new Date()));
+    effect((nettoyer) => {
+      if (!this.vise()) return;
+      const suivre = (): void => this.orienterLApercu();
+      addEventListener('scroll', suivre, { passive: true });
+      nettoyer(() => removeEventListener('scroll', suivre));
+    });
     effect(() => {
       const constellation = this.vols.aReprendre();
       if (constellation && this.vue())

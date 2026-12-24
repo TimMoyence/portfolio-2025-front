@@ -28,7 +28,7 @@ const forme = (litres: number, dessous = 0): string => {
     }
 
     .prise {
-      opacity: 0.28;
+      fill: var(--glass-line);
     }
 
     text {

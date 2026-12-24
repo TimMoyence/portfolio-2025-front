@@ -104,12 +104,7 @@
 }
 
 .une__image {
-  @include edition.image-creditee;
-  margin: 0;
-
-  img {
-    aspect-ratio: 16 / 10;
-  }
+  --format: 16 / 10;
 }
 
 .une__lire {
