@@ -45,6 +45,16 @@ export const cadresDe = (cibles: Locator): Promise<readonly Cadre[]> =>
     }),
   );
 
+export async function textesDuCiel(
+  page: Page,
+  { width, instant }: { width: number; instant: string },
+  selecteur: string,
+): Promise<readonly Cadre[]> {
+  await page.setViewportSize({ width, height: 813 });
+  await ouvrirLeCiel(page, { instant });
+  return cadresDe(atlas(page).locator(selecteur));
+}
+
 export const superpositions = (cadres: readonly Cadre[]): readonly string[] =>
   cadres.flatMap((un, rang) =>
     cadres

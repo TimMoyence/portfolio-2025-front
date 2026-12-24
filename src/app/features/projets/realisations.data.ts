@@ -1,4 +1,5 @@
 import { descriptionServie, nomCourtServi } from '../../core/seo/site-servi';
+import type { ProjetDuCiel } from '../../shared/components/atlas/atlas.component';
 import type { NomDeConstellation } from '../../shared/components/atlas/constellations';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import type { BesoinDeContact } from '../../shared/offre/besoins';
@@ -354,6 +355,21 @@ const VITRINE_DE_L_ACCUEIL = [
 export function vitrineDeLAccueil(): readonly Realisation[] {
   return VITRINE_DE_L_ACCUEIL.flatMap((slug) => realisationDuSlug(slug) ?? []);
 }
+
+const tailleDansLeCiel = ({ slug, famille }: Realisation): ProjetDuCiel['taille'] => {
+  if (VITRINE_DE_L_ACCUEIL.includes(slug)) return 'grande';
+  return famille === 'outils' ? 'petite' : 'moyenne';
+};
+
+export const projetDuCiel = (realisation: Realisation): ProjetDuCiel => ({
+  slug: realisation.slug,
+  titre: realisation.titre,
+  lien: `/${cheminDeLaFiche(realisation.slug)}`,
+  constellation: realisation.constellation,
+  taille: tailleDansLeCiel(realisation),
+  metier: realisation.etiquettes.find(({ genre }) => genre === 'secteur')?.libelle ?? '',
+  vignette: `${adresseDeLaCapture(realisation)}/360.webp`,
+});
 
 export const variantesDeLaCapture = (capture: CaptureDeRealisation): string =>
   variantesDeLargeur(adresseDeLaCapture(capture), capture.largeurDeLaCapture);

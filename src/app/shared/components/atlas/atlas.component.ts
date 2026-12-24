@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   Injector,
+  LOCALE_ID,
   afterNextRender,
   computed,
   effect,
@@ -18,14 +19,24 @@ import { estLevee, etoilePrincipale, hauteurSurBordeaux } from './horizon';
 import { VolDuCiel } from './vol';
 import { VueDesRealisations } from './vue-des-realisations';
 
+export interface ProjetDuCiel {
+  readonly slug: string;
+  readonly titre: string;
+  readonly lien: string;
+  readonly constellation: NomDeConstellation;
+  readonly taille: 'grande' | 'moyenne' | 'petite';
+  readonly metier: string;
+  readonly vignette: string;
+}
+
 export interface FamilleDuCiel {
   readonly titre: string;
-  readonly projets: readonly {
-    readonly slug: string;
-    readonly titre: string;
-    readonly lien: string;
-    readonly constellation: NomDeConstellation;
-  }[];
+  readonly projets: readonly ProjetDuCiel[];
+}
+
+interface Visee {
+  readonly geste: 'souris' | 'clavier';
+  readonly projet: ProjetDuCiel;
 }
 
 const CADRE = { left: 0, top: 0, width: 132, height: 84 };
@@ -42,6 +53,17 @@ const dessinDe = (figure: Figure) => {
     etoiles: sommets.map((sommet) => `M${point(sommet)}h0`).join(''),
     principale: `M${point(sommets[figure.etoiles.indexOf(etoilePrincipale(figure))])}h0`,
   };
+};
+
+const heureDeBordeaux = (instant: Date, langue: string) => {
+  const morceaux = new Intl.DateTimeFormat(langue, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Europe/Paris',
+  }).formatToParts(instant);
+  const de = (type: 'hour' | 'minute') => morceaux.find((morceau) => morceau.type === type)?.value;
+  return { heures: Number(de('hour')), minutes: de('minute') };
 };
 
 const phraseDe = (etoile: string, levee: boolean): string =>
@@ -62,6 +84,9 @@ export class AtlasComponent {
   readonly familles = input.required<readonly FamilleDuCiel[]>();
 
   private readonly instant = signal<Date | undefined>(undefined);
+  private readonly langue = inject(LOCALE_ID);
+  private readonly visees = signal<readonly Visee[]>([]);
+  protected readonly vise = computed(() => this.visees().at(-1)?.projet);
   private readonly vues = inject(VueDesRealisations);
   private readonly vols = inject(VolDuCiel);
   private readonly injector = inject(Injector);
@@ -104,6 +129,18 @@ export class AtlasComponent {
     }));
   });
 
+  protected readonly releve = computed(() => {
+    const instant = this.instant();
+    if (!instant) return undefined;
+    const projets = this.ciel().flatMap((famille) => famille.projets);
+    const couchees = projets.filter(({ couchee }) => couchee).length;
+    return {
+      ...heureDeBordeaux(instant, this.langue),
+      levees: projets.length - couchees,
+      couchees,
+    };
+  });
+
   constructor() {
     afterNextRender(() => this.instant.set(new Date()));
     effect(() => {
@@ -111,6 +148,18 @@ export class AtlasComponent {
       if (constellation && this.vue())
         afterNextRender(() => this.reprendre(constellation), { injector: this.injector });
     });
+  }
+
+  protected viser(geste: Visee['geste'], projet?: ProjetDuCiel): void {
+    this.visees.update((visees) => [
+      ...visees.filter((visee) => visee.geste !== geste),
+      ...(projet ? [{ geste, projet }] : []),
+    ]);
+  }
+
+  protected viserAuClavier({ target }: FocusEvent, projet: ProjetDuCiel): void {
+    if (target instanceof Element && target.matches(':focus-visible'))
+      this.viser('clavier', projet);
   }
 
   private reprendre(constellation: NomDeConstellation): void {

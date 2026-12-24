@@ -4,6 +4,31 @@
   i18n-aria-label="@@atlasNom"
   [attr.data-vue]="vue() ?? 'attente'"
 >
+  <div class="atlas__lunette">
+    <p class="atlas__legende" [class.atlas__legende--cedee]="vise()">
+      @if (releve(); as releve) {
+        <span class="atlas__releve" i18n="@@atlasLegendeReleve"
+          >Ciel de Bordeaux à {{ releve.heures }} h {{ releve.minutes }}&nbsp;:
+          {{ releve.levees }}
+          {releve.levees, plural, one {constellation levée} other {constellations levées}},
+          {{ releve.couchees }} sous l’horizon.</span
+        >&ngsp;
+      }
+      <span i18n="@@atlasLegendeConsigne"
+        >Chaque constellation est un projet&nbsp;: choisissez-en une.</span
+      >
+    </p>
+    @if (vise(); as projet) {
+      <p class="atlas__apercu" aria-hidden="true">
+        <img [src]="projet.vignette" alt="" width="360" height="225" />
+        <span class="atlas__apercu-titre">{{ projet.titre }}</span>
+        <span>{{ projet.metier }}</span>
+        <span class="atlas__apercu-lien"
+          ><ng-container i18n="@@atlasVoirLeProjet">Voir le projet</ng-container> →</span
+        >
+      </p>
+    }
+  </div>
   @for (famille of ciel(); track famille.titre) {
     <div class="atlas__famille">
       <p class="atlas__titre">{{ famille.titre }}</p>
@@ -12,6 +37,11 @@
           <li
             class="atlas__projet"
             [class.atlas__projet--couche]="projet.couchee"
+            [attr.data-taille]="projet.taille"
+            (mouseenter)="viser('souris', projet)"
+            (mouseleave)="viser('souris')"
+            (focusin)="viserAuClavier($event, projet)"
+            (focusout)="viser('clavier')"
             [style.--altitude]="projet.altitude"
           >
             <a

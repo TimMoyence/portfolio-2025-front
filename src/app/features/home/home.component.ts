@@ -22,7 +22,7 @@ import {
   FAMILLES_DE_REALISATIONS,
   REALISATIONS,
   carteDeRealisation,
-  cheminDeLaFiche,
+  projetDuCiel,
   vitrineDeLAccueil,
 } from '../projets/realisations.data';
 
@@ -66,12 +66,7 @@ export class HomeComponent {
   protected readonly ciel: readonly FamilleDuCiel[] = FAMILLES_DE_REALISATIONS.map(
     ({ id, titre }) => ({
       titre,
-      projets: REALISATIONS.filter(({ famille }) => famille === id).map((realisation) => ({
-        slug: realisation.slug,
-        titre: realisation.titre,
-        lien: `/${cheminDeLaFiche(realisation.slug)}`,
-        constellation: realisation.constellation,
-      })),
+      projets: REALISATIONS.filter(({ famille }) => famille === id).map(projetDuCiel),
     }),
   );
 

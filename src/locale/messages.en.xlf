@@ -15594,6 +15594,30 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>The projects, one constellation each</target>
       </segment>
     </unit>
+    <unit id="atlasLegendeReleve">
+      <segment>
+        <source>Ciel de Bordeaux à <ph id="0" equiv="INTERPOLATION" disp="{{ releve.heures }}"/> h <ph id="1" equiv="INTERPOLATION_1" disp="{{ releve.minutes }}"/> : <ph id="2" equiv="INTERPOLATION_2" disp="{{ releve.levees }}"/> <ph id="3" equiv="ICU" disp="{releve.levees, plural, one {constellation levée} other {constellations levées}}" subFlows="8943569241069145271"/>, <ph id="4" equiv="INTERPOLATION_3" disp="{{ releve.couchees }}"/> sous l’horizon.</source>
+        <target>Bordeaux sky at <ph id="0" equiv="INTERPOLATION" disp="{{ releve.heures }}"/>:<ph id="1" equiv="INTERPOLATION_1" disp="{{ releve.minutes }}"/>: <ph id="2" equiv="INTERPOLATION_2" disp="{{ releve.levees }}"/> <ph id="3" equiv="ICU" disp="{releve.levees, plural, one {constellation levée} other {constellations levées}}" subFlows="8943569241069145271"/>, <ph id="4" equiv="INTERPOLATION_3" disp="{{ releve.couchees }}"/> below the horizon.</target>
+      </segment>
+    </unit>
+    <unit id="8943569241069145271">
+      <segment>
+        <source>{VAR_PLURAL, plural, one {constellation levée} other {constellations levées}}</source>
+        <target>{VAR_PLURAL, plural, one {constellation up} other {constellations up}}</target>
+      </segment>
+    </unit>
+    <unit id="atlasLegendeConsigne">
+      <segment>
+        <source>Chaque constellation est un projet : choisissez-en une.</source>
+        <target>Every constellation is a project: pick one.</target>
+      </segment>
+    </unit>
+    <unit id="atlasVoirLeProjet">
+      <segment>
+        <source>Voir le projet</source>
+        <target>View project</target>
+      </segment>
+    </unit>
     <unit id="atlasHorizon">
       <segment>
         <source>Horizon de Bordeaux</source>

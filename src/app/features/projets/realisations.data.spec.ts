@@ -4,6 +4,8 @@ import {
   cheminDeLaFiche,
   cleSeoDeLaRealisation,
   familleDeLaRealisation,
+  projetDuCiel,
+  REALISATIONS,
   type Realisation,
   realisationDuSlug,
   tientEnGrand,
@@ -26,6 +28,29 @@ const realisation: Realisation = {
   largeurDeLaCapture: 627,
   imageAlt: 'Capture',
 };
+
+describe('projetDuCiel', () => {
+  it('CPA-3 · porte le lien, le métier et la vignette du projet', () => {
+    expect(projetDuCiel(realisation)).toEqual({
+      slug: 'atelier-test',
+      titre: 'Atelier test',
+      lien: '/projets/atelier-test',
+      constellation: 'Lyre',
+      taille: 'moyenne',
+      metier: 'Artisanat',
+      vignette: '/assets/images/projects/apps/atelier-test/360.webp',
+    });
+  });
+
+  it('CPA-2 · six projets en grand, trois entre les deux, les quatre outils en petit', () => {
+    const tailles = REALISATIONS.map((projet) => projetDuCiel(projet).taille);
+
+    expect(tailles.filter((taille) => taille === 'grande')).toHaveSize(6);
+    expect(tailles.filter((taille) => taille === 'moyenne')).toHaveSize(3);
+    expect(projetDuCiel({ ...realisation, famille: 'outils' }).taille).toBe('petite');
+    expect(tailles.filter((taille) => taille === 'petite')).toHaveSize(4);
+  });
+});
 
 describe('carteDeRealisation', () => {
   it('mène à sa fiche et nomme sa capture', () => {
