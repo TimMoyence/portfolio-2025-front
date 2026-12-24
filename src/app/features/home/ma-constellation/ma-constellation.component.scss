@@ -19,6 +19,50 @@
   color: var(--text);
 }
 
+figure {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  scroll-margin-block: calc(var(--bas-de-l-entete) + 12px) 9rem;
+
+  svg {
+    flex: none;
+    width: 7.5rem;
+    height: 5.5rem;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--menthe);
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  circle {
+    fill: var(--text-strong);
+  }
+
+  figcaption {
+    display: grid;
+    min-width: 0;
+    font-size: 0.9375rem;
+    color: var(--text-mute);
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+  }
+}
+
 dialog {
   width: min(1120px, 100vw - 16px);
   max-width: none;

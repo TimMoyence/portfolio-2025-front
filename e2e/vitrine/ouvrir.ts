@@ -66,3 +66,6 @@ export async function ouvrirALaTaille(
   await attendreAngular(page);
   await page.evaluate(() => document.fonts.ready);
 }
+
+export const debordement = (page: Page): Promise<number> =>
+  page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

@@ -4,6 +4,7 @@ import {
   Component,
   type ElementRef,
   Injector,
+  LOCALE_ID,
   afterNextRender,
   computed,
   effect,
@@ -14,9 +15,11 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { prefereMouvementReduit } from '../../../../cours/runtime/core/ecran/mouvement';
+import { dateDuSite } from '../../../shared/pipes/date-du-site.pipe';
 import { PressePapiersService } from '../../../shared/services/presse-papiers.service';
 import { telechargerFichier } from '../../../shared/utils/telechargement.utils';
-import { ETOILES, HAUTEUR_DU_CIEL, LARGEUR_DU_CIEL, traitsDe } from './etoiles';
+import { ETOILES, HAUTEUR_DU_CIEL, LARGEUR_DU_CIEL, cadreDe, traitsDe } from './etoiles';
 import { peindreLaConstellation } from './image-de-constellation';
 import {
   type ConstellationDuVisiteur,
@@ -27,6 +30,14 @@ import {
   lireLeLien,
   nomPropre,
 } from './lien-de-constellation';
+
+interface ConstellationPlacee {
+  readonly nom: string;
+  readonly mention: string;
+  readonly cadre: string;
+  readonly traits: string;
+  readonly etoiles: readonly (typeof ETOILES)[number][];
+}
 
 type Etape = 'dessiner' | 'mienne' | 'partagee' | 'illisible';
 
@@ -52,12 +63,17 @@ export class MaConstellationComponent {
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   private readonly fenetre = viewChild.required<ElementRef<HTMLDialogElement>>('fenetre');
   private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
+  private readonly place = viewChild<ElementRef<HTMLElement>>('place');
+  private readonly lanceur = viewChild.required<ElementRef<HTMLElement>>('lanceur');
+  private readonly langue = inject(LOCALE_ID);
 
   protected readonly cadre = `0 0 ${LARGEUR_DU_CIEL} ${HAUTEUR_DU_CIEL}`;
   protected readonly etape = signal<Etape | undefined>(undefined);
   protected readonly message = signal('');
   protected readonly nom = signal('');
   protected readonly trace = signal<readonly number[]>([]);
+  protected readonly mention = signal('');
+  protected readonly placee = signal<ConstellationPlacee | undefined>(undefined);
 
   protected readonly finie = computed(
     () => this.etape() === 'mienne' || this.etape() === 'partagee',
@@ -142,8 +158,11 @@ export class MaConstellationComponent {
     const manquantes = etoilesManquantes(this.trace());
     const nom = nomPropre(this.nom());
     if (manquantes > 0) this.message.set(ETOILES_A_RELIER[manquantes]);
-    else if (nom) this.montrer('mienne', { nom, trace: this.trace() });
-    else {
+    else if (nom) {
+      const jour = dateDuSite(new Date().toISOString(), this.langue);
+      this.mention.set($localize`:@@maConstellationTraceeLe:Tracée le ${jour}:jour:`);
+      this.montrer('mienne', { nom, trace: this.trace() });
+    } else {
       this.message.set($localize`:@@maConstellationSansNom:Donnez un nom à votre constellation.`);
       champ.focus();
     }
@@ -154,12 +173,47 @@ export class MaConstellationComponent {
   }
 
   protected async telecharger(): Promise<void> {
-    const image = await peindreLaConstellation(this.fenetre().nativeElement, this.constellation());
+    const image = await peindreLaConstellation(
+      this.fenetre().nativeElement,
+      this.constellation(),
+      this.etape() === 'mienne' ? this.mention() : '',
+    );
     if (image) telechargerFichier(this.document, image, 'constellation.png', image.type);
   }
 
   protected oublier(): void {
+    if (this.etape() === 'mienne') this.placer(this.constellation());
     this.etape.set(undefined);
+  }
+
+  private placer({ nom, trace }: ConstellationDuVisiteur): void {
+    this.placee.set({
+      nom,
+      mention: this.mention(),
+      cadre: cadreDe(trace),
+      traits: traitsDe(trace),
+      etoiles: [...new Set(trace)].map((numero) => ETOILES[numero]),
+    });
+    afterNextRender(() => this.rejoindreSaPlace(), { injector: this.injector });
+  }
+
+  private rejoindreSaPlace(): void {
+    const place = this.place()?.nativeElement;
+    if (!place) return;
+    place.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    this.lanceur().nativeElement.focus({ preventScroll: true });
+    if (prefereMouvementReduit()) return;
+    const { left, top, width, height } = place.getBoundingClientRect();
+    const dx = innerWidth / 2 - left - width / 2;
+    const dy = innerHeight / 2 - top - height / 2;
+    const echelle = Math.min(3, (0.9 * innerWidth) / width);
+    place.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(${echelle})`, opacity: 0.4 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 1600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
   }
 
   private quitterLeLien(): void {

@@ -5,11 +5,13 @@ const ECHELLE = 4;
 const LARGEUR = LARGEUR_DU_CIEL * ECHELLE;
 const HAUTEUR = HAUTEUR_DU_CIEL * ECHELLE + 200;
 const TAILLE_DU_NOM = 112;
+const TAILLE_DE_LA_MENTION = 40;
 const LARGEUR_DU_NOM = LARGEUR - 160;
 
 export function peindreLaConstellation(
   hote: HTMLElement,
   { nom, trace }: ConstellationDuVisiteur,
+  mention = '',
 ): Promise<Blob | null> {
   const toile = hote.ownerDocument.createElement('canvas');
   Object.assign(toile, { width: LARGEUR, height: HAUTEUR });
@@ -43,6 +45,8 @@ export function peindreLaConstellation(
   const etendue = pinceau.measureText(nom).width;
   pinceau.font = police(TAILLE_DU_NOM * Math.min(1, LARGEUR_DU_NOM / etendue));
   pinceau.fillText(nom, LARGEUR / 2, HAUTEUR - 110);
+  pinceau.font = police(TAILLE_DE_LA_MENTION);
+  pinceau.fillText(mention, LARGEUR / 2, HAUTEUR - 40);
 
   return new Promise((rendre) => toile.toBlob(rendre, 'image/png'));
 }

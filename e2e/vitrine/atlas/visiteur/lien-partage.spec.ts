@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { attendreAngular } from '../../ouvrir';
 import {
+  recevoirLeVoilier,
   LE_VOILIER,
   arriver,
   creer,
@@ -100,9 +101,7 @@ test.describe('MIE-2 · le lien rouvre la même constellation', () => {
     await expect(titreDuDessin(page, 'Le Voilier')).toBeVisible();
     expect(await gardeSurLePoste(page)).not.toMatch(TRACES_DU_DESSIN);
 
-    await page.goto('about:blank');
-    await arriver(page, LE_VOILIER);
-    await expect(titreDuDessin(page, 'Le Voilier')).toBeVisible();
+    await recevoirLeVoilier(page);
     await page.keyboard.press('Escape');
     await page.locator('main a[href$="/presentation"]').first().click();
     await page.waitForURL(/\/presentation$/);

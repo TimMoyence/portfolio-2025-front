@@ -16,9 +16,9 @@ describe('MIE-1 · l image porte le dessin et le nom', () => {
 
   afterEach(() => hote.remove());
 
-  async function peinte(nom: string): Promise<CanvasRenderingContext2D> {
+  async function peinte(nom: string, mention?: string): Promise<CanvasRenderingContext2D> {
     const image = await createImageBitmap(
-      (await peindreLaConstellation(hote, { nom, trace: [0, 1, 2] }))!,
+      (await peindreLaConstellation(hote, { nom, trace: [0, 1, 2] }, mention))!,
     );
     const toile = document.createElement('canvas');
     Object.assign(toile, { width: image.width, height: image.height });
@@ -53,6 +53,19 @@ describe('MIE-1 · l image porte le dessin et le nom', () => {
       expect(colonnes.length).toBeGreaterThan(0);
       expect(colonnes[0]).toBeGreaterThanOrEqual(70);
       expect(colonnes.at(-1)).toBeLessThanOrEqual(1530);
+    });
+  }
+
+  for (const [cas, mention, ecrite] of [
+    ['sans date', undefined, false],
+    ['datée', 'Tracée le 24 décembre 2026', true],
+  ] as const) {
+    it(`MIE-4 · l image ${cas} : la ligne du bas ${ecrite ? 'la porte' : 'est vide'}`, async () => {
+      const pinceau = await peinte('Nom', mention);
+      const { width, height } = pinceau.canvas;
+      const { data } = pinceau.getImageData(0, height - 72, width, 40);
+
+      expect(data.some((valeur, rang) => rang % 4 === 0 && valeur > 200)).toBe(ecrite);
     });
   }
 });

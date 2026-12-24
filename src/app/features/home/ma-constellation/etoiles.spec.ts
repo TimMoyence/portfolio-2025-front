@@ -1,4 +1,4 @@
-import { traitsDe } from './etoiles';
+import { cadreDe, traitsDe } from './etoiles';
 
 describe('MIE-1 · le tracé relie les étoiles dans l ordre', () => {
   for (const [trace, traits] of [
@@ -8,6 +8,18 @@ describe('MIE-1 · le tracé relie les étoiles dans l ordre', () => {
   ] as const) {
     it(`${trace.length} point(s) → « ${traits} »`, () => {
       expect(traitsDe(trace)).toBe(traits);
+    });
+  }
+});
+
+describe('MIE-4 · le cadre entoure les étoiles reliées, quel que soit leur ordre', () => {
+  for (const [trace, cadre] of [
+    [[0, 1, 2], '13 6 117 53'],
+    [[2, 0, 1], '13 6 117 53'],
+    [[0, 39, 7], '13 19 359 265'],
+  ] as const) {
+    it(`${trace.join(', ')} → « ${cadre} »`, () => {
+      expect(cadreDe(trace)).toBe(cadre);
     });
   }
 });

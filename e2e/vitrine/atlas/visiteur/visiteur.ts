@@ -56,3 +56,9 @@ export const lienAffiche = (page: Page): Locator =>
 
 export const titreDuDessin = (page: Page, nom: string): Locator =>
   fenetre(page).getByRole('heading', { name: nom, exact: true });
+
+export async function recevoirLeVoilier(page: Page): Promise<void> {
+  await page.goto('about:blank');
+  await arriver(page, LE_VOILIER);
+  await expect(titreDuDessin(page, 'Le Voilier')).toBeVisible();
+}

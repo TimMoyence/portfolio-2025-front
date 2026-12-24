@@ -4,6 +4,7 @@ import {
   ORDINATEUR,
   TELEPHONE,
   attendreAngular,
+  debordement,
   ouvrirALaTaille,
   sansAnimationNiContenu,
 } from '../../ouvrir';
@@ -66,9 +67,7 @@ for (const chemin of PAGES_DE_VENTE) {
     expect(await plusGrandIntertitre(page)).toBeGreaterThanOrEqual(104);
 
     await ouvrirALaTaille(page, chemin, { width: 320, height: 640 });
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-    ).toBeLessThanOrEqual(0);
+    expect(await debordement(page)).toBeLessThanOrEqual(0);
   });
 }
 

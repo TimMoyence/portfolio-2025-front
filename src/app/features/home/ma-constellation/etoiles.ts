@@ -44,6 +44,18 @@ export const ETOILES: readonly (readonly [x: number, y: number, rayon: number])[
   [358, 270, 3.2],
 ];
 
+const MARGE_DU_CADRE = 14;
+
+export const cadreDe = (trace: readonly number[]): string => {
+  const xs = trace.map((numero) => ETOILES[numero][0]);
+  const ys = trace.map((numero) => ETOILES[numero][1]);
+  const gauche = Math.min(...xs) - MARGE_DU_CADRE;
+  const haut = Math.min(...ys) - MARGE_DU_CADRE;
+  const largeur = Math.max(...xs) + MARGE_DU_CADRE - gauche;
+  const hauteur = Math.max(...ys) + MARGE_DU_CADRE - haut;
+  return `${gauche} ${haut} ${largeur} ${hauteur}`;
+};
+
 export const traitsDe = (trace: readonly number[]): string =>
   trace
     .map((numero, rang) => `${rang === 0 ? 'M' : 'L'}${ETOILES[numero][0]} ${ETOILES[numero][1]}`)

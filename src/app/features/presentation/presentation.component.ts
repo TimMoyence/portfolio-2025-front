@@ -85,7 +85,7 @@ export class PresentationComponent {
     },
   ];
 
-  protected readonly heroLead = $localize`:@@presentationHeroLead:Je m'appelle Tim Moyence — développeur full-stack & IA, freelance à Bordeaux (remote). Six ans manager chez Decathlon avant de me reconvertir au code. J'aide TPE, PME et solopreneurs à transformer un besoin flou en outils nets, robustes et durables — avec une exigence d'ingénierie forte.`;
+  protected readonly heroLead = $localize`:@@presentationHeroLead:Je m’appelle Tim Moyence. Je crée des sites, des applications et des outils à Bordeaux, après six ans comme manager chez Decathlon. Artisans, commerces, petites entreprises\u00a0: vous m’expliquez votre métier, je le traduis en un outil simple, solide et fait pour durer.`;
 
   protected readonly heroMeta: readonly AsiliHeroMetaRow[] = [
     {
@@ -136,7 +136,7 @@ export class PresentationComponent {
       desc: $localize`:@@presentationSkill2Desc:L'IA comme levier, pas comme gadget. J'intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
       stack: [
         $localize`:@@presentationSkill2Stack1:Automatisations`,
-        $localize`:@@presentationSkill2Stack2:Agents autonomes`,
+        $localize`:@@presentationSkill2Stack2:Contrôle humain`,
         $localize`:@@presentationSkill2Stack3:Assistants`,
       ],
     },
@@ -154,28 +154,28 @@ export class PresentationComponent {
 
   protected readonly aiMethodKicker = $localize`:@@presentationAiMethodKicker:Ma manière de travailler avec l'IA`;
 
-  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:Je travaille avec plusieurs agents IA\u00a0: un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.`;
+  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:J’utilise l’IA comme une petite équipe d’assistants\u00a0: l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.`;
 
   protected readonly aiMethodSteps: readonly AsiliAiMethodStep[] = [
     {
       num: '01',
-      title: $localize`:@@presentationAiMethodStep1Title:Un agent par tâche`,
-      desc: $localize`:@@presentationAiMethodStep1Desc:Découpage clair, chaque agent a un rôle précis.`,
+      title: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
+      desc: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
     },
     {
       num: '02',
-      title: $localize`:@@presentationAiMethodStep2Title:Revue croisée`,
-      desc: $localize`:@@presentationAiMethodStep2Desc:Les agents se relisent\u00a0; rien ne passe sans contrôle.`,
+      title: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
+      desc: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
     },
     {
       num: '03',
-      title: $localize`:@@presentationAiMethodStep3Title:Vérification adversariale`,
-      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche activement à casser avant de valider.`,
+      title: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
+      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
     },
     {
       num: '04',
-      title: $localize`:@@presentationAiMethodStep4Title:Test d’abord, code qui dure`,
-      desc: $localize`:@@presentationAiMethodStep4Desc:Un test qui échoue d’abord\u00a0; une architecture qui tient ensuite.`,
+      title: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
+      desc: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
     },
   ];
 
@@ -199,11 +199,11 @@ export class PresentationComponent {
     },
     {
       year: $localize`:@@presentationMilestone2Year:2025`,
-      title: $localize`:@@presentationMilestone2Title:Plateforme SaaS multi-apps`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un socle commun qui réunit plusieurs apps en production\u00a0: le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.`,
+      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
+      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
       tags: [
-        $localize`:@@presentationMilestone2Tag1:Plusieurs apps`,
-        $localize`:@@presentationMilestone2Tag2:En production`,
+        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
+        $localize`:@@presentationMilestone2Tag2:En ligne`,
       ],
     },
     {
@@ -219,9 +219,9 @@ export class PresentationComponent {
     {
       year: $localize`:@@presentationMilestone4Year:2017–23`,
       title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: leadership, équipes, priorités, décisions concrètes. La matière première de ma façon de cadrer un projet aujourd'hui.`,
+      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
       tags: [
-        $localize`:@@presentationMilestone4Tag1:Leadership`,
+        $localize`:@@presentationMilestone4Tag1:Équipe`,
         $localize`:@@presentationMilestone4Tag2:Terrain`,
       ],
     },

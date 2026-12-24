@@ -2316,8 +2316,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:106</note>
       </notes>
       <segment>
-        <source>Je m&apos;appelle Tim Moyence — développeur full-stack &amp; IA, freelance à Bordeaux (remote). Six ans manager chez Decathlon avant de me reconvertir au code. J&apos;aide TPE, PME et solopreneurs à transformer un besoin flou en outils nets, robustes et durables — avec une exigence d&apos;ingénierie forte.</source>
-        <target>I'm Tim Moyence — full-stack &amp; AI developer, freelance in Bordeaux (remote). Six years as a manager at Decathlon before retraining into code. I help small businesses, SMEs and solopreneurs turn a fuzzy need into clean, robust, lasting tools — with a strong engineering standard.</target>
+        <source>Je m’appelle Tim Moyence. Je crée des sites, des applications et des outils à Bordeaux, après six ans comme manager chez Decathlon. Artisans, commerces, petites entreprises : vous m’expliquez votre métier, je le traduis en un outil simple, solide et fait pour durer.</source>
+        <target>I’m Tim Moyence. I build websites, apps and tools in Bordeaux, after six years as a manager at Decathlon. Tradespeople, shops, small businesses: you explain your trade to me, and I turn it into a tool that is simple, solid and made to last.</target>
       </segment>
     </unit>
     <unit id="presentationHeroMeta1Key">
@@ -2475,8 +2475,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:168</note>
       </notes>
       <segment>
-        <source>Agents autonomes</source>
-        <target>Autonomous agents</target>
+        <source>Contrôle humain</source>
+        <target>Human oversight</target>
       </segment>
     </unit>
     <unit id="presentationSkill2Stack3">
@@ -2532,8 +2532,8 @@
     </unit>
     <unit id="presentationAiMethodLead">
       <segment>
-        <source>Je travaille avec plusieurs agents IA : un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.</source>
-        <target>I work with several AI agents: one agent per task, cross-review, a check that hunts for flaws before anything is approved. Every change starts with a failing test, and the code is designed to last — even on my personal projects.</target>
+        <source>J’utilise l’IA comme une petite équipe d’assistants : l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.</source>
+        <target>I use AI like a small team of assistants: one does the work, another proofreads, a third hunts for the mistake. I decide and I approve. Every change is tried out before it is kept, even on my personal projects.</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep1Title">
@@ -2541,8 +2541,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:198</note>
       </notes>
       <segment>
-        <source>Un agent par tâche</source>
-        <target>One agent per task</target>
+        <source>Chacun sa tâche</source>
+        <target>One job each</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep1Desc">
@@ -2550,8 +2550,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:199</note>
       </notes>
       <segment>
-        <source>Découpage clair, chaque agent a un rôle précis.</source>
-        <target>Clear breakdown, each agent has a precise role.</target>
+        <source>Chaque assistant reçoit un travail précis, rien de plus.</source>
+        <target>Each assistant gets one precise job, nothing more.</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep2Title">
@@ -2559,8 +2559,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:203</note>
       </notes>
       <segment>
-        <source>Revue croisée</source>
-        <target>Cross-review</target>
+        <source>Une seconde lecture</source>
+        <target>A second reading</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep2Desc">
@@ -2568,8 +2568,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:204</note>
       </notes>
       <segment>
-        <source>Les agents se relisent ; rien ne passe sans contrôle.</source>
-        <target>The agents review each other; nothing passes without a check.</target>
+        <source>Un autre assistant relit ; rien ne passe sans contrôle.</source>
+        <target>Another assistant proofreads; nothing gets through unchecked.</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep3Title">
@@ -2577,8 +2577,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:208</note>
       </notes>
       <segment>
-        <source>Vérification adversariale</source>
-        <target>Adversarial verification</target>
+        <source>La chasse à l’erreur</source>
+        <target>The hunt for mistakes</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep3Desc">
@@ -2586,20 +2586,20 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:209</note>
       </notes>
       <segment>
-        <source>On cherche activement à casser avant de valider.</source>
-        <target>We actively try to break it before validating.</target>
+        <source>On cherche exprès à faire échouer le travail avant de le valider.</source>
+        <target>We deliberately try to make the work fail before approving it.</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep4Title">
       <segment>
-        <source>Test d’abord, code qui dure</source>
-        <target>Test first, code that lasts</target>
+        <source>L’essai d’abord</source>
+        <target>Trying it first</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodStep4Desc">
       <segment>
-        <source>Un test qui échoue d’abord ; une architecture qui tient ensuite.</source>
-        <target>A failing test first; an architecture that holds up next.</target>
+        <source>Chaque changement a son essai ; ce qui marchait doit marcher encore.</source>
+        <target>Every change has its trial run; what worked must still work.</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodRule">
@@ -2691,26 +2691,26 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:250</note>
       </notes>
       <segment>
-        <source>Plateforme SaaS multi-apps</source>
-        <target>Multi-app SaaS platform</target>
+        <source>Une base commune à plusieurs outils</source>
+        <target>One shared base for several tools</target>
       </segment>
     </unit>
     <unit id="presentationMilestone2Desc">
       <segment>
-        <source>Un socle commun qui réunit plusieurs apps en production : le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.</source>
-        <target>A shared foundation bringing several apps into production: the free diagnosis, the training courses — with accounts, GDPR and free resources.</target>
+        <source>Un même socle fait tourner plusieurs outils en ligne : le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.</source>
+        <target>One shared base runs several online tools: the free diagnosis and the training courses, with personal accounts, respect for your data and free resources.</target>
       </segment>
     </unit>
     <unit id="presentationMilestone2Tag1">
       <segment>
-        <source>Plusieurs apps</source>
-        <target>Several apps</target>
+        <source>Plusieurs outils</source>
+        <target>Several tools</target>
       </segment>
     </unit>
     <unit id="presentationMilestone2Tag2">
       <segment>
-        <source>En production</source>
-        <target>In production</target>
+        <source>En ligne</source>
+        <target>Online</target>
       </segment>
     </unit>
     <unit id="presentationMilestone3Year">
@@ -2781,8 +2781,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:270</note>
       </notes>
       <segment>
-        <source>Six ans sur le terrain : leadership, équipes, priorités, décisions concrètes. La matière première de ma façon de cadrer un projet aujourd&apos;hui.</source>
-        <target>Six years on the ground: leadership, teams, priorities, concrete decisions. The raw material of how I frame a project today.</target>
+        <source>Six ans sur le terrain : animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.</source>
+        <target>Six years on the ground: leading a team, setting priorities, deciding. The raw material of how I frame a project today.</target>
       </segment>
     </unit>
     <unit id="presentationMilestone4Tag1">
@@ -2790,8 +2790,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:272</note>
       </notes>
       <segment>
-        <source>Leadership</source>
-        <target>Leadership</target>
+        <source>Équipe</source>
+        <target>Team</target>
       </segment>
     </unit>
     <unit id="presentationMilestone4Tag2">
@@ -16085,6 +16085,18 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Indiquez un prix d&apos;au moins <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</source>
         <target>Enter a price of at least <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationTraceeLe">
+      <segment>
+        <source>Tracée le <ph id="0" equiv="jour" disp="jour"/></source>
+        <target>Drawn on <ph id="0" equiv="jour" disp="jour"/></target>
+      </segment>
+    </unit>
+    <unit id="maConstellationPlacer">
+      <segment>
+        <source> La placer dans le ciel </source>
+        <target> Place it in the sky </target>
       </segment>
     </unit>
     <unit id="maConstellationInvitation">

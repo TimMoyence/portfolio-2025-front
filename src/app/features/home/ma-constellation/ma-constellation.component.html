@@ -1,5 +1,20 @@
-<p class="invitation">
-  <span i18n="@@maConstellationInvitation">Et si la prochaine portait votre nom&nbsp;?</span>
+<div class="invitation">
+  @if (placee(); as placee) {
+    <figure #place>
+      <svg [attr.viewBox]="placee.cadre" aria-hidden="true">
+        <path [attr.d]="placee.traits" />
+        @for (etoile of placee.etoiles; track $index) {
+          <circle [attr.cx]="etoile[0]" [attr.cy]="etoile[1]" [attr.r]="etoile[2]" />
+        }
+      </svg>
+      <figcaption>
+        <strong>{{ placee.nom }}</strong>
+        {{ placee.mention }}
+      </figcaption>
+    </figure>
+  } @else {
+    <span i18n="@@maConstellationInvitation">Et si la prochaine portait votre nom&nbsp;?</span>
+  }
   <button
     #lanceur
     type="button"
@@ -9,7 +24,7 @@
   >
     Dessiner la mienne
   </button>
-</p>
+</div>
 
 <dialog #fenetre aria-labelledby="ma-constellation-titre" (close)="oublier()">
   @if (etape(); as etape) {
@@ -31,6 +46,9 @@
           <p i18n="@@maConstellationConsigne">
             Reliez au moins trois étoiles, puis donnez un nom à votre dessin.
           </p>
+        }
+        @if (etape === 'mienne') {
+          <p>{{ mention() }}</p>
         }
       </header>
 
@@ -141,13 +159,12 @@
               Dessiner la mienne
             </button>
           }
-          <button
-            type="button"
-            class="btn btn-ghost"
-            i18n="@@maConstellationFermer"
-            (click)="fenetre.close()"
-          >
-            Fermer
+          <button type="button" class="btn btn-ghost" (click)="fenetre.close()">
+            @if (etape === 'mienne') {
+              <ng-container i18n="@@maConstellationPlacer">La placer dans le ciel</ng-container>
+            } @else {
+              <ng-container i18n="@@maConstellationFermer">Fermer</ng-container>
+            }
           </button>
         </div>
       </div>
