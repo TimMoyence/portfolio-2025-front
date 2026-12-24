@@ -23,6 +23,7 @@ const PAGES_DE_NUIT = [
   '/presentation',
   '/contact',
   '/growth-audit',
+  '/une-adresse-inconnue',
 ];
 
 const PAGES_IMPRIMEES = [
@@ -176,7 +177,7 @@ test.describe("NTE-1 · la nuit jusqu'au pied de page", () => {
     await exigerFonceSurClair(panneau);
   });
 
-  test('NTE-1 · sur un téléphone, sous la tête, tiroir ouvert : foncé sur clair, posé sur la nuit', async ({
+  test('NTE-1 · sur un téléphone, sous la tête, tiroir ouvert : clair sur la nuit', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -185,7 +186,8 @@ test.describe("NTE-1 · la nuit jusqu'au pied de page", () => {
     expect(await fondsAuBordGauche(page, 800)).toEqual([NUIT]);
     await ouvrirLeTiroirDeplie(page);
 
-    await exigerFonceSurClair(page.locator('.asili-drawer'));
+    await expect(page.locator('.asili-drawer')).toHaveCSS('background-color', NUIT);
+    expect(await page.locator('.asili-drawer').evaluate(contrastesInsuffisants)).toEqual([]);
   });
 
   test('NTE-1 · / imprimé, session ouverte : les initiales du compte ne sont pas blanches', async ({

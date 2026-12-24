@@ -106,13 +106,14 @@
 
 @media screen {
   .theme-night,
+  .asili-drawer,
   [data-fond='nuit'],
   [data-fond='nuit'] body,
   [data-fond='feuille'] :is(.asili-nav, .asili-footer, .sous-le-menu) {
     @include nuit;
   }
 
-  :is(.asili-drawer, .asili-dropdown) {
+  .asili-dropdown {
     color-scheme: light;
     @include jour;
   }

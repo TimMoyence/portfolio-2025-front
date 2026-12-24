@@ -287,6 +287,7 @@ export const routes: Routes = [
       import('./features/annexes/not-found/not-found.component').then((m) => m.NotFoundComponent),
     data: {
       seoKey: 'not-found',
+      fond: 'nuit',
     },
   },
 ];

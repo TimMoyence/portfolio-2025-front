@@ -215,7 +215,8 @@
 .sec-head {
   @include heads.section-head;
 }
-.sec-head h2 {
+.sec-head h2,
+h2[heading] {
   margin-top: 16px;
 }
 

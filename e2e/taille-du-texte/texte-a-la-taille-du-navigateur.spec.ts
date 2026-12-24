@@ -144,11 +144,13 @@ test.describe('REM-1 · chaque texte suit la taille du navigateur', () => {
     ]);
   });
 
-  test('REM-1 · le grand « 404 » passe de 120 à 150 px sur téléphone', async ({ page }) => {
+  test('REM-1 · le titre de la page introuvable passe de 36 à 45 px sur téléphone', async ({
+    page,
+  }) => {
     await ouvrirEn(page, TELEPHONE, '/adresse-inconnue');
 
-    expect(await tailleDe(page, '.nf-code')).toBe(120);
+    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(36);
     await poserLaRacine(page, 20);
-    expect(await tailleDe(page, '.nf-code')).toBe(150);
+    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(45);
   });
 });

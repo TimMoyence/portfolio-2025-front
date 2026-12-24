@@ -56,6 +56,7 @@ const fondDuMenu = (page: Page): Promise<string> =>
   });
 
 const FONCE_SUR_CLAIR = { fond: BLANC_FROID, faibles: [] };
+const CLAIR_SUR_LA_NUIT = { fond: NUIT, faibles: [] };
 
 const lirePanneau = async (panneau: Locator) => ({
   fond: await panneau.evaluate((element) => getComputedStyle(element).backgroundColor),
@@ -232,12 +233,12 @@ test.describe('TET-2 · le menu est clair sur la nuit, à toute hauteur et sur t
     expect(await lirePanneau(panneau)).toEqual(FONCE_SUR_CLAIR);
   });
 
-  test('TET-2 · / à 375 px : marque et bouton du tiroir clairs, tiroir foncé sur clair', async ({
+  test('TET-2 · / à 375 px : marque, bouton du tiroir et tiroir clairs sur la nuit', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await ouvrirEnHaut(page, '/');
-    expect(await lireLeTiroirOuvertSurLaNuit(page)).toEqual(FONCE_SUR_CLAIR);
+    expect(await lireLeTiroirOuvertSurLaNuit(page)).toEqual(CLAIR_SUR_LA_NUIT);
   });
 
   test('TET-2 · navigateur réglé à 20 px, 1200 px de large : marque, bouton et tiroir se lisent', async ({
@@ -246,7 +247,7 @@ test.describe('TET-2 · le menu est clair sur la nuit, à toute hauteur et sur t
     await enTexteDe(20, async (page) => {
       await page.setViewportSize({ width: 1200, height: 800 });
       await ouvrirEnHaut(page, '/');
-      expect(await lireLeTiroirOuvertSurLaNuit(page)).toEqual(FONCE_SUR_CLAIR);
+      expect(await lireLeTiroirOuvertSurLaNuit(page)).toEqual(CLAIR_SUR_LA_NUIT);
     });
   });
 });

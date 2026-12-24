@@ -109,9 +109,9 @@
   translate: -50% 0;
   min-width: 300px;
   padding: 8px;
-  background: var(--givre);
+  background: var(--bg);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
   opacity: 0;
@@ -146,7 +146,7 @@
 
 .asili-drop-item {
   @include survol.survol-ou-focus {
-    background: var(--brume);
+    background: var(--surface);
   }
 }
 
@@ -171,13 +171,13 @@
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.90625rem;
-  color: var(--ink);
+  color: var(--text-strong);
 }
 
 .asili-drop-item__desc {
   font-size: 0.78125rem;
   line-height: 1.4;
-  color: var(--ink-mute);
+  color: var(--text-mute);
 }
 
 .asili-drop-item--simple {
@@ -187,7 +187,7 @@
   padding: 10px 14px;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--text);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -209,7 +209,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 14px 12px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
   margin-bottom: 4px;
 }
 
@@ -221,12 +221,12 @@
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--ink);
+  color: var(--text-strong);
 }
 
 .asili-user-head__email {
   font-size: 0.75rem;
-  color: var(--ink-mute);
+  color: var(--text-mute);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -375,7 +375,7 @@
   display: flex;
   flex-direction: column;
   padding: 20px var(--gutter);
-  background: var(--givre);
+  background: var(--bg);
   color: var(--text);
   box-shadow: var(--shadow-lift);
   overflow-y: auto;
@@ -405,22 +405,22 @@
   width: 100%;
   padding: 8px 0;
   border-radius: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 400;
-  color: var(--ink);
+  color: var(--text-strong);
 }
 
 .asili-nav__link.is-mobile {
   @include survol.survol-ou-focus {
     background: transparent;
-    color: var(--teal-deep);
+    color: var(--menthe);
   }
 }
 
 .asili-nav__link.is-mobile.active {
-  color: var(--teal-deep);
+  color: var(--menthe);
 }
 
 .asili-nav__chevron {
@@ -436,13 +436,13 @@
 .asili-drawer__sublink {
   font-family: var(--font-sans);
   font-size: 1rem;
-  color: var(--ink-soft);
+  color: var(--text);
   padding: 6px 0;
 }
 
 .asili-drawer__sublink {
   @include survol.survol-ou-focus {
-    color: var(--teal-deep);
+    color: var(--menthe);
   }
 }
 
@@ -468,7 +468,7 @@
   width: 100%;
   margin-top: 8px;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .asili-drawer__account-head {

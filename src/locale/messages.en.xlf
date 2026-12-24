@@ -1242,7 +1242,7 @@
 
     <unit id="notFoundLabel">
       <notes>
-        <note category="location">src/app/features/annexes/not-found/not-found.component.ts:12,14</note>
+        <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
         <source>Erreur 404</source>
@@ -1252,17 +1252,17 @@
 
     <unit id="notFoundTitle">
       <notes>
-        <note category="location">src/app/features/annexes/not-found/not-found.component.ts:18,20</note>
+        <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
-        <source> Cette page a quitté <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">le site</pc>. </source>
-        <target> This page left <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the site</pc>. </target>
+        <source> Cette étoile n&apos;est pas <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sur la carte</pc>. </source>
+        <target> This star is not <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">on the map</pc>. </target>
       </segment>
     </unit>
 
     <unit id="notFoundDescription">
       <notes>
-        <note category="location">src/app/features/annexes/not-found/not-found.component.ts:21,23</note>
+        <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
         <source> La page que vous cherchez a peut-être été déplacée, ou n&apos;a jamais existé. Mais les projets utiles, eux, continuent. </source>
@@ -1272,7 +1272,7 @@
 
     <unit id="notFoundCta">
       <notes>
-        <note category="location">src/app/features/annexes/not-found/not-found.component.ts:36,37</note>
+        <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
         <source> Retour à l&apos;accueil <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;arrow&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></source>
@@ -1723,12 +1723,6 @@
       <segment>
         <source>Résumé de votre diagnostic</source>
         <target>Your diagnosis summary</target>
-      </segment>
-    </unit>
-    <unit id="notFoundImageAlt">
-      <segment>
-        <source>Illustration animée d&apos;une page égarée</source>
-        <target>Animated illustration of a stray page</target>
       </segment>
     </unit>
     <unit id="auditPhaseTechnicalPages">
@@ -3643,15 +3637,6 @@
       <segment>
         <source>Compte <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">activé</pc></source>
         <target>Account <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">activated</pc></target>
-      </segment>
-    </unit>
-    <unit id="notFoundHint">
-      <notes>
-        <note category="location">src/app/features/annexes/not-found/not-found.component.ts:69,71</note>
-      </notes>
-      <segment>
-        <source> Astuce : le « 0 » aime suivre votre curseur. Survolez-le. </source>
-        <target> Tip: the "0" likes to follow your cursor. Hover over it. </target>
       </segment>
     </unit>
     <unit id="privacyBaseBody">

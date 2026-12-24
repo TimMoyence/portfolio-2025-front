@@ -343,52 +343,36 @@
       <trans-unit id="notFoundLabel" datatype="html">
         <source>Erreur 404</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">23,24</context>
+          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
+          <context context-type="linenumber">2,3</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="notFoundImageAlt" datatype="html">
-        <source>Illustration animée d&apos;une page égarée</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">30,31</context>
-        </context-group>
-        <note priority="1" from="description">Image d&apos;erreur 404</note>
-        <note priority="1" from="meaning">notFound.imageAlt</note>
       </trans-unit>
       <trans-unit id="notFoundTitle" datatype="html">
-        <source> Cette page a quitté <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>le site<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/>. </source>
+        <source> Cette étoile n&apos;est pas <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>sur la carte<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/>. </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">36,38</context>
+          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundDescription" datatype="html">
         <source> La page que vous cherchez a peut-être été déplacée, ou n&apos;a jamais existé. Mais les projets utiles, eux, continuent. </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">39,42</context>
+          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
+          <context context-type="linenumber">15,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundCta" datatype="html">
         <source> Retour à l&apos;accueil <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;arrow&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundCtaProjects" datatype="html">
         <source> Voir mes réalisations </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">47,49</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="notFoundHint" datatype="html">
-        <source> Astuce : le « 0 » aime suivre votre curseur. Survolez-le. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.ts</context>
-          <context context-type="linenumber">51,52</context>
+          <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
+          <context context-type="linenumber">23,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyHeroTitle" datatype="html">
@@ -10239,21 +10223,21 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
         <source> Le diagnostic en 7 points </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.html</context>
-          <context context-type="linenumber">269,271</context>
+          <context context-type="linenumber">272,274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auditPillarsSubtitle" datatype="html">
         <source> Un diagnostic concret, qui suit les 7 points du rapport que vous recevez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.html</context>
-          <context context-type="linenumber">272,274</context>
+          <context context-type="linenumber">275,277</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auditStepsTitle" datatype="html">
         <source> Comment ça fonctionne </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.html</context>
-          <context context-type="linenumber">290,292</context>
+          <context context-type="linenumber">293,295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auditIaTaskFallback" datatype="html">

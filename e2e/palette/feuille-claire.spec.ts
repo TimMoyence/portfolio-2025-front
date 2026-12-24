@@ -19,7 +19,6 @@ const PAGES_DE_LECTURE = [
   '/privacy',
   '/terms',
   '/login',
-  '/une-adresse-inconnue',
 ];
 
 const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
