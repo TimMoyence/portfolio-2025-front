@@ -1,4 +1,5 @@
 import { bornerEntre } from '../../../../../../cours/runtime/core/texte/valeurs';
+import type { NomDeConstellation } from '../../../atlas/constellations';
 import type { Boite } from '../formes';
 import { ANNEAU, type Figure } from './figures';
 
@@ -10,7 +11,7 @@ export interface Sommet {
 
 const DEGRE = Math.PI / 180;
 const PART_DE_LA_MARGE = 0.1;
-const FIGURE_DE_LA_PAGE = new Map([
+const FIGURE_DE_LA_PAGE = new Map<string, NomDeConstellation>([
   ['/offer', 'Orion'],
   ['/projets', 'Cassiopée'],
   ['/presentation', 'Lyre'],
@@ -50,7 +51,7 @@ export const sommetsDuCiel = (
   }));
 };
 
-export const figureDeLaPage = (url: string): string | undefined =>
+export const figureDeLaPage = (url: string): NomDeConstellation | undefined =>
   FIGURE_DE_LA_PAGE.get(url.split(/[?#]/)[0]);
 
 export const rangDeLaFigure = (nom: string): number =>

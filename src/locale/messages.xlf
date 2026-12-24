@@ -13552,158 +13552,172 @@ Termine par la commande lancée et sa sortie, avant et après la correction. Si 
           <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="constellationCassiopee" datatype="html">
+        <source>constellation de Cassiopée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="etoileSchedar" datatype="html">
+        <source>Schedar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="constellationCocher" datatype="html">
         <source>constellation du Cocher</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileCapella" datatype="html">
         <source>Capella</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationCouronneBoreale" datatype="html">
         <source>constellation de la Couronne boréale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileAlphecca" datatype="html">
         <source>Alphecca</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationCygne" datatype="html">
         <source>constellation du Cygne</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileDeneb" datatype="html">
         <source>Deneb</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationDauphin" datatype="html">
         <source>constellation du Dauphin</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileRotanev" datatype="html">
         <source>Rotanev</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationGemeaux" datatype="html">
         <source>constellation des Gémeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoilePollux" datatype="html">
         <source>Pollux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationGrandeOurse" datatype="html">
         <source>constellation de la Grande Ourse</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileAlioth" datatype="html">
         <source>Alioth</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationLion" datatype="html">
         <source>constellation du Lion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileRegulus" datatype="html">
         <source>Régulus</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationLyre" datatype="html">
         <source>constellation de la Lyre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileVega" datatype="html">
         <source>Véga</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationOrion" datatype="html">
         <source>constellation d’Orion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileRigel" datatype="html">
         <source>Rigel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationPersee" datatype="html">
         <source>constellation de Persée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileMirfak" datatype="html">
         <source>Mirfak</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="constellationTaureau" datatype="html">
         <source>constellation du Taureau</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="etoileAldebaran" datatype="html">
         <source>Aldébaran</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/constellations.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adresseAVerifierRenvoi" datatype="html">

@@ -11,6 +11,10 @@ const NOMS = {
     nom: $localize`:@@constellationBouvier:constellation du Bouvier`,
     etoile: $localize`:@@etoileArcturus:Arcturus`,
   },
+  Cassiopée: {
+    nom: $localize`:@@constellationCassiopee:constellation de Cassiopée`,
+    etoile: $localize`:@@etoileSchedar:Schedar`,
+  },
   Cocher: {
     nom: $localize`:@@constellationCocher:constellation du Cocher`,
     etoile: $localize`:@@etoileCapella:Capella`,

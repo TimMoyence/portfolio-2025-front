@@ -5,31 +5,17 @@ import {
   compterLesMarques,
   distanceAuxTextes,
   figureDuCiel,
+  lignesDesMots,
   lireLaFigure,
   marquesDessinees,
   placer,
   preparerLaToile,
   sansMouvement,
-  type Cadre,
 } from '../../mouvement/toile';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ouvrir } from '../../ouvrir';
 
 const MOTS_DE_LA_TETE = '.hero :is(h1 span, .kicker, .lead, .k, .v)';
-
-const motsDeLaTete = (page: Page): Promise<Cadre[]> =>
-  page.locator(MOTS_DE_LA_TETE).evaluateAll((mots) =>
-    mots.flatMap((mot) => {
-      const etendue = document.createRange();
-      etendue.selectNodeContents(mot);
-      return [...etendue.getClientRects()].map(({ left, top, width, height }) => ({
-        left,
-        top,
-        width,
-        height,
-      }));
-    }),
-  );
 
 async function figureEnTete(page: Page, nom: string) {
   await page.evaluate(() => document.fonts.ready);
@@ -47,7 +33,7 @@ async function figureEnTete(page: Page, nom: string) {
       return Math.min(...etoiles);
     })
     .toBeGreaterThan(-1);
-  const mots = await motsDeLaTete(page);
+  const mots = await lignesDesMots(page, MOTS_DE_LA_TETE);
   const ecarts = figureDuCiel(nom, boiteDeTete(page)).sommets.map((etoile) =>
     distanceAuxTextes(etoile, mots),
   );

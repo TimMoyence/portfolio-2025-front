@@ -15589,6 +15589,18 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>Corona Borealis constellation</target>
       </segment>
     </unit>
+    <unit id="constellationCassiopee">
+      <segment>
+        <source>constellation de Cassiopée</source>
+        <target>Cassiopeia constellation</target>
+      </segment>
+    </unit>
+    <unit id="etoileSchedar">
+      <segment>
+        <source>Schedar</source>
+        <target>Schedar</target>
+      </segment>
+    </unit>
     <unit id="constellationCygne">
       <segment>
         <source>constellation du Cygne</source>

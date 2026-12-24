@@ -126,12 +126,14 @@ $deux-colonnes: 1024px;
 
   .guide-split {
     --marge: calc(max(0px, (100cqi - var(--maxw)) / 2) + var(--gutter));
-    grid-template-columns: minmax(0, 1fr) calc(min(55cqi, 1000px) - var(--marge));
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(min(55cqi, 1000px) - var(--marge)));
   }
 
   .guide app-portrait {
     height: min(max(100svh, 44rem), 62.5cqi, 1145px);
+    width: min(55cqi, 1000px);
     margin-right: calc(-1 * var(--marge));
+    justify-self: end;
     aspect-ratio: auto;
     border: 0;
     border-radius: 0;

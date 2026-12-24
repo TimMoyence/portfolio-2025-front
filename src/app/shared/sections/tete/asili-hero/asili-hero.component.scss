@@ -1,6 +1,7 @@
 @use '../../../../styles-shared/mise-en-page/heads' as heads;
 @use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../../styles-shared/mise-en-page/hero-meta' as hero;
+@use '../../../../styles-shared/mise-en-page/mono';
 :host {
   display: grid;
 }
@@ -61,10 +62,15 @@
 .hero-title {
   max-width: heads.largeur-de-titre(16);
   margin-top: 8px;
+  text-wrap: balance;
 }
 .hero-title .accent {
   font-style: italic;
   color: var(--menthe);
+}
+.hero-title br + .accent {
+  display: inline-block;
+  text-wrap: balance;
 }
 
 .hero-sub {
@@ -91,6 +97,25 @@
 
 .hero-meta-rows {
   @include hero.key-value-rows;
+  max-width: 36rem;
+}
+
+.hero-constellation {
+  @include mono.capitales-mono(0.75rem, 0.12em, var(--text-mute));
+  position: absolute;
+  left: 74%;
+  translate: -50%;
+  top: calc(var(--haut-de-la-tete, 0px) + min(60svh, 44vw) + 12px);
+  width: max-content;
+  margin: 0;
+
+  @media (max-width: 1023.98px) {
+    display: none;
+  }
+
+  @media print {
+    display: none;
+  }
 }
 
 @include bp.mobile {

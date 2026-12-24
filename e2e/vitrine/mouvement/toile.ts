@@ -63,6 +63,20 @@ export const cadresDesTextes = (page: Page, zone = 'body'): Promise<Cadre[]> =>
     TEXTES,
   );
 
+export const lignesDesMots = (page: Page, selecteur: string): Promise<Cadre[]> =>
+  page.locator(selecteur).evaluateAll((mots) =>
+    mots.flatMap((mot) => {
+      const etendue = document.createRange();
+      etendue.selectNodeContents(mot);
+      return [...etendue.getClientRects()].map(({ left, top, width, height }) => ({
+        left,
+        top,
+        width,
+        height,
+      }));
+    }),
+  );
+
 export const distanceAuxTextes = (
   { x, y }: { readonly x: number; readonly y: number },
   cadres: readonly Cadre[],
