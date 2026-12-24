@@ -5,14 +5,11 @@ import { ImagePrioritaireDirective } from './image-prioritaire.directive';
 @Component({
   standalone: true,
   imports: [ImagePrioritaireDirective],
-  template: `<img
-    src="/assets/cours/b2-02/v2/cinq-factures.webp"
-    alt=""
-    [appImagePrioritaire]="prioritaire()"
-  />`,
+  template: `<img [src]="adresse" alt="" [appImagePrioritaire]="prioritaire()" />`,
 })
 class HoteComponent {
   readonly prioritaire = signal(false);
+  readonly adresse = '/assets/cours/b2-02/v2/cinq-factures.webp';
 }
 
 describe('ImagePrioritaireDirective', () => {
@@ -29,6 +26,18 @@ describe('ImagePrioritaireDirective', () => {
     expect(image.getAttribute('loading')).toBe('lazy');
     expect(image.hasAttribute('fetchpriority')).toBeFalse();
     expect(image.getAttribute('decoding')).toBe('async');
+  });
+
+  it('PIM-1 · l image naît différée, avant de recevoir son adresse', () => {
+    const chargements: (string | null)[] = [];
+    spyOnProperty(HTMLImageElement.prototype, 'src', 'set').and.callFake(function (
+      this: HTMLImageElement,
+    ) {
+      chargements.push(this.getAttribute('loading'));
+    });
+    imageDe(false);
+
+    expect(chargements).toEqual(['lazy']);
   });
 
   it('charge tout de suite et en haute priorité l image de l écran prioritaire', () => {

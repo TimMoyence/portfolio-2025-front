@@ -126,6 +126,19 @@ describe('AsiliProjectsGridComponent', () => {
     ]);
   });
 
+  it('PIM-1 · en tête de page, seule la première capture est prioritaire', () => {
+    fixture = monter('browser', { projects: PROJECTS });
+    fixture.componentRef.setInput('enTeteDePage', true);
+    fixture.detectChanges();
+    const images = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.proj-shot img')];
+
+    expect(images.map((image) => image.getAttribute('fetchpriority'))).toEqual([
+      'high',
+      null,
+      null,
+    ]);
+  });
+
   it('sert chaque capture par ses variantes, au tiers de la grille', () => {
     const images = [...hote().querySelectorAll<HTMLImageElement>('.proj-shot img')];
     const grille = 'min(100vw, 1280px) - 2 * clamp(20px, 5vw, 72px)';

@@ -26,8 +26,7 @@
                   [style.view-transition-name]="project.vignette"
                   [attr.width]="cadre.width"
                   [attr.height]="cadre.height"
-                  loading="lazy"
-                  decoding="async"
+                  [appImagePrioritaire]="enTeteDePage() && rang === 0"
                 />
               </div>
             </a>

@@ -13,11 +13,12 @@
   </nav>
 </app-asili-hero>
 
-@for (famille of familles; track famille.id) {
+@for (famille of familles; track famille.id; let premiere = $first) {
   <app-asili-projects-grid
     [id]="famille.ancre"
     tabindex="-1"
     [enListe]="famille.enListe"
+    [enTeteDePage]="premiere"
     [projects]="famille.cartes"
     [heading]="famille.titre"
     [kicker]="famille.precision ?? null"

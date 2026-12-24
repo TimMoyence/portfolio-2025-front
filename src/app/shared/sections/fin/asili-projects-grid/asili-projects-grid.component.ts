@@ -5,6 +5,7 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { ImagePrioritaireDirective } from '../../../slides/layouts/image-prioritaire.directive';
 import { AsiliEnTeteDirective, LIENS_ASILI } from '../../asili-en-tete.directive';
 
 interface AsiliProjectTag {
@@ -38,7 +39,7 @@ const SIZES_D_UNE_MOITIE = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_C
 @Component({
   selector: 'app-asili-projects-grid',
   standalone: true,
-  imports: [LIENS_ASILI],
+  imports: [LIENS_ASILI, ImagePrioritaireDirective],
   templateUrl: './asili-projects-grid.component.html',
   styleUrls: ['./asili-projects-grid.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,6 +48,8 @@ export class AsiliProjectsGridComponent extends AsiliEnTeteDirective {
   readonly projects = input.required<readonly AsiliProject[]>();
 
   readonly enListe = input(false, { transform: booleanAttribute });
+
+  readonly enTeteDePage = input(false);
 
   protected readonly cadre = CADRE_DE_LA_VIGNETTE;
 
