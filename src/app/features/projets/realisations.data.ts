@@ -114,7 +114,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationAtlanticbikeDefi:Les familles cherchaient un vélo pour leurs vacances, mais l'offre et les disponibilités se demandaient encore par téléphone.`,
       construit: $localize`:@@realisationAtlanticbikeConstruit:Un site clair, une demande de réservation guidée pas à pas dont le devis se calcule côté serveur, et un espace de gestion pour le parc et l'atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.`,
-      resultat: $localize`:@@realisationAtlanticbikeResultatRecit:Le nouveau site est en ligne\u00a0: la réservation s'y fait à toute heure, sans perdre le référencement acquis.`,
+      resultat: $localize`:@@realisationAtlanticbikeResultatRecit:Le nouveau site est en ligne\u00a0: la réservation s'y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.`,
     },
     largeurDeLaCapture: 2304,
     dossierDeLaCapture: 'atlanticbike-en-ligne',
@@ -187,10 +187,11 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationChaisDefi:Les informations de production étaient dispersées entre carnets et tableurs\u00a0: retracer un lot demandait des heures.`,
       construit: $localize`:@@realisationChaisConstruit:Un outil web et son app mobile\u00a0: on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d'eau-de-vie est tracé lot par lot, notes de dégustation comprises.`,
-      resultat: $localize`:@@realisationChaisResultatRecit:La traçabilité devient un geste quotidien plutôt qu'un chantier de fin de saison.`,
+      resultat: $localize`:@@realisationChaisResultatRecit:L'outil est en production\u00a0: chaque mouvement se retrouve lot par lot.`,
     },
-    largeurDeLaCapture: 627,
-    imageAlt: $localize`:@@realisationChaisImageAlt:Capture de l'outil de gestion de chais`,
+    largeurDeLaCapture: 1000,
+    dossierDeLaCapture: 'gestion-de-chais-demo',
+    imageAlt: $localize`:@@realisationChaisImageAlt:Capture de la démonstration de gestion de chais, données fictives`,
   },
   {
     slug: 'ifs-academy',
@@ -204,10 +205,11 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationIfsDefi:Vérifier les accès de chaque élève et relancer les retardataires prenait du temps et laissait passer des oublis.`,
       construit: $localize`:@@realisationIfsConstruit:Un parcours d'arrivée en plusieurs étapes, des liens d'invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.`,
-      resultat: $localize`:@@realisationIfsResultatRecit:Les élèves arrivent, sont vérifiés et relancés sans que personne n'y passe ses journées.`,
+      resultat: $localize`:@@realisationIfsResultatRecit:Le parcours est en production\u00a0: vérifications, relances et récapitulatif partent sans intervention.`,
     },
-    largeurDeLaCapture: 627,
-    imageAlt: $localize`:@@realisationIfsImageAlt:Capture du parcours d'arrivée d'IFS Academy`,
+    largeurDeLaCapture: 1000,
+    dossierDeLaCapture: 'ifs-academy-dauphin',
+    imageAlt: $localize`:@@realisationIfsImageAlt:Capture de la fiche d’IFS Academy et de sa constellation, le Dauphin`,
   },
   {
     slug: 'zenfirst-renta',
@@ -220,7 +222,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationZenfirstDefi:Une analyse de rentabilité mêle charges, financements et hypothèses\u00a0: un tableur ne permettait plus d'en garder la cohérence.`,
       construit: $localize`:@@realisationZenfirstConstruit:Un outil web sécurisé qui structure les hypothèses, calcule la rentabilité et garde la trace de chaque choix.`,
-      resultat: $localize`:@@realisationZenfirstResultatRecit:Le cabinet explique chaque résultat à son client, et le calcul peut évoluer sans tout reprendre.`,
+      resultat: $localize`:@@realisationZenfirstResultatRecit:L'outil montre d'où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.`,
     },
     largeurDeLaCapture: 1200,
     imageAlt: $localize`:@@realisationZenfirstImageAlt:Capture de l'aide à la décision de ZenFirst Renta`,
@@ -253,7 +255,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     recit: {
       defi: $localize`:@@realisationPortailDefi:L'intranet du cabinet devait être refait pour accompagner chaque dossier client, de l'entrée en relation au diagnostic de l'entreprise.`,
       construit: $localize`:@@realisationPortailConstruit:Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l'expert sinon, puis guide le diagnostic pas à pas.`,
-      resultat: $localize`:@@realisationPortailResultatRecit:Les collaborateurs suivent chaque dossier au même endroit, et l'expert ne tranche que ce qui demande son jugement.`,
+      resultat: $localize`:@@realisationPortailResultatRecit:Le portail réunit chaque dossier au même endroit et laisse à l'expert ce qui demande son jugement.`,
     },
     largeurDeLaCapture: 1200,
     dossierDeLaCapture: 'portail-eg-cadre',

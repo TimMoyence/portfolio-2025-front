@@ -9856,8 +9856,8 @@
     </unit>
     <unit id="realisationAtlanticbikeResultatRecit">
       <segment>
-        <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, sans perdre le référencement acquis.</source>
-        <target>The new site is live: customers can book at any hour, without losing the search ranking already earned.</target>
+        <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
+        <target>The new site is live: customers can book at any hour, and the old addresses lead to the new pages.</target>
       </segment>
     </unit>
     <unit id="realisationAtlanticbikeImageAlt">
@@ -9964,14 +9964,14 @@
     </unit>
     <unit id="realisationChaisResultatRecit">
       <segment>
-        <source>La traçabilité devient un geste quotidien plutôt qu&apos;un chantier de fin de saison.</source>
-        <target>Traceability becomes a daily habit rather than an end-of-season project.</target>
+        <source>L&apos;outil est en production : chaque mouvement se retrouve lot par lot.</source>
+        <target>The tool is in production: every movement can be traced batch by batch.</target>
       </segment>
     </unit>
     <unit id="realisationChaisImageAlt">
       <segment>
-        <source>Capture de l&apos;outil de gestion de chais</source>
-        <target>Screenshot of the cellar management tool</target>
+        <source>Capture de la démonstration de gestion de chais, données fictives</source>
+        <target>Screenshot of the cellar management demo, made-up data</target>
       </segment>
     </unit>
     <unit id="realisationIfsSecteur">
@@ -10000,14 +10000,14 @@
     </unit>
     <unit id="realisationIfsResultatRecit">
       <segment>
-        <source>Les élèves arrivent, sont vérifiés et relancés sans que personne n&apos;y passe ses journées.</source>
-        <target>Students arrive, get checked and reminded without anyone spending their days on it.</target>
+        <source>Le parcours est en production : vérifications, relances et récapitulatif partent sans intervention.</source>
+        <target>The onboarding is in production: checks, reminders and the daily summary run on their own.</target>
       </segment>
     </unit>
     <unit id="realisationIfsImageAlt">
       <segment>
-        <source>Capture du parcours d&apos;arrivée d&apos;IFS Academy</source>
-        <target>Screenshot of the IFS Academy onboarding</target>
+        <source>Capture de la fiche d’IFS Academy et de sa constellation, le Dauphin</source>
+        <target>Screenshot of the IFS Academy page and its constellation, Delphinus</target>
       </segment>
     </unit>
     <unit id="realisationZenfirstSecteur">
@@ -10036,8 +10036,8 @@
     </unit>
     <unit id="realisationZenfirstResultatRecit">
       <segment>
-        <source>Le cabinet explique chaque résultat à son client, et le calcul peut évoluer sans tout reprendre.</source>
-        <target>The firm explains every result to its client, and the calculation can evolve without starting over.</target>
+        <source>L&apos;outil montre d&apos;où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
+        <target>The tool shows where each result comes from, and the calculation can evolve without starting over.</target>
       </segment>
     </unit>
     <unit id="realisationZenfirstImageAlt">
@@ -10102,8 +10102,8 @@
     </unit>
     <unit id="realisationFicheResultat">
       <segment>
-        <source>Le résultat</source>
-        <target>The result</target>
+        <source>Aujourd’hui</source>
+        <target>Today</target>
       </segment>
     </unit>
     <unit id="realisationFicheSuivante">
@@ -10516,20 +10516,20 @@
     </unit>
     <unit id="projetsHeroTitreDebut">
       <segment>
-        <source>Des preuves,</source>
-        <target>Proof,</target>
+        <source>Des projets</source>
+        <target>Projects</target>
       </segment>
     </unit>
     <unit id="projetsHeroTitreSuite">
       <segment>
-        <source>pas des </source>
-        <target>not </target>
+        <source>à regarder </source>
+        <target>worth </target>
       </segment>
     </unit>
     <unit id="projetsHeroTitreAccent">
       <segment>
-        <source>promesses</source>
-        <target>promises</target>
+        <source>de près</source>
+        <target>a closer look</target>
       </segment>
     </unit>
     <unit id="articlesListHeroTitreDebut">
@@ -10660,8 +10660,8 @@
     </unit>
     <unit id="realisationPortailResultatRecit">
       <segment>
-        <source>Les collaborateurs suivent chaque dossier au même endroit, et l&apos;expert ne tranche que ce qui demande son jugement.</source>
-        <target>The team follows every file in one place, and the accountant only decides what calls for their judgement.</target>
+        <source>Le portail réunit chaque dossier au même endroit et laisse à l&apos;expert ce qui demande son jugement.</source>
+        <target>The portal brings every file together in one place and leaves the accountant what calls for their judgement.</target>
       </segment>
     </unit>
     <unit id="realisationPortailImageAlt">
@@ -15851,6 +15851,24 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L du lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L du lot B </source>
         <target> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L from lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L from lot B </target>
+      </segment>
+    </unit>
+    <unit id="demoChaisCuveA">
+      <segment>
+        <source>Lot A</source>
+        <target>Lot A</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisCuveB">
+      <segment>
+        <source>Lot B</source>
+        <target>Lot B</target>
+      </segment>
+    </unit>
+    <unit id="demoChaisCuveAssemblage">
+      <segment>
+        <source>Assemblage</source>
+        <target>Blend</target>
       </segment>
     </unit>
     <unit id="demoChaisDeuxLots">

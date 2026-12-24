@@ -5,7 +5,10 @@ import { lireNombre } from './calculs/nombres';
 import { ChampDeDemoComponent } from './cadre/champ-de-demo.component';
 import { DemoComponent } from './cadre/demo.component';
 
-const hauteur = (litres: number): string => `scaleY(${litres / (LOTS.A + LOTS.B)})`;
+const forme = (litres: number, dessous = 0): string => {
+  const part = (volume: number): number => volume / (LOTS.A + LOTS.B);
+  return `translateY(${-100 * part(dessous)}%) scaleY(${part(litres)})`;
+};
 
 @Component({
   selector: 'app-chais-demo',
@@ -20,8 +23,18 @@ const hauteur = (litres: number): string => `scaleY(${litres / (LOTS.A + LOTS.B)
       transition: transform 0.6s var(--ease);
     }
 
-    .prise {
+    [data-lot='B'] {
       fill: var(--menthe);
+    }
+
+    .prise {
+      opacity: 0.28;
+    }
+
+    text {
+      fill: var(--text-strong);
+      font-size: 20px;
+      text-anchor: middle;
     }
 
     .cuve {
@@ -57,10 +70,26 @@ export class ChaisDemoComponent {
 
   protected readonly cuves = computed(() => {
     const assemblage = this.assemblage();
+    const deLot = (lot: Lot) => {
+      const reste = assemblage?.restes[lot] ?? LOTS[lot];
+      return [
+        { lot, prise: false, forme: forme(reste) },
+        { lot, prise: true, forme: forme(LOTS[lot] - reste, reste) },
+      ];
+    };
+    const pris = assemblage?.pris ?? { A: 0, B: 0 };
     return [
-      { x: 5, plein: hauteur(LOTS.A), reste: hauteur(assemblage?.restes.A ?? LOTS.A) },
-      { x: 140, plein: hauteur(LOTS.B), reste: hauteur(assemblage?.restes.B ?? LOTS.B) },
-      { x: 295, plein: hauteur(assemblage?.volume ?? 0), reste: hauteur(0) },
+      { cle: 'A', x: 5, nom: $localize`:@@demoChaisCuveA:Lot A`, parts: deLot('A') },
+      { cle: 'B', x: 140, nom: $localize`:@@demoChaisCuveB:Lot B`, parts: deLot('B') },
+      {
+        cle: 'assemblage',
+        x: 295,
+        nom: $localize`:@@demoChaisCuveAssemblage:Assemblage`,
+        parts: [
+          { lot: 'A', prise: false, forme: forme(pris.A) },
+          { lot: 'B', prise: false, forme: forme(pris.B, pris.A) },
+        ],
+      },
     ];
   });
 

@@ -59,7 +59,7 @@
       "legalName": "Tim Moyence — Asili Design",
       "url": "https://asilidesign.fr",
       "telephone": "+33698503282",
-      "email": "moyencet@gmail.com",
+      "email": "contact@asilidesign.fr",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Allée Serr",
@@ -246,13 +246,13 @@
       "locales": {
         "fr": {
           "title": "Réalisations — Sites web, apps & outils sur mesure",
-          "description": "Réalisations de Tim Moyence (Asili Design) : plateformes métier, automatisations IA et produits web. Des preuves, pas des promesses.",
+          "description": "Réalisations de Tim Moyence (Asili Design) : plateformes métier, automatisations IA et produits web. Des projets à regarder de près.",
           "ogTitle": "Réalisations d'Asili Design",
           "ogDescription": "Plateformes métier, automatisations IA et produits web — chaque projet part d'un besoin réel et finit par un outil qui tient dans le temps."
         },
         "en": {
           "title": "Work — Websites, apps & custom tools",
-          "description": "Work by Tim Moyence (Asili Design): business platforms, AI automations and web products. Proof, not promises.",
+          "description": "Work by Tim Moyence (Asili Design): business platforms, AI automations and web products. Projects worth a closer look.",
           "ogTitle": "Asili Design's work",
           "ogDescription": "Business platforms, AI automations and web products — every project starts from a real need and ends as a tool that lasts."
         }

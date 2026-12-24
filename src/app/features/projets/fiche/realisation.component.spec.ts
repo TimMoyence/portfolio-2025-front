@@ -90,7 +90,7 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
         expect(parties).toEqual([
           ['Le défi', realisation.recit.defi],
           ['Ce que j’ai construit', realisation.recit.construit],
-          ['Le résultat', realisation.recit.resultat],
+          ['Aujourd’hui', realisation.recit.resultat],
         ]);
         expect(texte(appel)).toBe('Un projet comparable\u00a0? Parlons de votre site');
         expect(appel?.getAttribute('href')).toBe(`/contact?besoin=${besoin}`);

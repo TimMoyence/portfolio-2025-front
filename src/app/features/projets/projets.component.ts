@@ -29,14 +29,14 @@ import { carteDeRealisation, FAMILLES_DE_REALISATIONS, REALISATIONS } from './re
 export class ProjetsComponent {
   protected readonly titre: readonly MorceauDeTitre[] = [
     {
-      texte: $localize`:Titre des réalisations, première ligne@@projetsHeroTitreDebut:Des preuves,`,
+      texte: $localize`:Titre des réalisations, première ligne@@projetsHeroTitreDebut:Des projets`,
     },
     {
-      texte: $localize`:Titre des réalisations, avant l’accent@@projetsHeroTitreSuite:pas des `,
+      texte: $localize`:Titre des réalisations, avant l’accent@@projetsHeroTitreSuite:à regarder `,
       aLaLigne: true,
     },
     {
-      texte: $localize`:Titre des réalisations, en accent@@projetsHeroTitreAccent:promesses`,
+      texte: $localize`:Titre des réalisations, en accent@@projetsHeroTitreAccent:de près`,
       accent: true,
     },
     { texte: '.' },

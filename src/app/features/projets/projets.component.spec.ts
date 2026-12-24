@@ -9,11 +9,11 @@ describe('ProjetsComponent', () => {
     expect(page.composant).toBeTruthy();
   });
 
-  it('should render a single hero title (preuves, pas promesses)', () => {
+  it('should render a single hero title (des projets à regarder de près)', () => {
     const headings = page.racine.querySelectorAll('h1');
     expect(headings.length).toBe(1);
-    expect(headings[0]?.textContent).toContain('Des preuves');
-    expect(headings[0]?.textContent).toContain('promesses');
+    expect(headings[0]?.textContent).toContain('Des projets');
+    expect(headings[0]?.textContent).toContain('de près');
   });
 
   it('should compose the Asili sections (hero, projects-grid, méthode, bande CTA)', () => {

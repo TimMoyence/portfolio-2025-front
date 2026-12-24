@@ -3,7 +3,7 @@ import { alphaDe } from '../../../../src/testing/rendu/contraste';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ouvrirALaTaille, sansAnimationNiContenu } from '../../ouvrir';
 
-const ADRESSES = ['mailto:moyencet@gmail.com', 'tel:+33698503282'];
+const ADRESSES = ['mailto:contact@asilidesign.fr', 'tel:+33698503282'];
 
 const COORDONNEES = ADRESSES.map((adresse) => `.hero a[href="${adresse}"]`);
 

@@ -83,7 +83,7 @@ describe('SEO-6 · les coordonnées affichées se lisent dans l entreprise du r�
 
   it('SEO-6 · les moyens de contact et la carte du site viennent de l entreprise servie', () => {
     expect(CONTACT_METHODS.map(({ value, href }) => [value, href])).toEqual([
-      ['moyencet@gmail.com', 'mailto:moyencet@gmail.com'],
+      ['contact@asilidesign.fr', 'mailto:contact@asilidesign.fr'],
       ['+33 6 98 50 32 82', 'tel:+33698503282'],
       ['Bordeaux, 33100, France', CARTE_DU_SITE],
     ]);
