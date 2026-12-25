@@ -101,7 +101,7 @@ describe('ContactComponent', () => {
       expect(await saisir('#message', 'a'.repeat(9))).toEqual({
         minlength: { requiredLength: 10, actualLength: 9 },
       });
-      expect(texteDuBlocDuChamp(page.fixture, '#message')).toContain(
+      expect(texteDuBlocDuChamp(page.fixture, '#message', 'div')).toContain(
         'Ce champ doit contenir au moins 10 caractères.',
       );
       expect(await saisir('#message', 'a'.repeat(2001))).toEqual({
@@ -132,7 +132,7 @@ describe('ContactComponent', () => {
 
     it('refuse un téléphone que le back refuse, et le dit sous le champ', async () => {
       expect(await saisir('#phone', '06 98 a0 32 82')).toEqual({ phone: true });
-      expect(texteDuBlocDuChamp(page.fixture, '#phone')).toContain(
+      expect(texteDuBlocDuChamp(page.fixture, '#phone', 'div')).toContain(
         'Merci d’entrer un numéro de téléphone valide.',
       );
       expect(await saisir('#phone', '06 98 40 32 82')).toBeNull();

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const ECART_DES_CHAMPS = 12;
+const ECART_AU_LIBELLE_SUIVANT = { min: 12, max: 16 };
 
 for (const largeur of [1440, 1024]) {
   test(`VIT2-02 · /contact en ${largeur} px : les quatre champs d identité se suivent sans trou à côté du message`, async ({
@@ -12,12 +12,14 @@ for (const largeur of [1440, 1024]) {
       const boite = await page.locator(`#${id}`).boundingBox();
       return boite ? Math.round(boite.y + boite.height) : Number.NaN;
     };
-    const haut = async (id: string) =>
-      Math.round((await page.locator(`#${id}`).boundingBox())?.y ?? Number.NaN);
+    const hautDuLibelle = async (id: string) =>
+      Math.round((await page.locator(`label[for="${id}"]`).boundingBox())?.y ?? Number.NaN);
+    const ecarts = [
+      (await hautDuLibelle('email')) - (await bas('firstName')),
+      (await hautDuLibelle('phone')) - (await bas('lastName')),
+    ];
 
-    expect([await haut('email'), await haut('phone')]).toEqual([
-      (await bas('firstName')) + ECART_DES_CHAMPS,
-      (await bas('lastName')) + ECART_DES_CHAMPS,
-    ]);
+    expect(Math.min(...ecarts)).toBeGreaterThanOrEqual(ECART_AU_LIBELLE_SUIVANT.min);
+    expect(Math.max(...ecarts)).toBeLessThanOrEqual(ECART_AU_LIBELLE_SUIVANT.max);
   });
 }

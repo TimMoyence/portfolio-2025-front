@@ -175,8 +175,6 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     websiteLabel: $localize`:audit.form.websiteLabel@@auditFormWebsiteLabel:Nom du site ou URL`,
     websitePlaceholder: $localize`:audit.form.websitePlaceholder@@auditFormWebsitePlaceholder:ex. https://votresite.fr`,
     contactMethodLabel: $localize`:audit.form.contactMethodLabel@@auditFormContactMethodLabel:Méthode de contact`,
-    emailOption: $localize`:audit.form.contactEmail@@auditFormContactEmail:Email`,
-    phoneOption: $localize`:audit.form.contactPhone@@auditFormContactPhone:Téléphone`,
     contactValueLabel: $localize`:audit.form.contactValueLabel@@auditFormContactValueLabel:Coordonnée`,
     emailPlaceholder: $localize`:audit.form.emailPlaceholder@@auditFormEmailPlaceholder:ex. hello@votresite.fr`,
     phonePlaceholder: $localize`:audit.form.phonePlaceholder@@auditFormPhonePlaceholder:ex. ${COORDONNEES_DU_SITE.telephone}:telephone:`,
@@ -190,6 +188,17 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J'accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
     rgpdError: $localize`:audit.form.rgpdError@@auditFormRgpdError:Votre consentement est obligatoire pour lancer le diagnostic.`,
   };
+
+  protected readonly methodesDeContact: readonly {
+    readonly id: AuditContactMethod;
+    readonly libelle: string;
+  }[] = [
+    { id: 'EMAIL', libelle: $localize`:audit.form.contactEmail@@auditFormContactEmail:Email` },
+    {
+      id: 'PHONE',
+      libelle: $localize`:audit.form.contactPhone@@auditFormContactPhone:Téléphone`,
+    },
+  ];
 
   auditFormState: AuditRequestPayload = formulaireVierge();
 

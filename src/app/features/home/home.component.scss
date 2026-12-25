@@ -106,6 +106,14 @@ $deux-colonnes: 1024px;
   color: var(--menthe);
 }
 
+.appel-du-plan {
+  margin-top: calc(-1 * var(--s-3));
+
+  @media (min-width: $deux-colonnes) {
+    display: none;
+  }
+}
+
 .guide-split {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;

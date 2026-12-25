@@ -1,267 +1,268 @@
-<app-asili-hero [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead" />
+<div class="ouverture">
+  <app-asili-hero courte [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead" />
 
-<section class="wrap py-4 grid gap-6 grid-cols-12">
-  <div class="rounded-form border border-scheme-border bg-scheme-surface p-6 col-span-12">
-    <h2 class="font-heading heading-h3 text-h3 mb-2">{{ formLabels.title }}</h2>
-    <p class="text-sm md:text-base text-scheme-text-muted mb-6">
-      {{ formLabels.description }}
-    </p>
+  <section class="wrap pb-4 grid gap-6 grid-cols-12">
+    <div
+      class="rounded-form border border-scheme-border bg-scheme-surface p-6 col-span-12 lg:col-span-6 lg:col-start-7"
+    >
+      <h2 class="font-heading heading-h3 text-h3 mb-2">{{ formLabels.title }}</h2>
+      <p class="text-sm md:text-base text-scheme-text-muted mb-4">
+        {{ formLabels.description }}
+      </p>
 
-    <form #auditForm="ngForm" class="grid gap-4" (ngSubmit)="submit(auditForm)">
-      <input appHoneypot name="website" [(ngModel)]="auditFormState.website" />
-      <label class="text-sm md:text-base font-semibold" for="websiteName">{{
-        formLabels.websiteLabel
-      }}</label>
-      <input
-        id="websiteName"
-        name="websiteName"
-        type="text"
-        required
-        [appBornesDeSaisie]="bornesDuNomDeSite"
-        [(ngModel)]="auditFormState.websiteName"
-        [placeholder]="formLabels.websitePlaceholder"
-        class="mt-2 block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
-        #websiteCtrl="ngModel"
-        [class.border-scheme-danger]="websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)"
-      />
-      @if (websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)) {
-        <p
-          appFieldErrors
-          class="mt-1 text-sm md:text-base text-scheme-danger"
-          [errors]="websiteCtrl.errors"
-        ></p>
-      }
-
-      <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
-        <div
-          class="md:col-span-3 lg:col-span-2 md:flex md:flex-col md:justify-center md:items-center"
-        >
-          <p class="text-sm md:text-base font-semibold mb-3">
-            {{ formLabels.contactMethodLabel }}
-          </p>
-          <div class="flex items-center gap-4 select-none">
-            <span
-              class="text-sm md:text-base font-semibold transition-all duration-200"
-              [ngClass]="
-                auditFormState.contactMethod === 'EMAIL'
-                  ? 'text-scheme-accent'
-                  : 'text-scheme-text-muted opacity-80'
-              "
-            >
-              {{ formLabels.emailOption }}
-            </span>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                class="peer sr-only"
-                [checked]="auditFormState.contactMethod === 'PHONE'"
-                (change)="onContactMethodToggle($event)"
-              />
-              <span
-                class="relative h-8 w-14 rounded-full bg-scheme-background border border-scheme-champ transition-all duration-300 peer-checked:bg-scheme-accent peer-focus-visible:ring-4 peer-focus-visible:ring-scheme-accent-focus shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)]"
-              ></span>
-              <span
-                class="absolute left-1 top-1 h-6 w-6 rounded-full bg-white transition-all duration-300 peer-checked:translate-x-6 shadow-[0_10px_20px_rgba(0,0,0,0.18),0_1px_2px_rgba(0,0,0,0.12)]"
-              ></span>
-              <span
-                class="pointer-events-none absolute left-1 top-1 h-6 w-6 rounded-full opacity-70 transition-all duration-300 peer-checked:translate-x-6 bg-gradient-to-b from-white/70 to-white/5"
-              ></span>
-            </label>
-            <span
-              class="text-sm md:text-base font-semibold transition-colors"
-              [ngClass]="
-                auditFormState.contactMethod === 'PHONE'
-                  ? 'text-scheme-accent'
-                  : 'text-scheme-text-muted'
-              "
-            >
-              {{ formLabels.phoneOption }}
-            </span>
-          </div>
-        </div>
-
-        <div class="md:ms-4 lg:ms-4 md:col-span-3 lg:col-span-4">
-          <label class="text-sm md:text-base font-semibold" for="contactValue">{{
-            formLabels.contactValueLabel
+      <form #auditForm="ngForm" class="grid gap-4" (ngSubmit)="submit(auditForm)">
+        <input appHoneypot name="website" [(ngModel)]="auditFormState.website" />
+        <div>
+          <label class="text-sm md:text-base font-semibold" for="websiteName">{{
+            formLabels.websiteLabel
           }}</label>
           <input
-            id="contactValue"
-            name="contactValue"
-            [type]="contactInputType"
+            id="websiteName"
+            name="websiteName"
+            type="text"
             required
-            [appBornesDeSaisie]="bornesDuContact"
-            [appFormatDeContact]="auditFormState.contactMethod === 'PHONE' ? 'telephone' : 'email'"
-            [(ngModel)]="auditFormState.contactValue"
-            [placeholder]="contactPlaceholder"
+            [appBornesDeSaisie]="bornesDuNomDeSite"
+            [(ngModel)]="auditFormState.websiteName"
+            [placeholder]="formLabels.websitePlaceholder"
             class="mt-2 block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
-            #contactCtrl="ngModel"
+            #websiteCtrl="ngModel"
             [class.border-scheme-danger]="
-              contactCtrl.invalid && (contactCtrl.touched || isSubmitted)
+              websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)
             "
           />
-          @if (contactCtrl.invalid && (contactCtrl.touched || isSubmitted)) {
+          @if (websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)) {
             <p
               appFieldErrors
               class="mt-1 text-sm md:text-base text-scheme-danger"
-              [errors]="contactCtrl.errors"
-              [email]="auditFormState.contactMethod === 'EMAIL'"
-              [phone]="auditFormState.contactMethod === 'PHONE'"
+              [errors]="websiteCtrl.errors"
             ></p>
           }
         </div>
-      </div>
-      <label class="flex items-start gap-2 text-sm md:text-base text-scheme-text" for="rgpdConsent">
-        <input
-          id="rgpdConsent"
-          name="rgpdConsent"
-          type="checkbox"
-          required
-          [(ngModel)]="rgpdConsent"
-          class="mt-1 h-4 w-4 accent-scheme-accent"
-          #rgpdCtrl="ngModel"
-        />
-        <span [innerHTML]="formLabels.rgpdLabel"></span>
-      </label>
 
-      <button
-        type="submit"
-        class="mt-2 inline-flex items-center justify-center rounded-button bg-scheme-accent px-6 py-3 text-sm md:text-base font-semibold text-scheme-on-accent transition-colors hover:bg-scheme-accent-hover disabled:opacity-60"
-        [disabled]="isSubmitting || !auditForm.form.valid || !rgpdConsent"
-      >
-        {{ formLabels.submit }}
-      </button>
-
-      @if (errorMessage) {
-        <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>{{ errorMessage }}</p>
-      }
-      @if (successMessage) {
-        <p class="text-sm text-scheme-success" role="status" appDansLaVue>
-          {{ successMessage }}
-        </p>
-      }
-
-      @if (auditId) {
-        <p class="text-xs text-scheme-text-muted" i18n="@@auditIdLabel">
-          N° de diagnostic&nbsp;: {{ auditId }}
-        </p>
-      }
-
-      @if (isAuditRunning) {
-        <div class="mt-3 rounded-form border border-scheme-border p-3 bg-scheme-background">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-semibold" i18n="@@auditProgressLabel"
-              >Progression du diagnostic</span
-            >
-            <span class="text-sm">{{ auditProgress }}%</span>
-          </div>
-          <div class="h-2 w-full rounded-full bg-scheme-surface overflow-hidden">
+        <div class="grid gap-4">
+          <fieldset>
+            <legend class="text-sm md:text-base font-semibold">
+              {{ formLabels.contactMethodLabel }}
+            </legend>
             <div
-              class="h-2 bg-scheme-accent transition-all duration-300"
-              [style.width.%]="auditProgress"
-            ></div>
-          </div>
-          <p class="text-sm text-scheme-text-muted mt-2">{{ auditStep }}</p>
-
-          @if (
-            auditPhaseLabel ||
-            auditCurrentUrl ||
-            auditIaTask ||
-            auditSectionBadges.length ||
-            auditRecentCompletedUrls.length
-          ) {
-            <div
-              class="mt-3 rounded-form border border-scheme-border bg-scheme-surface p-3 space-y-2"
+              class="relative mt-2 grid grid-cols-2 rounded-full border border-scheme-champ text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[color:var(--glow)]"
             >
-              @if (auditPhaseLabel) {
-                <p class="text-xs uppercase tracking-wide text-scheme-text-muted">
-                  {{ auditPhaseLabel }}
-                </p>
+              @for (methode of methodesDeContact; track methode.id) {
+                @let choisie = auditFormState.contactMethod === methode.id;
+                <span
+                  [id]="'methode-' + methode.id"
+                  class="flex min-h-11 items-center justify-center rounded-full transition-colors"
+                  [ngClass]="
+                    choisie
+                      ? 'bg-scheme-accent text-scheme-on-accent forced-colors:underline print:underline'
+                      : 'text-scheme-text'
+                  "
+                >
+                  {{ methode.libelle }}
+                </span>
               }
-              @if (auditIaTask || auditIaSubTask) {
-                <p class="text-sm text-scheme-text">
-                  <span class="font-semibold">{{ auditIaTask || iaTaskFallback }}</span>
-                  @if (auditIaSubTask) {
-                    <span> · {{ auditIaSubTask }}</span>
-                  }
-                </p>
-              }
-              @if (auditCurrentUrl) {
-                <p class="text-xs text-scheme-text-muted break-all">
-                  <span class="font-semibold" i18n="@@auditCurrentUrlLabel">URL en cours:</span>
-                  {{ auditCurrentUrl }}
-                </p>
-              }
-
-              @if (auditSectionBadges.length) {
-                <div class="flex flex-wrap gap-2">
-                  @for (badge of auditSectionBadges; track badge.key) {
-                    <span
-                      class="text-xs px-2 py-1 rounded-full border"
-                      [class]="sectionBadgeClass(badge.status)"
-                    >
-                      {{ badge.label }}: {{ badge.status }}
-                    </span>
-                  }
-                </div>
-              }
-
-              @if (auditRecentCompletedUrls.length) {
-                <div>
-                  <p
-                    class="text-xs font-semibold text-scheme-text-muted mb-1"
-                    i18n="@@auditRecentPagesLabel"
-                  >
-                    Dernières pages terminées:
-                  </p>
-                  <ul class="space-y-1">
-                    @for (url of auditRecentCompletedUrls; track url) {
-                      <li class="text-xs text-scheme-text-muted break-all">
-                        {{ url }}
-                      </li>
-                    }
-                  </ul>
-                </div>
-              }
+              <input
+                type="checkbox"
+                aria-labelledby="methode-PHONE"
+                class="absolute inset-y-0 left-1/2 h-full w-1/2 cursor-pointer appearance-none rounded-full checked:left-0 focus-visible:outline-none"
+                [checked]="auditFormState.contactMethod === 'PHONE'"
+                (change)="onContactMethodToggle($event)"
+              />
             </div>
-          }
-        </div>
-      }
+          </fieldset>
 
-      @if (clientReport) {
-        <div class="mt-4">
-          <app-audit-client-report-section
-            [clientReport]="clientReport"
-          ></app-audit-client-report-section>
+          <div>
+            <label class="text-sm md:text-base font-semibold" for="contactValue">{{
+              formLabels.contactValueLabel
+            }}</label>
+            <input
+              id="contactValue"
+              name="contactValue"
+              [type]="contactInputType"
+              required
+              [appBornesDeSaisie]="bornesDuContact"
+              [appFormatDeContact]="
+                auditFormState.contactMethod === 'PHONE' ? 'telephone' : 'email'
+              "
+              [(ngModel)]="auditFormState.contactValue"
+              [placeholder]="contactPlaceholder"
+              class="mt-2 block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+              #contactCtrl="ngModel"
+              [class.border-scheme-danger]="
+                contactCtrl.invalid && (contactCtrl.touched || isSubmitted)
+              "
+            />
+            @if (contactCtrl.invalid && (contactCtrl.touched || isSubmitted)) {
+              <p
+                appFieldErrors
+                class="mt-1 text-sm md:text-base text-scheme-danger"
+                [errors]="contactCtrl.errors"
+                [email]="auditFormState.contactMethod === 'EMAIL'"
+                [phone]="auditFormState.contactMethod === 'PHONE'"
+              ></p>
+            }
+          </div>
         </div>
-      } @else if (auditSummary?.ready && auditSummary?.summaryText) {
-        <div
-          data-testid="resume-du-diagnostic"
-          class="mt-3 rounded-form border border-scheme-border p-4 bg-scheme-background"
+        <label
+          class="flex items-start gap-2 text-sm md:text-base text-scheme-text"
+          for="rgpdConsent"
         >
-          <p class="text-sm font-semibold text-scheme-success">
-            <span i18n="@@auditResumeTitle">Résumé de votre diagnostic</span>
-          </p>
-          <p class="text-sm text-scheme-text mt-2 whitespace-pre-line">
-            {{ formattedSummaryText }}
-          </p>
+          <input
+            id="rgpdConsent"
+            name="rgpdConsent"
+            type="checkbox"
+            required
+            [(ngModel)]="rgpdConsent"
+            class="mt-1 h-4 w-4 accent-scheme-accent"
+            #rgpdCtrl="ngModel"
+          />
+          <span [innerHTML]="formLabels.rgpdLabel"></span>
+        </label>
 
-          @if (scoreEntries.length) {
-            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
-              @for (item of scoreEntries; track item.key) {
-                <div class="rounded-form border border-scheme-border bg-scheme-surface p-2">
-                  <p class="text-xs uppercase tracking-wide text-scheme-text-muted">
-                    {{ item.nom }}
-                  </p>
-                  <p class="text-lg font-semibold">{{ item.score }}/100</p>
-                </div>
-              }
+        <button
+          type="submit"
+          class="mt-2 inline-flex items-center justify-center rounded-button bg-scheme-accent px-6 py-3 text-sm md:text-base font-semibold text-scheme-on-accent transition-colors hover:bg-scheme-accent-hover disabled:opacity-60"
+          [disabled]="isSubmitting || !auditForm.form.valid || !rgpdConsent"
+        >
+          {{ formLabels.submit }}
+        </button>
+
+        @if (errorMessage) {
+          <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>{{ errorMessage }}</p>
+        }
+        @if (successMessage) {
+          <p class="text-sm text-scheme-success" role="status" appDansLaVue>
+            {{ successMessage }}
+          </p>
+        }
+
+        @if (auditId) {
+          <p class="text-xs text-scheme-text-muted" i18n="@@auditIdLabel">
+            N° de diagnostic&nbsp;: {{ auditId }}
+          </p>
+        }
+
+        @if (isAuditRunning) {
+          <div class="mt-3 rounded-form border border-scheme-border p-3 bg-scheme-background">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold" i18n="@@auditProgressLabel"
+                >Progression du diagnostic</span
+              >
+              <span class="text-sm">{{ auditProgress }}%</span>
             </div>
-          }
-        </div>
-      }
-    </form>
-  </div>
-</section>
+            <div class="h-2 w-full rounded-full bg-scheme-surface overflow-hidden">
+              <div
+                class="h-2 bg-scheme-accent transition-all duration-300"
+                [style.width.%]="auditProgress"
+              ></div>
+            </div>
+            <p class="text-sm text-scheme-text-muted mt-2">{{ auditStep }}</p>
+
+            @if (
+              auditPhaseLabel ||
+              auditCurrentUrl ||
+              auditIaTask ||
+              auditSectionBadges.length ||
+              auditRecentCompletedUrls.length
+            ) {
+              <div
+                class="mt-3 rounded-form border border-scheme-border bg-scheme-surface p-3 space-y-2"
+              >
+                @if (auditPhaseLabel) {
+                  <p class="text-xs uppercase tracking-wide text-scheme-text-muted">
+                    {{ auditPhaseLabel }}
+                  </p>
+                }
+                @if (auditIaTask || auditIaSubTask) {
+                  <p class="text-sm text-scheme-text">
+                    <span class="font-semibold">{{ auditIaTask || iaTaskFallback }}</span>
+                    @if (auditIaSubTask) {
+                      <span> · {{ auditIaSubTask }}</span>
+                    }
+                  </p>
+                }
+                @if (auditCurrentUrl) {
+                  <p class="text-xs text-scheme-text-muted break-all">
+                    <span class="font-semibold" i18n="@@auditCurrentUrlLabel">URL en cours:</span>
+                    {{ auditCurrentUrl }}
+                  </p>
+                }
+
+                @if (auditSectionBadges.length) {
+                  <div class="flex flex-wrap gap-2">
+                    @for (badge of auditSectionBadges; track badge.key) {
+                      <span
+                        class="text-xs px-2 py-1 rounded-full border"
+                        [class]="sectionBadgeClass(badge.status)"
+                      >
+                        {{ badge.label }}: {{ badge.status }}
+                      </span>
+                    }
+                  </div>
+                }
+
+                @if (auditRecentCompletedUrls.length) {
+                  <div>
+                    <p
+                      class="text-xs font-semibold text-scheme-text-muted mb-1"
+                      i18n="@@auditRecentPagesLabel"
+                    >
+                      Dernières pages terminées:
+                    </p>
+                    <ul class="space-y-1">
+                      @for (url of auditRecentCompletedUrls; track url) {
+                        <li class="text-xs text-scheme-text-muted break-all">
+                          {{ url }}
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </form>
+    </div>
+  </section>
+</div>
+
+@if (clientReport || auditSummary?.ready) {
+  <section class="wrap pb-4">
+    @if (clientReport) {
+      <div class="mt-4">
+        <app-audit-client-report-section
+          [clientReport]="clientReport"
+        ></app-audit-client-report-section>
+      </div>
+    } @else if (auditSummary?.ready && auditSummary?.summaryText) {
+      <div
+        data-testid="resume-du-diagnostic"
+        class="mt-3 rounded-form border border-scheme-border p-4 bg-scheme-background"
+      >
+        <p class="text-sm font-semibold text-scheme-success">
+          <span i18n="@@auditResumeTitle">Résumé de votre diagnostic</span>
+        </p>
+        <p class="text-sm text-scheme-text mt-2 whitespace-pre-line">
+          {{ formattedSummaryText }}
+        </p>
+
+        @if (scoreEntries.length) {
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
+            @for (item of scoreEntries; track item.key) {
+              <div class="rounded-form border border-scheme-border bg-scheme-surface p-2">
+                <p class="text-xs uppercase tracking-wide text-scheme-text-muted">
+                  {{ item.nom }}
+                </p>
+                <p class="text-lg font-semibold">{{ item.score }}/100</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </section>
+}
 
 <section class="wrap py-4 grid gap-6 grid-cols-12">
   <div

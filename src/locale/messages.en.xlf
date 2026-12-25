@@ -645,8 +645,8 @@
         <note category="location">src/app/features/contact/contact.component.html:124,126</note>
       </notes>
       <segment>
-        <source>J&apos;accepte les conditions</source>
-        <target>I accept the terms and conditions</target>
+        <source>J&apos;accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;" dispEnd="&lt;/a&gt;">conditions</pc></source>
+        <target>I accept the <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;" dispEnd="&lt;/a&gt;">terms and conditions</pc></target>
       </segment>
     </unit>
 

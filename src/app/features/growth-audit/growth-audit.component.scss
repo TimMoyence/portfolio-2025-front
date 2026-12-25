@@ -1,3 +1,27 @@
 :host {
   display: block;
 }
+
+@media (min-width: 1024px) {
+  .ouverture {
+    --part-du-texte: 46%;
+    display: grid;
+  }
+
+  .ouverture > * {
+    grid-area: 1 / 1;
+  }
+
+  .ouverture > section {
+    position: relative;
+    z-index: 2;
+    align-content: start;
+    width: 100%;
+    padding-top: var(--s-3);
+    pointer-events: none;
+  }
+
+  .ouverture > section > * {
+    pointer-events: auto;
+  }
+}

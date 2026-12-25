@@ -71,7 +71,10 @@ for (const chemin of PAGES_DE_VENTE) {
   });
 }
 
+const CIEL_LE_PLUS_HAUT = '2026-12-25T12:00:00Z';
+
 test('RYT-1 · au téléphone, l accueil et le pied de page raccourcissent', async ({ page }) => {
+  await page.clock.setFixedTime(CIEL_LE_PLUS_HAUT);
   await ouvrirALaTaille(page, '/', TELEPHONE);
 
   expect(await hauteurDe(page, 'footer')).toBeLessThanOrEqual(900);

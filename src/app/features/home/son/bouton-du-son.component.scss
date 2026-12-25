@@ -48,6 +48,26 @@ button {
   }
 }
 
+.libelle {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  button {
+    display: flex;
+    gap: 11px;
+    width: auto;
+    padding-inline: 15px;
+    border-radius: 22px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .libelle {
+    display: inline;
+  }
+}
+
 .onde {
   position: relative;
   display: flex;

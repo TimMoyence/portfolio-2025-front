@@ -20,10 +20,11 @@ interface SonDuCiel {
   standalone: true,
   template: `
     @if (possible()) {
-      <button type="button" [attr.aria-label]="libelle()" [title]="libelle()" (click)="basculer()">
+      <button type="button" [attr.aria-label]="libelle()" (click)="basculer()">
         <span class="onde" [class.active]="son()" aria-hidden="true"
           ><i></i><i></i><i></i><i></i
         ></span>
+        <span class="libelle">{{ libelle() }}</span>
       </button>
     }
   `,

@@ -76,3 +76,12 @@ for (const taille of [24, 32] as const) {
     expect(bords).toEqual([320, 360, 390].map((largeur) => ({ largeur, dedans: true })));
   });
 }
+
+test('BAN-2 · le bandeau arrive même si le navigateur n est jamais au repos', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestIdleCallback = () => 0;
+  });
+  await page.goto('/');
+
+  await expect(page.locator('.cookie-banner')).toBeVisible({ timeout: 10_000 });
+});

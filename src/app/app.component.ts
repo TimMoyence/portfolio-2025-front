@@ -64,7 +64,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
       </main>
       @if (coquille()) {
         <app-footer></app-footer>
-        @defer (on idle) {
+        @defer (on idle; on timer(2s)) {
           <app-cookie-banner></app-cookie-banner>
         }
       }

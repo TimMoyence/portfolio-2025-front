@@ -18,7 +18,7 @@
 <section class="pb-10 md:pb-12 lg:pb-16">
   <div class="wrap">
     <form
-      class="grid gap-3 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-cols-2 md:p-8"
+      class="grid gap-4 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-cols-2 md:p-8"
       #contactFormRef="ngForm"
       (ngSubmit)="handleContactSubmit(contactFormRef)"
     >
@@ -65,8 +65,8 @@
         }
       </div>
 
-      <fieldset class="flex w-full flex-wrap gap-2 pb-5 pt-3 md:col-span-2">
-        <legend class="mb-3 md:mb-4 font-medium text-scheme-text" i18n="@@contactFormActivite">
+      <fieldset class="flex w-full flex-wrap gap-2 pb-2 md:col-span-2">
+        <legend class="mb-2 font-medium text-scheme-text" i18n="@@contactFormActivite">
           Votre activité
         </legend>
         @let activite = contactFormRef.controls['role'];
@@ -103,9 +103,20 @@
         }
       </fieldset>
 
-      <div class="grid grid-cols-1 content-start gap-3 lg:grid-cols-2">
+      <div class="grid grid-cols-1 content-start gap-4 lg:grid-cols-2">
         @for (field of contactFields; track field.key) {
-          <div class="relative">
+          <div class="grid content-start gap-2">
+            <label
+              [for]="field.key"
+              class="font-medium"
+              [ngClass]="enErreur(control) ? 'text-scheme-danger' : 'text-scheme-text'"
+            >
+              {{ field.label }}
+              @if (!field.required) {
+                <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
+              }
+            </label>
+
             <input
               [type]="field.type"
               [id]="field.key"
@@ -115,33 +126,12 @@
               [required]="field.required"
               [appBornesDeSaisie]="field.bornes ?? null"
               [appFormatDeContact]="field.format ?? null"
-              placeholder=" "
-              class="peer block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+              class="block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
               #control="ngModel"
               [attr.aria-invalid]="enErreur(control) || null"
               [attr.aria-describedby]="enErreur(control) ? field.key + '-erreur' : null"
               [class.border-scheme-danger]="enErreur(control)"
             />
-
-            <label
-              [for]="field.key"
-              class="absolute left-3 px-1 text-sm font-medium pointer-events-none transition-all duration-200 peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-focus:text-scheme-accent peer-focus:bg-scheme-background"
-              [ngClass]="
-                (contactForm[field.key]
-                  ? '-top-3 text-sm md:text-base bg-scheme-background '
-                  : 'top-2 text-sm bg-transparent ') +
-                (enErreur(control)
-                  ? 'text-scheme-danger'
-                  : contactForm[field.key]
-                    ? 'text-scheme-accent'
-                    : 'text-scheme-text')
-              "
-            >
-              {{ field.label }}
-              @if (!field.required) {
-                <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
-              }
-            </label>
 
             @if (enErreur(control)) {
               <p
@@ -157,38 +147,28 @@
         }
       </div>
 
-      <div class="relative">
+      <div class="flex flex-col gap-2">
+        <label
+          for="message"
+          class="font-medium"
+          [ngClass]="enErreur(messageCtrl) ? 'text-scheme-danger' : 'text-scheme-text'"
+          i18n="@@contactFormMessageLabel"
+        >
+          Votre projet
+        </label>
+
         <textarea
           id="message"
           name="message"
           required
           [appBornesDeSaisie]="bornesDuMessage"
           [(ngModel)]="contactForm.message"
-          placeholder=" "
-          class="peer block w-full min-h-[11.25rem] rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+          class="block w-full min-h-[11.25rem] grow rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
           #messageCtrl="ngModel"
           [attr.aria-invalid]="enErreur(messageCtrl) || null"
           [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"
           [class.border-scheme-danger]="enErreur(messageCtrl)"
         ></textarea>
-
-        <label
-          for="message"
-          class="absolute left-3 px-1 text-sm font-medium pointer-events-none transition-all duration-200 peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-focus:text-scheme-accent peer-focus:bg-scheme-background"
-          [ngClass]="
-            (contactForm.message
-              ? '-top-3 text-sm md:text-base bg-scheme-background '
-              : 'top-2 text-sm bg-transparent ') +
-            (enErreur(messageCtrl)
-              ? 'text-scheme-danger'
-              : contactForm.message
-                ? 'text-scheme-accent'
-                : 'text-scheme-text')
-          "
-          i18n="@@contactFormMessageLabel"
-        >
-          Votre projet
-        </label>
 
         @if (enErreur(messageCtrl)) {
           <p
@@ -212,7 +192,10 @@
             [attr.aria-invalid]="enErreur(termsCtrl) || null"
             [attr.aria-describedby]="enErreur(termsCtrl) ? 'terms-erreur' : null"
           />
-          <span class="text-scheme-text" i18n="@@contactFormTerms">J'accepte les conditions</span>
+          <span class="text-scheme-text" i18n="@@contactFormTerms"
+            >J'accepte les
+            <a routerLink="/terms" target="_blank" class="underline">conditions</a></span
+          >
         </label>
         @if (enErreur(termsCtrl)) {
           <p

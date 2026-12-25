@@ -33,4 +33,5 @@ beforeAll(async () => {
 
 afterEach(() => {
   localStorage.removeItem(CLE_DE_LA_FENETRE);
+  document.documentElement.removeAttribute('data-fond');
 });

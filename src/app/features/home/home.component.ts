@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AtlasComponent, type FamilleDuCiel } from '../../shared/components/atlas/atlas.component';
@@ -30,6 +31,7 @@ import {
   selector: 'app-home',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     FiletDeSectionDirective,
     AsiliHeroComponent,

@@ -81,24 +81,27 @@
 }
 
 .proj-body {
+  flex: 1;
   padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .proj-meta {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .proj h3 {
-  font-size: 1.3125rem;
+  font-size: 1.75rem;
 }
 
 .proj p {
-  font-size: 0.90625rem;
+  font-size: 1rem;
   color: var(--text-mute);
 }
 
@@ -114,11 +117,24 @@
     grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr);
     align-items: center;
     gap: 8px 24px;
-    padding-block: 14px;
+    padding-block: 12px;
+  }
+
+  h3 {
+    font-size: 1.3125rem;
+  }
+
+  p {
+    font-size: 0.90625rem;
+  }
+
+  .tag {
+    letter-spacing: 0;
   }
 
   .proj-meta {
-    order: 1;
+    margin-top: 0;
+    padding-top: 0;
   }
 }
 

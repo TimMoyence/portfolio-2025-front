@@ -15,7 +15,6 @@ module.exports = {
         'scheme-accent': 'var(--accent)',
         'scheme-accent-hover': 'var(--accent-appuye)',
         'scheme-accent-active': 'var(--accent-appuye)',
-        'scheme-accent-focus': 'rgba(var(--teal-rgb), 0.2)',
         'scheme-on-accent': 'var(--on-accent)',
         'scheme-danger': 'var(--danger)',
         'scheme-success': 'var(--success)',
