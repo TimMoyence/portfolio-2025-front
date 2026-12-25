@@ -2,11 +2,11 @@ import {
   cliquerLaPuce,
   liensAffiches,
   SECTIONS_ATTENDUES,
-} from '../../../../testing/dom/catalogue/catalogue-des-formations';
-import { montagePage } from '../../../../testing/page/montage-page';
-import { texteDe } from '../../../../testing/texte/textes-dom';
-import { FormationsListComponent } from './formations-list.component';
-import { FORMATIONS } from './formations-list.data';
+} from '../../../../../testing/dom/catalogue/catalogue-des-formations';
+import { montagePage } from '../../../../../testing/page/montage-page';
+import { texteDe } from '../../../../../testing/texte/textes-dom';
+import { FormationsListComponent } from '../formations-list.component';
+import { FORMATIONS } from '../formations-list.data';
 
 describe('CAT-03 · CAT-04 · statut sous une puce', () => {
   const page = montagePage(FormationsListComponent);

@@ -1,0 +1,54 @@
+@use '../../../../styles-shared/composants/lists';
+
+:host {
+  display: block;
+}
+
+ol {
+  @include lists.list-reset;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+li {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  justify-items: center;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    right: calc(50% + 1.375rem);
+    left: calc(-50% + 1.375rem);
+    height: 2px;
+    background: var(--teal-deep);
+    opacity: 0.4;
+  }
+}
+
+svg {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  fill: none;
+  stroke: var(--teal-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+li:last-child svg {
+  background: var(--accent);
+  stroke: var(--on-accent);
+}

@@ -19,10 +19,9 @@ export interface FormationCard {
   description: string;
   meta: readonly FormationMeta[];
   price: string;
-  cta: string;
   variant: 'default' | 'live';
   parcours: Parcours;
-  assistants?: readonly string[];
+  slug?: SlugDeFormation;
 }
 
 export type Parcours =
@@ -56,20 +55,26 @@ export function parcoursDuCours(slug: string): Parcours {
   return parcours;
 }
 
-interface FormationGratuite extends Omit<FormationCard, 'meta' | 'price' | 'cta'> {
+interface FormationGratuite extends Omit<FormationCard, 'meta' | 'price'> {
   duree: string;
   format: string;
+  reperes?: readonly FormationMeta[];
 }
 
-function formationGratuite({ duree, format, ...carte }: FormationGratuite): FormationCard {
+function formationGratuite({
+  duree,
+  format,
+  reperes = [],
+  ...carte
+}: FormationGratuite): FormationCard {
   return {
     ...carte,
     meta: [
       { key: $localize`:@@formations-list.meta.duration:Durée`, value: duree },
+      ...reperes,
       { key: $localize`:@@formations-list.meta.format:Format`, value: format },
     ],
     price: $localize`:@@formations-list.price.free:Gratuit`,
-    cta: $localize`:@@formations-list.cta.view:Consulter`,
   };
 }
 
@@ -96,20 +101,37 @@ function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard 
 const FORMAT_A_LIRE = $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`;
 const FORMAT_A_HYPOTHESES = $localize`:@@formations-list.hypotheses.format:Hypothèses + atelier corrigé`;
 
-const NOMS_D_ASSISTANTS = ['ChatGPT', 'Claude', 'Copilot', 'Mistral', 'Gemini'];
-
-type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description' | 'assistants'> & {
-  readonly slug: SlugDeFormation;
+const ASSISTANTS: FormationMeta = {
+  key: $localize`:@@formations-list.meta.assistants:Pour`,
+  value: 'ChatGPT, Claude, Copilot, Mistral, Gemini',
 };
 
-function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): FormationCard {
+const SANS_PREREQUIS = $localize`:@@formations-list.prerequis.aucun:Aucun prérequis`;
+const LIRE_DU_CODE = $localize`:@@formations-list.prerequis.code:Savoir lire du code`;
+
+type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description'> & {
+  readonly slug: SlugDeFormation;
+  readonly prerequis?: string;
+};
+
+function formationEnLigne({
+  slug,
+  prerequis = SANS_PREREQUIS,
+  ...carte
+}: CarteDeFormationEnLigne): FormationCard {
+  const aHypotheses = FORMATIONS_A_HYPOTHESES.includes(slug);
   return formationGratuite({
     ...carte,
+    slug,
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
     parcours: formationDuSite(slug).public,
     duree: dureeDeLaFormation(slug),
-    format: FORMATIONS_A_HYPOTHESES.includes(slug) ? FORMAT_A_HYPOTHESES : FORMAT_A_LIRE,
+    format: aHypotheses ? FORMAT_A_HYPOTHESES : FORMAT_A_LIRE,
+    reperes: [
+      { key: $localize`:@@formations-list.meta.prerequis:Prérequis`, value: prerequis },
+      ...(aHypotheses ? [ASSISTANTS] : []),
+    ],
     variant: 'default',
   });
 }
@@ -117,48 +139,47 @@ function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): Formatio
 export const FORMATIONS: readonly FormationCard[] = [
   formationEnLigne({
     slug: 'prompt-grand-public',
-    assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.gp.badge:Écrire à une IA`,
-    description: $localize`:@@formations-list.gp.description:Jouer l’expert, promettre un pourboire, dire «\u00a0réfléchis bien\u00a0»\u00a0: évaluez six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.`,
+    description: $localize`:@@formations-list.gp.description:Vous saurez dire quelles habitudes reposent sur une étude, lire cette étude avec ses limites, puis réécrire une demande du quotidien.`,
   }),
   formationEnLigne({
     slug: 'automatiser-avec-ia',
     badge: $localize`:@@formations-list.automatiser.badge:IA au quotidien`,
-    description: $localize`:@@formations-list.automatiser.description:Une IA trie vos messages en quelques secondes, et se trompe parfois avec aplomb. Écrivez les règles qui lui laissent le travail et vous gardent la décision.`,
+    description: $localize`:@@formations-list.automatiser.description:Vous saurez choisir une tâche à confier à une IA, lui écrire des règles claires et garder la décision quand elle hésite.`,
   }),
   formationEnLigne({
     slug: 'prompt-decideurs',
-    assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dec.badge:IA en équipe`,
-    description: $localize`:@@formations-list.dec.description:Un guide de bonnes pratiques circule dans votre équipe\u00a0? Évaluez six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.`,
+    description: $localize`:@@formations-list.dec.description:Vous saurez choisir les conseils qui méritent leur place dans le guide de l’équipe, puis faire comparer trois devis sur des critères que vous contrôlez.`,
   }),
   formationEnLigne({
     slug: 'audit-seo-diy',
+    prerequis: $localize`:@@formations-list.prerequis.search-console:Avoir accès à la Search Console de son site`,
     badge: $localize`:@@formations-list.trouve.badge:Référencement (SEO)`,
-    description: $localize`:@@formations-list.trouve.description:Mes propres pages ont été montrées 2\u00a0930 fois sur Google, et choisies 3 fois. Apprenez à lire vos chiffres, puis à écrire un titre qui donne envie de cliquer.`,
+    description: $localize`:@@formations-list.trouve.description:Vous saurez lire les quatre chiffres de la Search Console, puis écrire un titre qui donne envie de cliquer.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-decideurs',
-    assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
-    description: $localize`:@@formations-list.icd.dec.description:Faire départager deux offres par une IA, lui demander de revoir sa réponse\u00a0: évaluez cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.`,
+    description: $localize`:@@formations-list.icd.dec.description:Vous saurez faire départager deux offres par une IA sans lui laisser la décision, puis faire contrôler le résumé d’un contrat.`,
   }),
   formationEnLigne({
     slug: 'prompt-developpeurs',
-    assistants: NOMS_D_ASSISTANTS,
+    prerequis: LIRE_DU_CODE,
     badge: $localize`:@@formations-list.dev.badge:Agents de code`,
-    description: $localize`:@@formations-list.dev.description:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches\u00a0: évaluez cinq conseils, puis réécrivez la demande faite à un agent de code.`,
+    description: $localize`:@@formations-list.dev.description:Vous saurez écrire une condition de fin qui s’observe dans le produit, et réclamer à un agent de code une preuve que vous pouvez rejouer.`,
   }),
   formationEnLigne({
     slug: 'prouver-son-code-avec-une-ia',
+    prerequis: LIRE_DU_CODE,
     badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
-    description: $localize`:@@formations-list.prouver.description:Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel\u00a0: un calcul d’horaires qui oubliait la pause de midi.`,
+    description: $localize`:@@formations-list.prouver.description:Vous saurez décrire un bug par un exemple, ici une pause de midi oubliée, obtenir un test qui le montre et distinguer une preuve d’une phrase rassurante.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-developpeurs',
-    assistants: NOMS_D_ASSISTANTS,
+    prerequis: LIRE_DU_CODE,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
-    description: $localize`:@@formations-list.icd.dev.description:Une IA relit le code d’une autre, se corrige, départage deux correctifs\u00a0: évaluez cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.`,
+    description: $localize`:@@formations-list.icd.dev.description:Vous saurez demander une relecture qui ne rend que des défauts prouvés, et garder la main quand une IA juge le travail d’une autre.`,
   }),
   coursEnSeance({
     slug: 'b1-01-proportions-pourcentages',
@@ -218,17 +239,17 @@ export const FORMATIONS: readonly FormationCard[] = [
   coursEnSeance({
     slug: 'b2-07-derivee-optimisation',
     title: $localize`:@@formations-list.b2-07.title:B2-07 — Dérivée et optimisation\u00a0: la pente, le sens, le sommet`,
-    description: $localize`:@@formations-list.b2-07.description:Revoir d’abord l’exponentielle, le logarithme et la boucle «\u00a0Tant que\u00a0» par des images du quotidien, puis dériver un polynôme et a e^(kx), étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+    description: $localize`:@@formations-list.b2-07.description:Revoir d’abord l’exponentielle, le logarithme et la boucle «\u00a0Tant que\u00a0» par des images du quotidien, puis dériver un polynôme et une exponentielle, étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
   coursEnSeance({
     slug: 'b2-08-derivees-composees-fonctions-economiques',
     title: $localize`:@@formations-list.b2-08.title:B2-08 — Dérivées composées et fonctions économiques`,
-    description: $localize`:@@formations-list.b2-08.description:Dériver un produit, un quotient, e^u et ln u, lire le coût total, le coût moyen et le coût marginal, trouver le prix d’équilibre entre l’offre et la demande, puis dire combien de solutions a f(x) = k et les approcher au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+    description: $localize`:@@formations-list.b2-08.description:Dériver un produit, un quotient, une exponentielle et un logarithme composés, lire le coût total, le coût moyen et le coût marginal, trouver le prix d’équilibre entre l’offre et la demande, puis dire combien de solutions a f(x) = k et les approcher au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
   coursEnSeance({
     slug: 'b2-09-probabilites-conditionnelles',
     title: $localize`:@@formations-list.b2-09.title:B2-09 — Probabilités conditionnelles`,
-    description: $localize`:@@formations-list.b2-09.description:Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver P_B(A), puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+    description: $localize`:@@formations-list.b2-09.description:Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver la probabilité de A sachant B, puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
   coursEnSeance({
     slug: 'b3-01-donnee-brute-decision',

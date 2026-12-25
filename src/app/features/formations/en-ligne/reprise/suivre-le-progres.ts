@@ -1,17 +1,12 @@
-import { DOCUMENT } from '@angular/common';
 import {
-  afterNextRender,
-  DestroyRef,
   effect,
-  inject,
   linkedSignal,
   type Signal,
   signal,
   untracked,
   type WritableSignal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { filter, fromEvent, merge } from 'rxjs';
+import { relireAuRetourDuLecteur } from './au-retour-du-lecteur';
 import {
   cleDuProgres,
   garderLeProgres,
@@ -25,27 +20,16 @@ export function suivreLeProgres(
   lecture: Signal<Lecture>,
   affichee: Signal<number | null>,
 ): WritableSignal<Progres> {
-  const fenetre = inject(DOCUMENT).defaultView;
-  const destruction = inject(DestroyRef);
   const hydratee = signal(false);
   const progres = linkedSignal(() => (hydratee() ? lireLeProgres(lecture()) : PROGRES_NEUF));
 
-  afterNextRender(() => {
-    hydratee.set(true);
-    if (fenetre === null) {
-      return;
-    }
-    merge(
-      fromEvent<StorageEvent>(fenetre, 'storage').pipe(
-        filter(({ key }) => key === null || key === cleDuProgres(lecture().slug)),
-      ),
-      fromEvent<PageTransitionEvent>(fenetre, 'pageshow').pipe(
-        filter(({ persisted }) => persisted),
-      ),
-    )
-      .pipe(takeUntilDestroyed(destruction))
-      .subscribe(() => progres.set(lireLeProgres(lecture())));
-  });
+  relireAuRetourDuLecteur(
+    (cle) => cle === cleDuProgres(lecture().slug),
+    () => {
+      hydratee.set(true);
+      progres.set(lireLeProgres(lecture()));
+    },
+  );
 
   effect(() => {
     const etape = affichee() ?? 1;

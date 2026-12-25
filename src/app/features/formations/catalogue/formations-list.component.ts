@@ -21,7 +21,48 @@ import {
   type FamilleDeFormation,
   LIENS_DE_LA_FAMILLE,
 } from '../../../core/config/formations/familles-de-formation';
+import {
+  FORMATIONS_EN_LIGNE,
+  type SlugDeFormation,
+} from '../../../core/config/formations/formations-en-ligne';
+import { CONTENUS } from '../en-ligne/contenus/contenus';
+import { etapesDe, fragmentDeLEtape } from '../en-ligne/etapes/etapes';
+import { relireAuRetourDuLecteur } from '../en-ligne/reprise/au-retour-du-lecteur';
+import { cleDuProgres, lireLeProgres } from '../en-ligne/reprise/progres';
+import { SchemaDeCarteComponent } from './carte/schema-de-carte.component';
+import { SCHEMAS_DES_CARTES } from './carte/schemas-des-cartes';
 import { FORMATIONS, PARCOURS, type FormationCard, type Parcours } from './formations-list.data';
+
+interface ActionDeCarte {
+  readonly libelle: string;
+  readonly fragment?: string;
+}
+
+const COMMENCER: ActionDeCarte = {
+  libelle: $localize`:@@formations-list.commencer:Commencer`,
+};
+
+function actionGardee(slug: SlugDeFormation): ActionDeCarte {
+  const contenu = CONTENUS[slug];
+  const { etape } = lireLeProgres({ slug, contenu, passe: 1 });
+  if (etape === 1) {
+    return COMMENCER;
+  }
+  return {
+    libelle:
+      etape === etapesDe(contenu).length
+        ? $localize`:@@reprise.bilan:Revoir mon bilan`
+        : $localize`:@@formations-list.reprendre:Reprendre`,
+    fragment: fragmentDeLEtape(etape),
+  };
+}
+
+const SLUGS = FORMATIONS_EN_LIGNE.map(({ slug }) => slug);
+const CLES = SLUGS.map(cleDuProgres);
+const PREMIERES = FORMATIONS_EN_LIGNE.filter(
+  ({ public: lecteurs }, rang) =>
+    FORMATIONS_EN_LIGNE.findIndex((candidate) => candidate.public === lecteurs) === rang,
+).map(({ slug }) => slug);
 
 const formeCherchable = (texte: string): string =>
   texte
@@ -32,19 +73,17 @@ const formeCherchable = (texte: string): string =>
     .trim()
     .toLowerCase();
 
-const texteCherchable = ({
-  badge,
-  title,
-  description,
-  meta,
-  price,
-  assistants = [],
-}: FormationCard): string =>
-  formeCherchable(
-    [badge, title, description, ...meta.map(({ value }) => value), price, ...assistants].join(' '),
-  );
+const textesCherchables = (carte: FormationCard): readonly string[] =>
+  [
+    carte.badge,
+    carte.title,
+    carte.description,
+    carte.price,
+    ...carte.meta.map(({ value }) => value),
+    ...(carte.slug ? SCHEMAS_DES_CARTES[carte.slug].map(({ nom }) => nom) : []),
+  ].map(formeCherchable);
 
-const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, texte: texteCherchable(carte) }));
+const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, textes: textesCherchables(carte) }));
 
 const TETES: Readonly<
   Record<FamilleDeFormation | 'toutes', { readonly titre: string; readonly phrase: string }>
@@ -66,7 +105,7 @@ const TETES: Readonly<
 @Component({
   selector: 'app-formations-list',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, SchemaDeCarteComponent],
   templateUrl: './formations-list.component.html',
   styleUrl: './formations-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -104,7 +143,7 @@ export class FormationsListComponent {
   private readonly trouvees = computed(() => {
     const cherche = formeCherchable(this.recherche());
     return this.cherchables()
-      .filter(({ texte }) => texte.includes(cherche))
+      .filter(({ textes }) => textes.some((texte) => texte.includes(cherche)))
       .map(({ carte }) => carte);
   });
 
@@ -138,8 +177,21 @@ export class FormationsListComponent {
 
   private readonly champ = viewChild.required<ElementRef<HTMLInputElement>>('champ');
 
+  private readonly actions = signal<ReadonlyMap<SlugDeFormation, ActionDeCarte>>(new Map());
+
+  protected readonly schemas = SCHEMAS_DES_CARTES;
+
   constructor() {
     reprendreLaSaisieDejaPresente(this.champ, this.recherche);
+    relireAuRetourDuLecteur(
+      (cle) => CLES.includes(cle),
+      () => this.actions.set(new Map(SLUGS.map((slug) => [slug, actionGardee(slug)]))),
+    );
+  }
+
+  protected actionDe(slug: SlugDeFormation): ActionDeCarte & { readonly ici: boolean } {
+    const action = this.actions().get(slug) ?? COMMENCER;
+    return { ...action, ici: action === COMMENCER && PREMIERES.includes(slug) };
   }
 
   protected chercher(evenement: Event): void {

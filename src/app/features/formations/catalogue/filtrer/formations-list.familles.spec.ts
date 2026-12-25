@@ -1,5 +1,5 @@
-import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
-import { texteDe } from '../../../../testing/texte/textes-dom';
+import { METADONNEES_DU_SITE } from '../../../../core/seo/site-servi';
+import { texteDe } from '../../../../../testing/texte/textes-dom';
 import type { ComponentFixture } from '@angular/core/testing';
 import {
   liensAffiches,
@@ -8,11 +8,11 @@ import {
   SECTIONS_DES_COURS,
   SECTIONS_GRATUITES,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue/catalogue-des-formations';
-import { montagePage } from '../../../../testing/page/montage-page';
-import { routes } from '../../../app.routes';
-import { FormationsListComponent } from './formations-list.component';
-import { FORMATIONS } from './formations-list.data';
+} from '../../../../../testing/dom/catalogue/catalogue-des-formations';
+import { montagePage } from '../../../../../testing/page/montage-page';
+import { routes } from '../../../../app.routes';
+import { FormationsListComponent } from '../formations-list.component';
+import { FORMATIONS } from '../formations-list.data';
 
 const pageDe = (
   famille?: 'digitale' | 'cours',

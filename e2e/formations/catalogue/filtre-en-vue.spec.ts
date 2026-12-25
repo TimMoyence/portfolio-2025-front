@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAngular, sansContenu } from '../vitrine/ouvrir';
+import { attendreAngular, sansContenu } from '../../vitrine/ouvrir';
 
 test.use({ viewport: { width: 375, height: 664 } });
 

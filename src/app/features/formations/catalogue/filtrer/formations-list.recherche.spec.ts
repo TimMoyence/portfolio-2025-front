@@ -1,16 +1,16 @@
-import { texteDe } from '../../../../testing/texte/textes-dom';
+import { texteDe } from '../../../../../testing/texte/textes-dom';
 import {
   liensAffiches,
   pucesRendues,
   saisir,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue/catalogue-des-formations';
-import { catalogueRoute } from '../../../../testing/dom/catalogue/catalogue-route';
-import { montagePage } from '../../../../testing/page/montage-page';
-import { COLLEE_EN_FRANCAIS, fautes } from '../../../../testing/texte/typographie';
-import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
-import { FormationsListComponent } from './formations-list.component';
-import { FORMATIONS } from './formations-list.data';
+} from '../../../../../testing/dom/catalogue/catalogue-des-formations';
+import { catalogueRoute } from '../../../../../testing/dom/catalogue/catalogue-route';
+import { montagePage } from '../../../../../testing/page/montage-page';
+import { COLLEE_EN_FRANCAIS, fautes } from '../../../../../testing/texte/typographie';
+import { METADONNEES_DU_SITE } from '../../../../core/seo/site-servi';
+import { FormationsListComponent } from '../formations-list.component';
+import { FORMATIONS } from '../formations-list.data';
 
 const B1_01 = '/formations/b1-01-proportions-pourcentages';
 const B1_02 = '/formations/b1-02-evolutions-coefficients-indices';
@@ -109,6 +109,48 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     expect(auChargement).toBe(`${FORMATIONS.length} formations`);
     expect(statut()).toBe('1 formation');
   });
+});
+
+describe('CTG-2 · la recherche suit ce que la carte montre', () => {
+  const page = montagePage(FormationsListComponent);
+  const racine = (): HTMLElement => page().nativeElement as HTMLElement;
+  const programme = (): HTMLDetailsElement =>
+    racine().querySelector<HTMLDetailsElement>('.formation--live details')!;
+
+  it('programme refermé, puis autre recherche → la même carte rouvre son programme', () => {
+    saisir(page(), 'amortissement');
+    expect(programme().open).toBeTrue();
+    programme().open = false;
+    saisir(page(), 'VPM');
+
+    expect(liensAffiches(racine())).toEqual([B2_05]);
+    expect(programme().open).toBeTrue();
+  });
+
+  it('programme refermé, recherche inchangée → il reste fermé', () => {
+    saisir(page(), 'amortissement');
+    programme().open = false;
+    saisir(page(), 'amortissement ');
+
+    expect(programme().open).toBeFalse();
+  });
+
+  it('« interactif B2-07 », à cheval sur le badge et le titre → aucune carte', () => {
+    saisir(page(), 'interactif B2-07');
+
+    expect(liensAffiches(racine())).toEqual([]);
+  });
+
+  for (const [cherche, lien] of [
+    ['six habitudes', '/formations/prompt-grand-public'],
+    ['2 930', AUDIT],
+  ] as const) {
+    it(`« ${cherche} », écrit sur un schéma → sa carte`, () => {
+      saisir(page(), cherche);
+
+      expect(liensAffiches(racine())).toEqual([lien]);
+    });
+  }
 });
 
 describe('CAT-1 · le nom d’un assistant trouve les formations à hypothèses', () => {

@@ -33,7 +33,7 @@ test.describe('Parcours public des formations', () => {
       await expect(card).not.toContainText(/\d écrans/);
       await expect(card).toContainText('À suivre en séance accompagnée');
       await expect(card).not.toContainText('librement');
-      await card.getByRole('link', { name: /Consulter/ }).click();
+      await card.getByRole('link', { name: 'Rejoindre avec un code' }).click();
 
       await expect(page).toHaveURL(new RegExp(`/cours/rejoindre\\?cours=${slug}$`));
     });

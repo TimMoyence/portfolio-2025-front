@@ -6,10 +6,10 @@ import {
   saisir,
   SECTIONS_ATTENDUES,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue/catalogue-des-formations';
-import { montagePage } from '../../../../testing/page/montage-page';
-import { FormationsListComponent } from './formations-list.component';
-import { FORMATIONS } from './formations-list.data';
+} from '../../../../../testing/dom/catalogue/catalogue-des-formations';
+import { montagePage } from '../../../../../testing/page/montage-page';
+import { FormationsListComponent } from '../formations-list.component';
+import { FORMATIONS } from '../formations-list.data';
 
 const MESSAGE = 'Aucune formation ne correspond à';
 

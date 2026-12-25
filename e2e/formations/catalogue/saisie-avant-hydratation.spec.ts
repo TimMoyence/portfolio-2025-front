@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { baseSsr, exigerLaPorteSsr } from '../porte-ssr';
-import { sansContenu } from '../vitrine/ouvrir';
+import { baseSsr, exigerLaPorteSsr } from '../../porte-ssr';
+import { sansContenu } from '../../vitrine/ouvrir';
 
 const REPONSE = 'Garde un message seulement s’il porte un lien vers l’article, sinon écarte-le.';
 
