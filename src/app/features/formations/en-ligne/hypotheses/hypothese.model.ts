@@ -1,3 +1,5 @@
+import type { QuestionServie } from '../../../../../../contrat/types.gen';
+
 export type EffetMesure = 'aide' | 'sans-effet' | 'dessert' | 'depend';
 
 export interface Etude {
@@ -70,7 +72,7 @@ interface Mise {
 export type NatureDuReleve = 'mesure' | 'pratique' | 'reponse';
 
 interface HypotheseCommun extends Mise {
-  readonly pratique: string;
+  readonly pratique: QuestionServie;
   readonly nom: string;
   readonly effet: EffetMesure;
   readonly montre?: Exclude<NatureDuReleve, 'mesure'>;

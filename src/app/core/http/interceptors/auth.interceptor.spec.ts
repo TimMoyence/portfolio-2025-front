@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 import type { Provider } from '@angular/core';
 import { AuthHttpAdapter } from '../../adapters/auth/auth-http.adapter';
+import { AtelierHttpAdapter } from '../../adapters/formations/atelier-http.adapter';
 import { AUTH_PORT } from '../../../core/ports/auth.port';
 import { AuthStateService } from '../../../core/services/auth-state.service';
 import {
@@ -123,6 +124,46 @@ describe('authInterceptor', () => {
     authState.login(buildAuthSession({ accessToken: 'mon-token-jwt' }));
 
     expect(enTeteAuthorizationEnvoye('https://tiers.example.com/reverse?lat=48&lon=2')).toBeNull();
+  });
+
+  for (const [cas, expiresIn] of [
+    ['session ouverte', 3600],
+    ['jeton à renouveler', 0],
+  ] as const) {
+    it(`MES-1 · ${cas} → les ateliers partent sans le compte`, () => {
+      authState.login(buildAuthSession({ accessToken: 'jeton-du-compte', expiresIn }));
+      repondreAuRafraichissement('jeton-du-compte');
+      const ateliers = TestBed.runInInjectionContext(() => new AtelierHttpAdapter());
+      const autorisation = (fin: string): string | null =>
+        httpMock
+          .expectOne(`${environment.apiBaseUrl}/ateliers/${fin}`)
+          .request.headers.get('Authorization');
+
+      ateliers.epreuve('prompt-grand-public').subscribe();
+      ateliers
+        .corriger('prompt-grand-public', { langue: 'fr', reponse: 'a'.repeat(40) })
+        .subscribe();
+      ateliers
+        .compter('prompt-grand-public', { question: 'expert', avant: false, apres: true })
+        .subscribe();
+
+      expect(
+        ['epreuve', 'corrections', 'progres'].map((fin) =>
+          autorisation(`prompt-grand-public/${fin}`),
+        ),
+      ).toEqual([null, null, null]);
+      expect(port.refresh).not.toHaveBeenCalled();
+    });
+  }
+
+  it('MES-3 · session ouverte → la lecture des progrès porte le compte', () => {
+    authState.login(buildAuthSession({ accessToken: 'jeton-du-compte' }));
+    TestBed.runInInjectionContext(() => new AtelierHttpAdapter())
+      .progres()
+      .subscribe();
+
+    const requete = httpMock.expectOne(`${environment.apiBaseUrl}/ateliers/progres`);
+    expect(requete.request.headers.get('Authorization')).toBe('Bearer jeton-du-compte');
   });
 
   it('devrait appeler clearSession et naviguer vers /login sur erreur 401 dont le rafraichissement est refuse', fakeAsync(() => {

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import {
   NIVEAUX_JOUES,
-  hypotheseNumero,
   poserLHypothese,
+  refaireNumero,
   repondre,
 } from '../formations/repondre-aux-hypotheses';
 import { attendreAngular } from '../vitrine/ouvrir';
@@ -19,7 +19,7 @@ test.describe('ETA-6 · la réponse au refaire et sa leçon viennent dans l’é
           await attendreAngular(page);
           await expect(page.locator('.cookie-banner')).toBeVisible();
           await poserLHypothese(page, rang, 0);
-          const refaire = hypotheseNumero(page, rang).locator('xpath=..').locator('.refaire');
+          const refaire = refaireNumero(page, rang);
           await repondre(refaire, [0]);
           const bouton = refaire.getByRole('button', { name: 'Je valide' });
           await poserAuBasDeLEcran(page, bouton);

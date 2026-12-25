@@ -46,6 +46,16 @@ export async function poserLHypothese(
   await expect(hypothese.locator('.hypothese__resultat')).toBeVisible();
 }
 
+export const refaireNumero = (page: Page, rang: number): Locator =>
+  hypotheseNumero(page, rang).locator('xpath=..').locator('.refaire');
+
+export async function refaireLHypothese(page: Page, rang: number, option: number): Promise<void> {
+  const refaire = refaireNumero(page, rang);
+  await repondre(refaire, [option]);
+  await refaire.getByRole('button', { name: 'Je valide' }).click();
+  await expect(refaire.locator('.refaire__verdict')).toBeVisible();
+}
+
 export async function poserToutesLesHypotheses(page: Page): Promise<number> {
   const total = await page.locator('.hypothese').count();
   for (let rang = 0; rang < total; rang += 1) await poserLHypothese(page, rang, 0);

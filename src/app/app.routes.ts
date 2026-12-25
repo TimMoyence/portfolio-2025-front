@@ -98,6 +98,15 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'profil/progres-des-formations',
+    canActivate: [authGuard, roleGuard('admin')],
+    loadComponent: () =>
+      import('./features/formations/progres/progres.component').then((m) => m.ProgresComponent),
+    data: {
+      seoKey: 'formations-progres',
+    },
+  },
+  {
     path: 'presentation',
     loadComponent: () =>
       import('./features/presentation/presentation.component').then((m) => m.PresentationComponent),

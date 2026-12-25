@@ -484,6 +484,58 @@ export const zCorrigerUnAtelierRequestDto = z.object({
   solution: z.int().gte(0).lte(9007199254740991).optional(),
 });
 
+export const zQuestionServie = z.enum([
+  'expert',
+  'tout-dire',
+  'tu-es-sur',
+  'exigences',
+  'pourboire',
+  'reflechis',
+  'fini-quand',
+  'contexte',
+  'questions',
+  'approches',
+  'tests-ecrits',
+  'ordre-des-offres',
+  'longueur',
+  'revoir',
+  'fait-par-fait',
+  'avis',
+  'se-relire',
+  'resultat-des-tests',
+  'relectrice',
+  'ordre',
+  'piste',
+]);
+
+export const zCasRefaitRequestDto = z.object({
+  question: zQuestionServie,
+  avant: z.boolean(),
+  apres: z.boolean(),
+});
+
+export const zProgresDUneQuestionDto = z.object({
+  casRefaits: z.int().gte(0),
+  avant: z.int().gte(0).lte(100).optional(),
+  apres: z.int().gte(0).lte(100).optional(),
+  question: zQuestionServie,
+});
+
+export const zProgresDUnAtelierDto = z.object({
+  corrections: z.int().gte(0),
+  premier: z.int().gte(0).lte(100).optional(),
+  refaire: z.int().gte(0).lte(100).optional(),
+});
+
+export const zProgresDUneFormationDto = z.object({
+  casRefaits: z.int().gte(0),
+  avant: z.int().gte(0).lte(100).optional(),
+  apres: z.int().gte(0).lte(100).optional(),
+  formation: z.string(),
+  hypotheses: z.array(zProgresDUneQuestionDto),
+  atelier: zProgresDUnAtelierDto,
+});
+
 export const zPieceJointePubliqueResponseDto = z.object({
   libelle: z.string(),
   fichier: z
@@ -3656,6 +3708,19 @@ export const zAteliersControllerCorrigerUneReponseResponse = z.discriminatedUnio
   zCorrectionRendueDto.extend({ statut: z.literal('corrigee') }),
   zCorrectionIndisponibleDto.extend({ statut: z.literal('indisponible') }),
 ]);
+
+export const zProgresControllerCompterUnCasRefaitBody = zCasRefaitRequestDto;
+
+export const zProgresControllerCompterUnCasRefaitPath = z.object({
+  formation: z.string(),
+});
+
+/**
+ * Cas refait compté, sans identifiant
+ */
+export const zProgresControllerCompterUnCasRefaitResponse = z.void();
+
+export const zProgresControllerLireLesProgresResponse = z.array(zProgresDUneFormationDto);
 
 export const zFormationsCatalogControllerGetPath = z.object({
   slug: z.string(),

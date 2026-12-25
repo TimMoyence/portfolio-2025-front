@@ -8,6 +8,7 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import type { CasRefaitRequestDto } from '../../../../../../contrat/types.gen';
 import {
   dureeDeLaFormation,
   cheminDeLaFormation,
@@ -16,6 +17,7 @@ import {
   type SlugDeFormation,
   slugDuRefaire,
 } from '../../../../core/config/formations/formations-en-ligne';
+import { ATELIER_PORT } from '../../../../core/ports/atelier.port';
 import { DateDuSitePipe } from '../../../../shared/pipes/date-du-site.pipe';
 import { NoteDuSitePipe } from '../../../../shared/pipes/note-du-site.pipe';
 import { PressePapiersService } from '../../../../shared/services/presse-papiers.service';
@@ -36,7 +38,9 @@ import {
   type AtelierDeLaFormation,
   effacerLeProgres,
   type EtatsDesCriteres,
+  garderLeProgres,
   type Lecture,
+  lireLeProgres,
   type Progres,
 } from '../reprise/progres';
 import { suivreLeProgres } from '../reprise/suivre-le-progres';
@@ -85,6 +89,7 @@ export class FormationEnLigneComponent {
 
   private readonly pressePapiers = inject(PressePapiersService);
   private readonly routeur = inject(Router);
+  private readonly ateliers = inject(ATELIER_PORT);
 
   protected readonly lecture = linkedSignal<Lecture>(() => ({
     slug: this.slug(),
@@ -143,6 +148,18 @@ export class FormationEnLigneComponent {
       etape: Math.max(avant.etape, this.courante()),
       ...morceau,
     }));
+  }
+
+  protected compter(casRefait: CasRefaitRequestDto): void {
+    const { slug } = this.lecture();
+    const dejaGarde = Object.entries(lireLeProgres(this.lecture()).passages).some(
+      ([pratique, { essais }]) => pratique === casRefait.question && essais.length > 0,
+    );
+    if (dejaGarde) {
+      return;
+    }
+    garderLeProgres(slug, this.progres());
+    this.ateliers.compter(slug, casRefait).subscribe({ error: () => undefined });
   }
 
   protected noter(atelier: AtelierDeLaFormation, etats: EtatsDesCriteres): void {

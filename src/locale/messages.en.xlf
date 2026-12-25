@@ -3639,7 +3639,7 @@
     <unit id="privacyBaseBody">
       <segment>
         <source> Le traitement repose, selon les cas, sur l&apos;exécution d&apos;un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
-        <target>Processing relies, depending on the case, on performance of a contract (your purchase), your consent (newsletter), or our legitimate interest (marking course workshops, security and proper operation of the site).</target>
+        <target>Processing relies, depending on the case, on performance of a contract (your purchase), your consent (newsletter), or our legitimate interest (marking course exercises, security and proper operation of the site).</target>
       </segment>
     </unit>
     <unit id="privacyBaseTitle">
@@ -3715,12 +3715,9 @@
       </segment>
     </unit>
     <unit id="privacyCollecteItem3">
-      <notes>
-        <note category="location">src/app/features/annexes/privacy/privacy.component.html:63,65</note>
-      </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Mesure d&apos;audience</pc> : aucune pour l&apos;instant, le site ne collecte aucune statistique de navigation. </source>
-        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Audience measurement</pc>: none for now, the site collects no browsing statistics. </target>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Mesure d&apos;audience</pc> : aucune pour l&apos;instant, le site ne collecte aucune statistique de navigation. Seule exception : les formations comptent, par jour et par question, les cas refaits et les réponses justes avant et après, sans savoir de qui il s’agit. </source>
+        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Audience measurement</pc>: none for now, the site collects no browsing statistics. One exception: the courses count, per day and per question, the cases redone and the right answers before and after, without knowing who is behind them.</target>
       </segment>
     </unit>
     <unit id="privacyCollecteTitle">
@@ -10988,19 +10985,19 @@
     <unit id="privacyCollecteAteliers">
       <segment>
         <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Ateliers des formations</pc> : la formation, le jour, la langue et le résultat de chaque critère, sans votre texte, votre nom ni votre adresse IP. </source>
-        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course workshops</pc>: the course, the day, the language and the result for each criterion, without your text, your name or your IP address.</target>
+        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course exercises</pc>: the course, the day, the language and the result for each criterion, without your text, your name or your IP address.</target>
       </segment>
     </unit>
     <unit id="privacyUsageAteliers">
       <segment>
-        <source> Corriger votre réponse à un atelier de formation et repérer les points mal compris. </source>
-        <target>Mark your answer to a course workshop and spot the points people misunderstand.</target>
+        <source> Corriger votre réponse à un atelier de formation, repérer les points mal compris et mesurer ce que les formations apprennent. </source>
+        <target>Mark your answer to a course exercise, spot the points people misunderstand and measure what the courses teach.</target>
       </segment>
     </unit>
     <unit id="privacyPartageIA">
       <segment>
         <source> OpenAI reçoit le texte que vous écrivez dans un atelier de formation, pour le corriger, et les données publiques du site que vous faites auditer, pour rédiger le rapport. Une partie de ce rapport peut aussi être rédigée par Anthropic, à partir des mêmes données publiques. Ces deux prestataires peuvent traiter ces données aux États-Unis. </source>
-        <target>OpenAI receives the text you write in a course workshop, to mark it, and the public data of the site you ask us to audit, to write the report. Part of that report may also be written by Anthropic, from the same public data. Both providers may process this data in the United States.</target>
+        <target>OpenAI receives the text you write in a course exercise, to mark it, and the public data of the site you ask us to audit, to write the report. Part of that report may also be written by Anthropic, from the same public data. Both providers may process this data in the United States.</target>
       </segment>
     </unit>
     <unit id="formation.retour">
@@ -11205,6 +11202,12 @@
       <segment>
         <source>Votre texte est envoyé à OpenAI pour être corrigé. Le site ne le garde pas, seulement le résultat de chaque critère. N’y mettez aucune donnée personnelle.</source>
         <target>Your text is sent to OpenAI to be marked. The site does not keep it, only the result for each criterion. Do not include any personal data.</target>
+      </segment>
+    </unit>
+    <unit id="atelier.garde">
+      <segment>
+        <source>Ce navigateur garde aussi ce résultat, jusqu’à « Tout effacer ».</source>
+        <target>This browser also keeps this result, until you press “Clear everything”.</target>
       </segment>
     </unit>
     <unit id="atelier.confidentialite">
@@ -12551,6 +12554,108 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source> Ce navigateur garde votre progression pour que vous puissiez la reprendre, jamais le texte de vos ateliers. </source>
         <target>This browser keeps your progress so you can pick it up again, never the text of your exercises.</target>
+      </segment>
+    </unit>
+    <unit id="progres.titre">
+      <segment>
+        <source>Progrès des formations</source>
+        <target>Course progress</target>
+      </segment>
+    </unit>
+    <unit id="progres.intro">
+      <segment>
+        <source> La part de réponses justes à la première hypothèse, puis au cas refait. Personne n’est identifié. </source>
+        <target>The share of right answers to the first hypothesis, then to the case redone. Nobody is identified.</target>
+      </segment>
+    </unit>
+    <unit id="progres.sansReponse">
+      <segment>
+        <source>Pas encore de réponse</source>
+        <target>No answer yet</target>
+      </segment>
+    </unit>
+    <unit id="progres.echec">
+      <segment>
+        <source>Les progrès sont indisponibles. Réessayez.</source>
+        <target>Progress is unavailable. Try again.</target>
+      </segment>
+    </unit>
+    <unit id="progres.reessayer">
+      <segment>
+        <source> Réessayer </source>
+        <target>Try again</target>
+      </segment>
+    </unit>
+    <unit id="progres.atelier">
+      <segment>
+        <source> Atelier : <ph id="0" equiv="INTERPOLATION" disp="{{ formation.atelier }}"/> </source>
+        <target>Exercise: <ph id="0" equiv="INTERPOLATION" disp="{{ formation.atelier }}"/></target>
+      </segment>
+    </unit>
+    <unit id="progres.detail">
+      <segment>
+        <source>Le détail par hypothèse</source>
+        <target>Details per hypothesis</target>
+      </segment>
+    </unit>
+    <unit id="progres.lecture">
+      <segment>
+        <source>Lecture des progrès…</source>
+        <target>Loading progress…</target>
+      </segment>
+    </unit>
+    <unit id="progres.unCas">
+      <segment>
+        <source>1 cas refait</source>
+        <target>1 case redone</target>
+      </segment>
+    </unit>
+    <unit id="progres.cas">
+      <segment>
+        <source><ph id="0" equiv="nombre" disp="casRefaits"/> cas refaits</source>
+        <target><ph id="0" equiv="nombre" disp="casRefaits"/> cases redone</target>
+      </segment>
+    </unit>
+    <unit id="progres.avant">
+      <segment>
+        <source><ph id="0" equiv="part" disp="part"/> avant</source>
+        <target><ph id="0" equiv="part" disp="part"/> before</target>
+      </segment>
+    </unit>
+    <unit id="progres.apres">
+      <segment>
+        <source><ph id="0" equiv="part" disp="part"/> après</source>
+        <target><ph id="0" equiv="part" disp="part"/> after</target>
+      </segment>
+    </unit>
+    <unit id="progres.premier">
+      <segment>
+        <source><ph id="0" equiv="part" disp="part"/> des critères réussis</source>
+        <target><ph id="0" equiv="part" disp="part"/> of criteria met</target>
+      </segment>
+    </unit>
+    <unit id="progres.refaire">
+      <segment>
+        <source><ph id="0" equiv="part" disp="part"/> au refaire</source>
+        <target><ph id="0" equiv="part" disp="part"/> on the redo</target>
+      </segment>
+    </unit>
+    <unit id="progres.sansCritere">
+      <segment>
+        <source>aucun critère tranché</source>
+        <target>no criterion settled</target>
+      </segment>
+    </unit>
+    <unit id="profileProgresValue">
+      <segment>
+        <source> Les réponses justes, avant et après </source>
+        <target>Right answers, before and after</target>
+      </segment>
+    </unit>
+    <unit id="profileProgresLien">
+      <segment>
+        <source>Voir les progrès</source>
+        <target>See the progress</target>
       </segment>
     </unit>
     <unit id="hypotheses.bilan.un">
@@ -14557,6 +14662,12 @@ Task complete.</target>
         <target>Redo this case</target>
       </segment>
     </unit>
+    <unit id="hypothese.promesse">
+      <segment>
+        <source> Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après. </source>
+        <target>Your answers stay in this browser. The site only counts, without knowing who you are, whether an answer is right before and after.</target>
+      </segment>
+    </unit>
     <unit id="schema.sur">
       <segment>
         <source><ph id="0" equiv="nombre" disp="dernier"/> sur <ph id="1" equiv="total" disp="barre.sur"/></source>
@@ -16245,6 +16356,12 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Projects view</pc>: your device remembers whether you prefer the sky or the list, until you clear the site data. </target>
       </segment>
     </unit>
+    <unit id="privacyCookiesProgression">
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Progression des formations</pc> : le poste garde l&apos;étape atteinte, vos réponses, vos décisions et le résultat de chaque critère, jamais le texte de vos ateliers, jusqu’à « Tout effacer », en bas du bilan de chaque formation. </source>
+        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course progress</pc>: your device keeps the step you reached, your answers, your decisions and the result of each criterion, never the text of your exercises, until you press “Clear everything”, at the bottom of each course summary.</target>
+      </segment>
+    </unit>
     <unit id="constellationAigle">
       <segment>
         <source>constellation de l’Aigle</source>
@@ -17091,16 +17208,16 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>The museums around you</target>
       </segment>
     </unit>
-    <unit id="vueZenfirstDecisionAlt">
+    <unit id="contactCielComplet">
       <segment>
-        <source>Capture de l’aide à la décision de ZenFirst Renta : tarif conseillé, tarif pratiqué et écart de chaque prestation</source>
-        <target>Screenshot of the ZenFirst Renta decision aid: advised price, charged price and gap for each service</target>
+        <source>Votre Petite Ourse est complète : vous pouvez envoyer.</source>
+        <target>Your Little Dipper is complete: you can send it.</target>
       </segment>
     </unit>
-    <unit id="vueZenfirstDecision">
+    <unit id="contactCielConsigne">
       <segment>
-        <source>L’écart de chaque prestation, en un tableau</source>
-        <target>The gap on each service, in one table</target>
+        <source>Chaque réponse allume une étoile de la Petite Ourse.</source>
+        <target>Each answer lights a star of the Little Dipper.</target>
       </segment>
     </unit>
   </file>

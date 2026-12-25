@@ -1,5 +1,5 @@
 import { environment } from '../../../../environments/environment';
-import { AVIS_RENDU } from '../../../../testing/factories/formations/atelier.factory';
+import { AVIS_RENDU, buildProgres } from '../../../../testing/factories/formations/atelier.factory';
 import { bancAdaptateurHttp } from '../../../../testing/http/http-attendu';
 import { AtelierHttpAdapter } from './atelier-http.adapter';
 
@@ -31,6 +31,35 @@ describe('AtelierHttpAdapter', () => {
       requete.flush(servie);
 
       expect(recues).toEqual([servie]);
+    });
+  }
+
+  it('envoie un cas refait : la question et deux oui ou non, rien d’autre', () => {
+    const casRefait = { question: 'expert', avant: false, apres: true } as const;
+    banc.adapter.compter('prompt-grand-public', casRefait).subscribe();
+
+    const requete = banc.httpMock.expectOne(
+      `${environment.apiBaseUrl}/ateliers/prompt-grand-public/progres`,
+    );
+    expect(requete.request.method).toBe('POST');
+    expect(requete.request.body).toEqual(casRefait);
+    requete.flush(null, { status: 204, statusText: 'No Content' });
+  });
+
+  for (const [cas, servi, attendu] of [
+    ['suit le contrat → lu', [buildProgres()], 'lu'],
+    ['part à 101 → refusé', [buildProgres({ casRefaits: 1, avant: 101 })], 'refusé'],
+  ] as const) {
+    it(`progrès des formations : ${cas}`, () => {
+      const recus: unknown[] = [];
+      banc.adapter.progres().subscribe({
+        next: (progres) => recus.push(progres),
+        error: () => recus.push('refusé'),
+      });
+
+      banc.httpMock.expectOne(`${environment.apiBaseUrl}/ateliers/progres`).flush([...servi]);
+
+      expect(recus).toEqual([attendu === 'lu' ? [...servi] : attendu]);
     });
   }
 

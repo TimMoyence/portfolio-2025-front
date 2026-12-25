@@ -83,6 +83,7 @@
         [decisions]="progres().decisions"
         (passagesChange)="garder({ passages: $event })"
         (decisionsChange)="garder({ decisions: $event })"
+        (refait)="compter($event)"
       />
     }
 

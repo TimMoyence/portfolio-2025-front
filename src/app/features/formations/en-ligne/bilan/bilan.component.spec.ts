@@ -4,16 +4,11 @@ import {
   etapesRouvertes,
   type EtapesMontees,
 } from '../../../../../testing/formations/etapes-montees';
-import {
-  choisirDans,
-  hypothesesDe,
-  type Issue,
-  reponseDe,
-} from '../../../../../testing/formations/hypotheses-montees';
+import { hypothesesDe, type Issue } from '../../../../../testing/formations/hypotheses-montees';
+import * as dansLaPage from '../../../../../testing/formations/repondre-dans-la-page';
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 import { TITRES } from '../contenus/titres';
-import { hypotheseARefaire } from '../hypotheses/issue-d-une-hypothese';
 
 const FORMATION = 'prompt-grand-public';
 const BILAN = 10;
@@ -28,17 +23,11 @@ const zoneDuRefaire = (montees: EtapesMontees): HTMLElement | null =>
 
 async function poser(montees: EtapesMontees, numero: number, issue: Issue): Promise<void> {
   await montees.aller(`/#etape-${numero + 1}`);
-  choisirDans(
-    montees.etape().querySelector<HTMLElement>('.hypothese'),
-    reponseDe(HYPOTHESES[numero - 1], issue),
-  );
-  await montees.presser('Je valide');
+  await dansLaPage.poserDansLaPage(montees, HYPOTHESES[numero - 1], issue);
 }
 
-async function refaire(montees: EtapesMontees, numero: number, issue: Issue): Promise<void> {
-  choisirDans(zoneDuRefaire(montees), reponseDe(hypotheseARefaire(HYPOTHESES[numero - 1]), issue));
-  await montees.presser('Je valide');
-}
+const refaire = (montees: EtapesMontees, numero: number, issue: Issue): Promise<void> =>
+  dansLaPage.refaireDansLaPage(montees, HYPOTHESES[numero - 1], issue);
 
 const etatsDe = (montees: EtapesMontees): readonly string[] =>
   textes(montees.etape(), '.points li strong');

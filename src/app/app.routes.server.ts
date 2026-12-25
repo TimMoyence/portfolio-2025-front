@@ -27,6 +27,7 @@ const OUVERTE_PAR_UN_LIEN_A_JETON: Readonly<Record<string, string>> = {
 
 export const serverRoutes: ServerRoute[] = [
   { path: 'profil', renderMode: RenderMode.Client },
+  { path: 'profil/progres-des-formations', renderMode: RenderMode.Client },
   { path: 'cours/rejoindre', renderMode: RenderMode.Client },
   { path: 'cours/presenter/:slug', renderMode: RenderMode.Client },
   {

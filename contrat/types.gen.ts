@@ -563,6 +563,63 @@ export type CorrigerUnAtelierRequestDto = {
   solution?: number;
 };
 
+export type QuestionServie =
+  | 'expert'
+  | 'tout-dire'
+  | 'tu-es-sur'
+  | 'exigences'
+  | 'pourboire'
+  | 'reflechis'
+  | 'fini-quand'
+  | 'contexte'
+  | 'questions'
+  | 'approches'
+  | 'tests-ecrits'
+  | 'ordre-des-offres'
+  | 'longueur'
+  | 'revoir'
+  | 'fait-par-fait'
+  | 'avis'
+  | 'se-relire'
+  | 'resultat-des-tests'
+  | 'relectrice'
+  | 'ordre'
+  | 'piste';
+
+export type CasRefaitRequestDto = {
+  question: QuestionServie;
+  /**
+   * La première réponse était juste
+   */
+  avant: boolean;
+  /**
+   * Le premier essai du cas refait était juste
+   */
+  apres: boolean;
+};
+
+export type ProgresDUneQuestionDto = {
+  casRefaits: number;
+  avant?: number;
+  apres?: number;
+  question: QuestionServie;
+};
+
+export type ProgresDUnAtelierDto = {
+  corrections: number;
+  premier?: number;
+  refaire?: number;
+};
+
+export type ProgresDUneFormationDto = {
+  casRefaits: number;
+  avant?: number;
+  apres?: number;
+  formation: string;
+  hypotheses: Array<ProgresDUneQuestionDto>;
+  atelier: ProgresDUnAtelierDto;
+};
+
 export type PieceJointePubliqueResponseDto = {
   libelle: string;
   /**
@@ -4438,6 +4495,57 @@ export type AteliersControllerCorrigerUneReponseResponses = {
 
 export type AteliersControllerCorrigerUneReponseResponse =
   AteliersControllerCorrigerUneReponseResponses[keyof AteliersControllerCorrigerUneReponseResponses];
+
+export type ProgresControllerCompterUnCasRefaitData = {
+  body: CasRefaitRequestDto;
+  path: {
+    formation: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/{formation}/progres';
+};
+
+export type ProgresControllerCompterUnCasRefaitErrors = {
+  /**
+   * Formation inconnue
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type ProgresControllerCompterUnCasRefaitResponses = {
+  /**
+   * Cas refait compté, sans identifiant
+   */
+  204: void;
+};
+
+export type ProgresControllerCompterUnCasRefaitResponse =
+  ProgresControllerCompterUnCasRefaitResponses[keyof ProgresControllerCompterUnCasRefaitResponses];
+
+export type ProgresControllerLireLesProgresData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/v1/portfolio25/ateliers/progres';
+};
+
+export type ProgresControllerLireLesProgresErrors = {
+  /**
+   * Rôle admin requis
+   */
+  403: unknown;
+};
+
+export type ProgresControllerLireLesProgresResponses = {
+  200: Array<ProgresDUneFormationDto>;
+};
+
+export type ProgresControllerLireLesProgresResponse =
+  ProgresControllerLireLesProgresResponses[keyof ProgresControllerLireLesProgresResponses];
 
 export type FormationsCatalogControllerGetData = {
   body?: never;

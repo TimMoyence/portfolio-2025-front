@@ -801,6 +801,25 @@
       }
     },
     {
+      "id": "formations-progres",
+      "path": "/profil/progres-des-formations",
+      "index": false,
+      "locales": {
+        "fr": {
+          "title": "Progrès des formations — Asili Design",
+          "description": "Ce que chaque formation apprend à ses lecteurs, avant et après.",
+          "ogTitle": "Progrès des formations",
+          "ogDescription": "Ce que chaque formation apprend à ses lecteurs, avant et après."
+        },
+        "en": {
+          "title": "Course progress — Asili Design",
+          "description": "What each course teaches its readers, before and after.",
+          "ogTitle": "Course progress",
+          "ogDescription": "What each course teaches its readers, before and after."
+        }
+      }
+    },
+    {
       "id": "terms",
       "path": "/terms",
       "index": true,

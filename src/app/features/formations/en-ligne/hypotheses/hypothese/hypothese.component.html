@@ -32,6 +32,13 @@
         <pre tabindex="0"><code>{{ piece.texte }}</code></pre>
       </figure>
     }
+
+    @if (!refaire() && resultat() === null) {
+      <p class="hypothese__note hypothese__promesse" i18n="@@hypothese.promesse">
+        Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il
+        s’agit, si une réponse est juste avant et après.
+      </p>
+    }
   </div>
 
   <div class="hypothese__jeu">
