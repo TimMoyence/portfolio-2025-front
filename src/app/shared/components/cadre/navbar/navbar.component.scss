@@ -333,6 +333,7 @@
 
 .asili-burger {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 42px;
   height: 42px;

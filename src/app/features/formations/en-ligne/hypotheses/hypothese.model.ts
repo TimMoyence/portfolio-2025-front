@@ -86,3 +86,7 @@ export type Hypothese = HypotheseAOptions | HypotheseAuCurseur;
 export type IssueDUneHypothese = 'confirme' | 'dementi';
 
 export type DecisionDuLecteur = 'garde' | 'change';
+
+export type Issues = Readonly<Record<string, IssueDUneHypothese>>;
+
+export type Decisions = Readonly<Record<string, DecisionDuLecteur>>;

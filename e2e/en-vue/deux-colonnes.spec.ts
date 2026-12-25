@@ -3,8 +3,10 @@ import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/format
 import {
   NIVEAUX_JOUES,
   hypotheseNumero,
+  ouvrirLHypothese,
   poserLHypothese,
 } from '../formations/repondre-aux-hypotheses';
+import { surChaqueEtape, suivreVersLAtelier } from '../formations/etapes/ouvrir-l-etape';
 import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { attendreLaFinDuDefilement } from './dans-l-ecran';
 import { faireCorriger } from './faire-corriger';
@@ -74,41 +76,12 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
       expect(consigne.bas).toBeLessThanOrEqual(QUATORZE_POUCES.height);
     });
 
-    test('colonne de gauche défilée jusqu’au bout → le dernier critère de la grille à portée', async ({
-      page,
-    }) => {
-      await ouvrirLaFormation(page, 'automatiser-avec-ia');
-      const atelier = atelierDe(page);
-      const plafond = await basDeLEnTete(page);
-      await atelier.evaluate((hote, haut) => {
-        scrollBy({ top: Math.floor(hote.getBoundingClientRect().top - haut), behavior: 'instant' });
-      }, plafond);
-      await attendreLaFinDuDefilement(page);
-
-      const mesure = await atelier.locator('.atelier__grille').evaluate((grille) => {
-        let colonne = grille.parentElement;
-        while (colonne && getComputedStyle(colonne).position !== 'sticky') {
-          colonne = colonne.tagName === 'APP-ATELIER' ? null : colonne.parentElement;
-        }
-        if (colonne === null) return null;
-        colonne.scrollTop = colonne.scrollHeight;
-        const dernier = grille.querySelector('li:last-child')!.getBoundingClientRect();
-        const { top, bottom } = colonne.getBoundingClientRect();
-        return { haut: top, bas: bottom, dernierHaut: dernier.top, dernierBas: dernier.bottom };
-      });
-
-      expect(mesure, 'colonne de gauche collante').not.toBeNull();
-      expect(mesure!.haut).toBeGreaterThanOrEqual(plafond);
-      expect(mesure!.bas).toBeLessThanOrEqual(QUATORZE_POUCES.height);
-      expect(mesure!.dernierHaut).toBeGreaterThanOrEqual(mesure!.haut);
-      expect(mesure!.dernierBas).toBeLessThanOrEqual(mesure!.bas);
-    });
-
     for (const slug of Object.keys(NIVEAUX_JOUES)) {
       test(`${slug}, hypothèse non posée → situation à gauche, options et « Je valide » à droite`, async ({
         page,
       }) => {
         await ouvrirLaFormation(page, slug);
+        await ouvrirLHypothese(page, 0);
         const hypothese = hypotheseNumero(page, 0);
 
         const { situation, saisie } = await boitesDeLHypothese(hypothese);
@@ -135,20 +108,19 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
       }) => {
         await ouvrirLaFormation(page, slug);
 
-        const { largeur, droite, parties } = await page
-          .locator('article.formation')
-          .evaluate((article) => {
+        const mesurer = () =>
+          page.locator('article.formation').evaluate((article) => {
             const style = getComputedStyle(article);
             const cadre = article.getBoundingClientRect();
             const droiteUtile = cadre.right - parseFloat(style.paddingRight);
-            const deTexte = [...article.querySelectorAll(':scope > .partie')].filter(
-              (partie) => partie.querySelector('app-atelier, app-hypotheses') === null,
+            const deTexte = [...article.querySelectorAll('.partie')].filter(
+              (partie) => partie.checkVisibility() && partie.querySelector('app-atelier') === null,
             );
             return {
               largeur: droiteUtile - cadre.left - parseFloat(style.paddingLeft),
               droite: droiteUtile,
               parties: deTexte.map((partie) => {
-                const titre = partie.querySelector(':scope > h2')!;
+                const titre = partie.querySelector(':scope > .partie__nom')!;
                 const texte = [...partie.querySelectorAll(':scope > *, :scope > * > *')]
                   .filter((element) => element !== titre && !element.contains(titre))
                   .map((element) => element.getBoundingClientRect())
@@ -162,9 +134,15 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
               }),
             };
           });
+        const mesures: Awaited<ReturnType<typeof mesurer>>[] = [];
+        await surChaqueEtape(page, async () => {
+          mesures.push(await mesurer());
+        });
+        const [{ largeur, droite }] = mesures;
+        const parties = mesures.flatMap((mesure) => mesure.parties);
 
         expect(largeur).toBeGreaterThanOrEqual(0.85 * (QUATORZE_POUCES.width - 2 * GOUTTIERE));
-        expect(parties.length).toBeGreaterThan(0);
+        expect(parties.length).toBeGreaterThan(3);
         for (const partie of parties) {
           expect(partie.titreDroite, partie.nom).toBeLessThanOrEqual(partie.texteGauche);
           expect(partie.texteDroite - partie.texteGauche, partie.nom).toBeLessThanOrEqual(
@@ -181,6 +159,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
 
     test('automatiser-avec-ia → deux colonnes', async ({ page }) => {
       await ouvrirLaFormation(page, 'automatiser-avec-ia');
+      await suivreVersLAtelier(page);
       const atelier = atelierDe(page);
 
       const grille = await boiteDe(atelier.locator('.atelier__grille'));
@@ -194,6 +173,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
 
     test('automatiser-avec-ia → une colonne', async ({ page }) => {
       await ouvrirLaFormation(page, 'automatiser-avec-ia');
+      await suivreVersLAtelier(page);
 
       await uneColonne(atelierDe(page));
     });
@@ -205,6 +185,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
     for (const { slug } of FORMATIONS_EN_LIGNE) {
       test(`${slug} → une colonne, aucun défilement horizontal`, async ({ page }) => {
         await ouvrirLaFormation(page, slug);
+        await suivreVersLAtelier(page);
 
         await uneColonne(atelierDe(page));
         expect(

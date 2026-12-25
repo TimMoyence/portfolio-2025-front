@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { attendreAngular, erreursDe, ouvrirLaFormation } from '../vitrine/ouvrir';
+import { surChaqueEtape } from './etapes/ouvrir-l-etape';
 import {
   deciderDeChanger,
   NIVEAUX_JOUES,
   hypotheseNumero,
+  ouvrirLHypothese,
   poserToutesLesHypotheses,
 } from './repondre-aux-hypotheses';
 
@@ -28,8 +30,11 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
         await page.setViewportSize({ width: largeur, height: 812 });
         await ouvrirLaFormation(page, slug);
 
+        const rienNeDeborde = async (): Promise<void> => {
+          expect(await debordement(page)).toEqual({ page: 0, rognes: [] });
+        };
         await expect(page.locator('.hypothese')).toHaveCount(total);
-        expect(await debordement(page)).toEqual({ page: 0, rognes: [] });
+        await surChaqueEtape(page, rienNeDeborde);
 
         expect(await poserToutesLesHypotheses(page)).toBe(total);
         await deciderDeChanger(page, 0, CHANGER);
@@ -38,7 +43,7 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
           `${total} hypothèses posées sur ${total}`,
         );
         await expect(page.locator('.hypotheses__bilan')).toContainText('Vous changez 1 pratique');
-        expect(await debordement(page)).toEqual({ page: 0, rognes: [] });
+        await surChaqueEtape(page, rienNeDeborde);
         expect(erreurs).toEqual([]);
       });
     }
@@ -48,6 +53,7 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
     page,
   }) => {
     await ouvrirLaFormation(page, 'prompt-grand-public');
+    await ouvrirLHypothese(page, 0);
     const hypothese = hypotheseNumero(page, 0);
     await expect(hypothese).toBeVisible();
 

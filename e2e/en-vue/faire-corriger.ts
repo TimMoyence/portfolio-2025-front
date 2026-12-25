@@ -7,6 +7,7 @@ import {
 import { AVIS_RENDU } from '../../src/testing/factories/formations/atelier.factory';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
 import { attendreAngular } from '../vitrine/ouvrir';
+import { suivreVersLAtelier } from '../formations/etapes/ouvrir-l-etape';
 import { poserAuBasDeLEcran } from './dans-l-ecran';
 
 const REPONSE =
@@ -36,6 +37,7 @@ export async function faireCorriger(page: Page, slug: string, issue: Issue): Pro
   await page.goto(`/formations/${slug}`);
   await attendreAngular(page);
   await expect(page.locator('.cookie-banner')).toBeVisible();
+  await suivreVersLAtelier(page);
   await page.locator('#atelier-reponse').fill(REPONSE);
   const bouton = page.getByRole('button', { name: 'Faire corriger ma réponse' });
   await poserAuBasDeLEcran(page, bouton);

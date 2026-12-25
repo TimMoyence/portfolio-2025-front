@@ -36,3 +36,14 @@
     line-height: 1.3;
   }
 }
+
+@media (max-width: 13rem) {
+  .asili-logo__texte {
+    width: min-content;
+  }
+
+  .asili-logo__name {
+    font-size: 0.55em;
+    white-space: normal;
+  }
+}

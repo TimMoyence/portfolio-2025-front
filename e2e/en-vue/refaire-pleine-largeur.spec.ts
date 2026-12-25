@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+import { ouvrirLEtape } from '../formations/etapes/ouvrir-l-etape';
 import { faireCorriger } from './faire-corriger';
 
 test.describe('COL-3 · l’atelier à refaire a la largeur du premier atelier', () => {
@@ -9,11 +10,11 @@ test.describe('COL-3 · l’atelier à refaire a la largeur du premier atelier',
   }) => {
     await faireCorriger(page, 'automatiser-avec-ia', 'corrigee');
     const refaire = page.locator('app-atelier').nth(1);
-    await expect(refaire).toBeVisible();
-
-    const largeurs = await page
-      .locator('app-atelier')
-      .evaluateAll((ateliers) => ateliers.map((atelier) => atelier.getBoundingClientRect().width));
+    await expect(refaire).toBeAttached();
+    const largeurDe = async (atelier: Locator): Promise<number | undefined> =>
+      (await atelier.boundingBox())?.width;
+    const largeurDuPremier = await largeurDe(page.locator('app-atelier').first());
+    await ouvrirLEtape(page, 5);
     const consigne = await refaire
       .locator('.atelier__consigne')
       .evaluate((element) => element.getBoundingClientRect().right);
@@ -21,7 +22,8 @@ test.describe('COL-3 · l’atelier à refaire a la largeur du premier atelier',
       .locator('textarea')
       .evaluate((element) => element.getBoundingClientRect().left);
 
-    expect(largeurs[1]).toBe(largeurs[0]);
+    expect(largeurDuPremier).toBeGreaterThan(0);
+    expect(await largeurDe(refaire)).toBe(largeurDuPremier);
     expect(consigne).toBeLessThanOrEqual(saisie);
   });
 });

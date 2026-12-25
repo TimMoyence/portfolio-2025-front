@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
+import { ouvrirLEtape, surChaqueEtape } from '../formations/etapes/ouvrir-l-etape';
 import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { attendreLaFinDuDefilement } from './dans-l-ecran';
 
@@ -12,17 +13,22 @@ test.describe('COL-2 · au 14 pouces, des lignes lisibles et le titre à côté 
     test(`${slug} → aucun paragraphe plus large que 44rem`, async ({ page }) => {
       await ouvrirLaFormation(page, slug);
 
-      const tropLarges = await page
-        .locator('article.formation')
-        .evaluate(
-          (article, auPlus) =>
-            [...article.querySelectorAll('p')]
-              .filter((paragraphe) => paragraphe.getBoundingClientRect().width > auPlus)
-              .map(
-                (paragraphe) => paragraphe.className || paragraphe.textContent!.trim().slice(0, 40),
-              ),
-          TEXTE_AU_PLUS,
-        );
+      const tropLarges: string[] = [];
+      await surChaqueEtape(page, async () => {
+        const lus = await page
+          .locator('article.formation')
+          .evaluate(
+            (article, auPlus) =>
+              [...article.querySelectorAll('p')]
+                .filter((paragraphe) => paragraphe.getBoundingClientRect().width > auPlus)
+                .map(
+                  (paragraphe) =>
+                    paragraphe.className || paragraphe.textContent!.trim().slice(0, 40),
+                ),
+            TEXTE_AU_PLUS,
+          );
+        tropLarges.push(...lus);
+      });
 
       expect(tropLarges).toEqual([]);
     });
@@ -32,9 +38,8 @@ test.describe('COL-2 · au 14 pouces, des lignes lisibles et le titre à côté 
     page,
   }) => {
     await ouvrirLaFormation(page, 'automatiser-avec-ia');
-    const partie = page.locator('section.partie').filter({
-      has: page.getByRole('heading', { level: 2, name: 'Pourquoi ça marche' }),
-    });
+    const partie = await ouvrirLEtape(page, 4);
+    await expect(partie.locator('h2')).toHaveText('Pourquoi ça marche');
 
     await partie
       .locator('p')

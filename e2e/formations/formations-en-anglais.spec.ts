@@ -10,6 +10,7 @@ import {
   deciderDeChanger,
   NIVEAUX_JOUES,
   hypotheseNumero,
+  ouvrirLHypothese,
   poserLHypothese,
   poserToutesLesHypotheses,
 } from './repondre-aux-hypotheses';
@@ -27,7 +28,6 @@ const PARTIES = [
 
 const PARTIES_D_UN_NIVEAU = [
   'By the end, you will know',
-  'Your hypotheses',
   'Your turn',
   'Try it again',
   'The method to copy',
@@ -94,6 +94,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
       const bilan = page.locator('.hypotheses__bilan');
 
       await expect(bilan).toHaveText(`0 hypotheses made out of ${total}`);
+      await ouvrirLHypothese(page, 0);
       await page.locator('.hypothese').first().getByRole('button', { name: 'Submit' }).click();
       await expect(page.locator('.hypothese').first().getByRole('alert')).toHaveText(
         /before you submit\.$/,

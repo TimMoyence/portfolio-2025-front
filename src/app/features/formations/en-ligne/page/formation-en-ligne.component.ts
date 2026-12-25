@@ -19,8 +19,13 @@ import { NoteDuSitePipe } from '../../../../shared/pipes/note-du-site.pipe';
 import { PressePapiersService } from '../../../../shared/services/presse-papiers.service';
 import { AtelierComponent } from '../atelier/atelier.component';
 import { CONTENUS } from '../contenus/contenus';
+import { EtapeDirective } from '../etapes/etape.directive';
+import { type Etape, etapesDe, fragmentDeLEtape } from '../etapes/etapes';
+import { RepereComponent } from '../etapes/repere.component';
+import { suivreLesEtapes } from '../etapes/suivre-les-etapes';
 import type { SourceDatee } from '../formation.model';
-import type { Hypothese } from '../hypotheses/hypothese.model';
+import { BilanDesHypothesesComponent } from '../hypotheses/bilan-des-hypotheses.component';
+import type { Decisions, Hypothese, Issues } from '../hypotheses/hypothese.model';
 import { HypothesesComponent } from '../hypotheses/hypotheses.component';
 
 const LIBELLES_DE_COPIE = {
@@ -44,10 +49,13 @@ const etudesDesHypotheses = (hypotheses: readonly Hypothese[]): readonly SourceD
   standalone: true,
   imports: [
     AtelierComponent,
+    BilanDesHypothesesComponent,
     DateDuSitePipe,
+    EtapeDirective,
     NgTemplateOutlet,
     NoteDuSitePipe,
     HypothesesComponent,
+    RepereComponent,
     RouterLink,
   ],
   providers: [PressePapiersService],
@@ -68,7 +76,40 @@ export class FormationEnLigneComponent {
   protected readonly relueLe = computed(() => formationEnLigne(this.slug()).relueLe);
   protected readonly duree = computed(() => dureeDeLaFormation(this.slug()));
   protected readonly slugDuRefaire = computed(() => slugDuRefaire(this.slug()));
+  protected readonly minutes = computed(() => formationEnLigne(this.slug()).dureeEnMinutes);
   protected readonly refaireOuvert = linkedSignal({ source: this.slug, computation: () => false });
+  protected readonly refaireFini = linkedSignal({ source: this.slug, computation: () => false });
+  protected readonly issues = linkedSignal<SlugDeFormation, Issues>({
+    source: this.slug,
+    computation: () => ({}),
+  });
+  protected readonly decisions = linkedSignal<SlugDeFormation, Decisions>({
+    source: this.slug,
+    computation: () => ({}),
+  });
+
+  protected readonly etapes = computed(() => etapesDe(this.contenu()));
+  protected readonly affichee = suivreLesEtapes(computed(() => this.etapes().length));
+  protected readonly courante = computed(() => this.affichee() ?? 1);
+  protected readonly faite = computed(() => this.estFaite(this.etapes()[this.courante() - 1]));
+  protected readonly fragment = fragmentDeLEtape;
+
+  protected numeroDe(genre: Etape['genre']): number {
+    return this.etapes().findIndex((etape) => etape.genre === genre) + 1;
+  }
+
+  private estFaite({ genre, pratique = '' }: Etape): boolean {
+    switch (genre) {
+      case 'hypothese':
+        return pratique in this.issues();
+      case 'atelier':
+        return this.refaireOuvert();
+      case 'refaire':
+        return this.refaireFini();
+      default:
+        return true;
+    }
+  }
 
   protected copier(texte: string): void {
     this.pressePapiers.copier(texte);

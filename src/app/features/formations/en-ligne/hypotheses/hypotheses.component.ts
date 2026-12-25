@@ -1,52 +1,41 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { EtapeDirective } from '../etapes/etape.directive';
 import { HypotheseComponent } from './hypothese/hypothese.component';
-import type { DecisionDuLecteur, IssueDUneHypothese, Hypothese } from './hypothese.model';
+import type {
+  Decisions,
+  DecisionDuLecteur,
+  Hypothese,
+  IssueDUneHypothese,
+  Issues,
+} from './hypothese.model';
 
-const hypothesesPosees = (poses: number, total: number): string => {
-  if (poses === 0) {
-    return $localize`:@@hypotheses.bilan.aucun:0 hypothèse posée sur ${total}:total:`;
-  }
-  return poses === 1
-    ? $localize`:@@hypotheses.bilan.un:1 hypothèse posée sur ${total}:total:`
-    : $localize`:@@hypotheses.bilan.plusieurs:${poses}:poses: hypothèses posées sur ${total}:total:`;
-};
-
-const hypothesesDementies = (dementis: number): string =>
-  dementis > 1
-    ? $localize`:@@hypotheses.bilan.dementis:${dementis}:dementis: démenties`
-    : $localize`:@@hypotheses.bilan.dementi:${dementis}:dementis: démentie`;
-
-const pratiquesChangees = (noms: readonly string[]): string =>
-  noms.length === 1
-    ? $localize`:@@hypotheses.bilan.pratique:Vous changez 1 pratique\u00a0: ${noms[0]}:pratique:`
-    : $localize`:@@hypotheses.bilan.pratiques:Vous changez ${noms.length}:nombre: pratiques\u00a0: ${noms.join(', ')}:pratiques:`;
+const PREMIERE_ETAPE = 2;
 
 @Component({
   selector: 'app-hypotheses',
   standalone: true,
-  imports: [HypotheseComponent],
+  imports: [EtapeDirective, HypotheseComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './hypotheses.component.html',
-  styleUrl: './hypotheses.component.scss',
+  template: `
+    @for (hypothese of hypotheses(); track hypothese.pratique; let rang = $index) {
+      <section [appEtape]="premiere + rang" [affichee]="affichee()">
+        <app-hypothese
+          [hypothese]="hypothese"
+          [decision]="decisions()[hypothese.pratique]"
+          (pose)="noter(hypothese.pratique, $event)"
+          (decide)="decider(hypothese.pratique, $event)"
+        />
+      </section>
+    }
+  `,
 })
 export class HypothesesComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();
+  readonly affichee = input<number | null>(null);
+  readonly issues = model<Issues>({});
+  readonly decisions = model<Decisions>({});
 
-  private readonly issues = signal<Readonly<Record<string, IssueDUneHypothese>>>({});
-  protected readonly decisions = signal<Readonly<Record<string, DecisionDuLecteur>>>({});
-
-  protected readonly bilan = computed(() => {
-    const issues = Object.values(this.issues());
-    const poses = hypothesesPosees(issues.length, this.hypotheses().length);
-    if (issues.length === 0) {
-      return poses;
-    }
-    const compte = `${poses}, ${hypothesesDementies(issues.filter((issue) => issue === 'dementi').length)}.`;
-    const changees = this.hypotheses()
-      .filter(({ pratique }) => this.decisions()[pratique] === 'change')
-      .map(({ nom }) => nom);
-    return changees.length === 0 ? compte : `${compte} ${pratiquesChangees(changees)}`;
-  });
+  protected readonly premiere = PREMIERE_ETAPE;
 
   protected noter(pratique: string, issue: IssueDUneHypothese): void {
     this.issues.update((issues) => ({ ...issues, [pratique]: issue }));

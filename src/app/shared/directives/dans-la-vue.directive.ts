@@ -13,15 +13,19 @@ import {
 
 const MARGE = 16;
 
-const bordDe = (document: Document, selecteur: string, bord: 'top' | 'bottom'): number | null =>
-  document.querySelector(selecteur)?.getBoundingClientRect()[bord] ?? null;
+const bordDe = (document: Document, selecteur: string, bord: 'top' | 'bottom'): number | null => {
+  const bords = [...document.querySelectorAll(selecteur)].map(
+    (element) => element.getBoundingClientRect()[bord],
+  );
+  return bords.length === 0 ? null : Math.max(...bords);
+};
 
 function amenerDansLaVue(cible: HTMLElement): void {
   const fenetre = cible.ownerDocument.defaultView;
   if (fenetre === null) {
     return;
   }
-  const plafond = bordDe(cible.ownerDocument, '.asili-nav', 'bottom') ?? 0;
+  const plafond = bordDe(cible.ownerDocument, '.asili-nav, app-repere', 'bottom') ?? 0;
   const plancher = bordDe(cible.ownerDocument, '.cookie-banner', 'top') ?? fenetre.innerHeight;
   const { top, bottom } = cible.getBoundingClientRect();
   if (top >= plafond && bottom <= plancher) {

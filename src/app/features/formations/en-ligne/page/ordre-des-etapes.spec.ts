@@ -16,7 +16,6 @@ const PARTIES_A_CAS_REEL = [
 
 const PARTIES_A_HYPOTHESES = [
   'À la fin, vous saurez',
-  'Vos hypothèses',
   'À vous de jouer',
   'À vous de refaire',
   'La méthode à copier',
@@ -31,7 +30,11 @@ describe('ETA-3 · faire, apprendre, refaire', () => {
       : PARTIES_A_CAS_REEL;
 
     it(`${slug} → ${attendues.join(' · ')}`, () => {
-      expect(textes(formationMontee(slug), 'h2.partie__nom')).toEqual(attendues);
+      const page = formationMontee(slug);
+
+      expect(textes(page, '.partie__nom')).toEqual(attendues);
+      expect(textes(page, 'h3.partie__nom')).toEqual(attendues.slice(-3));
+      expect(textes(page, 'h2.partie__nom')).toEqual(attendues.slice(0, -3));
     });
   }
 });

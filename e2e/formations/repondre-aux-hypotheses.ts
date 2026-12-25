@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { ouvrirLEtape } from './etapes/ouvrir-l-etape';
 
 export const NIVEAUX_JOUES: Readonly<Record<string, number>> = {
   'prompt-grand-public': 6,
@@ -10,6 +11,9 @@ export const NIVEAUX_JOUES: Readonly<Record<string, number>> = {
 
 export const hypotheseNumero = (page: Page, rang: number): Locator =>
   page.locator('.hypothese').nth(rang);
+
+export const ouvrirLHypothese = (page: Page, rang: number): Promise<Locator> =>
+  ouvrirLEtape(page, rang + 2);
 
 const boutonDHypothese = (hypothese: Locator): Locator => hypothese.locator('.hypothese__valider');
 
@@ -35,6 +39,7 @@ export async function poserLHypothese(
   rang: number,
   option: number | readonly number[],
 ): Promise<void> {
+  await ouvrirLHypothese(page, rang);
   const hypothese = hypotheseNumero(page, rang);
   await repondre(hypothese, typeof option === 'number' ? [option] : option);
   await boutonDHypothese(hypothese).click();
@@ -48,5 +53,6 @@ export async function poserToutesLesHypotheses(page: Page): Promise<number> {
 }
 
 export async function deciderDeChanger(page: Page, rang: number, libelle: string): Promise<void> {
+  await ouvrirLHypothese(page, rang);
   await hypotheseNumero(page, rang).getByRole('button', { name: libelle }).click();
 }

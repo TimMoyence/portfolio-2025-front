@@ -21,7 +21,11 @@ describe('NIV-1 · aucun lien entre niveaux', () => {
         ...(await formationServie(slug)).querySelectorAll('a[href^="/formations"]'),
       ].map((lien) => lien.getAttribute('href'));
 
-      expect(liens.filter((lien) => lien !== '/formations')).toEqual([]);
+      const pages = liens.map((lien) => lien?.split('#')[0]);
+
+      expect(
+        pages.filter((page) => page !== '/formations' && page !== cheminDeLaFormation(slug)),
+      ).toEqual([]);
       expect(liens).toContain('/formations');
     });
 

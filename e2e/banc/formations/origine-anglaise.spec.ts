@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { suivreVersLAtelier } from '../../formations/etapes/ouvrir-l-etape';
 
 test.use({
   baseURL: process.env['BANC_URL_FRONT_ANGLAIS'] ?? 'http://localhost:4011',
@@ -14,6 +15,7 @@ test('le vrai back répond à l’atelier du site anglais, sans erreur de consol
   });
   await page.goto('/en/formations/automatiser-avec-ia');
 
+  await suivreVersLAtelier(page);
   await page
     .locator('#atelier-reponse')
     .pressSequentially('I keep a message only if it carries a link and a recent date.', {

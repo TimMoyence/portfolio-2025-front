@@ -12,6 +12,7 @@ import { texteDe } from '../../../../../testing/texte/textes-dom';
 const SLUG = 'automatiser-avec-ia';
 const REFAIRE = 'automatiser-avec-ia-refaire';
 const EN_ATTENTE = 'Il s’ouvre une fois votre première réponse corrigée.';
+const ETAPE_DU_REFAIRE = 5;
 const ATTENTE_AVANT_LE_PREMIER_ENVOI_MS = 150;
 const CONSIGNE_DU_REFAIRE = ATELIERS_SERVIS[REFAIRE].fr.consigne.replace(/[ \t\n\r\f]+/g, ' ');
 
@@ -81,7 +82,9 @@ describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
     const partie = partieARefaire(page);
     await ecrireDans(formation, ateliers(page)[0]);
 
-    expect(texteDe(partie).replace('À vous de refaire', '').trim()).toBe(EN_ATTENTE);
+    expect(texteDe(partie).replace('À vous de refaire', '').trim()).toBe(
+      `${EN_ATTENTE} Aller à l’atelier`,
+    );
     expect(partie?.querySelector('textarea')).toBeNull();
     expect(texteDe(page)).not.toContain(CONSIGNE_DU_REFAIRE);
     expect(page.querySelectorAll('textarea').length).toBe(1);
@@ -108,6 +111,7 @@ describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
     document.body.append(formation.page);
     await new Promise((resoudre) => setTimeout(resoudre, ATTENTE_AVANT_LE_PREMIER_ENVOI_MS));
     const partie = await ouvrirLeRefaire(formation);
+    await formation.ouvrirLEtape(ETAPE_DU_REFAIRE);
 
     await envoyerDans(formation, partie?.querySelector<HTMLElement>('app-atelier') ?? undefined);
     await formation.jusqua(() => partie?.querySelector('.avis__critere') != null);
@@ -126,6 +130,7 @@ describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
     const formation = formationAvecSonPort(SLUG);
     document.body.append(formation.page);
     const partie = await ouvrirLeRefaire(formation);
+    await formation.ouvrirLEtape(ETAPE_DU_REFAIRE);
 
     const label = [...(partie?.querySelectorAll('label') ?? [])].find(
       (candidat) => texteDe(candidat) === 'Votre réponse',

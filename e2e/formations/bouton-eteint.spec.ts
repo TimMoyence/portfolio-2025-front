@@ -18,7 +18,7 @@ const poserLaSouris = async (page: Page, bouton: Locator): Promise<void> => {
 
 test('FOR-8 · un bouton éteint ne réagit pas au survol, un bouton allumé si', async ({ page }) => {
   await sansContenu(page);
-  await page.goto('/formations/automatiser-avec-ia');
+  await page.goto('/formations/automatiser-avec-ia#etape-2');
   const bouton = page.getByRole('button', { name: 'Faire corriger ma réponse' });
 
   await expect(bouton).toBeDisabled();

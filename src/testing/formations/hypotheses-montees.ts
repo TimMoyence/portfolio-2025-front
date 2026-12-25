@@ -1,11 +1,14 @@
-import { LOCALE_ID } from '@angular/core';
+import { Component, input, LOCALE_ID, signal } from '@angular/core';
 import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../../app/features/formations/en-ligne/contenus/contenus';
+import { BilanDesHypothesesComponent } from '../../app/features/formations/en-ligne/hypotheses/bilan-des-hypotheses.component';
 import { hypotheseARefaire } from '../../app/features/formations/en-ligne/hypotheses/issue-d-une-hypothese';
 import { HypothesesComponent } from '../../app/features/formations/en-ligne/hypotheses/hypotheses.component';
 import type {
   Curseur,
+  Decisions,
   Hypothese,
+  Issues,
 } from '../../app/features/formations/en-ligne/hypotheses/hypothese.model';
 import { poserLesEntrees } from '../page/montage-page';
 import { setupTestBed } from '../setup-test-bed';
@@ -65,11 +68,29 @@ const LIBELLES = {
   change: 'Je change ma façon de faire',
 };
 
+@Component({
+  standalone: true,
+  imports: [BilanDesHypothesesComponent, HypothesesComponent],
+  template: `
+    <app-hypotheses [hypotheses]="hypotheses()" [(issues)]="issues" [(decisions)]="decisions" />
+    <app-bilan-des-hypotheses
+      [hypotheses]="hypotheses()"
+      [issues]="issues()"
+      [decisions]="decisions()"
+    />
+  `,
+})
+class HypothesesEtBilanComponent {
+  readonly hypotheses = input.required<readonly Hypothese[]>();
+  readonly issues = signal<Issues>({});
+  readonly decisions = signal<Decisions>({});
+}
+
 export function hypothesesMontees(hypotheses: readonly Hypothese[]): HypothesesMontees {
   const fixture = setupTestBed({
-    imports: [HypothesesComponent],
+    imports: [HypothesesEtBilanComponent],
     providers: [{ provide: LOCALE_ID, useValue: 'fr' }],
-  }).createComponent(HypothesesComponent);
+  }).createComponent(HypothesesEtBilanComponent);
   const racine = poserLesEntrees(fixture, { hypotheses }).nativeElement as HTMLElement;
   document.body.append(racine);
 

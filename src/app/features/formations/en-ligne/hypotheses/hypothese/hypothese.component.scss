@@ -32,8 +32,15 @@
 
 .hypothese__nom,
 .refaire__titre {
-  @include lecture.sous-titre;
   grid-column: 1 / -1;
+}
+
+.hypothese__nom {
+  @include lecture.titre-d-etape;
+}
+
+.refaire__titre {
+  @include lecture.sous-titre;
 }
 
 p {

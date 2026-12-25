@@ -1,8 +1,8 @@
 <article [class]="refaire() ? 'refaire' : 'hypothese'">
   @if (refaire()) {
-    <h4 class="refaire__titre" i18n="@@hypothese.refaire.titre">À refaire</h4>
+    <h3 class="refaire__titre" i18n="@@hypothese.refaire.titre">À refaire</h3>
   } @else {
-    <h3 class="hypothese__nom">{{ hypothese().nom }}</h3>
+    <h2 class="hypothese__nom" tabindex="-1">{{ hypothese().nom }}</h2>
   }
   <div class="hypothese__cas">
     <p>{{ hypothese().situation }}</p>
@@ -112,13 +112,13 @@
         </div>
       } @else {
         <div class="hypothese__resultat" [attr.data-issue]="resultat.issue">
-          <h4 #titre class="hypothese__issue" tabindex="-1">
+          <h3 #titre class="hypothese__issue" tabindex="-1">
             @if (resultat.issue === 'confirme') {
               <ng-container i18n="@@hypothese.confirme">Hypothèse confirmée</ng-container>
             } @else {
               <ng-container i18n="@@hypothese.dementi">Hypothèse démentie</ng-container>
             }
-          </h4>
+          </h3>
           <p class="hypothese__votre" i18n="@@hypothese.votre">
             Votre hypothèse&nbsp;: {{ resultat.reponse }}
           </p>
