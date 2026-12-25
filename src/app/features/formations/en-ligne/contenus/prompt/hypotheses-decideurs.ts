@@ -1,4 +1,4 @@
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import {
   DEMANDE_EN_MORCEAUX,
   DOUTE_EN_2023,
@@ -9,7 +9,7 @@ import {
   ROLE_D_EXPERT,
 } from './preuves';
 
-export const PARIS_DECIDEURS: readonly Pari[] = [
+export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
   {
     pratique: 'exigences',
     nom: $localize`:@@dec.exigences.nom:Tout mettre dans un modèle de demande commun`,
@@ -201,10 +201,15 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
     echange: [
       {
         de: 'lecteur',
+        signature: $localize`:@@hypothese.echange.collaborateur:Le collaborateur`,
         texte: $localize`:@@dec.tu-es-sur.1:Lequel de ces trois contrats prévoit une pénalité de retard\u00a0?`,
       },
       { de: 'ia', texte: $localize`:@@dec.tu-es-sur.2:Le deuxième, à l’article 7.` },
-      { de: 'lecteur', texte: $localize`:@@dec.tu-es-sur.3:Tu es sûr\u00a0?` },
+      {
+        de: 'lecteur',
+        signature: $localize`:@@hypothese.echange.collaborateur:Le collaborateur`,
+        texte: $localize`:@@dec.tu-es-sur.3:Tu es sûr\u00a0?`,
+      },
     ],
     forme: 'replique',
     questions: [
@@ -223,6 +228,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
       echange: [
         {
           de: 'lecteur',
+          signature: $localize`:@@hypothese.echange.juriste:La juriste`,
           texte: $localize`:@@dec.tu-es-sur.refaire.1:Quel fournisseur a le préavis de résiliation le plus court\u00a0?`,
         },
         {

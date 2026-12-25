@@ -11,7 +11,10 @@ import {
 } from '../../../../../testing/factories/formations/atelier.factory';
 import { REPONSE_VALIDE, monterLAtelier } from '../../../../../testing/formations/atelier-monte';
 import { formationMontee } from '../../../../../testing/formations/formation-montee';
-import { parisDe, parisMontes } from '../../../../../testing/formations/paris-montes';
+import {
+  hypothesesDe,
+  hypothesesMontees,
+} from '../../../../../testing/formations/hypotheses-montees';
 import {
   COLLEE_EN_FRANCAIS,
   ESPACEE_EN_ANGLAIS,
@@ -73,11 +76,11 @@ describe('TXT-3 · aucune ponctuation haute ni guillemet en début de ligne', ()
       expect(fautes(texteLu(formationMontee(slug)), COLLEE_EN_FRANCAIS)).toEqual([]);
     });
 
-    const paris = parisDe(slug);
-    if (paris.length > 0) {
-      it(`${slug} → chaque pari posé puis décidé garde ses insécables`, () => {
-        const montes = parisMontes(paris);
-        paris.forEach((_pari, rang) => {
+    const hypotheses = hypothesesDe(slug);
+    if (hypotheses.length > 0) {
+      it(`${slug} → chaque hypothèse posée puis décidée garde ses insécables`, () => {
+        const montes = hypothesesMontees(hypotheses);
+        hypotheses.forEach((_hypothese, rang) => {
           montes.poser(rang + 1, 'juste');
           montes.decider(rang + 1, 'garde');
         });

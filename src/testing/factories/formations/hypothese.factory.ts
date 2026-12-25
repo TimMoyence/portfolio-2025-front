@@ -1,9 +1,9 @@
 import type {
   Curseur,
   Etude,
-  PariAOptions,
-  PariAuCurseur,
-} from '../../../app/features/formations/en-ligne/paris/pari.model';
+  HypotheseAOptions,
+  HypotheseAuCurseur,
+} from '../../../app/features/formations/en-ligne/hypotheses/hypothese.model';
 
 function buildEtude(surcharge: Partial<Etude> = {}): Etude {
   return {
@@ -37,7 +37,7 @@ const question = (intitule: string, juste: number) => ({
   juste,
 });
 
-export function buildDuel(surcharge: Partial<PariAOptions> = {}): PariAOptions {
+export function buildDuel(surcharge: Partial<HypotheseAOptions> = {}): HypotheseAOptions {
   return {
     ...COMMUN,
     forme: 'duel',
@@ -50,7 +50,7 @@ export function buildDuel(surcharge: Partial<PariAOptions> = {}): PariAOptions {
   };
 }
 
-export function buildCadrans(surcharge: Partial<PariAOptions> = {}): PariAOptions {
+export function buildCadrans(surcharge: Partial<HypotheseAOptions> = {}): HypotheseAOptions {
   return {
     ...COMMUN,
     pratique: 'reflechis',
@@ -83,7 +83,7 @@ export function buildCadrans(surcharge: Partial<PariAOptions> = {}): PariAOption
   };
 }
 
-export function buildCurseur(surcharge: Partial<Curseur> = {}): PariAuCurseur {
+export function buildCurseur(surcharge: Partial<Curseur> = {}): HypotheseAuCurseur {
   return {
     ...COMMUN,
     pratique: 'tout-dire',

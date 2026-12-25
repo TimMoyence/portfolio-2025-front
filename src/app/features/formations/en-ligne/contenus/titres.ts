@@ -11,7 +11,7 @@ export const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'ia-contredit-ia-developpeurs': $localize`:@@icd.dev.titre:L’IA qui contredit l’IA, dans une revue de code`,
 };
 
-export const FORMATIONS_A_PARIER: readonly SlugDeFormation[] = [
+export const FORMATIONS_A_HYPOTHESES: readonly SlugDeFormation[] = [
   'prompt-grand-public',
   'prompt-decideurs',
   'prompt-developpeurs',

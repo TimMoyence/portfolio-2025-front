@@ -1,4 +1,4 @@
-import type { Pari } from './paris/pari.model';
+import type { Hypothese } from './hypotheses/hypothese.model';
 
 export type Note = `${number}`;
 
@@ -43,11 +43,11 @@ export interface FormationACasReel extends ContenuCommun {
   readonly cas: CasReel;
   readonly explication: readonly PassageExplique[];
   readonly sources: readonly SourceDatee[];
-  readonly paris?: undefined;
+  readonly hypotheses?: undefined;
 }
 
 export interface NiveauDeFormation extends ContenuCommun {
-  readonly paris: readonly Pari[];
+  readonly hypotheses: readonly Hypothese[];
   readonly cas?: undefined;
   readonly explication?: undefined;
   readonly sources?: undefined;

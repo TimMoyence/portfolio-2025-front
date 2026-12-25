@@ -1,15 +1,18 @@
-import { NIVEAUX_DU_PROMPT, parisDe } from '../../../../../../testing/formations/paris-montes';
+import {
+  NIVEAUX_DU_PROMPT,
+  hypothesesDe,
+} from '../../../../../../testing/formations/hypotheses-montees';
 import { devoileUnResultat } from '../../../../../../testing/formations/resultats-devoiles';
 import { FORMATIONS } from '../../../catalogue/formations-list.data';
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import { CONTENUS } from '../contenus';
-import { FORMATIONS_A_PARIER } from '../titres';
+import { FORMATIONS_A_HYPOTHESES } from '../titres';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
 const DEVELOPPEURS = 'prompt-developpeurs';
 
-const SEPT_FORMES: readonly Pari['forme'][] = [
+const SEPT_FORMES: readonly Hypothese['forme'][] = [
   'cadrans',
   'cas',
   'curseur',
@@ -31,42 +34,44 @@ const plusLongueSuite = (valeurs: readonly unknown[]): number => {
   return record;
 };
 
-const rangsJustes = (paris: readonly Pari[]): readonly number[] =>
-  paris.flatMap((pari) =>
-    pari.forme === 'curseur' || pari.questions.length > 1 ? [] : [pari.questions[0].juste],
+const rangsJustes = (hypotheses: readonly Hypothese[]): readonly number[] =>
+  hypotheses.flatMap((hypothese) =>
+    hypothese.forme === 'curseur' || hypothese.questions.length > 1
+      ? []
+      : [hypothese.questions[0].juste],
   );
 
-describe('PAR-4 · aucun motif ne se devine d’un pari à l’autre', () => {
+describe('PAR-4 · aucun motif ne se devine d’une hypothèse à l’autre', () => {
   it('la mesure d’une suite compte les valeurs voisines identiques', () => {
     expect(plusLongueSuite([1, 1, 2])).toBe(2);
     expect(plusLongueSuite([1, 1, 1])).toBe(3);
     expect(plusLongueSuite([])).toBe(0);
   });
 
-  for (const slug of FORMATIONS_A_PARIER) {
+  for (const slug of FORMATIONS_A_HYPOTHESES) {
     it(`${slug} → formes mêlées, jamais deux voisines identiques`, () => {
-      const formes = parisDe(slug).map(({ forme }) => forme);
+      const formes = hypothesesDe(slug).map(({ forme }) => forme);
 
       expect(new Set(formes).size).toBeGreaterThanOrEqual(4);
       expect(plusLongueSuite(formes)).toBe(1);
     });
 
     it(`${slug} → au moins trois effets, jamais plus de deux identiques de suite`, () => {
-      const effets = parisDe(slug).map(({ effet }) => effet);
+      const effets = hypothesesDe(slug).map(({ effet }) => effet);
 
       expect(new Set(effets).size).toBeGreaterThanOrEqual(3);
       expect(plusLongueSuite(effets)).toBeLessThanOrEqual(2);
     });
 
     it(`${slug} → la bonne réponse change de place`, () => {
-      const rangs = rangsJustes(parisDe(slug));
+      const rangs = rangsJustes(hypothesesDe(slug));
 
       expect(rangs.length).toBeGreaterThanOrEqual(3);
       expect(plusLongueSuite(rangs)).toBeLessThanOrEqual(2);
       expect(new Set(rangs).size).toBeGreaterThanOrEqual(2);
     });
 
-    it(`${slug} → rien de ce qui se lit hors des paris ne donne une réponse`, () => {
+    it(`${slug} → rien de ce qui se lit hors des hypothèses ne donne une réponse`, () => {
       const { titre, accroche, promesses, methode, limites } = CONTENUS[slug];
       const carte = FORMATIONS.find(({ link }) => link === `/formations/${slug}`);
       const textes = [
@@ -88,7 +93,7 @@ describe('PAR-4 · aucun motif ne se devine d’un pari à l’autre', () => {
 
   it('grand public et décideurs → les six mêmes pratiques, dans deux ordres', () => {
     const [unes, autres] = ([GRAND_PUBLIC, DECIDEURS] as const).map((slug) =>
-      parisDe(slug).map(({ pratique }) => pratique),
+      hypothesesDe(slug).map(({ pratique }) => pratique),
     );
 
     expect(unes.length).toBe(6);
@@ -98,24 +103,24 @@ describe('PAR-4 · aucun motif ne se devine d’un pari à l’autre', () => {
     expect(autres).not.toEqual(unes);
   });
 
-  it('développeurs → cinq paris, tous sur les agents de code', () => {
-    const paris = parisDe(DEVELOPPEURS);
+  it('développeurs → cinq hypothèses, toutes sur les agents de code', () => {
+    const hypotheses = hypothesesDe(DEVELOPPEURS);
 
-    expect(paris.length).toBe(5);
-    expect(paris.filter((pari) => !/agent/i.test(JSON.stringify(pari)))).toEqual([]);
+    expect(hypotheses.length).toBe(5);
+    expect(hypotheses.filter((hypothese) => !/agent/i.test(JSON.stringify(hypothese)))).toEqual([]);
   });
 
   for (const slug of [GRAND_PUBLIC, DECIDEURS] as const) {
     it(`${slug} → jamais un mot sur les agents de code`, () => {
-      const paris = JSON.stringify(parisDe(slug));
+      const hypotheses = JSON.stringify(hypothesesDe(slug));
 
-      expect(paris.length).toBeGreaterThan(1000);
-      expect(paris).not.toMatch(AGENTS_DE_CODE);
+      expect(hypotheses.length).toBeGreaterThan(1000);
+      expect(hypotheses).not.toMatch(AGENTS_DE_CODE);
     });
   }
 
   it('les sept formes servent toutes', () => {
-    const formes = new Set(NIVEAUX_DU_PROMPT.flatMap(parisDe).map(({ forme }) => forme));
+    const formes = new Set(NIVEAUX_DU_PROMPT.flatMap(hypothesesDe).map(({ forme }) => forme));
 
     expect(formes).toEqual(new Set(SEPT_FORMES));
   });

@@ -2,12 +2,21 @@ import {
   buildCadrans,
   buildCurseur,
   buildDuel,
-} from '../../../../../testing/factories/formations/pari.factory';
-import { NIVEAUX_DU_PROMPT, parisDe } from '../../../../../testing/formations/paris-montes';
-import { FORMATIONS_A_PARIER } from '../contenus/titres';
-import { intervalleEnClair, issueDuPari, pariARefaire, reponseEnClair } from './issue-d-un-pari';
+} from '../../../../../testing/factories/formations/hypothese.factory';
+import {
+  NIVEAUX_DU_PROMPT,
+  hypothesesDe,
+} from '../../../../../testing/formations/hypotheses-montees';
+import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import type { Hypothese } from './hypothese.model';
+import {
+  intervalleEnClair,
+  issueDeLHypothese,
+  hypotheseARefaire,
+  reponseEnClair,
+} from './issue-d-une-hypothese';
 
-describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comprises', () => {
+describe('PAR-2 · une hypothèse est confirmée quand elle rejoint la mesure, bornes comprises', () => {
   for (const [valeur, issue] of [
     [30, 'dementi'],
     [35, 'confirme'],
@@ -15,8 +24,8 @@ describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comp
     [45, 'confirme'],
     [50, 'dementi'],
   ] as const) {
-    it(`curseur accepté de 35 à 45, posé à ${valeur} → ${issue}`, () => {
-      expect(issueDuPari(buildCurseur(), [valeur])).toBe(issue);
+    it(`curseur J’accepte de 35 à 45, posé à ${valeur} → ${issue}`, () => {
+      expect(issueDeLHypothese(buildCurseur(), [valeur])).toBe(issue);
     });
   }
 
@@ -27,13 +36,13 @@ describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comp
     [[0, 0], 'dementi'],
   ] as const) {
     it(`deux cadrans, réponse ${reponse.join(' et ')} → ${issue}`, () => {
-      expect(issueDuPari(buildCadrans(), reponse)).toBe(issue);
+      expect(issueDeLHypothese(buildCadrans(), reponse)).toBe(issue);
     });
   }
 
   it('une option → confirmée si c’est la bonne, démentie sinon', () => {
-    expect(issueDuPari(buildDuel(), [2])).toBe('confirme');
-    expect(issueDuPari(buildDuel(), [0])).toBe('dementi');
+    expect(issueDeLHypothese(buildDuel(), [2])).toBe('confirme');
+    expect(issueDeLHypothese(buildDuel(), [0])).toBe('dementi');
   });
 
   it('une réponse se relit en clair, option, curseur ou deux cadrans', () => {
@@ -52,75 +61,77 @@ describe('PAR-2 · un pari est confirmé quand il rejoint la mesure, bornes comp
   });
 
   it('chaque curseur publié accepte toute la mesure et part d’une extrémité non acceptée', () => {
-    const curseurs = NIVEAUX_DU_PROMPT.flatMap(parisDe).flatMap((pari) =>
-      pari.forme === 'curseur' ? [pari] : [],
+    const curseurs = NIVEAUX_DU_PROMPT.flatMap(hypothesesDe).flatMap((hypothese) =>
+      hypothese.forme === 'curseur' ? [hypothese] : [],
     );
 
     expect(curseurs.length).toBe(3);
-    for (const pari of curseurs) {
-      const { accepte, mesure, bornes, depart, pas } = pari.curseur;
+    for (const hypothese of curseurs) {
+      const { accepte, mesure, bornes, depart, pas } = hypothese.curseur;
       expect(accepte.min).toBeLessThanOrEqual(mesure.min);
       expect(accepte.max).toBeGreaterThanOrEqual(mesure.max);
       expect([bornes.min, bornes.max]).toContain(depart);
-      expect(issueDuPari(pari, [depart])).toBe('dementi');
+      expect(issueDeLHypothese(hypothese, [depart])).toBe('dementi');
       expect([accepte.min, accepte.max].map((borne) => (borne - bornes.min) % pas)).toEqual([0, 0]);
     }
   });
 });
 
-describe('ETA-1 · pariARefaire pose le cas neuf dans la forme du pari', () => {
-  it('un duel → la situation et les questions du refaire, le reste du pari', () => {
-    const pari = buildDuel({ echange: [{ de: 'lecteur', texte: 'Tu es sûr ?' }] });
-    const aRefaire = pariARefaire(pari);
+describe('ETA-1 · hypotheseARefaire pose le cas neuf dans la forme de l’hypothèse', () => {
+  it('un duel → la situation et les questions du refaire, le reste de l’hypothèse', () => {
+    const hypothese = buildDuel({ echange: [{ de: 'lecteur', texte: 'Tu es sûr ?' }] });
+    const aRefaire = hypotheseARefaire(hypothese);
 
     expect(aRefaire.situation).toBe('Deux autres demandes, une autre question.');
-    expect(aRefaire.forme === 'curseur' ? [] : aRefaire.questions).toEqual(pari.refaire.questions);
+    expect(aRefaire.forme === 'curseur' ? [] : aRefaire.questions).toEqual(
+      hypothese.refaire.questions,
+    );
     expect(aRefaire.echange).toBeUndefined();
     expect(aRefaire.piece).toBeUndefined();
     expect([aRefaire.pratique, aRefaire.lecon, aRefaire.effet]).toEqual([
-      pari.pratique,
-      pari.lecon,
-      pari.effet,
+      hypothese.pratique,
+      hypothese.lecon,
+      hypothese.effet,
     ]);
   });
 
   it('un curseur → le curseur du refaire, jugé sur ses propres bornes', () => {
-    const aRefaire = pariARefaire(buildCurseur());
+    const aRefaire = hypotheseARefaire(buildCurseur());
 
     expect(aRefaire.forme === 'curseur' && aRefaire.curseur.accepte).toEqual({
       min: 100,
       max: 100,
     });
-    expect(issueDuPari(aRefaire, [100])).toBe('confirme');
-    expect(issueDuPari(aRefaire, [40])).toBe('dementi');
+    expect(issueDeLHypothese(aRefaire, [100])).toBe('confirme');
+    expect(issueDeLHypothese(aRefaire, [40])).toBe('dementi');
   });
 
-  const publies = FORMATIONS_A_PARIER.flatMap(parisDe);
+  const publies = FORMATIONS_A_HYPOTHESES.flatMap(hypothesesDe);
 
-  for (const pari of publies) {
-    it(`${pari.pratique} (${pari.forme}) → un cas neuf, sa réponse juste confirmée, son départ démenti`, () => {
-      const aRefaire = pariARefaire(pari);
+  for (const hypothese of publies) {
+    it(`${hypothese.pratique} (${hypothese.forme}) → un cas neuf, sa réponse juste confirmée, son départ refusé`, () => {
+      const aRefaire = hypotheseARefaire(hypothese);
 
-      expect(aRefaire.forme).toBe(pari.forme);
-      expect(aRefaire.situation).not.toBe(pari.situation);
+      expect(aRefaire.forme).toBe(hypothese.forme);
+      expect(aRefaire.situation).not.toBe(hypothese.situation);
       if (aRefaire.forme === 'curseur') {
         const { accepte, mesure, bornes, depart, pas } = aRefaire.curseur;
         expect(accepte.min).toBeLessThanOrEqual(mesure.min);
         expect(accepte.max).toBeGreaterThanOrEqual(mesure.max);
         expect([bornes.min, bornes.max]).toContain(depart);
-        expect(issueDuPari(aRefaire, [depart])).toBe('dementi');
-        expect(issueDuPari(aRefaire, [accepte.max])).toBe('confirme');
+        expect(issueDeLHypothese(aRefaire, [depart])).toBe('dementi');
+        expect(issueDeLHypothese(aRefaire, [accepte.max])).toBe('confirme');
         expect([accepte.min, accepte.max].map((borne) => (borne - bornes.min) % pas)).toEqual([
           0, 0,
         ]);
       } else {
-        const questions = pari.forme === 'curseur' ? [] : pari.questions;
+        const questions = hypothese.forme === 'curseur' ? [] : hypothese.questions;
         expect(aRefaire.questions.length).toBe(questions.length);
         expect(aRefaire.questions.map(({ intitule }) => intitule)).not.toEqual(
           questions.map(({ intitule }) => intitule),
         );
         expect(
-          issueDuPari(
+          issueDeLHypothese(
             aRefaire,
             aRefaire.questions.map(({ juste }) => juste),
           ),
@@ -131,20 +142,21 @@ describe('ETA-1 · pariARefaire pose le cas neuf dans la forme du pari', () => {
 });
 
 describe('TXT-1 · deux réponses se lisent en phrases', () => {
-  const aDeuxQuestions = NIVEAUX_DU_PROMPT.flatMap(parisDe).flatMap((pari) =>
-    pari.forme !== 'curseur' && pari.questions.length === 2 ? [pari] : [],
-  );
-  const refairesADeuxQuestions = NIVEAUX_DU_PROMPT.flatMap(parisDe)
-    .map(pariARefaire)
-    .flatMap((pari) => (pari.forme !== 'curseur' && pari.questions.length === 2 ? [pari] : []));
+  const hypotheses = NIVEAUX_DU_PROMPT.flatMap(hypothesesDe);
+  const deuxQuestionsParmi = (toutes: readonly Hypothese[]) =>
+    toutes.flatMap((hypothese) =>
+      hypothese.forme !== 'curseur' && hypothese.questions.length === 2 ? [hypothese] : [],
+    );
+  const aDeuxQuestions = deuxQuestionsParmi(hypotheses);
+  const refairesADeuxQuestions = deuxQuestionsParmi(hypotheses.map(hypotheseARefaire));
 
-  it('compte les trois paris à deux questions', () => {
+  it('compte les trois hypothèses à deux questions', () => {
     expect(
       aDeuxQuestions.map(({ pratique }) => pratique).sort((a, b) => a.localeCompare(b)),
     ).toEqual(['approches', 'exigences', 'reflechis']);
   });
 
-  it('écrit le pari des exigences en deux phrases séparées par un point-virgule insécable', () => {
+  it('écrit l’hypothèse des exigences en deux phrases séparées par un point-virgule insécable', () => {
     const exigences = aDeuxQuestions.find(({ pratique }) => pratique === 'exigences');
 
     expect(exigences && reponseEnClair(exigences, [1, 0])).toBe(
@@ -157,16 +169,16 @@ describe('TXT-1 · deux réponses se lisent en phrases', () => {
     expect(refairesADeuxQuestions.length).toBe(aDeuxQuestions.length);
   });
 
-  for (const [pari, nature] of [
-    ...aDeuxQuestions.map((pari) => [pari, 'pari'] as const),
-    ...refairesADeuxQuestions.map((pari) => [pari, 'refaire'] as const),
+  for (const [hypothese, nature] of [
+    ...aDeuxQuestions.map((hypothese) => [hypothese, 'hypothese'] as const),
+    ...refairesADeuxQuestions.map((hypothese) => [hypothese, 'refaire'] as const),
   ]) {
-    it(`finit chaque intitulé du ${nature} ${pari.pratique} par une option en minuscule, sans virgule`, () => {
-      const [premiere, seconde] = pari.questions;
+    it(`finit chaque intitulé du ${nature} ${hypothese.pratique} par une option en minuscule, sans virgule`, () => {
+      const [premiere, seconde] = hypothese.questions;
       for (const [une, autre] of premiere.options.flatMap((_, rangUne) =>
         seconde.options.map((__, rangAutre) => [rangUne, rangAutre] as const),
       )) {
-        const phrase = reponseEnClair(pari, [une, autre]);
+        const phrase = reponseEnClair(hypothese, [une, autre]);
         const premierNom = premiere.options[une].nom;
         const secondNom = seconde.options[autre].nom;
 

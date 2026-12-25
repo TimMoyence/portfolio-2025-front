@@ -1,7 +1,7 @@
 @use '../../../../../styles-shared/composants/lists';
 @use '../../lecture';
 
-.pari,
+.hypothese,
 .refaire {
   @include lecture.carte;
   @include lecture.vitre;
@@ -14,7 +14,7 @@
   margin-top: var(--s-3);
 }
 
-.pari,
+.hypothese,
 .refaire {
   @include lecture.deux-colonnes {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -23,14 +23,14 @@
   }
 }
 
-.pari__cas,
-.pari__jeu {
+.hypothese__cas,
+.hypothese__jeu {
   display: grid;
   gap: var(--s-3);
   min-width: 0;
 }
 
-.pari__nom,
+.hypothese__nom,
 .refaire__titre {
   @include lecture.sous-titre;
   grid-column: 1 / -1;
@@ -40,7 +40,7 @@ p {
   @include lecture.paragraphe;
 }
 
-.pari__echange {
+.hypothese__echange {
   @include lists.list-reset;
   display: grid;
   gap: var(--s-2);
@@ -66,7 +66,7 @@ p {
   }
 }
 
-.pari__piece {
+.hypothese__piece {
   figcaption {
     @include lecture.legende;
   }
@@ -77,13 +77,13 @@ p {
   }
 }
 
-.pari__saisie {
+.hypothese__saisie {
   display: grid;
   gap: var(--s-3);
   justify-items: start;
 
   fieldset,
-  .pari__curseur {
+  .hypothese__curseur {
     display: grid;
     gap: 0.6rem;
     width: 100%;
@@ -92,7 +92,7 @@ p {
   }
 
   legend,
-  .pari__curseur label {
+  .hypothese__curseur label {
     margin-bottom: 0.6rem;
     color: var(--text-strong);
     font-size: 1.0625rem;
@@ -105,7 +105,7 @@ p {
   }
 }
 
-.pari__option {
+.hypothese__option {
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
@@ -139,19 +139,19 @@ p {
   }
 }
 
-.pari__curseur input {
+.hypothese__curseur input {
   width: 100%;
   min-height: 44px;
 }
 
-.pari__bornes {
+.hypothese__bornes {
   display: flex;
   justify-content: space-between;
   color: var(--text-mute);
   font-size: 0.9rem;
 }
 
-.pari__valeur {
+.hypothese__valeur {
   min-height: 2rem;
   color: var(--text-strong);
   font-family: var(--font-display);
@@ -159,7 +159,7 @@ p {
   line-height: 1.2;
 }
 
-.pari__refus {
+.hypothese__refus {
   color: var(--danger);
   font-weight: 600;
 
@@ -173,7 +173,7 @@ p {
   gap: var(--s-3);
 }
 
-.pari__resultat {
+.hypothese__resultat {
   display: grid;
   gap: var(--s-2);
   padding-left: var(--s-3);
@@ -184,7 +184,7 @@ p {
   }
 }
 
-.pari__issue,
+.hypothese__issue,
 .refaire__verdict {
   color: var(--text-strong);
   font-family: var(--font-display);
@@ -192,11 +192,11 @@ p {
   line-height: 1.2;
 }
 
-.pari__effet strong {
+.hypothese__effet strong {
   color: var(--text-strong);
 }
 
-.pari__preuves {
+.hypothese__preuves {
   @include lists.list-reset;
   display: grid;
   gap: var(--s-3);
@@ -207,7 +207,7 @@ p {
   }
 }
 
-.pari__chiffre {
+.hypothese__chiffre {
   color: var(--text-strong);
   font-family: var(--font-display);
   font-size: 2rem;
@@ -215,7 +215,7 @@ p {
   line-height: 1.1;
 }
 
-.pari__source {
+.hypothese__source {
   summary {
     @include lecture.repli;
   }
@@ -225,12 +225,12 @@ p {
   }
 }
 
-.pari__note {
+.hypothese__note {
   @include lecture.note;
   overflow-wrap: anywhere;
 }
 
-.pari__decision {
+.hypothese__decision {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);

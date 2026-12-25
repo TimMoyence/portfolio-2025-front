@@ -1,4 +1,4 @@
-import type { Preuve } from '../../paris/pari.model';
+import type { Preuve } from '../../hypotheses/hypothese.model';
 
 export const TESTS_A_PORTEE: Preuve = {
   etude: {

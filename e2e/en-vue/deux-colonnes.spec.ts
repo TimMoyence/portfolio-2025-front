@@ -1,6 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/formations-en-ligne';
-import { NIVEAUX_JOUES, pariNumero, poserLePari } from '../formations/jouer-les-paris';
+import {
+  NIVEAUX_JOUES,
+  hypotheseNumero,
+  poserLHypothese,
+} from '../formations/repondre-aux-hypotheses';
 import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { attendreLaFinDuDefilement } from './dans-l-ecran';
 import { faireCorriger } from './faire-corriger';
@@ -27,8 +31,10 @@ const basDeLEnTete = (page: Page): Promise<number> =>
 
 const atelierDe = (page: Page): Locator => page.locator('app-atelier').first();
 
-const boitesDuPari = (pari: Locator): Promise<Record<'situation' | 'saisie' | 'resultat', Boite>> =>
-  pari.evaluate((racine) => {
+const boitesDeLHypothese = (
+  hypothese: Locator,
+): Promise<Record<'situation' | 'saisie' | 'resultat', Boite>> =>
+  hypothese.evaluate((racine) => {
     const boite = (selecteur: string) => {
       const { left, right, top, bottom } =
         racine.querySelector(selecteur)?.getBoundingClientRect() ?? new DOMRect(NaN, NaN, NaN, NaN);
@@ -36,8 +42,8 @@ const boitesDuPari = (pari: Locator): Promise<Record<'situation' | 'saisie' | 'r
     };
     return {
       situation: boite('p'),
-      saisie: boite('.pari__saisie'),
-      resultat: boite('.pari__resultat'),
+      saisie: boite('.hypothese__saisie'),
+      resultat: boite('.hypothese__resultat'),
     };
   });
 
@@ -99,25 +105,25 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
     });
 
     for (const slug of Object.keys(NIVEAUX_JOUES)) {
-      test(`${slug}, pari non posé → situation à gauche, options et « Je parie » à droite`, async ({
+      test(`${slug}, hypothèse non posée → situation à gauche, options et « Je valide » à droite`, async ({
         page,
       }) => {
         await ouvrirLaFormation(page, slug);
-        const pari = pariNumero(page, 0);
+        const hypothese = hypotheseNumero(page, 0);
 
-        const { situation, saisie } = await boitesDuPari(pari);
-        const bouton = await boiteDe(pari.locator('.pari__parier'));
+        const { situation, saisie } = await boitesDeLHypothese(hypothese);
+        const bouton = await boiteDe(hypothese.locator('.hypothese__valider'));
         expect(situation.droite).toBeLessThanOrEqual(saisie.gauche);
         expect(bouton.gauche).toBeGreaterThanOrEqual(situation.droite);
       });
 
-      test(`${slug}, pari posé → verdict à droite, sous la saisie`, async ({ page }) => {
+      test(`${slug}, hypothèse posée → verdict à droite, sous la saisie`, async ({ page }) => {
         await ouvrirLaFormation(page, slug);
-        await poserLePari(page, 0, 0);
-        const pari = pariNumero(page, 0);
-        await expect(pari.locator('.pari__resultat')).toBeVisible();
+        await poserLHypothese(page, 0, 0);
+        const hypothese = hypotheseNumero(page, 0);
+        await expect(hypothese.locator('.hypothese__resultat')).toBeVisible();
 
-        const { situation, saisie, resultat } = await boitesDuPari(pari);
+        const { situation, saisie, resultat } = await boitesDeLHypothese(hypothese);
         expect(resultat.gauche).toBeGreaterThanOrEqual(situation.droite);
         expect(resultat.haut).toBeGreaterThanOrEqual(saisie.bas);
       });
@@ -136,7 +142,7 @@ test.describe('COL-1 · deux colonnes au 14 pouces, une sur téléphone', () => 
             const cadre = article.getBoundingClientRect();
             const droiteUtile = cadre.right - parseFloat(style.paddingRight);
             const deTexte = [...article.querySelectorAll(':scope > .partie')].filter(
-              (partie) => partie.querySelector('app-atelier, app-paris') === null,
+              (partie) => partie.querySelector('app-atelier, app-hypotheses') === null,
             );
             return {
               largeur: droiteUtile - cadre.left - parseFloat(style.paddingLeft),

@@ -2,7 +2,7 @@ import {
   formationServie,
   formationsServies,
 } from '../../../../../testing/formations/formation-servie';
-import { NIVEAUX_DU_PROMPT } from '../../../../../testing/formations/paris-montes';
+import { NIVEAUX_DU_PROMPT } from '../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../testing/texte/textes-dom';
 import {
   cheminDeLaFormation,
@@ -25,9 +25,11 @@ describe('NIV-1 · aucun lien entre niveaux', () => {
       expect(liens).toContain('/formations');
     });
 
-    it(`carte ${slug} → « Paris + atelier corrigé » si et seulement si la formation a des paris`, () => {
+    it(`carte ${slug} → « Hypothèses + atelier corrigé » si et seulement si la formation a des hypothèses`, () => {
       expect(formatDeLaCarte(cheminDeLaFormation(slug))).toBe(
-        CONTENUS[slug].paris === undefined ? 'À lire + atelier corrigé' : 'Paris + atelier corrigé',
+        CONTENUS[slug].hypotheses === undefined
+          ? 'À lire + atelier corrigé'
+          : 'Hypothèses + atelier corrigé',
       );
     });
   }
@@ -47,17 +49,17 @@ describe('PUB-2 · chaque niveau est une page à part', () => {
     ).toEqual([]);
   });
 
-  it('ouvrir un autre niveau → une page neuve, sans pari ni texte repris', async () => {
+  it('ouvrir un autre niveau → une page neuve, sans hypothèse ni texte repris', async () => {
     const ouvrir = await formationsServies();
     const page = await ouvrir('prompt-grand-public');
-    page.querySelector<HTMLInputElement>('.pari input[type="radio"]')?.click();
-    page.querySelector<HTMLButtonElement>('.pari button')?.click();
+    page.querySelector<HTMLInputElement>('.hypothese input[type="radio"]')?.click();
+    page.querySelector<HTMLButtonElement>('.hypothese button')?.click();
     const texte = page.querySelector('textarea');
     if (texte !== null) texte.value = 'un brouillon écrit au grand public';
 
     const decideurs = await ouvrir('prompt-decideurs');
 
-    expect(texteDe(decideurs.querySelector('.paris__bilan'))).toBe('0 pari posé sur 6');
+    expect(texteDe(decideurs.querySelector('.hypotheses__bilan'))).toBe('0 hypothèse posée sur 6');
     expect(decideurs.querySelector('textarea')?.value).toBe('');
   });
 });

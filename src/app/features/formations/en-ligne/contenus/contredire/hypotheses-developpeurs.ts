@@ -1,4 +1,4 @@
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import {
   CRITIQUE_D_UNE_IA,
   ORDRE_DES_CORRECTIFS,
@@ -7,7 +7,7 @@ import {
   RESULTAT_DES_TESTS,
 } from './preuves';
 
-export const PARIS_DEVELOPPEURS: readonly Pari[] = [
+export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
   {
     pratique: 'se-relire',
     nom: $localize`:@@icd.dev.se-relire.nom:Demander à l’IA de se relire`,
@@ -25,7 +25,7 @@ export const PARIS_DEVELOPPEURS: readonly Pari[] = [
             nom: $localize`:@@icd.seconde:La seconde`,
             texte: $localize`:@@icd.dev.se-relire.relue.texte:relit sa réponse et la corrige elle-même, sans rien de neuf`,
           },
-          { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+          { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
         ],
         juste: 0,
       },
@@ -44,7 +44,7 @@ export const PARIS_DEVELOPPEURS: readonly Pari[] = [
               nom: $localize`:@@dev.contexte.sans:Le second`,
               texte: $localize`:@@icd.dev.se-relire.refaire.lance.texte:«\u00a0Lance npm test et corrige ce qui échoue\u00a0»`,
             },
-            { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+            { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
           ],
           juste: 1,
         },
@@ -98,6 +98,7 @@ export const PARIS_DEVELOPPEURS: readonly Pari[] = [
   },
   {
     pratique: 'relectrice',
+    montre: 'pratique',
     nom: $localize`:@@icd.dev.relectrice.nom:Faire relire le code par une seconde IA`,
     situation: $localize`:@@icd.dev.relectrice.situation:Une seconde IA a relu une fonction de 30 lignes écrite par la première. Voici sa critique, inventée pour l’exercice.`,
     piece: {
@@ -215,6 +216,7 @@ export const PARIS_DEVELOPPEURS: readonly Pari[] = [
       echange: [
         {
           de: 'lecteur',
+          signature: $localize`:@@hypothese.echange.collegue:La collègue`,
           texte: $localize`:@@icd.dev.piste.refaire.1:Voici ma requête. Elle est lente\u00a0: je pense qu’il manque un index sur la date.`,
         },
       ],

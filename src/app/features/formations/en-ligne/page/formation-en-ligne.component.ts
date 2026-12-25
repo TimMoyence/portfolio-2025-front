@@ -20,17 +20,17 @@ import { PressePapiersService } from '../../../../shared/services/presse-papiers
 import { AtelierComponent } from '../atelier/atelier.component';
 import { CONTENUS } from '../contenus/contenus';
 import type { SourceDatee } from '../formation.model';
-import type { Pari } from '../paris/pari.model';
-import { ParisComponent } from '../paris/paris.component';
+import type { Hypothese } from '../hypotheses/hypothese.model';
+import { HypothesesComponent } from '../hypotheses/hypotheses.component';
 
 const LIBELLES_DE_COPIE = {
   repos: $localize`:@@formation.methode.copier:Copier la méthode`,
   copie: $localize`:@@formation.methode.copiee:Méthode copiée`,
 };
 
-const etudesDesParis = (paris: readonly Pari[]): readonly SourceDatee[] => [
+const etudesDesHypotheses = (hypotheses: readonly Hypothese[]): readonly SourceDatee[] => [
   ...new Map(
-    paris
+    hypotheses
       .flatMap(({ preuves }) => preuves)
       .map(({ etude: { titre, lien, date } }) => [
         lien,
@@ -47,7 +47,7 @@ const etudesDesParis = (paris: readonly Pari[]): readonly SourceDatee[] => [
     DateDuSitePipe,
     NgTemplateOutlet,
     NoteDuSitePipe,
-    ParisComponent,
+    HypothesesComponent,
     RouterLink,
   ],
   providers: [PressePapiersService],
@@ -62,8 +62,8 @@ export class FormationEnLigneComponent {
 
   protected readonly contenu = computed(() => CONTENUS[this.slug()]);
   protected readonly sources = computed(() => {
-    const { sources, paris } = this.contenu();
-    return sources ?? etudesDesParis(paris);
+    const { sources, hypotheses } = this.contenu();
+    return sources ?? etudesDesHypotheses(hypotheses);
   });
   protected readonly relueLe = computed(() => formationEnLigne(this.slug()).relueLe);
   protected readonly duree = computed(() => dureeDeLaFormation(this.slug()));

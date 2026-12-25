@@ -72,7 +72,9 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
           racine().querySelector(`a[href="${lien}"]`)?.closest('.formation')?.textContent ?? '',
       );
 
-      expect(formats.filter((texte) => !texte.includes('Paris + atelier corrigé'))).toEqual([]);
+      expect(formats.filter((texte) => !texte.includes('Hypothèses + atelier corrigé'))).toEqual(
+        [],
+      );
     });
 
     it('PUB-1 · « à lire + atelier corrigé » ne trouve que les trois formations à lire', () => {

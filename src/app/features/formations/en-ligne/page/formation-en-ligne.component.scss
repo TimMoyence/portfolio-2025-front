@@ -32,7 +32,7 @@
       top: calc(var(--bas-de-l-entete) + var(--s-3));
     }
 
-    &:has(app-atelier, app-paris) > * {
+    &:has(app-atelier, app-hypotheses) > * {
       position: static;
       grid-column: 1 / -1;
     }

@@ -1,4 +1,4 @@
-import type { Etude, Preuve } from '../../paris/pari.model';
+import type { Etude, Preuve } from '../../hypotheses/hypothese.model';
 
 const SE_CORRIGER_SEULE: Etude = {
   titre: 'Large Language Models Cannot Self-Correct Reasoning Yet',

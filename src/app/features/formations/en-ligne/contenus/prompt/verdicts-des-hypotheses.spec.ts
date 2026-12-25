@@ -1,18 +1,18 @@
 import ateliers from '../../../../../../../contrat/ateliers-servis.gen.json';
 import {
   NIVEAUX_DU_PROMPT,
-  parisDe,
-  parisMontes,
-} from '../../../../../../testing/formations/paris-montes';
+  hypothesesDe,
+  hypothesesMontees,
+} from '../../../../../../testing/formations/hypotheses-montees';
 import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus';
 
 const resultatPose = (slug: SlugDeFormation, pratique: string): string => {
-  const pariees = parisDe(slug);
-  const numero = pariees.findIndex((pari) => pari.pratique === pratique) + 1;
-  const paris = parisMontes(pariees);
-  paris.poser(numero, 'juste');
-  return paris.resultat(numero);
+  const posees = hypothesesDe(slug);
+  const numero = posees.findIndex((hypothese) => hypothese.pratique === pratique) + 1;
+  const hypotheses = hypothesesMontees(posees);
+  hypotheses.poser(numero, 'juste');
+  return hypotheses.resultat(numero);
 };
 
 describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
@@ -33,7 +33,9 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
   });
 
   it('deux mesures dont une bouge → jamais « Ça ne change rien »', () => {
-    const doubles = NIVEAUX_DU_PROMPT.flatMap(parisDe).filter(({ forme }) => forme === 'cadrans');
+    const doubles = NIVEAUX_DU_PROMPT.flatMap(hypothesesDe).filter(
+      ({ forme }) => forme === 'cadrans',
+    );
 
     expect(doubles.length).toBe(3);
     expect(doubles.filter(({ effet }) => effet === 'sans-effet')).toEqual([]);
@@ -41,7 +43,7 @@ describe('PAR-6 · l’effet affiché ne contredit jamais la mesure', () => {
 
   for (const slug of ['prompt-grand-public', 'prompt-decideurs'] as const) {
     it(`${slug} → « étape par étape » allonge le temps de réponse, pas la réponse`, () => {
-      const mesures = parisDe(slug)
+      const mesures = hypothesesDe(slug)
         .flatMap(({ preuves }) => preuves)
         .filter(({ etude }) => etude.lien.endsWith('2506.07142'))
         .map(({ mesure }) => mesure);

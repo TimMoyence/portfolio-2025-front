@@ -933,7 +933,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, au quotidien",
-                  "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+                  "description": "Formation gratuite de 25 minutes : évaluez six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -961,7 +961,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, pour décider",
-                  "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+                  "description": "Formation gratuite de 25 minutes : évaluez six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -989,7 +989,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "L’IA qui contredit l’IA, avant de décider",
-                  "description": "Formation gratuite de 20 minutes : pariez sur cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
+                  "description": "Formation gratuite de 20 minutes : évaluez cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1003,7 +1003,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
-                  "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+                  "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1031,7 +1031,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "L’IA qui contredit l’IA, dans une revue de code",
-                  "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
+                  "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1059,7 +1059,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "What really works in a prompt, day to day",
-                  "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+                  "description": "Free 25-minute course: assess six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1087,7 +1087,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "What really works in a prompt, when you decide",
-                  "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+                  "description": "Free 25-minute course: assess six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1115,7 +1115,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "When an AI contradicts an AI, before you decide",
-                  "description": "Free 20-minute course: bet on five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
+                  "description": "Free 20-minute course: assess five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1129,7 +1129,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "What really works in a prompt, with a coding agent",
-                  "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+                  "description": "Free 20-minute course for developers: assess five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1157,7 +1157,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "When an AI contradicts an AI, in a code review",
-                  "description": "Free 20-minute course for developers: bet on five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
+                  "description": "Free 20-minute course for developers: assess five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -2123,16 +2123,16 @@
       "lastmod": "2026-12-21",
       "locales": {
         "fr": {
-          "title": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
-          "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
-          "ogTitle": "Ce qui marche vraiment dans un prompt : pariez, vérifiez",
-          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "title": "Ce qui marche vraiment dans un prompt, études à l’appui",
+          "description": "Formation gratuite de 25 minutes : évaluez six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+          "ogTitle": "Ce qui marche vraiment dans un prompt, études à l’appui",
+          "ogDescription": "Formation gratuite de 25 minutes : évaluez six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, au quotidien",
-              "description": "Formation gratuite de 25 minutes : pariez sur six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
+              "description": "Formation gratuite de 25 minutes : évaluez six habitudes de prompt, découvrez ce que des études ont mesuré, puis réécrivez une demande. Atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2151,16 +2151,16 @@
           ]
         },
         "en": {
-          "title": "What really works in a prompt: place your bets",
-          "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
-          "ogTitle": "What really works in a prompt: place your bets",
-          "ogDescription": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+          "title": "What really works in a prompt, backed by studies",
+          "description": "Free 25-minute course: assess six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+          "ogTitle": "What really works in a prompt, backed by studies",
+          "ogDescription": "Free 25-minute course: assess six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "What really works in a prompt, day to day",
-              "description": "Free 25-minute course: bet on six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
+              "description": "Free 25-minute course: assess six prompting habits, see what studies measured, then rewrite a request. Marked exercise included.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2190,15 +2190,15 @@
       "locales": {
         "fr": {
           "title": "Prompts en équipe : ce que disent les études, pour décider",
-          "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "description": "Formation gratuite de 25 minutes : évaluez six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
           "ogTitle": "Prompts en équipe : ce que disent les études, pour décider",
-          "ogDescription": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+          "ogDescription": "Formation gratuite de 25 minutes : évaluez six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, pour décider",
-              "description": "Formation gratuite de 25 minutes : pariez sur six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
+              "description": "Formation gratuite de 25 minutes : évaluez six conseils de prompt donnés aux équipes, comparez-les aux études, puis faites comparer trois devis par une IA.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2218,15 +2218,15 @@
         },
         "en": {
           "title": "Team prompting: what the studies say, for decision makers",
-          "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+          "description": "Free 25-minute course: assess six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
           "ogTitle": "Team prompting: what the studies say, for decision makers",
-          "ogDescription": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+          "ogDescription": "Free 25-minute course: assess six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "What really works in a prompt, when you decide",
-              "description": "Free 25-minute course: bet on six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
+              "description": "Free 25-minute course: assess six prompting tips given to teams, compare them with the studies, then have an AI compare three quotes.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2256,15 +2256,15 @@
       "locales": {
         "fr": {
           "title": "Agents de code : ce que les études mesurent sur vos prompts",
-          "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
           "ogTitle": "Agents de code : ce que les études mesurent sur vos prompts",
-          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Ce qui marche vraiment dans un prompt, avec un agent de code",
-              "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
+              "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq conseils, des tests à AGENTS.md, lisez les études, puis réécrivez une demande de correction.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2284,15 +2284,15 @@
         },
         "en": {
           "title": "Coding agents: what studies measure about your prompts",
-          "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+          "description": "Free 20-minute course for developers: assess five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
           "ogTitle": "Coding agents: what studies measure about your prompts",
-          "ogDescription": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+          "ogDescription": "Free 20-minute course for developers: assess five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "What really works in a prompt, with a coding agent",
-              "description": "Free 20-minute course for developers: bet on five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
+              "description": "Free 20-minute course for developers: assess five tips, from tests to AGENTS.md, read the studies, then rewrite a bug-fix request.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2458,15 +2458,15 @@
       "locales": {
         "fr": {
           "title": "L’IA qui contredit l’IA : ce que disent les études, pour décider",
-          "description": "Formation gratuite de 20 minutes : pariez sur cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
+          "description": "Formation gratuite de 20 minutes : évaluez cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
           "ogTitle": "L’IA qui contredit l’IA : ce que disent les études, pour décider",
-          "ogDescription": "Formation gratuite de 20 minutes : pariez sur cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
+          "ogDescription": "Formation gratuite de 20 minutes : évaluez cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "L’IA qui contredit l’IA, avant de décider",
-              "description": "Formation gratuite de 20 minutes : pariez sur cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
+              "description": "Formation gratuite de 20 minutes : évaluez cinq façons de faire juger ou contrôler une IA par une autre, comparez-les aux études, puis faites contrôler le résumé d’un contrat.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2486,15 +2486,15 @@
         },
         "en": {
           "title": "When an AI contradicts an AI: what the studies say, for decision makers",
-          "description": "Free 20-minute course: bet on five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
+          "description": "Free 20-minute course: assess five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
           "ogTitle": "When an AI contradicts an AI: what the studies say, for decision makers",
-          "ogDescription": "Free 20-minute course: bet on five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
+          "ogDescription": "Free 20-minute course: assess five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "When an AI contradicts an AI, before you decide",
-              "description": "Free 20-minute course: bet on five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
+              "description": "Free 20-minute course: assess five ways to have one AI judge or check another, compare them with the studies, then have a contract summary checked.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2592,15 +2592,15 @@
       "locales": {
         "fr": {
           "title": "L’IA qui contredit l’IA : ce que disent les études, en revue de code",
-          "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
+          "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
           "ogTitle": "L’IA qui contredit l’IA : ce que disent les études, en revue de code",
-          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
+          "ogDescription": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "L’IA qui contredit l’IA, dans une revue de code",
-              "description": "Formation gratuite de 20 minutes pour développeurs : pariez sur cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
+              "description": "Formation gratuite de 20 minutes pour développeurs : évaluez cinq façons de faire relire, corriger ou juger du code par une IA, comparez-les aux études, puis réécrivez une demande de relecture.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2620,15 +2620,15 @@
         },
         "en": {
           "title": "When an AI contradicts an AI: what the studies say, in code review",
-          "description": "Free 20-minute course for developers: bet on five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
+          "description": "Free 20-minute course for developers: assess five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
           "ogTitle": "When an AI contradicts an AI: what the studies say, in code review",
-          "ogDescription": "Free 20-minute course for developers: bet on five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
+          "ogDescription": "Free 20-minute course for developers: assess five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "When an AI contradicts an AI, in a code review",
-              "description": "Free 20-minute course for developers: bet on five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
+              "description": "Free 20-minute course for developers: assess five ways to have code reviewed, fixed or judged by an AI, compare them with the studies, then rewrite a review request.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },

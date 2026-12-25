@@ -1,4 +1,4 @@
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import { CURSEUR_DE_LA_PART_ENTIERE } from './curseur-de-la-part-entiere';
 import {
   FICHIER_DE_CONTEXTE,
@@ -8,9 +8,10 @@ import {
   TESTS_ECRITS_PAR_L_AGENT,
 } from './preuves-des-agents';
 
-export const PARIS_DEVELOPPEURS: readonly Pari[] = [
+export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
   {
     pratique: 'fini-quand',
+    montre: 'pratique',
     nom: $localize`:@@dev.fini-quand.nom:«\u00a0Fini quand les tests passent\u00a0»`,
     situation: $localize`:@@dev.fini-quand.situation:Vous avez demandé à un agent de code un module de tri réutilisable, branché sur la page des commandes. Il rend ce compte rendu, inventé pour l’exercice.`,
     piece: {
@@ -78,7 +79,7 @@ Tâche terminée.`,
             nom: $localize`:@@dev.contexte.sans:Le second`,
             texte: $localize`:@@dev.contexte.sans.texte:n’a aucun fichier de contexte`,
           },
-          { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+          { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
         ],
         juste: 2,
       },

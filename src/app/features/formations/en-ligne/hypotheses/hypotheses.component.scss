@@ -4,16 +4,16 @@
   @include lecture.manipulation;
 }
 
-.paris__consigne {
+.hypotheses__consigne {
   @include lecture.paragraphe;
 }
 
-.paris__consigne,
-.paris__bilan {
+.hypotheses__consigne,
+.hypotheses__bilan {
   max-width: 44rem;
 }
 
-.paris__bilan {
+.hypotheses__bilan {
   padding: var(--s-3);
   border-radius: var(--r);
   background: var(--embrun);

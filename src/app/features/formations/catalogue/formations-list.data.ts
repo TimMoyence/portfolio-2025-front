@@ -4,7 +4,7 @@ import {
   dureeDeLaFormation,
   type SlugDeFormation,
 } from '../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_PARIER, TITRES } from '../en-ligne/contenus/titres';
+import { FORMATIONS_A_HYPOTHESES, TITRES } from '../en-ligne/contenus/titres';
 import { PUBLICS } from '../en-ligne/publics';
 
 interface FormationMeta {
@@ -94,7 +94,7 @@ function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard 
 }
 
 const FORMAT_A_LIRE = $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`;
-const FORMAT_A_PARIER = $localize`:@@formations-list.paris.format:Paris + atelier corrigé`;
+const FORMAT_A_HYPOTHESES = $localize`:@@formations-list.hypotheses.format:Hypothèses + atelier corrigé`;
 
 const NOMS_D_ASSISTANTS = ['ChatGPT', 'Claude', 'Copilot', 'Mistral', 'Gemini'];
 
@@ -111,7 +111,7 @@ function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): Formatio
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
     duree: dureeDeLaFormation(slug),
-    format: FORMATIONS_A_PARIER.includes(slug) ? FORMAT_A_PARIER : FORMAT_A_LIRE,
+    format: FORMATIONS_A_HYPOTHESES.includes(slug) ? FORMAT_A_HYPOTHESES : FORMAT_A_LIRE,
     variant: 'default',
   });
 }
@@ -121,7 +121,7 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'prompt-grand-public',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.gp.badge:Écrire à une IA`,
-    description: $localize`:@@formations-list.gp.description:Jouer l’expert, promettre un pourboire, dire «\u00a0réfléchis bien\u00a0»\u00a0: pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.`,
+    description: $localize`:@@formations-list.gp.description:Jouer l’expert, promettre un pourboire, dire «\u00a0réfléchis bien\u00a0»\u00a0: évaluez six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.`,
     parcours: 'grand-public',
   }),
   formationEnLigne({
@@ -134,7 +134,7 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'prompt-decideurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dec.badge:IA en équipe`,
-    description: $localize`:@@formations-list.dec.description:Un guide de bonnes pratiques circule dans votre équipe\u00a0? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.`,
+    description: $localize`:@@formations-list.dec.description:Un guide de bonnes pratiques circule dans votre équipe\u00a0? Évaluez six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.`,
     parcours: 'decideurs',
   }),
   formationEnLigne({
@@ -147,14 +147,14 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'ia-contredit-ia-decideurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
-    description: $localize`:@@formations-list.icd.dec.description:Faire départager deux offres par une IA, lui demander de revoir sa réponse\u00a0: pariez sur cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.`,
+    description: $localize`:@@formations-list.icd.dec.description:Faire départager deux offres par une IA, lui demander de revoir sa réponse\u00a0: évaluez cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.`,
     parcours: 'decideurs',
   }),
   formationEnLigne({
     slug: 'prompt-developpeurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dev.badge:Agents de code`,
-    description: $localize`:@@formations-list.dev.description:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches\u00a0: pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.`,
+    description: $localize`:@@formations-list.dev.description:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches\u00a0: évaluez cinq conseils, puis réécrivez la demande faite à un agent de code.`,
     parcours: 'developpeurs',
   }),
   formationEnLigne({
@@ -167,7 +167,7 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'ia-contredit-ia-developpeurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
-    description: $localize`:@@formations-list.icd.dev.description:Une IA relit le code d’une autre, se corrige, départage deux correctifs\u00a0: pariez sur cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.`,
+    description: $localize`:@@formations-list.icd.dev.description:Une IA relit le code d’une autre, se corrige, départage deux correctifs\u00a0: évaluez cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.`,
     parcours: 'developpeurs',
   }),
   coursEnSeance({

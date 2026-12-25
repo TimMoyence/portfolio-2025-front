@@ -25,10 +25,10 @@
       </div>
     </section>
 
-    @if (contenu.paris; as paris) {
+    @if (contenu.hypotheses; as hypotheses) {
       <section class="partie">
-        <h2 class="partie__nom" i18n="@@formation.partie.paris">À vous de parier</h2>
-        <app-paris [paris]="paris" />
+        <h2 class="partie__nom" i18n="@@formation.partie.hypotheses">Vos hypothèses</h2>
+        <app-hypotheses [hypotheses]="hypotheses" />
       </section>
     }
 
@@ -157,7 +157,7 @@
     <section class="partie">
       <h2 class="partie__nom" i18n="@@formation.partie.sources">Sources</h2>
       <div class="partie__texte">
-        @if (contenu.paris) {
+        @if (contenu.hypotheses) {
           <details class="sources">
             <summary i18n="@@formation.sources.voir">
               Voir les études citées&nbsp;: leurs titres donnent des réponses
@@ -176,7 +176,7 @@
           <li class="source">
             <a
               [href]="source.lien"
-              [attr.lang]="contenu.paris ? 'en' : null"
+              [attr.lang]="contenu.hypotheses ? 'en' : null"
               target="_blank"
               rel="noopener noreferrer"
               >{{ source.titre }}</a

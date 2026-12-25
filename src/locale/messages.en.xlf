@@ -604,12 +604,9 @@
     </unit>
 
     <unit id="contactFaq3A">
-      <notes>
-        <note category="location">src/app/features/contact/contact.component.html:340,343</note>
-      </notes>
       <segment>
-        <source> Oui, sur Bordeaux et la métropole pour des ateliers d&apos;équipe ou des réunions de cadrage. Le reste du travail est en remote, avec des points Google Meet réguliers. Possibilité de déplacement au national pour les missions longues (devis personnalisé). </source>
-        <target> Yes, in Bordeaux and the surrounding metro area for team workshops or scoping meetings. The rest of the work is remote, with regular Google Meet check-ins. National travel is possible for long-term missions (custom quote). </target>
+        <source> Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage. Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en France, sur devis. </source>
+        <target> Yes, in and around Bordeaux for team workshops or scoping meetings. The rest happens remotely, by video call. For a long assignment, I travel anywhere in France, on a quote. </target>
       </segment>
     </unit>
 
@@ -1161,8 +1158,8 @@
 
     <unit id="auditFormSubmit">
       <segment>
-        <source>Demander mon diagnostic (analyse immédiate, relue par moi sous 24 h)</source>
-        <target>Request my diagnosis (instant analysis, reviewed by me within 24 h)</target>
+        <source>Demander mon diagnostic</source>
+        <target>Request my diagnosis</target>
       </segment>
     </unit>
 
@@ -1255,7 +1252,7 @@
         <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
-        <source> Cette étoile n&apos;est pas <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sur la carte</pc>. </source>
+        <source> Cette étoile n’est pas <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sur la carte</pc>. </source>
         <target> This star is not <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">on the map</pc>. </target>
       </segment>
     </unit>
@@ -2289,7 +2286,7 @@
         <note category="location">src/app/features/presentation/presentation.component.html:149,152</note>
       </notes>
       <segment>
-        <source>L&apos;IA amplifie une expertise. Elle ne la <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">remplace pas</pc>.</source>
+        <source>L’IA amplifie une expertise. Elle ne la <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">remplace pas</pc>.</source>
         <target>AI amplifies expertise. It does not <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">replace it</pc>.</target>
       </segment>
     </unit>
@@ -2607,7 +2604,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:223</note>
       </notes>
       <segment>
-        <source>« L&apos;IA génère du contenu.&lt;br/&gt;&lt;em&gt;Un expert génère des résultats.&lt;/em&gt; »</source>
+        <source>« L’IA génère du contenu.&lt;br/&gt;&lt;em&gt;Un expert génère des résultats.&lt;/em&gt; »</source>
         <target>« AI generates content.&lt;br/&gt;&lt;em&gt;An expert generates results.&lt;/em&gt; »</target>
       </segment>
     </unit>
@@ -2817,7 +2814,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:284</note>
       </notes>
       <segment>
-        <source>Ce qu&apos;on me demande souvent.</source>
+        <source>Ce qu’on me demande souvent.</source>
         <target>What I'm often asked.</target>
       </segment>
     </unit>
@@ -2907,7 +2904,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:312</note>
       </notes>
       <segment>
-        <source>Votre projet mérite d&apos;être clarifié avant d&apos;être construit.</source>
+        <source>Votre projet mérite d’être clarifié avant d’être construit.</source>
         <target>Your project deserves to be clarified before it's built.</target>
       </segment>
     </unit>
@@ -3011,7 +3008,7 @@
         <note category="location">src/app/features/projets/projets.component.html:27,30</note>
       </notes>
       <segment>
-        <source>Chaque projet suit la même logique : <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">clarté d&apos;abord</pc>.</source>
+        <source>Chaque projet suit la même logique : <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">clarté d’abord</pc>.</source>
         <target>Every project follows the same logic: <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">clarity first</pc>.</target>
       </segment>
     </unit>
@@ -3245,7 +3242,7 @@
         <note category="location">src/app/features/projets/projets.component.ts:226</note>
       </notes>
       <segment>
-        <source>Racontez-moi votre situation. On verra ce qui mérite d&apos;être construit.</source>
+        <source>Racontez-moi votre situation. On verra ce qui mérite d’être construit.</source>
         <target>Tell me about your situation. We'll see what's worth building.</target>
       </segment>
     </unit>
@@ -3527,7 +3524,7 @@
         <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:15,17</note>
       </notes>
       <segment>
-        <source> Un mot de passe <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">solide</pc>, et c&apos;est reparti. </source>
+        <source> Un mot de passe <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">solide</pc>, et c’est reparti. </source>
         <target> A <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">strong</pc> password, and you&apos;re back on track. </target>
       </segment>
     </unit>
@@ -9850,8 +9847,8 @@
     </unit>
     <unit id="realisationAtlanticbikeConstruit">
       <segment>
-        <source>Un site clair, une demande de réservation guidée pas à pas dont le devis se calcule côté serveur, et un espace de gestion pour le parc et l&apos;atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
-        <target>A clear website, a step-by-step booking request whose quote is calculated on the server, and a back office for the fleet and the workshop. Old addresses are redirected to keep the pages already found on Google.</target>
+        <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l&apos;atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
+        <target>A clear website, a step-by-step booking request that works out its own price, and a back office for the fleet and the workshop. Old addresses are redirected to keep the pages already found on Google.</target>
       </segment>
     </unit>
     <unit id="realisationAtlanticbikeResultatRecit">
@@ -12088,10 +12085,10 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>Developers</target>
       </segment>
     </unit>
-    <unit id="formations-list.paris.format">
+    <unit id="formations-list.hypotheses.format">
       <segment>
-        <source>Paris + atelier corrigé</source>
-        <target>Bets + marked exercise</target>
+        <source>Hypothèses + atelier corrigé</source>
+        <target>Hypotheses + marked exercise</target>
       </segment>
     </unit>
     <unit id="formations-list.gp.badge">
@@ -12102,8 +12099,8 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.gp.description">
       <segment>
-        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : pariez sur six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
-        <target>Playing the expert, promising a tip, saying “think hard”: bet on six habits, see what studies measured, then rewrite a request.</target>
+        <source>Jouer l’expert, promettre un pourboire, dire « réfléchis bien » : évaluez six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.</source>
+        <target>Playing the expert, promising a tip, saying “think hard”: assess six habits, see what studies measured, then rewrite a request.</target>
       </segment>
     </unit>
     <unit id="formations-list.dec.badge">
@@ -12114,8 +12111,8 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.dec.description">
       <segment>
-        <source>Un guide de bonnes pratiques circule dans votre équipe ? Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
-        <target>Is a best-practice guide going around your team? Bet on six common tips, compare them with the studies, then rewrite a request that compares three quotes.</target>
+        <source>Un guide de bonnes pratiques circule dans votre équipe ? Évaluez six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
+        <target>Is a best-practice guide going around your team? Assess six common tips, compare them with the studies, then rewrite a request that compares three quotes.</target>
       </segment>
     </unit>
     <unit id="formations-list.dev.badge">
@@ -12126,14 +12123,14 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations-list.dev.description">
       <segment>
-        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : pariez sur cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
-        <target>“Done when the tests pass”, a polished AGENTS.md, several approaches: bet on five tips, then rewrite the request made to a coding agent.</target>
+        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches : évaluez cinq conseils, puis réécrivez la demande faite à un agent de code.</source>
+        <target>“Done when the tests pass”, a polished AGENTS.md, several approaches: assess five tips, then rewrite the request made to a coding agent.</target>
       </segment>
     </unit>
-    <unit id="formation.partie.paris">
+    <unit id="formation.partie.hypotheses">
       <segment>
-        <source>À vous de parier</source>
-        <target>Place your bets</target>
+        <source>Vos hypothèses</source>
+        <target>Your hypotheses</target>
       </segment>
     </unit>
     <unit id="formation.sources.voir">
@@ -12160,212 +12157,254 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>The starting request said nothing about it</target>
       </segment>
     </unit>
-    <unit id="pari.pourcentage">
+    <unit id="hypothese.pourcentage">
       <segment>
         <source><ph id="0" equiv="valeur" disp="valeur"/> %</source>
         <target><ph id="0" equiv="valeur" disp="valeur"/>%</target>
       </segment>
     </unit>
-    <unit id="pari.intervalle">
+    <unit id="hypothese.intervalle">
       <segment>
         <source>de <ph id="0" equiv="min" disp="min"/> à <ph id="1" equiv="max" disp="fin"/></source>
         <target>from <ph id="0" equiv="min" disp="min"/> to <ph id="1" equiv="max" disp="fin"/></target>
       </segment>
     </unit>
-    <unit id="pari.deux-reponses">
+    <unit id="hypothese.deux-reponses">
       <segment>
         <source><ph id="0" equiv="une" disp="une"/> ; <ph id="1" equiv="autre" disp="autre"/></source>
         <target><ph id="0" equiv="une" disp="une"/>; <ph id="1" equiv="autre" disp="autre"/></target>
       </segment>
     </unit>
-    <unit id="pari.effet.aide">
+    <unit id="hypothese.effet.aide">
       <segment>
         <source>Ça aide</source>
         <target>It helps</target>
       </segment>
     </unit>
-    <unit id="pari.effet.sans-effet">
+    <unit id="hypothese.effet.sans-effet">
       <segment>
         <source>Ça ne change rien</source>
         <target>It makes no difference</target>
       </segment>
     </unit>
-    <unit id="pari.effet.dessert">
+    <unit id="hypothese.effet.dessert">
       <segment>
         <source>Ça nuit</source>
         <target>It hurts</target>
       </segment>
     </unit>
-    <unit id="pari.effet.depend">
+    <unit id="hypothese.effet.depend">
       <segment>
         <source>Ça dépend</source>
         <target>It depends</target>
       </segment>
     </unit>
-    <unit id="pari.sansChoix">
+    <unit id="hypothese.pratique">
       <segment>
-        <source>Choisissez une réponse avant de parier.</source>
-        <target>Choose an answer before you bet.</target>
+        <source>La bonne pratique : <ph id="0" equiv="valeur" disp="valeur"/></source>
+        <target>Good practice: <ph id="0" equiv="valeur" disp="valeur"/></target>
       </segment>
     </unit>
-    <unit id="pari.cadransIncomplets">
+    <unit id="hypothese.reponse">
       <segment>
-        <source>Répondez aux deux questions avant de parier.</source>
-        <target>Answer both questions before you bet.</target>
+        <source>La bonne réponse : <ph id="0" equiv="valeur" disp="valeur"/></source>
+        <target>The right answer: <ph id="0" equiv="valeur" disp="valeur"/></target>
       </segment>
     </unit>
-    <unit id="pari.echange.lecteur">
+    <unit id="hypothese.curseurIntact">
+      <segment>
+        <source>Déplacez le curseur avant de valider.</source>
+        <target>Move the slider before you submit.</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.sansChoix">
+      <segment>
+        <source>Choisissez une réponse avant de valider.</source>
+        <target>Choose an answer before you submit.</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.cadransIncomplets">
+      <segment>
+        <source>Répondez aux deux questions avant de valider.</source>
+        <target>Answer both questions before you submit.</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.echange.lecteur">
       <segment>
         <source>Vous</source>
         <target>You</target>
       </segment>
     </unit>
-    <unit id="pari.echange.ia">
+    <unit id="hypothese.echange.ia">
       <segment>
         <source>L’IA</source>
         <target>The AI</target>
       </segment>
     </unit>
-    <unit id="pari.parier">
+    <unit id="hypothese.echange.collaborateur">
       <segment>
-        <source> Je parie </source>
-        <target>Place my bet</target>
+        <source>Le collaborateur</source>
+        <target>The colleague</target>
       </segment>
     </unit>
-    <unit id="pari.confirme">
+    <unit id="hypothese.echange.juriste">
       <segment>
-        <source>Pari confirmé</source>
-        <target>Bet confirmed</target>
+        <source>La juriste</source>
+        <target>The lawyer</target>
       </segment>
     </unit>
-    <unit id="pari.dementi">
+    <unit id="hypothese.echange.responsable">
       <segment>
-        <source>Pari démenti</source>
-        <target>Bet disproved</target>
+        <source>La responsable</source>
+        <target>The manager</target>
       </segment>
     </unit>
-    <unit id="pari.votre">
+    <unit id="hypothese.echange.collegue">
       <segment>
-        <source>Votre pari : <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/></source>
-        <target>Your bet: <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/></target>
+        <source>La collègue</source>
+        <target>The colleague</target>
       </segment>
     </unit>
-    <unit id="pari.mesure">
+    <unit id="hypothese.valider">
       <segment>
-        <source>La mesure : <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.mesure }}"/></source>
-        <target>The measurement: <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.mesure }}"/></target>
+        <source> Je valide </source>
+        <target>Submit</target>
       </segment>
     </unit>
-    <unit id="pari.tolerance">
+    <unit id="hypothese.confirme">
       <segment>
-        <source> Votre pari était accepté <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.accepte }}"/> : c’est ma tolérance, pas un chiffre de l’étude. </source>
-        <target>Your bet was accepted <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.accepte }}"/>: that is my tolerance, not a figure from the study.</target>
+        <source>Hypothèse confirmée</source>
+        <target>Hypothesis confirmed</target>
       </segment>
     </unit>
-    <unit id="pari.effet">
+    <unit id="hypothese.dementi">
+      <segment>
+        <source>Hypothèse démentie</source>
+        <target>Hypothesis refuted</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.votre">
+      <segment>
+        <source> Votre hypothèse : <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/> </source>
+        <target>Your hypothesis: <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/></target>
+      </segment>
+    </unit>
+    <unit id="hypothese.mesure">
+      <segment>
+        <source>La mesure : <ph id="0" equiv="valeur" disp="valeur"/></source>
+        <target>The measurement: <ph id="0" equiv="valeur" disp="valeur"/></target>
+      </segment>
+    </unit>
+    <unit id="hypothese.tolerance">
+      <segment>
+        <source> J’accepte <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.tolerance }}"/> : c’est ma tolérance, pas un chiffre de l’étude. </source>
+        <target>I accept <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.tolerance }}"/>: that is my tolerance, not a figure from the study.</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.effet">
       <segment>
         <source>Ce que vaut cette pratique :</source>
         <target>What this practice is worth:</target>
       </segment>
     </unit>
-    <unit id="pari.limite">
+    <unit id="hypothese.limite">
       <segment>
         <source>Sa limite : <ph id="0" equiv="INTERPOLATION" disp="{{ preuve.limite }}"/></source>
         <target>Its limit: <ph id="0" equiv="INTERPOLATION" disp="{{ preuve.limite }}"/></target>
       </segment>
     </unit>
-    <unit id="pari.etude-en-detail">
+    <unit id="hypothese.etude-en-detail">
       <segment>
         <source>L’étude en détail</source>
         <target>The study in detail</target>
       </segment>
     </unit>
-    <unit id="pari.depot">
+    <unit id="hypothese.depot">
       <segment>
         <source>déposée le</source>
         <target>submitted on</target>
       </segment>
     </unit>
-    <unit id="pari.decision">
+    <unit id="hypothese.decision">
       <segment>
         <source>Votre décision</source>
         <target>Your decision</target>
       </segment>
     </unit>
-    <unit id="pari.garde">
+    <unit id="hypothese.garde">
       <segment>
         <source> Je garde ma façon de faire </source>
         <target>I will keep my habit</target>
       </segment>
     </unit>
-    <unit id="pari.change">
+    <unit id="hypothese.change">
       <segment>
         <source> Je change ma façon de faire </source>
         <target>I will change my habit</target>
       </segment>
     </unit>
-    <unit id="pari.premiere">
+    <unit id="hypothese.premiere">
       <segment>
         <source>La première</source>
         <target>The first one</target>
       </segment>
     </unit>
-    <unit id="pari.seconde">
+    <unit id="hypothese.seconde">
       <segment>
         <source>La seconde</source>
         <target>The second one</target>
       </segment>
     </unit>
-    <unit id="pari.egalite">
+    <unit id="hypothese.egalite">
       <segment>
         <source>Aucune différence fiable</source>
         <target>No reliable difference</target>
       </segment>
     </unit>
-    <unit id="paris.consigne">
+    <unit id="hypotheses.consigne">
       <segment>
-        <source> Pariez d’abord, lisez ensuite : chaque résultat s’ouvre sous votre réponse. Rien n’est noté, rien n’est envoyé, et tout s’efface quand vous quittez la page.
+        <source> Posez votre hypothèse, puis lisez la mesure : chaque résultat s’ouvre sous votre réponse. Rien n’est noté, rien n’est envoyé, et tout s’efface quand vous quittez la page.
 </source>
-        <target>Bet first, read afterwards: each result opens under your answer. Nothing is marked, nothing is sent, and everything is cleared when you leave the page.</target>
+        <target>State your hypothesis, then read the measurement: each result opens under your answer. Nothing is marked, nothing is sent, and everything is cleared when you leave the page.</target>
       </segment>
     </unit>
-    <unit id="paris.bilan.aucun">
+    <unit id="hypotheses.bilan.aucun">
       <segment>
-        <source>0 pari posé sur <ph id="0" equiv="total" disp="total"/></source>
-        <target>0 bets placed out of <ph id="0" equiv="total" disp="total"/></target>
+        <source>0 hypothèse posée sur <ph id="0" equiv="total" disp="total"/></source>
+        <target>0 hypotheses made out of <ph id="0" equiv="total" disp="total"/></target>
       </segment>
     </unit>
-    <unit id="paris.bilan.un">
+    <unit id="hypotheses.bilan.un">
       <segment>
-        <source>1 pari posé sur <ph id="0" equiv="total" disp="total"/></source>
-        <target>1 bet placed out of <ph id="0" equiv="total" disp="total"/></target>
+        <source>1 hypothèse posée sur <ph id="0" equiv="total" disp="total"/></source>
+        <target>1 hypothesis made out of <ph id="0" equiv="total" disp="total"/></target>
       </segment>
     </unit>
-    <unit id="paris.bilan.plusieurs">
+    <unit id="hypotheses.bilan.plusieurs">
       <segment>
-        <source><ph id="0" equiv="poses" disp="poses"/> paris posés sur <ph id="1" equiv="total" disp="total"/></source>
-        <target><ph id="0" equiv="poses" disp="poses"/> bets placed out of <ph id="1" equiv="total" disp="total"/></target>
+        <source><ph id="0" equiv="poses" disp="poses"/> hypothèses posées sur <ph id="1" equiv="total" disp="total"/></source>
+        <target><ph id="0" equiv="poses" disp="poses"/> hypotheses made out of <ph id="1" equiv="total" disp="total"/></target>
       </segment>
     </unit>
-    <unit id="paris.bilan.dementi">
+    <unit id="hypotheses.bilan.dementi">
       <segment>
-        <source><ph id="0" equiv="dementis" disp="dementis"/> démenti</source>
-        <target><ph id="0" equiv="dementis" disp="dementis"/> disproved</target>
+        <source><ph id="0" equiv="dementis" disp="dementis"/> démentie</source>
+        <target><ph id="0" equiv="dementis" disp="dementis"/> refuted</target>
       </segment>
     </unit>
-    <unit id="paris.bilan.dementis">
+    <unit id="hypotheses.bilan.dementis">
       <segment>
-        <source><ph id="0" equiv="dementis" disp="dementis"/> démentis</source>
-        <target><ph id="0" equiv="dementis" disp="dementis"/> disproved</target>
+        <source><ph id="0" equiv="dementis" disp="dementis"/> démenties</source>
+        <target><ph id="0" equiv="dementis" disp="dementis"/> refuted</target>
       </segment>
     </unit>
-    <unit id="paris.bilan.pratique">
+    <unit id="hypotheses.bilan.pratique">
       <segment>
         <source>Vous changez 1 pratique : <ph id="0" equiv="pratique" disp="noms[0]"/></source>
         <target>You are changing 1 practice: <ph id="0" equiv="pratique" disp="noms[0]"/></target>
       </segment>
     </unit>
-    <unit id="paris.bilan.pratiques">
+    <unit id="hypotheses.bilan.pratiques">
       <segment>
         <source>Vous changez <ph id="0" equiv="nombre" disp="noms.length"/> pratiques : <ph id="1" equiv="pratiques" disp="noms.join(&apos;, &apos;)"/></source>
         <target>You are changing <ph id="0" equiv="nombre" disp="noms.length"/> practices: <ph id="1" equiv="pratiques" disp="noms.join(&apos;, &apos;)"/></target>
@@ -12697,8 +12736,8 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="gp.accroche">
       <segment>
-        <source>Jouer l’expert, promettre un pourboire, écrire « réfléchis bien » : ces habitudes circulent partout. Pariez sur chacune, lisez ce qu’une étude a mesuré, puis réécrivez une demande du quotidien.</source>
-        <target>Playing the expert, promising a tip, writing “think hard”: these habits are everywhere. Bet on each one, read what a study measured, then rewrite an everyday request.</target>
+        <source>Jouer l’expert, promettre un pourboire, écrire « réfléchis bien » : ces habitudes circulent partout. Posez une hypothèse sur chacune, lisez ce qu’une étude a mesuré, puis réécrivez une demande du quotidien.</source>
+        <target>Playing the expert, promising a tip, writing “think hard”: these habits are everywhere. State a hypothesis for each one, read what a study measured, then rewrite an everyday request.</target>
       </segment>
     </unit>
     <unit id="gp.promesse.1">
@@ -13037,8 +13076,8 @@ If you are missing information, ask me before you answer. Do not make anything u
     </unit>
     <unit id="dec.accroche">
       <segment>
-        <source>Un guide de bonnes pratiques circule dans votre équipe, et personne n’a vérifié ce qu’il promet. Pariez sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
-        <target>A best-practice guide is going around your team, and nobody has checked what it promises. Bet on six common tips, compare them with the studies, then rewrite a request that compares three quotes.</target>
+        <source>Un guide de bonnes pratiques circule dans votre équipe, et personne n’a vérifié ce qu’il promet. Posez vos hypothèses sur six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.</source>
+        <target>A best-practice guide is going around your team, and nobody has checked what it promises. State your hypotheses about six common tips, compare them with the studies, then rewrite a request that compares three quotes.</target>
       </segment>
     </unit>
     <unit id="dec.promesse.1">
@@ -13393,8 +13432,8 @@ End with your recommendation in two sentences. The decision stays mine.</target>
     </unit>
     <unit id="dev.accroche">
       <segment>
-        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches avant de coder : pariez sur cinq conseils donnés à propos des agents de code, lisez les études, puis réécrivez une demande de correction.</source>
-        <target>“Done when the tests pass”, a polished AGENTS.md, several approaches before coding: bet on five tips about coding agents, read the studies, then rewrite a bug-fix request.</target>
+        <source>« Fini quand les tests passent », un AGENTS.md soigné, plusieurs approches avant de coder : posez vos hypothèses sur cinq conseils donnés à propos des agents de code, lisez les études, puis réécrivez une demande de correction.</source>
+        <target>“Done when the tests pass”, a polished AGENTS.md, several approaches before coding: state your hypotheses about five tips on coding agents, read the studies, then rewrite a bug-fix request.</target>
       </segment>
     </unit>
     <unit id="dev.promesse.1">
@@ -14309,34 +14348,22 @@ Task complete.</target>
         <target>It opens once your first answer has been corrected.</target>
       </segment>
     </unit>
-    <unit id="pari.refaire.titre">
+    <unit id="hypothese.refaire.titre">
       <segment>
         <source>À refaire</source>
         <target>One more try</target>
       </segment>
     </unit>
-    <unit id="pari.refaire.repondre">
-      <segment>
-        <source> Je réponds </source>
-        <target>Submit my answer</target>
-      </segment>
-    </unit>
-    <unit id="pari.refaire.bienVu">
+    <unit id="hypothese.refaire.bienVu">
       <segment>
         <source>Bien vu</source>
         <target>Well spotted</target>
       </segment>
     </unit>
-    <unit id="pari.refaire.pasEncore">
+    <unit id="hypothese.refaire.pasEncore">
       <segment>
         <source>Pas encore</source>
         <target>Not yet</target>
-      </segment>
-    </unit>
-    <unit id="pari.refaire.sansReponse">
-      <segment>
-        <source>Donnez votre réponse avant de valider.</source>
-        <target>Give your answer before you confirm.</target>
       </segment>
     </unit>
     <unit id="formations-list.icd.badge">
@@ -14347,20 +14374,20 @@ Task complete.</target>
     </unit>
     <unit id="formations-list.icd.dec.description">
       <segment>
-        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse : pariez sur cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.</source>
-        <target>Have two offers ranked by an AI, ask it to review its answer: bet on five practices, then have a contract summary checked against the contract itself.</target>
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse : évaluez cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.</source>
+        <target>Have two offers ranked by an AI, ask it to review its answer: assess five practices, then have a contract summary checked against the contract itself.</target>
       </segment>
     </unit>
     <unit id="formations-list.icd.dev.description">
       <segment>
-        <source>Une IA relit le code d’une autre, se corrige, départage deux correctifs : pariez sur cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.</source>
-        <target>One AI reviews another’s code, corrects itself, picks between two fixes: bet on five practices, then rewrite a review request that returns only proven defects.</target>
+        <source>Une IA relit le code d’une autre, se corrige, départage deux correctifs : évaluez cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.</source>
+        <target>One AI reviews another’s code, corrects itself, picks between two fixes: assess five practices, then rewrite a review request that returns only proven defects.</target>
       </segment>
     </unit>
     <unit id="icd.dec.accroche">
       <segment>
-        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis : pariez sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.</source>
-        <target>Have an AI pick between two offers, ask it to review its answer, slip it your opinion: bet on five practices, read the studies, then have a contract summary checked.</target>
+        <source>Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis : posez vos hypothèses sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.</source>
+        <target>Have an AI pick between two offers, ask it to review its answer, slip it your opinion: state your hypotheses about five practices, read the studies, then have a contract summary checked.</target>
       </segment>
     </unit>
     <unit id="icd.dec.promesse.1">
@@ -14419,8 +14446,8 @@ If a gap concerns [the price, the duration, an amount above …], [the person wh
     </unit>
     <unit id="icd.dev.accroche">
       <segment>
-        <source>Faire relire le code d’une IA par une autre, lui demander de se corriger, la laisser départager deux correctifs : pariez sur cinq pratiques, lisez les études, puis réécrivez une demande de relecture.</source>
-        <target>Have one AI’s code reviewed by another, ask it to correct itself, let it pick between two fixes: bet on five practices, read the studies, then rewrite a review request.</target>
+        <source>Faire relire le code d’une IA par une autre, lui demander de se corriger, la laisser départager deux correctifs : posez vos hypothèses sur cinq pratiques, lisez les études, puis réécrivez une demande de relecture.</source>
+        <target>Have one AI’s code reviewed by another, ask it to correct itself, let it pick between two fixes: state your hypotheses about five practices, read the studies, then rewrite a review request.</target>
       </segment>
     </unit>
     <unit id="icd.dev.promesse.1">
@@ -16005,7 +16032,7 @@ I lean towards application A, but tell me which one best fits the job.</target>
     </unit>
     <unit id="demoMusaiumTitre">
       <segment>
-        <source>Demandez l&apos;histoire d&apos;une œuvre</source>
+        <source>Demandez l’histoire d’une œuvre</source>
         <target>Ask for the story of an artwork</target>
       </segment>
     </unit>
@@ -16265,6 +16292,30 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Activer le son</source>
         <target>Turn sound on</target>
+      </segment>
+    </unit>
+    <unit id="auditFormSubmitNote">
+      <segment>
+        <source>Analyse immédiate, relue par moi sous 24 h</source>
+        <target>Instant analysis, reviewed by me within 24 h</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationPartager">
+      <segment>
+        <source> Partager </source>
+        <target> Share </target>
+      </segment>
+    </unit>
+    <unit id="maConstellationVersLeSite">
+      <segment>
+        <source>Et si on lui donnait un site ?</source>
+        <target>What if we gave it a website?</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationPartagerNom">
+      <segment>
+        <source>Partager <ph id="0" equiv="nom" disp="nom"/></source>
+        <target>Share <ph id="0" equiv="nom" disp="nom"/></target>
       </segment>
     </unit>
   </file>

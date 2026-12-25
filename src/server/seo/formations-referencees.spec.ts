@@ -9,7 +9,7 @@ import { METADONNEES_DU_SITE } from '../../app/core/seo/site-servi';
 import { FORMATIONS } from '../../app/features/formations/catalogue/formations-list.data';
 import { CONTENUS } from '../../app/features/formations/en-ligne/contenus/contenus';
 import { formationMontee } from '../../testing/formations/formation-montee';
-import { NIVEAUX_DU_PROMPT } from '../../testing/formations/paris-montes';
+import { NIVEAUX_DU_PROMPT } from '../../testing/formations/hypotheses-montees';
 import { devoileUnResultat } from '../../testing/formations/resultats-devoiles';
 import { texteDe } from '../../testing/texte/textes-dom';
 

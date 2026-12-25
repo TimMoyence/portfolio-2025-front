@@ -13,34 +13,51 @@ import {
 } from '@angular/core';
 import { DansLaVueDirective } from '../../../../../shared/directives/dans-la-vue.directive';
 import { DateDuSitePipe } from '../../../../../shared/pipes/date-du-site.pipe';
-import { intervalleEnClair, issueDuPari, pariARefaire, reponseEnClair } from '../issue-d-un-pari';
-import type { DecisionDuLecteur, EffetMesure, IssueDUnPari, Pari } from '../pari.model';
+import {
+  intervalleEnClair,
+  issueDeLHypothese,
+  hypotheseARefaire,
+  reponseEnClair,
+} from '../issue-d-une-hypothese';
+import type {
+  DecisionDuLecteur,
+  EffetMesure,
+  IssueDUneHypothese,
+  Hypothese,
+  NatureDuReleve,
+} from '../hypothese.model';
 
 const EFFETS: Readonly<Record<EffetMesure, string>> = {
-  aide: $localize`:@@pari.effet.aide:Ça aide`,
-  'sans-effet': $localize`:@@pari.effet.sans-effet:Ça ne change rien`,
-  dessert: $localize`:@@pari.effet.dessert:Ça nuit`,
-  depend: $localize`:@@pari.effet.depend:Ça dépend`,
+  aide: $localize`:@@hypothese.effet.aide:Ça aide`,
+  'sans-effet': $localize`:@@hypothese.effet.sans-effet:Ça ne change rien`,
+  dessert: $localize`:@@hypothese.effet.dessert:Ça nuit`,
+  depend: $localize`:@@hypothese.effet.depend:Ça dépend`,
 };
 
-const SANS_CHOIX = $localize`:@@pari.sansChoix:Choisissez une réponse avant de parier.`;
-const CADRANS_INCOMPLETS = $localize`:@@pari.cadransIncomplets:Répondez aux deux questions avant de parier.`;
-const REFAIRE_SANS_REPONSE = $localize`:@@pari.refaire.sansReponse:Donnez votre réponse avant de valider.`;
+const RELEVES: Readonly<Record<NatureDuReleve, (valeur: string) => string>> = {
+  mesure: (valeur) => $localize`:@@hypothese.mesure:La mesure\u00a0: ${valeur}:valeur:`,
+  pratique: (valeur) => $localize`:@@hypothese.pratique:La bonne pratique\u00a0: ${valeur}:valeur:`,
+  reponse: (valeur) => $localize`:@@hypothese.reponse:La bonne réponse\u00a0: ${valeur}:valeur:`,
+};
+
+const CURSEUR_INTACT = $localize`:@@hypothese.curseurIntact:Déplacez le curseur avant de valider.`;
+const SANS_CHOIX = $localize`:@@hypothese.sansChoix:Choisissez une réponse avant de valider.`;
+const CADRANS_INCOMPLETS = $localize`:@@hypothese.cadransIncomplets:Répondez aux deux questions avant de valider.`;
 
 @Component({
-  selector: 'app-pari',
+  selector: 'app-hypothese',
   standalone: true,
   imports: [DansLaVueDirective, DateDuSitePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './pari.component.html',
-  styleUrl: './pari.component.scss',
+  templateUrl: './hypothese.component.html',
+  styleUrl: './hypothese.component.scss',
 })
-export class PariComponent {
-  readonly pari = input.required<Pari>();
+export class HypotheseComponent {
+  readonly hypothese = input.required<Hypothese>();
   readonly decision = input<DecisionDuLecteur>();
   readonly refaire = input(false);
 
-  readonly pose = output<IssueDUnPari>();
+  readonly pose = output<IssueDUneHypothese>();
   readonly decide = output<DecisionDuLecteur>();
 
   private readonly injecteur = inject(Injector);
@@ -51,16 +68,16 @@ export class PariComponent {
   protected readonly refus = signal('');
   private readonly reponse = signal<readonly number[] | null>(null);
 
-  protected readonly aRefaire = computed(() => pariARefaire(this.pari()));
+  protected readonly aRefaire = computed(() => hypotheseARefaire(this.hypothese()));
 
   protected readonly questions = computed(() => {
-    const pari = this.pari();
-    return pari.forme === 'curseur' ? [] : pari.questions;
+    const hypothese = this.hypothese();
+    return hypothese.forme === 'curseur' ? [] : hypothese.questions;
   });
 
   protected readonly curseur = computed(() => {
-    const pari = this.pari();
-    return pari.forme === 'curseur' ? pari.curseur : null;
+    const hypothese = this.hypothese();
+    return hypothese.forme === 'curseur' ? hypothese.curseur : null;
   });
 
   protected readonly resultat = computed(() => {
@@ -68,19 +85,21 @@ export class PariComponent {
     if (reponse === null) {
       return null;
     }
-    const pari = this.pari();
+    const hypothese = this.hypothese();
     const curseur = this.curseur();
+    const juste = curseur
+      ? intervalleEnClair(curseur.mesure, curseur.unite)
+      : reponseEnClair(
+          hypothese,
+          this.questions().map((question) => question.juste),
+        );
+    const accepte = curseur ? intervalleEnClair(curseur.accepte, curseur.unite) : juste;
     return {
-      issue: issueDuPari(pari, reponse),
-      reponse: reponseEnClair(pari, reponse),
-      mesure: curseur
-        ? intervalleEnClair(curseur.mesure, curseur.unite)
-        : reponseEnClair(
-            pari,
-            this.questions().map(({ juste }) => juste),
-          ),
-      accepte: curseur ? intervalleEnClair(curseur.accepte, curseur.unite) : '',
-      effet: EFFETS[pari.effet],
+      issue: issueDeLHypothese(hypothese, reponse),
+      reponse: reponseEnClair(hypothese, reponse),
+      releve: RELEVES[hypothese.montre ?? 'mesure'](juste),
+      tolerance: accepte === juste ? '' : accepte,
+      effet: EFFETS[hypothese.effet],
     };
   });
 
@@ -89,14 +108,14 @@ export class PariComponent {
   }
 
   protected nomDuChamp(rang: number): string {
-    return `${this.refaire() ? 'refaire' : 'pari'}-${this.pari().pratique}-${rang}`;
+    return `${this.refaire() ? 'refaire' : 'hypothese'}-${this.hypothese().pratique}-${rang}`;
   }
 
   protected enClair(valeur: number): string {
     return intervalleEnClair({ min: valeur, max: valeur }, this.curseur()?.unite ?? '');
   }
 
-  protected parier(formulaire: HTMLFormElement): void {
+  protected valider(formulaire: HTMLFormElement): void {
     if (this.reponse() !== null) {
       return;
     }
@@ -107,13 +126,13 @@ export class PariComponent {
     }
     this.refus.set('');
     this.reponse.set(reponse);
-    this.pose.emit(issueDuPari(this.pari(), reponse));
+    this.pose.emit(issueDeLHypothese(this.hypothese(), reponse));
     afterNextRender(() => this.titre()?.nativeElement.focus(), { injector: this.injecteur });
   }
 
   private refusDeLaSaisie(): string {
-    if (this.refaire()) {
-      return REFAIRE_SANS_REPONSE;
+    if (this.curseur()) {
+      return CURSEUR_INTACT;
     }
     return this.questions().length > 1 ? CADRANS_INCOMPLETS : SANS_CHOIX;
   }

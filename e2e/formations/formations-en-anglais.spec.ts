@@ -9,10 +9,10 @@ import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
 import {
   deciderDeChanger,
   NIVEAUX_JOUES,
-  pariNumero,
-  poserLePari,
-  poserTousLesParis,
-} from './jouer-les-paris';
+  hypotheseNumero,
+  poserLHypothese,
+  poserToutesLesHypotheses,
+} from './repondre-aux-hypotheses';
 
 const PARTIES = [
   'By the end, you will know',
@@ -27,7 +27,7 @@ const PARTIES = [
 
 const PARTIES_D_UN_NIVEAU = [
   'By the end, you will know',
-  'Place your bets',
+  'Your hypotheses',
   'Your turn',
   'Try it again',
   'The method to copy',
@@ -89,33 +89,33 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
   }
 
   for (const [slug, total] of Object.entries(NIVEAUX_JOUES)) {
-    test(`${slug} → paris, résultats, refus et bilan en anglais`, async ({ page }) => {
+    test(`${slug} → hypothèses, résultats, refus et bilan en anglais`, async ({ page }) => {
       await ouvrirEnAnglais(page, slug);
-      const bilan = page.locator('.paris__bilan');
+      const bilan = page.locator('.hypotheses__bilan');
 
-      await expect(bilan).toHaveText(`0 bets placed out of ${total}`);
-      await page.locator('.pari').first().getByRole('button', { name: 'Place my bet' }).click();
-      await expect(page.locator('.pari').first().getByRole('alert')).toHaveText(
-        /before you bet\.$/,
+      await expect(bilan).toHaveText(`0 hypotheses made out of ${total}`);
+      await page.locator('.hypothese').first().getByRole('button', { name: 'Submit' }).click();
+      await expect(page.locator('.hypothese').first().getByRole('alert')).toHaveText(
+        /before you submit\.$/,
       );
 
-      await poserTousLesParis(page);
+      await poserToutesLesHypotheses(page);
 
-      await expect(bilan).toHaveText(new RegExp(`^\\s*${total} bets placed out of ${total}, `));
+      await expect(bilan).toHaveText(new RegExp(`^\\s*${total} hypotheses made out of ${total}, `));
       expect((await texteHorsCitationFrancaise(page)).match(MOTS_FRANCAIS) ?? []).toEqual([]);
     });
   }
 
-  test('deux paris dont un démenti, une pratique changée → le bilan en anglais', async ({
+  test('deux hypothèses dont une démentie, une pratique changée → le bilan en anglais', async ({
     page,
   }) => {
     await ouvrirEnAnglais(page, 'prompt-grand-public');
-    await poserLePari(page, 0, 0);
-    await poserLePari(page, 2, 0);
+    await poserLHypothese(page, 0, 0);
+    await poserLHypothese(page, 2, 0);
     await deciderDeChanger(page, 0, 'I will change my habit');
 
-    await expect(page.locator('.paris__bilan')).toHaveText(
-      '2 bets placed out of 6, 1 disproved. You are changing 1 practice: Playing the expert',
+    await expect(page.locator('.hypotheses__bilan')).toHaveText(
+      '2 hypotheses made out of 6, 1 refuted. You are changing 1 practice: Playing the expert',
     );
   });
 
@@ -140,11 +140,11 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
 });
 
 const chiffresEtMesures = (page: Page): Promise<{ chiffre: string; mesure: string }[]> =>
-  page.locator('.pari__preuve').evaluateAll((preuves) =>
+  page.locator('.hypothese__preuve').evaluateAll((preuves) =>
     preuves.map((preuve) => {
       const texte = (selecteur: string) =>
         (preuve.querySelector(selecteur)?.textContent ?? '').replace(/\s+/g, ' ').trim();
-      return { chiffre: texte('.pari__chiffre'), mesure: texte('.pari__mesure') };
+      return { chiffre: texte('.hypothese__chiffre'), mesure: texte('.hypothese__mesure') };
     }),
   );
 
@@ -152,11 +152,11 @@ test.describe('RES-3 · en anglais, chaque chiffre en grand est dans sa mesure',
   exigerLaPorteSsr({ anglaise: true });
 
   for (const slug of Object.keys(NIVEAUX_JOUES)) {
-    test(`${slug} → chaque pari posé montre, par preuve, un chiffre écrit dans sa mesure anglaise`, async ({
+    test(`${slug} → chaque hypothèse posée montre, par preuve, un chiffre écrit dans sa mesure anglaise`, async ({
       page,
     }) => {
       await ouvrirEnAnglais(page, slug);
-      await poserTousLesParis(page);
+      await poserToutesLesHypotheses(page);
 
       const preuves = await chiffresEtMesures(page);
       expect(preuves.length).toBeGreaterThan(4);
@@ -171,9 +171,9 @@ test.describe('RES-3 · en anglais, chaque chiffre en grand est dans sa mesure',
     page,
   }) => {
     await ouvrirEnAnglais(page, 'prompt-grand-public');
-    await poserLePari(page, 2, 0);
+    await poserLHypothese(page, 2, 0);
 
-    await expect(pariNumero(page, 2).locator('.pari__chiffre')).toHaveText([
+    await expect(hypotheseNumero(page, 2).locator('.hypothese__chiffre')).toHaveText([
       '46%',
       '63 correct answers',
     ]);

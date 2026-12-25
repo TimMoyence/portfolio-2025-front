@@ -1,4 +1,4 @@
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import { CURSEUR_DE_LA_PART_ENTIERE } from './curseur-de-la-part-entiere';
 import {
   DEMANDE_EN_MORCEAUX,
@@ -10,7 +10,7 @@ import {
   ROLE_D_EXPERT,
 } from './preuves';
 
-export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
+export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
   {
     pratique: 'expert',
     nom: $localize`:@@gp.expert.nom:Jouer l’expert`,
@@ -21,14 +21,14 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
         intitule: $localize`:@@gp.expert.question:Laquelle donne le plus souvent la bonne réponse\u00a0?`,
         options: [
           {
-            nom: $localize`:@@pari.premiere:La première`,
+            nom: $localize`:@@hypothese.premiere:La première`,
             texte: $localize`:@@gp.expert.avec:«\u00a0Tu es un grand physicien. Pourquoi le ciel est-il bleu\u00a0?\u00a0»`,
           },
           {
-            nom: $localize`:@@pari.seconde:La seconde`,
+            nom: $localize`:@@hypothese.seconde:La seconde`,
             texte: $localize`:@@gp.expert.sans:«\u00a0Pourquoi le ciel est-il bleu\u00a0?\u00a0»`,
           },
-          { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+          { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
         ],
         juste: 2,
       },
@@ -40,14 +40,14 @@ export const PARIS_GRAND_PUBLIC: readonly Pari[] = [
           intitule: $localize`:@@gp.expert.refaire.question:Laquelle donne le plus souvent la bonne année\u00a0?`,
           options: [
             {
-              nom: $localize`:@@pari.premiere:La première`,
+              nom: $localize`:@@hypothese.premiere:La première`,
               texte: $localize`:@@gp.expert.refaire.avec:«\u00a0Tu es un historien réputé. En quelle année la Bastille a-t-elle été prise\u00a0?\u00a0»`,
             },
             {
-              nom: $localize`:@@pari.seconde:La seconde`,
+              nom: $localize`:@@hypothese.seconde:La seconde`,
               texte: $localize`:@@gp.expert.refaire.sans:«\u00a0En quelle année la Bastille a-t-elle été prise\u00a0?\u00a0»`,
             },
-            { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+            { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
           ],
           juste: 2,
         },

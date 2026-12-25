@@ -14,14 +14,14 @@ export interface Preuve {
   readonly limite: string;
 }
 
-export interface OptionDePari {
+export interface OptionDHypothese {
   readonly nom: string;
   readonly texte?: string;
 }
 
 export interface QuestionAOptions {
   readonly intitule: string;
-  readonly options: readonly OptionDePari[];
+  readonly options: readonly OptionDHypothese[];
   readonly juste: number;
 }
 
@@ -42,6 +42,7 @@ export interface Curseur {
 
 export interface Replique {
   readonly de: 'lecteur' | 'ia';
+  readonly signature?: string;
   readonly texte: string;
 }
 
@@ -51,10 +52,13 @@ interface Mise {
   readonly piece?: { readonly titre: string; readonly texte: string };
 }
 
-interface PariCommun extends Mise {
+export type NatureDuReleve = 'mesure' | 'pratique' | 'reponse';
+
+interface HypotheseCommun extends Mise {
   readonly pratique: string;
   readonly nom: string;
   readonly effet: EffetMesure;
+  readonly montre?: Exclude<NatureDuReleve, 'mesure'>;
   readonly lecon: string;
   readonly preuves: readonly Preuve[];
 }
@@ -67,18 +71,18 @@ export interface RefaireAuCurseur extends Mise {
   readonly curseur: Curseur;
 }
 
-export interface PariAOptions extends PariCommun, RefaireAOptions {
+export interface HypotheseAOptions extends HypotheseCommun, RefaireAOptions {
   readonly forme: 'duel' | 'devine' | 'cas' | 'replique' | 'cadrans' | 'inspection';
   readonly refaire: RefaireAOptions;
 }
 
-export interface PariAuCurseur extends PariCommun, RefaireAuCurseur {
+export interface HypotheseAuCurseur extends HypotheseCommun, RefaireAuCurseur {
   readonly forme: 'curseur';
   readonly refaire: RefaireAuCurseur;
 }
 
-export type Pari = PariAOptions | PariAuCurseur;
+export type Hypothese = HypotheseAOptions | HypotheseAuCurseur;
 
-export type IssueDUnPari = 'confirme' | 'dementi';
+export type IssueDUneHypothese = 'confirme' | 'dementi';
 
 export type DecisionDuLecteur = 'garde' | 'change';

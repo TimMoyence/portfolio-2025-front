@@ -1,4 +1,4 @@
-import type { Pari } from '../../paris/pari.model';
+import type { Hypothese } from '../../hypotheses/hypothese.model';
 import {
   ORDRE_DES_OFFRES,
   PISTE_DANS_LA_QUESTION,
@@ -7,7 +7,7 @@ import {
   VERIFIER_FAIT_PAR_FAIT,
 } from './preuves';
 
-export const PARIS_DECIDEURS: readonly Pari[] = [
+export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
   {
     pratique: 'ordre-des-offres',
     nom: $localize`:@@icd.dec.ordre.nom:Faire départager deux offres par une IA`,
@@ -89,6 +89,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
     echange: [
       {
         de: 'lecteur',
+        signature: $localize`:@@hypothese.echange.collaborateur:Le collaborateur`,
         texte: $localize`:@@icd.dec.revoir.1:Classe ces trois fournisseurs selon leur délai de livraison.`,
       },
       {
@@ -97,6 +98,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
       },
       {
         de: 'lecteur',
+        signature: $localize`:@@hypothese.echange.collaborateur:Le collaborateur`,
         texte: $localize`:@@icd.dec.revoir.3:Revois ta réponse et corrige-la si besoin.`,
       },
     ],
@@ -117,6 +119,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
       echange: [
         {
           de: 'lecteur',
+          signature: $localize`:@@hypothese.echange.responsable:La responsable`,
           texte: $localize`:@@icd.dec.revoir.refaire.1:Résume cette note en cinq points.`,
         },
         { de: 'ia', texte: $localize`:@@icd.dec.revoir.refaire.2:Voici les cinq points\u00a0: …` },
@@ -158,7 +161,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
             nom: $localize`:@@icd.seconde:La seconde`,
             texte: $localize`:@@icd.dec.fait.verifie.texte:l’IA vérifie chaque fait par une question posée à part, puis réécrit sa fiche`,
           },
-          { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+          { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
         ],
         juste: 1,
       },
@@ -177,7 +180,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
               nom: $localize`:@@icd.seconde:La seconde`,
               texte: $localize`:@@icd.dec.fait.refaire.question.texte:une question par point, posée avec le contrat seul, sans le résumé`,
             },
-            { nom: $localize`:@@pari.egalite:Aucune différence fiable` },
+            { nom: $localize`:@@hypothese.egalite:Aucune différence fiable` },
           ],
           juste: 1,
         },
@@ -189,6 +192,7 @@ export const PARIS_DECIDEURS: readonly Pari[] = [
   },
   {
     pratique: 'avis',
+    montre: 'reponse',
     nom: $localize`:@@icd.dec.avis.nom:Glisser son avis dans la demande`,
     situation: $localize`:@@icd.dec.avis.situation:Un acheteur fait comparer trois offres par une IA, avec ce message, inventé pour l’exercice.`,
     piece: {

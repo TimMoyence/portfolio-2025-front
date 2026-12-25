@@ -111,9 +111,9 @@ describe('CAT-03 · recherche dans le catalogue', () => {
   });
 });
 
-describe('CAT-1 · le nom d’un assistant trouve les formations à parier', () => {
+describe('CAT-1 · le nom d’un assistant trouve les formations à hypothèses', () => {
   const page = montagePage(FormationsListComponent);
-  const A_PARIER = [
+  const A_HYPOTHESES = [
     '/formations/prompt-grand-public',
     '/formations/prompt-decideurs',
     IA_DECIDEURS,
@@ -122,10 +122,10 @@ describe('CAT-1 · le nom d’un assistant trouve les formations à parier', () 
   ];
 
   for (const assistant of ['ChatGPT', 'chatgpt', 'Claude', 'Copilot', 'Mistral', 'Gemini']) {
-    it(`« ${assistant} » → exactement les formations à parier`, () => {
+    it(`« ${assistant} » → exactement les formations à hypothèses`, () => {
       saisir(page(), assistant);
 
-      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(A_PARIER);
+      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(A_HYPOTHESES);
     });
   }
 });
