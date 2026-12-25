@@ -1,5 +1,5 @@
-import type { ContenuDeFormation } from '../formation.model';
-import { TITRES } from './titres';
+import type { ContenuDeFormation } from '../../formation.model';
+import { TITRES } from '../titres';
 
 export const AUDIT_SEO_DIY: ContenuDeFormation = {
   titre: TITRES['audit-seo-diy'],
@@ -49,6 +49,7 @@ Dont la page anglaise sur l’automatisation\u00a0: 2\u00a0098 impressions, 0 cl
         $localize`:@@trouve.explication.2.texte.1:Si la page a peu d’impressions, Google ne la relie pas à ce que les gens cherchent. Le contenu manque, ou il emploie d’autres mots que vos clients. Un nouveau titre seul y changera peu.`,
         $localize`:@@trouve.explication.2.texte.2:Si elle a beaucoup d’impressions et peu de clics, regardez d’abord sa position. Bien placée, elle gagne à mieux se présenter\u00a0: titre, puis description. Plus bas, commencez par rendre le contenu plus utile que celui des pages classées devant.`,
       ],
+      saisie: 'vos-chiffres',
     },
     {
       titre: $localize`:@@trouve.explication.3.titre:Un titre annonce un résultat`,

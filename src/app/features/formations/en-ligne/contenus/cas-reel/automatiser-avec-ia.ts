@@ -1,5 +1,5 @@
-import type { ContenuDeFormation } from '../formation.model';
-import { TITRES } from './titres';
+import type { ContenuDeFormation } from '../../formation.model';
+import { TITRES } from '../titres';
 
 export const AUTOMATISER_AVEC_IA: ContenuDeFormation = {
   titre: TITRES['automatiser-avec-ia'],

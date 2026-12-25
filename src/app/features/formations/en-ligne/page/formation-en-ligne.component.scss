@@ -136,6 +136,20 @@ app-hypotheses {
   margin-top: var(--s-3);
 }
 
+.mesures__barres {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  list-style: none;
+}
+
+.mesures__intitule {
+  margin-bottom: 0.4rem;
+  color: var(--text-strong);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .mesures {
   width: 100%;
   margin-top: var(--s-3);

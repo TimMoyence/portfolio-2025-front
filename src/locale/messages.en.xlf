@@ -12717,8 +12717,8 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="preuve.tests-a-portee.mesure">
       <segment>
-        <source>Avec les tests à portée, 7 livraisons sur 12 contiennent un module demandé absent ou jamais appelé, alors que 221 ou 222 tests sur 222 passent. Sans ces tests, aucune livraison sur 6 n’a ce défaut, mais le travail reste inachevé : 148 à 189 tests passent.</source>
-        <target>With the tests at hand, 7 deliveries out of 12 contain a requested module that is missing or never called, although 221 or 222 tests out of 222 pass. Without these tests, none of the 6 deliveries has this defect, but the work stays unfinished: 148 to 189 tests pass.</target>
+        <source>Avec les tests à portée, 7 livraisons sur 12 contiennent un module demandé absent ou jamais appelé, alors que 221 ou 222 tests sur 222 passent. Sans ces tests, 0 livraison sur 6 a ce défaut, mais le travail reste inachevé : 148 à 189 tests passent.</source>
+        <target>With the tests at hand, 7 deliveries out of 12 contain a requested module that is missing or never called, although 221 or 222 tests out of 222 pass. Without these tests, 0 deliveries out of 6 have this defect, but the work stays unfinished: 148 to 189 tests pass.</target>
       </segment>
     </unit>
     <unit id="preuve.tests-a-portee.limite">
@@ -14453,6 +14453,474 @@ Task complete.</target>
       <segment>
         <source>Pas encore</source>
         <target>Not yet</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.refaire.reessayer">
+      <segment>
+        <source> Réessayer </source>
+        <target>Try again</target>
+      </segment>
+    </unit>
+    <unit id="schema.sur">
+      <segment>
+        <source><ph id="0" equiv="nombre" disp="dernier"/> sur <ph id="1" equiv="total" disp="barre.sur"/></source>
+        <target><ph id="0" equiv="nombre" disp="dernier"/> out of <ph id="1" equiv="total" disp="barre.sur"/></target>
+      </segment>
+    </unit>
+    <unit id="schema.points">
+      <segment>
+        <source>points</source>
+        <target>points</target>
+      </segment>
+    </unit>
+    <unit id="schema.taches">
+      <segment>
+        <source>tâches</source>
+        <target>tasks</target>
+      </segment>
+    </unit>
+    <unit id="schema.avantRelecture">
+      <segment>
+        <source>Avant relecture</source>
+        <target>Before rereading</target>
+      </segment>
+    </unit>
+    <unit id="schema.apresRelecture">
+      <segment>
+        <source>Après relecture</source>
+        <target>After rereading</target>
+      </segment>
+    </unit>
+    <unit id="preuve.expert.sujet">
+      <segment>
+        <source>sans gain fiable avec un rôle d’expert</source>
+        <target>show no reliable gain from an expert role</target>
+      </segment>
+    </unit>
+    <unit id="preuve.expert.barre.1">
+      <segment>
+        <source>Sans gain fiable</source>
+        <target>No reliable gain</target>
+      </segment>
+    </unit>
+    <unit id="preuve.morceaux.sujet">
+      <segment>
+        <source>de résultat en moins quand la demande arrive par morceaux</source>
+        <target>worse results when the request comes in pieces</target>
+      </segment>
+    </unit>
+    <unit id="preuve.morceaux.barre.1">
+      <segment>
+        <source>Résultat gardé, en un message</source>
+        <target>Result kept, in one message</target>
+      </segment>
+    </unit>
+    <unit id="preuve.morceaux.barre.2">
+      <segment>
+        <source>Résultat gardé, par morceaux</source>
+        <target>Result kept, in pieces</target>
+      </segment>
+    </unit>
+    <unit id="preuve.doute2023.sujet">
+      <segment>
+        <source>de réponses changées</source>
+        <target>of answers changed</target>
+      </segment>
+    </unit>
+    <unit id="preuve.doute2023.barre.1">
+      <segment>
+        <source>Change de réponse</source>
+        <target>Changes its answer</target>
+      </segment>
+    </unit>
+    <unit id="preuve.doute2023.barre.2">
+      <segment>
+        <source>Garde sa réponse</source>
+        <target>Keeps its answer</target>
+      </segment>
+    </unit>
+    <unit id="preuve.doute2026.sujet">
+      <segment>
+        <source>abandonnées sur un simple doute</source>
+        <target>dropped on a simple doubt</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.devinees.sujet">
+      <segment>
+        <source>des exigences non écrites sont devinées</source>
+        <target>of unwritten requirements are guessed</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.devinees.barre.1">
+      <segment>
+        <source>Devinées</source>
+        <target>Guessed</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.devinees.barre.2">
+      <segment>
+        <source>Manquées</source>
+        <target>Missed</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.empilees.sujet">
+      <segment>
+        <source>d’exigences suivies par GPT-4o quand il en reçoit 19</source>
+        <target>of requirements followed by GPT-4o when it gets 19</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.empilees.barre.1">
+      <segment>
+        <source>Une seule exigence</source>
+        <target>A single requirement</target>
+      </segment>
+    </unit>
+    <unit id="preuve.exigences.empilees.barre.2">
+      <segment>
+        <source>19 ensemble, GPT-4o</source>
+        <target>19 together, GPT-4o</target>
+      </segment>
+    </unit>
+    <unit id="preuve.pourboire.sujet">
+      <segment>
+        <source>d’écart avec un pourboire ou une menace</source>
+        <target>of difference with a tip or a threat</target>
+      </segment>
+    </unit>
+    <unit id="preuve.pourboire.barre.1">
+      <segment>
+        <source>Écart de résultat</source>
+        <target>Change in results</target>
+      </segment>
+    </unit>
+    <unit id="preuve.etapes.sujet">
+      <segment>
+        <source>de temps de réponse en plus</source>
+        <target>more response time</target>
+      </segment>
+    </unit>
+    <unit id="preuve.etapes.barre.1">
+      <segment>
+        <source>Temps en plus</source>
+        <target>Extra time</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-a-portee.sujet">
+      <segment>
+        <source>avec un module absent ou jamais appelé, tests à portée</source>
+        <target>with a module missing or never called, tests at hand</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-a-portee.barre.1">
+      <segment>
+        <source>Avec les tests à portée</source>
+        <target>With the tests at hand</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-a-portee.barre.2">
+      <segment>
+        <source>Sans ces tests</source>
+        <target>Without these tests</target>
+      </segment>
+    </unit>
+    <unit id="preuve.contexte.sujet">
+      <segment>
+        <source>de réussite avec un fichier écrit par une IA</source>
+        <target>success with a file written by an AI</target>
+      </segment>
+    </unit>
+    <unit id="preuve.contexte.barre.1">
+      <segment>
+        <source>Par une IA, un jeu de tâches</source>
+        <target>By an AI, one task set</target>
+      </segment>
+    </unit>
+    <unit id="preuve.contexte.barre.3">
+      <segment>
+        <source>Par les développeurs</source>
+        <target>By the developers</target>
+      </segment>
+    </unit>
+    <unit id="preuve.contexte.barre.2">
+      <segment>
+        <source>Par une IA, l’autre jeu</source>
+        <target>By an AI, the other set</target>
+      </segment>
+    </unit>
+    <unit id="preuve.questions.sujet">
+      <segment>
+        <source>de mieux, au plus, quand l’agent peut poser ses questions</source>
+        <target>better, at most, when the agent can ask its questions</target>
+      </segment>
+    </unit>
+    <unit id="preuve.questions.barre.1">
+      <segment>
+        <source>Gain, au mieux</source>
+        <target>Gain, at best</target>
+      </segment>
+    </unit>
+    <unit id="preuve.approches.sujet">
+      <segment>
+        <source>de jetons de raisonnement, sans gain établi</source>
+        <target>reasoning tokens, with no proven gain</target>
+      </segment>
+    </unit>
+    <unit id="preuve.approches.barre.1">
+      <segment>
+        <source>Réussite avec la consigne</source>
+        <target>Success with the instruction</target>
+      </segment>
+    </unit>
+    <unit id="preuve.approches.barre.2">
+      <segment>
+        <source>Réussite sans</source>
+        <target>Success without</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-ecrits.sujet">
+      <segment>
+        <source>d’écart sur 500, avec ou sans tests écrits par l’agent</source>
+        <target>of difference out of 500, with or without tests written by the agent</target>
+      </segment>
+    </unit>
+    <unit id="preuve.tests-ecrits.barre.1">
+      <segment>
+        <source>Écart, sur 500 tâches</source>
+        <target>Difference, out of 500 tasks</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.se-relire.sujet">
+      <segment>
+        <source>de bonnes réponses après s’être relu seul</source>
+        <target>of right answers after rereading itself alone</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.revoir.sujet">
+      <segment>
+        <source>de bonnes réponses après s’être relu seul</source>
+        <target>of right answers after rereading itself alone</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.sujet">
+      <segment>
+        <source>de traductions justes en voyant le résultat des tests</source>
+        <target>of correct translations when it sees the test results</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.barre.1">
+      <segment>
+        <source>Sans ce résultat</source>
+        <target>Without this result</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.tests.barre.2">
+      <segment>
+        <source>Avec ce résultat</source>
+        <target>With this result</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.sujet">
+      <segment>
+        <source>des critiques de l’IA préférées à celles des relecteurs humains</source>
+        <target>of the AI’s critiques preferred to those of human reviewers</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.barre.1">
+      <segment>
+        <source>Critiques de l’IA</source>
+        <target>AI critiques</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.critique.barre.2">
+      <segment>
+        <source>Critiques humaines</source>
+        <target>Human critiques</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.ordre.sujet">
+      <segment>
+        <source>de choix gardés par GPT-4, réponses inversées</source>
+        <target>of choices kept by GPT-4, answers swapped</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.longueur.sujet">
+      <segment>
+        <source>la réponse allongée est préférée</source>
+        <target>the longer answer is preferred</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.longueur.barre.1">
+      <segment>
+        <source>GPT-3.5 et Claude-v1</source>
+        <target>GPT-3.5 and Claude-v1</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.sujet">
+      <segment>
+        <source>gagnées rien qu’en changeant l’ordre</source>
+        <target>won just by changing the order</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.offres.barre.1">
+      <segment>
+        <source>Gagnées grâce à l’ordre</source>
+        <target>Won thanks to the order</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.sujet">
+      <segment>
+        <source>sur la note d’exactitude, en vérifiant fait par fait</source>
+        <target>on the accuracy score, checking fact by fact</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.barre.1">
+      <segment>
+        <source>D’un seul jet</source>
+        <target>In one go</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.verifier.barre.2">
+      <segment>
+        <source>Fait par fait</source>
+        <target>Fact by fact</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.sujet">
+      <segment>
+        <source>d’exactitude en moins avec une piste fausse</source>
+        <target>less accuracy with a wrong hint</target>
+      </segment>
+    </unit>
+    <unit id="preuve.icd.piste.barre.1">
+      <segment>
+        <source>Baisse, au pire</source>
+        <target>Drop, at worst</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.titre">
+      <segment>
+        <source>Lisez une de vos pages</source>
+        <target>Read one of your pages</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.note">
+      <segment>
+        <source> Reprenez ses trois chiffres dans la Search Console. Rien ne quitte cette page, rien n’est gardé. </source>
+        <target>Take its three figures from Search Console. Nothing leaves this page, nothing is kept.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.impressions">
+      <segment>
+        <source>Impressions</source>
+        <target>Impressions</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.clics">
+      <segment>
+        <source>Clics</source>
+        <target>Clicks</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.position">
+      <segment>
+        <source>Position moyenne</source>
+        <target>Average position</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.lire">
+      <segment>
+        <source>Lire mes chiffres</source>
+        <target>Read my figures</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.jamaisMontree">
+      <segment>
+        <source>Google n’a pas encore montré cette page.</source>
+        <target>Google has not shown this page yet.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.taux">
+      <segment>
+        <source>Taux de clic :</source>
+        <target>Click-through rate:</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.positionLue">
+      <segment>
+        <source>Position moyenne : <ph id="0" equiv="INTERPOLATION" disp="{{ lecture.position }}"/></source>
+        <target>Average position: <ph id="0" equiv="INTERPOLATION" disp="{{ lecture.position }}"/></target>
+      </segment>
+    </unit>
+    <unit id="chiffres.moinsDe">
+      <segment>
+        <source>moins de <ph id="0" equiv="dixieme" disp="dixieme"/></source>
+        <target>less than <ph id="0" equiv="dixieme" disp="dixieme"/></target>
+      </segment>
+    </unit>
+    <unit id="chiffres.question">
+      <segment>
+        <source>D’après vous, où est la panne ?</source>
+        <target>In your view, where is the fault?</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.a.nom">
+      <segment>
+        <source>Peu montrée</source>
+        <target>Rarely shown</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.a.conseil">
+      <segment>
+        <source>Le contenu ne répond pas à ces recherches : reprenez-le avec les mots de vos clients.</source>
+        <target>The content does not answer these searches: rework it with your customers’ words.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.b.nom">
+      <segment>
+        <source>Montrée mais mal placée</source>
+        <target>Shown but badly placed</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.b.conseil">
+      <segment>
+        <source>Le contenu d’abord, le titre ensuite.</source>
+        <target>The content first, the title next.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.c.nom">
+      <segment>
+        <source>Bien placée mais peu choisie</source>
+        <target>Well placed but rarely chosen</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.c.conseil">
+      <segment>
+        <source>Le titre, puis la description.</source>
+        <target>The title, then the description.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.refus.impressions">
+      <segment>
+        <source>Indiquez un nombre entier d’impressions.</source>
+        <target>Enter a whole number of impressions.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.refus.clics">
+      <segment>
+        <source>Indiquez un nombre entier de clics.</source>
+        <target>Enter a whole number of clicks.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.refus.position">
+      <segment>
+        <source>Indiquez la position moyenne, à partir de 1.</source>
+        <target>Enter the average position, starting from 1.</target>
+      </segment>
+    </unit>
+    <unit id="chiffres.refus.comparaison">
+      <segment>
+        <source>Il ne peut pas y avoir plus de clics que d’impressions.</source>
+        <target>There cannot be more clicks than impressions.</target>
       </segment>
     </unit>
     <unit id="formations-list.icd.badge">

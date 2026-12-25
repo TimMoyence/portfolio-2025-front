@@ -17,6 +17,8 @@
     "formations.nombre": "placeholder",
     "formation.partie.sources": "emprunt",
     "etapes.duree": "placeholder",
+    "schema.points": "emprunt",
+    "chiffres.impressions": "emprunt",
     "presentateurNotationTypeVote": "emprunt",
     "panneauActivitePhaseQuestion1": "emprunt",
     "panneauActivitePhaseQuestion2": "emprunt",

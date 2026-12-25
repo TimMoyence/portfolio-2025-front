@@ -25,6 +25,8 @@ const COMMUN = {
     {
       etude: buildEtude(),
       chiffre: '498 questions',
+      sujet: 'sans gain fiable',
+      schema: { barres: [{ nom: 'Questions posées', valeur: '498' }] },
       mesure: '498 questions, aucun gain fiable.',
       limite: 'Le ton n’est pas mesuré.',
     },

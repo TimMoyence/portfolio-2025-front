@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { Decisions, Hypothese, Issues } from './hypothese.model';
+import type { Decisions, Hypothese, Passages } from '../hypotheses/hypothese.model';
+import { issueDeLHypothese } from '../hypotheses/issue-d-une-hypothese';
 
 const hypothesesPosees = (poses: number, total: number): string => {
   if (poses === 0) {
@@ -29,11 +30,16 @@ const pratiquesChangees = (noms: readonly string[]): string =>
 })
 export class BilanDesHypothesesComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();
-  readonly issues = input.required<Issues>();
+  readonly passages = input.required<Passages>();
   readonly decisions = input.required<Decisions>();
 
   protected readonly bilan = computed(() => {
-    const issues = Object.values(this.issues());
+    const passages = this.passages();
+    const issues = this.hypotheses().flatMap((hypothese) =>
+      hypothese.pratique in passages
+        ? [issueDeLHypothese(hypothese, passages[hypothese.pratique].reponse)]
+        : [],
+    );
     const poses = hypothesesPosees(issues.length, this.hypotheses().length);
     if (issues.length === 0) {
       return poses;

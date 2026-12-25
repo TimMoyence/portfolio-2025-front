@@ -1,13 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { EtapeDirective } from '../etapes/etape.directive';
 import { HypotheseComponent } from './hypothese/hypothese.component';
-import type {
-  Decisions,
-  DecisionDuLecteur,
-  Hypothese,
-  IssueDUneHypothese,
-  Issues,
-} from './hypothese.model';
+import type { Decisions, DecisionDuLecteur, Hypothese, Passages, Reponse } from './hypothese.model';
 
 const PREMIERE_ETAPE = 2;
 
@@ -22,7 +16,9 @@ const PREMIERE_ETAPE = 2;
         <app-hypothese
           [hypothese]="hypothese"
           [decision]="decisions()[hypothese.pratique]"
+          [passage]="passages()[hypothese.pratique]"
           (pose)="noter(hypothese.pratique, $event)"
+          (essaie)="essayer(hypothese.pratique, $event)"
           (decide)="decider(hypothese.pratique, $event)"
         />
       </section>
@@ -32,13 +28,20 @@ const PREMIERE_ETAPE = 2;
 export class HypothesesComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();
   readonly affichee = input<number | null>(null);
-  readonly issues = model<Issues>({});
+  readonly passages = model<Passages>({});
   readonly decisions = model<Decisions>({});
 
   protected readonly premiere = PREMIERE_ETAPE;
 
-  protected noter(pratique: string, issue: IssueDUneHypothese): void {
-    this.issues.update((issues) => ({ ...issues, [pratique]: issue }));
+  protected noter(pratique: string, reponse: Reponse): void {
+    this.passages.update((passages) => ({ ...passages, [pratique]: { reponse, essais: [] } }));
+  }
+
+  protected essayer(pratique: string, essai: Reponse): void {
+    this.passages.update((passages) => {
+      const { reponse, essais } = passages[pratique];
+      return { ...passages, [pratique]: { reponse, essais: [...essais, essai] } };
+    });
   }
 
   protected decider(pratique: string, decision: DecisionDuLecteur): void {

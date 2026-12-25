@@ -7,7 +7,9 @@ import {
 import { ouvrirLaFormation } from '../vitrine/ouvrir';
 import { ECRANS } from './bornes';
 
-const SLUG = 'prompt-grand-public';
+const HYPOTHESES_JOUEES = Object.entries(NIVEAUX_JOUES).flatMap(([slug, total]) =>
+  Array.from({ length: total }, (_, rang) => ({ slug, rang })),
+);
 
 const ORDRE_DU_RESULTAT = [
   '.hypothese__issue',
@@ -21,6 +23,8 @@ const ORDRE_DU_RESULTAT = [
 
 const ORDRE_D_UNE_PREUVE = [
   '.hypothese__chiffre',
+  '.hypothese__sujet',
+  '.schema',
   'details.hypothese__source',
   '.hypothese__mesure',
 ];
@@ -48,11 +52,11 @@ const hauteurEtPlace = (hypothese: Locator): Promise<{ hauteur: number; place: n
 test.describe('RES-2 · le résultat tient dans un écran', () => {
   test.use({ viewport: ECRANS[0].viewport });
 
-  for (let rang = 0; rang < NIVEAUX_JOUES[SLUG]; rang += 1) {
-    test(`${SLUG}, hypothèse ${rang + 1} posée à 375 × 664 avec chaque combinaison de ses réponses, bandeau parti → du verdict à la leçon sous l’en-tête, chiffres avant la leçon`, async ({
+  for (const { slug, rang } of HYPOTHESES_JOUEES) {
+    test(`${slug}, hypothèse ${rang + 1} posée à 375 × 664 avec chaque combinaison de ses réponses, bandeau parti → du verdict à la leçon sous l’en-tête, chiffres avant la leçon`, async ({
       page,
     }) => {
-      await ouvrirLaFormation(page, SLUG);
+      await ouvrirLaFormation(page, slug);
       await page.locator('.cookie-banner').getByRole('button').click();
       await expect(page.locator('.cookie-banner')).toBeHidden();
       const parQuestion = await Promise.all(

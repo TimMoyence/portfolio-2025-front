@@ -7,9 +7,24 @@ export interface Etude {
   readonly modeles: string;
 }
 
+type Nombre = `${number}`;
+
+export interface Schema {
+  readonly barres: readonly {
+    readonly nom: string;
+    readonly valeur: Nombre | readonly [Nombre, Nombre];
+    readonly sur?: number;
+  }[];
+  readonly unite?: string;
+  readonly echelle?: Intervalle;
+  readonly signe?: true;
+}
+
 export interface Preuve {
   readonly etude: Etude;
   readonly chiffre: string;
+  readonly sujet: string;
+  readonly schema: Schema;
   readonly mesure: string;
   readonly limite: string;
 }
@@ -87,6 +102,13 @@ export type IssueDUneHypothese = 'confirme' | 'dementi';
 
 export type DecisionDuLecteur = 'garde' | 'change';
 
-export type Issues = Readonly<Record<string, IssueDUneHypothese>>;
+export type Reponse = readonly number[];
+
+export interface Passage {
+  readonly reponse: Reponse;
+  readonly essais: readonly Reponse[];
+}
+
+export type Passages = Readonly<Record<string, Passage>>;
 
 export type Decisions = Readonly<Record<string, DecisionDuLecteur>>;

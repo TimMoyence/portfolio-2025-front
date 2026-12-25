@@ -11,7 +11,8 @@ export interface SourceDatee {
 
 export interface TableauDeMesures {
   readonly legende: string;
-  readonly entetes: readonly string[];
+  readonly sujet: string;
+  readonly noms: readonly string[];
   readonly lignes: readonly { readonly intitule: string; readonly notes: readonly Note[] }[];
 }
 
@@ -20,6 +21,7 @@ export interface PassageExplique {
   readonly paragraphes: readonly string[];
   readonly points?: readonly string[];
   readonly tableau?: TableauDeMesures;
+  readonly saisie?: 'vos-chiffres';
 }
 
 export interface CasReel {

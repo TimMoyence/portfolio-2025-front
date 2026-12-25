@@ -1,5 +1,5 @@
-import type { ContenuDeFormation } from '../formation.model';
-import { TITRES } from './titres';
+import type { ContenuDeFormation } from '../../formation.model';
+import { TITRES } from '../titres';
 
 export const PROUVER_SON_CODE_AVEC_UNE_IA: ContenuDeFormation = {
   titre: TITRES['prouver-son-code-avec-une-ia'],
@@ -58,8 +58,8 @@ export const PROUVER_SON_CODE_AVEC_UNE_IA: ContenuDeFormation = {
       ],
       tableau: {
         legende: $localize`:@@prouver.mesures.legende:Notes de 0 à 1, 7 cas, 29 novembre 2026`,
-        entetes: [
-          $localize`:@@prouver.mesures.demande:Ce que l’IA devait faire`,
+        sujet: $localize`:@@prouver.mesures.demande:Ce que l’IA devait faire`,
+        noms: [
           $localize`:@@prouver.mesures.avec:Avec le plugin`,
           $localize`:@@prouver.mesures.sans:Sans le plugin`,
         ],

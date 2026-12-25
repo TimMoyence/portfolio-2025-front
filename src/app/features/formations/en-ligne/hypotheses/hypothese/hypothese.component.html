@@ -104,11 +104,23 @@
           <p #titre class="refaire__verdict" tabindex="-1" [attr.data-issue]="resultat.issue">
             @if (resultat.issue === 'confirme') {
               <ng-container i18n="@@hypothese.refaire.bienVu">Bien vu</ng-container>
+            } @else if (dernierEssai()) {
+              {{ resultat.bonneReponse }}
             } @else {
               <ng-container i18n="@@hypothese.refaire.pasEncore">Pas encore</ng-container>
             }
           </p>
           <p class="refaire__lecon">{{ hypothese().lecon }}</p>
+          @if (resultat.issue === 'dementi' && !dernierEssai()) {
+            <button
+              type="button"
+              class="btn btn-teal refaire__reessayer"
+              i18n="@@hypothese.refaire.reessayer"
+              (click)="reessayer(formulaire)"
+            >
+              Réessayer
+            </button>
+          }
         </div>
       } @else {
         <div class="hypothese__resultat" [attr.data-issue]="resultat.issue">
@@ -137,7 +149,12 @@
           <ul class="hypothese__preuves">
             @for (preuve of hypothese().preuves; track preuve.etude.lien) {
               <li class="hypothese__preuve">
-                <p class="hypothese__chiffre">{{ preuve.chiffre }}</p>
+                <p class="hypothese__constat">
+                  <strong class="hypothese__chiffre">{{ preuve.chiffre }}</strong
+                  >&ngsp;
+                  <span class="hypothese__sujet">{{ preuve.sujet }}</span>
+                </p>
+                <app-schema [barres]="preuve.schema | barresDuSchema" />
                 <details class="hypothese__source">
                   <summary i18n="@@hypothese.etude-en-detail">L’étude en détail</summary>
                   <p class="hypothese__mesure">{{ preuve.mesure }}</p>
@@ -195,5 +212,10 @@
 </article>
 
 @if (!refaire() && resultat()) {
-  <app-hypothese [hypothese]="aRefaire()" [refaire]="true" />
+  <app-hypothese
+    [hypothese]="aRefaire()"
+    [refaire]="true"
+    [passage]="passage()"
+    (essaie)="essaie.emit($event)"
+  />
 }

@@ -1,14 +1,15 @@
-import { Component, input, LOCALE_ID, signal } from '@angular/core';
+import { Component, input, LOCALE_ID, model, signal } from '@angular/core';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../../app/features/formations/en-ligne/contenus/contenus';
-import { BilanDesHypothesesComponent } from '../../app/features/formations/en-ligne/hypotheses/bilan-des-hypotheses.component';
+import { BilanDesHypothesesComponent } from '../../app/features/formations/en-ligne/bilan/bilan-des-hypotheses.component';
 import { hypotheseARefaire } from '../../app/features/formations/en-ligne/hypotheses/issue-d-une-hypothese';
 import { HypothesesComponent } from '../../app/features/formations/en-ligne/hypotheses/hypotheses.component';
 import type {
   Curseur,
   Decisions,
   Hypothese,
-  Issues,
+  Passages,
 } from '../../app/features/formations/en-ligne/hypotheses/hypothese.model';
 import { poserLesEntrees } from '../page/montage-page';
 import { setupTestBed } from '../setup-test-bed';
@@ -59,6 +60,9 @@ export interface HypothesesMontees {
   readonly validerLeRefaire: (numero: number) => void;
   readonly decider: (numero: number, decision: 'garde' | 'change') => void;
   readonly rendre: () => void;
+  readonly reessayer: (numero: number) => void;
+  readonly reponses: () => Passages;
+  readonly rouvrir: (passages: Passages) => HypothesesMontees;
 }
 
 const VALIDER = 'Je valide';
@@ -72,26 +76,26 @@ const LIBELLES = {
   standalone: true,
   imports: [BilanDesHypothesesComponent, HypothesesComponent],
   template: `
-    <app-hypotheses [hypotheses]="hypotheses()" [(issues)]="issues" [(decisions)]="decisions" />
+    <app-hypotheses [hypotheses]="hypotheses()" [(passages)]="passages" [(decisions)]="decisions" />
     <app-bilan-des-hypotheses
       [hypotheses]="hypotheses()"
-      [issues]="issues()"
+      [passages]="passages()"
       [decisions]="decisions()"
     />
   `,
 })
 class HypothesesEtBilanComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();
-  readonly issues = signal<Issues>({});
+  readonly passages = model<Passages>({});
   readonly decisions = signal<Decisions>({});
 }
 
-export function hypothesesMontees(hypotheses: readonly Hypothese[]): HypothesesMontees {
-  const fixture = setupTestBed({
-    imports: [HypothesesEtBilanComponent],
-    providers: [{ provide: LOCALE_ID, useValue: 'fr' }],
-  }).createComponent(HypothesesEtBilanComponent);
-  const racine = poserLesEntrees(fixture, { hypotheses }).nativeElement as HTMLElement;
+function lireLesHypotheses(
+  fixture: ComponentFixture<HypothesesEtBilanComponent>,
+  hypotheses: readonly Hypothese[],
+  passages: Passages,
+): HypothesesMontees {
+  const racine = poserLesEntrees(fixture, { hypotheses, passages }).nativeElement as HTMLElement;
   document.body.append(racine);
 
   const carte = (numero: number): HTMLElement => {
@@ -146,5 +150,17 @@ export function hypothesesMontees(hypotheses: readonly Hypothese[]): HypothesesM
     },
     decider: (numero, decision) => presser(carte(numero), LIBELLES[decision]),
     rendre,
+    reessayer: (numero) => presser(refaire(numero), 'Réessayer'),
+    reponses: () => fixture.componentInstance.passages(),
+    rouvrir: (gardes) =>
+      lireLesHypotheses(TestBed.createComponent(HypothesesEtBilanComponent), hypotheses, gardes),
   };
+}
+
+export function hypothesesMontees(hypotheses: readonly Hypothese[]): HypothesesMontees {
+  const fixture = setupTestBed({
+    imports: [HypothesesEtBilanComponent],
+    providers: [{ provide: LOCALE_ID, useValue: 'fr' }],
+  }).createComponent(HypothesesEtBilanComponent);
+  return lireLesHypotheses(fixture, hypotheses, {});
 }

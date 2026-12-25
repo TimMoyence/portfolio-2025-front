@@ -1,5 +1,5 @@
-import { formationServie } from '../../../../../testing/formations/formation-servie';
-import { texteDe } from '../../../../../testing/texte/textes-dom';
+import { formationServie } from '../../../../../../testing/formations/formation-servie';
+import { texteDe } from '../../../../../../testing/texte/textes-dom';
 
 const MESURES = [
   ['Corriger un bug réel, test rouge avant le code', '0,90', '0,00'],

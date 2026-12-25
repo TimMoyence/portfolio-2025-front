@@ -1,5 +1,5 @@
-import { formationServie } from '../../../../../testing/formations/formation-servie';
-import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
+import { formationServie } from '../../../../../../testing/formations/formation-servie';
+import { texteDe, textes } from '../../../../../../testing/texte/textes-dom';
 
 describe('FOR-2 · votre site est-il trouvé ?', () => {
   it('part des chiffres Search Console du site, avec leur période', async () => {

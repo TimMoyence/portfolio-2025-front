@@ -1,0 +1,62 @@
+<section class="chiffres" aria-labelledby="vos-chiffres">
+  <h4 id="vos-chiffres" class="chiffres__titre" i18n="@@chiffres.titre">Lisez une de vos pages</h4>
+  <p class="chiffres__note" i18n="@@chiffres.note">
+    Reprenez ses trois chiffres dans la Search Console. Rien ne quitte cette page, rien n’est gardé.
+  </p>
+  <form
+    class="chiffres__saisie"
+    autocomplete="off"
+    novalidate
+    (input)="effacer()"
+    (submit)="$event.preventDefault(); lire(impressions.value, clics.value, position.value)"
+  >
+    <label class="chiffres__champ">
+      <span i18n="@@chiffres.impressions">Impressions</span>
+      <input #impressions type="text" inputmode="numeric" />
+    </label>
+    <label class="chiffres__champ">
+      <span i18n="@@chiffres.clics">Clics</span>
+      <input #clics type="text" inputmode="numeric" />
+    </label>
+    <label class="chiffres__champ">
+      <span i18n="@@chiffres.position">Position moyenne</span>
+      <input #position type="text" inputmode="decimal" />
+    </label>
+    <button type="submit" class="btn btn-teal" i18n="@@chiffres.lire">Lire mes chiffres</button>
+  </form>
+  <p class="chiffres__refus" role="alert">{{ refus() }}</p>
+
+  <div class="chiffres__resultat" aria-live="polite">
+    @if (lecture(); as lecture) {
+      @if (lecture === 'jamais-montree') {
+        <p i18n="@@chiffres.jamaisMontree">Google n’a pas encore montré cette page.</p>
+      } @else {
+        <p>
+          <ng-container i18n="@@chiffres.taux">Taux de clic&nbsp;:</ng-container>&ngsp;
+          <strong class="chiffres__taux">{{ lecture.taux }}</strong>
+        </p>
+        <p i18n="@@chiffres.positionLue">Position moyenne&nbsp;: {{ lecture.position }}</p>
+      }
+    }
+  </div>
+
+  @if (lecture() !== null && lecture() !== 'jamais-montree') {
+    <fieldset class="chiffres__choix">
+      <legend i18n="@@chiffres.question">D’après vous, où est la panne&nbsp;?</legend>
+      @for (diagnostic of diagnostics; track diagnostic.nom; let rang = $index) {
+        <label>
+          <input
+            type="radio"
+            name="diagnostic"
+            [checked]="choix() === rang"
+            (change)="choix.set(rang)"
+          />
+          <span class="chiffres__diagnostic">{{ diagnostic.nom }}</span>
+        </label>
+      }
+    </fieldset>
+    <p class="chiffres__conseil" aria-live="polite">
+      {{ choix() === null ? '' : diagnostics[choix()!].conseil }}
+    </p>
+  }
+</section>

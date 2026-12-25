@@ -48,7 +48,7 @@
       <app-hypotheses
         [hypotheses]="hypotheses"
         [affichee]="affichee()"
-        [(issues)]="issues"
+        [(passages)]="passages"
         [(decisions)]="decisions"
       />
     }
@@ -110,6 +110,14 @@
               </ul>
             }
             @if (passage.tableau; as tableau) {
+              <ul class="mesures__barres" aria-hidden="true">
+                @for (ligne of tableau.lignes; track ligne.intitule) {
+                  <li class="mesures__paire">
+                    <p class="mesures__intitule">{{ ligne.intitule }}</p>
+                    <app-schema [barres]="ligne.notes | barresDesNotes: tableau.noms" />
+                  </li>
+                }
+              </ul>
               <table class="mesures">
                 <caption>
                   {{
@@ -118,7 +126,8 @@
                 </caption>
                 <thead>
                   <tr>
-                    @for (entete of tableau.entetes; track entete) {
+                    <th scope="col">{{ tableau.sujet }}</th>
+                    @for (entete of tableau.noms; track entete) {
                       <th scope="col">{{ entete }}</th>
                     }
                   </tr>
@@ -134,6 +143,9 @@
                   }
                 </tbody>
               </table>
+            }
+            @if (passage.saisie) {
+              <app-vos-chiffres />
             }
           }
         </div>
@@ -166,7 +178,7 @@
       @if (contenu.hypotheses; as hypotheses) {
         <app-bilan-des-hypotheses
           [hypotheses]="hypotheses"
-          [issues]="issues()"
+          [passages]="passages()"
           [decisions]="decisions()"
         />
       }

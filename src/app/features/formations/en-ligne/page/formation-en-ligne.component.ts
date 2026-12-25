@@ -19,14 +19,17 @@ import { NoteDuSitePipe } from '../../../../shared/pipes/note-du-site.pipe';
 import { PressePapiersService } from '../../../../shared/services/presse-papiers.service';
 import { AtelierComponent } from '../atelier/atelier.component';
 import { CONTENUS } from '../contenus/contenus';
+import { VosChiffresComponent } from '../contenus/vos-chiffres.component';
 import { EtapeDirective } from '../etapes/etape.directive';
 import { type Etape, etapesDe, fragmentDeLEtape } from '../etapes/etapes';
 import { RepereComponent } from '../etapes/repere.component';
 import { suivreLesEtapes } from '../etapes/suivre-les-etapes';
 import type { SourceDatee } from '../formation.model';
-import { BilanDesHypothesesComponent } from '../hypotheses/bilan-des-hypotheses.component';
-import type { Decisions, Hypothese, Issues } from '../hypotheses/hypothese.model';
+import { BilanDesHypothesesComponent } from '../bilan/bilan-des-hypotheses.component';
+import type { Decisions, Hypothese, Passages } from '../hypotheses/hypothese.model';
 import { HypothesesComponent } from '../hypotheses/hypotheses.component';
+import { SchemaComponent } from '../hypotheses/schema/schema.component';
+import { BarresDesNotesPipe } from './barres-des-notes.pipe';
 
 const LIBELLES_DE_COPIE = {
   repos: $localize`:@@formation.methode.copier:Copier la méthode`,
@@ -49,6 +52,7 @@ const etudesDesHypotheses = (hypotheses: readonly Hypothese[]): readonly SourceD
   standalone: true,
   imports: [
     AtelierComponent,
+    BarresDesNotesPipe,
     BilanDesHypothesesComponent,
     DateDuSitePipe,
     EtapeDirective,
@@ -57,6 +61,8 @@ const etudesDesHypotheses = (hypotheses: readonly Hypothese[]): readonly SourceD
     HypothesesComponent,
     RepereComponent,
     RouterLink,
+    SchemaComponent,
+    VosChiffresComponent,
   ],
   providers: [PressePapiersService],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,7 +85,7 @@ export class FormationEnLigneComponent {
   protected readonly minutes = computed(() => formationEnLigne(this.slug()).dureeEnMinutes);
   protected readonly refaireOuvert = linkedSignal({ source: this.slug, computation: () => false });
   protected readonly refaireFini = linkedSignal({ source: this.slug, computation: () => false });
-  protected readonly issues = linkedSignal<SlugDeFormation, Issues>({
+  protected readonly passages = linkedSignal<SlugDeFormation, Passages>({
     source: this.slug,
     computation: () => ({}),
   });
@@ -101,7 +107,7 @@ export class FormationEnLigneComponent {
   private estFaite({ genre, pratique = '' }: Etape): boolean {
     switch (genre) {
       case 'hypothese':
-        return pratique in this.issues();
+        return pratique in this.passages();
       case 'atelier':
         return this.refaireOuvert();
       case 'refaire':

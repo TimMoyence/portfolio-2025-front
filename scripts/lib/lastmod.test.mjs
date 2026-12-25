@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { SOURCES_DES_PAGES, datePortee, revsIgnorees } from './lastmod.mjs';
@@ -20,6 +21,15 @@ test('SEO-2 · corriger une mesure date la page de chaque niveau qui la montre, 
     '/formations/prompt-decideurs',
   ]);
   assert.deepEqual(pagesDe('preuves-des-agents.ts'), ['/formations/prompt-developpeurs']);
+});
+
+test('DAT-1 · chaque page date d’une source qui existe', () => {
+  const absentes = Object.entries(SOURCES_DES_PAGES).flatMap(([page, sources]) =>
+    sources.filter((source) => !existsSync(source)).map((source) => `${page} : ${source}`),
+  );
+
+  assert.ok(Object.keys(SOURCES_DES_PAGES).length > 10);
+  assert.deepEqual(absentes, []);
 });
 
 test('LMD-01 · un commit listé n’avance pas le lastmod : la page prend la date du dernier commit non listé', () => {

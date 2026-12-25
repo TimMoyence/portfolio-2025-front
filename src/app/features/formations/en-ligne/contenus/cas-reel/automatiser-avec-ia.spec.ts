@@ -1,5 +1,5 @@
-import { formationServie } from '../../../../../testing/formations/formation-servie';
-import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
+import { formationServie } from '../../../../../../testing/formations/formation-servie';
+import { texteDe, textes } from '../../../../../../testing/texte/textes-dom';
 
 describe('FOR-1 · automatiser une tâche sans perdre la main', () => {
   it('part de l’édition bloquée du 13 novembre 2026, avec son refus et le projet', async () => {
