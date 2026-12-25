@@ -2,10 +2,10 @@ import { cheminDuCoursEnSeance, dureeDuCoursEnSeance } from '../../../core/confi
 import {
   cheminDeLaFormation,
   dureeDeLaFormation,
+  formationEnLigne as formationDuSite,
   type SlugDeFormation,
 } from '../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES, TITRES } from '../en-ligne/contenus/titres';
-import { PUBLICS } from '../en-ligne/publics';
+import { FORMATIONS_A_HYPOTHESES, PUBLICS, TITRES } from '../en-ligne/contenus/titres';
 
 interface FormationMeta {
   key: string;
@@ -98,10 +98,7 @@ const FORMAT_A_HYPOTHESES = $localize`:@@formations-list.hypotheses.format:Hypot
 
 const NOMS_D_ASSISTANTS = ['ChatGPT', 'Claude', 'Copilot', 'Mistral', 'Gemini'];
 
-type CarteDeFormationEnLigne = Pick<
-  FormationCard,
-  'badge' | 'description' | 'parcours' | 'assistants'
-> & {
+type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description' | 'assistants'> & {
   readonly slug: SlugDeFormation;
 };
 
@@ -110,6 +107,7 @@ function formationEnLigne({ slug, ...carte }: CarteDeFormationEnLigne): Formatio
     ...carte,
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
+    parcours: formationDuSite(slug).public,
     duree: dureeDeLaFormation(slug),
     format: FORMATIONS_A_HYPOTHESES.includes(slug) ? FORMAT_A_HYPOTHESES : FORMAT_A_LIRE,
     variant: 'default',
@@ -122,53 +120,45 @@ export const FORMATIONS: readonly FormationCard[] = [
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.gp.badge:Écrire à une IA`,
     description: $localize`:@@formations-list.gp.description:Jouer l’expert, promettre un pourboire, dire «\u00a0réfléchis bien\u00a0»\u00a0: évaluez six habitudes, découvrez ce que des études ont mesuré, puis réécrivez une demande.`,
-    parcours: 'grand-public',
   }),
   formationEnLigne({
     slug: 'automatiser-avec-ia',
     badge: $localize`:@@formations-list.automatiser.badge:IA au quotidien`,
     description: $localize`:@@formations-list.automatiser.description:Une IA trie vos messages en quelques secondes, et se trompe parfois avec aplomb. Écrivez les règles qui lui laissent le travail et vous gardent la décision.`,
-    parcours: 'grand-public',
   }),
   formationEnLigne({
     slug: 'prompt-decideurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dec.badge:IA en équipe`,
     description: $localize`:@@formations-list.dec.description:Un guide de bonnes pratiques circule dans votre équipe\u00a0? Évaluez six conseils courants, comparez-les aux études, puis réécrivez une demande qui compare trois devis.`,
-    parcours: 'decideurs',
   }),
   formationEnLigne({
     slug: 'audit-seo-diy',
     badge: $localize`:@@formations-list.trouve.badge:Référencement (SEO)`,
     description: $localize`:@@formations-list.trouve.description:Mes propres pages ont été montrées 2\u00a0930 fois sur Google, et choisies 3 fois. Apprenez à lire vos chiffres, puis à écrire un titre qui donne envie de cliquer.`,
-    parcours: 'decideurs',
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-decideurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
     description: $localize`:@@formations-list.icd.dec.description:Faire départager deux offres par une IA, lui demander de revoir sa réponse\u00a0: évaluez cinq pratiques, puis faites contrôler le résumé d’un contrat contre le contrat lui-même.`,
-    parcours: 'decideurs',
   }),
   formationEnLigne({
     slug: 'prompt-developpeurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.dev.badge:Agents de code`,
     description: $localize`:@@formations-list.dev.description:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches\u00a0: évaluez cinq conseils, puis réécrivez la demande faite à un agent de code.`,
-    parcours: 'developpeurs',
   }),
   formationEnLigne({
     slug: 'prouver-son-code-avec-une-ia',
     badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
     description: $localize`:@@formations-list.prouver.description:Une IA annonce volontiers que son code marche. Demandez-lui la preuve, sur un bug réel\u00a0: un calcul d’horaires qui oubliait la pause de midi.`,
-    parcours: 'developpeurs',
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-developpeurs',
     assistants: NOMS_D_ASSISTANTS,
     badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
     description: $localize`:@@formations-list.icd.dev.description:Une IA relit le code d’une autre, se corrige, départage deux correctifs\u00a0: évaluez cinq pratiques, puis réécrivez une demande de relecture qui ne rend que des défauts prouvés.`,
-    parcours: 'developpeurs',
   }),
   coursEnSeance({
     slug: 'b1-01-proportions-pourcentages',

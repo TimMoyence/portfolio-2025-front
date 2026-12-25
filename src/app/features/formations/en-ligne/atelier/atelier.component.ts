@@ -25,7 +25,9 @@ import { DansLaVueDirective } from '../../../../shared/directives/dans-la-vue.di
 import { bornesDu } from '../../../../shared/utils/saisie/regles-de-saisie';
 import { reprendreLaSaisieDejaPresente } from '../../../../shared/utils/saisie/reprise-de-la-saisie';
 import { saisieAntiRobot } from '../../../../shared/utils/saisie/saisie-anti-robot';
+import type { EtatsDesCriteres } from '../reprise/progres';
 import { CorrecteurDAtelier } from './correcteur-d-atelier';
+import { type CritereRendu, criteresGardes, ETATS_EN_CLAIR } from '../reprise/criteres-gardes';
 
 const BORNES = bornesDu(zCorrigerUnAtelierRequestDto.shape.reponse);
 
@@ -60,7 +62,8 @@ function ecartDeLongueur(reponse: string): string {
 })
 export class AtelierComponent {
   readonly slug = input.required<SlugDAtelier>();
-  readonly fini = output();
+  readonly etats = input<EtatsDesCriteres>();
+  readonly fini = output<EtatsDesCriteres>();
 
   private readonly zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
   private readonly correcteur = inject(CorrecteurDAtelier);
@@ -74,6 +77,14 @@ export class AtelierComponent {
   protected readonly corrigeOuvert = signal(false);
 
   protected readonly enonce = computed(() => ATELIERS_SERVIS[this.slug()][this.langue]);
+  protected readonly enClair = ETATS_EN_CLAIR;
+  protected readonly criteres = computed<readonly CritereRendu[]>(() => {
+    const enAttente = this.enCours() || this.echec() !== '';
+    return (
+      this.avis()?.criteres ??
+      (enAttente ? [] : criteresGardes(this.slug(), this.langue, this.etats()))
+    );
+  });
   protected readonly ecart = computed(() => ecartDeLongueur(this.reponse()));
   protected readonly prefixe = computed(() =>
     this.slug().endsWith(SUFFIXE_DU_REFAIRE) ? 'refaire' : 'atelier',
@@ -99,6 +110,7 @@ export class AtelierComponent {
     this.enCours.set(true);
     this.avis.set(null);
     this.echec.set('');
+    let etats: EtatsDesCriteres = {};
     try {
       const correction = await this.correcteur.corriger(this.slug(), {
         ...this.antiRobot.champs(),
@@ -107,6 +119,7 @@ export class AtelierComponent {
       });
       if (correction.statut === 'corrigee') {
         this.avis.set(correction);
+        etats = Object.fromEntries(correction.criteres.map(({ id, etat }) => [id, etat]));
       } else {
         this.renvoyerAuCorrige(INDISPONIBLE);
       }
@@ -114,7 +127,7 @@ export class AtelierComponent {
       this.renvoyerAuCorrige(limiteDeLaReponse(erreur) === null ? INDISPONIBLE : TROP_D_ENVOIS);
     } finally {
       this.enCours.set(false);
-      this.fini.emit();
+      this.fini.emit(etats);
     }
   }
 

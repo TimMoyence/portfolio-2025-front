@@ -4,7 +4,7 @@ import {
   formationEnLigne,
   type SlugDeFormation,
 } from '../../../core/config/formations/formations-en-ligne';
-import { resoudreLEpreuve } from './atelier/preuve-de-calcul';
+import { resoudreLEpreuve } from './atelier/anti-robot/preuve-de-calcul';
 
 describe('la fiche d’une formation en ligne', () => {
   it('rend son chemin, sa durée et sa date de relecture', () => {

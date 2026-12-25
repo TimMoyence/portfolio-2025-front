@@ -44,10 +44,7 @@ app-hypotheses {
   margin-top: var(--s-3);
 }
 
-.depart__commencer {
-  margin-top: var(--s-4);
-}
-
+.depart__actions,
 .etapes {
   display: flex;
   flex-wrap: wrap;
@@ -59,7 +56,8 @@ app-hypotheses {
   padding-top: var(--s-4);
 }
 
-.partie {
+.partie,
+.suivante {
   padding-top: var(--s-5);
 
   @include lecture.deux-colonnes {
@@ -206,11 +204,21 @@ app-hypotheses {
   @include lecture.lien;
 }
 
+.suivante__nom {
+  @include lecture.titre-d-etape;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.effacer,
 .formation__fin {
   max-width: 44rem;
   margin-top: var(--s-5);
   padding-top: var(--s-4);
   border-top: 1px solid var(--border);
+
+  @include lecture.deux-colonnes {
+    margin-left: auto;
+  }
 
   p {
     @include lecture.paragraphe;

@@ -11,6 +11,7 @@ import type {
   Hypothese,
   Passages,
 } from '../../app/features/formations/en-ligne/hypotheses/hypothese.model';
+import { presserLeBouton } from './presser-le-bouton';
 import { poserLesEntrees } from '../page/montage-page';
 import { setupTestBed } from '../setup-test-bed';
 import { texteDe } from '../texte/textes-dom';
@@ -41,10 +42,21 @@ const reponseFausse = (hypothese: Hypothese): readonly number[] => {
   return [accepte(hypothese.curseur, opposee) ? depart : opposee];
 };
 
-type Issue = 'juste' | 'faux';
+export type Issue = 'juste' | 'faux';
 
-const reponseDe = (hypothese: Hypothese, issue: Issue): readonly number[] =>
+export const reponseDe = (hypothese: Hypothese, issue: Issue): readonly number[] =>
   issue === 'juste' ? reponseJuste(hypothese) : reponseFausse(hypothese);
+
+export function choisirDans(zone: HTMLElement | null, reponse: readonly number[]): void {
+  const curseur = zone?.querySelector<HTMLInputElement>('input[type="range"]') ?? null;
+  if (curseur !== null) {
+    curseur.value = String(reponse[0]);
+    curseur.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  zone?.querySelectorAll('fieldset').forEach((question, rang) => {
+    question.querySelectorAll<HTMLInputElement>('input[type="radio"]')[reponse[rang]]?.click();
+  });
+}
 
 export interface HypothesesMontees {
   readonly racine: HTMLElement;
@@ -107,22 +119,11 @@ function lireLesHypotheses(
     carte(numero).parentElement?.querySelector<HTMLElement>('.refaire') ?? null;
   const rendre = (): void => fixture.detectChanges();
   const presser = (zone: HTMLElement | null, libelle: string): void => {
-    const bouton = [...(zone?.querySelectorAll('button') ?? [])].find(
-      (candidat) => texteDe(candidat) === libelle,
-    );
-    expect(bouton).withContext(`« ${libelle} »`).toBeDefined();
-    bouton?.click();
+    presserLeBouton(zone, libelle);
     rendre();
   };
   const repondreDans = (zone: HTMLElement | null, reponse: readonly number[]): void => {
-    const curseur = zone?.querySelector<HTMLInputElement>('input[type="range"]') ?? null;
-    if (curseur !== null) {
-      curseur.value = String(reponse[0]);
-      curseur.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    zone?.querySelectorAll('fieldset').forEach((question, rang) => {
-      question.querySelectorAll<HTMLInputElement>('input[type="radio"]')[reponse[rang]]?.click();
-    });
+    choisirDans(zone, reponse);
     rendre();
   };
   const repondre = (numero: number, reponse: readonly number[]): void =>

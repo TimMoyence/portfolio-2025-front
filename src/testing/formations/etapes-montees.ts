@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 import { ATELIER_PORT } from '../../app/core/ports/atelier.port';
 import { FormationEnLigneComponent } from '../../app/features/formations/en-ligne/page/formation-en-ligne.component';
+import { presserLeBouton } from './presser-le-bouton';
 import type { PlateformeDeRendu } from '../environnement/plateforme';
 import { createAtelierPortStub } from '../factories/formations/atelier.factory';
 import { poserLesEntrees } from '../page/montage-page';
@@ -28,18 +29,20 @@ export interface EtapesMontees {
   readonly valider: () => Promise<void>;
   readonly ecrire: () => void;
   readonly corriger: () => Promise<void>;
+  readonly presser: (libelle: string) => Promise<void>;
+  readonly reposer: () => Promise<void>;
 }
 
 const NUMERO = /^\d+$/;
 
-function preparer(plateforme: PlateformeDeRendu): void {
+function preparer(plateforme: PlateformeDeRendu, langue: 'fr' | 'en'): void {
   setupTestBed({
     router: true,
     imports: [FormationEnLigneComponent],
     providers: [
       provideLocationMocks(),
       { provide: PLATFORM_ID, useValue: plateforme },
-      { provide: LOCALE_ID, useValue: 'fr' },
+      { provide: LOCALE_ID, useValue: langue },
       { provide: ATELIER_PORT, useFactory: createAtelierPortStub },
     ],
   });
@@ -77,6 +80,11 @@ function lire(fixture: ComponentFixture<FormationEnLigneComponent>): EtapesMonte
   return {
     page,
     ecrire,
+    reposer,
+    presser: async (libelle) => {
+      presserLeBouton(etape(), libelle);
+      await reposer();
+    },
     etapes,
     affichees,
     etape,
@@ -119,8 +127,9 @@ export async function etapesMontees(
   slug: SlugDeFormation,
   adresse = '/',
   plateforme: PlateformeDeRendu = 'browser',
+  langue: 'fr' | 'en' = 'fr',
 ): Promise<EtapesMontees> {
-  preparer(plateforme);
+  preparer(plateforme, langue);
   TestBed.inject(Router).initialNavigation();
   await TestBed.inject(Router).navigateByUrl(adresse);
   const fixture = TestBed.createComponent(FormationEnLigneComponent);
@@ -129,4 +138,20 @@ export async function etapesMontees(
   await fixture.whenStable();
   fixture.detectChanges();
   return lire(fixture);
+}
+
+export async function atelierCorrige(slug: SlugDeFormation): Promise<EtapesMontees> {
+  const montees = await etapesMontees(slug, '/#etape-2');
+  await montees.corriger();
+  return montees;
+}
+
+export async function etapesRouvertes(
+  slug: SlugDeFormation,
+  adresse = '/',
+  langue: 'fr' | 'en' = 'fr',
+): Promise<EtapesMontees> {
+  document.querySelectorAll('.formation').forEach((page) => page.parentElement?.remove());
+  TestBed.resetTestingModule();
+  return etapesMontees(slug, adresse, 'browser', langue);
 }

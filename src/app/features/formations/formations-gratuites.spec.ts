@@ -3,7 +3,7 @@ import {
   liensAffiches,
   saisir,
   sectionsRendues,
-} from '../../../testing/dom/catalogue-des-formations';
+} from '../../../testing/dom/catalogue/catalogue-des-formations';
 import { montagePage } from '../../../testing/page/montage-page';
 import { COURS_EN_SEANCE } from '../../core/config/cours-en-seance';
 import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';

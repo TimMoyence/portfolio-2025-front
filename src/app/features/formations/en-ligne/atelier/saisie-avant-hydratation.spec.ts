@@ -1,4 +1,4 @@
-import { liensAffiches } from '../../../../../testing/dom/catalogue-des-formations';
+import { liensAffiches } from '../../../../../testing/dom/catalogue/catalogue-des-formations';
 import { saisieDejaPresente } from '../../../../../testing/dom/saisie-deja-presente';
 import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';

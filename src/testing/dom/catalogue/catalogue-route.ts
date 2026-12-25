@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
-import { harnaisDuSite } from '../formations/formation-servie';
+import { harnaisDuSite } from '../../formations/formation-servie';
 
 export interface CatalogueRoute {
   readonly fixture: ComponentFixture<unknown>;

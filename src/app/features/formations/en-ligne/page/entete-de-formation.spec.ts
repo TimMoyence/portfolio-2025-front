@@ -1,8 +1,8 @@
-import { formationMontee } from '../../../../testing/formations/formation-montee';
-import { texteDe } from '../../../../testing/texte/textes-dom';
-import { jsonLdDeLaPage } from '../../../core/seo/json-ld';
-import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
-import { FORMATIONS } from '../catalogue/formations-list.data';
+import { formationMontee } from '../../../../../testing/formations/formation-montee';
+import { texteDe } from '../../../../../testing/texte/textes-dom';
+import { jsonLdDeLaPage } from '../../../../core/seo/json-ld';
+import { METADONNEES_DU_SITE } from '../../../../core/seo/site-servi';
+import { FORMATIONS } from '../../catalogue/formations-list.data';
 
 const CHEMIN = '/formations/automatiser-avec-ia';
 

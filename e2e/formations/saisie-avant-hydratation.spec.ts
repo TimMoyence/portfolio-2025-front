@@ -56,3 +56,19 @@ test.describe('FOR-5 · un texte écrit pendant le chargement reste et compte', 
     await expect(page.locator('app-formations-list .formation')).toHaveCount(1);
   });
 });
+
+test.describe('BIL-3 · le texte d’un atelier ne revient jamais', () => {
+  exigerLaPorteSsr();
+
+  test('page quittée, puis « Précédent » → champ vide', async ({ page }) => {
+    await sansContenu(page);
+    await page.goto(`${baseSsr}/fr/formations/automatiser-avec-ia#etape-2`, {
+      waitUntil: 'networkidle',
+    });
+    await page.locator('#atelier-reponse').fill(REPONSE);
+    await page.goto(`${baseSsr}/fr/contact`, { waitUntil: 'networkidle' });
+    await page.goBack({ waitUntil: 'networkidle' });
+
+    await expect(page.locator('#atelier-reponse')).toHaveValue('');
+  });
+});

@@ -1,4 +1,4 @@
-import { isPlatformBrowser, Location, ViewportScroller } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser, Location } from '@angular/common';
 import {
   afterNextRender,
   effect,
@@ -27,10 +27,13 @@ function champDejaRempli(hote: HTMLElement): HTMLElement | undefined {
   );
 }
 
-export function suivreLesEtapes(total: Signal<number>): Signal<number | null> {
+export function suivreLesEtapes(
+  total: Signal<number>,
+  passe: Signal<number>,
+): Signal<number | null> {
   const hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const adresse = inject(Location);
-  const defilement = inject(ViewportScroller);
+  const fenetre = inject(DOCUMENT).defaultView;
   const injecteur = inject(Injector);
   const fragment = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
 
@@ -40,12 +43,13 @@ export function suivreLesEtapes(total: Signal<number>): Signal<number | null> {
       etapeDuFragment(source.fragment, source.total) ?? avant?.value ?? 1,
   });
   const affichee = signal<number | null>(null);
+  let passeAffichee: number | undefined;
   if (!isPlatformBrowser(inject(PLATFORM_ID))) {
     return affichee.asReadonly();
   }
 
   const remonter = (): void => {
-    setTimeout(() => defilement.scrollToPosition([0, 0]));
+    setTimeout(() => fenetre?.scrollTo({ top: 0, behavior: 'instant' }));
   };
 
   const reprendreLaSaisie = (): HTMLElement | undefined => {
@@ -72,7 +76,9 @@ export function suivreLesEtapes(total: Signal<number>): Signal<number | null> {
   effect(() => {
     const numero = courante();
     const avant = untracked(affichee);
-    if (avant === null || avant === numero) {
+    const recommencee = passe() !== passeAffichee;
+    passeAffichee = passe();
+    if (avant === null || (avant === numero && !recommencee)) {
       return;
     }
     affichee.set(numero);

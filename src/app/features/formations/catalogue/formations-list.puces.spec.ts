@@ -6,8 +6,11 @@ import {
   SECTIONS_ATTENDUES,
   SECTIONS_DES_COURS,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue-des-formations';
-import { catalogueRoute, type CatalogueRoute } from '../../../../testing/dom/catalogue-route';
+} from '../../../../testing/dom/catalogue/catalogue-des-formations';
+import {
+  catalogueRoute,
+  type CatalogueRoute,
+} from '../../../../testing/dom/catalogue/catalogue-route';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { FormationsListComponent } from './formations-list.component';
 

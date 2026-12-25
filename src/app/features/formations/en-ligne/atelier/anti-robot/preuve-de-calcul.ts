@@ -1,4 +1,4 @@
-import type { EpreuveResponseDto } from '../../../../../../contrat/types.gen';
+import type { EpreuveResponseDto } from '../../../../../../../contrat/types.gen';
 
 const ESSAIS_PAR_LOT = 512;
 

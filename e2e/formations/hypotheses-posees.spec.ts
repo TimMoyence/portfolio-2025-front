@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { attendreAngular, erreursDe, ouvrirLaFormation } from '../vitrine/ouvrir';
-import { surChaqueEtape } from './etapes/ouvrir-l-etape';
+import { ouvrirLEtape, surChaqueEtape } from './etapes/ouvrir-l-etape';
 import {
   deciderDeChanger,
   NIVEAUX_JOUES,
@@ -66,15 +66,45 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
     await expect(hypothese.locator('.hypothese__issue')).toHaveText('Hypothèse démentie');
   });
 
-  test('page rechargée après deux hypothèses → rien de posé ni de coché', async ({ page }) => {
-    await ouvrirLaFormation(page, 'prompt-grand-public');
-    await expect(page.locator('.hypothese')).toHaveCount(6);
-    await poserToutesLesHypotheses(page);
+  for (const largeur of [375, 1280]) {
+    test(`rechargée à ${largeur} px → réponses gardées, puis effacées`, async ({ page }) => {
+      const erreurs = erreursDe(page);
+      await page.setViewportSize({ width: largeur, height: 812 });
+      await ouvrirLaFormation(page, 'prompt-grand-public');
+      await poserToutesLesHypotheses(page);
+      await deciderDeChanger(page, 0, CHANGER);
+      const curseur = page.locator('.hypothese input[type="range"]').first();
+      const pose = await curseur.inputValue();
 
-    await page.reload();
-    await attendreAngular(page);
+      await page.goto(page.url().split('#')[0]);
+      await page.reload();
+      await attendreAngular(page);
+      const reprendre = page.getByRole('link', { name: 'Reprendre à l’étape 7' });
+      await expect(reprendre).toBeInViewport({ ratio: 1 });
+      await reprendre.click();
 
-    await expect(page.locator('.hypotheses__bilan')).toHaveText('0 hypothèse posée sur 6');
-    await expect(page.locator('.hypothese input:checked')).toHaveCount(0);
-  });
+      await expect(page.locator('[data-etape="7"]')).toBeVisible();
+      await expect(page.locator('.hypothese__resultat')).toHaveCount(6);
+      await expect(curseur).toHaveValue(pose);
+      await ouvrirLHypothese(page, 0);
+      await expect(hypotheseNumero(page, 0).getByRole('radio').first()).toBeChecked();
+      await expect(page.getByRole('button', { name: CHANGER, pressed: true })).toBeVisible();
+
+      await ouvrirLEtape(page, 10);
+      await expect(page.locator('.points li')).toHaveCount(6);
+      const [nom, lien] = await Promise.all(
+        ['.points__nom', '.points a'].map((cible) => page.locator(cible).last().boundingBox()),
+      );
+      expect(lien?.y).toBeGreaterThanOrEqual((nom?.y ?? Infinity) + (nom?.height ?? 0));
+      expect(await debordement(page)).toEqual({ page: 0, rognes: [] });
+      await page.getByRole('button', { name: 'Tout effacer' }).click();
+
+      await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeVisible();
+      await expect(page.locator('[data-etape="1"] h2')).toBeFocused();
+      await expect(page.locator('.hypothese input:checked')).toHaveCount(0);
+      await expect(page.locator('.hypothese__resultat')).toHaveCount(0);
+      expect(await page.evaluate(() => Object.keys(localStorage).join())).not.toContain('progres');
+      expect(erreurs).toEqual([]);
+    });
+  }
 });

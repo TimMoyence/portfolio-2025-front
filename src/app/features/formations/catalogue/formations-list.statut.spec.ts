@@ -2,7 +2,7 @@ import {
   cliquerLaPuce,
   liensAffiches,
   SECTIONS_ATTENDUES,
-} from '../../../../testing/dom/catalogue-des-formations';
+} from '../../../../testing/dom/catalogue/catalogue-des-formations';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { texteDe } from '../../../../testing/texte/textes-dom';
 import { FormationsListComponent } from './formations-list.component';

@@ -1,4 +1,4 @@
-import { sectionsRendues } from '../../../../testing/dom/catalogue-des-formations';
+import { sectionsRendues } from '../../../../testing/dom/catalogue/catalogue-des-formations';
 import { formationServie } from '../../../../testing/formations/formation-servie';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { texteDe } from '../../../../testing/texte/textes-dom';

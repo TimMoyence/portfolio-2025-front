@@ -130,3 +130,10 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
+@mixin lisere {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-mute);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}

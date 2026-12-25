@@ -9943,8 +9943,8 @@
     </unit>
     <unit id="realisationChaisResultat">
       <segment>
-        <source>Traçabilité de la vigne à la bouteille</source>
-        <target>Traceability from vine to bottle</target>
+        <source>Traçabilité lot par lot</source>
+        <target>Batch-by-batch traceability</target>
       </segment>
     </unit>
     <unit id="realisationChaisDefi">
@@ -9967,8 +9967,8 @@
     </unit>
     <unit id="realisationChaisImageAlt">
       <segment>
-        <source>Capture de la démonstration de gestion de chais, données fictives</source>
-        <target>Screenshot of the cellar management demo, made-up data</target>
+        <source>Capture d’un écran redessiné de la gestion de chais : quatre fûts et un assemblage de 500 litres, données fictives</source>
+        <target>Screenshot of a redrawn cellar management screen: four casks and a 500-litre blend, made-up data</target>
       </segment>
     </unit>
     <unit id="realisationIfsSecteur">
@@ -10003,8 +10003,8 @@
     </unit>
     <unit id="realisationIfsImageAlt">
       <segment>
-        <source>Capture de la fiche d’IFS Academy et de sa constellation, le Dauphin</source>
-        <target>Screenshot of the IFS Academy page and its constellation, Delphinus</target>
+        <source>Capture d’un écran redessiné d’IFS Academy : les étapes d’arrivée d’une élève, données fictives</source>
+        <target>Screenshot of a redrawn IFS Academy screen: a student’s onboarding steps, made-up data</target>
       </segment>
     </unit>
     <unit id="realisationZenfirstSecteur">
@@ -10039,8 +10039,8 @@
     </unit>
     <unit id="realisationZenfirstImageAlt">
       <segment>
-        <source>Capture de l&apos;aide à la décision de ZenFirst Renta</source>
-        <target>Screenshot of the ZenFirst Renta decision aid</target>
+        <source>Capture d’un écran redessiné de ZenFirst Renta : tarif conseillé, tarif pratiqué et 250 € d’écart, données fictives</source>
+        <target>Screenshot of a redrawn ZenFirst Renta screen: advised price, charged price and a €250 gap, made-up data</target>
       </segment>
     </unit>
     <unit id="realisationMorningSecteur">
@@ -10603,8 +10603,8 @@
     </unit>
     <unit id="realisationMusaiumResultat">
       <segment>
-        <source>App mobile et site vitrine</source>
-        <target>Mobile app and showcase website</target>
+        <source>App iPhone et site vitrine</source>
+        <target>iPhone app and showcase site</target>
       </segment>
     </unit>
     <unit id="realisationMusaiumDefi">
@@ -10621,8 +10621,8 @@
     </unit>
     <unit id="realisationMusaiumResultatRecit">
       <segment>
-        <source>Le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.</source>
-        <target>Visitors go from a photo to an explanation that speaks to them, and leave with the log of their visit.</target>
+        <source>L’app est sur l’App Store depuis avril 2026, gratuite : le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.</source>
+        <target>The app has been on the App Store since April 2026, free of charge: visitors go from a photo to an explanation that speaks to them, and leave with the log of their visit.</target>
       </segment>
     </unit>
     <unit id="realisationMusaiumImageAlt">
@@ -12453,14 +12453,104 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="hypotheses.consigne">
       <segment>
-        <source> Posez votre hypothèse, puis lisez la mesure : chaque résultat s’ouvre sous votre réponse. Rien n’est noté, rien n’est envoyé, et tout s’efface quand vous quittez la page. </source>
-        <target>State your hypothesis, then read the measurement: each result opens under your answer. Nothing is marked, nothing is sent, and everything is cleared when you leave the page.</target>
+        <source> Posez votre hypothèse, puis lisez la mesure : chaque résultat s’ouvre sous votre réponse. Rien n’est noté. </source>
+        <target>State your hypothesis, then read the measurement: each result opens under your answer. Nothing is marked.</target>
       </segment>
     </unit>
     <unit id="hypotheses.bilan.aucun">
       <segment>
         <source>0 hypothèse posée sur <ph id="0" equiv="total" disp="total"/></source>
         <target>0 hypotheses made out of <ph id="0" equiv="total" disp="total"/></target>
+      </segment>
+    </unit>
+    <unit id="bilan.acquis">
+      <segment>
+        <source>Acquis</source>
+        <target>Achieved</target>
+      </segment>
+    </unit>
+    <unit id="bilan.aRevoir">
+      <segment>
+        <source>À revoir</source>
+        <target>To rework</target>
+      </segment>
+    </unit>
+    <unit id="bilan.aFaire">
+      <segment>
+        <source>Pas encore fait</source>
+        <target>Not done yet</target>
+      </segment>
+    </unit>
+    <unit id="bilan.hypotheses">
+      <segment>
+        <source>Vos hypothèses</source>
+        <target>Your hypotheses</target>
+      </segment>
+    </unit>
+    <unit id="bilan.revoir">
+      <segment>
+        <source>Revoir</source>
+        <target>Review</target>
+      </segment>
+    </unit>
+    <unit id="bilan.faire">
+      <segment>
+        <source>Y répondre</source>
+        <target>Answer it</target>
+      </segment>
+    </unit>
+    <unit id="bilan.ateliers">
+      <segment>
+        <source>Vos ateliers</source>
+        <target>Your exercises</target>
+      </segment>
+    </unit>
+    <unit id="bilan.suite">
+      <segment>
+        <source>Et après</source>
+        <target>What next</target>
+      </segment>
+    </unit>
+    <unit id="bilan.suivante">
+      <segment>
+        <source>La formation suivante pour le même public :</source>
+        <target>The next course for the same audience:</target>
+      </segment>
+    </unit>
+    <unit id="bilan.derniere">
+      <segment>
+        <source> C’est la dernière formation pour ce public. Il en existe pour d’autres : </source>
+        <target>This is the last course for this audience. There are others for:</target>
+      </segment>
+    </unit>
+    <unit id="reprise.etape">
+      <segment>
+        <source>Reprendre à l’étape <ph id="0" equiv="INTERPOLATION" disp="{{ progres().etape }}"/></source>
+        <target>Resume at step <ph id="0" equiv="INTERPOLATION" disp="{{ progres().etape }}"/></target>
+      </segment>
+    </unit>
+    <unit id="reprise.bilan">
+      <segment>
+        <source>Revoir mon bilan</source>
+        <target>See my summary</target>
+      </segment>
+    </unit>
+    <unit id="reprise.recommencer">
+      <segment>
+        <source> Recommencer </source>
+        <target>Start over</target>
+      </segment>
+    </unit>
+    <unit id="reprise.effacer">
+      <segment>
+        <source> Tout effacer </source>
+        <target>Clear everything</target>
+      </segment>
+    </unit>
+    <unit id="reprise.garde">
+      <segment>
+        <source> Ce navigateur garde votre progression pour que vous puissiez la reprendre, jamais le texte de vos ateliers. </source>
+        <target>This browser keeps your progress so you can pick it up again, never the text of your exercises.</target>
       </segment>
     </unit>
     <unit id="hypotheses.bilan.un">
@@ -14459,6 +14549,12 @@ Task complete.</target>
       <segment>
         <source> Réessayer </source>
         <target>Try again</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.refaire.refaireCeCas">
+      <segment>
+        <source>Refaire ce cas</source>
+        <target>Redo this case</target>
       </segment>
     </unit>
     <unit id="schema.sur">
@@ -16873,6 +16969,138 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Partager <ph id="0" equiv="nom" disp="nom"/></source>
         <target>Share <ph id="0" equiv="nom" disp="nom"/></target>
+      </segment>
+    </unit>
+    <unit id="realisationFicheAppStore">
+      <segment>
+        <source>Voir sur l’App Store</source>
+        <target>View on the App Store</target>
+      </segment>
+    </unit>
+    <unit id="realisationFicheInterieur">
+      <segment>
+        <source>À l’intérieur</source>
+        <target>Inside</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeFlotteAlt">
+      <segment>
+        <source>Capture de la page des vélos d’AtlanticBike : six modèles en photo, avec leur prix par jour</source>
+        <target>Screenshot of the AtlanticBike fleet page: photos of six bikes with their daily price</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeFlotte">
+      <segment>
+        <source>La flotte, triée par type de vélo</source>
+        <target>The fleet, sorted by bike type</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeReserverAlt">
+      <segment>
+        <source>Capture de la réservation d’AtlanticBike au téléphone : étape 1 sur 3, choix des dates</source>
+        <target>Screenshot of AtlanticBike booking on a phone: step 1 of 3, choosing dates</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeReserver">
+      <segment>
+        <source>La demande de réservation, en trois étapes</source>
+        <target>The booking request, in three steps</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeAtelierAlt">
+      <segment>
+        <source>Capture de la page de l’atelier d’AtlanticBike au téléphone, avec la photo de l’établi</source>
+        <target>Screenshot of the AtlanticBike workshop page on a phone, with a photo of the workbench</target>
+      </segment>
+    </unit>
+    <unit id="vueAtlanticbikeAtelier">
+      <segment>
+        <source>L’atelier de réparation</source>
+        <target>The repair workshop</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaCoachingAlt">
+      <segment>
+        <source>Capture de la page de coaching de Maria Naumenko : son portrait et sa présentation</source>
+        <target>Screenshot of Maria Naumenko’s coaching page: her portrait and introduction</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaCoaching">
+      <segment>
+        <source>Le coaching a sa propre page</source>
+        <target>Coaching has its own page</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaAnglaisAlt">
+      <segment>
+        <source>Capture de l’accueil de Maria Naumenko au téléphone, en anglais</source>
+        <target>Screenshot of Maria Naumenko’s home page on a phone, in English</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaAnglais">
+      <segment>
+        <source>L’accueil en anglais</source>
+        <target>The home page in English</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaRusseAlt">
+      <segment>
+        <source>Capture de l’accueil de Maria Naumenko au téléphone, en russe</source>
+        <target>Screenshot of Maria Naumenko’s home page on a phone, in Russian</target>
+      </segment>
+    </unit>
+    <unit id="vueMariaRusse">
+      <segment>
+        <source>Le même accueil en russe</source>
+        <target>The same home page in Russian</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumAccueilAlt">
+      <segment>
+        <source>Capture de l’accueil de l’app Musaium : l’œuvre du jour et le bouton pour démarrer une conversation</source>
+        <target>Screenshot of the Musaium app home screen: the artwork of the day and the button to start a conversation</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumAccueil">
+      <segment>
+        <source>L’œuvre du jour, dès l’ouverture</source>
+        <target>The artwork of the day, on opening</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumPhotographierAlt">
+      <segment>
+        <source>Capture de l’app Musaium : photographier une œuvre ou poser une question à la voix</source>
+        <target>Screenshot of the Musaium app: photograph an artwork or ask a question by voice</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumPhotographier">
+      <segment>
+        <source>Une photo ou une question à la voix</source>
+        <target>A photo or a spoken question</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumMuseesAlt">
+      <segment>
+        <source>Capture de l’app Musaium : la liste des musées proches, à Bordeaux</source>
+        <target>Screenshot of the Musaium app: the list of nearby museums, in Bordeaux</target>
+      </segment>
+    </unit>
+    <unit id="vueMusaiumMusees">
+      <segment>
+        <source>Les musées autour de soi</source>
+        <target>The museums around you</target>
+      </segment>
+    </unit>
+    <unit id="vueZenfirstDecisionAlt">
+      <segment>
+        <source>Capture de l’aide à la décision de ZenFirst Renta : tarif conseillé, tarif pratiqué et écart de chaque prestation</source>
+        <target>Screenshot of the ZenFirst Renta decision aid: advised price, charged price and gap for each service</target>
+      </segment>
+    </unit>
+    <unit id="vueZenfirstDecision">
+      <segment>
+        <source>L’écart de chaque prestation, en un tableau</source>
+        <target>The gap on each service, in one table</target>
       </segment>
     </unit>
   </file>

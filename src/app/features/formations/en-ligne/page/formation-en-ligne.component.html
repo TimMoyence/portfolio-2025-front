@@ -1,4 +1,5 @@
-@if (contenu(); as contenu) {
+@for (lecture of [lecture()]; track lecture.slug + lecture.passe) {
+  @let contenu = lecture.contenu;
   <article class="formation wrap">
     <header class="formation__entete" [class.formation__entete--reduite]="courante() > 1">
       <a class="link-arrow" routerLink="/formations">
@@ -21,6 +22,32 @@
         À la fin, vous saurez
       </h2>
       <div class="partie__texte">
+        @if (progres().etape > 1) {
+          <div class="depart__actions">
+            <a
+              class="btn btn-teal"
+              [routerLink]="[]"
+              [fragment]="fragment(progres().etape)"
+              queryParamsHandling="preserve"
+            >
+              @if (progres().etape === etapes().length) {
+                <ng-container i18n="@@reprise.bilan">Revoir mon bilan</ng-container>
+              } @else {
+                <ng-container i18n="@@reprise.etape"
+                  >Reprendre à l’étape {{ progres().etape }}</ng-container
+                >
+              }
+            </a>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              (click)="effacer()"
+              i18n="@@reprise.recommencer"
+            >
+              Recommencer
+            </button>
+          </div>
+        }
         <ul class="formation__liste">
           @for (promesse of contenu.promesses; track promesse) {
             <li>{{ promesse }}</li>
@@ -29,18 +56,21 @@
         @if (contenu.hypotheses) {
           <p i18n="@@hypotheses.consigne">
             Posez votre hypothèse, puis lisez la mesure&nbsp;: chaque résultat s’ouvre sous votre
-            réponse. Rien n’est noté, rien n’est envoyé, et tout s’efface quand vous quittez la
-            page.
+            réponse. Rien n’est noté.
           </p>
         }
-        <a
-          class="btn btn-teal depart__commencer"
-          [routerLink]="[]"
-          [fragment]="fragment(2)"
-          queryParamsHandling="preserve"
-          i18n="@@etapes.commencer"
-          >Commencer</a
-        >
+        @if (progres().etape === 1) {
+          <div class="depart__actions">
+            <a
+              class="btn btn-teal"
+              [routerLink]="[]"
+              [fragment]="fragment(2)"
+              queryParamsHandling="preserve"
+              i18n="@@etapes.commencer"
+              >Commencer</a
+            >
+          </div>
+        }
       </div>
     </section>
 
@@ -48,14 +78,21 @@
       <app-hypotheses
         [hypotheses]="hypotheses"
         [affichee]="affichee()"
-        [(passages)]="passages"
-        [(decisions)]="decisions"
+        [revue]="revue()"
+        [passages]="progres().passages"
+        [decisions]="progres().decisions"
+        (passagesChange)="garder({ passages: $event })"
+        (decisionsChange)="garder({ decisions: $event })"
       />
     }
 
     <section class="partie" [appEtape]="numeroDe('atelier')" [affichee]="affichee()">
       <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.atelier">À vous de jouer</h2>
-      <app-atelier [slug]="slug()" (fini)="refaireOuvert.set(true)" />
+      <app-atelier
+        [slug]="slug()"
+        [etats]="progres().criteres.atelier"
+        (fini)="noter('atelier', $event)"
+      />
     </section>
 
     @if (contenu.cas; as cas) {
@@ -155,7 +192,11 @@
     <section class="partie" [appEtape]="numeroDe('refaire')" [affichee]="affichee()">
       <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.refaire">À vous de refaire</h2>
       @if (refaireOuvert()) {
-        <app-atelier [slug]="slugDuRefaire()" (fini)="refaireFini.set(true)" />
+        <app-atelier
+          [slug]="slugDuRefaire()"
+          [etats]="progres().criteres.refaire"
+          (fini)="noter('refaire', $event)"
+        />
       } @else {
         <div class="partie__texte">
           <p i18n="@@formation.refaire.attente">
@@ -175,13 +216,7 @@
 
     <section class="bilan" [appEtape]="numeroDe('bilan')" [affichee]="affichee()">
       <h2 class="bilan__nom" tabindex="-1" i18n="@@formation.partie.bilan">Bilan</h2>
-      @if (contenu.hypotheses; as hypotheses) {
-        <app-bilan-des-hypotheses
-          [hypotheses]="hypotheses"
-          [passages]="passages()"
-          [decisions]="decisions()"
-        />
-      }
+      <app-bilan [lecture]="lecture" [progres]="progres()" (revoir)="revue.set($event)" />
 
       <section class="partie">
         <h3 class="partie__nom" i18n="@@formation.partie.methode">La méthode à copier</h3>
@@ -222,6 +257,42 @@
           }
         </div>
       </section>
+
+      <section class="suivante">
+        <h3 class="suivante__nom" i18n="@@bilan.suite">Et après</h3>
+        <div class="partie__texte">
+          @if (suivante(); as suivante) {
+            <p i18n="@@bilan.suivante">La formation suivante pour le même public&nbsp;:</p>
+            <a class="link-arrow" [routerLink]="suivante.lien">{{ suivante.titre }}</a>
+          } @else {
+            <p i18n="@@bilan.derniere">
+              C’est la dernière formation pour ce public. Il en existe pour d’autres&nbsp;:
+            </p>
+            <ul class="formation__liste">
+              @for (autre of autresPublics(); track autre.id) {
+                <li>
+                  <a
+                    class="link-arrow"
+                    routerLink="/formations/digitale"
+                    [queryParams]="{ public: autre.id }"
+                    >{{ autre.nom }}</a
+                  >
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </section>
+
+      <div class="effacer">
+        <p i18n="@@reprise.garde">
+          Ce navigateur garde votre progression pour que vous puissiez la reprendre, jamais le texte
+          de vos ateliers.
+        </p>
+        <button type="button" class="btn btn-ghost" (click)="effacer()" i18n="@@reprise.effacer">
+          Tout effacer
+        </button>
+      </div>
 
       <footer class="formation__fin">
         <p i18n="@@formation.fin">

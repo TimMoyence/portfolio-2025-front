@@ -1,4 +1,7 @@
-import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
+import type {
+  PublicDeFormation,
+  SlugDeFormation,
+} from '../../../../core/config/formations/formations-en-ligne';
 
 export const TITRES: Readonly<Record<SlugDeFormation, string>> = {
   'prompt-grand-public': $localize`:@@gp.titre:Ce qui marche vraiment dans un prompt, au quotidien`,
@@ -18,3 +21,16 @@ export const FORMATIONS_A_HYPOTHESES: readonly SlugDeFormation[] = [
   'ia-contredit-ia-decideurs',
   'ia-contredit-ia-developpeurs',
 ];
+
+export const PUBLICS: Readonly<Record<PublicDeFormation, string>> = {
+  'grand-public': $localize`:@@formations.parcours.grand-public:Grand public`,
+  decideurs: $localize`:@@formations.parcours.decideurs:Décideurs`,
+  developpeurs: $localize`:@@formations.parcours.developpeurs:Développeurs`,
+};
+
+export const autresPublics = (
+  exclu: PublicDeFormation,
+): readonly { readonly id: string; readonly nom: string }[] =>
+  Object.entries(PUBLICS)
+    .filter(([id]) => id !== exclu)
+    .map(([id, nom]) => ({ id, nom }));

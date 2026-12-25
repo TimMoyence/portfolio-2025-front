@@ -111,14 +111,17 @@
             }
           </p>
           <p class="refaire__lecon">{{ hypothese().lecon }}</p>
-          @if (resultat.issue === 'dementi' && !dernierEssai()) {
+          @if (resultat.issue === 'dementi' && (!dernierEssai() || revue())) {
             <button
               type="button"
               class="btn btn-teal refaire__reessayer"
-              i18n="@@hypothese.refaire.reessayer"
               (click)="reessayer(formulaire)"
             >
-              Réessayer
+              @if (dernierEssai()) {
+                <ng-container i18n="@@hypothese.refaire.refaireCeCas">Refaire ce cas</ng-container>
+              } @else {
+                <ng-container i18n="@@hypothese.refaire.reessayer">Réessayer</ng-container>
+              }
             </button>
           }
         </div>
@@ -215,6 +218,7 @@
   <app-hypothese
     [hypothese]="aRefaire()"
     [refaire]="true"
+    [revue]="revue()"
     [passage]="passage()"
     (essaie)="essaie.emit($event)"
   />

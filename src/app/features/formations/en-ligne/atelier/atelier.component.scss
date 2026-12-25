@@ -143,10 +143,7 @@ p {
 
 .avis__critere {
   padding: var(--s-3);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--text-mute);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  @include lecture.lisere;
 
   &[data-etat='reussi'] {
     border-left-color: var(--teal-deep);

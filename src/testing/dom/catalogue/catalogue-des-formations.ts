@@ -1,5 +1,5 @@
 import type { ComponentFixture } from '@angular/core/testing';
-import { INSTANTANES_DES_COURS_SERVIS } from '../fixtures/instantanes-des-cours';
+import { INSTANTANES_DES_COURS_SERVIS } from '../../fixtures/instantanes-des-cours';
 
 export interface SectionRendue {
   readonly titre: string;

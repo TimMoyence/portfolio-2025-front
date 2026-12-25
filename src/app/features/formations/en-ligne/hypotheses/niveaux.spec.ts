@@ -14,12 +14,12 @@ import { CONTENUS } from '../contenus/contenus';
 const formatDeLaCarte = (lien: string): string | undefined =>
   FORMATIONS.find(({ link }) => link === lien)?.meta.find(({ key }) => key === 'Format')?.value;
 
-describe('NIV-1 · aucun lien entre niveaux', () => {
+describe('NIV-1 · aucun lien entre niveaux, hors « Et après »', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → aucun lien vers une autre formation, le retour au catalogue reste`, async () => {
-      const liens = [
-        ...(await formationServie(slug)).querySelectorAll('a[href^="/formations"]'),
-      ].map((lien) => lien.getAttribute('href'));
+      const liens = [...(await formationServie(slug)).querySelectorAll('a[href^="/formations"]')]
+        .filter((lien) => lien.closest('.suivante') === null)
+        .map((lien) => lien.getAttribute('href'));
 
       const pages = liens.map((lien) => lien?.split('#')[0]);
 

@@ -3,7 +3,6 @@ import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting,
 } from '@angular/platform-browser-dynamic/testing';
-import { CLE_DE_LA_FENETRE } from '../app/core/services/fenetre-de-renouvellement';
 import { chargerLesPolicesDeLApplication } from '../testing/rendu/polices';
 import { donnerSigneDeVie } from '../testing/environnement/signe-de-vie';
 import { jouerLaTranche } from '../testing/environnement/tranche-de-la-suite';
@@ -32,6 +31,6 @@ beforeAll(async () => {
 }, DELAI_DE_CHARGEMENT_DES_POLICES_MS);
 
 afterEach(() => {
-  localStorage.removeItem(CLE_DE_LA_FENETRE);
+  localStorage.clear();
   document.documentElement.removeAttribute('data-fond');
 });

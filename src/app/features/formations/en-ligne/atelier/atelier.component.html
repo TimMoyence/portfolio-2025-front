@@ -32,7 +32,7 @@
 </div>
 
 <div class="atelier__reponse">
-  <form class="atelier__saisie" (submit)="$event.preventDefault(); envoyer()">
+  <form class="atelier__saisie" autocomplete="off" (submit)="$event.preventDefault(); envoyer()">
     <input
       #piege
       appHoneypot
@@ -73,29 +73,19 @@
   <p class="atelier__echec" role="alert">{{ echec() }}</p>
 
   <div class="avis" role="status">
-    @if (avis(); as rendu) {
-      @for (passage of rendu.passagesEcartes; track $index) {
-        <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
-          Cette phrase s’adresse au correcteur, elle n’a pas été lue&nbsp;: «&nbsp;{{
-            passage
-          }}&nbsp;»
-        </p>
-      }
-      <ul appDansLaVue>
-        @for (critere of rendu.criteres; track critere.id) {
+    @for (passage of avis()?.passagesEcartes; track $index) {
+      <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
+        Cette phrase s’adresse au correcteur, elle n’a pas été lue&nbsp;: «&nbsp;{{
+          passage
+        }}&nbsp;»
+      </p>
+    }
+    @if (criteres().length > 0) {
+      <ul [appDansLaVue]="avis() !== null">
+        @for (critere of criteres(); track critere.id) {
           <li class="avis__critere" [attr.data-etat]="critere.etat">
-            @switch (critere.etat) {
-              @case ('reussi') {
-                <strong i18n="@@atelier.reussi">Réussi</strong>
-              }
-              @case ('a_revoir') {
-                <strong i18n="@@atelier.aRevoir">À revoir</strong>
-              }
-              @case ('a_verifier') {
-                <strong i18n="@@atelier.aVerifier">À vérifier vous-même</strong>
-              }
-            }
-            &ngsp;<span class="avis__intitule">{{ critere.intitule }}</span
+            <strong>{{ enClair[critere.etat] }}</strong
+            >&ngsp;<span class="avis__intitule">{{ critere.intitule }}</span
             >&ngsp;
             @if (enonce().demandeDeDepart) {
               @if (departDe(critere.id); as depart) {
@@ -108,21 +98,17 @@
                 </p>
               }
             }
-            @switch (critere.etat) {
-              @case ('reussi') {
-                <p i18n="@@atelier.citation">
-                  Vous écrivez&nbsp;: «&nbsp;{{ critere.citation }}&nbsp;»
-                </p>
-              }
-              @case ('a_revoir') {
-                <p>{{ critere.conseil }}</p>
-              }
-              @case ('a_verifier') {
-                <p i18n="@@atelier.sansPreuve">
-                  Le correcteur n’a pas trouvé de preuve nette&nbsp;: relisez ce point avec le
-                  corrigé.
-                </p>
-              }
+            @if (critere.citation) {
+              <p i18n="@@atelier.citation">
+                Vous écrivez&nbsp;: «&nbsp;{{ critere.citation }}&nbsp;»
+              </p>
+            } @else if (critere.conseil) {
+              <p>{{ critere.conseil }}</p>
+            } @else if (critere.etat === 'a_verifier') {
+              <p i18n="@@atelier.sansPreuve">
+                Le correcteur n’a pas trouvé de preuve nette&nbsp;: relisez ce point avec le
+                corrigé.
+              </p>
             }
           </li>
         }

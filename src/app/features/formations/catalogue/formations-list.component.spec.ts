@@ -3,7 +3,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { dureeDuCoursEnSeance } from '../../../core/config/cours-en-seance';
 import { FormationsListComponent } from './formations-list.component';
 import { FORMATIONS } from './formations-list.data';
-import { liensAffiches } from '../../../../testing/dom/catalogue-des-formations';
+import { liensAffiches } from '../../../../testing/dom/catalogue/catalogue-des-formations';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
 import { montagePage } from '../../../../testing/page/montage-page';
 

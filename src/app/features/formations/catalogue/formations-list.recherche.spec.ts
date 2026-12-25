@@ -4,8 +4,8 @@ import {
   pucesRendues,
   saisir,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue-des-formations';
-import { catalogueRoute } from '../../../../testing/dom/catalogue-route';
+} from '../../../../testing/dom/catalogue/catalogue-des-formations';
+import { catalogueRoute } from '../../../../testing/dom/catalogue/catalogue-route';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { COLLEE_EN_FRANCAIS, fautes } from '../../../../testing/texte/typographie';
 import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';

@@ -1,15 +1,15 @@
 import { HttpTestingController, type TestRequest } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { environment } from '../../../../../environments/environment';
-import { AVIS_RENDU } from '../../../../../testing/factories/formations/atelier.factory';
+import { environment } from '../../../../../../environments/environment';
+import { AVIS_RENDU } from '../../../../../../testing/factories/formations/atelier.factory';
 import {
   type AtelierMonte,
   monterLAtelier,
   REPONSE_VALIDE,
-} from '../../../../../testing/formations/atelier-monte';
-import { texteDe } from '../../../../../testing/texte/textes-dom';
-import { AtelierHttpAdapter } from '../../../../core/adapters/formations/atelier-http.adapter';
-import { ATELIER_PORT } from '../../../../core/ports/atelier.port';
+} from '../../../../../../testing/formations/atelier-monte';
+import { texteDe } from '../../../../../../testing/texte/textes-dom';
+import { AtelierHttpAdapter } from '../../../../../core/adapters/formations/atelier-http.adapter';
+import { ATELIER_PORT } from '../../../../../core/ports/atelier.port';
 
 const RACINE_DE_L_ATELIER = `${environment.apiBaseUrl}/ateliers/automatiser-avec-ia`;
 const DIFFICULTE = 8;

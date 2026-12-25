@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { EtapeDirective } from '../etapes/etape.directive';
+import { numeroDeLHypothese } from '../etapes/etapes';
 import { HypotheseComponent } from './hypothese/hypothese.component';
 import type { Decisions, DecisionDuLecteur, Hypothese, Passages, Reponse } from './hypothese.model';
-
-const PREMIERE_ETAPE = 2;
 
 @Component({
   selector: 'app-hypotheses',
@@ -12,11 +11,12 @@ const PREMIERE_ETAPE = 2;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (hypothese of hypotheses(); track hypothese.pratique; let rang = $index) {
-      <section [appEtape]="premiere + rang" [affichee]="affichee()">
+      <section [appEtape]="numero(rang)" [affichee]="affichee()">
         <app-hypothese
           [hypothese]="hypothese"
           [decision]="decisions()[hypothese.pratique]"
           [passage]="passages()[hypothese.pratique]"
+          [revue]="revue() === hypothese.pratique"
           (pose)="noter(hypothese.pratique, $event)"
           (essaie)="essayer(hypothese.pratique, $event)"
           (decide)="decider(hypothese.pratique, $event)"
@@ -28,10 +28,11 @@ const PREMIERE_ETAPE = 2;
 export class HypothesesComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();
   readonly affichee = input<number | null>(null);
+  readonly revue = input<string | null>(null);
   readonly passages = model<Passages>({});
   readonly decisions = model<Decisions>({});
 
-  protected readonly premiere = PREMIERE_ETAPE;
+  protected readonly numero = numeroDeLHypothese;
 
   protected noter(pratique: string, reponse: Reponse): void {
     this.passages.update((passages) => ({ ...passages, [pratique]: { reponse, essais: [] } }));

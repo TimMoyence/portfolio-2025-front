@@ -3,10 +3,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   type ElementRef,
   inject,
   Injector,
   input,
+  linkedSignal,
   output,
   signal,
   viewChild,
@@ -62,7 +64,7 @@ export class HypotheseComponent {
   readonly hypothese = input.required<Hypothese>();
   readonly decision = input<DecisionDuLecteur>();
   readonly refaire = input(false);
-
+  readonly revue = input(false);
   readonly passage = input<Passage>();
 
   readonly pose = output<Reponse>();
@@ -72,18 +74,22 @@ export class HypotheseComponent {
   private readonly injecteur = inject(Injector);
   private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
   private readonly champ = viewChild<ElementRef<HTMLInputElement>>('champ');
+  private readonly formulaire = viewChild<ElementRef<HTMLFormElement>>('formulaire');
 
-  protected readonly valeur = signal<number | null>(null);
   protected readonly refus = signal('');
-  private readonly reprise = signal(false);
-  protected readonly dernierEssai = computed(() => this.passage()?.essais.length === ESSAIS);
+  private readonly essaisALaReprise = signal(0);
+  private readonly essais = computed(() => this.passage()?.essais ?? []);
+  protected readonly dernierEssai = computed(() => this.essais().length % ESSAIS === 0);
   protected readonly reponse = computed<Reponse | null>(() => {
-    const passage = this.passage();
     if (!this.refaire()) {
-      return passage?.reponse ?? null;
+      return this.passage()?.reponse ?? null;
     }
-    return this.reprise() && !this.dernierEssai() ? null : (passage?.essais.at(-1) ?? null);
+    const essais = this.essais();
+    return essais.length === this.essaisALaReprise() ? null : (essais.at(-1) ?? null);
   });
+  protected readonly valeur = linkedSignal<number | null>(() =>
+    this.curseur() ? (this.reponse()?.[0] ?? null) : null,
+  );
 
   protected readonly aRefaire = computed(() => hypotheseARefaire(this.hypothese()));
 
@@ -122,6 +128,7 @@ export class HypotheseComponent {
   });
 
   constructor() {
+    effect(() => this.montrerLaReponse());
     afterNextRender({ read: () => this.reprendreLeCurseurDejaDeplace() });
   }
 
@@ -149,10 +156,19 @@ export class HypotheseComponent {
 
   protected reessayer(formulaire: HTMLFormElement): void {
     formulaire.reset();
-    this.valeur.set(null);
-    this.reprise.set(true);
+    this.essaisALaReprise.set(this.essais().length);
     afterNextRender(() => formulaire.querySelector('input')?.focus(), {
       injector: this.injecteur,
+    });
+  }
+
+  private montrerLaReponse(): void {
+    const champs = this.formulaire()?.nativeElement.elements;
+    this.reponse()?.forEach((choix, rang) => {
+      const champ = champs?.namedItem(this.nomDuChamp(rang));
+      if (champ instanceof RadioNodeList || champ instanceof HTMLInputElement) {
+        champ.value = String(choix);
+      }
     });
   }
 

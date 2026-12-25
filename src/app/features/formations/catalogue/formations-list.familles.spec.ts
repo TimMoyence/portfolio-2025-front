@@ -8,7 +8,7 @@ import {
   SECTIONS_DES_COURS,
   SECTIONS_GRATUITES,
   sectionsRendues,
-} from '../../../../testing/dom/catalogue-des-formations';
+} from '../../../../testing/dom/catalogue/catalogue-des-formations';
 import { montagePage } from '../../../../testing/page/montage-page';
 import { routes } from '../../../app.routes';
 import { FormationsListComponent } from './formations-list.component';
