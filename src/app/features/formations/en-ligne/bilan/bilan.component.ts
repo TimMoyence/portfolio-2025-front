@@ -49,7 +49,7 @@ export class BilanComponent {
   protected readonly etats = ETATS_EN_CLAIR;
 
   protected readonly points = computed(() =>
-    (this.lecture().contenu.hypotheses ?? []).map((hypothese, rang) => {
+    this.lecture().contenu.hypotheses.map((hypothese, rang) => {
       const etat = etatDuPoint(hypothese, this.progres().passages[hypothese.pratique]);
       return {
         hypothese,

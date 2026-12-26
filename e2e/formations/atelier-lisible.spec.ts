@@ -6,7 +6,7 @@ const opacite = (bouton: Element): string => getComputedStyle(bouton).opacity;
 test.describe('FOR-6 · l’atelier dit clairement ce qu’il attend', () => {
   test.beforeEach(async ({ page }) => {
     await sansContenu(page);
-    await page.goto('/formations/automatiser-avec-ia#etape-2');
+    await page.goto('/formations/automatiser-avec-ia#etape-5');
   });
 
   test('le bouton paraît éteint tant que la réponse est trop courte, puis s’allume', async ({

@@ -13,7 +13,7 @@ import { TITRES } from '../contenus/titres';
 const FORMATION = 'prompt-grand-public';
 const BILAN = 9;
 const A_CAS_REEL = 'automatiser-avec-ia';
-const BILAN_A_CAS_REEL = 5;
+const BILAN_A_CAS_REEL = 8;
 const HYPOTHESES = hypothesesDe(FORMATION);
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
@@ -163,7 +163,7 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
       'À revoir Vous dites ce qui est écarté d’office',
       'À vérifier vous-même Vous dites quoi faire en cas de doute',
     ]);
-    expect(texteDe(montees.etape())).not.toContain('Pas encore fait');
+    expect(texteDe(montees.etape().querySelector('.criteres'))).not.toContain('Pas encore fait');
   });
 
   it('refaire corrigé aussi → les deux ateliers, chacun sous son nom', async () => {
@@ -197,9 +197,9 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
   for (const [slug, etape, suivante] of [
     ['prompt-grand-public', 9, 'automatiser-avec-ia'],
     ['prompt-decideurs', 9, 'audit-seo-diy'],
-    ['audit-seo-diy', 5, 'ia-contredit-ia-decideurs'],
+    ['audit-seo-diy', 8, 'ia-contredit-ia-decideurs'],
     ['prompt-developpeurs', 8, 'prouver-son-code-avec-une-ia'],
-    ['prouver-son-code-avec-une-ia', 5, 'ia-contredit-ia-developpeurs'],
+    ['prouver-son-code-avec-une-ia', 8, 'ia-contredit-ia-developpeurs'],
   ] as readonly (readonly [SlugDeFormation, number, SlugDeFormation])[]) {
     it(`${slug} → formation suivante : ${suivante}`, async () => {
       const montees = await etapesMontees(slug, `/#etape-${etape}`);
@@ -211,7 +211,7 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
   }
 
   for (const [slug, etape, publics] of [
-    ['automatiser-avec-ia', 5, ['Décideurs', 'Développeurs']],
+    ['automatiser-avec-ia', 8, ['Décideurs', 'Développeurs']],
     ['ia-contredit-ia-decideurs', 8, ['Grand public', 'Développeurs']],
     ['ia-contredit-ia-developpeurs', 8, ['Grand public', 'Décideurs']],
   ] as readonly (readonly [SlugDeFormation, number, readonly string[]])[]) {
@@ -225,11 +225,10 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
     });
   }
 
-  it('formation à cas réel → aucune liste d’hypothèses', async () => {
+  it('formation à cas réel sans réponse → ses trois hypothèses, « Pas encore fait »', async () => {
     const montees = await etapesMontees(A_CAS_REEL, `/#etape-${BILAN_A_CAS_REEL}`);
 
-    expect(montees.etape().querySelector('app-bilan')).not.toBeNull();
-    expect(montees.etape().querySelector('.points')).toBeNull();
-    expect(texteDe(montees.etape())).not.toContain('Vos hypothèses');
+    expect(texteDe(montees.etape())).toContain('Vos hypothèses');
+    expect(etatsDe(montees)).toEqual(['Pas encore fait', 'Pas encore fait', 'Pas encore fait']);
   });
 });

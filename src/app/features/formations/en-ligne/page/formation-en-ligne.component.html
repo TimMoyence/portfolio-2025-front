@@ -53,16 +53,21 @@
             <li>{{ promesse }}</li>
           }
         </ul>
-        @if (contenu.hypotheses) {
+        @if (contenu.cas) {
+          <p i18n="@@hypotheses.consigne.reponse">
+            Posez votre hypothèse, puis lisez la réponse&nbsp;: chaque résultat s’ouvre sous votre
+            réponse. Rien n’est noté.
+          </p>
+        } @else {
           <p i18n="@@hypotheses.consigne">
             Posez votre hypothèse, puis lisez la mesure&nbsp;: chaque résultat s’ouvre sous votre
             réponse. Rien n’est noté.
           </p>
-          <p class="depart__note" i18n="@@hypothese.promesse">
-            Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans
-            savoir de qui il s’agit, si une réponse est juste avant et après.
-          </p>
         }
+        <p class="depart__note" i18n="@@hypothese.promesse">
+          Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans
+          savoir de qui il s’agit, si une réponse est juste avant et après.
+        </p>
         @if (progres().etape === 1) {
           <div class="depart__actions">
             <a
@@ -78,18 +83,16 @@
       </div>
     </section>
 
-    @if (contenu.hypotheses; as hypotheses) {
-      <app-hypotheses
-        [hypotheses]="hypotheses"
-        [affichee]="affichee()"
-        [revue]="revue()"
-        [passages]="progres().passages"
-        [decisions]="progres().decisions"
-        (passagesChange)="garder({ passages: $event })"
-        (decisionsChange)="garder({ decisions: $event })"
-        (refait)="compter($event)"
-      />
-    }
+    <app-hypotheses
+      [hypotheses]="contenu.hypotheses"
+      [affichee]="affichee()"
+      [revue]="revue()"
+      [passages]="progres().passages"
+      [decisions]="progres().decisions"
+      (passagesChange)="garder({ passages: $event })"
+      (decisionsChange)="garder({ decisions: $event })"
+      (refait)="compter($event)"
+    />
 
     <section class="partie" [appEtape]="numeroDe('atelier')" [affichee]="affichee()">
       <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.atelier">À vous de jouer</h2>

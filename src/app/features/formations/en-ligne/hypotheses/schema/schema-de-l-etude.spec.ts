@@ -4,7 +4,7 @@ import {
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe, textes } from '../../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const nombresDe = (texte: string): readonly number[] =>
   [...texte.matchAll(/\d+(?:,\d+)?/g)].map(([nombre]) => Number(nombre.replace(',', '.')));
@@ -25,7 +25,7 @@ function preuvesDe(slug: SlugDeFormation, pratique: string): readonly HTMLElemen
 }
 
 describe('SCH-1 · chaque étude se voit', () => {
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug} → aucun schéma avant la réponse, un par preuve après, chaque nombre dessiné dans le texte de l’étude`, () => {
       const hypotheses = hypothesesDe(slug);
       const montees = hypothesesMontees(hypotheses);

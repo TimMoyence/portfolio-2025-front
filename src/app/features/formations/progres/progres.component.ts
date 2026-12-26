@@ -50,7 +50,7 @@ function criteresReussis({ premier, refaire }: ProgresDUnAtelierDto): string {
 const totalDe = (compte: Compte): string => (compte.casRefaits > 0 ? casRefaits(compte) : '');
 
 function detailDe(slug: SlugDeFormation, comptes: readonly ProgresDUneQuestionDto[]) {
-  const hypotheses = CONTENUS[slug].hypotheses ?? [];
+  const hypotheses = CONTENUS[slug].hypotheses;
   return comptes.map((compte) => ({
     question: compte.question,
     nom: hypotheses.find(({ pratique }) => pratique === compte.question)?.nom,

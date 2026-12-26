@@ -6,7 +6,7 @@ import {
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
@@ -23,6 +23,16 @@ const numeroDu = (slug: SlugDeFormation, pratique: string): number =>
   hypothesesDe(slug).findIndex((hypothese) => hypothese.pratique === pratique) + 1;
 
 describe('PAR-5 · chaque résultat mène à son étude', () => {
+  for (const slug of FORMATIONS_A_ETUDES) {
+    it(`${slug} → le départ annonce une mesure, chaque hypothèse dit son effet`, () => {
+      const effets = hypothesesDe(slug).map(({ effet }) => effet);
+
+      expect(texteDe(formationMontee(slug))).toContain('puis lisez la mesure');
+      expect(effets.length).toBeGreaterThan(4);
+      expect(effets).not.toContain(undefined);
+    });
+  }
+
   it('« Tout dire au départ » posé → chiffre, modèles, date, limite et lien', () => {
     const hypotheses = hypothesesMontees(hypothesesDe(GRAND_PUBLIC));
     const numero = numeroDu(GRAND_PUBLIC, 'tout-dire');
@@ -62,7 +72,7 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     );
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug} → aucun résultat sans mesure, modèles, date, limite et lien arXiv`, () => {
       expect(hypothesesDe(slug).length).toBeGreaterThan(4);
       for (const { preuves } of hypothesesDe(slug)) {
@@ -122,7 +132,7 @@ const preuvesPosees = (hypotheses: HypothesesMontees, slug: SlugDeFormation, pra
 };
 
 describe('RES-1 · le chiffre en grand est tiré de sa mesure', () => {
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug} → chaque preuve posée montre son chiffre tiré de sa mesure, puis replie sa limite et sa source`, () => {
       const hypotheses = hypothesesMontees(hypothesesDe(slug));
 

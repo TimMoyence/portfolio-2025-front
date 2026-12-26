@@ -12,7 +12,7 @@ describe('GAB-2 · le titre, l’auteur, la durée et la date de relecture', () 
 
     expect(page.querySelectorAll('h1').length).toBe(1);
     const signature = page.querySelector('.formation__signature');
-    expect(texteDe(signature)).toBe('Tim Moyence · 25 min · relu le 19 décembre 2026');
+    expect(texteDe(signature)).toBe('Tim Moyence · 30 min · relu le 26 décembre 2026');
     expect(signature?.querySelector('a')?.getAttribute('href')).toBe('/presentation');
     expect(texteDe(signature?.querySelector('a'))).toBe('Tim Moyence');
   });
@@ -22,14 +22,14 @@ describe('GAB-2 · le titre, l’auteur, la durée et la date de relecture', () 
       formationMontee('automatiser-avec-ia', 'en').querySelector('.formation__signature'),
     );
 
-    expect(signature).toContain('December 19, 2026');
-    expect(signature).not.toContain('19/12/2026');
+    expect(signature).toContain('December 26, 2026');
+    expect(signature).not.toContain('26/12/2026');
   });
 
   it('la carte du catalogue lit la même durée', () => {
     const carte = FORMATIONS.find(({ link }) => link === CHEMIN);
 
-    expect(carte?.duree).toBe('25 min');
+    expect(carte?.duree).toBe('30 min');
   });
 
   for (const langue of ['fr', 'en']) {
@@ -39,8 +39,8 @@ describe('GAB-2 · le titre, l’auteur, la durée et la date de relecture', () 
         (bloc) => bloc['@type'] === 'Course',
       );
 
-      expect(cours?.['timeRequired']).toBe('PT25M');
-      expect(cours?.['dateModified']).toBe('2026-12-19');
+      expect(cours?.['timeRequired']).toBe('PT30M');
+      expect(cours?.['dateModified']).toBe('2026-12-26');
       expect(cours?.['duration']).toBeUndefined();
     });
   }

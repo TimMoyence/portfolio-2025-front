@@ -15,11 +15,11 @@ import { texteDe } from '../../testing/texte/textes-dom';
 
 const RELUE_LE: Readonly<Record<SlugDeFormation, string>> = {
   'prompt-grand-public': '2026-12-20',
-  'automatiser-avec-ia': '2026-12-19',
+  'automatiser-avec-ia': '2026-12-26',
   'prompt-decideurs': '2026-12-20',
-  'audit-seo-diy': '2026-12-19',
+  'audit-seo-diy': '2026-12-26',
   'prompt-developpeurs': '2026-12-20',
-  'prouver-son-code-avec-une-ia': '2026-12-19',
+  'prouver-son-code-avec-une-ia': '2026-12-26',
   'ia-contredit-ia-decideurs': '2026-12-21',
   'ia-contredit-ia-developpeurs': '2026-12-21',
 };
@@ -41,6 +41,9 @@ const DUREES = [
   ['prompt-developpeurs', 20],
   ['ia-contredit-ia-decideurs', 20],
   ['ia-contredit-ia-developpeurs', 20],
+  ['automatiser-avec-ia', 30],
+  ['audit-seo-diy', 25],
+  ['prouver-son-code-avec-une-ia', 35],
 ] as const;
 
 const PROMESSES_RETIREES =
@@ -129,6 +132,19 @@ describe('CAT-3 · SEO-1 · ce que Google reçoit des formations gratuites', () 
         expect(enseigne).withContext(NIVEAUX_DU_PROMPT[rang]).toBeDefined();
         expect(devoileUnResultat(JSON.stringify([servie, enseigne]))).toBe(false);
       }
+    });
+
+    it(`TRQ-1 · le catalogue (${langue}) décrit chaque formation comme sa propre page`, () => {
+      const liste = blocDe('ItemList', langue, pageA('/formations'));
+      const elements = liste?.['itemListElement'] as readonly {
+        readonly item: { readonly description: string };
+      }[];
+
+      expect(elements.map(({ item }) => item.description)).toEqual(
+        ORDRE_DES_CARTES.map(
+          (slug) => pageA(cheminDeLaFormation(slug)).locales[langue]?.description ?? '',
+        ),
+      );
     });
 
     it(`CAT-3 · SEO-1 · le catalogue (${langue}) liste les six formations dans l’ordre affiché`, () => {

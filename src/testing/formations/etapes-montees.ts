@@ -6,6 +6,8 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 import { ATELIER_PORT } from '../../app/core/ports/atelier.port';
+import { CONTENUS } from '../../app/features/formations/en-ligne/contenus/contenus';
+import { etapesDe } from '../../app/features/formations/en-ligne/etapes/etapes';
 import { FormationEnLigneComponent } from '../../app/features/formations/en-ligne/page/formation-en-ligne.component';
 import { presserLeBouton } from './presser-le-bouton';
 import type { PlateformeDeRendu } from '../environnement/plateforme';
@@ -13,7 +15,7 @@ import { createAtelierPortStub } from '../factories/formations/atelier.factory';
 import { poserLesEntrees } from '../page/montage-page';
 import { setupTestBed } from '../setup-test-bed';
 import { texteDe } from '../texte/textes-dom';
-import { attendreQue, REPONSE_VALIDE } from './atelier-monte';
+import { attendreQue, ecrireLaReponse } from './atelier-monte';
 
 export interface EtapesMontees {
   readonly page: HTMLElement;
@@ -72,11 +74,7 @@ function lire(fixture: ComponentFixture<FormationEnLigneComponent>): EtapesMonte
   const atelier = (rang: number): HTMLElement | undefined =>
     etape().querySelectorAll<HTMLElement>('app-atelier')[rang];
   const ecrire = (rang = 0): void => {
-    const zone = atelier(rang)?.querySelector('textarea');
-    if (zone) {
-      zone.value = REPONSE_VALIDE;
-      zone.dispatchEvent(new Event('input'));
-    }
+    ecrireLaReponse(atelier(rang));
     fixture.detectChanges();
   };
   return {
@@ -142,9 +140,21 @@ export async function etapesMontees(
   return lire(fixture);
 }
 
+const adresseDeLAtelier = (slug: SlugDeFormation): string =>
+  `/#etape-${etapesDe(CONTENUS[slug]).findIndex(({ genre }) => genre === 'atelier') + 1}`;
+
 export async function atelierCorrige(slug: SlugDeFormation): Promise<EtapesMontees> {
-  const montees = await etapesMontees(slug, '/#etape-2');
+  const montees = await etapesMontees(slug, adresseDeLAtelier(slug));
   await montees.corriger();
+  return montees;
+}
+
+export async function secondAtelierEfface(slug: SlugDeFormation): Promise<EtapesMontees> {
+  const montees = await atelierCorrige(slug);
+  montees.ecrire(1);
+  localStorage.clear();
+  window.dispatchEvent(new StorageEvent('storage', { key: null }));
+  await montees.reposer();
   return montees;
 }
 

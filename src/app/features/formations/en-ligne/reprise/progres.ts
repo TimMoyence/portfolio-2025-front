@@ -86,7 +86,7 @@ export function lireLeProgres({ slug, contenu }: Lecture): Progres {
     success &&
     data.relueLe === formationEnLigne(slug).relueLe &&
     data.etape <= etapesDe(contenu).length &&
-    passagesPossibles(contenu.hypotheses ?? [], data.passages);
+    passagesPossibles(contenu.hypotheses, data.passages);
   return lisible ? data : PROGRES_NEUF;
 }
 

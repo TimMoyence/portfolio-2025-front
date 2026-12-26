@@ -123,7 +123,7 @@ describe('REF-2 · le lecteur lit ses propres chiffres', () => {
         'etape'
       ];
 
-    expect(etapeDe(formationMontee('audit-seo-diy'))).toBe('4');
+    expect(etapeDe(formationMontee('audit-seo-diy'))).toBe('7');
   });
 
   for (const slug of ['automatiser-avec-ia', 'prouver-son-code-avec-une-ia'] as const) {

@@ -1,29 +1,32 @@
 import type { ContenuDeFormation } from '../../formation.model';
 import { TITRES } from '../titres';
+import { HYPOTHESES_AUDIT_SEO } from './hypotheses-audit-seo-diy';
 
 export const AUDIT_SEO_DIY: ContenuDeFormation = {
   titre: TITRES['audit-seo-diy'],
   accroche: $localize`:@@trouve.accroche:Être sur Google ne suffit pas\u00a0: il faut être montré pour la bonne recherche, puis être choisi. Vous allez lire vos propres chiffres et corriger ce qui retient le clic.`,
   promesses: [
-    $localize`:@@trouve.promesse.1:lire les quatre chiffres de la Search Console sans leur faire dire plus\u00a0;`,
+    $localize`:@@trouve.promesse.1:lire les quatre chiffres de la Search Console, l’outil gratuit de Google pour les propriétaires de sites\u00a0;`,
     $localize`:@@trouve.promesse.2:distinguer une page que Google montre peu d’une page que personne ne choisit\u00a0;`,
-    $localize`:@@trouve.promesse.3:écrire un titre qui annonce un résultat\u00a0;`,
+    $localize`:@@trouve.promesse.3:choisir quoi corriger en premier, et quoi laisser\u00a0;`,
     $localize`:@@trouve.promesse.4:vérifier, un mois plus tard, si votre changement a servi.`,
   ],
+  hypotheses: HYPOTHESES_AUDIT_SEO,
   cas: {
     titre: $localize`:@@trouve.cas.titre:Mes formations, montrées 2\u00a0930 fois et choisies 3 fois`,
     date: '2026-12-17',
     avant: [
-      $localize`:@@trouve.cas.avant.1:La Search Console est l’outil gratuit où Google montre au propriétaire d’un site comment ses pages apparaissent dans les recherches. J’y ai relevé les chiffres des pages de formation de ce site, du 18 septembre au 17 décembre 2026\u00a0:`,
+      $localize`:@@trouve.cas.avant.1:J’ai relevé dans la Search Console les chiffres des pages de formation de ce site, du 18 septembre au 17 décembre 2026\u00a0:`,
     ],
     piece: {
       titre: $localize`:@@trouve.cas.piece.titre:Le relevé, asilidesign.fr`,
       texte: $localize`:@@trouve.cas.piece.texte:Toutes les pages de formation\u00a0: 2\u00a0930 impressions, 3 clics, position moyenne 10,7
-Dont la page anglaise sur l’automatisation\u00a0: 2\u00a0098 impressions, 0 clic`,
+Dont la page anglaise sur l’automatisation\u00a0: 2\u00a0098 impressions, 0 clic, position moyenne 6,7
+1\u00a0981 de ces impressions tombent du 3 au 7 novembre 2026`,
     },
     apres: [
-      $localize`:@@trouve.cas.apres.1:Trois clics pour 2\u00a0930 affichages\u00a0: environ un pour mille. Deux causes se mêlent. Vers la dixième place, peu de gens descendent jusqu’au lien. Et ceux qui le voient lisaient «\u00a05 workflows pour entrepreneurs\u00a0»\u00a0: mon plan de cours, pas ce qu’ils sauraient faire après.`,
-      $localize`:@@trouve.cas.apres.2:J’ai donc réécrit ces formations, leurs titres et leurs descriptions en décembre 2026. Je ne sais pas encore si cela suffit. La réponse viendra des mêmes chiffres, relevés sur la même durée.`,
+      $localize`:@@trouve.cas.apres.1:J’ai d’abord accusé le titre, «\u00a05 workflows pour entrepreneurs\u00a0»\u00a0: il annonce mon plan de cours, pas ce qu’on saura faire. Puis j’ai regardé la page anglaise. Sa place semble bonne, presque tout tient en cinq jours, et les recherches lues parlent surtout d’autre chose\u00a0: créer un forum WordPress, choisir un hébergeur. Je ne peux pas dire que le titre a échoué.`,
+      $localize`:@@trouve.cas.apres.2:Ces affichages ressemblent à des recherches automatiques\u00a0; je ne peux pas le prouver. J’avais déjà réécrit ces formations, leurs titres et leurs descriptions en décembre 2026. Je relèverai les mêmes chiffres sur la même durée, recherches comprises.`,
     ],
     lien: {
       libelle: $localize`:@@trouve.cas.lien:Voir comment ce site est construit`,
@@ -47,7 +50,7 @@ Dont la page anglaise sur l’automatisation\u00a0: 2\u00a0098 impressions, 0 cl
       titre: $localize`:@@trouve.explication.2.titre:Peu montré, peu choisi\u00a0: deux pannes différentes`,
       paragraphes: [
         $localize`:@@trouve.explication.2.texte.1:Si la page a peu d’impressions, Google ne la relie pas à ce que les gens cherchent. Le contenu manque, ou il emploie d’autres mots que vos clients. Un nouveau titre seul y changera peu.`,
-        $localize`:@@trouve.explication.2.texte.2:Si elle a beaucoup d’impressions et peu de clics, regardez d’abord sa position. Bien placée, elle gagne à mieux se présenter\u00a0: titre, puis description. Plus bas, commencez par rendre le contenu plus utile que celui des pages classées devant.`,
+        $localize`:@@trouve.explication.2.texte.2:Si elle a beaucoup d’impressions et peu de clics, lisez d’abord les recherches qui l’affichent. Si elles parlent d’autre chose, ne concluez rien sur le titre. Si elles lui correspondent, regardez sa position. Bien placée, elle gagne à mieux se présenter\u00a0: titre, puis description. Plus bas, commencez par rendre le contenu plus utile que celui des pages classées devant.`,
       ],
       saisie: 'vos-chiffres',
     },
@@ -74,6 +77,7 @@ Période\u00a0: du [date] au [date]
 CE QUE JE LIS
 Impressions\u00a0: [nombre]. Clics\u00a0: [nombre]. Position moyenne\u00a0: [nombre].
 Les cinq recherches qui montrent le plus cette page\u00a0: [liste]
+Si elles parlent d’autre chose que ma page\u00a0: je reprends d’abord le contenu, sans accuser le titre.
 
 CE QUE J’EN CONCLUS, un seul choix
 A. Peu montrée\u00a0: le contenu ne répond pas à ces recherches.

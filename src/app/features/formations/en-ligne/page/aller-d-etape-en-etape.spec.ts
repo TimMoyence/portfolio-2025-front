@@ -30,7 +30,7 @@ describe('ETP-3 · avancer, revenir, ouvrir une étape', () => {
   });
 
   it('atelier non corrigé → « Passer » ; corrigé → « Continuer »', async () => {
-    const montees = await etapesMontees('automatiser-avec-ia', '/#etape-2');
+    const montees = await etapesMontees('automatiser-avec-ia', '/#etape-5');
 
     expect(montees.liens()).toEqual(['Précédent', 'Passer']);
 

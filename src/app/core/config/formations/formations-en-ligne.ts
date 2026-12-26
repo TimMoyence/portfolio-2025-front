@@ -23,11 +23,11 @@ const FORMATIONS = [
   {
     slug: 'automatiser-avec-ia',
     public: 'grand-public',
-    dureeEnMinutes: 25,
-    relueLe: '2026-12-19',
+    dureeEnMinutes: 30,
+    relueLe: '2026-12-26',
   },
   { slug: 'prompt-decideurs', public: 'decideurs', dureeEnMinutes: 25, relueLe: '2026-12-20' },
-  { slug: 'audit-seo-diy', public: 'decideurs', dureeEnMinutes: 20, relueLe: '2026-12-19' },
+  { slug: 'audit-seo-diy', public: 'decideurs', dureeEnMinutes: 25, relueLe: '2026-12-26' },
   {
     slug: 'ia-contredit-ia-decideurs',
     public: 'decideurs',
@@ -43,8 +43,8 @@ const FORMATIONS = [
   {
     slug: 'prouver-son-code-avec-une-ia',
     public: 'developpeurs',
-    dureeEnMinutes: 30,
-    relueLe: '2026-12-19',
+    dureeEnMinutes: 35,
+    relueLe: '2026-12-26',
   },
   {
     slug: 'ia-contredit-ia-developpeurs',

@@ -25,20 +25,19 @@ const etapeCommune = (genre: keyof typeof NOMS_DES_ETAPES): Etape => ({
   repere: NOMS_DES_ETAPES[genre],
 });
 
-export function etapesDe({ hypotheses }: ContenuDeFormation): readonly Etape[] {
-  const deLaFormation =
-    hypotheses === undefined
-      ? (['atelier', 'cas', 'comprendre'] as const).map(etapeCommune)
-      : [
-          ...hypotheses.map(({ nom, pratique }, rang): Etape => ({
-            genre: 'hypothese',
-            nom,
-            pratique,
-            repere: $localize`:@@etapes.hypothese:Hypothèse ${rang + 1}:rang: sur ${hypotheses.length}:total:`,
-          })),
-          etapeCommune('atelier'),
-        ];
-  return [etapeCommune('depart'), ...deLaFormation, etapeCommune('bilan')];
+export function etapesDe({ hypotheses, cas }: ContenuDeFormation): readonly Etape[] {
+  return [
+    etapeCommune('depart'),
+    ...hypotheses.map(({ nom, pratique }, rang): Etape => ({
+      genre: 'hypothese',
+      nom,
+      pratique,
+      repere: $localize`:@@etapes.hypothese:Hypothèse ${rang + 1}:rang: sur ${hypotheses.length}:total:`,
+    })),
+    etapeCommune('atelier'),
+    ...(cas ? (['cas', 'comprendre'] as const).map(etapeCommune) : []),
+    etapeCommune('bilan'),
+  ];
 }
 
 export function repereDeLEtape(etapes: readonly Etape[], numero: number, minutes: number): string {

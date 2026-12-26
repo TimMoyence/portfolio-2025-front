@@ -9,12 +9,21 @@ import {
 } from '../../../../../testing/formations/hypotheses-montees';
 import { textes, texteDe } from '../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 
 const HORS_MESURE: Readonly<Record<string, string>> = {
   'prompt-developpeurs fini-quand': 'La bonne pratique',
   'ia-contredit-ia-developpeurs relectrice': 'La bonne pratique',
   'ia-contredit-ia-decideurs avis': 'La bonne réponse',
+  'automatiser-avec-ia regle-verifiable': 'La bonne réponse',
+  'automatiser-avec-ia place-du-doute': 'La bonne réponse',
+  'automatiser-avec-ia consigne-cachee': 'La bonne pratique',
+  'audit-seo-diy peu-montree': 'La bonne pratique',
+  'audit-seo-diy mal-placee': 'La bonne pratique',
+  'audit-seo-diy peu-choisie': 'La bonne pratique',
+  'prouver-son-code-avec-une-ia exemple-attendu': 'La bonne réponse',
+  'prouver-son-code-avec-une-ia rouge-d-abord': 'La bonne réponse',
+  'prouver-son-code-avec-une-ia sortie-montree': 'La bonne pratique',
 };
 
 const poseeDans = (
@@ -36,7 +45,7 @@ const phrasesDe = (slug: SlugDeFormation, pratique: string): readonly [string, s
 };
 
 describe('MOT-2 · le résultat nomme ce qu\u0027il montre', () => {
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → chaque résultat porte le nom de ce qu’il montre`, () => {
       const hypotheses = hypothesesDe(slug);
       const montees = hypothesesMontees(hypotheses);
@@ -134,7 +143,7 @@ describe('MOT-2 · le résultat nomme ce qu\u0027il montre', () => {
   }
 
   it('aucun autre échange dans les formations', () => {
-    const pratiques = FORMATIONS_A_HYPOTHESES.flatMap((slug) =>
+    const pratiques = FORMATIONS_EN_LIGNE.flatMap(({ slug }) =>
       hypothesesDe(slug).flatMap(({ pratique, echange, refaire }) =>
         echange === undefined && refaire.echange === undefined ? [] : [`${slug} ${pratique}`],
       ),

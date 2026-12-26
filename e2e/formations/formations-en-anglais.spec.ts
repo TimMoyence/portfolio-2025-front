@@ -7,6 +7,8 @@ import {
 } from '../../src/app/core/config/formations/formations-en-ligne';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
 import {
+  A_CAS_REEL,
+  A_ETUDES,
   deciderDeChanger,
   NIVEAUX_JOUES,
   hypotheseNumero,
@@ -76,7 +78,7 @@ test.describe('FOR-4 · ANG-1 · chaque formation se lit entière en anglais', (
 
       await expect(page.locator('h1')).toHaveText([TITRES[slug]]);
       await expect(page.locator('.partie__nom')).toHaveText(
-        slug in NIVEAUX_JOUES ? PARTIES_D_UN_NIVEAU : PARTIES,
+        slug in A_CAS_REEL ? PARTIES : PARTIES_D_UN_NIVEAU,
       );
       expect(await nomDuCoursReference(page)).toBe(TITRES[slug]);
       const texte = await texteHorsCitationFrancaise(page);
@@ -150,7 +152,7 @@ const chiffresEtMesures = (page: Page): Promise<{ chiffre: string; mesure: strin
 test.describe('RES-3 · en anglais, chaque chiffre en grand est dans sa mesure', () => {
   exigerLaPorteSsr({ anglaise: true });
 
-  for (const slug of Object.keys(NIVEAUX_JOUES)) {
+  for (const slug of Object.keys(A_ETUDES)) {
     test(`${slug} → chaque hypothèse posée montre, par preuve, un chiffre écrit dans sa mesure anglaise`, async ({
       page,
     }) => {

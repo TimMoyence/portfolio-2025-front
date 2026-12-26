@@ -5,11 +5,12 @@ import {
   type createAtelierPortStub,
 } from '../../../../../testing/factories/formations/atelier.factory';
 import { refusDuBack } from '../../../../../testing/factories/serveur/probleme-http.factory';
-import { REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
+import { ecrireLaReponse, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import {
   atelierCorrige,
   etapesMontees,
   etapesRouvertes,
+  secondAtelierEfface,
   type EtapesMontees,
 } from '../../../../../testing/formations/etapes-montees';
 import { hypothesesDe } from '../../../../../testing/formations/hypotheses-montees';
@@ -35,11 +36,7 @@ const port = (): ReturnType<typeof createAtelierPortStub> =>
 
 async function envoyer(montees: EtapesMontees, rang: number): Promise<void> {
   const atelier = ateliersDe(montees)[rang];
-  const zone = atelier.querySelector('textarea');
-  if (zone !== null) {
-    zone.value = REPONSE_VALIDE;
-    zone.dispatchEvent(new Event('input'));
-  }
+  ecrireLaReponse(atelier);
   await montees.reposer();
   const avant = port().corriger.calls.count();
   atelier.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
@@ -102,14 +99,14 @@ describe('ESS-4 · aucune étape vide', () => {
     expect(textes(montees.etape(), 'h3')).toContain('À vous de refaire');
     expect(montees.liens()).toEqual(['Précédent', 'Continuer']);
 
-    const rouvertes = await etapesRouvertes(A_CAS_REEL, '/#etape-2');
+    const rouvertes = await etapesRouvertes(A_CAS_REEL, '/#etape-5');
 
     expect(ateliersDe(rouvertes).length).toBe(2);
     expect(rouvertes.liens()).toEqual(['Précédent', 'Continuer']);
   });
 
   it('tous les critères « À vérifier vous-même » → le second atelier s’ouvre aussi', async () => {
-    const montees = await etapesMontees(A_CAS_REEL, '/#etape-2');
+    const montees = await etapesMontees(A_CAS_REEL, '/#etape-5');
     port().corriger.and.returnValue(
       of({
         ...AVIS_RENDU,
@@ -128,7 +125,7 @@ describe('ESS-4 · aucune étape vide', () => {
   for (const code of [503, 429, 403]) {
     for (const [slug, etape, suivante] of [
       [A_HYPOTHESES, 8, 'Bilan'],
-      [A_CAS_REEL, 2, 'Le cas réel'],
+      [A_CAS_REEL, 5, 'Le cas réel'],
     ] as const) {
       it(`${slug}, premier envoi refusé (${code}) → un seul atelier, corrigé ouvert, « Passer » vers « ${suivante} »`, async () => {
         const montees = await etapesMontees(slug, `/#etape-${etape}`);
@@ -169,13 +166,7 @@ describe('ESS-4 · aucune étape vide', () => {
   }
 
   it('progression effacée ailleurs pendant qu’on écrit dans le second atelier → il reste, son texte aussi', async () => {
-    const montees = await atelierCorrige(A_CAS_REEL);
-    const zone = ateliersDe(montees)[1].querySelector('textarea');
-    if (zone !== null) zone.value = REPONSE_VALIDE;
-    zone?.dispatchEvent(new Event('input'));
-    localStorage.clear();
-    window.dispatchEvent(new StorageEvent('storage', { key: null }));
-    await montees.reposer();
+    const montees = await secondAtelierEfface(A_CAS_REEL);
 
     expect(ateliersDe(montees)[1]?.querySelector('textarea')?.value).toBe(REPONSE_VALIDE);
   });
@@ -223,7 +214,7 @@ describe('ESS-4 · aucune étape vide', () => {
     it(`${cas} → ${ateliers} atelier(s), « Passer »`, async () => {
       garderLeProgres(A_CAS_REEL, { ...PROGRES_NEUF, etape: 2, criteres });
       expect(localStorage.getItem(cleDuProgres(A_CAS_REEL))).not.toBeNull();
-      const montees = await etapesMontees(A_CAS_REEL satisfies SlugDeFormation, '/#etape-2');
+      const montees = await etapesMontees(A_CAS_REEL satisfies SlugDeFormation, '/#etape-5');
 
       expect(ateliersDe(montees).length).toBe(ateliers);
       expect(montees.liens()).toEqual(['Précédent', 'Passer']);

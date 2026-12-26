@@ -39,17 +39,16 @@ interface ContenuCommun {
   readonly promesses: readonly string[];
   readonly methode: { readonly mode: string; readonly aCopier: string };
   readonly limites: readonly string[];
+  readonly hypotheses: readonly Hypothese[];
 }
 
 export interface FormationACasReel extends ContenuCommun {
   readonly cas: CasReel;
   readonly explication: readonly PassageExplique[];
   readonly sources: readonly SourceDatee[];
-  readonly hypotheses?: undefined;
 }
 
 export interface NiveauDeFormation extends ContenuCommun {
-  readonly hypotheses: readonly Hypothese[];
   readonly cas?: undefined;
   readonly explication?: undefined;
   readonly sources?: undefined;

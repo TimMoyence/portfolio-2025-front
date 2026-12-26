@@ -1,15 +1,17 @@
 import type { ContenuDeFormation } from '../../formation.model';
 import { TITRES } from '../titres';
+import { HYPOTHESES_AUTOMATISER } from './hypotheses-automatiser-avec-ia';
 
 export const AUTOMATISER_AVEC_IA: ContenuDeFormation = {
   titre: TITRES['automatiser-avec-ia'],
-  accroche: $localize`:@@automatiser.accroche:Une IA trie, résume et propose vite. Elle peut aussi se tromper avec aplomb. Vous allez écrire les règles qui lui laissent le travail et vous gardent la décision.`,
+  accroche: $localize`:@@automatiser.accroche:Une IA trie, résume et propose vite. Elle peut aussi se tromper avec aplomb. Vous allez lui confier un tri, puis contrôler son travail.`,
   promesses: [
     $localize`:@@automatiser.promesse.1:choisir une tâche qui vaut la peine d’être confiée à une IA\u00a0;`,
-    $localize`:@@automatiser.promesse.2:écrire ce qu’elle garde, ce qu’elle écarte et ce qu’elle fait quand elle hésite\u00a0;`,
-    $localize`:@@automatiser.promesse.3:repérer une consigne cachée dans un message et ne pas la laisser passer\u00a0;`,
+    $localize`:@@automatiser.promesse.2:écrire les règles d’un tri que vous pouvez lui laisser\u00a0;`,
+    $localize`:@@automatiser.promesse.3:réagir quand un message s’adresse à votre IA plutôt qu’à vous\u00a0;`,
     $localize`:@@automatiser.promesse.4:vérifier le résultat en quelques minutes, sans refaire tout le travail.`,
   ],
+  hypotheses: HYPOTHESES_AUTOMATISER,
   cas: {
     titre: $localize`:@@automatiser.cas.titre:Le matin où ma veille a choisi un mail sans lien`,
     date: '2026-11-13',

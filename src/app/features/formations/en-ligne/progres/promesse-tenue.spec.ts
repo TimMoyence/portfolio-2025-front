@@ -5,7 +5,6 @@ import { rendreLaPolitique } from '../../../../../testing/page/politique-de-conf
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { VERSIONS_DES_TEXTES_LEGAUX } from '../../../../core/config/textes-legaux';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const PROMESSE =
   'Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après.';
@@ -16,7 +15,7 @@ const suit = (avant: Element | null, apres: Element | null): boolean =>
   (avant.compareDocumentPosition(apres) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 
 describe('MES-2 · dire ce qui est gardé et compté', () => {
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → le Départ porte la phrase, avant « Commencer »`, async () => {
       const montees = await etapesMontees(slug);
       const promesse = montees.etape().querySelector('.depart__note');

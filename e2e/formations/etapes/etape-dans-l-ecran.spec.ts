@@ -30,8 +30,8 @@ const recouverts = (etape: Locator): Promise<string[]> =>
   );
 
 test.describe('ETP-4 · une étape tient dans l’écran', () => {
-  test('les 27 hypothèses sont contrôlées', () => {
-    expect(HYPOTHESES).toHaveLength(27);
+  test('les 36 hypothèses sont contrôlées', () => {
+    expect(HYPOTHESES).toHaveLength(36);
   });
 
   test.describe('14 pouces', () => {
@@ -74,7 +74,8 @@ test.describe('ETP-4 · une étape tient dans l’écran', () => {
   for (const [slug, etape] of [
     ['prompt-grand-public', 3],
     ['prompt-developpeurs', 2],
-    ['automatiser-avec-ia', 2],
+    ['automatiser-avec-ia', 4],
+    ['automatiser-avec-ia', 5],
   ] as const) {
     test(`${slug}, étape ${etape}, texte à 32 px sur 320 px → ni débord ni contenu couvert`, async ({
       enTexteDe,

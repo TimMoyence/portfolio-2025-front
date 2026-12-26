@@ -1,43 +1,41 @@
-@if (lecture().contenu.hypotheses; as hypotheses) {
-  <app-bilan-des-hypotheses
-    [hypotheses]="hypotheses"
-    [passages]="progres().passages"
-    [decisions]="progres().decisions"
-  />
-  <section class="points">
-    <h3 i18n="@@bilan.hypotheses">Vos hypothèses</h3>
-    <ol>
-      @for (point of points(); track point.hypothese.pratique) {
-        <li [attr.data-etat]="point.etat">
-          <strong>{{ point.enClair }}</strong
-          >&ngsp;
-          <span class="points__nom" [attr.id]="'point-' + point.hypothese.pratique">{{
-            point.hypothese.nom
-          }}</span>
-          @if (point.etat === 'a-revoir') {
-            <p>{{ point.hypothese.lecon }}</p>
-          }
-          @if (point.etat !== 'acquis') {
-            <a
-              class="link-arrow"
-              [routerLink]="[]"
-              [fragment]="point.fragment"
-              queryParamsHandling="preserve"
-              [attr.aria-describedby]="'point-' + point.hypothese.pratique"
-              (click)="revoir.emit(point.hypothese.pratique)"
-            >
-              @if (point.etat === 'a-revoir') {
-                <ng-container i18n="@@bilan.revoir">Revoir</ng-container>
-              } @else {
-                <ng-container i18n="@@bilan.faire">Y répondre</ng-container>
-              }
-            </a>
-          }
-        </li>
-      }
-    </ol>
-  </section>
-}
+<app-bilan-des-hypotheses
+  [hypotheses]="lecture().contenu.hypotheses"
+  [passages]="progres().passages"
+  [decisions]="progres().decisions"
+/>
+<section class="points">
+  <h3 i18n="@@bilan.hypotheses">Vos hypothèses</h3>
+  <ol>
+    @for (point of points(); track point.hypothese.pratique) {
+      <li [attr.data-etat]="point.etat">
+        <strong>{{ point.enClair }}</strong
+        >&ngsp;
+        <span class="points__nom" [attr.id]="'point-' + point.hypothese.pratique">{{
+          point.hypothese.nom
+        }}</span>
+        @if (point.etat === 'a-revoir') {
+          <p>{{ point.hypothese.lecon }}</p>
+        }
+        @if (point.etat !== 'acquis') {
+          <a
+            class="link-arrow"
+            [routerLink]="[]"
+            [fragment]="point.fragment"
+            queryParamsHandling="preserve"
+            [attr.aria-describedby]="'point-' + point.hypothese.pratique"
+            (click)="revoir.emit(point.hypothese.pratique)"
+          >
+            @if (point.etat === 'a-revoir') {
+              <ng-container i18n="@@bilan.revoir">Revoir</ng-container>
+            } @else {
+              <ng-container i18n="@@bilan.faire">Y répondre</ng-container>
+            }
+          </a>
+        }
+      </li>
+    }
+  </ol>
+</section>
 
 @if (ateliers().length > 0) {
   <section class="criteres">

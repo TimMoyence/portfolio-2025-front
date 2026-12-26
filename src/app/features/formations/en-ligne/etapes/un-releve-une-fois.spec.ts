@@ -2,7 +2,7 @@ import {
   etapesMontees,
   type EtapesMontees,
 } from '../../../../../testing/formations/etapes-montees';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../testing/formations/formations-a-etudes';
 import { hypothesesDe } from '../../../../../testing/formations/hypotheses-montees';
 import { poserDansLaPage } from '../../../../../testing/formations/repondre-dans-la-page';
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
@@ -87,7 +87,7 @@ describe('ESS-5 · un relevé, une fois', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → limites et sources repliées sous leur titre, entières`, async () => {
       const montees = await auBilan(slug);
-      const aEtudes = FORMATIONS_A_HYPOTHESES.includes(slug);
+      const aEtudes = FORMATIONS_A_ETUDES.includes(slug);
       const limites = repli(montees.etape(), LIMITES);
       const sources = repli(montees.etape(), aEtudes ? ETUDES : SOURCES);
 

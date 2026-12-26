@@ -2,13 +2,13 @@ import {
   etapesMontees,
   type EtapesMontees,
 } from '../../../../../../testing/formations/etapes-montees';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 import { choisirDans, hypothesesDe } from '../../../../../../testing/formations/hypotheses-montees';
 import {
   poserDansLaPage,
   refaireDansLaPage,
 } from '../../../../../../testing/formations/repondre-dans-la-page';
 import { texteDe, textes } from '../../../../../../testing/texte/textes-dom';
+import { FORMATIONS_EN_LIGNE } from '../../../../../core/config/formations/formations-en-ligne';
 
 const FORMATION = 'prompt-grand-public';
 const HYPOTHESES = hypothesesDe(FORMATION);
@@ -50,7 +50,7 @@ describe('ESS-3 · rien n’est écrit deux fois', () => {
     expect(montees.etape().querySelectorAll('.hypothese input:checked').length).toBe(1);
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → aucune étape ne recopie la réponse, chaque conseil une fois`, async () => {
       const montees = await etapesMontees(slug);
       for (const [rang, hypothese] of hypothesesDe(slug).entries()) {
@@ -107,7 +107,7 @@ describe('ESS-3 · rien n’est écrit deux fois', () => {
     expect(texteDe(refaireDe(montees))).not.toContain(enLigne(HYPOTHESES[0].lecon));
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → la note entière au Départ, avant « Commencer », et là seulement`, async () => {
       const montees = await etapesMontees(slug);
       const depart = texteDe(montees.etape());

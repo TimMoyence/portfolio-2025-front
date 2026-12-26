@@ -8,7 +8,6 @@ import { formationMontee } from '../../../testing/formations/formation-montee';
 import { hypothesesDe, hypothesesMontees } from '../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../testing/texte/textes-dom';
 import { FORMATIONS } from './catalogue/formations-list.data';
-import { FORMATIONS_A_HYPOTHESES } from '../../../testing/formations/formations-a-etudes';
 
 const MOT_DU_JEU =
   /(?<![\p{L}-])(?:pari|paris|parier|parie|pariez|parié|bets?|betting|wagers?)(?![\p{L}-])/giu;
@@ -29,7 +28,7 @@ describe('MOT-1 · on pose une hypothèse', () => {
     });
   }
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → résultats, cas refaits et bilan sans un mot de jeu`, () => {
       const hypotheses = hypothesesDe(slug);
       const montees = hypothesesMontees(hypotheses);
@@ -47,7 +46,7 @@ describe('MOT-1 · on pose une hypothèse', () => {
   }
 
   it('cartes du catalogue → sans un mot de jeu', () => {
-    const cartes = FORMATIONS_A_HYPOTHESES.map((slug) =>
+    const cartes = FORMATIONS_EN_LIGNE.map(({ slug }) =>
       FORMATIONS.find(({ link }) => link === cheminDeLaFormation(slug)),
     );
 

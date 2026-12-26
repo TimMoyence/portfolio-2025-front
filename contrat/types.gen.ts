@@ -564,6 +564,15 @@ export type CorrigerUnAtelierRequestDto = {
 };
 
 export type QuestionServie =
+  | 'regle-verifiable'
+  | 'place-du-doute'
+  | 'consigne-cachee'
+  | 'peu-montree'
+  | 'mal-placee'
+  | 'peu-choisie'
+  | 'exemple-attendu'
+  | 'rouge-d-abord'
+  | 'sortie-montree'
   | 'expert'
   | 'tout-dire'
   | 'tu-es-sur'

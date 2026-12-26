@@ -966,7 +966,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Automatiser une tâche sans perdre la main",
-                  "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+                  "description": "Formation gratuite de 30 minutes : confiez un tri à une IA et contrôlez son travail. Trois questions, un cas réel, un modèle à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -994,7 +994,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Votre site est-il trouvé ?",
-                  "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+                  "description": "Formation gratuite de 25 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1036,7 +1036,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Faire prouver son code à une IA",
-                  "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+                  "description": "Formation gratuite de 35 minutes pour développeurs : demandez à une IA des corrections vérifiables. Un bug réel, des mesures, un atelier corrigé.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1092,7 +1092,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Automate a task without losing control",
-                  "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
+                  "description": "Free 30-minute course: hand a sorting task to an AI and check its work. Three questions, a real case, a template to copy and a marked exercise.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1120,7 +1120,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Can people find your site?",
-                  "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+                  "description": "Free 25-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -1162,7 +1162,7 @@
                 "item": {
                   "@type": "Course",
                   "name": "Make an AI prove its code",
-                  "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+                  "description": "Free 35-minute course for developers: ask an AI for fixes you can check. A real bug, measured results and a marked exercise.",
                   "provider": {
                     "@id": "https://asilidesign.fr/#organization"
                   },
@@ -2141,15 +2141,15 @@
       "locales": {
         "fr": {
           "title": "Automatiser une tâche avec l’IA sans perdre la main",
-          "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+          "description": "Formation gratuite de 30 minutes : confiez un tri à une IA et contrôlez son travail. Trois questions, un cas réel, un modèle à copier, un atelier corrigé.",
           "ogTitle": "Automatiser une tâche avec l’IA sans perdre la main",
-          "ogDescription": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+          "ogDescription": "Formation gratuite de 30 minutes : confiez un tri à une IA et contrôlez son travail. Trois questions, un cas réel, un modèle à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Automatiser une tâche sans perdre la main",
-              "description": "Formation gratuite de 25 minutes : écrivez les règles qui laissent le tri à une IA et vous gardent la décision. Un cas réel, un modèle à copier, un atelier corrigé.",
+              "description": "Formation gratuite de 30 minutes : confiez un tri à une IA et contrôlez son travail. Trois questions, un cas réel, un modèle à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2161,8 +2161,8 @@
               "learningResourceType": "Tutorial",
               "teaches": [
                 "Choisir une tâche qui vaut la peine d’être confiée à une IA",
-                "Écrire ce qu’elle garde, ce qu’elle écarte et ce qu’elle fait quand elle hésite",
-                "Repérer une consigne cachée dans un message",
+                "Écrire les règles d’un tri à lui laisser",
+                "Réagir quand un message s’adresse à l’IA",
                 "Vérifier le résultat en quelques minutes"
               ]
             }
@@ -2170,15 +2170,15 @@
         },
         "en": {
           "title": "Automate a task with AI without losing control",
-          "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
+          "description": "Free 30-minute course: hand a sorting task to an AI and check its work. Three questions, a real case, a template to copy and a marked exercise.",
           "ogTitle": "Automate a task with AI without losing control",
-          "ogDescription": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
+          "ogDescription": "Free 30-minute course: hand a sorting task to an AI and check its work. Three questions, a real case, a template to copy and a marked exercise.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Automate a task without losing control",
-              "description": "Free 25-minute course: write the rules that let an AI do the sorting while you keep the decision. A real case, a template to copy and a marked exercise.",
+              "description": "Free 30-minute course: hand a sorting task to an AI and check its work. Three questions, a real case, a template to copy and a marked exercise.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2190,8 +2190,8 @@
               "learningResourceType": "Tutorial",
               "teaches": [
                 "Choose a task worth handing to an AI",
-                "Write what it keeps, what it discards and what it does when unsure",
-                "Spot an instruction hidden in a message",
+                "Write the rules for a sorting task you can leave to it",
+                "React when a message is addressed to the AI",
                 "Check the result in a few minutes"
               ]
             }
@@ -2209,15 +2209,15 @@
       "locales": {
         "fr": {
           "title": "Votre site est-il trouvé ? Lire ses chiffres Google",
-          "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+          "description": "Formation gratuite de 25 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
           "ogTitle": "Votre site est-il trouvé ? Lire ses chiffres Google",
-          "ogDescription": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+          "ogDescription": "Formation gratuite de 25 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Votre site est-il trouvé ?",
-              "description": "Formation gratuite de 20 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
+              "description": "Formation gratuite de 25 minutes : lisez vos chiffres de la Search Console et corrigez ce qui retient le clic. Un relevé réel, une fiche à copier, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2230,7 +2230,7 @@
               "teaches": [
                 "Lire les quatre chiffres de la Search Console",
                 "Distinguer une page peu montrée d’une page que personne ne choisit",
-                "Écrire un titre qui annonce un résultat",
+                "Choisir quoi corriger en premier",
                 "Vérifier, un mois plus tard, si le changement a servi"
               ]
             }
@@ -2238,15 +2238,15 @@
         },
         "en": {
           "title": "Can people find your site? Read your Google figures",
-          "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+          "description": "Free 25-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
           "ogTitle": "Can people find your site? Read your Google figures",
-          "ogDescription": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+          "ogDescription": "Free 25-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Can people find your site?",
-              "description": "Free 20-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
+              "description": "Free 25-minute course: read your Search Console figures and fix what holds back the click. Real figures, a worksheet to copy and a marked exercise.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2259,7 +2259,7 @@
               "teaches": [
                 "Read the four Search Console figures",
                 "Tell a page Google rarely shows from a page nobody chooses",
-                "Write a title that announces a result",
+                "Choose what to fix first",
                 "Check, a month later, whether the change helped"
               ]
             }
@@ -2343,15 +2343,15 @@
       "locales": {
         "fr": {
           "title": "Faire prouver son code à une IA : la méthode, sur un bug réel",
-          "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "description": "Formation gratuite de 35 minutes pour développeurs : demandez à une IA des corrections vérifiables. Un bug réel, des mesures, un atelier corrigé.",
           "ogTitle": "Faire prouver son code à une IA : la méthode, sur un bug réel",
-          "ogDescription": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+          "ogDescription": "Formation gratuite de 35 minutes pour développeurs : demandez à une IA des corrections vérifiables. Un bug réel, des mesures, un atelier corrigé.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Faire prouver son code à une IA",
-              "description": "Formation gratuite de 30 minutes pour développeurs : faire échouer un test avant la correction, puis exiger la preuve. Un bug réel, des mesures, un atelier corrigé.",
+              "description": "Formation gratuite de 35 minutes pour développeurs : demandez à une IA des corrections vérifiables. Un bug réel, des mesures, un atelier corrigé.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2362,8 +2362,8 @@
               "educationalLevel": "intermediate",
               "learningResourceType": "Tutorial",
               "teaches": [
-                "Décrire un bug par un exemple et son résultat attendu",
-                "Obtenir un test vu en échec avant la correction",
+                "Décrire un bug sans rien laisser deviner",
+                "Demander une correction vérifiable",
                 "Protéger ce qui marchait déjà",
                 "Distinguer une preuve d’une phrase rassurante"
               ]
@@ -2372,15 +2372,15 @@
         },
         "en": {
           "title": "Make an AI prove its code: the method, on a real bug",
-          "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+          "description": "Free 35-minute course for developers: ask an AI for fixes you can check. A real bug, measured results and a marked exercise.",
           "ogTitle": "Make an AI prove its code: the method, on a real bug",
-          "ogDescription": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+          "ogDescription": "Free 35-minute course for developers: ask an AI for fixes you can check. A real bug, measured results and a marked exercise.",
           "jsonLd": [
             {
               "@context": "https://schema.org",
               "@type": "Course",
               "name": "Make an AI prove its code",
-              "description": "Free 30-minute course for developers: make a test fail before the fix, then ask for the evidence. A real bug, measured results and a marked exercise.",
+              "description": "Free 35-minute course for developers: ask an AI for fixes you can check. A real bug, measured results and a marked exercise.",
               "provider": {
                 "@id": "https://asilidesign.fr/#organization"
               },
@@ -2391,8 +2391,8 @@
               "educationalLevel": "intermediate",
               "learningResourceType": "Tutorial",
               "teaches": [
-                "Describe a bug with an example and its expected result",
-                "Get a test that was seen failing before the fix",
+                "Describe a bug without leaving anything to guess",
+                "Ask for a fix you can check",
                 "Protect what already worked",
                 "Tell evidence from a reassuring sentence"
               ]

@@ -1,7 +1,7 @@
 import { formationMontee } from '../../../../../testing/formations/formation-montee';
 import { textes } from '../../../../../testing/texte/textes-dom';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../testing/formations/formations-a-etudes';
 
 const PARTIES_A_CAS_REEL = [
   'À la fin, vous saurez',
@@ -23,7 +23,7 @@ const PARTIES_A_HYPOTHESES = [
 
 describe('ETA-3 · faire, apprendre, refaire', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
-    const attendues = FORMATIONS_A_HYPOTHESES.includes(slug)
+    const attendues = FORMATIONS_A_ETUDES.includes(slug)
       ? PARTIES_A_HYPOTHESES
       : PARTIES_A_CAS_REEL;
 

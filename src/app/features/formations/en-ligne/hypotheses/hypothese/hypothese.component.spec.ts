@@ -9,7 +9,7 @@ import {
   hypothesesMontees,
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const SANS_CHOIX = 'Choisissez une réponse avant de valider.';
 const CADRANS_INCOMPLETS = 'Répondez aux deux questions avant de valider.';
@@ -172,7 +172,7 @@ describe('PAR-1 · une hypothèse cache son résultat, puis se verrouille', () =
     });
   }
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug} → toutes les hypothèses posées, rien n’est envoyé ni gardé`, () => {
       const requetes = [spyOn(window, 'fetch'), spyOn(XMLHttpRequest.prototype, 'open')];
       const avant = contenuDuStockage();

@@ -121,7 +121,7 @@ export class HypotheseComponent {
       bonneReponse: RELEVES.reponse(juste),
       releve: RELEVES[hypothese.montre ?? 'mesure'](juste),
       tolerance: accepte === juste ? '' : accepte,
-      effet: EFFETS[hypothese.effet],
+      effet: hypothese.effet && EFFETS[hypothese.effet],
     };
   });
 

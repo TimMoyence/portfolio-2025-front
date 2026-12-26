@@ -1,15 +1,17 @@
 import type { ContenuDeFormation } from '../../formation.model';
 import { TITRES } from '../titres';
+import { HYPOTHESES_PROUVER } from './hypotheses-prouver-son-code-avec-une-ia';
 
 export const PROUVER_SON_CODE_AVEC_UNE_IA: ContenuDeFormation = {
   titre: TITRES['prouver-son-code-avec-une-ia'],
-  accroche: $localize`:@@prouver.accroche:Une IA sait écrire un correctif et annoncer qu’il marche. Vous allez lui demander la preuve\u00a0: un test vu en échec, puis le même test vu réussi.`,
+  accroche: $localize`:@@prouver.accroche:Une IA sait écrire un correctif et annoncer qu’il marche. Vous allez apprendre à ne plus la croire sur parole.`,
   promesses: [
-    $localize`:@@prouver.promesse.1:décrire un bug par un exemple et son résultat attendu\u00a0;`,
-    $localize`:@@prouver.promesse.2:obtenir un test vu en échec avant la correction\u00a0;`,
+    $localize`:@@prouver.promesse.1:décrire un bug sans rien laisser deviner\u00a0;`,
+    $localize`:@@prouver.promesse.2:demander une correction que vous pouvez vérifier\u00a0;`,
     $localize`:@@prouver.promesse.3:protéger ce qui marchait déjà\u00a0;`,
     $localize`:@@prouver.promesse.4:distinguer une preuve d’une phrase rassurante.`,
   ],
+  hypotheses: HYPOTHESES_PROUVER,
   cas: {
     titre: $localize`:@@prouver.cas.titre:«\u00a0C’est corrigé.\u00a0» Et la preuve\u00a0?`,
     date: '2026-11-29',

@@ -1,8 +1,8 @@
 import { REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import {
-  atelierCorrige,
   etapesMontees,
   etapesRouvertes,
+  secondAtelierEfface,
   type EtapesMontees,
 } from '../../../../../testing/formations/etapes-montees';
 import { CONTENUS } from '../contenus/contenus';
@@ -89,7 +89,7 @@ describe('BIL-3 · deux onglets, une seule progression', () => {
   });
 
   it('effacé ailleurs pendant qu’un texte s’écrit ici → le texte reste dans le champ', async () => {
-    const montees = await etapesMontees(A_CAS_REEL, '/#etape-2');
+    const montees = await etapesMontees(A_CAS_REEL, '/#etape-5');
     montees.ecrire();
     effacerLeProgres(A_CAS_REEL);
     signaler(`fp.progres.${A_CAS_REEL}`);
@@ -99,11 +99,7 @@ describe('BIL-3 · deux onglets, une seule progression', () => {
   });
 
   it('effacé ailleurs pendant qu’un texte s’écrit dans « À refaire » → le texte reste, et sa correction seule est gardée', async () => {
-    const montees = await atelierCorrige(A_CAS_REEL);
-    montees.ecrire(1);
-    localStorage.clear();
-    window.dispatchEvent(new StorageEvent('storage', { key: null }));
-    await montees.reposer();
+    const montees = await secondAtelierEfface(A_CAS_REEL);
 
     expect(montees.etape().querySelectorAll('textarea')[1]?.value).toBe(REPONSE_VALIDE);
 
@@ -114,12 +110,12 @@ describe('BIL-3 · deux onglets, une seule progression', () => {
       passe: 1,
     });
 
-    expect(etape).toBe(2);
+    expect(etape).toBe(5);
     expect(Object.keys(criteres)).toEqual(['refaire']);
   });
 
   it('le navigateur ne restaure pas le texte d’un atelier', async () => {
-    const { page } = await etapesMontees(A_CAS_REEL, '/#etape-2');
+    const { page } = await etapesMontees(A_CAS_REEL, '/#etape-5');
 
     expect(page.querySelector('textarea')?.form?.autocomplete).toBe('off');
   });

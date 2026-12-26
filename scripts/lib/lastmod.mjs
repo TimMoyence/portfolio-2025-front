@@ -10,7 +10,7 @@ export const SOURCES_DES_PAGES = {
   ...Object.fromEntries(
     ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
       `/formations/${slug}`,
-      ['titres', `cas-reel/${slug}`].map(
+      ['titres', `cas-reel/${slug}`, `cas-reel/hypotheses-${slug}`].map(
         (nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`,
       ),
     ]),

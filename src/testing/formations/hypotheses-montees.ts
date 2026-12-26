@@ -23,7 +23,7 @@ export const NIVEAUX_DU_PROMPT: readonly SlugDeFormation[] = [
 ];
 
 export const hypothesesDe = (slug: SlugDeFormation): readonly Hypothese[] =>
-  CONTENUS[slug].hypotheses ?? [];
+  CONTENUS[slug].hypotheses;
 
 const accepte = ({ accepte: { min, max } }: Curseur, valeur: number): boolean =>
   valeur >= min && valeur <= max;

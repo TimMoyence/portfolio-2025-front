@@ -38,7 +38,7 @@ test.describe('COL-2 · au 14 pouces, des lignes lisibles et le titre à côté 
     page,
   }) => {
     await ouvrirLaFormation(page, 'automatiser-avec-ia');
-    const partie = await ouvrirLEtape(page, 4);
+    const partie = await ouvrirLEtape(page, 7);
     await expect(partie.locator('h2')).toHaveText('Pourquoi ça marche');
 
     await partie

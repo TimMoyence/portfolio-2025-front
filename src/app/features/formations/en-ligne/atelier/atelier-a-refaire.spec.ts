@@ -1,7 +1,7 @@
 import { NEVER } from 'rxjs';
 import ATELIERS_SERVIS from '../../../../../../contrat/ateliers-servis.gen.json';
 import type { AtelierPort } from '../../../../core/ports/atelier.port';
-import { REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
+import { ecrireLaReponse } from '../../../../../testing/formations/atelier-monte';
 import {
   type FormationAvecSonPort,
   formationAvecSonPort,
@@ -10,7 +10,7 @@ import { texteDe } from '../../../../../testing/texte/textes-dom';
 
 const SLUG = 'automatiser-avec-ia';
 const REFAIRE = 'automatiser-avec-ia-refaire';
-const ETAPE_DE_L_ATELIER = 2;
+const ETAPE_DE_L_ATELIER = 5;
 const ATTENTE_AVANT_LE_PREMIER_ENVOI_MS = 150;
 const CONSIGNE_DU_REFAIRE = ATELIERS_SERVIS[REFAIRE].fr.consigne.replace(/[ \t\n\r\f]+/g, ' ');
 
@@ -25,11 +25,7 @@ async function ecrireDans(
   formation: FormationAvecSonPort,
   atelier: HTMLElement | undefined,
 ): Promise<void> {
-  const zone = atelier?.querySelector('textarea');
-  if (zone) {
-    zone.value = REPONSE_VALIDE;
-    zone.dispatchEvent(new Event('input'));
-  }
+  ecrireLaReponse(atelier);
   await formation.jusqua(() => boutonDe(atelier)?.disabled === false);
 }
 

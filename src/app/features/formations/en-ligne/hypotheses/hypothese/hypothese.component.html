@@ -140,43 +140,47 @@
               l’étude.
             </p>
           }
-          <p class="hypothese__effet">
-            <ng-container i18n="@@hypothese.effet">Ce que vaut cette pratique&nbsp;:</ng-container
-            >&ngsp;
-            <strong>{{ resultat.effet }}</strong>
-          </p>
-          <ul class="hypothese__preuves">
-            @for (preuve of hypothese().preuves; track preuve.etude.lien) {
-              <li class="hypothese__preuve">
-                <p class="hypothese__constat">
-                  <strong class="hypothese__chiffre">{{ preuve.chiffre }}</strong
-                  >&ngsp;
-                  <span class="hypothese__sujet">{{ preuve.sujet }}</span>
-                </p>
-                <app-schema [barres]="preuve.schema | barresDuSchema" />
-                <details class="hypothese__source">
-                  <summary i18n="@@hypothese.etude-en-detail">L’étude en détail</summary>
-                  <p class="hypothese__mesure">{{ preuve.mesure }}</p>
-                  <p class="hypothese__limite" i18n="@@hypothese.limite">
-                    Sa limite&nbsp;: {{ preuve.limite }}
+          @if (resultat.effet) {
+            <p class="hypothese__effet">
+              <ng-container i18n="@@hypothese.effet">Ce que vaut cette pratique&nbsp;:</ng-container
+              >&ngsp;
+              <strong>{{ resultat.effet }}</strong>
+            </p>
+          }
+          @if (hypothese().preuves.length > 0) {
+            <ul class="hypothese__preuves">
+              @for (preuve of hypothese().preuves; track preuve.etude.lien) {
+                <li class="hypothese__preuve">
+                  <p class="hypothese__constat">
+                    <strong class="hypothese__chiffre">{{ preuve.chiffre }}</strong
+                    >&ngsp;
+                    <span class="hypothese__sujet">{{ preuve.sujet }}</span>
                   </p>
-                  <p class="hypothese__note">
-                    <a
-                      [href]="preuve.etude.lien"
-                      lang="en"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >{{ preuve.etude.titre }}</a
-                    >,
-                    <ng-container i18n="@@hypothese.depot">déposée le</ng-container>
-                    <time [attr.datetime]="preuve.etude.date">
-                      {{ preuve.etude.date | dateDuSite }}</time
-                    >. {{ preuve.etude.modeles }}.
-                  </p>
-                </details>
-              </li>
-            }
-          </ul>
+                  <app-schema [barres]="preuve.schema | barresDuSchema" />
+                  <details class="hypothese__source">
+                    <summary i18n="@@hypothese.etude-en-detail">L’étude en détail</summary>
+                    <p class="hypothese__mesure">{{ preuve.mesure }}</p>
+                    <p class="hypothese__limite" i18n="@@hypothese.limite">
+                      Sa limite&nbsp;: {{ preuve.limite }}
+                    </p>
+                    <p class="hypothese__note">
+                      <a
+                        [href]="preuve.etude.lien"
+                        lang="en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ preuve.etude.titre }}</a
+                      >,
+                      <ng-container i18n="@@hypothese.depot">déposée le</ng-container>
+                      <time [attr.datetime]="preuve.etude.date">
+                        {{ preuve.etude.date | dateDuSite }}</time
+                      >. {{ preuve.etude.modeles }}.
+                    </p>
+                  </details>
+                </li>
+              }
+            </ul>
+          }
           <p class="hypothese__lecon">{{ hypothese().lecon }}</p>
 
           <div
@@ -211,32 +215,31 @@
 
   @if (!refaire() && resultat()) {
     <div class="hypothese__demande">
-      <section>
-        <h3 i18n="@@hypothese.demande.avant">Avant</h3>
-        <p>
-          @for (morceau of hypothese().demande; track $index) {
-            @if (morceau.etat === 'retire') {
-              <del>{{ morceau.texte }}</del>
-            } @else if (morceau.etat === 'garde') {
-              {{ morceau.texte }}
+      @for (ecart of ['retire', 'ajoute']; track ecart) {
+        <section>
+          <h3>
+            @if (ecart === 'retire') {
+              <ng-container i18n="@@hypothese.demande.avant">Avant</ng-container>
+            } @else {
+              <ng-container i18n="@@hypothese.demande.apres">Après</ng-container>
             }
-            &ngsp;
-          }
-        </p>
-      </section>
-      <section>
-        <h3 i18n="@@hypothese.demande.apres">Après</h3>
-        <p>
-          @for (morceau of hypothese().demande; track $index) {
-            @if (morceau.etat === 'ajoute') {
-              <ins>{{ morceau.texte }}</ins>
-            } @else if (morceau.etat === 'garde') {
-              {{ morceau.texte }}
+          </h3>
+          <p>
+            @for (morceau of hypothese().demande; track $index) {
+              @if (morceau.etat === 'garde') {
+                {{ morceau.texte }}
+              } @else if (morceau.etat === ecart) {
+                @if (ecart === 'retire') {
+                  <del>{{ morceau.texte }}</del>
+                } @else {
+                  <ins>{{ morceau.texte }}</ins>
+                }
+              }
+              &ngsp;
             }
-            &ngsp;
-          }
-        </p>
-      </section>
+          </p>
+        </section>
+      }
     </div>
   }
 </article>

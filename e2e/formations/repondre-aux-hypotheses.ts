@@ -1,13 +1,21 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { ouvrirLEtape } from './etapes/ouvrir-l-etape';
 
-export const NIVEAUX_JOUES: Readonly<Record<string, number>> = {
+export const A_CAS_REEL: Readonly<Record<string, number>> = {
+  'automatiser-avec-ia': 3,
+  'audit-seo-diy': 3,
+  'prouver-son-code-avec-une-ia': 3,
+};
+
+export const A_ETUDES: Readonly<Record<string, number>> = {
   'prompt-grand-public': 6,
   'prompt-decideurs': 6,
   'prompt-developpeurs': 5,
   'ia-contredit-ia-decideurs': 5,
   'ia-contredit-ia-developpeurs': 5,
 };
+
+export const NIVEAUX_JOUES: Readonly<Record<string, number>> = { ...A_ETUDES, ...A_CAS_REEL };
 
 export const hypotheseNumero = (page: Page, rang: number): Locator =>
   page.locator('.hypothese').nth(rang);

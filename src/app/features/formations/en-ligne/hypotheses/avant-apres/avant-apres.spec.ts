@@ -3,7 +3,6 @@ import {
   etapesRouvertes,
   type EtapesMontees,
 } from '../../../../../../testing/formations/etapes-montees';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 import { hypothesesDe } from '../../../../../../testing/formations/hypotheses-montees';
 import {
   poserDansLaPage,
@@ -12,6 +11,7 @@ import {
 import { texteDe, textes } from '../../../../../../testing/texte/textes-dom';
 import { hypotheseARefaire } from '../issue-d-une-hypothese';
 import type { Hypothese } from '../hypothese.model';
+import { FORMATIONS_EN_LIGNE } from '../../../../../core/config/formations/formations-en-ligne';
 
 const FORMATION = 'prompt-grand-public';
 const EXPERT = hypothesesDe(FORMATION)[0];
@@ -85,7 +85,7 @@ describe('AVA-1 · la demande, avant et après', () => {
     });
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     it(`${slug} → chaque réponse validée montre une seule demande, avant et après`, async () => {
       const montees = await etapesMontees(slug);
       const hypotheses = hypothesesDe(slug);

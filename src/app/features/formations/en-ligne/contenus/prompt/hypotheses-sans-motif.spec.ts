@@ -6,7 +6,7 @@ import { devoileUnResultat } from '../../../../../../testing/formations/resultat
 import { FORMATIONS } from '../../../catalogue/formations-list.data';
 import type { Hypothese } from '../../hypotheses/hypothese.model';
 import { CONTENUS } from '../contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
@@ -48,7 +48,7 @@ describe('PAR-4 · aucun motif ne se devine d’une hypothèse à l’autre', ()
     expect(plusLongueSuite([])).toBe(0);
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug} → formes mêlées, jamais deux voisines identiques`, () => {
       const formes = hypothesesDe(slug).map(({ forme }) => forme);
 

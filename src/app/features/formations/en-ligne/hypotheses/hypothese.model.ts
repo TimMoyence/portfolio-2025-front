@@ -79,7 +79,7 @@ export interface MorceauDeDemande {
 interface HypotheseCommun extends Mise {
   readonly pratique: QuestionServie;
   readonly nom: string;
-  readonly effet: EffetMesure;
+  readonly effet?: EffetMesure;
   readonly montre?: Exclude<NatureDuReleve, 'mesure'>;
   readonly lecon: string;
   readonly demande: readonly MorceauDeDemande[];

@@ -5,7 +5,7 @@ import { hypothesesDe } from '../../../../../testing/formations/hypotheses-monte
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus/contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../testing/formations/formations-a-etudes';
 
 const TOTAUX: Readonly<Record<SlugDeFormation, number>> = {
   'prompt-grand-public': 9,
@@ -13,9 +13,9 @@ const TOTAUX: Readonly<Record<SlugDeFormation, number>> = {
   'prompt-developpeurs': 8,
   'ia-contredit-ia-decideurs': 8,
   'ia-contredit-ia-developpeurs': 8,
-  'automatiser-avec-ia': 5,
-  'audit-seo-diy': 5,
-  'prouver-son-code-avec-une-ia': 5,
+  'automatiser-avec-ia': 8,
+  'audit-seo-diy': 8,
+  'prouver-son-code-avec-une-ia': 8,
 };
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
@@ -44,11 +44,12 @@ describe('ETP-1 · une seule étape affichée', () => {
     ]);
   });
 
-  it('formation à cas réel → Départ, Atelier, Le cas réel, Comprendre, Bilan', async () => {
+  it('formation à cas réel → Départ, chaque hypothèse, Atelier, Le cas réel, Comprendre, Bilan', async () => {
     const { etapes } = await etapesMontees('automatiser-avec-ia');
 
     expect(etapes().map((etape) => texteDe(etape.querySelector('h2')))).toEqual([
       'À la fin, vous saurez',
+      ...hypothesesDe('automatiser-avec-ia').map(({ nom }) => enLigne(nom)),
       'À vous de jouer',
       'Le cas réel',
       'Pourquoi ça marche',
@@ -72,7 +73,7 @@ describe('ETP-1 · une seule étape affichée', () => {
 
       expect(montees.affichees().length).toBe(TOTAUX[slug]);
       expect(montees.page.querySelector('[data-etape] .hypothese__resultat')).toBeNull();
-      for (const { lecon } of CONTENUS[slug].hypotheses ?? []) {
+      for (const { lecon } of CONTENUS[slug].hypotheses) {
         expect(servie).not.toContain(enLigne(lecon));
       }
     });
@@ -92,9 +93,9 @@ describe('ETP-1 · une seule étape affichée', () => {
       saisieDejaPresente('textarea', REPONSE_VALIDE);
       const montees = await etapesMontees('automatiser-avec-ia', adresse);
 
-      expect(montees.affichees()).toEqual([2]);
+      expect(montees.affichees()).toEqual([5]);
       expect(montees.etape().querySelector('textarea')?.value).toBe(REPONSE_VALIDE);
-      expect(montees.adresse()).toMatch(/#etape-2$/);
+      expect(montees.adresse()).toMatch(/#etape-5$/);
     });
   }
 
@@ -106,7 +107,7 @@ describe('ETP-1 · une seule étape affichée', () => {
     expect(montees.page.querySelector('textarea')?.value).toBe(REPONSE_VALIDE);
   });
 
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const slug of FORMATIONS_A_ETUDES) {
     it(`${slug}, bilan sans réponse → les études restent repliées`, async () => {
       const montees = await etapesMontees(slug, `/#etape-${TOTAUX[slug]}`);
       const sources = montees.etape().querySelector<HTMLDetailsElement>('details.sources');

@@ -3,8 +3,8 @@ import {
   hypothesesMontees,
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 import { hypotheseARefaire } from '../issue-d-une-hypothese';
+import { FORMATIONS_EN_LIGNE } from '../../../../../core/config/formations/formations-en-ligne';
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ');
 
@@ -14,7 +14,7 @@ const formeRendue = (zone: HTMLElement | null): string => {
 };
 
 describe('ETA-1 · chaque hypothèse se refait sur un cas neuf', () => {
-  for (const slug of FORMATIONS_A_HYPOTHESES) {
+  for (const { slug } of FORMATIONS_EN_LIGNE) {
     const hypotheses = hypothesesDe(slug);
 
     hypotheses.forEach((hypothese, rang) => {

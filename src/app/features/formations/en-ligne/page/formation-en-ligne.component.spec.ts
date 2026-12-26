@@ -2,13 +2,13 @@ import { formationMontee } from '../../../../../testing/formations/formation-mon
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus/contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_A_ETUDES } from '../../../../../testing/formations/formations-a-etudes';
 
 const JOUR = /^\d{4}-\d{2}-\d{2}$/;
 
 describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
-    const estUnNiveau = FORMATIONS_A_HYPOTHESES.includes(slug);
+    const estUnNiveau = FORMATIONS_A_ETUDES.includes(slug);
 
     it(`${slug} → chacune de ses parties a un nom et un corps`, () => {
       const page = formationMontee(slug);

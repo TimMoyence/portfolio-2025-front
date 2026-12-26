@@ -1,6 +1,6 @@
 import type { SlugDeFormation } from '../../app/core/config/formations/formations-en-ligne';
 
-export const FORMATIONS_A_HYPOTHESES: readonly SlugDeFormation[] = [
+export const FORMATIONS_A_ETUDES: readonly SlugDeFormation[] = [
   'prompt-grand-public',
   'prompt-decideurs',
   'prompt-developpeurs',

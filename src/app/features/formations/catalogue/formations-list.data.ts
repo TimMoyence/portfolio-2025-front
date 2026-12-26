@@ -85,7 +85,7 @@ export const FORMATIONS: readonly FormationCard[] = [
   }),
   formationEnLigne({
     slug: 'automatiser-avec-ia',
-    description: $localize`:@@formations-list.automatiser.description:Vous saurez choisir une tâche à confier à une IA, lui écrire des règles claires et garder la décision quand elle hésite.`,
+    description: $localize`:@@formations-list.automatiser.description:Vous saurez choisir une tâche à confier à une IA, lui écrire des règles et contrôler son travail sans tout refaire.`,
   }),
   formationEnLigne({
     slug: 'prompt-decideurs',
@@ -94,7 +94,7 @@ export const FORMATIONS: readonly FormationCard[] = [
   formationEnLigne({
     slug: 'audit-seo-diy',
     prerequis: $localize`:@@formations-list.prerequis.search-console:Avoir accès à la Search Console de son site`,
-    description: $localize`:@@formations-list.trouve.description:Vous saurez lire les quatre chiffres de la Search Console pour juger votre référencement (SEO), puis écrire un titre qui donne envie de cliquer.`,
+    description: $localize`:@@formations-list.trouve.description:Vous saurez lire les quatre chiffres de la Search Console pour juger votre référencement (SEO), puis choisir quoi corriger en premier.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-decideurs',
@@ -108,7 +108,7 @@ export const FORMATIONS: readonly FormationCard[] = [
   formationEnLigne({
     slug: 'prouver-son-code-avec-une-ia',
     prerequis: LIRE_DU_CODE,
-    description: $localize`:@@formations-list.prouver.description:Vous saurez décrire un bug par un exemple, ici une pause de midi oubliée, obtenir un test qui le montre et distinguer une preuve d’une phrase rassurante.`,
+    description: $localize`:@@formations-list.prouver.description:Vous saurez décrire un bug à une IA, ici une pause de midi oubliée, lui faire prouver sa correction et distinguer une preuve d’une phrase rassurante.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-developpeurs',

@@ -7,7 +7,6 @@ import {
   NIVEAUX_DU_PROMPT,
   hypothesesDe,
 } from '../../../../../testing/formations/hypotheses-montees';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 import type { Hypothese } from './hypothese.model';
 import {
   intervalleEnClair,
@@ -15,6 +14,7 @@ import {
   hypotheseARefaire,
   reponseEnClair,
 } from './issue-d-une-hypothese';
+import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 
 describe('PAR-2 · une hypothèse est confirmée quand elle rejoint la mesure, bornes comprises', () => {
   for (const [valeur, issue] of [
@@ -106,7 +106,7 @@ describe('ETA-1 · hypotheseARefaire pose le cas neuf dans la forme de l’hypot
     expect(issueDeLHypothese(aRefaire, [40])).toBe('dementi');
   });
 
-  const publies = FORMATIONS_A_HYPOTHESES.flatMap(hypothesesDe);
+  const publies = FORMATIONS_EN_LIGNE.flatMap(({ slug }) => hypothesesDe(slug));
 
   for (const hypothese of publies) {
     it(`${hypothese.pratique} (${hypothese.forme}) → un cas neuf, sa réponse juste confirmée, son départ refusé`, () => {

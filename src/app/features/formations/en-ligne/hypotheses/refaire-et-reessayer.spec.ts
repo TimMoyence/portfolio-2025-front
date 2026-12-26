@@ -4,7 +4,7 @@ import {
   type HypothesesMontees,
 } from '../../../../../testing/formations/hypotheses-montees';
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
+import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
 
@@ -19,7 +19,7 @@ const champsEteints = (montees: HypothesesMontees, numero: number): readonly boo
     champ.matches(':disabled'),
   );
 
-const CAS_A_REFAIRE = FORMATIONS_A_HYPOTHESES.flatMap((slug) =>
+const CAS_A_REFAIRE = FORMATIONS_EN_LIGNE.flatMap(({ slug }) =>
   hypothesesDe(slug).map(({ pratique }, rang) => ({
     slug,
     pratique,

@@ -62,7 +62,7 @@ test.describe('BIL-3 · le texte d’un atelier ne revient jamais', () => {
 
   test('page quittée, puis « Précédent » → champ vide', async ({ page }) => {
     await sansContenu(page);
-    await page.goto(`${baseSsr}/fr/formations/automatiser-avec-ia#etape-2`, {
+    await page.goto(`${baseSsr}/fr/formations/automatiser-avec-ia#etape-5`, {
       waitUntil: 'networkidle',
     });
     await page.locator('#atelier-reponse').fill(REPONSE);
