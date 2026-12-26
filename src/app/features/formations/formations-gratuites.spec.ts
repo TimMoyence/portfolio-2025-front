@@ -33,13 +33,13 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
     const sections = (): unknown[] =>
       sectionsRendues(racine()).map(({ titre, nombre, liens }) => [titre, nombre, liens]);
 
-    it('PUB-1 · les trois publics précèdent les trois sections de cours', () => {
+    it('PUB-1 · les trois publics précèdent les deux sections de cours', () => {
       expect(sections().slice(0, 3)).toEqual(PARCOURS_GRATUITS);
       expect(
         sectionsRendues(racine())
           .slice(3)
           .map(({ titre }) => titre),
-      ).toEqual(['BTS CG 1re année', 'BTS CG 2e année', 'Bachelor 3']);
+      ).toEqual(['BTS CG 1re année', 'BTS CG 2e année']);
     });
 
     it('CAT-1 · chaque carte gratuite porte le titre de sa page et promet un atelier corrigé', () => {

@@ -14,7 +14,7 @@ import {
   ecransPublicsB2_01,
 } from '../../../../testing/fixtures/instantanes/b2/instantane-b2-01';
 import { INSTANTANE_B2_04 } from '../../../../testing/fixtures/instantanes/b2/instantane-b2-04';
-import { INSTANTANE_B3_01 } from '../../../../testing/fixtures/instantanes/b3/instantane-b3-01';
+import { EXTRAIT_DU_B3 } from '../../../../testing/fixtures/cours-retires/cours-retires';
 import {
   ecranReveleAuPosteEtudiant,
   ecransDuPupitreDe,
@@ -47,12 +47,14 @@ const IMAGES_DU_MONTAGE = 30;
 
 const ECRANS_MONTES_ENSEMBLE = 6;
 
-const COURS_MESURES = INSTANTANES_DES_COURS_SERVIS.map(([code, instantane]) => ({
-  code,
-  instantane,
-  pupitre: ecransDuPupitreDe(instantane),
-  publics: ecransPublicsDe(instantane),
-}));
+const COURS_MESURES = [...INSTANTANES_DES_COURS_SERVIS, ['B3', EXTRAIT_DU_B3] as const].map(
+  ([code, instantane]) => ({
+    code,
+    instantane,
+    pupitre: ecransDuPupitreDe(instantane),
+    publics: ecransPublicsDe(instantane),
+  }),
+);
 
 const ECRAN_MONTE = [
   '[data-testid="slide-activity-host"] > *',
@@ -626,7 +628,7 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
     'R-03 · en projection, une activité corrigée trop haute s étale sur toute la largeur de la toile au lieu de rester plafonnée au centre',
     async () => {
       const monte = await monterReveleEnProjection(
-        ecransDuPupitreDe(INSTANTANE_B3_01),
+        ecransDuPupitreDe(EXTRAIT_DU_B3),
         'A1-13-TRI-ANOMALIES',
       );
       const blocs = monte.hote.querySelector<HTMLElement>('.slide-activity__blocks');

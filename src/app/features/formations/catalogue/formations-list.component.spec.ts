@@ -21,7 +21,6 @@ const enIso8601 = (minutes: number): string => {
 const arrondiACinqMinutes = (minutes: number): number => Math.round(minutes / 5) * 5;
 
 const BADGE_BTS = 'BTS CG · Cours interactif';
-const BADGE_BACHELOR = 'Bachelor 3 · Cours interactif';
 
 describe('FormationsListComponent', () => {
   const page = montagePage(FormationsListComponent);
@@ -56,7 +55,6 @@ describe('FormationsListComponent', () => {
 
       expect(titres.map((titre) => titre.textContent?.trim())).toEqual(['Formations']);
       expect(phrase).toContain('BTS CG');
-      expect(phrase).toContain('Bachelor');
       expect(phrase).toContain('gratuites');
       expect(phrase).not.toMatch(/accès libre|management|email|inscription/i);
     });
@@ -125,7 +123,7 @@ describe('FormationsListComponent', () => {
     }
   });
 
-  it('présente en séance exactement les cours du BTS et du Bachelor servis par l API', () => {
+  it('présente en séance exactement les cours du BTS servis par l API', () => {
     expect(
       FORMATIONS.filter((formation) => formation.variant === 'live').map((carte) => carte.link),
     ).toEqual(COURS_EN_SEANCE.map((cours) => cours.lien));
@@ -137,9 +135,7 @@ describe('FormationsListComponent', () => {
         code,
         FORMATIONS.find((formation) => formation.link === lien)?.badge,
       ]),
-    ).toEqual(
-      COURS_EN_SEANCE.map(({ code }) => [code, code.startsWith('B3') ? BADGE_BACHELOR : BADGE_BTS]),
-    );
+    ).toEqual(COURS_EN_SEANCE.map(({ code }) => [code, BADGE_BTS]));
   });
 
   for (const { code, lien, instantane } of COURS_EN_SEANCE) {

@@ -17,6 +17,7 @@ import { noeudsOmbre } from '../../../../testing/briques/banc-de-brique';
 import { briqueMontee, DELAI_DE_MONTAGE_MS } from '../../../../testing/briques/briques-montees';
 import type { EscapeParcoursPublic } from '../../../../cours/runtime/blocks/activites/FpEscape';
 import type { EtatDesEnigmes, EtatEnigme } from '../../../../cours/runtime/blocks/retours';
+import { EXTRAIT_DU_B3 } from '../../../../testing/fixtures/cours-retires/cours-retires';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
 import {
   champsAntiRobotDe,
@@ -2356,24 +2357,26 @@ describe('CoursEtudiantComponent', () => {
       readonly jumele: boolean;
     }
 
-    const VOTES: readonly VoteServi[] = INSTANTANES_DES_COURS_SERVIS.flatMap(
-      ([cours, instantane]) =>
-        instantane.sujet.ecrans.flatMap((ecran, rang) => {
-          const identifiants = identifiantsMontes(ecran);
-          const principale = identifiants.at(0);
-          return ecran.type !== 'fp-vote' || principale === undefined
-            ? []
-            : [
-                {
-                  cours,
-                  sujetServi: instantane.sujet,
-                  ecran,
-                  rang,
-                  principale,
-                  jumele: identifiants.length > 1,
-                },
-              ];
-        }),
+    const VOTES: readonly VoteServi[] = [
+      ...INSTANTANES_DES_COURS_SERVIS,
+      ['B3', EXTRAIT_DU_B3] as const,
+    ].flatMap(([cours, instantane]) =>
+      instantane.sujet.ecrans.flatMap((ecran, rang) => {
+        const identifiants = identifiantsMontes(ecran);
+        const principale = identifiants.at(0);
+        return ecran.type !== 'fp-vote' || principale === undefined
+          ? []
+          : [
+              {
+                cours,
+                sujetServi: instantane.sujet,
+                ecran,
+                rang,
+                principale,
+                jumele: identifiants.length > 1,
+              },
+            ];
+      }),
     );
     const VOTES_JUMELES = VOTES.filter(({ jumele }) => jumele);
     const VOTES_SIMPLES = VOTES.filter(({ jumele }) => !jumele);
@@ -2459,7 +2462,7 @@ describe('CoursEtudiantComponent', () => {
       } while (fixture.componentInstance.quandStabilise() !== attendu);
     }
 
-    it('trouve des votes jumeles et des votes simples dans les cours servis', () => {
+    it('trouve des votes jumeles et des votes simples dans les cours, retires compris', () => {
       expect(VOTES_JUMELES.length).toBeGreaterThan(0);
       expect(VOTES_SIMPLES.length).toBeGreaterThan(0);
     });

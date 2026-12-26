@@ -11,7 +11,7 @@ const compter = (parcours: readonly Parcours[]): number =>
   FORMATIONS.filter((carte) => parcours.includes(carte.parcours)).length;
 
 const DIGITALES = compter(['grand-public', 'decideurs', 'developpeurs']);
-const COURS = compter(['bts-cg-1', 'bts-cg-2', 'bachelor-3']);
+const COURS = compter(['bts-cg-1', 'bts-cg-2']);
 
 const echap = (): void => {
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -48,7 +48,7 @@ describe('REC-03 · Formation ouvre le digital et les cours, comptés par le cat
         'Formation digitale',
         `IA & web pour les pros · ${DIGITALES} formations`,
       ],
-      ['/formations/cours', 'Formation cours', `BTS CG & Bachelor, en séance · ${COURS} cours`],
+      ['/formations/cours', 'Formation cours', `BTS CG, en séance · ${COURS} cours`],
     ]);
   });
 

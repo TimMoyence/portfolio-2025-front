@@ -47,11 +47,7 @@ describe('CAT-02 · catalogue rangé par parcours', () => {
   });
 
   it('CAT-02 · tire le parcours d un cours du préfixe de son code servi, et refuse un préfixe inconnu', () => {
-    expect(['b1-01-a', 'b2-09-b', 'b3-04-c'].map(parcoursDuCours)).toEqual([
-      'bts-cg-1',
-      'bts-cg-2',
-      'bachelor-3',
-    ]);
-    expect(() => parcoursDuCours('b4-01-inconnu')).toThrowError('b4-01-inconnu : parcours inconnu');
+    expect(['b1-01-a', 'b2-09-b'].map(parcoursDuCours)).toEqual(['bts-cg-1', 'bts-cg-2']);
+    expect(() => parcoursDuCours('b3-01-retire')).toThrowError('b3-01-retire : parcours inconnu');
   });
 });

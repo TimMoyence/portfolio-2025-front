@@ -35,7 +35,7 @@ import {
   buildResultatsSeance,
   createFormationsPortStub,
 } from '../../../../../testing/factories/formations/formations.factory';
-import { INSTANTANE_B3_01 } from '../../../../../testing/fixtures/instantanes/b3/instantane-b3-01';
+import { EXTRAIT_DU_B3 } from '../../../../../testing/fixtures/cours-retires/cours-retires';
 import { DELAI_DE_MONTAGE_MS } from '../../../../../testing/briques/briques-montees';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../../testing/fixtures/instantanes-des-cours';
 import { lireLesLibelles } from '../../../../../testing/texte/libelles-colles';
@@ -357,7 +357,7 @@ describe('CoursSyntheseComponent', () => {
     };
 
     function monterLeB301(participants: ParticipantRapporte[]): Promise<Fixture> {
-      return monter(rapportDe(participants), of(INSTANTANE_B3_01.deroule));
+      return monter(rapportDe(participants), of(EXTRAIT_DU_B3.deroule));
     }
 
     it('affiche les réponses libres de chaque étudiant sous son nom, chacune avec sa question', async () => {

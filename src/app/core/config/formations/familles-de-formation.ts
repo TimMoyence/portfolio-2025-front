@@ -27,7 +27,7 @@ export interface EntreeDeFormation {
 
 const DETAIL_DE_LA_FAMILLE: Readonly<Record<FamilleDeFormation, string>> = {
   digitale: $localize`:Détail de la formation digitale@@navFormationDigitaleDetail:IA & web pour les pros · ${formationsComptees(LIENS_DE_LA_FAMILLE.digitale.length)}:formations:`,
-  cours: $localize`:Détail de la formation cours@@navFormationCoursDetail:BTS CG & Bachelor, en séance · ${coursComptes(LIENS_DE_LA_FAMILLE.cours.length)}:cours:`,
+  cours: $localize`:Détail de la formation cours@@navFormationCoursDetail:BTS CG, en séance · ${coursComptes(LIENS_DE_LA_FAMILLE.cours.length)}:cours:`,
 };
 
 const PREFIXE_DES_FORMATIONS = '/formations/';

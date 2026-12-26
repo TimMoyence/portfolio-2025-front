@@ -12,10 +12,6 @@ import filB206 from './instantanes/json/b2/b2-06.instantane.json';
 import filB207 from './instantanes/json/b2/b2-07.instantane.json';
 import filB208 from './instantanes/json/b2/b2-08.instantane.json';
 import filB209 from './instantanes/json/b2/b2-09.instantane.json';
-import filB301 from './instantanes/json/b3/b3-01.instantane.json';
-import filB302 from './instantanes/json/b3/b3-02.instantane.json';
-import filB303 from './instantanes/json/b3/b3-03.instantane.json';
-import filB304 from './instantanes/json/b3/b3-04.instantane.json';
 
 export const FILS_DES_COURS_SERVIS: readonly (readonly [string, unknown])[] = [
   ['B1-01', filB101],
@@ -32,8 +28,4 @@ export const FILS_DES_COURS_SERVIS: readonly (readonly [string, unknown])[] = [
   ['B2-07', filB207],
   ['B2-08', filB208],
   ['B2-09', filB209],
-  ['B3-01', filB301],
-  ['B3-02', filB302],
-  ['B3-03', filB303],
-  ['B3-04', filB304],
 ];

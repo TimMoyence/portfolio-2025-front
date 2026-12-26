@@ -90,7 +90,7 @@ const TETES: Readonly<
 > = {
   toutes: {
     titre: $localize`:@@formations.titre:Formations`,
-    phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.`,
+    phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG, à suivre en séance.`,
   },
   digitale: {
     titre: $localize`:@@formations.digitale.titre:Formation digitale`,
@@ -98,7 +98,7 @@ const TETES: Readonly<
   },
   cours: {
     titre: $localize`:@@formations.cours.titre:Formation cours`,
-    phrase: $localize`:@@formations.cours.phrase:Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur.`,
+    phrase: $localize`:@@formations.cours.phrase:Les cours interactifs du BTS CG, à suivre en séance avec votre formateur.`,
   },
 };
 

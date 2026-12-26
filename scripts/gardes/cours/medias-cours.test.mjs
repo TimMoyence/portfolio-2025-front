@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
 import { instantanesParCours } from '../../lib/contrat/instantanes.mjs';
-import { cheminDuDepot, lireTexte } from '../../lib/depot.mjs';
+import { cheminDuDepot, empreinteDe, lireTexte } from '../../lib/depot.mjs';
 
 const DOSSIER_DES_FIXTURES = cheminDuDepot('src/testing/fixtures/instantanes/json');
 const DOSSIER_DES_COURS = cheminDuDepot('src/assets/cours');
@@ -13,8 +12,6 @@ const MEDIA_DE_COURS = /^\/assets\/cours\/[^/]+\/[^/]+\/[^/]+\.(webp|webm|jpg|pn
 
 const POURQUOI =
   'un média qu un cours sert doit exister sous src/assets et figurer au catalogue de son dossier avec son poids et son empreinte, sinon la séance affiche une image cassée.';
-
-const empreinteDe = (chemin) => createHash('sha256').update(readFileSync(chemin)).digest('hex');
 
 const lireJson = (chemin) => JSON.parse(lireTexte(chemin));
 
@@ -46,7 +43,7 @@ const fichiersDuMedia = (dossier, media) =>
 
 const mediasCatalogues = () =>
   cataloguesDesCours().flatMap((catalogue) => {
-    const dossier = dirname(catalogue);
+    const dossier = join(catalogue, '..');
     const prefixe = `/${dossier.slice(cheminDuDepot('src').length + 1)}`;
     return (lireJson(catalogue).medias ?? []).flatMap((media) =>
       fichiersDuMedia(dossier, media).map(({ fichier, octets, sha256 }) => ({

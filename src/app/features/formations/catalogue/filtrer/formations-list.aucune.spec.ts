@@ -39,7 +39,7 @@ describe('CAT-05 · aucune formation ne correspond', () => {
   });
 
   it('CAT-05 · « Tout afficher » vide la recherche, remet « Toutes », rend les cinq sections et le focus au champ', () => {
-    cliquerLaPuce(page(), 'Bachelor 3');
+    cliquerLaPuce(page(), 'BTS CG 2e année');
     saisir(page(), 'zzz introuvable');
     toutAfficher()?.click();
     page().detectChanges();

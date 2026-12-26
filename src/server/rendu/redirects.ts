@@ -38,6 +38,18 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
   '/projets/innovmind': '/fr/projets/musaium',
   '/fr/projets/innovmind': '/fr/projets/musaium',
   '/en/projets/innovmind': '/en/projets/musaium',
+  '/formations/b3-01-donnee-brute-decision': '/fr/formations/cours',
+  '/fr/formations/b3-01-donnee-brute-decision': '/fr/formations/cours',
+  '/en/formations/b3-01-donnee-brute-decision': '/en/formations/cours',
+  '/formations/b3-02-formules-et-ia-analyste': '/fr/formations/cours',
+  '/fr/formations/b3-02-formules-et-ia-analyste': '/fr/formations/cours',
+  '/en/formations/b3-02-formules-et-ia-analyste': '/en/formations/cours',
+  '/formations/b3-03-traitement-de-texte': '/fr/formations/cours',
+  '/fr/formations/b3-03-traitement-de-texte': '/fr/formations/cours',
+  '/en/formations/b3-03-traitement-de-texte': '/en/formations/cours',
+  '/formations/b3-04-publipostage': '/fr/formations/cours',
+  '/fr/formations/b3-04-publipostage': '/fr/formations/cours',
+  '/en/formations/b3-04-publipostage': '/en/formations/cours',
 };
 
 const PERMANENT_SUBTREE_REDIRECTS: Readonly<Record<string, string>> = {

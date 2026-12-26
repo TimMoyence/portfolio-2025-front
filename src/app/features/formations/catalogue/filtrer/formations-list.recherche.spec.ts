@@ -17,7 +17,6 @@ const B1_02 = '/formations/b1-02-evolutions-coefficients-indices';
 const B1_03 = '/formations/b1-03-tcd-serie-une-variable';
 const B2_01 = '/formations/b2-01-traitement-information-chiffree';
 const B2_05 = '/formations/b2-05-mathematiques-financieres';
-const B3_02 = '/formations/b3-02-formules-et-ia-analyste';
 const AUTOMATISER = '/formations/automatiser-avec-ia';
 const AUDIT = '/formations/audit-seo-diy';
 const PROUVER = '/formations/prouver-son-code-avec-une-ia';
@@ -54,7 +53,7 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(droite).toEqual([B2_01]);
-    expect(typographique).toEqual([IA_DECIDEURS, PROUVER, IA_DEVELOPPEURS, B3_02]);
+    expect(typographique).toEqual([IA_DECIDEURS, PROUVER, IA_DEVELOPPEURS]);
     expect(liensAffiches(racine())).toEqual(typographique);
   });
 
@@ -87,18 +86,16 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
-      ['Toutes', 4],
+      ['Toutes', 3],
       ['Grand public', 0],
       ['Décideurs', 1],
       ['Développeurs', 2],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
-      ['Bachelor 3', 1],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
       ['Décideurs', 1],
       ['Développeurs', 2],
-      ['Bachelor 3', 1],
     ]);
   });
 

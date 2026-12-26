@@ -17,7 +17,6 @@ export interface PuceRendue {
 const PARCOURS_DU_CODE: Readonly<Record<string, string>> = {
   B1: 'BTS CG 1re année',
   B2: 'BTS CG 2e année',
-  B3: 'Bachelor 3',
 };
 
 type SectionAttendue = readonly [string, readonly string[]];

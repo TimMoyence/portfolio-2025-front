@@ -4879,7 +4879,7 @@ export type FormationsPresenterControllerPieceJointeDuDerouleErrors = {
    */
   403: unknown;
   /**
-   * Séance introuvable, ou écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)
+   * Séance introuvable, ou écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)
    */
   404: unknown;
 };
@@ -5746,7 +5746,7 @@ export type FormationsStudentControllerPieceJointeErrors = {
    */
   403: unknown;
   /**
-   * Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)
+   * Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)
    */
   404: unknown;
   /**

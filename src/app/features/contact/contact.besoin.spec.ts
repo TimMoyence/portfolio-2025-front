@@ -15,7 +15,7 @@ const BESOINS = [
   'Une app mobile',
   'Un outil sur mesure',
   'Former mon équipe',
-  'Un cours BTS / Bachelor',
+  'Un cours BTS',
 ];
 
 describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
@@ -70,7 +70,7 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
     ['refaire', 'Refaire mon site'],
     ['sur-mesure', 'Un outil sur mesure'],
     ['app-mobile', 'Une app mobile'],
-    ['cours', 'Un cours BTS / Bachelor'],
+    ['cours', 'Un cours BTS'],
   ] as const) {
     it(`REC-12 · ?besoin=${besoin} présélectionne « ${libelle} »`, async () => {
       await ouvrir(`/contact?besoin=${besoin}`);

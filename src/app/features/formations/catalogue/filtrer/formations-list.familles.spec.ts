@@ -51,7 +51,7 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
   describe('/formations/cours', () => {
     const page = pageDe('cours');
 
-    it('REC-04 · titre « Formation cours », les sections BTS CG et Bachelor, sans formation gratuite', () => {
+    it('REC-04 · titre « Formation cours », les sections du BTS CG, sans formation gratuite', () => {
       const racine = racineDe(page());
 
       expect(titreDe(racine)).toBe('Formation cours');

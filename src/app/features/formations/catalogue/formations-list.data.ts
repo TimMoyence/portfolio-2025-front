@@ -24,8 +24,7 @@ export interface FormationCard {
   slug?: SlugDeFormation;
 }
 
-export type Parcours =
-  'grand-public' | 'decideurs' | 'developpeurs' | 'bts-cg-1' | 'bts-cg-2' | 'bachelor-3';
+export type Parcours = 'grand-public' | 'decideurs' | 'developpeurs' | 'bts-cg-1' | 'bts-cg-2';
 
 export interface DefinitionDuParcours {
   readonly id: Parcours;
@@ -38,13 +37,11 @@ export const PARCOURS: readonly DefinitionDuParcours[] = [
   { id: 'developpeurs', titre: PUBLICS.developpeurs },
   { id: 'bts-cg-1', titre: $localize`:@@formations.parcours.bts-cg-1:BTS CG 1re année` },
   { id: 'bts-cg-2', titre: $localize`:@@formations.parcours.bts-cg-2:BTS CG 2e année` },
-  { id: 'bachelor-3', titre: $localize`:@@formations.parcours.bachelor-3:Bachelor 3` },
 ];
 
 const PARCOURS_DU_PREFIXE = new Map<string, Parcours>([
   ['b1', 'bts-cg-1'],
   ['b2', 'bts-cg-2'],
-  ['b3', 'bachelor-3'],
 ]);
 
 export function parcoursDuCours(slug: string): Parcours {
@@ -82,19 +79,15 @@ type CarteDeCoursEnSeance = Pick<FormationGratuite, 'title' | 'description'> & {
   readonly slug: string;
 };
 
-const BADGE_BTS = $localize`:@@formations-list.b2.badge:BTS CG · Cours interactif`;
-const BADGE_BACHELOR = $localize`:@@formations-list.b3.badge:Bachelor 3 · Cours interactif`;
-
 function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard {
-  const parcours = parcoursDuCours(slug);
   return formationGratuite({
     ...carte,
     link: `/${cheminDuCoursEnSeance(slug)}`,
     duree: dureeDuCoursEnSeance(slug),
-    badge: parcours === 'bachelor-3' ? BADGE_BACHELOR : BADGE_BTS,
+    badge: $localize`:@@formations-list.b2.badge:BTS CG · Cours interactif`,
     format: $localize`:@@formations-list.b2.format:Slides + séance accompagnée`,
     variant: 'live',
-    parcours,
+    parcours: parcoursDuCours(slug),
   });
 }
 
@@ -250,25 +243,5 @@ export const FORMATIONS: readonly FormationCard[] = [
     slug: 'b2-09-probabilites-conditionnelles',
     title: $localize`:@@formations-list.b2-09.title:B2-09 — Probabilités conditionnelles`,
     description: $localize`:@@formations-list.b2-09.description:Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver la probabilité de A sachant B, puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
-  }),
-  coursEnSeance({
-    slug: 'b3-01-donnee-brute-decision',
-    title: $localize`:@@formations-list.b3-01.title:B3-01 — Expert Data\u00a0: de la donnée brute à la décision`,
-    description: $localize`:@@formations-list.b3-01.description:Nettoyer un export de ventes dans Excel, le croiser avec ses référentiels, le résumer par un tableau croisé dynamique, puis bâtir un tableau de bord et une recommandation pour un comité de direction. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
-  }),
-  coursEnSeance({
-    slug: 'b3-02-formules-et-ia-analyste',
-    title: $localize`:@@formations-list.b3-02.title:B3-02 — Toutes les formules, puis l’IA analyste`,
-    description: $localize`:@@formations-list.b3-02.description:Toutes les formules Excel du manager, une page chacune\u00a0: syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel\u00a0; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
-  }),
-  coursEnSeance({
-    slug: 'b3-03-traitement-de-texte',
-    title: $localize`:@@formations-list.b3-03.title:B3-03 — Traitement de texte\u00a0: mettre en forme et mettre en page`,
-    description: $localize`:@@formations-list.b3-03.description:Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF\u00a0; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
-  }),
-  coursEnSeance({
-    slug: 'b3-04-publipostage',
-    title: $localize`:@@formations-list.b3-04.title:B3-04 — Publipostage et e-mailing`,
-    description: $localize`:@@formations-list.b3-04.description:Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint\u00a0; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
 ];

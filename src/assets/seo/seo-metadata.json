@@ -938,9 +938,9 @@
         "fr": {
           "title": "Formations gratuites — Tim Moyence",
           "nom": "Formations",
-          "description": "Des formations gratuites pour le grand public, les décideurs et les développeurs, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.",
+          "description": "Des formations gratuites pour le grand public, les décideurs et les développeurs, et les cours interactifs du BTS CG, à suivre en séance.",
           "ogTitle": "Formations gratuites — Tim Moyence",
-          "ogDescription": "Formations gratuites rangées par public, et cours interactifs du BTS CG et du Bachelor.",
+          "ogDescription": "Formations gratuites rangées par public, et cours interactifs du BTS CG.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -1064,9 +1064,9 @@
         "en": {
           "title": "Free Courses — Tim Moyence",
           "nom": "Courses",
-          "description": "Free courses for everyone, decision makers and developers, and the interactive BTS CG and Bachelor courses taught in live sessions.",
+          "description": "Free courses for everyone, decision makers and developers, and the interactive BTS CG courses taught in live sessions.",
           "ogTitle": "Free Courses — Tim Moyence",
-          "ogDescription": "Free courses sorted by audience, and interactive BTS CG and Bachelor courses.",
+          "ogDescription": "Free courses sorted by audience, and interactive BTS CG courses.",
           "jsonLd": {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -1220,16 +1220,16 @@
       "lastmod": "2026-11-23",
       "locales": {
         "fr": {
-          "title": "Formation cours — BTS CG & Bachelor en séance",
-          "description": "Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur : mathématiques appliquées, gestion et tableaux de bord.",
+          "title": "Formation cours — BTS CG en séance",
+          "description": "Les cours interactifs du BTS CG, à suivre en séance avec votre formateur : statistiques, logique, mathématiques financières et tableur.",
           "ogTitle": "Formation cours — Asili Design",
-          "ogDescription": "Cours interactifs du BTS CG et du Bachelor, à suivre en séance."
+          "ogDescription": "Cours interactifs du BTS CG, à suivre en séance."
         },
         "en": {
-          "title": "Classroom courses — BTS CG & Bachelor, in class",
-          "description": "Interactive BTS CG and Bachelor courses, taught in live sessions with your instructor: applied maths, management and dashboards.",
+          "title": "Classroom courses — BTS CG, in class",
+          "description": "Interactive BTS CG courses, taught in live sessions with your instructor: statistics, logic, financial maths and spreadsheets.",
           "ogTitle": "Classroom courses — Asili Design",
-          "ogDescription": "Interactive BTS CG and Bachelor courses, taught in live sessions."
+          "ogDescription": "Interactive BTS CG courses, taught in live sessions."
         }
       }
     },
@@ -1929,206 +1929,6 @@
             "courseMode": "online",
             "inLanguage": "en",
             "url": "https://asilidesign.fr/en/formations/b2-09-probabilites-conditionnelles"
-          }
-        }
-      }
-    },
-    {
-      "id": "formations-b3-01-donnee-brute-decision",
-      "path": "/formations/b3-01-donnee-brute-decision",
-      "index": false,
-      "changefreq": "monthly",
-      "priority": 0.8,
-      "lastmod": "2026-10-08",
-      "locales": {
-        "fr": {
-          "title": "Expert Data : de la donnée brute à la décision — Bachelor 3 — Tim Moyence",
-          "description": "Cours interactif de Bachelor 3 : nettoyer un export de ventes dans Excel, le croiser avec ses référentiels, le résumer par un tableau croisé dynamique et en tirer un tableau de bord.",
-          "ogTitle": "Expert Data : de la donnée brute à la décision — Bachelor 3",
-          "ogDescription": "Un cours interactif pour passer d’un export de ventes brut à une recommandation présentée au comité de direction, avec Excel et Microsoft 365.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Expert Data : de la donnée brute à la décision",
-            "description": "Cours interactif de Bachelor 3 sur la qualité des données, la recherche et l’agrégation, le tableau croisé dynamique et le tableau de bord dans Excel, appliqués au réseau commercial d’une entreprise.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT2H55M",
-            "courseMode": "online",
-            "inLanguage": "fr",
-            "url": "https://asilidesign.fr/fr/formations/b3-01-donnee-brute-decision"
-          }
-        },
-        "en": {
-          "title": "Data expert: from raw data to decision — Bachelor 3 — Tim Moyence",
-          "description": "Interactive Bachelor 3 course: clean a sales export in Excel, join it with its reference tables, summarise it with a PivotTable and build a dashboard from it.",
-          "ogTitle": "Data expert: from raw data to decision — Bachelor 3",
-          "ogDescription": "An interactive course to go from a raw sales export to a recommendation presented to the executive committee, with Excel and Microsoft 365.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Data expert: from raw data to decision",
-            "description": "Interactive Bachelor 3 course on data quality, lookup and aggregation, PivotTables and dashboards in Excel, applied to a company’s sales network.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT2H55M",
-            "courseMode": "online",
-            "inLanguage": "en",
-            "url": "https://asilidesign.fr/en/formations/b3-01-donnee-brute-decision"
-          }
-        }
-      }
-    },
-    {
-      "id": "formations-b3-02-formules-et-ia-analyste",
-      "path": "/formations/b3-02-formules-et-ia-analyste",
-      "index": false,
-      "changefreq": "monthly",
-      "priority": 0.8,
-      "lastmod": "2026-11-06",
-      "locales": {
-        "fr": {
-          "title": "Toutes les formules, puis l’IA analyste — Bachelor 3 — Tim Moyence",
-          "description": "Cours interactif de Bachelor 3 : toutes les formules Excel du manager, une page chacune, des exercices pas à pas, puis une IA à qui confier l’analyse et dont on vérifie les chiffres.",
-          "ogTitle": "Toutes les formules, puis l’IA analyste — Bachelor 3",
-          "ogDescription": "Un cours interactif pour maîtriser les formules d’Excel sur un vrai export de ventes, puis faire travailler une IA comme un analyste et vérifier ses résultats.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Toutes les formules, puis l’IA analyste",
-            "description": "Cours interactif de Bachelor 3 sur le nettoyage, la recherche, l’agrégation sous conditions, les dates, la médiane, le tableau croisé dynamique, les graphiques et le tableau de bord dans Excel, puis sur l’analyse confiée à une IA et sa vérification.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT2H35M",
-            "courseMode": "online",
-            "inLanguage": "fr",
-            "url": "https://asilidesign.fr/fr/formations/b3-02-formules-et-ia-analyste"
-          }
-        },
-        "en": {
-          "title": "Every formula, then the AI analyst — Bachelor 3 — Tim Moyence",
-          "description": "Interactive Bachelor 3 course: every Excel formula a manager needs, one page each, step-by-step exercises, then an AI to hand the analysis to and whose figures you check.",
-          "ogTitle": "Every formula, then the AI analyst — Bachelor 3",
-          "ogDescription": "An interactive course to master Excel formulas on a real sales export, then have an AI work like an analyst and check its results.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Every formula, then the AI analyst",
-            "description": "Interactive Bachelor 3 course on cleaning, lookup, conditional aggregation, dates, the median, PivotTables, charts and dashboards in Excel, then on handing the analysis to an AI and checking it.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT2H35M",
-            "courseMode": "online",
-            "inLanguage": "en",
-            "url": "https://asilidesign.fr/en/formations/b3-02-formules-et-ia-analyste"
-          }
-        }
-      }
-    },
-    {
-      "id": "formations-b3-03-traitement-de-texte",
-      "path": "/formations/b3-03-traitement-de-texte",
-      "index": false,
-      "changefreq": "monthly",
-      "priority": 0.8,
-      "lastmod": "2026-11-06",
-      "locales": {
-        "fr": {
-          "title": "Traitement de texte : mettre en forme et mettre en page — Bachelor — Tim Moyence",
-          "description": "Formation Bachelor interactive : importer et nettoyer un texte, styles, thème, en-tête, sections, numéros de page et PDF dans Word.",
-          "ogTitle": "Traitement de texte : mettre en forme et mettre en page — Bachelor",
-          "ogDescription": "Un cours interactif qui transforme une note brute en document Word propre, page après page.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Traitement de texte : mettre en forme et mettre en page",
-            "description": "Formation Bachelor interactive sur la mise en forme et la mise en page d’un document dans un traitement de texte.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT3H",
-            "courseMode": "online",
-            "inLanguage": "fr",
-            "url": "https://asilidesign.fr/fr/formations/b3-03-traitement-de-texte"
-          }
-        },
-        "en": {
-          "title": "Word processing: format and lay out — Bachelor — Tim Moyence",
-          "description": "Interactive Bachelor course: import and clean a text, styles, theme, header, sections, page numbers and PDF in Word.",
-          "ogTitle": "Word processing: format and lay out — Bachelor",
-          "ogDescription": "An interactive course that turns a raw note into a clean Word document, page after page.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Word processing: format and lay out",
-            "description": "Interactive Bachelor course on formatting and laying out a document in a word processor.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT3H",
-            "courseMode": "online",
-            "inLanguage": "en",
-            "url": "https://asilidesign.fr/en/formations/b3-03-traitement-de-texte"
-          }
-        }
-      }
-    },
-    {
-      "id": "formations-b3-04-publipostage",
-      "path": "/formations/b3-04-publipostage",
-      "index": false,
-      "changefreq": "monthly",
-      "priority": 0.8,
-      "lastmod": "2026-11-06",
-      "locales": {
-        "fr": {
-          "title": "Publipostage et e-mailing — Bachelor — Tim Moyence",
-          "description": "Formation Bachelor interactive : source de données, champs de fusion, filtres, règles, fusion en PDF et e-mailing depuis Word.",
-          "ogTitle": "Publipostage et e-mailing — Bachelor",
-          "ogDescription": "Un cours interactif qui envoie une lettre personnalisée à toute une liste de contacts, par la fusion de Word.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Publipostage et e-mailing",
-            "description": "Formation Bachelor interactive sur le publipostage, les champs de fusion, les règles et l’e-mailing.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT3H",
-            "courseMode": "online",
-            "inLanguage": "fr",
-            "url": "https://asilidesign.fr/fr/formations/b3-04-publipostage"
-          }
-        },
-        "en": {
-          "title": "Mail merge and e-mailing — Bachelor — Tim Moyence",
-          "description": "Interactive Bachelor course: data source, merge fields, filters, rules, merging to PDF and e-mailing from Word.",
-          "ogTitle": "Mail merge and e-mailing — Bachelor",
-          "ogDescription": "An interactive course that sends a personalised letter to a whole contact list, with Word’s mail merge.",
-          "jsonLd": {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            "name": "Mail merge and e-mailing",
-            "description": "Interactive Bachelor course on mail merge, merge fields, rules and e-mailing.",
-            "provider": {
-              "@id": "https://asilidesign.fr/#organization"
-            },
-            "isAccessibleForFree": true,
-            "duration": "PT3H",
-            "courseMode": "online",
-            "inLanguage": "en",
-            "url": "https://asilidesign.fr/en/formations/b3-04-publipostage"
           }
         }
       }

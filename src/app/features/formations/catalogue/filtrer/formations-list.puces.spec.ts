@@ -31,14 +31,14 @@ describe('CAT-04 · puces de parcours', () => {
   });
 
   it('CAT-04 · ne garde que la section de la puce choisie, et l annonce pressée', () => {
-    cliquerLaPuce(page(), 'Bachelor 3');
+    cliquerLaPuce(page(), 'BTS CG 2e année');
 
-    expect(titres()).toEqual(['Bachelor 3']);
-    expect(pressees()).toEqual(['Bachelor 3']);
+    expect(titres()).toEqual(['BTS CG 2e année']);
+    expect(pressees()).toEqual(['BTS CG 2e année']);
   });
 
   it('CAT-04 · rend toutes les sections quand on revient sur « Toutes »', () => {
-    cliquerLaPuce(page(), 'Bachelor 3');
+    cliquerLaPuce(page(), 'BTS CG 2e année');
     cliquerLaPuce(page(), 'Toutes');
 
     expect(titres()).toEqual(SECTIONS_ATTENDUES.map(([titre]) => titre));
@@ -71,7 +71,6 @@ describe('CAT-04 · puces de parcours', () => {
       ['Développeurs', 0, true],
       ['BTS CG 1re année', 0, true],
       ['BTS CG 2e année', 0, true],
-      ['Bachelor 3', 0, true],
     ]);
   });
 });

@@ -6595,36 +6595,6 @@
         <target>Read a conditional probability in a weighted tree and in a cross table, compute a total probability along every path, go back up the tree to find the probability of A given B, then justify that two events are independent. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
-    <unit id="formations-list.b3-03.title">
-      <segment>
-        <source>B3-03 — Traitement de texte : mettre en forme et mettre en page</source>
-        <target>B3-03 — Word processing: format and lay out</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-03.description">
-      <segment>
-        <source>Importer une note brute dans Word, la nettoyer marques ¶ affichées, poser les styles et le thème, régler paragraphes, listes, en-tête, pied, sections et numéros de page, puis l’enregistrer en PDF ; enfin confier la rédaction à une IA et relire avant de mettre en page. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
-        <target>Import a raw note into Word, clean it with paragraph marks shown, apply styles and the theme, set paragraphs, lists, header, footer, sections and page numbers, then save it as a PDF; finally hand the writing to an AI and proofread before laying it out. To follow in a guided session, with the code your teacher gives you.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-04.title">
-      <segment>
-        <source>B3-04 — Publipostage et e-mailing</source>
-        <target>B3-04 — Mail merge and e-mailing</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-04.description">
-      <segment>
-        <source>Lier une liste de contacts du tableur à une lettre type, insérer les champs de fusion, filtrer les destinataires, écrire une règle Si…Alors…Sinon, fusionner en documents et en PDF, puis envoyer par e-mailing ou en PDF joint ; enfin faire écrire la lettre type par une IA. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
-        <target>Link a spreadsheet contact list to a form letter, insert merge fields, filter recipients, write an If…Then…Else rule, merge into documents and PDFs, then send by e-mailing or as an attached PDF; finally have an AI write the form letter. To follow in a guided session, with the code your teacher gives you.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3.badge">
-      <segment>
-        <source>Bachelor 3 · Cours interactif</source>
-        <target>Bachelor 3 · Interactive course</target>
-      </segment>
-    </unit>
     <unit id="formations-list.b1-01.title">
       <segment>
         <source>B1-01 — Proportions et pourcentages</source>
@@ -6659,30 +6629,6 @@
       <segment>
         <source>Regrouper un fichier de ventes par un tableau croisé dynamique dans Excel, calculer le taux de marge par un champ calculé, résumer une série par la médiane, les quartiles et l’écart type, puis comparer deux séries par leurs boîtes à moustaches. Chaque notion s’explique d’abord par une image du quotidien. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Group a sales file with a pivot table in Excel, compute the markup rate with a calculated field, summarise a series by its median, quartiles and standard deviation, then compare two series with their box plots. Each idea is first explained with an everyday picture. To follow in a guided session, with the code given by your trainer.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-01.title">
-      <segment>
-        <source>B3-01 — Expert Data : de la donnée brute à la décision</source>
-        <target>B3-01 — Data expert: from raw data to decision</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-01.description">
-      <segment>
-        <source>Nettoyer un export de ventes dans Excel, le croiser avec ses référentiels, le résumer par un tableau croisé dynamique, puis bâtir un tableau de bord et une recommandation pour un comité de direction. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
-        <target>Clean a sales export in Excel, join it with its reference tables, summarise it with a PivotTable, then build a dashboard and a recommendation for an executive committee. To follow in a guided session, with the code your teacher gives you.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-02.title">
-      <segment>
-        <source>B3-02 — Toutes les formules, puis l’IA analyste</source>
-        <target>B3-02 — Every formula, then the AI analyst</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b3-02.description">
-      <segment>
-        <source>Toutes les formules Excel du manager, une page chacune : syntaxe, piège, exemple chiffré, et ce que chaque élément de l’infographie devient dans Excel ; puis nettoyer, relier, compter les jours ouvrés, croiser par un TCD et bâtir un tableau de bord, pas à pas. Enfin, confier l’analyse à une IA, la guider par son cahier de règles et vérifier ses chiffres. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
-        <target>Every Excel formula a manager needs, one page each: syntax, common trap, worked figures, and what each part of the infographic becomes in Excel; then clean, join, count working days, cross with a PivotTable and build a dashboard, step by step. Finally, hand the analysis to an AI, guide it with your rulebook and check its figures. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
     <unit id="formations-list.b2.format">
@@ -9900,12 +9846,6 @@
         <target>BTS CG year 2</target>
       </segment>
     </unit>
-    <unit id="formations.parcours.bachelor-3">
-      <segment>
-        <source>Bachelor 3</source>
-        <target>Bachelor year 3</target>
-      </segment>
-    </unit>
     <unit id="2204151401647317417">
       <segment>
         <source>{VAR_PLURAL, plural, =0 {Aucune formation} =1 {1 formation} other {<ph id="0" equiv="INTERPOLATION"/> formations}}</source>
@@ -9970,8 +9910,8 @@
     </unit>
     <unit id="navFormationCoursDetail">
       <segment>
-        <source>BTS CG &amp; Bachelor, en séance · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></source>
-        <target>BTS CG &amp; Bachelor, in class · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></target>
+        <source>BTS CG, en séance · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></source>
+        <target>BTS CG, in class · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></target>
       </segment>
     </unit>
     <unit id="formations.digitale.titre">
@@ -9988,8 +9928,8 @@
     </unit>
     <unit id="formations.cours.phrase">
       <segment>
-        <source>Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur.</source>
-        <target>Interactive BTS CG and Bachelor courses, taught in live sessions with your instructor.</target>
+        <source>Les cours interactifs du BTS CG, à suivre en séance avec votre formateur.</source>
+        <target>Interactive BTS CG courses, taught in live sessions with your instructor.</target>
       </segment>
     </unit>
     <unit id="realisationEnLigne">
@@ -10690,8 +10630,8 @@
     </unit>
     <unit id="besoinCours">
       <segment>
-        <source>Un cours BTS / Bachelor</source>
-        <target>A BTS / Bachelor course</target>
+        <source>Un cours BTS</source>
+        <target>A BTS course</target>
       </segment>
     </unit>
     <unit id="homeHeroTitreDebut">
@@ -12354,8 +12294,8 @@ End with the command you ran and its output, before and after the fix. If you co
     </unit>
     <unit id="formations.phrase">
       <segment>
-        <source>Des formations gratuites, rangées par public, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.</source>
-        <target>Free courses, sorted by audience, and the interactive BTS CG and Bachelor courses, taught in live sessions.</target>
+        <source>Des formations gratuites, rangées par public, et les cours interactifs du BTS CG, à suivre en séance.</source>
+        <target>Free courses, sorted by audience, and the interactive BTS CG courses, taught in live sessions.</target>
       </segment>
     </unit>
     <unit id="formations.digitale.phrase">
@@ -17416,6 +17356,30 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Chaque réponse allume une étoile de la Petite Ourse.</source>
         <target>Each answer lights a star of the Little Dipper.</target>
+      </segment>
+    </unit>
+    <unit id="maConstellationRedessiner">
+      <segment>
+        <source>En dessiner une autre</source>
+        <target>Draw another one</target>
+      </segment>
+    </unit>
+    <unit id="auditStepOnePhrase">
+      <segment>
+        <source>L’adresse de votre site et un e-mail ou un téléphone, rien d’autre.</source>
+        <target>Your website address and an email or a phone number, nothing else.</target>
+      </segment>
+    </unit>
+    <unit id="auditStepTwoPhrase">
+      <segment>
+        <source>Vos pages passent en revue en quelques minutes, sur les sept points ci-dessus.</source>
+        <target>Your pages are reviewed in a few minutes, against the seven points above.</target>
+      </segment>
+    </unit>
+    <unit id="auditStepThreePhrase">
+      <segment>
+        <source>Je relis tout moi-même, puis je vous envoie de quoi décider.</source>
+        <target>I review everything myself, then send you what you need to decide.</target>
       </segment>
     </unit>
   </file>
