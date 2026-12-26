@@ -33,7 +33,7 @@ const RACINE_BACK = racineDuBack({ env: process.env, racineFront: RACINE_FRONT }
 
 const COMPOSE = resolve(RACINE_FRONT, 'scripts/banc/banc.compose.yaml');
 
-const DOSSIER_JOURNAUX = resolve(RACINE_FRONT, 'test-results/banc');
+const DOSSIER_JOURNAUX = resolve(RACINE_FRONT, 'dist/banc-journaux');
 
 const JOURNAL_API = resolve(DOSSIER_JOURNAUX, 'api.log');
 

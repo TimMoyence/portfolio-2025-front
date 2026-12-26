@@ -52,7 +52,7 @@ const serveurSsr = [
 ];
 
 const serveursDuBanc = Object.entries(basesDuBanc).map(([langue, base]) => ({
-  command: `node dist/portfolio-app/server/${langue}/server.mjs`,
+  command: `node dist/banc/server/${langue}/server.mjs`,
   url: `${base}/${langue}/cours/rejoindre`,
   env: {
     PORT: new URL(base).port,
@@ -64,6 +64,7 @@ const serveursDuBanc = Object.entries(basesDuBanc).map(([langue, base]) => ({
 
 export default defineConfig({
   testDir: './e2e',
+  outputDir: banc ? 'dist/banc-traces' : 'test-results',
   testMatch: '**/*.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
@@ -78,6 +79,9 @@ export default defineConfig({
     baseURL: 'http://localhost:4200',
     trace: 'on-first-retry',
     locale: 'fr-FR',
+    launchOptions: {
+      args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
+    },
   },
   projects: [
     {

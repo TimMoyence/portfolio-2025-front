@@ -107,6 +107,7 @@
               "localize": ["en"]
             },
             "banc": {
+              "outputPath": "dist/banc",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
