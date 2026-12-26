@@ -35,6 +35,53 @@
   grid-column: 1 / -1;
 }
 
+.hypothese:has(.hypothese__demande) {
+  @include lecture.deux-colonnes {
+    grid-template-rows: auto auto 1fr;
+
+    .hypothese__jeu {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+    }
+
+    .hypothese__demande {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+}
+
+.hypothese__demande {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+
+  section {
+    @include lecture.lisere;
+    padding: 0.75rem 1rem;
+  }
+
+  section:last-child {
+    border-left-color: var(--teal-deep);
+  }
+
+  h3 {
+    @include lecture.sous-titre;
+    margin-bottom: 0.35rem;
+  }
+
+  del {
+    color: var(--text-mute);
+    text-decoration-line: line-through;
+  }
+
+  ins {
+    color: var(--text-strong);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .hypothese__nom {
   @include lecture.titre-d-etape;
 }

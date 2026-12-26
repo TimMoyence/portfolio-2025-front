@@ -208,6 +208,37 @@
       }
     }
   </div>
+
+  @if (!refaire() && resultat()) {
+    <div class="hypothese__demande">
+      <section>
+        <h3 i18n="@@hypothese.demande.avant">Avant</h3>
+        <p>
+          @for (morceau of hypothese().demande; track $index) {
+            @if (morceau.etat === 'retire') {
+              <del>{{ morceau.texte }}</del>
+            } @else if (morceau.etat === 'garde') {
+              {{ morceau.texte }}
+            }
+            &ngsp;
+          }
+        </p>
+      </section>
+      <section>
+        <h3 i18n="@@hypothese.demande.apres">Après</h3>
+        <p>
+          @for (morceau of hypothese().demande; track $index) {
+            @if (morceau.etat === 'ajoute') {
+              <ins>{{ morceau.texte }}</ins>
+            } @else if (morceau.etat === 'garde') {
+              {{ morceau.texte }}
+            }
+            &ngsp;
+          }
+        </p>
+      </section>
+    </div>
+  }
 </article>
 
 @if (!refaire() && resultat()) {

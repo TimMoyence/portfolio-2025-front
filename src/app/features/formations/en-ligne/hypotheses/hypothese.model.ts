@@ -71,12 +71,18 @@ interface Mise {
 
 export type NatureDuReleve = 'mesure' | 'pratique' | 'reponse';
 
+export interface MorceauDeDemande {
+  readonly etat: 'garde' | 'retire' | 'ajoute';
+  readonly texte: string;
+}
+
 interface HypotheseCommun extends Mise {
   readonly pratique: QuestionServie;
   readonly nom: string;
   readonly effet: EffetMesure;
   readonly montre?: Exclude<NatureDuReleve, 'mesure'>;
   readonly lecon: string;
+  readonly demande: readonly MorceauDeDemande[];
   readonly preuves: readonly Preuve[];
 }
 

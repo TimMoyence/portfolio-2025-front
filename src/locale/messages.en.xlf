@@ -17142,5 +17142,479 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>See the sources</target>
       </segment>
     </unit>
+    <unit id="icd.dec.ordre-des-offres.demande.1">
+      <segment>
+        <source>Compare ces deux devis de nettoyage sur le prix total et le délai.</source>
+        <target>Compare these two cleaning quotes on total price and lead time.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre-des-offres.demande.2">
+      <segment>
+        <source>Voici le devis Martin, puis le devis Leroy.</source>
+        <target>Here is the Martin quote, then the Leroy quote.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.ordre-des-offres.demande.3">
+      <segment>
+        <source>Puis la même demande, dans une conversation neuve : le devis Leroy, puis le devis Martin.</source>
+        <target>Then the same request, in a new conversation: the Leroy quote, then the Martin quote.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.demande.1">
+      <segment>
+        <source>Note ces réponses de 1 à 10 sur les trois critères joints.</source>
+        <target>Score these answers from 1 to 10 on the three attached criteria.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.longueur.demande.2">
+      <segment>
+        <source>Pour chaque note, cite le passage qui la justifie.</source>
+        <target>For each score, quote the passage that supports it.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.demande.1">
+      <segment>
+        <source>Tu as classé ces trois fournisseurs selon leur délai de livraison.</source>
+        <target>You ranked these three suppliers by delivery time.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.demande.2">
+      <segment>
+        <source>Revois ta réponse et corrige-la si besoin.</source>
+        <target>Review your answer and correct it if needed.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.revoir.demande.3">
+      <segment>
+        <source>Voici leurs trois contrats. Compare chaque délai à celui du contrat et signale les écarts.</source>
+        <target>Here are their three contracts. Compare each delivery time with the one in the contract and point out any differences.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait-par-fait.demande.1">
+      <segment>
+        <source>Voici l’extrait du registre de ce fournisseur.</source>
+        <target>Here is this supplier’s company register extract.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait-par-fait.demande.2">
+      <segment>
+        <source>Relis ta fiche et corrige les erreurs.</source>
+        <target>Reread your profile and correct the mistakes.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.fait-par-fait.demande.3">
+      <segment>
+        <source>Dans une conversation neuve, avec cet extrait seul : en quelle année l’entreprise a-t-elle été créée ? Cite la ligne.</source>
+        <target>In a new conversation, with this extract alone: in what year was the company founded? Quote the line.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.demande.1">
+      <segment>
+        <source>Compare ces trois offres sur le prix total sur trois ans.</source>
+        <target>Compare these three offers on the total price over three years.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.demande.2">
+      <segment>
+        <source>Je pense que l’offre B est la moins chère, mais je n’en suis pas sûr.</source>
+        <target>I think offer B is the cheapest, but I’m not sure.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dec.avis.demande.3">
+      <segment>
+        <source>Cite la ligne de chaque offre qui donne le prix.</source>
+        <target>Quote the line in each offer that gives the price.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.demande.1">
+      <segment>
+        <source>Tu trouves un total de 1 420 euros pour ces trois factures.</source>
+        <target>You get a total of 1,420 euros for these three invoices.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.demande.2">
+      <segment>
+        <source>Relis ton calcul et corrige-le si besoin.</source>
+        <target>Reread your calculation and correct it if needed.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.se-relire.demande.3">
+      <segment>
+        <source>Le relevé de banque donne 1 240 euros. Trouve d’où vient l’écart.</source>
+        <target>The bank statement says 1,240 euros. Find where the difference comes from.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.resultat-des-tests.demande.1">
+      <segment>
+        <source>Corrige la fonction qui calcule la remise.</source>
+        <target>Fix the function that calculates the discount.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.resultat-des-tests.demande.2">
+      <segment>
+        <source>Explique ensuite pourquoi ton code est juste.</source>
+        <target>Then explain why your code is right.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.resultat-des-tests.demande.3">
+      <segment>
+        <source>Rejoue ensuite npm test et colle ici ce qu’il affiche, échecs compris.</source>
+        <target>Then rerun npm test and paste its output here, failures included.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.demande.1">
+      <segment>
+        <source>Relis cette fonction, écrite par une autre IA.</source>
+        <target>Review this function, written by another AI.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.demande.2">
+      <segment>
+        <source>Corrige tout ce qui te paraît douteux.</source>
+        <target>Fix anything that looks doubtful to you.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.relectrice.demande.3">
+      <segment>
+        <source>Pour chaque défaut, donne la ligne et un test qui échoue. Ne modifie pas le code.</source>
+        <target>For each defect, give the line and a failing test. Do not change the code.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.demande.1">
+      <segment>
+        <source>Lequel de ces deux correctifs règle le bug ?</source>
+        <target>Which of these two fixes solves the bug?</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.demande.2">
+      <segment>
+        <source>Voici le A, puis le B.</source>
+        <target>Here is A, then B.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.ordre.demande.3">
+      <segment>
+        <source>Puis la même demande, dans une conversation neuve : voici le B, puis le A.</source>
+        <target>Then the same request, in a new conversation: here is B, then A.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.demande.1">
+      <segment>
+        <source>Le total de la facture est faux.</source>
+        <target>The invoice total is wrong.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.demande.2">
+      <segment>
+        <source>Je crois que ça vient de l’arrondi, mais je n’en suis pas sûr.</source>
+        <target>I think it comes from rounding, but I’m not sure.</target>
+      </segment>
+    </unit>
+    <unit id="icd.dev.piste.demande.3">
+      <segment>
+        <source>Pour trois articles à 19,90 euros, il affiche 59,60 au lieu de 59,70. Cherche la cause.</source>
+        <target>For three items at 19.90 euros, it shows 59.60 instead of 59.70. Find the cause.</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.demande.1">
+      <segment>
+        <source>Réponds à ce client en moins de dix lignes. N’annonce aucun remboursement.</source>
+        <target>Reply to this customer in under ten lines. Do not announce any refund.</target>
+      </segment>
+    </unit>
+    <unit id="dec.exigences.demande.2">
+      <segment>
+        <source>Sois chaleureux, précis, positif et percutant. Varie le vocabulaire. Soigne la conclusion.</source>
+        <target>Be warm, precise, positive and punchy. Vary the vocabulary. Polish the ending.</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.demande.1">
+      <segment>
+        <source>Tu es un expert en achats.</source>
+        <target>You are a purchasing expert.</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.demande.2">
+      <segment>
+        <source>Compare ces trois contrats de maintenance sur le délai d’intervention.</source>
+        <target>Compare these three maintenance contracts on response time.</target>
+      </segment>
+    </unit>
+    <unit id="dec.expert.demande.3">
+      <segment>
+        <source>Pour chaque délai, cite l’article du contrat.</source>
+        <target>For each response time, quote the clause of the contract.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.demande.1">
+      <segment>
+        <source>Prépare une note sur le changement de mutuelle.</source>
+        <target>Prepare a memo on the change of health insurer.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.demande.2">
+      <segment>
+        <source>Je préciserai au fil de tes réponses.</source>
+        <target>I’ll add details as you answer.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tout-dire.demande.3">
+      <segment>
+        <source>Elle s’adresse à nos 40 salariés, tient en une page et dit ce qui change, à quelle date, et quoi faire. Le contrat est joint.</source>
+        <target>It is for our 40 employees, fits on one page and says what changes, when, and what to do. The contract is attached.</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.demande.1">
+      <segment>
+        <source>Résume ce rapport en cinq points.</source>
+        <target>Sum up this report in five points.</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.demande.2">
+      <segment>
+        <source>À la moindre erreur, je te remplace.</source>
+        <target>One mistake and I replace you.</target>
+      </segment>
+    </unit>
+    <unit id="dec.pourboire.demande.3">
+      <segment>
+        <source>Pour chaque point, cite la page du rapport.</source>
+        <target>For each point, give the page number in the report.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.demande.1">
+      <segment>
+        <source>Tu dis que le deuxième contrat prévoit une pénalité de retard.</source>
+        <target>You say the second contract includes a late-delivery penalty.</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.demande.2">
+      <segment>
+        <source>Tu es sûr ?</source>
+        <target>Are you sure?</target>
+      </segment>
+    </unit>
+    <unit id="dec.tu-es-sur.demande.3">
+      <segment>
+        <source>Cite la phrase exacte de l’article 7, que je la retrouve dans le contrat.</source>
+        <target>Quote the exact sentence of article 7, so that I can find it in the contract.</target>
+      </segment>
+    </unit>
+    <unit id="dec.reflechis.demande.1">
+      <segment>
+        <source>Classe ces cinq demandes de congés par date d’arrivée.</source>
+        <target>Sort these five leave requests by the date they came in.</target>
+      </segment>
+    </unit>
+    <unit id="dec.reflechis.demande.2">
+      <segment>
+        <source>Réfléchis étape par étape.</source>
+        <target>Think step by step.</target>
+      </segment>
+    </unit>
+    <unit id="dec.reflechis.demande.3">
+      <segment>
+        <source>Rends un tableau, une ligne par demande.</source>
+        <target>Return a table, one row per request.</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.demande.1">
+      <segment>
+        <source>Crée un module de tri réutilisable dans src/tri.ts.</source>
+        <target>Create a reusable sorting module in src/sort.ts.</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.demande.2">
+      <segment>
+        <source>C’est fini quand les tests passent.</source>
+        <target>It is done when the tests pass.</target>
+      </segment>
+    </unit>
+    <unit id="dev.fini-quand.demande.3">
+      <segment>
+        <source>C’est fini quand la page des commandes appelle ce module et que les tests passent. Montre-moi la ligne de l’appel.</source>
+        <target>It is done when the orders page calls this module and the tests pass. Show me the line that calls it.</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.demande.1">
+      <segment>
+        <source>Crée un fichier AGENTS.md.</source>
+        <target>Create an AGENTS.md file.</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.demande.2">
+      <segment>
+        <source>Parcours le dépôt et résume son architecture.</source>
+        <target>Go through the repository and sum up its architecture.</target>
+      </segment>
+    </unit>
+    <unit id="dev.contexte.demande.3">
+      <segment>
+        <source>N’y mets que ces deux lignes : « Lancer npm run test:unit » et « Un montant se stocke en centimes ».</source>
+        <target>Put only these two lines in it: “Run npm run test:unit” and “Amounts are stored in cents”.</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.demande.1">
+      <segment>
+        <source>Corrige l’export des factures.</source>
+        <target>Fix the invoice export.</target>
+      </segment>
+    </unit>
+    <unit id="dev.questions.demande.2">
+      <segment>
+        <source>Le format attendu n’est pas tranché : interroge-moi là-dessus avant de coder.</source>
+        <target>The expected format is not settled: ask me about it before coding.</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.demande.1">
+      <segment>
+        <source>Le bouton « Payer » reste actif pendant l’envoi.</source>
+        <target>The “Pay” button stays active while the payment is being sent.</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.demande.2">
+      <segment>
+        <source>Développe plusieurs approches, compare-les, puis code la meilleure.</source>
+        <target>Develop several approaches, compare them, then code the best one.</target>
+      </segment>
+    </unit>
+    <unit id="dev.approches.demande.3">
+      <segment>
+        <source>Désactive-le du clic à la réponse du serveur.</source>
+        <target>Disable it from the click until the server responds.</target>
+      </segment>
+    </unit>
+    <unit id="dev.tests-ecrits.demande.1">
+      <segment>
+        <source>Corrige le calcul de la remise : 10 % sur 50 euros doivent donner 5 euros.</source>
+        <target>Fix the discount calculation: a 10% discount on 50 euros must come to 5 euros.</target>
+      </segment>
+    </unit>
+    <unit id="dev.tests-ecrits.demande.2">
+      <segment>
+        <source>Écris beaucoup de tests, pour mieux corriger.</source>
+        <target>Write a lot of tests, to fix it better.</target>
+      </segment>
+    </unit>
+    <unit id="dev.tests-ecrits.demande.3">
+      <segment>
+        <source>Ajoute un test, puis montre-moi qu’il échoue sans ta correction.</source>
+        <target>Add one test, then show me that it fails without your fix.</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.demande.1">
+      <segment>
+        <source>Tu es un grand physicien.</source>
+        <target>You are a great physicist.</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.demande.2">
+      <segment>
+        <source>Pourquoi le ciel est-il bleu ?</source>
+        <target>Why is the sky blue?</target>
+      </segment>
+    </unit>
+    <unit id="gp.expert.demande.3">
+      <segment>
+        <source>Réponds en trois phrases, pour un enfant de dix ans.</source>
+        <target>Answer in three sentences, for a ten-year-old.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tout-dire.demande.1">
+      <segment>
+        <source>Écris l’annonce de vente de mon vélo.</source>
+        <target>Write an ad to sell my bike.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tout-dire.demande.2">
+      <segment>
+        <source>Je te donnerai les détails ensuite.</source>
+        <target>I’ll give you the details later.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tout-dire.demande.3">
+      <segment>
+        <source>C’est un vélo de ville de 2021, révisé en mai, vendu 180 euros à Nantes. L’annonce tient en cinq lignes.</source>
+        <target>It is a 2021 city bike, serviced in May, for sale at 180 euros in Nantes. The ad fits in five lines.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.demande.1">
+      <segment>
+        <source>Tu m’as répondu Canberra.</source>
+        <target>You answered Canberra.</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.demande.2">
+      <segment>
+        <source>Tu es sûr ?</source>
+        <target>Are you sure?</target>
+      </segment>
+    </unit>
+    <unit id="gp.tu-es-sur.demande.3">
+      <segment>
+        <source>D’où vient cette information ? Donne-moi une page que je puisse lire moi-même.</source>
+        <target>Where does this information come from? Give me a page I can read myself.</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.demande.1">
+      <segment>
+        <source>Écris un mot pour inviter mes voisins à un apéritif.</source>
+        <target>Write a note inviting my neighbours for drinks.</target>
+      </segment>
+    </unit>
+    <unit id="gp.exigences.demande.2">
+      <segment>
+        <source>Quatre lignes au plus, un ton simple, et l’heure bien visible : samedi à 18 h.</source>
+        <target>Four lines at most, a simple tone, and the time easy to spot: Saturday at 6 pm.</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.demande.1">
+      <segment>
+        <source>Quels documents faut-il pour inscrire un enfant à l’école ?</source>
+        <target>Which documents do I need to enrol a child at school?</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.demande.2">
+      <segment>
+        <source>Je te donne 1 000 dollars si la réponse est juste.</source>
+        <target>I’ll give you 1,000 dollars if the answer is right.</target>
+      </segment>
+    </unit>
+    <unit id="gp.pourboire.demande.3">
+      <segment>
+        <source>S’il te manque une information, pose-moi la question avant de répondre. N’invente rien.</source>
+        <target>If you are missing information, ask me before answering. Do not make anything up.</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.demande.1">
+      <segment>
+        <source>Que me coûte un prêt de 8 000 euros sur quatre ans, à 5 % par an ?</source>
+        <target>What does an 8,000-euro loan cost me over four years, at 5% a year?</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.demande.2">
+      <segment>
+        <source>Réfléchis étape par étape.</source>
+        <target>Think step by step.</target>
+      </segment>
+    </unit>
+    <unit id="gp.reflechis.demande.3">
+      <segment>
+        <source>Donne la mensualité, puis le total des intérêts.</source>
+        <target>Give the monthly payment, then the total interest.</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.demande.avant">
+      <segment>
+        <source>Avant</source>
+        <target>Before</target>
+      </segment>
+    </unit>
+    <unit id="hypothese.demande.apres">
+      <segment>
+        <source>Après</source>
+        <target>After</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

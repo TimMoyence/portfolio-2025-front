@@ -60,6 +60,20 @@ Tâche terminée.`,
     },
     effet: 'depend',
     lecon: $localize`:@@dev.fini-quand.lecon:Donnez les tests à l’agent\u00a0: sans eux, il s’arrête trop tôt. Ajoutez une fin qu’aucun test ne dit à votre place\u00a0: quelle page appelle quel module.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dev.fini-quand.demande.1:Crée un module de tri réutilisable dans src/tri.ts.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dev.fini-quand.demande.2:C’est fini quand les tests passent.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dev.fini-quand.demande.3:C’est fini quand la page des commandes appelle ce module et que les tests passent. Montre-moi la ligne de l’appel.`,
+      },
+    ],
     preuves: [TESTS_A_PORTEE],
   },
   {
@@ -106,6 +120,17 @@ Tâche terminée.`,
     },
     effet: 'sans-effet',
     lecon: $localize`:@@dev.contexte.lecon:Écrivez vous-même ce fichier, court, avec ce que le code ne dit pas\u00a0: la commande à lancer, la règle que personne ne devine.`,
+    demande: [
+      { etat: 'garde', texte: $localize`:@@dev.contexte.demande.1:Crée un fichier AGENTS.md.` },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dev.contexte.demande.2:Parcours le dépôt et résume son architecture.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dev.contexte.demande.3:N’y mets que ces deux lignes\u00a0: «\u00a0Lancer npm run test:unit\u00a0» et «\u00a0Un montant se stocke en centimes\u00a0».`,
+      },
+    ],
     preuves: [FICHIER_DE_CONTEXTE],
   },
   {
@@ -158,6 +183,16 @@ Tâche terminée.`,
     },
     effet: 'aide',
     lecon: $localize`:@@dev.questions.lecon:Dites à l’agent de vous interroger avant de coder, et nommez ce que vous savez flou. Il ne s’en apercevra pas toujours seul.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dev.questions.demande.1:Corrige l’export des factures.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dev.questions.demande.2:Le format attendu n’est pas tranché\u00a0: interroge-moi là-dessus avant de coder.`,
+      },
+    ],
     preuves: [QUESTIONS_DE_L_AGENT],
   },
   {
@@ -218,6 +253,20 @@ Tâche terminée.`,
     },
     effet: 'dessert',
     lecon: $localize`:@@dev.approches.lecon:Gardez cette consigne pour un choix que vous voulez vraiment trancher. Sur une correction simple, dites plutôt ce qu’il faut changer.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dev.approches.demande.1:Le bouton «\u00a0Payer\u00a0» reste actif pendant l’envoi.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dev.approches.demande.2:Développe plusieurs approches, compare-les, puis code la meilleure.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dev.approches.demande.3:Désactive-le du clic à la réponse du serveur.`,
+      },
+    ],
     preuves: [PLUSIEURS_APPROCHES],
   },
   {
@@ -243,6 +292,20 @@ Tâche terminée.`,
     },
     effet: 'sans-effet',
     lecon: $localize`:@@dev.tests-ecrits.lecon:N’attendez pas de ces tests que l’agent corrige mieux aujourd’hui. Demandez-les pour les garder, et vérifiez qu’ils échouent sans la correction.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dev.tests-ecrits.demande.1:Corrige le calcul de la remise\u00a0: 10\u00a0% sur 50\u00a0euros doivent donner 5\u00a0euros.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dev.tests-ecrits.demande.2:Écris beaucoup de tests, pour mieux corriger.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dev.tests-ecrits.demande.3:Ajoute un test, puis montre-moi qu’il échoue sans ta correction.`,
+      },
+    ],
     preuves: [TESTS_ECRITS_PAR_L_AGENT],
   },
 ];

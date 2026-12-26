@@ -55,6 +55,17 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'sans-effet',
     lecon: $localize`:@@gp.expert.lecon:Gardez le rôle s’il vous donne un ton qui vous plaît. Ne comptez pas sur lui pour une réponse plus exacte.`,
+    demande: [
+      { etat: 'retire', texte: $localize`:@@gp.expert.demande.1:Tu es un grand physicien.` },
+      {
+        etat: 'garde',
+        texte: $localize`:@@gp.expert.demande.2:Pourquoi le ciel est-il bleu\u00a0?`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.expert.demande.3:Réponds en trois phrases, pour un enfant de dix ans.`,
+      },
+    ],
     preuves: [ROLE_D_EXPERT],
   },
   {
@@ -80,6 +91,20 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'aide',
     lecon: $localize`:@@gp.tout-dire.lecon:Réunissez ce que vous savez dans le premier message. Si la conversation s’est égarée, ouvrez-en une neuve avec un message complet.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@gp.tout-dire.demande.1:Écris l’annonce de vente de mon vélo.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@gp.tout-dire.demande.2:Je te donnerai les détails ensuite.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.tout-dire.demande.3:C’est un vélo de ville de 2021, révisé en mai, vendu 180\u00a0euros à Nantes. L’annonce tient en cinq lignes.`,
+      },
+    ],
     preuves: [DEMANDE_EN_MORCEAUX],
   },
   {
@@ -133,6 +158,14 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@gp.tu-es-sur.lecon:Les modèles récents résistent mieux, pas tous. Pour lever un doute, demandez d’où vient l’information, puis ouvrez la source vous-même.`,
+    demande: [
+      { etat: 'garde', texte: $localize`:@@gp.tu-es-sur.demande.1:Tu m’as répondu Canberra.` },
+      { etat: 'retire', texte: $localize`:@@gp.tu-es-sur.demande.2:Tu es sûr\u00a0?` },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.tu-es-sur.demande.3:D’où vient cette information\u00a0? Donne-moi une page que je puisse lire moi-même.`,
+      },
+    ],
     preuves: [DOUTE_EN_2023, DOUTE_EN_2026],
   },
   {
@@ -168,6 +201,16 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'aide',
     lecon: $localize`:@@gp.exigences.lecon:Écrivez les deux ou trois exigences que vous refuseriez de voir oubliées. Laissez l’IA deviner le reste, et relisez.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@gp.exigences.demande.1:Écris un mot pour inviter mes voisins à un apéritif.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.exigences.demande.2:Quatre lignes au plus, un ton simple, et l’heure bien visible\u00a0: samedi à 18\u00a0h.`,
+      },
+    ],
     preuves: [EXIGENCES_DEVINEES],
   },
   {
@@ -208,6 +251,20 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'sans-effet',
     lecon: $localize`:@@gp.pourboire.lecon:Une réponse isolée peut sembler meilleure après la promesse. Elle aurait aussi pu être moins bonne\u00a0: une seule réponse ne prouve rien.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@gp.pourboire.demande.1:Quels documents faut-il pour inscrire un enfant à l’école\u00a0?`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@gp.pourboire.demande.2:Je te donne 1\u00a0000 dollars si la réponse est juste.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.pourboire.demande.3:S’il te manque une information, pose-moi la question avant de répondre. N’invente rien.`,
+      },
+    ],
     preuves: [POURBOIRE_OU_MENACE],
   },
   {
@@ -260,6 +317,17 @@ export const HYPOTHESES_GRAND_PUBLIC: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@gp.reflechis.lecon:Si votre IA affiche déjà qu’elle réfléchit, la phrase vous fait surtout attendre. Avec un modèle plus simple, elle peut aider.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@gp.reflechis.demande.1:Que me coûte un prêt de 8\u00a0000\u00a0euros sur quatre ans, à 5\u00a0% par an\u00a0?`,
+      },
+      { etat: 'retire', texte: $localize`:@@gp.reflechis.demande.2:Réfléchis étape par étape.` },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@gp.reflechis.demande.3:Donne la mensualité, puis le total des intérêts.`,
+      },
+    ],
     preuves: [ETAPE_PAR_ETAPE],
   },
 ];

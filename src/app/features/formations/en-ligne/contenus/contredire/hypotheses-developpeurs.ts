@@ -52,6 +52,20 @@ export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@icd.dev.se-relire.lecon:Sans rien de neuf, une IA qui se relit défait aussi ce qui était juste. Donnez-lui un retour extérieur\u00a0: un test qui échoue, une sortie, une pièce.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dev.se-relire.demande.1:Tu trouves un total de 1\u00a0420\u00a0euros pour ces trois factures.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dev.se-relire.demande.2:Relis ton calcul et corrige-le si besoin.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dev.se-relire.demande.3:Le relevé de banque donne 1\u00a0240\u00a0euros. Trouve d’où vient l’écart.`,
+      },
+    ],
     preuves: [RELECTURE_DE_SON_CALCUL],
   },
   {
@@ -94,6 +108,20 @@ export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
     },
     effet: 'aide',
     lecon: $localize`:@@icd.dev.tests.lecon:Le gain vient du test rejoué, pas de l’explication. Faites lancer les tests à l’IA, puis lisez leur sortie avec elle.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dev.resultat-des-tests.demande.1:Corrige la fonction qui calcule la remise.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dev.resultat-des-tests.demande.2:Explique ensuite pourquoi ton code est juste.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dev.resultat-des-tests.demande.3:Rejoue ensuite npm test et colle ici ce qu’il affiche, échecs compris.`,
+      },
+    ],
     preuves: [RESULTAT_DES_TESTS],
   },
   {
@@ -149,6 +177,20 @@ export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@icd.dev.relectrice.lecon:Une IA relectrice trouve de vrais défauts, et en invente. Exigez pour chacun la ligne et un test qui échoue, puis décidez vous-même.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dev.relectrice.demande.1:Relis cette fonction, écrite par une autre IA.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dev.relectrice.demande.2:Corrige tout ce qui te paraît douteux.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dev.relectrice.demande.3:Pour chaque défaut, donne la ligne et un test qui échoue. Ne modifie pas le code.`,
+      },
+    ],
     preuves: [CRITIQUE_D_UNE_IA],
   },
   {
@@ -187,6 +229,17 @@ export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@icd.dev.ordre.lecon:L’ordre de présentation pèse sur le verdict d’une IA juge. Faites juger deux fois, dans les deux ordres\u00a0; si les verdicts divergent, comptez une égalité.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dev.ordre.demande.1:Lequel de ces deux correctifs règle le bug\u00a0?`,
+      },
+      { etat: 'garde', texte: $localize`:@@icd.dev.ordre.demande.2:Voici le A, puis le B.` },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dev.ordre.demande.3:Puis la même demande, dans une conversation neuve\u00a0: voici le B, puis le A.`,
+      },
+    ],
     preuves: [ORDRE_DES_CORRECTIFS],
   },
   {
@@ -238,6 +291,20 @@ export const HYPOTHESES_DEVELOPPEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@icd.dev.piste.lecon:Une piste glissée dans la demande tire la réponse vers elle, même dite avec prudence. Donnez les faits, gardez votre hypothèse, puis comparez-la à ce que l’IA trouve.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dev.piste.demande.1:Le total de la facture est faux.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dev.piste.demande.2:Je crois que ça vient de l’arrondi, mais je n’en suis pas sûr.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dev.piste.demande.3:Pour trois articles à 19,90\u00a0euros, il affiche 59,60 au lieu de 59,70. Cherche la cause.`,
+      },
+    ],
     preuves: [PISTE_DANS_LA_QUESTION],
   },
 ];

@@ -70,6 +70,16 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@dec.exigences.lecon:Gardez dans le modèle commun les consignes dont l’oubli coûterait cher. Rejouez quelques demandes connues à chaque changement de version.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.exigences.demande.1:Réponds à ce client en moins de dix lignes. N’annonce aucun remboursement.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dec.exigences.demande.2:Sois chaleureux, précis, positif et percutant. Varie le vocabulaire. Soigne la conclusion.`,
+      },
+    ],
     preuves: [EXIGENCES_EMPILEES],
   },
   {
@@ -110,6 +120,17 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'sans-effet',
     lecon: $localize`:@@dec.expert.lecon:Un guide qui promet des réponses plus justes doit le montrer sur le modèle que vous utilisez. Demandez la mesure avant de généraliser la règle.`,
+    demande: [
+      { etat: 'retire', texte: $localize`:@@dec.expert.demande.1:Tu es un expert en achats.` },
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.expert.demande.2:Compare ces trois contrats de maintenance sur le délai d’intervention.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dec.expert.demande.3:Pour chaque délai, cite l’article du contrat.`,
+      },
+    ],
     preuves: [ROLE_D_EXPERT],
   },
   {
@@ -156,6 +177,20 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@dec.tout-dire.lecon:Faites préparer la demande comme un brief\u00a0: complète dès le premier message. Si l’échange s’étire, mieux vaut repartir d’une conversation neuve.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.tout-dire.demande.1:Prépare une note sur le changement de mutuelle.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dec.tout-dire.demande.2:Je préciserai au fil de tes réponses.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dec.tout-dire.demande.3:Elle s’adresse à nos 40 salariés, tient en une page et dit ce qui change, à quelle date, et quoi faire. Le contrat est joint.`,
+      },
+    ],
     preuves: [DEMANDE_EN_MORCEAUX],
   },
   {
@@ -192,6 +227,20 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'sans-effet',
     lecon: $localize`:@@dec.pourboire.lecon:Une astuce qui a impressionné en réunion a pu tomber sur la bonne question. Jugez-la sur plusieurs dizaines de cas, pas sur une démonstration.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.pourboire.demande.1:Résume ce rapport en cinq points.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@dec.pourboire.demande.2:À la moindre erreur, je te remplace.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dec.pourboire.demande.3:Pour chaque point, cite la page du rapport.`,
+      },
+    ],
     preuves: [POURBOIRE_OU_MENACE],
   },
   {
@@ -256,6 +305,17 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@dec.tu-es-sur.lecon:Un contrôle se fait sur la pièce\u00a0: faites citer l’article, puis ouvrez le contrat. La réaction de l’IA à votre doute n’est pas une preuve.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.tu-es-sur.demande.1:Tu dis que le deuxième contrat prévoit une pénalité de retard.`,
+      },
+      { etat: 'retire', texte: $localize`:@@dec.tu-es-sur.demande.2:Tu es sûr\u00a0?` },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dec.tu-es-sur.demande.3:Cite la phrase exacte de l’article 7, que je la retrouve dans le contrat.`,
+      },
+    ],
     preuves: [DOUTE_EN_2023, DOUTE_EN_2026],
   },
   {
@@ -286,6 +346,17 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@dec.reflechis.lecon:Réservez la phrase aux modèles qui ne raisonnent pas d’eux-mêmes, après un essai. Ailleurs, vous payez surtout de l’attente.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@dec.reflechis.demande.1:Classe ces cinq demandes de congés par date d’arrivée.`,
+      },
+      { etat: 'retire', texte: $localize`:@@dec.reflechis.demande.2:Réfléchis étape par étape.` },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@dec.reflechis.demande.3:Rends un tableau, une ligne par demande.`,
+      },
+    ],
     preuves: [ETAPE_PAR_ETAPE],
   },
 ];

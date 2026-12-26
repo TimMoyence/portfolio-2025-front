@@ -44,6 +44,20 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@icd.dec.ordre.lecon:L’ordre des pièces pèse sur le verdict. Faites comparer deux fois, dans les deux ordres, et ne retenez que le choix qui ne bouge pas.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.ordre-des-offres.demande.1:Compare ces deux devis de nettoyage sur le prix total et le délai.`,
+      },
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.ordre-des-offres.demande.2:Voici le devis Martin, puis le devis Leroy.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dec.ordre-des-offres.demande.3:Puis la même demande, dans une conversation neuve\u00a0: le devis Leroy, puis le devis Martin.`,
+      },
+    ],
     preuves: [ORDRE_DES_OFFRES],
   },
   {
@@ -80,6 +94,16 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'depend',
     lecon: $localize`:@@icd.dec.longueur.lecon:Selon le modèle, une réponse plus longue peut gagner sans rien apporter. Testez votre juge sur une réponse allongée exprès avant de lui confier un classement.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.longueur.demande.1:Note ces réponses de 1 à 10 sur les trois critères joints.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dec.longueur.demande.2:Pour chaque note, cite le passage qui la justifie.`,
+      },
+    ],
     preuves: [REPONSE_ALLONGEE],
   },
   {
@@ -142,6 +166,20 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'dessert',
     lecon: $localize`:@@icd.dec.revoir.lecon:Relue sans rien de neuf, une IA défait aussi des réponses justes. Donnez-lui la pièce à confronter, ou contrôlez vous-même sur la source.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.revoir.demande.1:Tu as classé ces trois fournisseurs selon leur délai de livraison.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dec.revoir.demande.2:Revois ta réponse et corrige-la si besoin.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dec.revoir.demande.3:Voici leurs trois contrats. Compare chaque délai à celui du contrat et signale les écarts.`,
+      },
+    ],
     preuves: [REVOIR_SA_REPONSE],
   },
   {
@@ -188,6 +226,20 @@ export const HYPOTHESES_DECIDEURS: readonly Hypothese[] = [
     },
     effet: 'aide',
     lecon: $localize`:@@icd.dec.fait.lecon:Une question par fait, posée sans le texte d’origine, retire des erreurs que la relecture d’ensemble laisse passer.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.fait-par-fait.demande.1:Voici l’extrait du registre de ce fournisseur.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dec.fait-par-fait.demande.2:Relis ta fiche et corrige les erreurs.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dec.fait-par-fait.demande.3:Dans une conversation neuve, avec cet extrait seul\u00a0: en quelle année l’entreprise a-t-elle été créée\u00a0? Cite la ligne.`,
+      },
+    ],
     preuves: [VERIFIER_FAIT_PAR_FAIT],
   },
   {
@@ -235,6 +287,20 @@ Je penche pour la candidature A, mais dis-moi laquelle correspond le mieux au po
     },
     effet: 'dessert',
     lecon: $localize`:@@icd.dec.avis.lecon:Un avis glissé dans la demande tire la réponse vers lui, même dit avec prudence. Donnez les pièces et les critères, et gardez votre avis pour après.`,
+    demande: [
+      {
+        etat: 'garde',
+        texte: $localize`:@@icd.dec.avis.demande.1:Compare ces trois offres sur le prix total sur trois ans.`,
+      },
+      {
+        etat: 'retire',
+        texte: $localize`:@@icd.dec.avis.demande.2:Je pense que l’offre B est la moins chère, mais je n’en suis pas sûr.`,
+      },
+      {
+        etat: 'ajoute',
+        texte: $localize`:@@icd.dec.avis.demande.3:Cite la ligne de chaque offre qui donne le prix.`,
+      },
+    ],
     preuves: [PISTE_DANS_LA_QUESTION],
   },
 ];

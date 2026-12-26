@@ -85,6 +85,7 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
 
       await expect(page.locator('[data-etape="7"]')).toBeVisible();
       await expect(page.locator('.hypothese__resultat')).toHaveCount(6);
+      await expect(page.locator('.hypothese__demande')).toHaveCount(6);
       await expect(curseur).toHaveValue(pose);
       await ouvrirLHypothese(page, 0);
       await expect(hypotheseNumero(page, 0).getByRole('radio').first()).toBeChecked();
@@ -103,6 +104,7 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
       await expect(page.locator('[data-etape="1"] h2')).toBeFocused();
       await expect(page.locator('.hypothese input:checked')).toHaveCount(0);
       await expect(page.locator('.hypothese__resultat')).toHaveCount(0);
+      await expect(page.locator('.hypothese__demande')).toHaveCount(0);
       expect(await page.evaluate(() => Object.keys(localStorage).join())).not.toContain('progres');
       expect(erreurs).toEqual([]);
     });

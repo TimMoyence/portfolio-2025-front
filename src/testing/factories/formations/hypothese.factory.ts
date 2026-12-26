@@ -21,6 +21,10 @@ const COMMUN = {
   situation: 'Deux demandes, une seule question.',
   effet: 'sans-effet',
   lecon: 'Décrivez votre situation.',
+  demande: [
+    { etat: 'garde', texte: 'Aide-moi à choisir un vélo.' },
+    { etat: 'ajoute', texte: 'Je fais dix kilomètres par jour.' },
+  ],
   preuves: [
     {
       etude: buildEtude(),
