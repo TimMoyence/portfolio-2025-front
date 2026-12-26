@@ -73,9 +73,7 @@
     </button>
   </form>
 
-  <p class="atelier__echec" role="alert">{{ echec() }}</p>
-
-  <div class="avis" role="status">
+  <div class="avis" [attr.role]="echec() === '' ? 'status' : null">
     @for (passage of avis()?.passagesEcartes; track $index) {
       <p class="avis__ecarte" i18n="@@atelier.passageEcarte">
         Cette phrase s’adresse au correcteur, elle n’a pas été lue&nbsp;: «&nbsp;{{
@@ -84,7 +82,7 @@
       </p>
     }
     @if (criteres().length > 0) {
-      <ul [appDansLaVue]="avis() !== null">
+      <ul [appDansLaVue]="avis() !== null && echec() === ''">
         @for (critere of criteres(); track critere.id) {
           <li class="avis__critere" [attr.data-etat]="critere.etat">
             <strong>{{ enClair[critere.etat] }}</strong
@@ -118,6 +116,8 @@
       </ul>
     }
   </div>
+
+  <p class="atelier__echec" role="alert">{{ echec() }}</p>
 
   <details
     #corrige

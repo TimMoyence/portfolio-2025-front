@@ -1,8 +1,6 @@
 import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort } from '../../../../../testing/formations/atelier-monte';
 import { etapesMontees } from '../../../../../testing/formations/etapes-montees';
-import { hypothesesDe } from '../../../../../testing/formations/hypotheses-montees';
-import { poserDansLaPage } from '../../../../../testing/formations/repondre-dans-la-page';
 import { rendreLaPolitique } from '../../../../../testing/page/politique-de-confidentialite';
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { VERSIONS_DES_TEXTES_LEGAUX } from '../../../../core/config/textes-legaux';
@@ -10,7 +8,7 @@ import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formatio
 import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const PROMESSE =
-  'Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après.';
+  'Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après.';
 
 const suit = (avant: Element | null, apres: Element | null): boolean =>
   avant !== null &&
@@ -19,26 +17,14 @@ const suit = (avant: Element | null, apres: Element | null): boolean =>
 
 describe('MES-2 · dire ce qui est gardé et compté', () => {
   for (const slug of FORMATIONS_A_HYPOTHESES) {
-    it(`${slug} → chaque hypothèse sans réponse porte la phrase, avant son bouton`, async () => {
-      const { page } = await etapesMontees(slug, '/#etape-4');
-      const hypotheses = [...page.querySelectorAll('.hypothese')];
+    it(`${slug} → le Départ porte la phrase, avant « Commencer »`, async () => {
+      const montees = await etapesMontees(slug);
+      const promesse = montees.etape().querySelector('.depart__note');
 
-      expect(hypotheses.length).toBe(hypothesesDe(slug).length);
-      for (const hypothese of hypotheses) {
-        const promesse = hypothese.querySelector('.hypothese__promesse');
-
-        expect(texteDe(promesse)).toBe(PROMESSE);
-        expect(suit(promesse, hypothese.querySelector('.hypothese__valider'))).toBeTrue();
-      }
+      expect(texteDe(promesse)).toBe(PROMESSE);
+      expect(suit(promesse, montees.etape().querySelector('a[href*="#etape-2"]'))).toBeTrue();
     });
   }
-
-  it('hypothèse répondue → la phrase laisse la place au résultat', async () => {
-    const montees = await etapesMontees('prompt-grand-public', '/#etape-2');
-    await poserDansLaPage(montees, hypothesesDe('prompt-grand-public')[0], 'faux');
-
-    expect(montees.etape().querySelector('.hypothese__promesse')).toBeNull();
-  });
 
   it('atelier → OpenAI, puis ce que garde le navigateur, jamais la phrase des hypothèses', () => {
     const texte = monterAvecLePort(createAtelierPortStub()).texte();
@@ -49,7 +35,7 @@ describe('MES-2 · dire ce qui est gardé et compté', () => {
         '«\u00a0Tout effacer\u00a0»',
       ),
     );
-    expect(texte).not.toContain('Vos réponses restent dans ce navigateur');
+    expect(texte).not.toMatch(/Vos réponses .*restent dans ce navigateur/);
   });
 
   for (const { slug } of FORMATIONS_EN_LIGNE) {

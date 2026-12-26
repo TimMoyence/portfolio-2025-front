@@ -40,7 +40,6 @@ describe('ETA-1 · chaque hypothèse se refait sur un cas neuf', () => {
         expect(texteDe(refaire?.querySelector('.refaire__verdict'))).toBe(
           issue === 'juste' ? 'Bien vu' : 'Pas encore',
         );
-        expect(texteDe(refaire?.querySelector('.refaire__lecon'))).toBe(enLigne(hypothese.lecon));
         const champs = [...(refaire?.querySelectorAll('fieldset, input[type="range"]') ?? [])];
         expect(champs.length).toBeGreaterThan(0);
         expect(champs.every((champ) => champ.matches(':disabled'))).toBeTrue();

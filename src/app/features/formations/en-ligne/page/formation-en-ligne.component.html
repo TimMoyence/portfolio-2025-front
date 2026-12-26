@@ -58,6 +58,10 @@
             Posez votre hypothèse, puis lisez la mesure&nbsp;: chaque résultat s’ouvre sous votre
             réponse. Rien n’est noté.
           </p>
+          <p class="depart__note" i18n="@@hypothese.promesse">
+            Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans
+            savoir de qui il s’agit, si une réponse est juste avant et après.
+          </p>
         }
         @if (progres().etape === 1) {
           <div class="depart__actions">
@@ -94,6 +98,14 @@
         [etats]="progres().criteres.atelier"
         (fini)="noter('atelier', $event)"
       />
+      @if (refaireOuvert()) {
+        <h3 class="partie__nom" i18n="@@formation.partie.refaire">À vous de refaire</h3>
+        <app-atelier
+          [slug]="slugDuRefaire()"
+          [etats]="progres().criteres.refaire"
+          (fini)="noter('refaire', $event)"
+        />
+      }
     </section>
 
     @if (contenu.cas; as cas) {
@@ -148,14 +160,6 @@
               </ul>
             }
             @if (passage.tableau; as tableau) {
-              <ul class="mesures__barres" aria-hidden="true">
-                @for (ligne of tableau.lignes; track ligne.intitule) {
-                  <li class="mesures__paire">
-                    <p class="mesures__intitule">{{ ligne.intitule }}</p>
-                    <app-schema [barres]="ligne.notes | barresDesNotes: tableau.noms" />
-                  </li>
-                }
-              </ul>
               <table class="mesures">
                 <caption>
                   {{
@@ -190,31 +194,6 @@
       </section>
     }
 
-    <section class="partie" [appEtape]="numeroDe('refaire')" [affichee]="affichee()">
-      <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.refaire">À vous de refaire</h2>
-      @if (refaireOuvert()) {
-        <app-atelier
-          [slug]="slugDuRefaire()"
-          [etats]="progres().criteres.refaire"
-          (fini)="noter('refaire', $event)"
-        />
-      } @else {
-        <div class="partie__texte">
-          <p i18n="@@formation.refaire.attente">
-            Il s’ouvre une fois votre première réponse corrigée.
-          </p>
-          <a
-            class="link-arrow atelier__lien"
-            [routerLink]="[]"
-            [fragment]="fragment(numeroDe('atelier'))"
-            queryParamsHandling="preserve"
-            i18n="@@formation.refaire.versLAtelier"
-            >Aller à l’atelier</a
-          >
-        </div>
-      }
-    </section>
-
     <section class="bilan" [appEtape]="numeroDe('bilan')" [affichee]="affichee()">
       <h2 class="bilan__nom" tabindex="-1" i18n="@@formation.partie.bilan">Bilan</h2>
       <app-bilan [lecture]="lecture" [progres]="progres()" (revoir)="revue.set($event)" />
@@ -235,27 +214,52 @@
           Ce que cette méthode ne fait pas
         </h3>
         <div class="partie__texte">
-          <ul class="formation__liste">
-            @for (limite of contenu.limites; track limite) {
-              <li>{{ limite }}</li>
-            }
-          </ul>
+          <details class="repli">
+            <summary i18n="@@formation.limites.voir">Voir les limites</summary>
+            <ul class="formation__liste">
+              @for (limite of contenu.limites; track limite) {
+                <li>{{ limite }}</li>
+              }
+            </ul>
+          </details>
         </div>
       </section>
 
       <section class="partie">
         <h3 class="partie__nom" i18n="@@formation.partie.sources">Sources</h3>
         <div class="partie__texte">
-          @if (contenu.hypotheses) {
-            <details class="sources">
-              <summary i18n="@@formation.sources.voir">
-                Voir les études citées&nbsp;: leurs titres donnent des réponses
-              </summary>
-              <ng-container [ngTemplateOutlet]="listeDesSources" />
-            </details>
-          } @else {
-            <ng-container [ngTemplateOutlet]="listeDesSources" />
-          }
+          <details class="repli sources">
+            <summary>
+              @if (contenu.cas) {
+                <ng-container i18n="@@formation.sources.voirLesSources"
+                  >Voir les sources</ng-container
+                >
+              } @else {
+                <ng-container i18n="@@formation.sources.voir"
+                  >Voir les études citées&nbsp;: leurs titres donnent des réponses</ng-container
+                >
+              }
+            </summary>
+            <ul class="formation__liste">
+              @for (source of sources(); track source.lien) {
+                <li class="source">
+                  <a
+                    [href]="source.lien"
+                    [attr.lang]="contenu.cas ? null : 'en'"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ source.titre }}</a
+                  >,
+                  @if (source.nature === 'publie') {
+                    <ng-container i18n="@@formation.source.publiee">publié le</ng-container>
+                  } @else {
+                    <ng-container i18n="@@formation.source.consultee">consulté le</ng-container>
+                  }
+                  <time [attr.datetime]="source.date"> {{ source.date | dateDuSite }}</time>
+                </li>
+              }
+            </ul>
+          </details>
         </div>
       </section>
 
@@ -334,27 +338,5 @@
         }
       </nav>
     }
-
-    <ng-template #listeDesSources>
-      <ul class="formation__liste">
-        @for (source of sources(); track source.lien) {
-          <li class="source">
-            <a
-              [href]="source.lien"
-              [attr.lang]="contenu.hypotheses ? 'en' : null"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{ source.titre }}</a
-            >,
-            @if (source.nature === 'publie') {
-              <ng-container i18n="@@formation.source.publiee">publié le</ng-container>
-            } @else {
-              <ng-container i18n="@@formation.source.consultee">consulté le</ng-container>
-            }
-            <time [attr.datetime]="source.date"> {{ source.date | dateDuSite }}</time>
-          </li>
-        }
-      </ul>
-    </ng-template>
   </article>
 }

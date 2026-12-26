@@ -11,9 +11,9 @@ import type { SlugDeFormation } from '../../../../core/config/formations/formati
 import { TITRES } from '../contenus/titres';
 
 const FORMATION = 'prompt-grand-public';
-const BILAN = 10;
+const BILAN = 9;
 const A_CAS_REEL = 'automatiser-avec-ia';
-const BILAN_A_CAS_REEL = 6;
+const BILAN_A_CAS_REEL = 5;
 const HYPOTHESES = hypothesesDe(FORMATION);
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
@@ -168,23 +168,22 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
 
   it('refaire corrigé aussi → les deux ateliers, chacun sous son nom', async () => {
     const montees = await atelierCorrige(A_CAS_REEL);
-    await montees.aller('/#etape-5');
-    await montees.corriger();
+    await montees.corriger(1);
     await montees.aller(`/#etape-${BILAN_A_CAS_REEL}`);
 
     expect(textes(montees.etape(), '.criteres h4')).toEqual(['Atelier', 'À refaire']);
     expect(montees.etape().querySelectorAll('.criteres li').length).toBe(6);
   });
 
-  it('pratique changée → nommée après les points, puis la méthode, les limites, les sources, la suite', async () => {
+  it('pratique changée → nommée en tête, puis les points, la méthode, les limites, les sources, la suite', async () => {
     const montees = await etapesMontees(FORMATION);
     await poser(montees, 1, 'faux');
     await montees.presser('Je change ma façon de faire');
     await montees.aller(`/#etape-${BILAN}`);
     const texte = texteDe(montees.etape());
     const ordre = [
-      'À revoir',
       `Vous changez 1 pratique\u00a0: ${enLigne(HYPOTHESES[0].nom)}`,
+      'À revoir',
       'La méthode à copier',
       'Ce que cette méthode ne fait pas',
       'Sources',
@@ -196,11 +195,11 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
   });
 
   for (const [slug, etape, suivante] of [
-    ['prompt-grand-public', 10, 'automatiser-avec-ia'],
-    ['prompt-decideurs', 10, 'audit-seo-diy'],
-    ['audit-seo-diy', 6, 'ia-contredit-ia-decideurs'],
-    ['prompt-developpeurs', 9, 'prouver-son-code-avec-une-ia'],
-    ['prouver-son-code-avec-une-ia', 6, 'ia-contredit-ia-developpeurs'],
+    ['prompt-grand-public', 9, 'automatiser-avec-ia'],
+    ['prompt-decideurs', 9, 'audit-seo-diy'],
+    ['audit-seo-diy', 5, 'ia-contredit-ia-decideurs'],
+    ['prompt-developpeurs', 8, 'prouver-son-code-avec-une-ia'],
+    ['prouver-son-code-avec-une-ia', 5, 'ia-contredit-ia-developpeurs'],
   ] as readonly (readonly [SlugDeFormation, number, SlugDeFormation])[]) {
     it(`${slug} → formation suivante : ${suivante}`, async () => {
       const montees = await etapesMontees(slug, `/#etape-${etape}`);
@@ -212,9 +211,9 @@ describe('BIL-1 · acquis, à revoir, pas encore fait', () => {
   }
 
   for (const [slug, etape, publics] of [
-    ['automatiser-avec-ia', 6, ['Décideurs', 'Développeurs']],
-    ['ia-contredit-ia-decideurs', 9, ['Grand public', 'Développeurs']],
-    ['ia-contredit-ia-developpeurs', 9, ['Grand public', 'Décideurs']],
+    ['automatiser-avec-ia', 5, ['Décideurs', 'Développeurs']],
+    ['ia-contredit-ia-decideurs', 8, ['Grand public', 'Développeurs']],
+    ['ia-contredit-ia-developpeurs', 8, ['Grand public', 'Décideurs']],
   ] as readonly (readonly [SlugDeFormation, number, readonly string[]])[]) {
     it(`${slug}, dernière de son public → les autres publics : ${publics.join(', ')}`, async () => {
       const montees = await etapesMontees(slug, `/#etape-${etape}`);

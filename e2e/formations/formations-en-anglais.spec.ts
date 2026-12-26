@@ -20,7 +20,6 @@ const PARTIES = [
   'Your turn',
   'The real case',
   'Why it works',
-  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',
@@ -29,7 +28,6 @@ const PARTIES = [
 const PARTIES_D_UN_NIVEAU = [
   'By the end, you will know',
   'Your turn',
-  'Try it again',
   'The method to copy',
   'What this method does not do',
   'Sources',

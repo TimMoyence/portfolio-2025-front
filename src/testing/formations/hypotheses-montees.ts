@@ -63,6 +63,7 @@ export interface HypothesesMontees {
   readonly carte: (numero: number) => HTMLElement;
   readonly refaire: (numero: number) => HTMLElement | null;
   readonly resultat: (numero: number) => string;
+  readonly choisies: (numero: number) => readonly string[];
   readonly refus: (numero: number) => string;
   readonly bilan: () => string;
   readonly repondre: (numero: number, reponse: readonly number[]) => void;
@@ -136,6 +137,10 @@ function lireLesHypotheses(
     carte,
     refaire,
     resultat: (numero) => texteDe(carte(numero).querySelector('.hypothese__resultat')),
+    choisies: (numero) =>
+      [...carte(numero).querySelectorAll<HTMLInputElement>('input:checked')].map(
+        ({ value }) => value,
+      ),
     refus: (numero) => texteDe(carte(numero).querySelector('[role="alert"]')),
     bilan: () => texteDe(racine.querySelector('.hypotheses__bilan')),
     repondre,

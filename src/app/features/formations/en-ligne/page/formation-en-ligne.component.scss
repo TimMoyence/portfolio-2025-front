@@ -100,7 +100,7 @@ app-hypotheses {
   @include lecture.titre-d-etape;
 }
 
-.bilan .partie__nom {
+h3.partie__nom {
   font-size: clamp(1.4rem, 3vw, 1.75rem);
 }
 
@@ -129,23 +129,8 @@ app-hypotheses {
   }
 }
 
-.atelier__lien,
 .cas .link-arrow {
   margin-top: var(--s-3);
-}
-
-.mesures__barres {
-  display: grid;
-  gap: var(--s-3);
-  margin-top: var(--s-3);
-  list-style: none;
-}
-
-.mesures__intitule {
-  margin-bottom: 0.4rem;
-  color: var(--text-strong);
-  font-weight: 600;
-  line-height: 1.4;
 }
 
 .mesures {
@@ -192,7 +177,16 @@ app-hypotheses {
   margin-block: var(--s-3);
 }
 
-.sources {
+.depart__note {
+  margin-top: var(--s-3);
+  @include lecture.note;
+}
+
+app-atelier + .partie__nom {
+  margin-top: var(--s-5);
+}
+
+.repli {
   margin-top: var(--s-3);
 
   summary {

@@ -23,7 +23,7 @@ const LECTURE: Lecture = {
   contenu: CONTENUS['prompt-grand-public'],
   passe: 1,
 };
-const DERNIERE_ETAPE = 10;
+const DERNIERE_ETAPE = 9;
 
 const curseurDuGrandPublic = () => {
   const hypothese = hypothesesDe(LECTURE.slug).find(({ forme }) => forme === 'curseur');

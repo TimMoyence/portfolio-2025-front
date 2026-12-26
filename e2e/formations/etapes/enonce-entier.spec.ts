@@ -7,9 +7,6 @@ import { ouvrirLEtape } from './ouvrir-l-etape';
 
 const etapeDeLAtelier = (slug: string): number => (NIVEAUX_JOUES[slug] ?? 0) + 2;
 
-const etapeDuRefaire = (slug: string): number =>
-  slug in NIVEAUX_JOUES ? etapeDeLAtelier(slug) + 1 : 5;
-
 const ATELIERS = FORMATIONS_EN_LIGNE.flatMap(({ slug }) => [
   { slug, nom: 'atelier', refaire: false },
   { slug, nom: 'refaire', refaire: true },
@@ -22,8 +19,8 @@ async function ouvrirLAtelier(page: Page, slug: string, refaire: boolean): Promi
   } else {
     await ouvrirLaFormation(page, slug);
   }
-  const etape = await ouvrirLEtape(page, refaire ? etapeDuRefaire(slug) : etapeDeLAtelier(slug));
-  return etape.locator('app-atelier');
+  const etape = await ouvrirLEtape(page, etapeDeLAtelier(slug));
+  return etape.locator('app-atelier').nth(refaire ? 1 : 0);
 }
 
 const zonesQuiDefilent = (atelier: Locator): Promise<string[]> =>
@@ -53,6 +50,13 @@ const criteresHorsDePortee = (atelier: Locator): Promise<string[]> =>
       .map((critere) => critere.textContent!.trim()),
   );
 
+const boitesAuMemeInstant = (atelier: Locator): Promise<{ enonce: DOMRect; reponse: DOMRect }> =>
+  atelier.evaluate((element) => {
+    const boite = (selecteur: string): DOMRect =>
+      element.querySelector(selecteur)!.getBoundingClientRect().toJSON() as DOMRect;
+    return { enonce: boite('.atelier__enonce'), reponse: boite('.atelier__reponse') };
+  });
+
 test.describe('ETP-5 · l’énoncé se lit en entier', () => {
   for (const viewport of [
     { width: 1512, height: 860 },
@@ -73,16 +77,11 @@ test.describe('ETP-5 · l’énoncé se lit en entier', () => {
           expect(await zonesQuiDefilent(atelier)).toEqual([]);
           expect(await criteresHorsDePortee(atelier)).toEqual([]);
 
-          const enonce = await atelier.locator('.atelier__enonce').boundingBox();
-          const reponse = await atelier.locator('.atelier__reponse').boundingBox();
+          const { enonce, reponse } = await boitesAuMemeInstant(atelier);
           if (viewport.width >= 1024) {
-            expect((enonce?.x ?? NaN) + (enonce?.width ?? NaN)).toBeLessThanOrEqual(
-              reponse?.x ?? NaN,
-            );
+            expect(enonce.right).toBeLessThanOrEqual(reponse.left);
           } else {
-            expect((enonce?.y ?? NaN) + (enonce?.height ?? NaN)).toBeLessThanOrEqual(
-              reponse?.y ?? NaN,
-            );
+            expect(enonce.bottom).toBeLessThanOrEqual(reponse.top);
           }
         });
       }

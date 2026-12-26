@@ -11,9 +11,6 @@ const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').t
 const verdictDe = (montees: HypothesesMontees, numero: number): string =>
   texteDe(montees.refaire(numero)?.querySelector('.refaire__verdict'));
 
-const leconDe = (montees: HypothesesMontees, numero: number): string =>
-  texteDe(montees.refaire(numero)?.querySelector('.refaire__lecon'));
-
 const boutonsDe = (montees: HypothesesMontees, numero: number): readonly string[] =>
   textes(montees.refaire(numero) ?? document.createElement('div'), 'button');
 
@@ -23,34 +20,29 @@ const champsEteints = (montees: HypothesesMontees, numero: number): readonly boo
   );
 
 const CAS_A_REFAIRE = FORMATIONS_A_HYPOTHESES.flatMap((slug) =>
-  hypothesesDe(slug).map(({ pratique, lecon }, rang) => ({
+  hypothesesDe(slug).map(({ pratique }, rang) => ({
     slug,
     pratique,
-    lecon: enLigne(lecon),
     numero: rang + 1,
   })),
 );
 
-function premiereRefaite(issue: 'juste' | 'faux'): {
-  readonly montees: HypothesesMontees;
-  readonly lecon: string;
-} {
+function premiereRefaite(issue: 'juste' | 'faux'): HypothesesMontees {
   const hypotheses = hypothesesDe('prompt-grand-public');
   const montees = hypothesesMontees(hypotheses);
   montees.poser(1, 'faux');
   montees.refaireEn(1, issue);
-  return { montees, lecon: enLigne(hypotheses[0].lecon) };
+  return montees;
 }
 
 describe('REF-1 · se tromper, comprendre, réessayer', () => {
-  for (const { slug, pratique, lecon, numero } of CAS_A_REFAIRE) {
-    it(`${slug}, ${pratique} : une erreur → la leçon et « Réessayer », sans la bonne réponse ; seconde erreur → la bonne réponse`, () => {
+  for (const { slug, pratique, numero } of CAS_A_REFAIRE) {
+    it(`${slug}, ${pratique} : une erreur → « Réessayer », sans la bonne réponse ; seconde erreur → la bonne réponse`, () => {
       const montees = hypothesesMontees(hypothesesDe(slug));
       montees.poser(numero, 'juste');
       montees.refaireEn(numero, 'faux');
 
       expect(verdictDe(montees, numero)).toBe('Pas encore');
-      expect(leconDe(montees, numero)).toBe(lecon);
       expect(boutonsDe(montees, numero)).toEqual(['Réessayer']);
       expect(texteDe(montees.refaire(numero))).not.toContain('La bonne réponse');
       expect(montees.refaire(numero)?.querySelector('[data-juste]')).toBeNull();
@@ -65,26 +57,23 @@ describe('REF-1 · se tromper, comprendre, réessayer', () => {
       montees.refaireEn(numero, 'faux');
 
       expect(verdictDe(montees, numero)).toMatch(/^La bonne réponse\u00a0: .+/);
-      expect(leconDe(montees, numero)).toBe(lecon);
       expect(boutonsDe(montees, numero)).toEqual([]);
     });
   }
 
-  it('refaire juste du premier coup → « Bien vu », la leçon, rien à réessayer', () => {
-    const { montees, lecon } = premiereRefaite('juste');
+  it('refaire juste du premier coup → « Bien vu », rien à réessayer', () => {
+    const montees = premiereRefaite('juste');
 
     expect(verdictDe(montees, 1)).toBe('Bien vu');
-    expect(leconDe(montees, 1)).toBe(lecon);
     expect(boutonsDe(montees, 1)).toEqual([]);
   });
 
-  it('second essai juste → « Bien vu » et la leçon', () => {
-    const { montees, lecon } = premiereRefaite('faux');
+  it('second essai juste → « Bien vu »', () => {
+    const montees = premiereRefaite('faux');
     montees.reessayer(1);
     montees.refaireEn(1, 'juste');
 
     expect(verdictDe(montees, 1)).toBe('Bien vu');
-    expect(leconDe(montees, 1)).toBe(lecon);
   });
 
   it('second essai faux → la bonne réponse nomme l’option juste, ou la valeur mesurée', () => {
@@ -110,7 +99,7 @@ describe('REF-1 · se tromper, comprendre, réessayer', () => {
   });
 
   it('page rouverte après un premier essai faux → « Pas encore » et « Réessayer »', () => {
-    const { montees: premiere } = premiereRefaite('faux');
+    const premiere = premiereRefaite('faux');
     const gardees = premiere.reponses();
     premiere.racine.remove();
 

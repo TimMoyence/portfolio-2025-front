@@ -90,7 +90,7 @@ test.describe('ECR-1 · les trois niveaux se jouent de la première hypothèse a
       await expect(hypotheseNumero(page, 0).getByRole('radio').first()).toBeChecked();
       await expect(page.getByRole('button', { name: CHANGER, pressed: true })).toBeVisible();
 
-      await ouvrirLEtape(page, 10);
+      await ouvrirLEtape(page, 9);
       await expect(page.locator('.points li')).toHaveCount(6);
       const [nom, lien] = await Promise.all(
         ['.points__nom', '.points a'].map((cible) => page.locator(cible).last().boundingBox()),

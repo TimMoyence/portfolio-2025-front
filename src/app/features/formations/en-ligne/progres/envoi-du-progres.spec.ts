@@ -20,7 +20,7 @@ import { cleDuProgres } from '../reprise/progres';
 const FORMATION = 'prompt-grand-public';
 const [HYPOTHESE] = hypothesesDe(FORMATION);
 const ETAPE = '/#etape-2';
-const BILAN = '/#etape-10';
+const BILAN = '/#etape-9';
 
 const compter = (): ReturnType<typeof createAtelierPortStub>['compter'] =>
   (TestBed.inject(ATELIER_PORT) as ReturnType<typeof createAtelierPortStub>).compter;

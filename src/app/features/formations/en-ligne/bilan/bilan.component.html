@@ -1,4 +1,9 @@
 @if (lecture().contenu.hypotheses; as hypotheses) {
+  <app-bilan-des-hypotheses
+    [hypotheses]="hypotheses"
+    [passages]="progres().passages"
+    [decisions]="progres().decisions"
+  />
   <section class="points">
     <h3 i18n="@@bilan.hypotheses">Vos hypothèses</h3>
     <ol>
@@ -50,12 +55,4 @@
       </ul>
     }
   </section>
-}
-
-@if (lecture().contenu.hypotheses; as hypotheses) {
-  <app-bilan-des-hypotheses
-    [hypotheses]="hypotheses"
-    [passages]="progres().passages"
-    [decisions]="progres().decisions"
-  />
 }

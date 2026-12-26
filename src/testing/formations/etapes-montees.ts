@@ -27,8 +27,8 @@ export interface EtapesMontees {
   readonly reculer: () => Promise<void>;
   readonly adresse: () => string;
   readonly valider: () => Promise<void>;
-  readonly ecrire: () => void;
-  readonly corriger: () => Promise<void>;
+  readonly ecrire: (rang?: number) => void;
+  readonly corriger: (rang?: number) => Promise<void>;
   readonly presser: (libelle: string) => Promise<void>;
   readonly reposer: () => Promise<void>;
 }
@@ -69,9 +69,11 @@ function lire(fixture: ComponentFixture<FormationEnLigneComponent>): EtapesMonte
     await new Promise((resoudre) => setTimeout(resoudre));
     fixture.detectChanges();
   };
-  const ecrire = (): void => {
-    const zone = etape().querySelector('textarea');
-    if (zone !== null) {
+  const atelier = (rang: number): HTMLElement | undefined =>
+    etape().querySelectorAll<HTMLElement>('app-atelier')[rang];
+  const ecrire = (rang = 0): void => {
+    const zone = atelier(rang)?.querySelector('textarea');
+    if (zone) {
       zone.value = REPONSE_VALIDE;
       zone.dispatchEvent(new Event('input'));
     }
@@ -113,12 +115,12 @@ function lire(fixture: ComponentFixture<FormationEnLigneComponent>): EtapesMonte
       etape().querySelector<HTMLButtonElement>('.hypothese__valider')?.click();
       await reposer();
     },
-    corriger: async () => {
-      ecrire();
-      const bouton = etape().querySelector<HTMLButtonElement>('button[type="submit"]');
+    corriger: async (rang = 0) => {
+      ecrire(rang);
+      const bouton = atelier(rang)?.querySelector<HTMLButtonElement>('button[type="submit"]');
       await attendreQue(fixture, () => bouton?.disabled === false);
       bouton?.click();
-      await attendreQue(fixture, () => etape().querySelector('.avis__critere') !== null);
+      await attendreQue(fixture, () => atelier(rang)?.querySelector('.avis__critere') != null);
     },
   };
 }

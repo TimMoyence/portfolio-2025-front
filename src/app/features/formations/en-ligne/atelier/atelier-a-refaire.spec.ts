@@ -1,7 +1,6 @@
-import { NEVER, throwError } from 'rxjs';
+import { NEVER } from 'rxjs';
 import ATELIERS_SERVIS from '../../../../../../contrat/ateliers-servis.gen.json';
 import type { AtelierPort } from '../../../../core/ports/atelier.port';
-import { refusDuBack } from '../../../../../testing/factories/serveur/probleme-http.factory';
 import { REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
 import {
   type FormationAvecSonPort,
@@ -11,15 +10,9 @@ import { texteDe } from '../../../../../testing/texte/textes-dom';
 
 const SLUG = 'automatiser-avec-ia';
 const REFAIRE = 'automatiser-avec-ia-refaire';
-const EN_ATTENTE = 'Il s’ouvre une fois votre première réponse corrigée.';
-const ETAPE_DU_REFAIRE = 5;
+const ETAPE_DE_L_ATELIER = 2;
 const ATTENTE_AVANT_LE_PREMIER_ENVOI_MS = 150;
 const CONSIGNE_DU_REFAIRE = ATELIERS_SERVIS[REFAIRE].fr.consigne.replace(/[ \t\n\r\f]+/g, ' ');
-
-const partieARefaire = (page: HTMLElement): HTMLElement | null =>
-  [...page.querySelectorAll<HTMLElement>('section.partie')].find(
-    (partie) => texteDe(partie.querySelector('h2.partie__nom')) === 'À vous de refaire',
-  ) ?? null;
 
 const ateliers = (page: HTMLElement): HTMLElement[] => [
   ...page.querySelectorAll<HTMLElement>('app-atelier'),
@@ -53,67 +46,37 @@ const slugsAppeles = (port: jasmine.SpyObj<AtelierPort>): string[] => [
   ...port.corriger.calls.allArgs().map(([slug]) => slug),
 ];
 
-async function ouvrirLeRefaire(formation: FormationAvecSonPort): Promise<HTMLElement | null> {
+async function ouvrirLeRefaire(formation: FormationAvecSonPort): Promise<HTMLElement | undefined> {
   await envoyerDans(formation, ateliers(formation.page)[0]);
-  await formation.jusqua(() => partieARefaire(formation.page)?.querySelector('textarea') != null);
-  return partieARefaire(formation.page);
+  await formation.jusqua(() => ateliers(formation.page).length === 2);
+  return ateliers(formation.page)[1];
 }
 
-const FINS_DU_PREMIER_ENVOI: readonly (readonly [
-  string,
-  (port: jasmine.SpyObj<AtelierPort>) => void,
-])[] = [
-  ['corrigé', () => undefined],
-  ['en panne', (port) => port.corriger.and.returnValue(throwError(() => refusDuBack(503)))],
-  [
-    'refusé par la limite',
-    (port) => port.corriger.and.returnValue(throwError(() => refusDuBack(429))),
-  ],
-  [
-    'refusé par l’anti-robot',
-    (port) => port.corriger.and.returnValue(throwError(() => refusDuBack(403))),
-  ],
-];
-
 describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
-  it('avant toute correction → la partie annonce le refaire, sans consigne, sans champ, sans appel', async () => {
+  it('avant toute correction → ni consigne du refaire, ni second champ, ni appel', async () => {
     const formation = formationAvecSonPort(SLUG);
     const { page, port } = formation;
-    const partie = partieARefaire(page);
     await ecrireDans(formation, ateliers(page)[0]);
 
-    expect(texteDe(partie).replace('À vous de refaire', '').trim()).toBe(
-      `${EN_ATTENTE} Aller à l’atelier`,
-    );
-    expect(partie?.querySelector('textarea')).toBeNull();
     expect(texteDe(page)).not.toContain(CONSIGNE_DU_REFAIRE);
     expect(page.querySelectorAll('textarea').length).toBe(1);
     expect(slugsAppeles(port).filter((slug) => slug.endsWith('-refaire'))).toEqual([]);
   });
 
-  for (const [fin, preparer] of FINS_DU_PREMIER_ENVOI) {
-    it(`premier envoi ${fin} → l’atelier ${REFAIRE} s’ouvre avec sa consigne`, async () => {
-      const formation = formationAvecSonPort(SLUG);
-      preparer(formation.port);
+  it(`premier envoi corrigé → l’atelier ${REFAIRE} s’ouvre avec sa consigne`, async () => {
+    const partie = await ouvrirLeRefaire(formationAvecSonPort(SLUG));
 
-      const partie = await ouvrirLeRefaire(formation);
-
-      expect(texteDe(partie)).toContain(CONSIGNE_DU_REFAIRE);
-      expect(texteDe(partie)).not.toContain(EN_ATTENTE);
-      if (fin !== 'corrigé') {
-        expect(ateliers(formation.page)[0].querySelector('details')?.open).toBeTrue();
-      }
-    });
-  }
+    expect(texteDe(partie)).toContain(CONSIGNE_DU_REFAIRE);
+  });
 
   it('refaire corrigé → envoyé à son slug, son premier critère en vue, sa durée comptée depuis son ouverture', async () => {
     const formation = formationAvecSonPort(SLUG);
     document.body.append(formation.page);
     await new Promise((resoudre) => setTimeout(resoudre, ATTENTE_AVANT_LE_PREMIER_ENVOI_MS));
     const partie = await ouvrirLeRefaire(formation);
-    await formation.ouvrirLEtape(ETAPE_DU_REFAIRE);
+    await formation.ouvrirLEtape(ETAPE_DE_L_ATELIER);
 
-    await envoyerDans(formation, partie?.querySelector<HTMLElement>('app-atelier') ?? undefined);
+    await envoyerDans(formation, partie);
     await formation.jusqua(() => partie?.querySelector('.avis__critere') != null);
 
     const [premier, second] = formation.port.corriger.calls.allArgs();
@@ -130,7 +93,7 @@ describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
     const formation = formationAvecSonPort(SLUG);
     document.body.append(formation.page);
     const partie = await ouvrirLeRefaire(formation);
-    await formation.ouvrirLEtape(ETAPE_DU_REFAIRE);
+    await formation.ouvrirLEtape(ETAPE_DE_L_ATELIER);
 
     const label = [...(partie?.querySelectorAll('label') ?? [])].find(
       (candidat) => texteDe(candidat) === 'Votre réponse',
@@ -155,7 +118,7 @@ describe('ETA-2 · l’atelier se refait sur un cas neuf', () => {
     );
 
     expect(texteDe(ateliers(formation.page)[0])).toContain('Correction en cours');
-    expect(partieARefaire(formation.page)?.querySelector('textarea')).toBeInstanceOf(
+    expect(ateliers(formation.page)[1]?.querySelector('textarea')).toBeInstanceOf(
       HTMLTextAreaElement,
     );
   });

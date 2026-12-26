@@ -20,21 +20,14 @@ const enUnePhrase = (reponses: readonly string[]): string => {
     : $localize`:@@hypothese.deux-reponses:${une}:une:\u00a0; ${autre}:autre:`;
 };
 
-export function choixEnClair(hypothese: Hypothese, reponse: readonly number[]): string {
-  return hypothese.forme === 'curseur'
-    ? valeurEnClair(reponse[0], hypothese.curseur.unite)
-    : enUnePhrase(hypothese.questions.map(({ options }, rang) => options[reponse[rang]].nom));
-}
-
 export function reponseEnClair(hypothese: Hypothese, reponse: readonly number[]): string {
-  if (hypothese.forme === 'curseur' || hypothese.questions.length === 1) {
-    return choixEnClair(hypothese, reponse);
+  if (hypothese.forme === 'curseur') {
+    return valeurEnClair(reponse[0], hypothese.curseur.unite);
   }
-  return enUnePhrase(
-    hypothese.questions.map(
-      ({ intitule, options }, rang) => `${intitule} ${options[reponse[rang]].nom}`,
-    ),
-  );
+  const noms = hypothese.questions.map(({ options }, rang) => options[reponse[rang]].nom);
+  return noms.length === 1
+    ? noms[0]
+    : enUnePhrase(hypothese.questions.map(({ intitule }, rang) => `${intitule} ${noms[rang]}`));
 }
 
 export function hypotheseARefaire(hypothese: Hypothese): Hypothese {

@@ -8,14 +8,14 @@ import { CONTENUS } from '../contenus/contenus';
 import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const TOTAUX: Readonly<Record<SlugDeFormation, number>> = {
-  'prompt-grand-public': 10,
-  'prompt-decideurs': 10,
-  'prompt-developpeurs': 9,
-  'ia-contredit-ia-decideurs': 9,
-  'ia-contredit-ia-developpeurs': 9,
-  'automatiser-avec-ia': 6,
-  'audit-seo-diy': 6,
-  'prouver-son-code-avec-une-ia': 6,
+  'prompt-grand-public': 9,
+  'prompt-decideurs': 9,
+  'prompt-developpeurs': 8,
+  'ia-contredit-ia-decideurs': 8,
+  'ia-contredit-ia-developpeurs': 8,
+  'automatiser-avec-ia': 5,
+  'audit-seo-diy': 5,
+  'prouver-son-code-avec-une-ia': 5,
 };
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
@@ -33,19 +33,18 @@ describe('ETP-1 · une seule étape affichée', () => {
     });
   }
 
-  it('formation à hypothèses → Départ, chaque hypothèse, Atelier, À refaire, Bilan', async () => {
+  it('formation à hypothèses → Départ, chaque hypothèse, Atelier, Bilan', async () => {
     const { etapes } = await etapesMontees('prompt-developpeurs');
 
     expect(etapes().map((etape) => texteDe(etape.querySelector('h2')))).toEqual([
       'À la fin, vous saurez',
       ...hypothesesDe('prompt-developpeurs').map(({ nom }) => enLigne(nom)),
       'À vous de jouer',
-      'À vous de refaire',
       'Bilan',
     ]);
   });
 
-  it('formation à cas réel → Départ, Atelier, Le cas réel, Comprendre, À refaire, Bilan', async () => {
+  it('formation à cas réel → Départ, Atelier, Le cas réel, Comprendre, Bilan', async () => {
     const { etapes } = await etapesMontees('automatiser-avec-ia');
 
     expect(etapes().map((etape) => texteDe(etape.querySelector('h2')))).toEqual([
@@ -53,7 +52,6 @@ describe('ETP-1 · une seule étape affichée', () => {
       'À vous de jouer',
       'Le cas réel',
       'Pourquoi ça marche',
-      'À vous de refaire',
       'Bilan',
     ]);
   });
@@ -106,18 +104,6 @@ describe('ETP-1 · une seule étape affichée', () => {
 
     expect(montees.affichees()).toEqual([4]);
     expect(montees.page.querySelector('textarea')?.value).toBe(REPONSE_VALIDE);
-  });
-
-  it('étape « À refaire » avant toute correction → la phrase d’attente et un lien vers l’atelier', async () => {
-    const montees = await etapesMontees('automatiser-avec-ia', '/#etape-5');
-
-    expect(texteDe(montees.etape())).toContain(
-      'Il s’ouvre une fois votre première réponse corrigée.',
-    );
-
-    await montees.suivre('Aller à l’atelier');
-
-    expect(montees.affichees()).toEqual([2]);
   });
 
   for (const slug of FORMATIONS_A_HYPOTHESES) {

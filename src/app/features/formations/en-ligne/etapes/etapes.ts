@@ -2,7 +2,7 @@ import type { ContenuDeFormation } from '../formation.model';
 
 const PREFIXE = 'etape-';
 
-type GenreDEtape = 'depart' | 'hypothese' | 'atelier' | 'cas' | 'comprendre' | 'refaire' | 'bilan';
+type GenreDEtape = 'depart' | 'hypothese' | 'atelier' | 'cas' | 'comprendre' | 'bilan';
 
 export interface Etape {
   readonly genre: GenreDEtape;
@@ -16,7 +16,6 @@ export const NOMS_DES_ETAPES: Readonly<Record<Exclude<GenreDEtape, 'hypothese'>,
   atelier: $localize`:@@etapes.atelier:Atelier`,
   cas: $localize`:@@etapes.cas:Le cas réel`,
   comprendre: $localize`:@@etapes.comprendre:Comprendre`,
-  refaire: $localize`:@@etapes.refaire:À refaire`,
   bilan: $localize`:@@etapes.bilan:Bilan`,
 };
 
@@ -39,7 +38,7 @@ export function etapesDe({ hypotheses }: ContenuDeFormation): readonly Etape[] {
           })),
           etapeCommune('atelier'),
         ];
-  return [etapeCommune('depart'), ...deLaFormation, etapeCommune('refaire'), etapeCommune('bilan')];
+  return [etapeCommune('depart'), ...deLaFormation, etapeCommune('bilan')];
 }
 
 export function repereDeLEtape(etapes: readonly Etape[], numero: number, minutes: number): string {

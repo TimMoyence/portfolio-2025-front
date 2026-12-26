@@ -39,7 +39,7 @@ describe('MOT-3 · le curseur dit ce qu\u0027il attend', () => {
     montees.valider(1);
 
     expect(montees.refus(1)).toBe('');
-    expect(montees.resultat(1)).toContain('Votre hypothèse\u00a0: 0\u00a0%');
+    expect(montees.reponses()['tout-dire'].reponse).toEqual([0]);
   });
 
   it('curseur déplacé avant le script → sa valeur compte', () => {
@@ -48,6 +48,6 @@ describe('MOT-3 · le curseur dit ce qu\u0027il attend', () => {
     curseur.value = '40';
     montees.valider(1);
 
-    expect(montees.resultat(1)).toContain('Votre hypothèse\u00a0: 40\u00a0%');
+    expect(montees.reponses()['tout-dire'].reponse).toEqual([40]);
   });
 });

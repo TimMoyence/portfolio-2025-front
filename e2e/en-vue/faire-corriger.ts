@@ -32,6 +32,17 @@ async function servirLaCorrection(page: Page, issue: Issue): Promise<void> {
   });
 }
 
+async function envoyer(page: Page): Promise<void> {
+  const bouton = page.getByRole('button', { name: 'Faire corriger ma réponse' }).first();
+  await poserAuBasDeLEcran(page, bouton);
+  await bouton.click();
+}
+
+export async function renvoyerLaReponse(page: Page, issue: Issue): Promise<void> {
+  await servirLaCorrection(page, issue);
+  await envoyer(page);
+}
+
 export async function faireCorriger(page: Page, slug: string, issue: Issue): Promise<void> {
   await servirLaCorrection(page, issue);
   await page.goto(`/formations/${slug}`);
@@ -39,7 +50,5 @@ export async function faireCorriger(page: Page, slug: string, issue: Issue): Pro
   await expect(page.locator('.cookie-banner')).toBeVisible();
   await suivreVersLAtelier(page);
   await page.locator('#atelier-reponse').fill(REPONSE);
-  const bouton = page.getByRole('button', { name: 'Faire corriger ma réponse' });
-  await poserAuBasDeLEcran(page, bouton);
-  await bouton.click();
+  await envoyer(page);
 }

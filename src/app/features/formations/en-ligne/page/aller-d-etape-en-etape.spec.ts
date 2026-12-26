@@ -5,7 +5,7 @@ import { hypothesesDe } from '../../../../../testing/formations/hypotheses-monte
 
 const FORMATION = 'prompt-grand-public';
 const ATELIER = 8;
-const BILAN = 10;
+const BILAN = 9;
 const BAS_DE_PAGE = 400;
 
 describe('ETP-3 · avancer, revenir, ouvrir une étape', () => {
@@ -29,19 +29,14 @@ describe('ETP-3 · avancer, revenir, ouvrir une étape', () => {
     expect(montees.liens()).toEqual(['Précédent', 'Continuer']);
   });
 
-  it('atelier non corrigé → « Passer » ; corrigé → « Continuer », puis « À refaire » de même', async () => {
+  it('atelier non corrigé → « Passer » ; corrigé → « Continuer »', async () => {
     const montees = await etapesMontees('automatiser-avec-ia', '/#etape-2');
 
-    for (const etape of [2, 5]) {
-      await montees.aller(`/#etape-${etape}`);
+    expect(montees.liens()).toEqual(['Précédent', 'Passer']);
 
-      expect(montees.affichees()).toEqual([etape]);
-      expect(montees.liens()).toEqual(['Précédent', 'Passer']);
+    await montees.corriger();
 
-      await montees.corriger();
-
-      expect(montees.liens()).toEqual(['Précédent', 'Continuer']);
-    }
+    expect(montees.liens()).toEqual(['Précédent', 'Continuer']);
   });
 
   it('étape 2 validée, « Continuer » → étape 3, son adresse, le focus sur son titre, l’écran en haut', async () => {
@@ -94,7 +89,6 @@ describe('ETP-3 · avancer, revenir, ouvrir une étape', () => {
       'Départ',
       ...hypothesesDe(FORMATION).map(({ nom }) => nom.replace(/[ \t\n\r\f]+/g, ' ')),
       'Atelier',
-      'À refaire',
       'Bilan',
     ]);
     expect(textes(montees.page, '.repere ol a[aria-current="step"]')).toEqual([
@@ -112,7 +106,7 @@ describe('ETP-3 · avancer, revenir, ouvrir une étape', () => {
     expect((await etapesMontees(FORMATION, '/#etape-4')).affichees()).toEqual([4]);
   });
 
-  for (const fragment of ['etape-99', 'etape-0', 'etape-abc', 'etape-', 'etape-2x', 'etape-11']) {
+  for (const fragment of ['etape-99', 'etape-0', 'etape-abc', 'etape-', 'etape-2x', 'etape-10']) {
     it(`« #${fragment} » → Départ, jamais une page vide`, async () => {
       expect((await etapesMontees(FORMATION, `/#${fragment}`)).affichees()).toEqual([1]);
     });

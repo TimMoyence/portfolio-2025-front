@@ -10,7 +10,6 @@ import {
 import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 import type { Hypothese } from './hypothese.model';
 import {
-  choixEnClair,
   intervalleEnClair,
   issueDeLHypothese,
   hypotheseARefaire,
@@ -53,12 +52,6 @@ describe('PAR-2 · une hypothèse est confirmée quand elle rejoint la mesure, b
     expect(reponseEnClair(buildCadrans(), [1, 2])).toBe(
       'Les bonnes réponses sont aussi nombreuses\u00a0; Le temps de réponse est plus long',
     );
-  });
-
-  it('le choix seul, sans l’intitulé que la mesure redit', () => {
-    expect(choixEnClair(buildDuel(), [0])).toBe('La première');
-    expect(choixEnClair(buildCurseur(), [35])).toBe('35\u00a0%');
-    expect(choixEnClair(buildCadrans(), [1, 2])).toBe('aussi nombreuses\u00a0; plus long');
   });
 
   it('un intervalle d’une seule valeur se dit en un nombre', () => {

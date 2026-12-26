@@ -8,7 +8,6 @@ const PARTIES_A_CAS_REEL = [
   'À vous de jouer',
   'Le cas réel',
   'Pourquoi ça marche',
-  'À vous de refaire',
   'La méthode à copier',
   'Ce que cette méthode ne fait pas',
   'Sources',
@@ -17,7 +16,6 @@ const PARTIES_A_CAS_REEL = [
 const PARTIES_A_HYPOTHESES = [
   'À la fin, vous saurez',
   'À vous de jouer',
-  'À vous de refaire',
   'La méthode à copier',
   'Ce que cette méthode ne fait pas',
   'Sources',

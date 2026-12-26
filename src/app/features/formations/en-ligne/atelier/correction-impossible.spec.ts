@@ -151,6 +151,31 @@ describe('GAB-4 · la correction impossible', () => {
     );
   });
 
+  it('corrigé, puis en panne, puis corrigé → la panne s’annonce seule, la correction neuve s’annonce', async () => {
+    const port = createAtelierPortStub();
+    port.corriger.and.returnValues(
+      of(AVIS_RENDU),
+      throwError(() => refusDuBack(503)),
+      of(AVIS_RENDU),
+    );
+    const atelier = monterAvecLePort(port);
+    atelier.ecrire(REPONSE_VALIDE);
+    await obtenirUnAvisSansMessage(atelier);
+    expect(annonces(atelier.racine, 'status').join('')).toContain('Réussi');
+
+    await envoyerJusquALAnnonce(atelier);
+
+    expect(atelier.texte()).toContain('Réussi');
+    expect(annonces(atelier.racine, 'alert')).toEqual([INDISPONIBLE]);
+    expect(annonces(atelier.racine, 'status').join('')).not.toContain('Réussi');
+
+    atelier.envoyer();
+    await atelier.jusqua(() => annonces(atelier.racine, 'status').join('').includes('Réussi'));
+
+    expect(annonces(atelier.racine, 'status').join('')).toContain('Réussi');
+    expect(annonces(atelier.racine, 'alert').join('')).toBe('');
+  });
+
   it('un avis reçu après une panne efface le message', async () => {
     const atelier = monterAvecLePort(portQuiRefusePuisCorrige(503));
     await envoyerJusquALAnnonce(atelier);

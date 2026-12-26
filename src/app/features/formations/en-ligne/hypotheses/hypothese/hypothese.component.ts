@@ -16,7 +16,6 @@ import {
 import { DansLaVueDirective } from '../../../../../shared/directives/dans-la-vue.directive';
 import { DateDuSitePipe } from '../../../../../shared/pipes/date-du-site.pipe';
 import {
-  choixEnClair,
   intervalleEnClair,
   issueDeLHypothese,
   hypotheseARefaire,
@@ -119,7 +118,6 @@ export class HypotheseComponent {
     const accepte = curseur ? intervalleEnClair(curseur.accepte, curseur.unite) : juste;
     return {
       issue: issueDeLHypothese(hypothese, reponse),
-      reponse: choixEnClair(hypothese, reponse),
       bonneReponse: RELEVES.reponse(juste),
       releve: RELEVES[hypothese.montre ?? 'mesure'](juste),
       tolerance: accepte === juste ? '' : accepte,

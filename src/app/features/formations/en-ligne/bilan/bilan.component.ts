@@ -11,6 +11,8 @@ import { BilanDesHypothesesComponent } from './bilan-des-hypotheses.component';
 
 type EtatDUnPoint = 'acquis' | 'a-revoir' | 'a-faire';
 
+const A_REFAIRE = $localize`:@@hypothese.refaire.titre:À refaire`;
+
 const POINTS_EN_CLAIR: Readonly<Record<EtatDUnPoint, string>> = {
   acquis: $localize`:@@bilan.acquis:Acquis`,
   'a-revoir': $localize`:@@bilan.aRevoir:À revoir`,
@@ -64,7 +66,7 @@ export class BilanComponent {
     return [
       { nom: NOMS_DES_ETAPES.atelier, criteres: criteresGardes(slug, this.langue, atelier) },
       {
-        nom: NOMS_DES_ETAPES.refaire,
+        nom: A_REFAIRE,
         criteres: criteresGardes(slugDuRefaire(slug), this.langue, refaire),
       },
     ].filter(({ criteres }) => criteres.length > 0);

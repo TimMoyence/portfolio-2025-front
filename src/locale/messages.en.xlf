@@ -10976,12 +10976,6 @@
         <target>Why it works</target>
       </segment>
     </unit>
-    <unit id="etapes.refaire">
-      <segment>
-        <source>À refaire</source>
-        <target>Try it again</target>
-      </segment>
-    </unit>
     <unit id="etapes.bilan">
       <segment>
         <source>Bilan</source>
@@ -11034,12 +11028,6 @@
       <segment>
         <source>Passer</source>
         <target>Skip</target>
-      </segment>
-    </unit>
-    <unit id="formation.refaire.versLAtelier">
-      <segment>
-        <source>Aller à l’atelier</source>
-        <target>Go to the exercise</target>
       </segment>
     </unit>
     <unit id="formation.partie.bilan">
@@ -12260,12 +12248,6 @@ End with the command you ran and its output, before and after the fix. If you co
       <segment>
         <source>Hypothèse démentie</source>
         <target>Hypothesis refuted</target>
-      </segment>
-    </unit>
-    <unit id="hypothese.votre">
-      <segment>
-        <source> Votre hypothèse : <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/> </source>
-        <target>Your hypothesis: <ph id="0" equiv="INTERPOLATION" disp="{{ resultat.reponse }}"/></target>
       </segment>
     </unit>
     <unit id="hypothese.mesure">
@@ -14512,12 +14494,6 @@ Task complete.</target>
         <target>Try it again</target>
       </segment>
     </unit>
-    <unit id="formation.refaire.attente">
-      <segment>
-        <source> Il s’ouvre une fois votre première réponse corrigée. </source>
-        <target>It opens once your first answer has been corrected.</target>
-      </segment>
-    </unit>
     <unit id="hypothese.refaire.titre">
       <segment>
         <source>À refaire</source>
@@ -14550,8 +14526,8 @@ Task complete.</target>
     </unit>
     <unit id="hypothese.promesse">
       <segment>
-        <source> Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après. </source>
-        <target>Your answers stay in this browser. The site only counts, without knowing who you are, whether an answer is right before and after.</target>
+        <source> Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après. </source>
+        <target>Your answers to the hypotheses stay in this browser. The site only counts, without knowing who you are, whether an answer is right before and after.</target>
       </segment>
     </unit>
     <unit id="schema.sur">
@@ -17152,6 +17128,18 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>L’assemblage, fût par fût. Écran redessiné, données fictives</source>
         <target>Blending, cask by cask. Redrawn screen, fictional data</target>
+      </segment>
+    </unit>
+    <unit id="formation.limites.voir">
+      <segment>
+        <source>Voir les limites</source>
+        <target>See the limits</target>
+      </segment>
+    </unit>
+    <unit id="formation.sources.voirLesSources">
+      <segment>
+        <source>Voir les sources</source>
+        <target>See the sources</target>
       </segment>
     </unit>
   </file>

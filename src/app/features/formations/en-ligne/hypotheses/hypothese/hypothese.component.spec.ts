@@ -45,7 +45,7 @@ describe('PAR-1 · une hypothèse cache son résultat, puis se verrouille', () =
     const hypotheses = validerLaPremiere();
     const carte = hypotheses.carte(1);
 
-    expect(hypotheses.resultat(1)).toContain('Votre hypothèse\u00a0: La première');
+    expect(hypotheses.choisies(1)).toEqual(['0']);
     expect(hypotheses.resultat(1)).toContain('Hypothèse démentie');
     expect(hypotheses.resultat(1)).toContain('Ça ne change rien');
     expect(hypotheses.resultat(1)).toContain(buildDuel().preuves[0].mesure);
@@ -71,18 +71,18 @@ describe('PAR-1 · une hypothèse cache son résultat, puis se verrouille', () =
     expect(texteDe(document.activeElement)).toBe('Hypothèse démentie');
   });
 
-  it('curseur posé à 35 → « Votre hypothèse : 35 % », mesure et tolérance distinctes', () => {
+  it('curseur posé à 35 → il y reste, avec sa valeur, mesure et tolérance distinctes', () => {
     const hypotheses = monter();
     hypotheses.repondre(2, [35]);
     hypotheses.valider(2);
 
     expect(hypotheses.resultat(2)).toContain('Hypothèse confirmée');
-    expect(hypotheses.resultat(2)).toContain('Votre hypothèse\u00a0: 35\u00a0%');
+    expect(texteDe(hypotheses.carte(2).querySelector('output'))).toBe('35\u00a0%');
     expect(hypotheses.resultat(2)).toContain('La mesure\u00a0: 39\u00a0%');
     expect(hypotheses.resultat(2)).toContain('J’accepte de 35 à 45\u00a0%');
   });
 
-  it('curseur déplacé puis ramené à 0 → « Votre hypothèse : 0 % »', () => {
+  it('curseur déplacé puis ramené à 0 → 0 % compte', () => {
     const hypotheses = monter();
     hypotheses.repondre(2, [20]);
     hypotheses.repondre(2, [0]);
@@ -91,7 +91,7 @@ describe('PAR-1 · une hypothèse cache son résultat, puis se verrouille', () =
 
     hypotheses.valider(2);
 
-    expect(hypotheses.resultat(2)).toContain('Votre hypothèse\u00a0: 0\u00a0%');
+    expect(texteDe(hypotheses.carte(2).querySelector('output'))).toBe('0\u00a0%');
     expect(hypotheses.resultat(2)).toContain('Hypothèse démentie');
   });
 
@@ -127,7 +127,8 @@ describe('PAR-1 · une hypothèse cache son résultat, puis se verrouille', () =
     option.checked = true;
     hypotheses.valider(1);
 
-    expect(hypotheses.resultat(1)).toContain('Votre hypothèse\u00a0: La seconde');
+    expect(hypotheses.choisies(1)).toEqual(['1']);
+    expect(hypotheses.reponses()['expert'].reponse).toEqual([1]);
   });
 
   it('page neuve → rien de coché, et le navigateur n’a pas à restaurer les champs', () => {

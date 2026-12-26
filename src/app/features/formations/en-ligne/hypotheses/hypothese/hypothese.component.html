@@ -32,13 +32,6 @@
         <pre tabindex="0"><code>{{ piece.texte }}</code></pre>
       </figure>
     }
-
-    @if (!refaire() && resultat() === null) {
-      <p class="hypothese__note hypothese__promesse" i18n="@@hypothese.promesse">
-        Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il
-        s’agit, si une réponse est juste avant et après.
-      </p>
-    }
   </div>
 
   <div class="hypothese__jeu">
@@ -117,7 +110,6 @@
               <ng-container i18n="@@hypothese.refaire.pasEncore">Pas encore</ng-container>
             }
           </p>
-          <p class="refaire__lecon">{{ hypothese().lecon }}</p>
           @if (resultat.issue === 'dementi' && (!dernierEssai() || revue())) {
             <button
               type="button"
@@ -141,9 +133,6 @@
               <ng-container i18n="@@hypothese.dementi">Hypothèse démentie</ng-container>
             }
           </h3>
-          <p class="hypothese__votre" i18n="@@hypothese.votre">
-            Votre hypothèse&nbsp;: {{ resultat.reponse }}
-          </p>
           <p class="hypothese__releve">{{ resultat.releve }}</p>
           @if (resultat.tolerance) {
             <p class="hypothese__note hypothese__tolerance" i18n="@@hypothese.tolerance">

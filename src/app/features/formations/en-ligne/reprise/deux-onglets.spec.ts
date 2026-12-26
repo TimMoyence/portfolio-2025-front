@@ -100,22 +100,21 @@ describe('BIL-3 · deux onglets, une seule progression', () => {
 
   it('effacé ailleurs pendant qu’un texte s’écrit dans « À refaire » → le texte reste, et sa correction seule est gardée', async () => {
     const montees = await atelierCorrige(A_CAS_REEL);
-    await montees.aller('/#etape-5');
-    montees.ecrire();
+    montees.ecrire(1);
     localStorage.clear();
     window.dispatchEvent(new StorageEvent('storage', { key: null }));
     await montees.reposer();
 
-    expect(montees.etape().querySelector('textarea')?.value).toBe(REPONSE_VALIDE);
+    expect(montees.etape().querySelectorAll('textarea')[1]?.value).toBe(REPONSE_VALIDE);
 
-    await montees.corriger();
+    await montees.corriger(1);
     const { etape, criteres } = lireLeProgres({
       slug: A_CAS_REEL,
       contenu: CONTENUS[A_CAS_REEL],
       passe: 1,
     });
 
-    expect(etape).toBe(5);
+    expect(etape).toBe(2);
     expect(Object.keys(criteres)).toEqual(['refaire']);
   });
 

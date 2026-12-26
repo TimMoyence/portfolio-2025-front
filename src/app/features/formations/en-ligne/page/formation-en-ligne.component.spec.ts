@@ -14,7 +14,7 @@ describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
       const page = formationMontee(slug);
       const attendues = textes(page, '.partie__nom');
 
-      expect(attendues.length).toBeGreaterThan(5);
+      expect(attendues.length).toBe(estUnNiveau ? 5 : 7);
       const corps = [...page.querySelectorAll('.partie')].map((partie) =>
         texteDe(partie)
           .replace(texteDe(partie.querySelector('.partie__nom')), '')

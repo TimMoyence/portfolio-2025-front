@@ -98,11 +98,11 @@ describe('PAR-5 · chaque résultat mène à son étude', () => {
     expect(communes.filter((lien) => reservees.includes(lien))).toEqual([]);
   });
 
-  it('une formation à cas réel garde ses sources ouvertes', () => {
+  it('une formation à cas réel replie aussi ses sources', () => {
     const page = formationMontee('automatiser-avec-ia');
 
-    expect(page.querySelector('details.sources')).toBeNull();
-    expect(page.querySelectorAll('.source').length).toBeGreaterThan(0);
+    expect(page.querySelector<HTMLDetailsElement>('details.sources')?.open).toBeFalse();
+    expect(page.querySelectorAll('details.sources .source').length).toBeGreaterThan(0);
   });
 });
 

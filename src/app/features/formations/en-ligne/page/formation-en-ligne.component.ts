@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -33,7 +32,6 @@ import { suivreLesEtapes } from '../etapes/suivre-les-etapes';
 import type { SourceDatee } from '../formation.model';
 import type { Hypothese } from '../hypotheses/hypothese.model';
 import { HypothesesComponent } from '../hypotheses/hypotheses.component';
-import { SchemaComponent } from '../hypotheses/schema/schema.component';
 import {
   type AtelierDeLaFormation,
   effacerLeProgres,
@@ -44,7 +42,6 @@ import {
   type Progres,
 } from '../reprise/progres';
 import { suivreLeProgres } from '../reprise/suivre-le-progres';
-import { BarresDesNotesPipe } from './barres-des-notes.pipe';
 
 const LIBELLES_DE_COPIE = {
   repos: $localize`:@@formation.methode.copier:Copier la méthode`,
@@ -67,16 +64,13 @@ const etudesDesHypotheses = (hypotheses: readonly Hypothese[]): readonly SourceD
   standalone: true,
   imports: [
     AtelierComponent,
-    BarresDesNotesPipe,
     BilanComponent,
     DateDuSitePipe,
     EtapeDirective,
-    NgTemplateOutlet,
     NoteDuSitePipe,
     HypothesesComponent,
     RepereComponent,
     RouterLink,
-    SchemaComponent,
     VosChiffresComponent,
   ],
   providers: [PressePapiersService],
@@ -132,7 +126,7 @@ export class FormationEnLigneComponent {
   >({
     source: () => ({
       lecture: this.lecture(),
-      corrige: this.progres().criteres.atelier !== undefined,
+      corrige: this.estCorrige('atelier') || this.estCorrige('refaire'),
     }),
     computation: ({ lecture, corrige }, avant) =>
       corrige || (avant?.source.lecture === lecture && avant.value),
@@ -176,14 +170,16 @@ export class FormationEnLigneComponent {
     });
   }
 
+  private estCorrige(atelier: AtelierDeLaFormation): boolean {
+    return Object.keys(this.progres().criteres[atelier] ?? {}).length > 0;
+  }
+
   private estFaite({ genre, pratique = '' }: Etape): boolean {
     switch (genre) {
       case 'hypothese':
         return pratique in this.progres().passages;
       case 'atelier':
-        return this.progres().criteres.atelier !== undefined;
-      case 'refaire':
-        return this.progres().criteres.refaire !== undefined;
+        return this.estCorrige('atelier');
       default:
         return true;
     }

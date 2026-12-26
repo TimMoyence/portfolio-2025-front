@@ -13,7 +13,6 @@ const HYPOTHESES_JOUEES = Object.entries(NIVEAUX_JOUES).flatMap(([slug, total]) 
 
 const ORDRE_DU_RESULTAT = [
   '.hypothese__issue',
-  '.hypothese__votre',
   '.hypothese__releve',
   '.hypothese__effet',
   '.hypothese__preuves',

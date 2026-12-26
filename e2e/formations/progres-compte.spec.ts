@@ -8,7 +8,7 @@ import {
 import { buildAuthSession, buildAuthUser } from '../../src/testing/factories/auth.factory';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
 import { attendreAngular } from '../vitrine/ouvrir';
-import { hypotheseNumero, poserLHypothese, refaireLHypothese } from './repondre-aux-hypotheses';
+import { poserLHypothese, refaireLHypothese } from './repondre-aux-hypotheses';
 
 const COMPTE = { casRefaits: 100, avant: 41, apres: 72 };
 
@@ -22,7 +22,7 @@ test.describe('MES · l’avant et l’après, du lecteur à l’administrateur'
     });
     await page.goto('/formations/prompt-grand-public');
     await attendreAngular(page);
-    await expect(hypotheseNumero(page, 0).locator('.hypothese__promesse')).toHaveCount(1);
+    await expect(page.locator('.depart__note')).toBeVisible();
     await poserLHypothese(page, 0, 0);
     await refaireLHypothese(page, 0, 0);
 

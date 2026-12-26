@@ -24,7 +24,7 @@ export async function attendreLaFinDuDefilement(page: Page): Promise<void> {
 
 export async function poserAuBasDeLEcran(page: Page, cible: Locator): Promise<void> {
   await page.evaluate(() =>
-    Promise.all(
+    Promise.allSettled(
       document
         .getAnimations()
         .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)

@@ -76,7 +76,7 @@ test.describe('REC-16 · hors vitrine, le survol attend (hover: hover) et l acce
   }
 
   test('REC-16 · le bouton Copier d une formation tient 4,5:1 au survol', async ({ page }) => {
-    await ouvrir(page, '/formations/automatiser-avec-ia#etape-6');
+    await ouvrir(page, '/formations/automatiser-avec-ia#etape-5');
     const copier = page.getByRole('button', { name: 'Copier' }).first();
     await copier.hover();
     await copier.evaluate((bouton) =>
