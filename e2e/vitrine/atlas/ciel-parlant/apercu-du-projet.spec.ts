@@ -72,8 +72,7 @@ test.describe('CPA-3 · une constellation visée montre son projet', () => {
   });
 
   for (const [geste, options] of [
-    ['Cmd + clic', { modifiers: ['Meta'] }],
-    ['Ctrl + clic', { modifiers: ['Control'] }],
+    ['Cmd ou Ctrl + clic', { modifiers: ['ControlOrMeta'] }],
     ['Maj + clic', { modifiers: ['Shift'] }],
     ['clic du milieu', { button: 'middle' }],
   ] as const) {

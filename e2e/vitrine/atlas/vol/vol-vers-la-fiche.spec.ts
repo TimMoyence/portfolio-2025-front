@@ -77,7 +77,7 @@ test.describe('VOL-1 · le ciel vole jusqu à la fiche', () => {
     page,
   }) => {
     const musaium = lienDe(page, 'Musaium');
-    for (const touche of ['Meta', 'Control', 'Shift'] as const) {
+    for (const touche of ['ControlOrMeta', 'Shift'] as const) {
       await musaium.click({ modifiers: [touche] });
     }
     await musaium.click({ button: 'middle' });
