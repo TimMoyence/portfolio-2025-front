@@ -42,7 +42,7 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
       ).toEqual(['BTS CG 1re année', 'BTS CG 2e année']);
     });
 
-    it('CAT-1 · chaque carte gratuite porte le titre de sa page et promet un atelier corrigé', () => {
+    it('CAT-1 · chaque carte gratuite porte le titre de sa page', () => {
       const cartes = Array.from(racine().querySelectorAll('.formation')).slice(0, 8);
 
       expect(cartes.map((carte) => carte.querySelector('h3')?.textContent?.trim())).toEqual([
@@ -55,32 +55,12 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
         CONTENUS['prouver-son-code-avec-une-ia'].titre,
         CONTENUS['ia-contredit-ia-developpeurs'].titre,
       ]);
-      expect(cartes.filter((carte) => !/atelier corrigé/i.test(carte.textContent ?? ''))).toEqual(
-        [],
-      );
     });
 
     it('CAT-1 · « pause » ne trouve que la formation pour développeurs', () => {
       saisir(page(), 'pause');
 
       expect(liensAffiches(racine())).toEqual([PROUVER]);
-    });
-
-    it('PUB-1 · la carte d’un niveau porte son format', () => {
-      const formats = [GRAND_PUBLIC, DECIDEURS, IA_DECIDEURS, DEVELOPPEURS, IA_DEVELOPPEURS].map(
-        (lien) =>
-          racine().querySelector(`a[href="${lien}"]`)?.closest('.formation')?.textContent ?? '',
-      );
-
-      expect(formats.filter((texte) => !texte.includes('Hypothèses + atelier corrigé'))).toEqual(
-        [],
-      );
-    });
-
-    it('PUB-1 · « à lire + atelier corrigé » ne trouve que les trois formations à lire', () => {
-      saisir(page(), 'à lire + atelier corrigé');
-
-      expect(liensAffiches(racine())).toEqual([AUTOMATISER, AUDIT, PROUVER]);
     });
 
     it('PUB-1 · « seo » ne trouve que la formation au référencement', () => {

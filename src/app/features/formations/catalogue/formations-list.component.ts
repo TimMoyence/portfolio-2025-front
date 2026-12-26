@@ -29,8 +29,6 @@ import { CONTENUS } from '../en-ligne/contenus/contenus';
 import { etapesDe, fragmentDeLEtape } from '../en-ligne/etapes/etapes';
 import { relireAuRetourDuLecteur } from '../en-ligne/reprise/au-retour-du-lecteur';
 import { cleDuProgres, lireLeProgres } from '../en-ligne/reprise/progres';
-import { SchemaDeCarteComponent } from './carte/schema-de-carte.component';
-import { SCHEMAS_DES_CARTES } from './carte/schemas-des-cartes';
 import { FORMATIONS, PARCOURS, type FormationCard, type Parcours } from './formations-list.data';
 
 interface ActionDeCarte {
@@ -59,11 +57,6 @@ function actionGardee(slug: SlugDeFormation): ActionDeCarte {
 
 const SLUGS = FORMATIONS_EN_LIGNE.map(({ slug }) => slug);
 const CLES = SLUGS.map(cleDuProgres);
-const PREMIERES = FORMATIONS_EN_LIGNE.filter(
-  ({ public: lecteurs }, rang) =>
-    FORMATIONS_EN_LIGNE.findIndex((candidate) => candidate.public === lecteurs) === rang,
-).map(({ slug }) => slug);
-
 const formeCherchable = (texte: string): string =>
   texte
     .normalize('NFD')
@@ -73,14 +66,15 @@ const formeCherchable = (texte: string): string =>
     .trim()
     .toLowerCase();
 
+const TITRES_DES_PARCOURS = new Map(PARCOURS.map(({ id, titre }) => [id, titre]));
+
 const textesCherchables = (carte: FormationCard): readonly string[] =>
   [
-    carte.badge,
     carte.title,
     carte.description,
-    carte.price,
-    ...carte.meta.map(({ value }) => value),
-    ...(carte.slug ? SCHEMAS_DES_CARTES[carte.slug].map(({ nom }) => nom) : []),
+    carte.duree,
+    carte.prerequis ?? '',
+    TITRES_DES_PARCOURS.get(carte.parcours) ?? '',
   ].map(formeCherchable);
 
 const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, textes: textesCherchables(carte) }));
@@ -105,7 +99,7 @@ const TETES: Readonly<
 @Component({
   selector: 'app-formations-list',
   standalone: true,
-  imports: [RouterLink, SchemaDeCarteComponent],
+  imports: [RouterLink],
   templateUrl: './formations-list.component.html',
   styleUrl: './formations-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -179,8 +173,6 @@ export class FormationsListComponent {
 
   private readonly actions = signal<ReadonlyMap<SlugDeFormation, ActionDeCarte>>(new Map());
 
-  protected readonly schemas = SCHEMAS_DES_CARTES;
-
   constructor() {
     reprendreLaSaisieDejaPresente(this.champ, this.recherche);
     relireAuRetourDuLecteur(
@@ -189,9 +181,8 @@ export class FormationsListComponent {
     );
   }
 
-  protected actionDe(slug: SlugDeFormation): ActionDeCarte & { readonly ici: boolean } {
-    const action = this.actions().get(slug) ?? COMMENCER;
-    return { ...action, ici: action === COMMENCER && PREMIERES.includes(slug) };
+  protected actionDe(slug: SlugDeFormation): ActionDeCarte {
+    return this.actions().get(slug) ?? COMMENCER;
   }
 
   protected chercher(evenement: Event): void {

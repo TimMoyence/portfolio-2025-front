@@ -39,7 +39,6 @@ test.describe('CTG-2 · un catalogue qui se parcourt', () => {
       expect(actions.map((action) => action.trim())).toEqual(
         FORMATIONS_EN_LIGNE.map(() => 'Commencer'),
       );
-      await expect(page.getByText('Commencer ici', { exact: true })).toHaveCount(3);
     });
   });
 
@@ -47,6 +46,16 @@ test.describe('CTG-2 · un catalogue qui se parcourt', () => {
     ['fr', `${baseSsr}/fr/formations`],
     ['en', `${baseAnglaise}/en/formations`],
   ] as const) {
+    test(`${langue} → une carte gratuite tient en une phrase`, async ({ page }) => {
+      await ouvrir(page, adresse);
+
+      const phrases = await page
+        .locator('.formation:not(.formation--live) > p:not(.f-ligne)')
+        .allTextContents();
+      expect(phrases).toHaveLength(FORMATIONS_EN_LIGNE.length);
+      expect(phrases.filter((phrase) => !/^[^.!?]+\.$/u.test(phrase.trim()))).toEqual([]);
+    });
+
     test(`${langue} → aucune carte n’écrit une formule`, async ({ page }) => {
       await ouvrir(page, adresse);
 
@@ -66,7 +75,7 @@ test.describe('CTG-2 · un catalogue qui se parcourt', () => {
     await expect(carte('B2-09')).toContainText(/probabilité de [AB] sachant [AB]/);
   });
 
-  for (const cherche of ['ChatGPT', 'amortissement', 'tableau croisé', 'gratuit', 'lire du code']) {
+  for (const cherche of ['référencement', 'amortissement', 'tableau croisé', 'lire du code']) {
     test(`« ${cherche} » → chaque carte trouvée montre ce texte`, async ({ page }) => {
       await ouvrir(page, `${baseSsr}/fr/formations`);
       await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill(cherche);

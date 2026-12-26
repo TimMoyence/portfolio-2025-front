@@ -588,8 +588,8 @@
 
     <unit id="contactFaq2A">
       <segment>
-        <source> Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, indépendants et PME en priorité. </source>
-        <target> Websites that make the phone ring, mobile apps, custom tools when a website is no longer enough, and training to make your team independent. Craftspeople, shops, independents and small businesses first. </target>
+        <source> Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, cabinets, formateurs et PME en priorité. </source>
+        <target> Websites that make the phone ring, mobile apps, custom tools when a website is no longer enough, and training to make your team independent. Craftspeople, shops, practices, trainers and small businesses first. </target>
       </segment>
     </unit>
 
@@ -951,8 +951,8 @@
 
     <unit id="auditFaqA5">
       <segment>
-        <source>Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, indépendants et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.</source>
-        <target>The diagnosis suits showcase websites, online shops, landing pages and online tools. It is made for craftspeople, shops, independents and small businesses who want to be found more easily and get more calls, without getting lost in technical details.</target>
+        <source>Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, cabinets, formateurs et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.</source>
+        <target>The diagnosis suits showcase websites, online shops, landing pages and online tools. It is made for craftspeople, shops, practices, trainers and small businesses who want to be found more easily and get more calls, without getting lost in technical details.</target>
       </segment>
     </unit>
 
@@ -3257,168 +3257,6 @@
       </segment>
     </unit>
 
-    <unit id="formations-list.meta.duration">
-      <segment>
-        <source>Durée</source>
-        <target>Duration</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.meta.format">
-      <segment>
-        <source>Format</source>
-        <target>Format</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.price.free">
-      <segment>
-        <source>Gratuit</source>
-        <target>Free</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dev.3">
-      <segment>
-        <source>Des défauts</source>
-        <target>Defects</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dev.2">
-      <segment>
-        <source>Une autre relit</source>
-        <target>Another reviews it</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dev.1">
-      <segment>
-        <source>Le code d’une IA</source>
-        <target>One AI’s code</target>
-      </segment>
-    </unit>
-    <unit id="carte.prouver.3">
-      <segment>
-        <source>Une preuve</source>
-        <target>Proof</target>
-      </segment>
-    </unit>
-    <unit id="carte.prouver.2">
-      <segment>
-        <source>Un test</source>
-        <target>A test</target>
-      </segment>
-    </unit>
-    <unit id="carte.prouver.1">
-      <segment>
-        <source>Un bug réel</source>
-        <target>A real bug</target>
-      </segment>
-    </unit>
-    <unit id="carte.dev.3">
-      <segment>
-        <source>Un résultat</source>
-        <target>A result</target>
-      </segment>
-    </unit>
-    <unit id="carte.dev.2">
-      <segment>
-        <source>Un agent de code</source>
-        <target>A coding agent</target>
-      </segment>
-    </unit>
-    <unit id="carte.dev.1">
-      <segment>
-        <source>Une demande</source>
-        <target>A request</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dec.3">
-      <segment>
-        <source>Un contrôle</source>
-        <target>A check</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dec.2">
-      <segment>
-        <source>Un résumé par IA</source>
-        <target>An AI summary</target>
-      </segment>
-    </unit>
-    <unit id="carte.icd.dec.1">
-      <segment>
-        <source>Un contrat</source>
-        <target>A contract</target>
-      </segment>
-    </unit>
-    <unit id="carte.trouve.3">
-      <segment>
-        <source>Un autre titre</source>
-        <target>Another title</target>
-      </segment>
-    </unit>
-    <unit id="carte.trouve.2">
-      <segment>
-        <source>Choisie 3 fois</source>
-        <target>Chosen 3 times</target>
-      </segment>
-    </unit>
-    <unit id="carte.trouve.1">
-      <segment>
-        <source>Montrée 2 930 fois</source>
-        <target>Shown 2,930 times</target>
-      </segment>
-    </unit>
-    <unit id="carte.dec.3">
-      <segment>
-        <source>Une comparaison</source>
-        <target>A comparison</target>
-      </segment>
-    </unit>
-    <unit id="carte.dec.2">
-      <segment>
-        <source>Vos critères</source>
-        <target>Your criteria</target>
-      </segment>
-    </unit>
-    <unit id="carte.dec.1">
-      <segment>
-        <source>Trois devis</source>
-        <target>Three quotes</target>
-      </segment>
-    </unit>
-    <unit id="carte.automatiser.3">
-      <segment>
-        <source>Votre note du jour</source>
-        <target>Your daily note</target>
-      </segment>
-    </unit>
-    <unit id="carte.automatiser.2">
-      <segment>
-        <source>Vos règles</source>
-        <target>Your rules</target>
-      </segment>
-    </unit>
-    <unit id="carte.automatiser.1">
-      <segment>
-        <source>Cinq messages</source>
-        <target>Five messages</target>
-      </segment>
-    </unit>
-    <unit id="carte.gp.3">
-      <segment>
-        <source>Votre demande</source>
-        <target>Your request</target>
-      </segment>
-    </unit>
-    <unit id="carte.gp.2">
-      <segment>
-        <source>Des études</source>
-        <target>Studies</target>
-      </segment>
-    </unit>
-    <unit id="carte.gp.1">
-      <segment>
-        <source>Six habitudes</source>
-        <target>Six habits</target>
-      </segment>
-    </unit>
     <unit id="formations-list.prerequis.search-console">
       <segment>
         <source>Avoir accès à la Search Console de son site</source>
@@ -3429,24 +3267,6 @@
       <segment>
         <source>Savoir lire du code</source>
         <target>Being able to read code</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.prerequis.aucun">
-      <segment>
-        <source>Aucun prérequis</source>
-        <target>None</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.meta.assistants">
-      <segment>
-        <source>Pour</source>
-        <target>For</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.meta.prerequis">
-      <segment>
-        <source>Prérequis</source>
-        <target>Prerequisite</target>
       </segment>
     </unit>
     <unit id="formations-list.rejoindre">
@@ -3471,12 +3291,6 @@
       <segment>
         <source>Commencer</source>
         <target>Start</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.ici">
-      <segment>
-        <source>Commencer ici</source>
-        <target>Start here</target>
       </segment>
     </unit>
     <unit id="slidePromptCopier">
@@ -6430,15 +6244,6 @@
         <target>A student&apos;s progress is the share of the scored questions they answered. <ph id="0" equiv="neSaitPas" disp="neSaitPas"/>; a non-answer is worth <ph id="1" equiv="pointsNonReponse" disp="regle.pointsNonReponse"/> point; <ph id="2" equiv="libres" disp="libres"/>. A question is problematic below <ph id="3" equiv="seuilProbleme" disp="formaterPart(regle.seuilQuestionProbleme)"/> success.</target>
       </segment>
     </unit>
-    <unit id="formations-list.b2.badge">
-      <notes>
-        <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:26</note>
-      </notes>
-      <segment>
-        <source>BTS CG · Cours interactif</source>
-        <target>BTS CG · Interactive course</target>
-      </segment>
-    </unit>
     <unit id="formations-list.b2.title">
       <notes>
         <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:27</note>
@@ -6629,15 +6434,6 @@
       <segment>
         <source>Regrouper un fichier de ventes par un tableau croisé dynamique dans Excel, calculer le taux de marge par un champ calculé, résumer une série par la médiane, les quartiles et l’écart type, puis comparer deux séries par leurs boîtes à moustaches. Chaque notion s’explique d’abord par une image du quotidien. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <target>Group a sales file with a pivot table in Excel, compute the markup rate with a calculated field, summarise a series by its median, quartiles and standard deviation, then compare two series with their box plots. Each idea is first explained with an everyday picture. To follow in a guided session, with the code given by your trainer.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.b2.format">
-      <notes>
-        <note category="location">src/app/features/formations/catalogue/formations-list.data.ts:36</note>
-      </notes>
-      <segment>
-        <source>Slides + séance accompagnée</source>
-        <target>Slides + guided session</target>
       </segment>
     </unit>
     <unit id="slideReflectionProjection">
@@ -10270,8 +10066,8 @@
     </unit>
     <unit id="homeHeroAccroche">
       <segment>
-        <source>Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
-        <target>I build websites for craftspeople, shops and independents: clear to read, easy to find, on Google and in AI answers, ahead of your competitors. You talk about your trade, I take care of the rest.</target>
+        <source>Je crée des sites pour artisans, commerces, cabinets et formateurs : clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
+        <target>Websites for craftspeople, shops, practices and trainers: clear, easy to find, on Google and in AI answers, ahead of your competitors. You talk about your trade, I take care of the rest.</target>
       </segment>
     </unit>
     <unit id="homeProblemeKicker">
@@ -12244,40 +12040,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>“Find a calculation” also counts the use of the plugin’s search. Without it, the AI found the calculation three times out of three, but the score could not go above 0.60;</target>
       </segment>
     </unit>
-    <unit id="formations-list.en-ligne.format">
-      <segment>
-        <source>À lire + atelier corrigé</source>
-        <target>Read + marked exercise</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.automatiser.badge">
-      <segment>
-        <source>IA au quotidien</source>
-        <target>Everyday AI</target>
-      </segment>
-    </unit>
     <unit id="formations-list.automatiser.description">
       <segment>
         <source>Vous saurez choisir une tâche à confier à une IA, lui écrire des règles claires et garder la décision quand elle hésite.</source>
         <target>You will be able to choose a task to hand to an AI, write it clear rules and keep the decision when it hesitates.</target>
       </segment>
     </unit>
-    <unit id="formations-list.trouve.badge">
-      <segment>
-        <source>Référencement (SEO)</source>
-        <target>Search (SEO)</target>
-      </segment>
-    </unit>
     <unit id="formations-list.trouve.description">
       <segment>
-        <source>Vous saurez lire les quatre chiffres de la Search Console, puis écrire un titre qui donne envie de cliquer.</source>
-        <target>You will be able to read the four figures in Search Console, then write a title that makes people want to click.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.prouver.badge">
-      <segment>
-        <source>Développement avec l’IA</source>
-        <target>Development with AI</target>
+        <source>Vous saurez lire les quatre chiffres de la Search Console pour juger votre référencement (SEO), puis écrire un titre qui donne envie de cliquer.</source>
+        <target>You will be able to read the four figures in Search Console to judge your search ranking (SEO), then write a title that makes people want to click.</target>
       </segment>
     </unit>
     <unit id="formations-list.prouver.description">
@@ -12322,40 +12094,16 @@ End with the command you ran and its output, before and after the fix. If you co
         <target>Developers</target>
       </segment>
     </unit>
-    <unit id="formations-list.hypotheses.format">
-      <segment>
-        <source>Hypothèses + atelier corrigé</source>
-        <target>Hypotheses + marked exercise</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.gp.badge">
-      <segment>
-        <source>Écrire à une IA</source>
-        <target>Writing to an AI</target>
-      </segment>
-    </unit>
     <unit id="formations-list.gp.description">
       <segment>
         <source>Vous saurez dire quelles habitudes reposent sur une étude, lire cette étude avec ses limites, puis réécrire une demande du quotidien.</source>
         <target>You will be able to tell which habits rest on a study, read that study with its limits, then rewrite an everyday request.</target>
       </segment>
     </unit>
-    <unit id="formations-list.dec.badge">
-      <segment>
-        <source>IA en équipe</source>
-        <target>AI in a team</target>
-      </segment>
-    </unit>
     <unit id="formations-list.dec.description">
       <segment>
         <source>Vous saurez choisir les conseils qui méritent leur place dans le guide de l’équipe, puis faire comparer trois devis sur des critères que vous contrôlez.</source>
         <target>You will be able to choose the tips that deserve a place in your team’s guide, then have three quotes compared on criteria you control.</target>
-      </segment>
-    </unit>
-    <unit id="formations-list.dev.badge">
-      <segment>
-        <source>Agents de code</source>
-        <target>Coding agents</target>
       </segment>
     </unit>
     <unit id="formations-list.dev.description">
@@ -15268,12 +15016,6 @@ Task complete.</target>
         <target>There cannot be more clicks than impressions.</target>
       </segment>
     </unit>
-    <unit id="formations-list.icd.badge">
-      <segment>
-        <source>IA contre IA</source>
-        <target>AI against AI</target>
-      </segment>
-    </unit>
     <unit id="formations-list.icd.dec.description">
       <segment>
         <source>Vous saurez faire départager deux offres par une IA sans lui laisser la décision, puis faire contrôler le résumé d’un contrat.</source>
@@ -17360,8 +17102,8 @@ I lean towards application A, but tell me which one best fits the job.</target>
     </unit>
     <unit id="maConstellationRedessiner">
       <segment>
-        <source>En dessiner une autre</source>
-        <target>Draw another one</target>
+        <source>En faire une autre</source>
+        <target>Draw another</target>
       </segment>
     </unit>
     <unit id="auditStepOnePhrase">
@@ -17380,6 +17122,36 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Je relis tout moi-même, puis je vous envoie de quoi décider.</source>
         <target>I review everything myself, then send you what you need to decide.</target>
+      </segment>
+    </unit>
+    <unit id="realisationFichePerformance">
+      <segment>
+        <source>Vitesse sur mobile</source>
+        <target>Mobile speed</target>
+      </segment>
+    </unit>
+    <unit id="realisationFicheAccessibilite">
+      <segment>
+        <source>Accessibilité</source>
+        <target>Accessibility</target>
+      </segment>
+    </unit>
+    <unit id="realisationFicheMesure">
+      <segment>
+        <source> Notes sur 100, mesurées le 26 décembre 2026 avec Lighthouse : médiane de trois passages. </source>
+        <target> Scores out of 100, measured on 26 December 2026 with Lighthouse: median of three runs. </target>
+      </segment>
+    </unit>
+    <unit id="vueChaisAssemblageAlt">
+      <segment>
+        <source>Écran redessiné de la gestion de chais : quatre fûts et leur niveau, un assemblage de 500 litres en deux parts</source>
+        <target>Redrawn screen of the winery management tool: four casks and their level, a 500-litre blend in two parts</target>
+      </segment>
+    </unit>
+    <unit id="vueChaisAssemblage">
+      <segment>
+        <source>L’assemblage, fût par fût. Écran redessiné, données fictives</source>
+        <target>Blending, cask by cask. Redrawn screen, fictional data</target>
       </segment>
     </unit>
   </file>

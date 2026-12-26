@@ -20,8 +20,6 @@ const enIso8601 = (minutes: number): string => {
 
 const arrondiACinqMinutes = (minutes: number): number => Math.round(minutes / 5) * 5;
 
-const BADGE_BTS = 'BTS CG · Cours interactif';
-
 describe('FormationsListComponent', () => {
   const page = montagePage(FormationsListComponent);
   let component: FormationsListComponent;
@@ -89,7 +87,7 @@ describe('FormationsListComponent', () => {
     expect(cards.length).toBe(FORMATIONS.length);
   });
 
-  it('devrait afficher le titre, la description et le badge de chaque carte', () => {
+  it('devrait afficher le titre et la description de chaque carte', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     for (const formation of FORMATIONS) {
       expect(compiled.textContent)
@@ -98,19 +96,14 @@ describe('FormationsListComponent', () => {
       expect(compiled.textContent)
         .withContext(`La description de "${formation.title}" devrait etre visible`)
         .toContain(formation.description);
-      expect(compiled.textContent)
-        .withContext(`Le badge "${formation.badge}" devrait etre visible`)
-        .toContain(formation.badge);
     }
   });
 
-  it('devrait afficher les lignes meta de chaque carte', () => {
+  it('devrait afficher la durée et le prérequis de chaque carte', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     for (const formation of FORMATIONS) {
-      for (const row of formation.meta) {
-        expect(compiled.textContent).toContain(row.key);
-        expect(compiled.textContent).toContain(row.value);
-      }
+      expect(compiled.textContent).toContain(formation.duree);
+      expect(compiled.textContent).toContain(formation.prerequis ?? '');
     }
   });
 
@@ -129,15 +122,6 @@ describe('FormationsListComponent', () => {
     ).toEqual(COURS_EN_SEANCE.map((cours) => cours.lien));
   });
 
-  it('badge chaque cours en séance du diplôme qu il prépare', () => {
-    expect(
-      COURS_EN_SEANCE.map(({ code, lien }) => [
-        code,
-        FORMATIONS.find((formation) => formation.link === lien)?.badge,
-      ]),
-    ).toEqual(COURS_EN_SEANCE.map(({ code }) => [code, BADGE_BTS]));
-  });
-
   for (const { code, lien, instantane } of COURS_EN_SEANCE) {
     describe(`carte du ${code}`, () => {
       const carte = () => FORMATIONS.find((formation) => formation.link === lien);
@@ -151,13 +135,13 @@ describe('FormationsListComponent', () => {
 
       it('L1 · n annonce aucun nombre d écrans, qui suit le contenu servi', () => {
         const b2 = carte();
-        const annonces = [b2?.badge, b2?.description, ...(b2?.meta.map((row) => row.value) ?? [])];
+        const annonces = [b2?.title, b2?.description, b2?.duree];
 
         expect(annonces.filter((texte) => /\d écrans/.test(texte ?? ''))).toEqual([]);
       });
 
       it('L1 · annonce la durée du cours réellement servi, arrondie aux cinq minutes', () => {
-        const annonce = carte()?.meta.find((row) => /^\d+ h \d+$/.test(row.value))?.value ?? '';
+        const annonce = carte()?.duree ?? '';
         const [, heures, minutes] = /^(\d+) h (\d+)$/.exec(annonce) ?? [];
 
         expect(Number(heures) * 60 + Number(minutes)).toBe(

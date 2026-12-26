@@ -5,7 +5,7 @@ import { hypothesesDe } from '../../../../../testing/formations/hypotheses-monte
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus/contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const TOTAUX: Readonly<Record<SlugDeFormation, number>> = {
   'prompt-grand-public': 10,

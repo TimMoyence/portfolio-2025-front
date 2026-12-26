@@ -1,6 +1,5 @@
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../styles-shared/composants/cartes';
-@use '../../../styles-shared/composants/badges';
 @use '../../../styles-shared/composants/forms';
 @use '../../../styles-shared/composants/survol';
 @use '../../../styles-shared/mise-en-page/heads';
@@ -193,67 +192,21 @@
   }
 }
 
-.f-ligne {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.9em;
-
-  span {
-    color: var(--ink-mute);
-    font: 0.8125rem/1.4 var(--font-sans);
-  }
-}
-
-.formation__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.formation__badges .badge {
-  @include mono.capitales-mono(0.6875rem, 0.1em, var(--teal-deep));
-  @include badges.pastille-opaque(var(--teal-deep));
-  padding: 5px 11px;
-}
-
-.formation__badges .badge--ici {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.f-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 1.25em;
-  font-size: 0.9375rem;
-
-  .fk {
-    color: var(--ink-mute);
-  }
-
-  .fv {
-    color: var(--ink);
-    font-weight: 600;
-  }
-}
-
-.f-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-
-  a {
-    position: static;
-    padding-block: 12px;
-    @include cartes.lien-etire;
-  }
-}
-
-.price {
+.formation .f-ligne {
   color: var(--ink-mute);
   font-size: 0.9375rem;
+
+  span {
+    display: block;
+  }
+}
+
+.formation .btn {
+  position: static;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-block: 12px;
+  @include cartes.lien-etire;
 }
 
 @include bp.tablet {
@@ -262,7 +215,11 @@
   }
 
   .parcours {
-    padding-bottom: var(--s-3);
+    padding-bottom: var(--s-5);
+
+    &__titre {
+      margin-bottom: var(--s-3);
+    }
   }
 
   .formation-grid {

@@ -3,7 +3,7 @@ import {
   hypothesesMontees,
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 import { hypotheseARefaire } from '../issue-d-une-hypothese';
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ');

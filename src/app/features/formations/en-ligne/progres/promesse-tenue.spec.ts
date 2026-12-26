@@ -7,7 +7,7 @@ import { rendreLaPolitique } from '../../../../../testing/page/politique-de-conf
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { VERSIONS_DES_TEXTES_LEGAUX } from '../../../../core/config/textes-legaux';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const PROMESSE =
   'Vos réponses restent dans ce navigateur. Le site compte seulement, sans savoir de qui il s’agit, si une réponse est juste avant et après.';

@@ -17,9 +17,6 @@ const B1_02 = '/formations/b1-02-evolutions-coefficients-indices';
 const B1_03 = '/formations/b1-03-tcd-serie-une-variable';
 const B2_01 = '/formations/b2-01-traitement-information-chiffree';
 const B2_05 = '/formations/b2-05-mathematiques-financieres';
-const AUTOMATISER = '/formations/automatiser-avec-ia';
-const AUDIT = '/formations/audit-seo-diy';
-const PROUVER = '/formations/prouver-son-code-avec-une-ia';
 const IA_DECIDEURS = '/formations/ia-contredit-ia-decideurs';
 const IA_DEVELOPPEURS = '/formations/ia-contredit-ia-developpeurs';
 
@@ -53,7 +50,7 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(droite).toEqual([B2_01]);
-    expect(typographique).toEqual([IA_DECIDEURS, PROUVER, IA_DEVELOPPEURS]);
+    expect(typographique).toEqual([IA_DECIDEURS, IA_DEVELOPPEURS]);
     expect(liensAffiches(racine())).toEqual(typographique);
   });
 
@@ -63,15 +60,9 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     expect(liensAffiches(racine())).toEqual([B1_01, B1_03]);
   });
 
-  it('CAT-03 · cherche aussi dans les valeurs meta et le prix, jamais dans les clés meta', () => {
-    saisir(page(), 'à lire + atelier corrigé');
-    const valeurMeta = liensAffiches(racine());
-    saisir(page(), 'gratuit');
-    const prix = liensAffiches(racine());
+  it('CAT-03 · ne trouve pas un mot que la carte n’écrit pas', () => {
     saisir(page(), 'durée');
 
-    expect(valeurMeta).toEqual([AUTOMATISER, AUDIT, PROUVER]);
-    expect(prix.length).toBe(FORMATIONS.length);
     expect(liensAffiches(racine())).toEqual([]);
   });
 
@@ -86,16 +77,16 @@ describe('CAT-03 · recherche dans le catalogue', () => {
     saisir(page(), "l'ia");
 
     expect(pucesRendues(racine()).map(({ libelle, nombre }) => [libelle, nombre])).toEqual([
-      ['Toutes', 3],
+      ['Toutes', 2],
       ['Grand public', 0],
       ['Décideurs', 1],
-      ['Développeurs', 2],
+      ['Développeurs', 1],
       ['BTS CG 1re année', 0],
       ['BTS CG 2e année', 0],
     ]);
     expect(sectionsRendues(racine()).map(({ titre, nombre }) => [titre, nombre])).toEqual([
       ['Décideurs', 1],
-      ['Développeurs', 2],
+      ['Développeurs', 1],
     ]);
   });
 
@@ -132,41 +123,11 @@ describe('CTG-2 · la recherche suit ce que la carte montre', () => {
     expect(programme().open).toBeFalse();
   });
 
-  it('« interactif B2-07 », à cheval sur le badge et le titre → aucune carte', () => {
-    saisir(page(), 'interactif B2-07');
+  it('« sommet 2 h », à cheval sur le titre et la durée → aucune carte', () => {
+    saisir(page(), 'sommet 2 h');
 
     expect(liensAffiches(racine())).toEqual([]);
   });
-
-  for (const [cherche, lien] of [
-    ['six habitudes', '/formations/prompt-grand-public'],
-    ['2 930', AUDIT],
-  ] as const) {
-    it(`« ${cherche} », écrit sur un schéma → sa carte`, () => {
-      saisir(page(), cherche);
-
-      expect(liensAffiches(racine())).toEqual([lien]);
-    });
-  }
-});
-
-describe('CAT-1 · le nom d’un assistant trouve les formations à hypothèses', () => {
-  const page = montagePage(FormationsListComponent);
-  const A_HYPOTHESES = [
-    '/formations/prompt-grand-public',
-    '/formations/prompt-decideurs',
-    IA_DECIDEURS,
-    '/formations/prompt-developpeurs',
-    IA_DEVELOPPEURS,
-  ];
-
-  for (const assistant of ['ChatGPT', 'chatgpt', 'Claude', 'Copilot', 'Mistral', 'Gemini']) {
-    it(`« ${assistant} » → exactement les formations à hypothèses`, () => {
-      saisir(page(), assistant);
-
-      expect(liensAffiches(page().nativeElement as HTMLElement)).toEqual(A_HYPOTHESES);
-    });
-  }
 });
 
 describe('CAT-4 · le catalogue en français garde ses insécables', () => {

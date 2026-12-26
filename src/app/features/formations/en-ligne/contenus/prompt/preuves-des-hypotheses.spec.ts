@@ -6,7 +6,7 @@ import {
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';

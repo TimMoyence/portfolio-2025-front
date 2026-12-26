@@ -1678,7 +1678,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">116,120</context>
+          <context context-type="linenumber">129,133</context>
         </context-group>
         <note priority="1" from="description">Optional field helper</note>
         <note priority="1" from="meaning">auth.field.optional</note>
@@ -2299,119 +2299,119 @@
         <source> Votre besoin </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">29,32</context>
+          <context context-type="linenumber">42,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormBesoinPlaceholder" datatype="html">
         <source> Choisissez votre besoin </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">48,51</context>
+          <context context-type="linenumber">61,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormActivite" datatype="html">
         <source> Votre activité </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">70,72</context>
+          <context context-type="linenumber">83,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormMessageLabel" datatype="html">
         <source> Votre projet </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">157,160</context>
+          <context context-type="linenumber">170,173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormTerms" datatype="html">
         <source>J&apos;accepte les <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;"/>conditions<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">210,212</context>
+          <context context-type="linenumber">209,211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSubmit" datatype="html">
         <source>Envoyer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">233,235</context>
+          <context context-type="linenumber">232,234</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormLoading" datatype="html">
         <source>Envoi en cours...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">235,237</context>
+          <context context-type="linenumber">234,236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormResponseTime" datatype="html">
         <source> Réponse sous 48 h ouvrées. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">251,254</context>
+          <context context-type="linenumber">250,253</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaqHeading" datatype="html">
         <source> Questions fréquentes avant de me contacter </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">268,270</context>
+          <context context-type="linenumber">267,269</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq1Q" datatype="html">
         <source> Sous quel délai ai-je une réponse ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">273,274</context>
+          <context context-type="linenumber">272,273</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq1A" datatype="html">
         <source> Je réponds sous 48 h ouvrées, du lundi au vendredi. Les demandes reçues le week-end sont traitées le lundi matin. Pour le diagnostic gratuit, la première analyse arrive en quelques minutes et ma relecture sous 24 h. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">279,281</context>
+          <context context-type="linenumber">278,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq2Q" datatype="html">
         <source> Quels types de projets acceptez-vous ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">285,286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq2A" datatype="html">
-        <source> Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, indépendants et PME en priorité. </source>
+        <source> Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, cabinets, formateurs et PME en priorité. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">292,294</context>
+          <context context-type="linenumber">291,293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq3Q" datatype="html">
         <source> Intervenez-vous en présentiel à Bordeaux ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">299,300</context>
+          <context context-type="linenumber">298,299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq3A" datatype="html">
         <source> Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage. Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en France, sur devis. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">305,307</context>
+          <context context-type="linenumber">304,306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq4Q" datatype="html">
         <source> Comment se déroule un premier contact ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">312,313</context>
+          <context context-type="linenumber">311,312</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq4A" datatype="html">
         <source> Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d&apos;appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
-          <context context-type="linenumber">318,320</context>
+          <context context-type="linenumber">317,319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSubjectAccess" datatype="html">
@@ -4433,174 +4433,6 @@
           <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="carte.gp.1" datatype="html">
-        <source>Six habitudes</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.gp.2" datatype="html">
-        <source>Des études</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">25</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.gp.3" datatype="html">
-        <source>Votre demande</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">26</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.automatiser.1" datatype="html">
-        <source>Cinq messages</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.automatiser.2" datatype="html">
-        <source>Vos règles</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.automatiser.3" datatype="html">
-        <source>Votre note du jour</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dec.1" datatype="html">
-        <source>Trois devis</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dec.2" datatype="html">
-        <source>Vos critères</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dec.3" datatype="html">
-        <source>Une comparaison</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.trouve.1" datatype="html">
-        <source>Montrée 2 930 fois</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.trouve.2" datatype="html">
-        <source>Choisie 3 fois</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">40</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.trouve.3" datatype="html">
-        <source>Un autre titre</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">41</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dec.1" datatype="html">
-        <source>Un contrat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">44</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dec.2" datatype="html">
-        <source>Un résumé par IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">45</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dec.3" datatype="html">
-        <source>Un contrôle</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">46</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dev.1" datatype="html">
-        <source>Une demande</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">49</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dev.2" datatype="html">
-        <source>Un agent de code</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">50</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.dev.3" datatype="html">
-        <source>Un résultat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">51</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.prouver.1" datatype="html">
-        <source>Un bug réel</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.prouver.2" datatype="html">
-        <source>Un test</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">55</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.prouver.3" datatype="html">
-        <source>Une preuve</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">56</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dev.1" datatype="html">
-        <source>Le code d’une IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">59</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dev.2" datatype="html">
-        <source>Une autre relit</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">60</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="carte.icd.dev.3" datatype="html">
-        <source>Des défauts</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/carte/schemas-des-cartes.ts</context>
-          <context context-type="linenumber">61</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="formations.recherche" datatype="html">
         <source>Rechercher une formation</source>
         <context-group purpose="location">
@@ -4640,53 +4472,46 @@
           <context context-type="linenumber">50,53</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="formations-list.ici" datatype="html">
-        <source>Commencer ici</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">77,79</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="formations-list.programme" datatype="html">
         <source>Le programme</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">115,116</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.rejoindre" datatype="html">
         <source>Rejoindre avec un code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">121,123</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.aucune" datatype="html">
         <source> Aucune formation ne correspond à « <x id="INTERPOLATION" equiv-text="{{ texteCite() }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">133,135</context>
+          <context context-type="linenumber">113,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.tout-afficher" datatype="html">
         <source> Tout afficher </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">141,144</context>
+          <context context-type="linenumber">121,124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.commencer" datatype="html">
         <source>Commencer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reprise.bilan" datatype="html">
         <source>Revoir mon bilan</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">52</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/page/formation-en-ligne.component.html</context>
@@ -4697,452 +4522,329 @@
         <source>Reprendre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.titre" datatype="html">
         <source>Formations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.phrase" datatype="html">
         <source>Des formations gratuites, rangées par public, et les cours interactifs du BTS CG, à suivre en séance.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">93</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.digitale.titre" datatype="html">
         <source>Formation digitale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.digitale.phrase" datatype="html">
         <source>Des formations gratuites pour trois publics : grand public, décideurs et développeurs. Chacune contient un atelier corrigé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.cours.titre" datatype="html">
         <source>Formation cours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">100</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.cours.phrase" datatype="html">
         <source>Les cours interactifs du BTS CG, à suivre en séance avec votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
-          <context context-type="linenumber">101</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.bts-cg-1" datatype="html">
         <source>BTS CG 1re année</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.bts-cg-2" datatype="html">
         <source>BTS CG 2e année</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.meta.duration" datatype="html">
-        <source>Durée</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">70</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.meta.format" datatype="html">
-        <source>Format</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">72</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.price.free" datatype="html">
-        <source>Gratuit</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">74</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.b2.badge" datatype="html">
-        <source>BTS CG · Cours interactif</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">87</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.b2.format" datatype="html">
-        <source>Slides + séance accompagnée</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">88</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.en-ligne.format" datatype="html">
-        <source>À lire + atelier corrigé</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">94</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.hypotheses.format" datatype="html">
-        <source>Hypothèses + atelier corrigé</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">95</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.meta.assistants" datatype="html">
-        <source>Pour</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">98</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.prerequis.aucun" datatype="html">
-        <source>Aucun prérequis</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prerequis.code" datatype="html">
         <source>Savoir lire du code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">103</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.meta.prerequis" datatype="html">
-        <source>Prérequis</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">125</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.gp.badge" datatype="html">
-        <source>Écrire à une IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.gp.description" datatype="html">
         <source>Vous saurez dire quelles habitudes reposent sur une étude, lire cette étude avec ses limites, puis réécrire une demande du quotidien.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">136</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.automatiser.badge" datatype="html">
-        <source>IA au quotidien</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.automatiser.description" datatype="html">
         <source>Vous saurez choisir une tâche à confier à une IA, lui écrire des règles claires et garder la décision quand elle hésite.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">141</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.dec.badge" datatype="html">
-        <source>IA en équipe</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dec.description" datatype="html">
         <source>Vous saurez choisir les conseils qui méritent leur place dans le guide de l’équipe, puis faire comparer trois devis sur des critères que vous contrôlez.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prerequis.search-console" datatype="html">
         <source>Avoir accès à la Search Console de son site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">150</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.trouve.badge" datatype="html">
-        <source>Référencement (SEO)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.trouve.description" datatype="html">
-        <source>Vous saurez lire les quatre chiffres de la Search Console, puis écrire un titre qui donne envie de cliquer.</source>
+        <source>Vous saurez lire les quatre chiffres de la Search Console pour juger votre référencement (SEO), puis écrire un titre qui donne envie de cliquer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">152</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.icd.badge" datatype="html">
-        <source>IA contre IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">156</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">174</context>
+          <context context-type="linenumber">97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.icd.dec.description" datatype="html">
         <source>Vous saurez faire départager deux offres par une IA sans lui laisser la décision, puis faire contrôler le résumé d’un contrat.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">157</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.dev.badge" datatype="html">
-        <source>Agents de code</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">162</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.dev.description" datatype="html">
         <source>Vous saurez écrire une condition de fin qui s’observe dans le produit, et réclamer à un agent de code une preuve que vous pouvez rejouer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">163</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formations-list.prouver.badge" datatype="html">
-        <source>Développement avec l’IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">168</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.prouver.description" datatype="html">
         <source>Vous saurez décrire un bug par un exemple, ici une pause de midi oubliée, obtenir un test qui le montre et distinguer une preuve d’une phrase rassurante.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.icd.dev.description" datatype="html">
         <source>Vous saurez demander une relecture qui ne rend que des défauts prouvés, et garder la main quand une IA juge le travail d’une autre.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">175</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.title" datatype="html">
         <source>B1-01 — Proportions et pourcentages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">179</context>
+          <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-01.description" datatype="html">
         <source>Calculer une part et dire de quel tout elle parle, multiplier deux parts, calculer un taux global, distinguer points et pourcentages, taux de marge et taux de marque, puis répartir un effectif au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">180</context>
+          <context context-type="linenumber">121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.title" datatype="html">
         <source>B1-02 — Évolutions : taux, coefficients, indices</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">184</context>
+          <context context-type="linenumber">125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-02.description" datatype="html">
         <source>Passer d’un taux à un coefficient, du HT au TTC, enchaîner des évolutions, revenir au départ, lire un indice et calculer un taux moyen, puis traiter au tableur un tableau de sujet de BTS. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.title" datatype="html">
         <source>B1-03 — Traiter un fichier : TCD et série à une variable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">189</context>
+          <context context-type="linenumber">130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-03.description" datatype="html">
         <source>Regrouper un fichier de ventes par un tableau croisé dynamique dans Excel, calculer le taux de marge par un champ calculé, résumer une série par la médiane, les quartiles et l’écart type, puis comparer deux séries par leurs boîtes à moustaches. Chaque notion s’explique d’abord par une image du quotidien. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">190</context>
+          <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.title" datatype="html">
         <source>B1-04 — Séries à deux variables : ajuster et prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">194</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-04.description" datatype="html">
         <source>Relier la publicité et les ventes d’un site par un nuage de points, tracer la droite des moindres carrés, lire le coefficient de corrélation sans confondre liaison et causalité, puis prévoir et trouver quand un seuil est atteint, au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">195</context>
+          <context context-type="linenumber">136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.title" datatype="html">
         <source>B1-05 — Logique : conditions et contrôles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">199</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b1-05.description" datatype="html">
         <source>Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire « pour tout » ou « il existe » et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">200</context>
+          <context context-type="linenumber">141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.title" datatype="html">
         <source>B2-01 — Lire et contrôler l’information chiffrée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">204</context>
+          <context context-type="linenumber">145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2.description" datatype="html">
         <source>Lire, contrôler et expliquer une information chiffrée : proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">205</context>
+          <context context-type="linenumber">146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.title" datatype="html">
         <source>B2-02 — Séries statistiques : résumer, relier, prévoir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">209</context>
+          <context context-type="linenumber">150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-02.description" datatype="html">
         <source>Résumer une série, relier deux variables par un nuage de points et un ajustement affine, puis prévoir au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">151</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.title" datatype="html">
         <source>B2-03 — Logique : écrire et contrôler une règle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">214</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-03.description" datatype="html">
         <source>Traduire une règle de gestion avec et, ou, non, si… alors, la nier avec les lois de Morgan, dire « tous » ou « au moins un », puis la contrôler au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">215</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.title" datatype="html">
         <source>B2-04 — Suites : modéliser une évolution régulière</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">219</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-04.description" datatype="html">
         <source>Modéliser une évolution par une suite arithmétique ou géométrique, comparer deux hypothèses de croissance, trouver le rang où un seuil est franchi et cumuler des termes au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">220</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.title" datatype="html">
         <source>B2-05 — Mathématiques financières : placer, emprunter</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">224</context>
+          <context context-type="linenumber">165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-05.description" datatype="html">
         <source>Calculer une valeur acquise et une valeur actuelle, chiffrer une suite de versements, construire le tableau d’amortissement d’un emprunt et son coût, avec VPM au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">225</context>
+          <context context-type="linenumber">166</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.title" datatype="html">
         <source>B2-06 — Exponentielle et logarithme : croître, viser, ajuster</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-06.description" datatype="html">
         <source>Calculer avec un modèle exponentiel et son taux, trouver un seuil avec le logarithme népérien, ajuster une série par z = ln y et prévoir avec EXP et LN au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">230</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.title" datatype="html">
         <source>B2-07 — Dérivée et optimisation : la pente, le sens, le sommet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">234</context>
+          <context context-type="linenumber">175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-07.description" datatype="html">
         <source>Revoir d’abord l’exponentielle, le logarithme et la boucle « Tant que » par des images du quotidien, puis dériver un polynôme et une exponentielle, étudier le signe de la dérivée, dresser un tableau de variation et trouver un prix optimal, même sous contrainte. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">235</context>
+          <context context-type="linenumber">176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.title" datatype="html">
         <source>B2-08 — Dérivées composées et fonctions économiques</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-08.description" datatype="html">
         <source>Dériver un produit, un quotient, une exponentielle et un logarithme composés, lire le coût total, le coût moyen et le coût marginal, trouver le prix d’équilibre entre l’offre et la demande, puis dire combien de solutions a f(x) = k et les approcher au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">240</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.title" datatype="html">
         <source>B2-09 — Probabilités conditionnelles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">185</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.b2-09.description" datatype="html">
         <source>Lire une probabilité conditionnelle dans un arbre pondéré et dans un tableau croisé, calculer une probabilité totale par tous les chemins, remonter l’arbre pour trouver la probabilité de A sachant B, puis justifier que deux événements sont indépendants. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.data.ts</context>
-          <context context-type="linenumber">245</context>
+          <context context-type="linenumber">186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atelier.depart" datatype="html">
@@ -10318,21 +10020,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Grand public</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.decideurs" datatype="html">
         <source>Décideurs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.parcours.developpeurs" datatype="html">
         <source>Développeurs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/en-ligne/contenus/titres.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="chiffres.titre" datatype="html">
@@ -11558,7 +11260,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">audit.faq.q5</note>
       </trans-unit>
       <trans-unit id="auditFaqA5" datatype="html">
-        <source>Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, indépendants et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.</source>
+        <source>Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, cabinets, formateurs et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.ts</context>
           <context context-type="linenumber">173</context>
@@ -11985,7 +11687,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroAccroche" datatype="html">
-        <source>Je crée le site des artisans, commerces et indépendants : clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
+        <source>Je crée des sites pour artisans, commerces, cabinets et formateurs : clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -12062,7 +11764,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="maConstellationRedessiner" datatype="html">
-        <source>En dessiner une autre</source>
+        <source>En faire une autre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/ma-constellation/ma-constellation.component.html</context>
           <context context-type="linenumber">35,37</context>
@@ -13858,25 +13560,46 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
           <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="realisationFichePerformance" datatype="html">
+        <source>Vitesse sur mobile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="realisationFicheAccessibilite" datatype="html">
+        <source>Accessibilité</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
+          <context context-type="linenumber">98,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="realisationFicheMesure" datatype="html">
+        <source> Notes sur 100, mesurées le 26 décembre 2026 avec Lighthouse : médiane de trois passages. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
+          <context context-type="linenumber">103,105</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="realisationFicheAppel" datatype="html">
         <source>Un projet comparable ? Parlons de votre site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">99,101</context>
+          <context context-type="linenumber">117,119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheDepot" datatype="html">
         <source>Voir le code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">108,112</context>
+          <context context-type="linenumber">126,130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheSuivante" datatype="html">
         <source>Constellation suivante</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">120,121</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFicheInterieur" datatype="html">
@@ -13970,46 +13693,60 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
           <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="vueChaisAssemblageAlt" datatype="html">
+        <source>Écran redessiné de la gestion de chais : quatre fûts et leur niveau, un assemblage de 500 litres en deux parts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="vueChaisAssemblage" datatype="html">
+        <source>L’assemblage, fût par fût. Écran redessiné, données fictives</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="vueMusaiumPhotographierAlt" datatype="html">
         <source>Capture de l’app Musaium : photographier une œuvre ou poser une question à la voix</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vueMusaiumPhotographier" datatype="html">
         <source>Une photo ou une question à la voix</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vueMusaiumMuseesAlt" datatype="html">
         <source>Capture de l’app Musaium : la liste des musées proches, à Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vueMusaiumMusees" datatype="html">
         <source>Les musées autour de soi</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vueMusaiumAccueilAlt" datatype="html">
         <source>Capture de l’accueil de l’app Musaium : l’œuvre du jour et le bouton pour démarrer une conversation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vueMusaiumAccueil" datatype="html">
         <source>L’œuvre du jour, dès l’ouverture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/vues/vues.data.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projetsSommaire" datatype="html">
@@ -14180,7 +13917,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>En ligne</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">75</context>
         </context-group>
         <note priority="1" from="description">Étiquette d&apos;un site en ligne</note>
       </trans-unit>
@@ -14188,7 +13925,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>En production</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <note priority="1" from="description">Étiquette d&apos;un outil en service</note>
       </trans-unit>
@@ -14196,581 +13933,581 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Sites web</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationsFamilleApps" datatype="html">
         <source>Apps mobiles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationsFamilleSurMesure" datatype="html">
         <source>Sur-mesure</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationsFamilleSurMesurePrecision" datatype="html">
         <source>Quand un site ne suffit plus</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationsFamilleOutils" datatype="html">
         <source>Outils</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">100</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationsFamilleOutilsPrecision" datatype="html">
         <source>Ce que je construis pour travailler mieux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">101</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeSecteur" datatype="html">
         <source>Location de vélos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">118</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeDefi" datatype="html">
         <source>Les familles cherchaient un vélo pour leurs vacances, mais l&apos;offre et les disponibilités se demandaient encore par téléphone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeConstruit" datatype="html">
         <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l&apos;atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">117</context>
+          <context context-type="linenumber">123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeResultatRecit" datatype="html">
         <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">118</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeImageAlt" datatype="html">
         <source>Capture du site AtlanticBike</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaSecteur" datatype="html">
         <source>Formation &amp; coaching</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">130</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaResultat" datatype="html">
         <source>Site multilingue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaDefi" datatype="html">
         <source>Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu&apos;un seul site les mélange au point de ne plus rien dire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaConstruit" datatype="html">
         <source>Un site en français, en anglais et en russe qui assume les deux métiers dès l&apos;accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaResultatRecit" datatype="html">
         <source>Le site est en ligne : chaque visiteur voit d&apos;un coup d&apos;œil le métier qui le concerne et la prochaine étape.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">137</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaImageAlt" datatype="html">
         <source>Capture du site de Maria Naumenko</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliSecteur" datatype="html">
         <source>Studio web</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliResultat" datatype="html">
         <source>Site bilingue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliDefi" datatype="html">
         <source>Mon site parlait de technologies plutôt que de ce qu&apos;un artisan ou un commerçant gagne à être trouvé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">154</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliConstruit" datatype="html">
         <source>Un récit centré sur une promesse claire, des réalisations rangées par famille, des formations séparées des cours, et des pages prérendues en français et en anglais pour s&apos;afficher vite.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliResultatRecit" datatype="html">
         <source>Le site est en ligne et sert de démonstration : ce que je promets, il le fait.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">156</context>
+          <context context-type="linenumber">164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAsiliImageAlt" datatype="html">
         <source>Capture du site asilidesign.fr</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">160</context>
+          <context context-type="linenumber">168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumSecteur" datatype="html">
         <source>Culture &amp; musées</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">167</context>
+          <context context-type="linenumber">175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumResultat" datatype="html">
         <source>App iPhone et site vitrine</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumDefi" datatype="html">
         <source>Devant une œuvre ou un monument, une notice figée ne répond ni à la curiosité du visiteur ni à sa langue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">172</context>
+          <context context-type="linenumber">180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumConstruit" datatype="html">
         <source>Une app mobile qui reconnaît l&apos;œuvre à partir d&apos;une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l&apos;app aux visiteurs et aux musées.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">173</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumResultatRecit" datatype="html">
         <source>L’app est sur l’App Store depuis avril 2026, gratuite : le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">174</context>
+          <context context-type="linenumber">182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumImageAlt" datatype="html">
         <source>Capture de l&apos;app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">179</context>
+          <context context-type="linenumber">187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisSecteur" datatype="html">
         <source>Viticulture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">186</context>
+          <context context-type="linenumber">194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisResultat" datatype="html">
         <source>Traçabilité lot par lot</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">188</context>
+          <context context-type="linenumber">196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisDefi" datatype="html">
         <source>Les informations de production étaient dispersées entre carnets et tableurs : retracer un lot demandait des heures.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">191</context>
+          <context context-type="linenumber">199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisConstruit" datatype="html">
         <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d&apos;eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisResultatRecit" datatype="html">
         <source>L&apos;outil est en production : chaque mouvement se retrouve lot par lot.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">193</context>
+          <context context-type="linenumber">201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisImageAlt" datatype="html">
         <source>Capture d’un écran redessiné de la gestion de chais : quatre fûts et un assemblage de 500 litres, données fictives</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">197</context>
+          <context context-type="linenumber">205</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsSecteur" datatype="html">
         <source>Formation en ligne</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">204</context>
+          <context context-type="linenumber">212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsResultat" datatype="html">
         <source>Accueil des élèves automatisé</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsDefi" datatype="html">
         <source>Vérifier les accès de chaque élève et relancer les retardataires prenait du temps et laissait passer des oublis.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">209</context>
+          <context context-type="linenumber">217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsConstruit" datatype="html">
         <source>Un parcours d&apos;arrivée en plusieurs étapes, des liens d&apos;invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsResultatRecit" datatype="html">
         <source>Le parcours est en production : vérifications, relances et récapitulatif partent sans intervention.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">211</context>
+          <context context-type="linenumber">219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsImageAlt" datatype="html">
         <source>Capture d’un écran redessiné d’IFS Academy : les étapes d’arrivée d’une élève, données fictives</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">215</context>
+          <context context-type="linenumber">223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstSecteur" datatype="html">
         <source>Expertise comptable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">222</context>
+          <context context-type="linenumber">230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstResultat" datatype="html">
         <source>Calcul de rentabilité vérifiable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstDefi" datatype="html">
         <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d&apos;en garder la cohérence.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">234</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstConstruit" datatype="html">
         <source>Un outil web sécurisé qui structure les hypothèses, calcule la rentabilité et garde la trace de chaque choix.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">235</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstResultatRecit" datatype="html">
         <source>L&apos;outil montre d&apos;où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstImageAlt" datatype="html">
         <source>Capture d’un écran redessiné de ZenFirst Renta : tarif conseillé, tarif pratiqué et 250 € d’écart, données fictives</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningSecteur" datatype="html">
         <source>Veille &amp; médias</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningResultat" datatype="html">
         <source>Édition livrée chaque matin</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">241</context>
+          <context context-type="linenumber">249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningDefi" datatype="html">
         <source>Suivre son secteur demandait de lire chaque jour des dizaines de sources qui se répétaient.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningConstruit" datatype="html">
         <source>Une chaîne qui collecte, dédoublonne, résume et livre une édition sourcée chaque matin, sans surveillance.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">245</context>
+          <context context-type="linenumber">253</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningResultatRecit" datatype="html">
         <source>La veille arrive prête à lire, sans tri à la main.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">246</context>
+          <context context-type="linenumber">254</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningImageAlt" datatype="html">
         <source>Capture d&apos;une édition de Morning-Brief</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">249</context>
+          <context context-type="linenumber">257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailSecteur" datatype="html">
         <source>Expertise comptable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">264</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailResultat" datatype="html">
         <source>Chaque dossier client au même endroit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailDefi" datatype="html">
         <source>L&apos;intranet du cabinet devait être refait pour accompagner chaque dossier client, de l&apos;entrée en relation au diagnostic de l&apos;entreprise.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">260</context>
+          <context context-type="linenumber">268</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailConstruit" datatype="html">
         <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l&apos;expert sinon, puis guide le diagnostic pas à pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">261</context>
+          <context context-type="linenumber">269</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailResultatRecit" datatype="html">
         <source>Le portail réunit chaque dossier au même endroit et laisse à l&apos;expert ce qui demande son jugement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">262</context>
+          <context context-type="linenumber">270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailImageAlt" datatype="html">
         <source>Capture du portail d&apos;un cabinet comptable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaSecteur" datatype="html">
         <source>Outil de développement</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">273</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaResultat" datatype="html">
         <source>Deux niveaux de lecture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">274</context>
+          <context context-type="linenumber">282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaDefi" datatype="html">
         <source>Un fichier de schéma décrit des tables, mais ne dit ni quelle table est au centre du modèle, ni ce que ses auteurs avaient en tête.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">277</context>
+          <context context-type="linenumber">285</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaConstruit" datatype="html">
         <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l&apos;ensemble, le diagramme d&apos;un domaine pour travailler, et les notes des auteurs affichées plutôt qu&apos;ignorées. Le même schéma donne toujours le même rendu.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaResultatRecit" datatype="html">
         <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l&apos;entoure est en construction.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">279</context>
+          <context context-type="linenumber">287</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaImageAlt" datatype="html">
         <source>Capture de Schema-Atlas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideSecteur" datatype="html">
         <source>Outil libre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">289</context>
+          <context context-type="linenumber">297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideResultat" datatype="html">
         <source>Tout reste sur votre machine</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">290</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideDefi" datatype="html">
         <source>Réutiliser les diapositives d&apos;un support de cours demandait des captures d&apos;écran, une par une.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">293</context>
+          <context context-type="linenumber">301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideConstruit" datatype="html">
         <source>Une petite application : on glisse le PDF, on coche les diapositives voulues, et chacune est enregistrée en image haute définition, sans que rien ne quitte la machine.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">294</context>
+          <context context-type="linenumber">302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideResultatRecit" datatype="html">
         <source>Un support entier devient une série d&apos;images prêtes à l&apos;emploi, et le code est ouvert à tous.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">295</context>
+          <context context-type="linenumber">303</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideImageAlt" datatype="html">
         <source>Capture de Slide-Shot</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">298</context>
+          <context context-type="linenumber">306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageSecteur" datatype="html">
         <source>Outil libre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">306</context>
+          <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageResultat" datatype="html">
         <source>Chaque livraison prouvée</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">307</context>
+          <context context-type="linenumber">315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageDefi" datatype="html">
         <source>Un assistant de code écrit vite, mais rien ne garantit que ce qu&apos;il annonce soit vrai.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">310</context>
+          <context context-type="linenumber">318</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageConstruit" datatype="html">
         <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l&apos;ancien code, et un relecteur qui cherche le contre-exemple.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">311</context>
+          <context context-type="linenumber">319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageResultatRecit" datatype="html">
         <source>C&apos;est la méthode qui a construit ce site : chaque livraison annoncée s&apos;accompagne de sa preuve.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">312</context>
+          <context context-type="linenumber">320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageImageAlt" datatype="html">
         <source>Capture d&apos;Outillage-Claude</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">315</context>
+          <context context-type="linenumber">323</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzSecteur" datatype="html">
         <source>Jeu en ligne</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">323</context>
+          <context context-type="linenumber">331</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzResultat" datatype="html">
         <source>Calculs vérifiés sur de vrais rapports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">324</context>
+          <context context-type="linenumber">332</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzDefi" datatype="html">
         <source>Dans ce jeu de stratégie, chaque décision d&apos;alliance reposait sur des calculs faits à la main, longs et source d&apos;erreurs.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">327</context>
+          <context context-type="linenumber">335</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzConstruit" datatype="html">
         <source>Une suite d&apos;outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l&apos;alliance.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">328</context>
+          <context context-type="linenumber">336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzResultatRecit" datatype="html">
         <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l&apos;alliance décide sur des chiffres justes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">329</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzImageAlt" datatype="html">
         <source>Capture de Fourmizzz-Suite</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
-          <context context-type="linenumber">332</context>
+          <context context-type="linenumber">340</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasNom" datatype="html">
@@ -14805,28 +14542,28 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Voir le projet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">39,41</context>
+          <context context-type="linenumber">49,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasHorizon" datatype="html">
         <source>Horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.html</context>
-          <context context-type="linenumber">99,102</context>
+          <context context-type="linenumber">112,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileLevee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, levée sur Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasEtoileCouchee" datatype="html">
         <source><x id="etoile" equiv-text="etoile"/>, sous l’horizon de Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/atlas/atlas.component.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="atlasChoixDeLaVue" datatype="html">

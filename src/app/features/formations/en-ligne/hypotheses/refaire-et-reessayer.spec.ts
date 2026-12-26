@@ -4,7 +4,7 @@ import {
   type HypothesesMontees,
 } from '../../../../../testing/formations/hypotheses-montees';
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const enLigne = (texte: string): string => texte.replace(/[ \t\n\r\f]+/g, ' ').trim();
 

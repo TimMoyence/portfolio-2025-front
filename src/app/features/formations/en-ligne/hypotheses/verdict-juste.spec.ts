@@ -9,7 +9,7 @@ import {
 } from '../../../../../testing/formations/hypotheses-montees';
 import { textes, texteDe } from '../../../../../testing/texte/textes-dom';
 import type { SlugDeFormation } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const HORS_MESURE: Readonly<Record<string, string>> = {
   'prompt-developpeurs fini-quand': 'La bonne pratique',

@@ -1,4 +1,6 @@
 import type { ComponentFixture } from '@angular/core/testing';
+import { FormationsListComponent } from '../../../app/features/formations/catalogue/formations-list.component';
+import { monterSurPlateforme } from '../../environnement/plateforme';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../fixtures/instantanes-des-cours';
 
 export interface SectionRendue {
@@ -65,6 +67,21 @@ const libelleDe = (element: Element): string =>
 
 const nombreDe = (element: Element): number =>
   Number(element.querySelector('.nombre')?.textContent?.trim() ?? Number.NaN);
+
+export async function catalogueMonte(): Promise<HTMLElement> {
+  const fixture = monterSurPlateforme(FormationsListComponent, 'browser');
+  fixture.autoDetectChanges();
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+}
+
+export function carteDuLien(racine: HTMLElement, lien: string): HTMLElement {
+  const carte = racine.querySelector(`a[href^="${lien}"]`)?.closest<HTMLElement>('.formation');
+  if (!carte) {
+    throw new Error(`carte absente : ${lien}`);
+  }
+  return carte;
+}
 
 export function champDeRecherche(racine: HTMLElement): HTMLInputElement | null {
   return racine.querySelector('input[type="search"]');

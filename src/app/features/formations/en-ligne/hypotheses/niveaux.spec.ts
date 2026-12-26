@@ -8,11 +8,6 @@ import {
   cheminDeLaFormation,
   FORMATIONS_EN_LIGNE,
 } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS } from '../../catalogue/formations-list.data';
-import { CONTENUS } from '../contenus/contenus';
-
-const formatDeLaCarte = (lien: string): string | undefined =>
-  FORMATIONS.find(({ link }) => link === lien)?.meta.find(({ key }) => key === 'Format')?.value;
 
 describe('NIV-1 · aucun lien entre niveaux, hors « Et après »', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
@@ -27,14 +22,6 @@ describe('NIV-1 · aucun lien entre niveaux, hors « Et après »', () => {
         pages.filter((page) => page !== '/formations' && page !== cheminDeLaFormation(slug)),
       ).toEqual([]);
       expect(liens).toContain('/formations');
-    });
-
-    it(`carte ${slug} → « Hypothèses + atelier corrigé » si et seulement si la formation a des hypothèses`, () => {
-      expect(formatDeLaCarte(cheminDeLaFormation(slug))).toBe(
-        CONTENUS[slug].hypotheses === undefined
-          ? 'À lire + atelier corrigé'
-          : 'Hypothèses + atelier corrigé',
-      );
     });
   }
 });

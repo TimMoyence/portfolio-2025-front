@@ -70,51 +70,31 @@
           @if (formation.slug; as slug) {
             @let action = actionDe(slug);
             <article class="formation">
-              <app-schema-de-carte class="formation__schema" [etapes]="schemas[slug]" />
-              <p class="formation__badges">
-                @if (action.ici) {
-                  <strong class="badge badge--ici" i18n="@@formations-list.ici"
-                    >Commencer ici</strong
-                  >
-                }
-                <span class="badge">{{ formation.badge }}</span>
-              </p>
               <h3>{{ formation.title }}</h3>
               <p>{{ formation.description }}</p>
-              <div class="f-meta">
-                @for (row of formation.meta; track row.key) {
-                  <div>
-                    <span class="fk">{{ row.key }}</span
-                    >&ngsp;
-                    <span class="fv">{{ row.value }}</span>
-                  </div>
+              <p class="f-ligne">
+                <span>{{ formation.duree }}</span>
+                @if (formation.prerequis) {
+                  &ngsp;<span>{{ formation.prerequis }}</span>
                 }
-              </div>
-              <div class="f-foot">
-                <span class="price">{{ formation.price }}</span>
-                <a
-                  class="btn"
-                  [class.btn-teal]="action.ici || action.fragment"
-                  [class.btn-ghost]="!action.ici && !action.fragment"
-                  [routerLink]="formation.link"
-                  [fragment]="action.fragment"
-                  >{{ action.libelle }}</a
-                >
-              </div>
+              </p>
+              <a
+                class="btn"
+                [class.btn-teal]="action.fragment"
+                [class.btn-ghost]="!action.fragment"
+                [routerLink]="formation.link"
+                [fragment]="action.fragment"
+                >{{ action.libelle }}</a
+              >
             </article>
           } @else {
             <article class="formation formation--live">
               <h3>{{ formation.title }}</h3>
-              <p class="f-ligne">
-                <span class="badge">{{ formation.badge }}</span>
-                <span>{{ formation.meta[0].value }}</span>
-                <span class="price">{{ formation.price }}</span>
-              </p>
+              <p class="f-ligne">{{ formation.duree }}</p>
               @for (cherche of [texteCite()]; track cherche) {
                 <details [open]="cherche !== ''">
                   <summary i18n="@@formations-list.programme">Le programme</summary>
                   <p>{{ formation.description }}</p>
-                  <p>{{ formation.meta[1].value }}</p>
                 </details>
               }
               <a [routerLink]="formation.link" i18n="@@formations-list.rejoindre"

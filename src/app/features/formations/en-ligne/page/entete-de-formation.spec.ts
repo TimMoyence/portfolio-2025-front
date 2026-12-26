@@ -29,7 +29,7 @@ describe('GAB-2 · le titre, l’auteur, la durée et la date de relecture', () 
   it('la carte du catalogue lit la même durée', () => {
     const carte = FORMATIONS.find(({ link }) => link === CHEMIN);
 
-    expect(carte?.meta.map(({ value }) => value)).toContain('25 min');
+    expect(carte?.duree).toBe('25 min');
   });
 
   for (const langue of ['fr', 'en']) {

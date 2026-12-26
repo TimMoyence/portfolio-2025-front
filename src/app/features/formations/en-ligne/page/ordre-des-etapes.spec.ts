@@ -1,7 +1,7 @@
 import { formationMontee } from '../../../../../testing/formations/formation-montee';
 import { textes } from '../../../../../testing/texte/textes-dom';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const PARTIES_A_CAS_REEL = [
   'À la fin, vous saurez',

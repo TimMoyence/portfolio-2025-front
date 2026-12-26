@@ -5,20 +5,14 @@ import {
   formationEnLigne as formationDuSite,
   type SlugDeFormation,
 } from '../../../core/config/formations/formations-en-ligne';
-import { FORMATIONS_A_HYPOTHESES, PUBLICS, TITRES } from '../en-ligne/contenus/titres';
-
-interface FormationMeta {
-  key: string;
-  value: string;
-}
+import { PUBLICS, TITRES } from '../en-ligne/contenus/titres';
 
 export interface FormationCard {
   link: string;
-  badge: string;
   title: string;
   description: string;
-  meta: readonly FormationMeta[];
-  price: string;
+  duree: string;
+  prerequis?: string;
   variant: 'default' | 'live';
   parcours: Parcours;
   slug?: SlugDeFormation;
@@ -52,126 +46,73 @@ export function parcoursDuCours(slug: string): Parcours {
   return parcours;
 }
 
-interface FormationGratuite extends Omit<FormationCard, 'meta' | 'price'> {
-  duree: string;
-  format: string;
-  reperes?: readonly FormationMeta[];
-}
-
-function formationGratuite({
-  duree,
-  format,
-  reperes = [],
-  ...carte
-}: FormationGratuite): FormationCard {
-  return {
-    ...carte,
-    meta: [
-      { key: $localize`:@@formations-list.meta.duration:Durée`, value: duree },
-      ...reperes,
-      { key: $localize`:@@formations-list.meta.format:Format`, value: format },
-    ],
-    price: $localize`:@@formations-list.price.free:Gratuit`,
-  };
-}
-
-type CarteDeCoursEnSeance = Pick<FormationGratuite, 'title' | 'description'> & {
+interface CarteDeCoursEnSeance extends Pick<FormationCard, 'title' | 'description'> {
   readonly slug: string;
-};
+}
 
 function coursEnSeance({ slug, ...carte }: CarteDeCoursEnSeance): FormationCard {
-  return formationGratuite({
+  return {
     ...carte,
     link: `/${cheminDuCoursEnSeance(slug)}`,
     duree: dureeDuCoursEnSeance(slug),
-    badge: $localize`:@@formations-list.b2.badge:BTS CG · Cours interactif`,
-    format: $localize`:@@formations-list.b2.format:Slides + séance accompagnée`,
     variant: 'live',
     parcours: parcoursDuCours(slug),
-  });
+  };
 }
 
-const FORMAT_A_LIRE = $localize`:@@formations-list.en-ligne.format:À lire + atelier corrigé`;
-const FORMAT_A_HYPOTHESES = $localize`:@@formations-list.hypotheses.format:Hypothèses + atelier corrigé`;
-
-const ASSISTANTS: FormationMeta = {
-  key: $localize`:@@formations-list.meta.assistants:Pour`,
-  value: 'ChatGPT, Claude, Copilot, Mistral, Gemini',
-};
-
-const SANS_PREREQUIS = $localize`:@@formations-list.prerequis.aucun:Aucun prérequis`;
 const LIRE_DU_CODE = $localize`:@@formations-list.prerequis.code:Savoir lire du code`;
 
-type CarteDeFormationEnLigne = Pick<FormationCard, 'badge' | 'description'> & {
+interface CarteDeFormationEnLigne extends Pick<FormationCard, 'description' | 'prerequis'> {
   readonly slug: SlugDeFormation;
-  readonly prerequis?: string;
-};
+}
 
-function formationEnLigne({
-  slug,
-  prerequis = SANS_PREREQUIS,
-  ...carte
-}: CarteDeFormationEnLigne): FormationCard {
-  const aHypotheses = FORMATIONS_A_HYPOTHESES.includes(slug);
-  return formationGratuite({
+function formationEnLigne(carte: CarteDeFormationEnLigne): FormationCard {
+  const { slug } = carte;
+  return {
     ...carte,
-    slug,
     link: cheminDeLaFormation(slug),
     title: TITRES[slug],
     parcours: formationDuSite(slug).public,
     duree: dureeDeLaFormation(slug),
-    format: aHypotheses ? FORMAT_A_HYPOTHESES : FORMAT_A_LIRE,
-    reperes: [
-      { key: $localize`:@@formations-list.meta.prerequis:Prérequis`, value: prerequis },
-      ...(aHypotheses ? [ASSISTANTS] : []),
-    ],
     variant: 'default',
-  });
+  };
 }
 
 export const FORMATIONS: readonly FormationCard[] = [
   formationEnLigne({
     slug: 'prompt-grand-public',
-    badge: $localize`:@@formations-list.gp.badge:Écrire à une IA`,
     description: $localize`:@@formations-list.gp.description:Vous saurez dire quelles habitudes reposent sur une étude, lire cette étude avec ses limites, puis réécrire une demande du quotidien.`,
   }),
   formationEnLigne({
     slug: 'automatiser-avec-ia',
-    badge: $localize`:@@formations-list.automatiser.badge:IA au quotidien`,
     description: $localize`:@@formations-list.automatiser.description:Vous saurez choisir une tâche à confier à une IA, lui écrire des règles claires et garder la décision quand elle hésite.`,
   }),
   formationEnLigne({
     slug: 'prompt-decideurs',
-    badge: $localize`:@@formations-list.dec.badge:IA en équipe`,
     description: $localize`:@@formations-list.dec.description:Vous saurez choisir les conseils qui méritent leur place dans le guide de l’équipe, puis faire comparer trois devis sur des critères que vous contrôlez.`,
   }),
   formationEnLigne({
     slug: 'audit-seo-diy',
     prerequis: $localize`:@@formations-list.prerequis.search-console:Avoir accès à la Search Console de son site`,
-    badge: $localize`:@@formations-list.trouve.badge:Référencement (SEO)`,
-    description: $localize`:@@formations-list.trouve.description:Vous saurez lire les quatre chiffres de la Search Console, puis écrire un titre qui donne envie de cliquer.`,
+    description: $localize`:@@formations-list.trouve.description:Vous saurez lire les quatre chiffres de la Search Console pour juger votre référencement (SEO), puis écrire un titre qui donne envie de cliquer.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-decideurs',
-    badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
     description: $localize`:@@formations-list.icd.dec.description:Vous saurez faire départager deux offres par une IA sans lui laisser la décision, puis faire contrôler le résumé d’un contrat.`,
   }),
   formationEnLigne({
     slug: 'prompt-developpeurs',
     prerequis: LIRE_DU_CODE,
-    badge: $localize`:@@formations-list.dev.badge:Agents de code`,
     description: $localize`:@@formations-list.dev.description:Vous saurez écrire une condition de fin qui s’observe dans le produit, et réclamer à un agent de code une preuve que vous pouvez rejouer.`,
   }),
   formationEnLigne({
     slug: 'prouver-son-code-avec-une-ia',
     prerequis: LIRE_DU_CODE,
-    badge: $localize`:@@formations-list.prouver.badge:Développement avec l’IA`,
     description: $localize`:@@formations-list.prouver.description:Vous saurez décrire un bug par un exemple, ici une pause de midi oubliée, obtenir un test qui le montre et distinguer une preuve d’une phrase rassurante.`,
   }),
   formationEnLigne({
     slug: 'ia-contredit-ia-developpeurs',
     prerequis: LIRE_DU_CODE,
-    badge: $localize`:@@formations-list.icd.badge:IA contre IA`,
     description: $localize`:@@formations-list.icd.dev.description:Vous saurez demander une relecture qui ne rend que des défauts prouvés, et garder la main quand une IA juge le travail d’une autre.`,
   }),
   coursEnSeance({

@@ -9,7 +9,7 @@ import {
   hypothesesMontees,
 } from '../../../../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../../../../testing/texte/textes-dom';
-import { FORMATIONS_A_HYPOTHESES } from '../../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const SANS_CHOIX = 'Choisissez une réponse avant de valider.';
 const CADRANS_INCOMPLETS = 'Répondez aux deux questions avant de valider.';

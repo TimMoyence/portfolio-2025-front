@@ -2,7 +2,7 @@ import { formationMontee } from '../../../../../testing/formations/formation-mon
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus/contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 
 const JOUR = /^\d{4}-\d{2}-\d{2}$/;
 

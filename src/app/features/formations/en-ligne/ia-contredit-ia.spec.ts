@@ -16,13 +16,12 @@ describe('ICF-1 · la formation existe pour deux publics', () => {
     const racine = (): HTMLElement => page().nativeElement as HTMLElement;
 
     for (const [publicVise, lien] of NIVEAUX) {
-      it(`${publicVise} → une carte à hypothèses vers ${lien}`, () => {
+      it(`${publicVise} → une carte vers ${lien}`, () => {
         const section = sectionsRendues(racine()).find(({ titre }) => titre === publicVise);
         const carte = racine().querySelector(`a[href="${lien}"]`)?.closest('.formation');
 
         expect(section?.liens).toContain(lien);
         expect(texteDe(carte?.querySelector('h3'))).toContain(TITRE);
-        expect(texteDe(carte)).toContain('Hypothèses + atelier corrigé');
       });
     }
   });

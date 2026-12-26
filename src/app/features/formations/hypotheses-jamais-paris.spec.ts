@@ -8,7 +8,7 @@ import { formationMontee } from '../../../testing/formations/formation-montee';
 import { hypothesesDe, hypothesesMontees } from '../../../testing/formations/hypotheses-montees';
 import { texteDe } from '../../../testing/texte/textes-dom';
 import { FORMATIONS } from './catalogue/formations-list.data';
-import { FORMATIONS_A_HYPOTHESES } from './en-ligne/contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../testing/formations/formations-a-etudes';
 
 const MOT_DU_JEU =
   /(?<![\p{L}-])(?:pari|paris|parier|parie|pariez|parié|bets?|betting|wagers?)(?![\p{L}-])/giu;
@@ -46,14 +46,12 @@ describe('MOT-1 · on pose une hypothèse', () => {
     });
   }
 
-  it('cartes du catalogue → « Hypothèses + atelier corrigé », sans un mot de jeu', () => {
+  it('cartes du catalogue → sans un mot de jeu', () => {
     const cartes = FORMATIONS_A_HYPOTHESES.map((slug) =>
       FORMATIONS.find(({ link }) => link === cheminDeLaFormation(slug)),
     );
 
-    expect(cartes.map((carte) => carte?.meta.find(({ key }) => key === 'Format')?.value)).toEqual(
-      FORMATIONS_A_HYPOTHESES.map(() => 'Hypothèses + atelier corrigé'),
-    );
+    expect(cartes).not.toContain(undefined);
     expect(motsDuJeu(JSON.stringify(cartes))).toEqual([]);
   });
 

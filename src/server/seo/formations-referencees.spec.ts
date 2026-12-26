@@ -107,7 +107,7 @@ describe('CAT-3 · SEO-1 · ce que Google reçoit des formations gratuites', () 
       expect(texteDe(formationMontee(slug).querySelector('.formation__signature'))).toContain(
         `${minutes} min`,
       );
-      expect(carte?.meta.map(({ value }) => value)).toContain(`${minutes} min`);
+      expect(carte?.duree).toBe(`${minutes} min`);
       expect(page.locales['fr']?.description).toContain(`${minutes} minutes`);
       expect(page.locales['en']?.description).toContain(`${minutes}-minute`);
       for (const langue of ['fr', 'en']) {

@@ -7,7 +7,7 @@ import {
   NIVEAUX_DU_PROMPT,
   hypothesesDe,
 } from '../../../../../testing/formations/hypotheses-montees';
-import { FORMATIONS_A_HYPOTHESES } from '../contenus/titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../testing/formations/formations-a-etudes';
 import type { Hypothese } from './hypothese.model';
 import {
   choixEnClair,

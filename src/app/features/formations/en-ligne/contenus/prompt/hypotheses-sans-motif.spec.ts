@@ -6,7 +6,7 @@ import { devoileUnResultat } from '../../../../../../testing/formations/resultat
 import { FORMATIONS } from '../../../catalogue/formations-list.data';
 import type { Hypothese } from '../../hypotheses/hypothese.model';
 import { CONTENUS } from '../contenus';
-import { FORMATIONS_A_HYPOTHESES } from '../titres';
+import { FORMATIONS_A_HYPOTHESES } from '../../../../../../testing/formations/formations-a-etudes';
 
 const GRAND_PUBLIC = 'prompt-grand-public';
 const DECIDEURS = 'prompt-decideurs';
