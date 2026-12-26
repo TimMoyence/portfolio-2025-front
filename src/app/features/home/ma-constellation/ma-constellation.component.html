@@ -18,15 +18,26 @@
       }
     </figcaption>
   </figure>
-  <button
-    #lanceur
-    type="button"
-    class="btn btn-ghost"
-    i18n="@@maConstellationDessiner"
-    (click)="lanceur.focus(); dessiner()"
-  >
-    Dessiner la mienne
-  </button>
+  <div class="gestes">
+    @if (placee(); as placee) {
+      <button
+        type="button"
+        class="btn btn-teal"
+        [attr.aria-label]="nomDuPartage()"
+        i18n="@@maConstellationPartager"
+        (click)="partager(placee)"
+      >
+        Partager
+      </button>
+    }
+    <button #lanceur type="button" class="btn btn-ghost" (click)="lanceur.focus(); dessiner()">
+      @if (placee()) {
+        <ng-container i18n="@@maConstellationRedessiner">En faire une autre</ng-container>
+      } @else {
+        <ng-container i18n="@@maConstellationDessiner">Dessiner la mienne</ng-container>
+      }
+    </button>
+  </div>
 </div>
 
 <dialog #fenetre aria-labelledby="ma-constellation-titre" (close)="oublier()">
@@ -170,6 +181,15 @@
             }
           </button>
         </div>
+        @if (etape === 'mienne') {
+          <a
+            class="link-arrow"
+            routerLink="/contact"
+            [queryParams]="{ besoin: 'creer' }"
+            i18n="@@maConstellationVersLeSite"
+            >Et si on lui donnait un site&nbsp;?</a
+          >
+        }
       </div>
     </div>
   }

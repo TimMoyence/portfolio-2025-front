@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   LOCALE_ID,
@@ -19,6 +20,7 @@ import {
   estLevee,
   etoilePrincipale,
   hauteurSurBordeaux,
+  lumiereSurBordeaux,
   rangerLeCiel,
 } from './horizon';
 import { VolDuCiel } from './vol';
@@ -39,6 +41,10 @@ export interface FamilleDuCiel {
   readonly projets: readonly ProjetDuCiel[];
 }
 
+interface ProjetDansLeCiel extends ProjetDuCiel {
+  readonly altitude: number;
+}
+
 interface Visee {
   readonly geste: 'souris' | 'clavier';
   readonly slug: string;
@@ -46,7 +52,9 @@ interface Visee {
 }
 
 const PLACE_DE_L_APERCU = 220;
+const MARGE_DE_L_APERCU = 4;
 const ETENDUES = { grande: 6, moyenne: 4, petite: 3 };
+const ETENDUE_DE_LA_DOMINANTE = 12;
 const ETENDUE_DE_L_INVITATION = 6;
 
 const heureDeBordeaux = (instant: Date, langue: string) => {
@@ -71,7 +79,7 @@ const phraseDe = (etoile: string, levee: boolean): string =>
   imports: [RouterLink, ToitsDeBordeauxComponent],
   templateUrl: './atlas.component.html',
   styleUrl: './atlas.component.scss',
-  host: { '[class.en-attente]': 'vue() === undefined' },
+  host: { '[class.en-attente]': 'vue() === undefined', '[attr.data-lumiere]': 'lumiere()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AtlasComponent {
@@ -87,6 +95,11 @@ export class AtlasComponent {
 
   protected readonly accueil = this.vols.accueil;
   protected readonly vue = computed(() => (this.instant() ? this.vues.vue() : undefined));
+
+  protected readonly lumiere = computed(() => {
+    const instant = this.instant();
+    return instant ? lumiereSurBordeaux(instant) : 'nuit';
+  });
 
   private readonly dessins = computed(() =>
     this.familles().map(({ titre, projets }) => ({
@@ -122,7 +135,20 @@ export class AtlasComponent {
     }));
   });
 
+  protected readonly dominante = computed(() => {
+    if (!this.instant()) return undefined;
+    return this.ciel()
+      .flatMap(({ projets }) => projets)
+      .filter(({ taille, couchee }) => taille === 'grande' && !couchee)
+      .reduce<ProjetDansLeCiel | undefined>(
+        (haute, projet) => (haute && haute.altitude >= projet.altitude ? haute : projet),
+        undefined,
+      )?.slug;
+  });
+
+  protected readonly vignetteChargee = signal('');
   protected readonly apercuDessous = signal(false);
+  protected readonly retenue = signal(0);
   protected readonly vise = computed(() => {
     if (this.vue() !== 'ciel') return undefined;
     const slug = this.visees().at(-1)?.slug;
@@ -133,11 +159,20 @@ export class AtlasComponent {
 
   protected readonly carte = computed(() => {
     const projets = this.ciel().flatMap((famille) => famille.projets);
-    const levees = projets.filter(({ couchee }) => !couchee);
+    const dominante = this.dominante();
+    const levees = [
+      ...projets.filter(({ slug }) => slug === dominante),
+      ...projets.filter(({ couchee, slug }) => !couchee && slug !== dominante),
+    ];
     const couchees = projets.filter(({ couchee }) => couchee);
     const haut = rangerLeCiel(
-      [...levees.map(({ taille }) => ETENDUES[taille]), ETENDUE_DE_L_INVITATION],
-      { premierRang: 2, rangeesReduites: 2 },
+      [
+        ...levees.map(({ slug, taille }) =>
+          slug === dominante ? ETENDUE_DE_LA_DOMINANTE : ETENDUES[taille],
+        ),
+        ETENDUE_DE_L_INVITATION,
+      ],
+      { premierRang: 2, rangeesReduites: 1 },
     );
     const bas = rangerLeCiel(
       couchees.map(({ taille }) => ETENDUES[taille]),
@@ -166,12 +201,21 @@ export class AtlasComponent {
   });
 
   constructor() {
-    afterNextRender(() => this.instant.set(new Date()));
+    const destruction = inject(DestroyRef);
+    afterNextRender(() => {
+      this.instant.set(new Date());
+      if (!matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
+      const precharger = (): void => this.chargerLesVignettes();
+      addEventListener('pointermove', precharger, { once: true, passive: true });
+      destruction.onDestroy(() => removeEventListener('pointermove', precharger));
+    });
     effect((nettoyer) => {
       if (!this.vise()) return;
       const suivre = (): void => this.orienterLApercu();
-      addEventListener('scroll', suivre, { passive: true });
-      nettoyer(() => removeEventListener('scroll', suivre));
+      for (const geste of ['scroll', 'resize']) addEventListener(geste, suivre, { passive: true });
+      nettoyer(() => {
+        for (const geste of ['scroll', 'resize']) removeEventListener(geste, suivre);
+      });
     });
     effect(() => {
       const constellation = this.vols.aReprendre();
@@ -204,9 +248,32 @@ export class AtlasComponent {
     this.orienterLApercu();
   }
 
+  private chargerLesVignettes(): void {
+    for (const { vignette } of this.familles().flatMap(({ projets }) => projets)) {
+      new Image().src = vignette;
+    }
+  }
+
   private orienterLApercu(): void {
     const cible = this.visees().at(-1)?.cible;
-    if (cible) this.apercuDessous.set(cible.getBoundingClientRect().top < PLACE_DE_L_APERCU);
+    if (!cible) return;
+    this.apercuDessous.set(cible.getBoundingClientRect().top < PLACE_DE_L_APERCU);
+    afterNextRender(() => this.retenirLApercu(cible.getBoundingClientRect()), {
+      injector: this.injector,
+    });
+  }
+
+  private retenirLApercu(projet: DOMRect): void {
+    const apercu = this.hote.querySelector('.atlas__apercu')?.getBoundingClientRect();
+    if (!apercu) return;
+    const entete = parseFloat(getComputedStyle(this.hote).getPropertyValue('--bas-de-l-entete'));
+    if (projet.bottom <= entete || projet.top >= innerHeight) {
+      this.retenue.set(0);
+      return;
+    }
+    const haut = apercu.top - this.retenue();
+    const versLeHaut = Math.min(0, innerHeight - MARGE_DE_L_APERCU - apercu.height - haut);
+    this.retenue.set(Math.max(entete + MARGE_DE_L_APERCU - haut, versLeHaut));
   }
 
   private reprendre(constellation: NomDeConstellation): void {

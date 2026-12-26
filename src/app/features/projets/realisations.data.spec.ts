@@ -102,7 +102,6 @@ describe('variantesDeLaCapture', () => {
       '680w',
       '800w',
       '960w',
-      '1000w',
       '1200w',
     ]);
   });

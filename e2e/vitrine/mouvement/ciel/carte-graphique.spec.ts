@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { contrastesInsuffisants } from '../../../../src/testing/texte/contrastes-insuffisants';
 import { NUIT } from '../../../palette/nuit';
+import { JUILLET } from '../../atlas/accueil/atlas';
 import { erreursDe, ouvrir } from '../../ouvrir';
 import {
   COUCHE_DE_LA_TETE,
@@ -100,6 +101,7 @@ test('NUI-4 · WebGL2 refusé : aucune erreur, aucun ciel, le titre et le bouton
   page,
 }) => {
   const erreurs = erreursDe(page);
+  await page.clock.setSystemTime(new Date(JUILLET));
   await refuserWebgl2(page);
   await ouvrir(page, '/');
   await page.mouse.move(600, 400);

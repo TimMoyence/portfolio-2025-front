@@ -5,7 +5,7 @@ import { aLaPage } from '../../../testing/page/chemin-de-la-page';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import type { NgForm } from '@angular/forms';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import type { AuditStreamEvent } from '../../core/models/audit-request.model';
 import { AUDIT_REQUEST_PORT } from '../../core/ports/audit-request.port';
 import { GrowthAuditComponent } from './growth-audit.component';
@@ -500,6 +500,35 @@ describe('GrowthAuditComponent', () => {
       expect(fixture.componentInstance.auditId).toBe('a-2xx');
       expect(auditServiceMock.stream).toHaveBeenCalledWith('a-2xx');
     });
+  });
+
+  describe('JUR-2 — un envoi refusé à l écran ne touche pas au diagnostic en cours', () => {
+    for (const { manque, accord, valide } of [
+      { manque: 'accord', accord: false, valide: true },
+      { manque: 'champ', accord: true, valide: false },
+    ]) {
+      it(`${manque} manquant : suivi, rapport et confirmation restent`, () => {
+        const flux = new Subject<AuditStreamEvent>();
+        auditServiceMock.stream.and.returnValue(flux);
+        const component = TestBed.createComponent(GrowthAuditComponent).componentInstance;
+        remplirEtSoumettre(component, true);
+        const confirmation = component.successMessage;
+        const rapport = buildClientReport();
+        const resume = buildAuditSummaryResponse();
+        component.clientReport = rapport;
+        component.auditSummary = resume;
+        component.rgpdConsent = accord;
+
+        component.submit(jasmine.createSpyObj<NgForm>('NgForm', ['resetForm'], { valid: valide }));
+
+        expect(auditServiceMock.submit).toHaveBeenCalledTimes(1);
+        expect(confirmation).toBeTruthy();
+        expect(component.successMessage).toBe(confirmation);
+        expect(component.clientReport).toBe(rapport);
+        expect(component.auditSummary).toBe(resume);
+        expect(flux.observed).toBeTrue();
+      });
+    }
   });
 
   describe('P0.4 — consentement RGPD obligatoire', () => {

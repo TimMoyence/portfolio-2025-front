@@ -120,10 +120,10 @@ test.describe('CPA-2 · trois tailles', () => {
         ...new Set(slugs.map((slug) => hauteurs[slug])),
       ];
 
-      expect(de(TAILLES.grande)).toHaveLength(1);
+      expect(de(TAILLES.grande)).toHaveLength(width < 1024 ? 1 : 2);
       expect(de(TAILLES.moyenne)).toHaveLength(1);
       expect(de(TAILLES.petite)).toHaveLength(1);
-      expect(de(TAILLES.grande)[0]).toBeGreaterThan(de(TAILLES.moyenne)[0] * 1.2);
+      expect(Math.min(...de(TAILLES.grande))).toBeGreaterThan(de(TAILLES.moyenne)[0] * 1.2);
       expect(de(TAILLES.moyenne)[0]).toBeGreaterThan(de(TAILLES.petite)[0] * 1.2);
     });
   }

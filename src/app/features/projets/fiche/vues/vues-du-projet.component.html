@@ -1,0 +1,20 @@
+@if (interieur(); as interieur) {
+  <section class="vues" [style.--teinte]="interieur.teinte">
+    <h2 i18n="@@realisationFicheInterieur">À l’intérieur</h2>
+    <div class="vues__rangee">
+      @for (vue of interieur.vues; track vue.src) {
+        <figure [class.ecran]="vue.format === 'ecran'">
+          <img
+            [sizes]="vue.sizes"
+            [srcset]="vue.srcset"
+            [src]="vue.src"
+            [alt]="vue.description"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{{ vue.legende }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+}

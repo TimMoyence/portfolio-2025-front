@@ -1,9 +1,9 @@
 <div class="ouverture">
   <app-asili-hero courte [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead" />
 
-  <section class="wrap pb-4 grid gap-6 grid-cols-12">
+  <section class="wrap pb-4 grid gap-y-6 grid-cols-12 lg:gap-x-6">
     <div
-      class="rounded-form border border-scheme-border bg-scheme-surface p-6 col-span-12 lg:col-span-6 lg:col-start-7"
+      class="rounded-form border border-scheme-border bg-scheme-surface p-4 md:p-6 col-span-12 lg:col-span-6 lg:col-start-7"
     >
       <h2 class="font-heading heading-h3 text-h3 mb-2">{{ formLabels.title }}</h2>
       <p class="text-sm md:text-base text-scheme-text-muted mb-4">
@@ -29,6 +29,7 @@
             [class.border-scheme-danger]="
               websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)
             "
+            [attr.aria-invalid]="websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)"
           />
           @if (websiteCtrl.invalid && (websiteCtrl.touched || isSubmitted)) {
             <p
@@ -91,6 +92,7 @@
               [class.border-scheme-danger]="
                 contactCtrl.invalid && (contactCtrl.touched || isSubmitted)
               "
+              [attr.aria-invalid]="contactCtrl.invalid && (contactCtrl.touched || isSubmitted)"
             />
             @if (contactCtrl.invalid && (contactCtrl.touched || isSubmitted)) {
               <p
@@ -115,6 +117,7 @@
             [(ngModel)]="rgpdConsent"
             class="mt-1 h-4 w-4 accent-scheme-accent"
             #rgpdCtrl="ngModel"
+            [attr.aria-invalid]="rgpdCtrl.invalid && isSubmitted"
           />
           <span [innerHTML]="formLabels.rgpdLabel"></span>
         </label>
@@ -122,13 +125,16 @@
         <button
           type="submit"
           class="mt-2 inline-flex items-center justify-center rounded-button bg-scheme-accent px-6 py-3 text-sm md:text-base font-semibold text-scheme-on-accent transition-colors hover:bg-scheme-accent-hover disabled:opacity-60"
-          [disabled]="isSubmitting || !auditForm.form.valid || !rgpdConsent"
+          [disabled]="isSubmitting"
         >
           {{ formLabels.submit }}
         </button>
+        <p class="text-sm text-center text-scheme-text-muted">{{ formLabels.submitNote }}</p>
 
-        @if (errorMessage) {
-          <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>{{ errorMessage }}</p>
+        @if (errorMessage && !refusLeve(auditForm)) {
+          <p class="text-sm text-scheme-danger" role="alert" [appDansLaVue]="!refusALEcran">
+            {{ errorMessage }}
+          </p>
         }
         @if (successMessage) {
           <p class="text-sm text-scheme-success" role="status" appDansLaVue>
@@ -264,32 +270,9 @@
   </section>
 }
 
-<section class="wrap py-4 grid gap-6 grid-cols-12">
-  <div
-    data-testid="points-du-diagnostic"
-    class="rounded-form border border-scheme-border col-span-12 bg-scheme-surface p-6"
-  >
-    <h2 class="font-heading heading-h3 text-h3 mb-2" i18n="@@auditPillarsTitle">
-      Le diagnostic en 7 points
-    </h2>
-    <p class="text-sm md:text-base text-scheme-text-muted mb-4" i18n="@@auditPillarsSubtitle">
-      Un diagnostic concret, qui suit les 7 points du rapport que vous recevez.
-    </p>
-    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      @for (pillar of pillars; track pillar.nom) {
-        <div class="rounded-form border border-scheme-border p-4 md:first:col-span-2">
-          <p class="font-semibold text-base md:text-lg">{{ pillar.nom }}</p>
-          <p class="text-sm md:text-base text-scheme-text-muted">
-            {{ pillar.description }}
-          </p>
-        </div>
-      }
-    </div>
-  </div>
-  <div
-    data-testid="etapes-du-diagnostic"
-    class="rounded-form border border-scheme-border col-span-12 bg-scheme-surface p-6"
-  >
+<section class="wrap grid gap-[clamp(56px,9vh,112px)] py-[clamp(56px,9vh,112px)]">
+  <app-sept-points />
+  <div data-testid="etapes-du-diagnostic">
     <h2 class="font-heading heading-h3 text-h3 mb-4" i18n="@@auditStepsTitle">
       Comment ça fonctionne
     </h2>
@@ -297,6 +280,7 @@
       @for (step of steps; track step.title) {
         <div class="border-t border-scheme-border pt-4">
           <p class="font-semibold text-base md:text-lg">{{ step.title }}</p>
+          <p data-phrase class="mt-2 text-sm md:text-base">{{ step.phrase }}</p>
           @if (step.highlights; as promesses) {
             <ul
               class="mt-3 grid list-disc gap-x-8 gap-y-2 ps-5 text-sm sm:grid-cols-2 md:text-base"

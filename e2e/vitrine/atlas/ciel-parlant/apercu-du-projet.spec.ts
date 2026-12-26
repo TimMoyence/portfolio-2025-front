@@ -91,7 +91,7 @@ test.describe('CPA-3 · une constellation visée montre son projet', () => {
     page,
   }) => {
     await ouvrirLeCiel(page);
-    await page.locator('.hero-cta .btn-ghost').focus();
+    await page.locator('.hero-cta button').last().focus();
     await lien(page, /^Musaium/).hover();
     await page.keyboard.press('Tab');
     await expect(apercu(page)).toContainText('AtlanticBike');
@@ -122,7 +122,7 @@ test.describe('CPA-3 · une constellation visée montre son projet', () => {
     await page.setViewportSize({ width: 1440, height: 1800 });
     await ouvrirLeCiel(page);
     const voles: (string | undefined)[] = [];
-    await page.locator('.hero-cta .btn-ghost').focus();
+    await page.locator('.hero-cta button').last().focus();
     for (let rang = 0; rang < 13; rang++) {
       await page.keyboard.press('Tab');
       voles.push(

@@ -22,14 +22,7 @@ const FAMILLES = [
   ['Outils', ['Schema-Atlas', 'Slide-Shot', 'Outillage-Claude', 'Fourmizzz-Suite']],
 ] as const;
 
-const VITRINE = [
-  'AtlanticBike',
-  'Maria Naumenko',
-  'Musaium',
-  'Gestion de chais',
-  'IFS Academy',
-  'ZenFirst Renta',
-];
+const VITRINE = ['AtlanticBike', 'Maria Naumenko', 'Musaium'];
 
 describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et outils', () => {
   describe('la liste', () => {
@@ -71,7 +64,7 @@ describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et 
       expect(enLigne.length).toBeGreaterThan(0);
     });
 
-    it('VIT2-08 · la vitrine de l accueil suit sa liste de six réalisations', () => {
+    it('VIT2-08 · la vitrine de l accueil suit sa liste de trois réalisations', () => {
       expect(vitrineDeLAccueil().map(({ titre }) => titre)).toEqual(VITRINE);
     });
   });

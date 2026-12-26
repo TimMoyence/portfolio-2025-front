@@ -4,10 +4,16 @@ export const DUREE_DU_VOL = 1200;
 
 export const DEUX_COLONNES = 1024;
 const SOUS_LE_MENU = 96;
+const SOUS_LE_RETOUR = 128;
 
 export const boiteDeLaFiche = (largeur: number, hauteur: number, defile: number): Boite =>
   largeur < DEUX_COLONNES
-    ? { left: 0, top: SOUS_LE_MENU - defile, width: largeur, height: hauteur * 0.5 }
+    ? {
+        left: 0,
+        top: SOUS_LE_RETOUR - defile,
+        width: largeur,
+        height: hauteur * 0.5 + SOUS_LE_MENU - SOUS_LE_RETOUR,
+      }
     : {
         left: largeur * 0.52,
         top: SOUS_LE_MENU - defile,

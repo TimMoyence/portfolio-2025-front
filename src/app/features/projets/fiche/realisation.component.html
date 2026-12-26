@@ -16,14 +16,26 @@
         }
       </ul>
       @if (realisation.site; as site) {
-        <a
-          class="btn btn-ghost fiche-site"
-          [href]="site"
-          target="_blank"
-          rel="noopener noreferrer"
-          i18n="@@realisationFicheSite"
-          >Voir le site en ligne</a
-        >
+        <div class="fiche-liens">
+          <a
+            class="btn btn-ghost"
+            [href]="site"
+            target="_blank"
+            rel="noopener noreferrer"
+            i18n="@@realisationFicheSite"
+            >Voir le site en ligne</a
+          >
+          @if (realisation.appStore; as appStore) {
+            <a
+              class="btn btn-ghost"
+              [href]="appStore"
+              target="_blank"
+              rel="noopener noreferrer"
+              i18n="@@realisationFicheAppStore"
+              >Voir sur l’App Store</a
+            >
+          }
+        </div>
       }
     </header>
 
@@ -42,6 +54,8 @@
         />
       </figure>
     }
+
+    <app-vues-du-projet [slug]="realisation.slug" />
 
     @switch (realisation.slug) {
       @case ('musaium') {
@@ -73,6 +87,24 @@
       <section class="fiche-partie">
         <h2 i18n="@@realisationFicheResultat">Aujourd’hui</h2>
         <p>{{ realisation.recit.resultat }}</p>
+        @if (realisation.mesures; as mesures) {
+          <figure class="fiche-mesures">
+            <dl>
+              <div>
+                <dt i18n="@@realisationFichePerformance">Vitesse sur mobile</dt>
+                <dd>{{ mesures.performance }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@realisationFicheAccessibilite">Accessibilité</dt>
+                <dd>{{ mesures.accessibilite }}</dd>
+              </div>
+            </dl>
+            <figcaption i18n="@@realisationFicheMesure">
+              Notes sur 100, mesurées le 26 décembre 2026 avec Lighthouse&nbsp;: médiane de trois
+              passages.
+            </figcaption>
+          </figure>
+        }
       </section>
     </div>
 

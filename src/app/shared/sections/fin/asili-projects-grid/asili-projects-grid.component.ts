@@ -34,6 +34,8 @@ const CADRE_DE_LA_VIGNETTE = {
   sizes: `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CONTENEUR} - 44px) / 3)`,
 } as const;
 
+const SIZES_D_UNE_LIGNE = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CONTENEUR}) * 7 / 12)`;
+
 const SIZES_D_UNE_MOITIE = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CONTENEUR}) / 2)`;
 
 @Component({
@@ -48,6 +50,8 @@ export class AsiliProjectsGridComponent extends AsiliEnTeteDirective {
   readonly projects = input.required<readonly AsiliProject[]>();
 
   readonly enListe = input(false, { transform: booleanAttribute });
+
+  readonly enLignes = input(false, { transform: booleanAttribute });
 
   readonly enTeteDePage = input(false);
 
@@ -65,6 +69,7 @@ export class AsiliProjectsGridComponent extends AsiliEnTeteDirective {
   }
 
   protected sizes(rang: number): string {
+    if (this.enLignes()) return SIZES_D_UNE_LIGNE;
     return this.seule() || this.enMoitie(rang) ? SIZES_D_UNE_MOITIE : CADRE_DE_LA_VIGNETTE.sizes;
   }
 }

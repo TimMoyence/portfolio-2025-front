@@ -50,6 +50,7 @@ export class ProjetsComponent {
     ...famille,
     ancre: `famille-${famille.id}`,
     enListe: famille.id === 'outils',
+    enLignes: famille.id === 'sites',
     cartes: REALISATIONS.filter((realisation) => realisation.famille === famille.id).map(
       (realisation) => carteDeRealisation(realisation),
     ),
@@ -86,7 +87,7 @@ export class ProjetsComponent {
 
   protected readonly ctaKicker = $localize`:@@projetsCtaKicker:Un projet en tête\u00a0?`;
 
-  protected readonly ctaTitle = $localize`:@@projetsCtaTitle:Racontez-moi votre situation. On verra ce qui mérite d'être construit.`;
+  protected readonly ctaTitle = $localize`:@@projetsCtaTitle:Racontez-moi votre situation. On verra ce qui mérite d’être construit.`;
 
   protected readonly ctaActions: readonly AsiliCtaAction[] = [
     {

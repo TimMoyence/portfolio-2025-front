@@ -13,7 +13,7 @@ export const lienNomme = (nom: string, trace = '030712'): string =>
 export const fenetre = (page: Page): Locator => page.getByRole('dialog');
 
 export const lanceur = (page: Page): Locator =>
-  page.locator('main').getByRole('button', { name: 'Dessiner la mienne' });
+  page.locator('main').getByRole('button', { name: /^(Dessiner la mienne|En faire une autre)$/ });
 
 export const etoile = (page: Page, numero: number): Locator =>
   fenetre(page).getByRole('button', { name: `Étoile ${numero}`, exact: true });
@@ -49,6 +49,11 @@ export async function creer(page: Page, numeros: readonly number[], nom: string)
   await relier(page, numeros);
   await champDuNom(page).fill(nom);
   await fenetre(page).getByRole('button', { name: 'Créer ma constellation' }).click();
+}
+
+export async function dessinerLeVoilier(page: Page): Promise<void> {
+  await ouvrirLaFenetre(page);
+  await creer(page, [3, 7, 12, 21], 'Le Voilier');
 }
 
 export const lienAffiche = (page: Page): Locator =>

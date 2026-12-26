@@ -27,6 +27,20 @@ describe('CON-01 · le nombre de points suit la surface de la fenêtre', () => {
   }
 });
 
+describe('INT-6 · un ciel varié', () => {
+  it('INT-6 · un tiers des étoiles au plus dépasse 2 px, et quelques-unes 3 px', () => {
+    let graine = 42;
+    const hasard = (): number => {
+      graine = (graine * 16807) % 2147483647;
+      return graine / 2147483647;
+    };
+    const rayons = creerChamp(1920, 1080, hasard).points.map(({ rayon }) => rayon);
+
+    expect(rayons.filter((rayon) => rayon > 2).length / rayons.length).toBeLessThanOrEqual(1 / 3);
+    expect(Math.max(...rayons)).toBeGreaterThan(3);
+  });
+});
+
 describe('CON-01 · un redimensionnement garde les points, il ne les recrée pas', () => {
   it('CON-01 · 1350×940 → 1350×880 retire 4 points, garde les 54 premiers et met leur hauteur à l échelle', () => {
     const champ = creerChamp(1350, 940, hasardFixe);

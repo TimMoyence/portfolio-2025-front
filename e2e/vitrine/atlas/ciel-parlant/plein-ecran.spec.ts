@@ -108,7 +108,9 @@ test.describe('PEC-1 · le ciel prend tout l écran', () => {
 
       expect(apercu.x).toBeGreaterThanOrEqual(0);
       expect(apercu.x + apercu.width).toBeLessThanOrEqual(1440);
-      expect(Math.abs(figure.y - apercu.y - apercu.height)).toBeLessThan(60);
+      const ecarts = [figure.y - apercu.y - apercu.height, apercu.y - figure.y - figure.height];
+
+      expect(Math.min(...ecarts.map(Math.abs))).toBeLessThan(60);
       expect(apercu.x).toBeLessThan(figure.x + figure.width);
       expect(apercu.x + apercu.width).toBeGreaterThan(figure.x);
     }

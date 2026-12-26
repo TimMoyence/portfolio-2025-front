@@ -28,39 +28,39 @@
 
 <app-socle-et-elan [kicker]="methodeKicker" />
 
-<app-asili-projects-grid class="apercu" [projects]="apercu" [kicker]="apercuKicker">
-  <h2 heading class="h-xl projects-head__title" i18n="@@offreApercuTitre">
-    Des sites déjà en ligne.
-  </h2>
-</app-asili-projects-grid>
+<app-asili-closing [contenu]="closing">
+  <app-asili-projects-grid class="apercu" [projects]="apercu" [kicker]="apercuKicker">
+    <h2 heading class="h-xl projects-head__title" i18n="@@offreApercuTitre">
+      Des sites déjà en ligne.
+    </h2>
+  </app-asili-projects-grid>
 
-<section class="inclus section-pad" aria-labelledby="inclus-titre">
-  <div class="wrap inclus-grille">
-    <h2 id="inclus-titre" class="h-lg" i18n="@@offreInclusTitre">Inclus</h2>
-    <ul>
-      @for (engagement of engagements; track engagement.titre) {
-        <li>
-          <h3>{{ engagement.titre }}</h3>
-          <p>{{ engagement.phrase }}</p>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
+  <section class="inclus section-pad" aria-labelledby="inclus-titre">
+    <div class="wrap inclus-grille">
+      <h2 id="inclus-titre" class="h-lg" i18n="@@offreInclusTitre">Inclus</h2>
+      <ul>
+        @for (engagement of engagements; track engagement.titre) {
+          <li>
+            <h3>{{ engagement.titre }}</h3>
+            <p>{{ engagement.phrase }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
 
-<section class="section-pad" aria-labelledby="diagnostic-titre">
-  <div class="wrap">
-    <a class="diagnostic" routerLink="/growth-audit">
-      <span id="diagnostic-titre" class="diagnostic-titre" i18n="@@offreDiagnosticTitre"
-        >Diagnostic gratuit de votre site actuel</span
-      >
-      <span class="diagnostic-texte" i18n="@@offreDiagnosticTexte"
-        >Vous avez déjà un site&nbsp;? Je regarde ce qui freine vos visites et vos appels, et je
-        vous dis quoi corriger d’abord.</span
-      >
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
-
-<app-asili-closing [contenu]="closing" />
+  <section class="section-pad" aria-labelledby="diagnostic-titre">
+    <div class="wrap">
+      <a class="diagnostic" routerLink="/growth-audit">
+        <span id="diagnostic-titre" class="diagnostic-titre" i18n="@@offreDiagnosticTitre"
+          >Diagnostic gratuit de votre site actuel</span
+        >
+        <span class="diagnostic-texte" i18n="@@offreDiagnosticTexte"
+          >Vous avez déjà un site&nbsp;? Je regarde ce qui freine vos visites et vos appels, et je
+          vous dis quoi corriger d’abord.</span
+        >
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</app-asili-closing>

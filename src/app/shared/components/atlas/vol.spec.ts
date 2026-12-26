@@ -24,6 +24,13 @@ describe('VOL-1 · la trajectoire du vol', () => {
     );
   });
 
+  it('INT-5 · au téléphone, la constellation commence sous le lien de retour et finit où elle finissait', () => {
+    const { top, height } = boiteDeLaFiche(390, 844, 0);
+
+    expect(top + 0.1 * 390).toBeGreaterThanOrEqual(160);
+    expect(top + height).toBe(96 + 844 / 2);
+  });
+
   it('VOL-1 · la page défile de 150 px : la constellation monte de 150 px', () => {
     expect(boiteDeLaFiche(1440, 800, 0).top - boiteDeLaFiche(1440, 800, 150).top).toBe(150);
   });

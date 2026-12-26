@@ -81,6 +81,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
       }
     `,
   ],
+  host: { '(mousedown)': 'garderLeBoutonSousLaSouris($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
@@ -98,6 +99,13 @@ export class AppComponent {
   protected readonly coquille = toSignal(this.pagesOuvertes.pipe(map(porteLaCoquille)), {
     initialValue: true,
   });
+
+  protected garderLeBoutonSousLaSouris(appui: MouseEvent): void {
+    if (!matchMedia('(hover: hover)').matches) return;
+    if (appui.target instanceof Element && appui.target.closest('form [type="submit"]')) {
+      appui.preventDefault();
+    }
+  }
 
   constructor() {
     this.pagesOuvertes

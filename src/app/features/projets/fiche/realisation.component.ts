@@ -25,6 +25,7 @@ import {
   variantesDeLaCapture,
   vignetteDeLaRealisation,
 } from '../realisations.data';
+import { VuesDuProjetComponent } from './vues/vues-du-projet.component';
 
 @Component({
   selector: 'app-realisation',
@@ -35,6 +36,7 @@ import {
     ChaisDemoComponent,
     MariaDemoComponent,
     MusaiumDemoComponent,
+    VuesDuProjetComponent,
     ZenfirstDemoComponent,
   ],
   templateUrl: './realisation.component.html',

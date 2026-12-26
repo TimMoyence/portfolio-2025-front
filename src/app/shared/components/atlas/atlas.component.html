@@ -3,6 +3,7 @@
   aria-label="Les réalisations, une constellation chacune"
   i18n-aria-label="@@atlasNom"
   [attr.data-vue]="vue() ?? 'attente'"
+  [class.atlas--vise]="vise()"
 >
   <p class="atlas__legende" [class.atlas__legende--cedee]="vise()">
     @if (releve(); as releve) {
@@ -23,15 +24,25 @@
       class="atlas__apercu"
       aria-hidden="true"
       [class.atlas__apercu--dessous]="apercuDessous()"
+      [class.atlas__apercu--pret]="vignetteChargee() === projet.vignette"
+      [class.atlas__projet--dominante]="projet.slug === dominante()"
       [class.atlas__projet--couche]="projet.couchee"
       [attr.data-taille]="projet.taille"
       [style.--altitude]="projet.altitude"
       [style.--rang]="place?.rang"
       [style.--colonne]="place?.colonne"
       [style.--etendue]="place?.etendue"
+      [style.--retenue.px]="retenue()"
       [attr.data-bord]="bordDe(place)"
     >
-      <img [src]="projet.vignette" alt="" width="360" height="225" />
+      <img
+        [src]="projet.vignette"
+        alt=""
+        width="360"
+        height="225"
+        (load)="vignetteChargee.set(projet.vignette)"
+        (error)="vignetteChargee.set(projet.vignette)"
+      />
       <span class="atlas__apercu-titre">{{ projet.titre }}</span>
       <span>{{ projet.metier }}</span>
       <span class="atlas__apercu-lien"
@@ -47,7 +58,9 @@
           @let place = carte().places.get(projet.slug);
           <li
             class="atlas__projet"
+            [class.atlas__projet--vise]="projet.slug === vise()?.slug"
             [class.atlas__projet--couche]="projet.couchee"
+            [class.atlas__projet--dominante]="projet.slug === dominante()"
             [attr.data-taille]="projet.taille"
             (mouseenter)="viser('souris', projet, $event)"
             (mouseleave)="quitter('souris')"
@@ -72,11 +85,15 @@
               >
                 <path class="atlas__traits" [attr.d]="projet.dessin.traits" />
                 <path class="atlas__etoiles" [attr.d]="projet.dessin.etoiles" />
+                <path class="atlas__halo" [attr.d]="projet.dessin.principale" />
                 <path class="atlas__principale" [attr.d]="projet.dessin.principale" />
               </svg>
               <span class="atlas__nom">{{ projet.titre }}</span>
             </a>
-            <span class="atlas__phrase" [id]="'etoile-' + projet.slug">{{ projet.phrase }}</span>
+            <span class="atlas__metier">{{ projet.metier }}</span>
+            <span class="atlas__phrase" [id]="'etoile-' + projet.slug"
+              ><span>{{ projet.phrase }}</span></span
+            >
           </li>
         }
       </ul>

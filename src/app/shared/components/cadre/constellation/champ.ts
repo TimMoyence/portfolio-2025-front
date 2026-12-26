@@ -48,7 +48,7 @@ const nouveauPoint = (largeur: number, hauteur: number, hasard: () => number): P
   y: hasard() * hauteur,
   vx: (hasard() - 0.5) * 0.2,
   vy: (hasard() - 0.5) * 0.2,
-  rayon: hasard() * 2.04 + 1.2,
+  rayon: 0.9 + 2.7 * hasard() ** 3,
   phase: hasard() * Math.PI * 2,
   ne: false,
   opacite: 1,

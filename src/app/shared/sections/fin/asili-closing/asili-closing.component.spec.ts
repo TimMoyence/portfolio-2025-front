@@ -31,7 +31,9 @@ describe('AsiliClosingComponent', () => {
   });
 
   it('clot la page par la FAQ puis par le bandeau CTA', () => {
-    const blocs = Array.from(page.children).map((bloc) => bloc.tagName.toLowerCase());
+    const blocs = [...page.querySelectorAll('app-asili-faq, app-asili-cta-band')].map((bloc) =>
+      bloc.tagName.toLowerCase(),
+    );
     expect(blocs).toEqual(['app-asili-faq', 'app-asili-cta-band']);
   });
 

@@ -84,37 +84,6 @@ test.describe('PRV-5 · rien n est promis qui ne soit montré', () => {
   }
 });
 
-test.describe('PRV-6 · aucune photo d ambiance ne tient lieu de projet', () => {
-  for (const [nom, dossier, alternative] of [
-    [
-      'Gestion de chais',
-      'gestion-de-chais-demo',
-      'Capture de la démonstration de gestion de chais, données fictives',
-    ],
-    [
-      'IFS Academy',
-      'ifs-academy-dauphin',
-      'Capture de la fiche d’IFS Academy et de sa constellation, le Dauphin',
-    ],
-  ]) {
-    test(`PRV-6 · ${nom} : la vignette montre ce que la fiche montre`, async ({ page }) => {
-      exigerLaPorteSsr();
-      await ouvrir(page, `${baseSsr}/fr/projets`);
-      const image = page.locator('article.proj').filter({ hasText: nom }).locator('img');
-      await image.scrollIntoViewIfNeeded();
-
-      await expect(image).toHaveAttribute('alt', alternative);
-      await expect(image).toHaveAttribute(
-        'src',
-        `/assets/images/projects/sur-mesure/${dossier}/1000.webp`,
-      );
-      await expect
-        .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
-        .toBeGreaterThan(0);
-    });
-  }
-});
-
 test.describe('PRV-6 · les cuves se lisent', () => {
   const hauteurs = (page: Parameters<typeof demonstration>[0]) =>
     demonstration(page)

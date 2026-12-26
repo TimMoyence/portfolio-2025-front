@@ -2,7 +2,7 @@
 
 :host {
   position: fixed;
-  top: 26px;
+  top: calc((var(--bas-de-l-entete) - 45px) / 2);
   right: calc(var(--gutter) + 50px);
   z-index: 100;
 }
@@ -19,7 +19,7 @@
   @supports (anchor-name: --surtitre) {
     :host {
       top: anchor(--surtitre center);
-      left: calc(anchor(--surtitre right) + 12px);
+      left: calc(anchor(--surtitre right) + 28px);
       translate: 0 -50%;
     }
   }

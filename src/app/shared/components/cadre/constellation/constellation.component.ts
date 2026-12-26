@@ -34,7 +34,8 @@ import {
 import { estTenue, liensDesEtapes, sommetsDuContour, type Boite, type Position } from './formes';
 import { POINTEUR_INACTIF, ondeDuPointeur, suivreLePointeur } from './pointeur';
 
-const TEXTES = 'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, .ai-t, .ai-d';
+const TEXTES =
+  'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, dt, dd, figcaption, .ai-t, .ai-d, a:not(app-atlas a), button, summary, .hero-meta-rows .row, label';
 const SECONDES_MAXIMALES = 0.5;
 const TRAVAIL_SOUPLE = 8;
 const REPOS_PAR_TRAVAIL = 2;

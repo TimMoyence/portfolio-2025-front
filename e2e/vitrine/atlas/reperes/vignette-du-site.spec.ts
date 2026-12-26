@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { luminance } from '../../../../src/testing/rendu/contraste';
 import { ouvrir, sansContenu } from '../../ouvrir';
 
-const LARGEURS = [360, 400, 480, 560, 640, 680, 800, 960, 1000, 1200];
+const LARGEURS = [360, 400, 480, 560, 640, 680, 800, 960, 1200];
 const PAS_DU_RELEVE = 5;
 
 const DEJA_EN_CACHE = [

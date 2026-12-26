@@ -14,6 +14,21 @@
   color: var(--text);
 }
 
+.gestes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  @media (max-width: 1023.98px) {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding-inline: clamp(12px, 1.2vw, 20px);
+    white-space: nowrap;
+  }
+}
+
 figure {
   display: grid;
   justify-items: center;
@@ -204,6 +219,10 @@ h2 {
     outline: 2px solid var(--menthe);
     outline-offset: 0;
   }
+}
+
+.suite .link-arrow {
+  justify-self: start;
 }
 
 .suite,

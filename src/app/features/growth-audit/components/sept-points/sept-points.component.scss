@@ -1,0 +1,107 @@
+@use '../../../../styles-shared/mise-en-page/mono';
+
+:host {
+  display: block;
+}
+
+.sept-points {
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.sept-points__tete {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.sept-points p {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+svg {
+  width: 100%;
+  max-width: 30rem;
+  margin-top: 16px;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  stroke: var(--menthe);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+circle {
+  fill: var(--text-strong);
+  stroke: rgb(169 229 216 / 0.25);
+  stroke-width: 9;
+}
+
+text {
+  @include mono.police;
+  fill: var(--menthe);
+  font-size: 0.9375rem;
+  text-anchor: middle;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: point;
+}
+
+li {
+  counter-increment: point;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 6px 0;
+  align-items: baseline;
+  padding-block: 18px;
+  border-top: 1px solid var(--border);
+}
+
+li::before {
+  @include mono.police;
+  color: var(--menthe);
+  font-size: 0.9375rem;
+  content: counter(point);
+}
+
+li h3 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+li p {
+  grid-column: 2;
+}
+
+@media (min-width: 1024px) {
+  .sept-points {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  li {
+    grid-template-columns: 2.5rem minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0 24px;
+  }
+
+  li p {
+    grid-column: 3;
+  }
+}

@@ -4,6 +4,7 @@ import {
   LE_VOILIER,
   arriver,
   creer,
+  dessinerLeVoilier,
   fenetre,
   lanceur,
   ouvrirLaFenetre,
@@ -24,8 +25,7 @@ test.describe('MIE-4 · la constellation du visiteur prend place dans le ciel', 
   test('MIE-4 · créée puis placée : dessin, nom et date sur l accueil, focus rendu', async ({
     page,
   }) => {
-    await ouvrirLaFenetre(page);
-    await creer(page, [3, 7, 12, 21], 'Le Voilier');
+    await dessinerLeVoilier(page);
     await expect(titreDuDessin(page, 'Le Voilier')).toBeVisible();
     await expect(fenetre(page)).toContainText('Tracée le 24 décembre 2026');
     await fenetre(page).getByRole('button', { name: 'La placer dans le ciel' }).click();
@@ -44,8 +44,7 @@ test.describe('MIE-4 · la constellation du visiteur prend place dans le ciel', 
       page,
     }) => {
       await page.emulateMedia({ reducedMotion: mouvement });
-      await ouvrirLaFenetre(page);
-      await creer(page, [3, 7, 12, 21], 'Le Voilier');
+      await dessinerLeVoilier(page);
       await page.keyboard.press('Escape');
       await expect(placee(page)).toBeAttached();
 

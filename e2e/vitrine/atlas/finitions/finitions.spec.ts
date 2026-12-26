@@ -48,7 +48,7 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
     await ouvrirALaTaille(page, '/page-inexistante', taille);
 
     await expect(page.getByTestId('not-found-title')).toHaveText(
-      "Cette étoile n'est pas sur la carte.",
+      'Cette étoile n’est pas sur la carte.',
     );
     await exigerLesEtoiles(page);
     await expect(page.locator('main')).not.toContainText('curseur');

@@ -8,6 +8,8 @@ export const ECRANS_DE_LIGHTHOUSE = [
 
 export const ORDINATEUR = { width: 1440, height: 900 };
 export const TELEPHONE = { width: 390, height: 844 };
+export const ETROIT = { width: 320, height: 700 };
+export const TAILLES = [ORDINATEUR, TELEPHONE, ETROIT];
 
 export const sansContenu = (page: Page): Promise<void> =>
   intercepterApi(page, (route) => servirSansContenu(route));
@@ -89,4 +91,11 @@ export const pixelALEcran = async (
     },
     `data:image/png;base64,${capture.toString('base64')}`,
   );
+};
+
+export const cielAuBord = async (page: Page, y: number): Promise<readonly number[]> => {
+  const lus: (readonly number[])[] = [];
+  const { width } = page.viewportSize()!;
+  for (const x of [2, 10, 18, width - 18, width - 2]) lus.push(await pixelALEcran(page, { x, y }));
+  return lus.sort((un, autre) => un[0] + un[1] + un[2] - autre[0] - autre[1] - autre[2])[2];
 };

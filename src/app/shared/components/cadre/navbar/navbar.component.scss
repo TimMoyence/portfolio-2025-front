@@ -37,6 +37,12 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 63.98rem) {
+  .scrolled .asili-nav__inner {
+    padding-block: 8px;
+  }
+}
+
 .asili-nav__links {
   display: none;
   align-items: center;
@@ -335,8 +341,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin-left: auto;
   border-radius: 50%;
   border: 1px solid var(--border);

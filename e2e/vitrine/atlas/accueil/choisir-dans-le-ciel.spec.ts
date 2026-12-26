@@ -94,11 +94,11 @@ test.describe('ACC-2 · les 13 réalisations se choisissent dans le ciel', () =>
   test.describe('au doigt', () => {
     test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 664 } });
 
-    test('ACC-2 · un appui ouvre la fiche, les phrases ne touchent ni un nom ni une phrase', async ({
+    test('ACC-2 · un appui ouvre la fiche, les métiers ne touchent ni un nom ni un métier', async ({
       page,
     }) => {
       await ouvrirLeCiel(page);
-      const textes = await cadresDe(atlas(page).locator('.atlas__nom, .atlas__phrase'));
+      const textes = await cadresDe(atlas(page).locator('.atlas__nom, .atlas__metier'));
       expect(textes).toHaveLength(26);
       expect(superpositions(textes)).toEqual([]);
 

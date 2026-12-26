@@ -1,5 +1,7 @@
-import { expect, test } from '@playwright/test';
-import { atlas, ouvrirLeCiel, superpositions, textesDuCiel } from '../accueil/atlas';
+import { expect } from '@playwright/test';
+import { test } from '../../../taille-du-texte/navigateur-regle';
+import { atlas, cadresDe, ouvrirLeCiel, superpositions, textesDuCiel } from '../accueil/atlas';
+import { ouvrirLeCielAnglais } from '../accueil/site-servi';
 
 test.use({ hasTouch: true, isMobile: true, contextOptions: { reducedMotion: 'reduce' } });
 
@@ -26,11 +28,43 @@ test.describe('CPA-4 · le ciel dès le premier écran du téléphone', () => {
         const textes = await textesDuCiel(
           page,
           { width, instant },
-          '.atlas__nom, .atlas__phrase, .atlas__horizon span, .atlas__legende',
+          '.atlas__nom, .atlas__metier, .atlas__horizon span, .atlas__legende',
         );
 
         expect(textes).toHaveLength(28);
         expect(superpositions(textes)).toEqual([]);
+      });
+    }
+
+    for (const [langue, width] of [
+      ['fr', 1024],
+      ['en', 320],
+    ] as const) {
+      test(`CPA-4 · texte à 24 px, au doigt, ${langue}, ${width} px, ${instant} : aucun texte du ciel n en touche un autre`, async ({
+        enTexteDe,
+      }) => {
+        await enTexteDe(
+          24,
+          async (page) => {
+            await page.setViewportSize({ width, height: 813 });
+            await (langue === 'en'
+              ? ouvrirLeCielAnglais(page, instant)
+              : ouvrirLeCiel(page, { instant }));
+            const metiers = atlas(page).locator('.atlas__metier').filter({ visible: true });
+
+            await expect(metiers).toHaveCount(13);
+            expect(
+              superpositions(
+                await cadresDe(
+                  atlas(page).locator(
+                    '.atlas__nom, .atlas__metier, .atlas__horizon span, .atlas__legende',
+                  ),
+                ),
+              ),
+            ).toEqual([]);
+          },
+          { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
+        );
       });
     }
   }

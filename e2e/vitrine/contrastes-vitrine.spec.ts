@@ -146,6 +146,8 @@ test.describe('REC-16 · les états du contact se lisent à 4,5:1', () => {
     );
 
     await expect(page.getByText('Message envoyé')).toBeVisible();
+    await page.locator('h1').click();
+    await expect(page.locator('main form [appfielderrors]')).toHaveCount(0);
     expect(await formulaire(page)).toEqual([]);
   });
 });

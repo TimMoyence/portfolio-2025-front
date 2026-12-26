@@ -17,8 +17,21 @@
 
 <section class="pb-10 md:pb-12 lg:pb-16">
   <div class="wrap">
+    <app-etoile-par-reponse
+      [envoiPossible]="contactFormRef.form.valid"
+      [reponses]="[
+        repondu(contactFormRef, 'besoin'),
+        repondu(contactFormRef, 'role'),
+        repondu(contactFormRef, 'firstName'),
+        repondu(contactFormRef, 'lastName'),
+        repondu(contactFormRef, 'email'),
+        repondu(contactFormRef, 'message'),
+        repondu(contactFormRef, 'terms'),
+      ]"
+    />
+
     <form
-      class="grid gap-4 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-cols-2 md:p-8"
+      class="grid gap-4 [&_[aria-invalid]]:scroll-mt-0 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-flow-row-dense md:grid-cols-2 md:p-8"
       #contactFormRef="ngForm"
       (ngSubmit)="handleContactSubmit(contactFormRef)"
     >
@@ -181,7 +194,7 @@
         }
       </div>
 
-      <div class="grid col-span-1 md:col-span-2 gap-1">
+      <div class="grid content-start gap-1">
         <label class="flex items-center space-x-2 text-sm md:text-base">
           <input
             type="checkbox"
@@ -208,7 +221,7 @@
         }
       </div>
 
-      <div class="grid col-span-1 md:col-span-2 gap-4">
+      <div class="grid content-start gap-4">
         <button
           type="submit"
           class="inline-flex items-center justify-center gap-3 md:justify-self-start md:px-16 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
@@ -277,7 +290,7 @@
         >
           Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne
           suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces,
-          indépendants et PME en priorité.
+          cabinets, formateurs et PME en priorité.
         </p>
       </div>
       <div>
@@ -288,9 +301,9 @@
           class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
           i18n="@@contactFaq3A"
         >
-          Oui, sur Bordeaux et la métropole pour des ateliers d'équipe ou des réunions de cadrage.
-          Le reste du travail est en remote, avec des points Google Meet réguliers. Possibilité de
-          déplacement au national pour les missions longues (devis personnalisé).
+          Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage.
+          Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en
+          France, sur devis.
         </p>
       </div>
       <div>

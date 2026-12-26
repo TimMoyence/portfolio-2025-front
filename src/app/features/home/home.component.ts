@@ -63,7 +63,7 @@ export class HomeComponent {
 
   protected readonly heroChip = $localize`:@@homeHeroKicker:Création de sites web · Bordeaux`;
 
-  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée le site des artisans, commerces et indépendants\u00a0: clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
+  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée des sites pour artisans, commerces, cabinets et formateurs\u00a0: clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
 
   protected readonly ciel: readonly FamilleDuCiel[] = FAMILLES_DE_REALISATIONS.map(
     ({ id, titre }) => ({

@@ -26,6 +26,35 @@ export const hauteurSurBordeaux = (
 
 export const estLevee = (hauteur: number): boolean => hauteur > 0;
 
+const hauteurDuSoleil = (instant: Date): number => {
+  const jours = (instant.getTime() - J2000) / JOUR_EN_MS;
+  const anomalie = (357.528 + 0.9856003 * jours) * DEGRE;
+  const longitude =
+    (280.46 + 0.9856474 * jours + 1.915 * Math.sin(anomalie) + 0.02 * Math.sin(2 * anomalie)) *
+    DEGRE;
+  const obliquite = 23.439 * DEGRE;
+  return hauteurSurBordeaux(
+    [
+      Math.atan2(Math.cos(obliquite) * Math.sin(longitude), Math.cos(longitude)) / DEGRE,
+      Math.asin(Math.sin(obliquite) * Math.sin(longitude)) / DEGRE,
+      0,
+    ],
+    instant,
+  );
+};
+
+const CREPUSCULE = 6;
+const UNE_MINUTE = 60_000;
+
+export const lumiereSurBordeaux = (instant: Date): 'nuit' | 'aube' | 'jour' | 'crepuscule' => {
+  const hauteur = hauteurDuSoleil(instant);
+  if (hauteur < -CREPUSCULE) return 'nuit';
+  if (hauteur > CREPUSCULE) return 'jour';
+  return hauteurDuSoleil(new Date(instant.getTime() + UNE_MINUTE)) > hauteur
+    ? 'aube'
+    : 'crepuscule';
+};
+
 export interface PlaceDansLeCiel {
   readonly rang: number;
   readonly colonne: number;

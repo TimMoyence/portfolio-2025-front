@@ -102,16 +102,12 @@ describe('DIAG-01 · la page nomme les sept points par la table', () => {
   const page = pageMontee(GrowthAuditComponent, { providers: fournirUnPortDuDiagnostic() });
 
   it('DIAG-01 · la grille « Le diagnostic en 7 points » montre les sept noms et descriptions, dans l ordre de la table', () => {
-    const grille = Array.from(page.racine.querySelectorAll('h2')).find((titre) =>
-      titre.textContent?.includes('Le diagnostic en 7 points'),
-    )?.parentElement;
+    const grille = page.racine.querySelector('[data-testid="points-du-diagnostic"]');
     if (!grille) throw new Error('grille des sept points absente');
 
-    expect(
-      Array.from(grille.querySelectorAll<HTMLElement>('.rounded-form'), (carte) =>
-        textes(carte, 'p'),
-      ),
-    ).toEqual(LA_TABLE);
+    expect(Array.from(grille.querySelectorAll('li'), (point) => textes(point, 'h3, p'))).toEqual(
+      LA_TABLE,
+    );
   });
 
   it('DIAG-01 · le résumé prêt sans rapport nomme ses notes par la table, jamais par la clé', () => {

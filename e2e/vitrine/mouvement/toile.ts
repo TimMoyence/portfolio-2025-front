@@ -35,7 +35,8 @@ export const COUCHE_DE_LA_TETE = '.hero canvas.couche-de-nuit';
 export const COUCHE_DE_LA_BANDE = '.cta canvas.couche-de-nuit';
 export const COUCHE_DE_LA_METHODE = '.ai-method canvas.couche-de-nuit';
 
-const TEXTES = 'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, .ai-t, .ai-d';
+const TEXTES =
+  'h1, h2, h3, h4, h5, h6, .kicker, p, li, blockquote, dt, dd, figcaption, .ai-t, .ai-d, a:not(app-atlas a), button, summary, .hero-meta-rows .row, label';
 
 export interface Cadre {
   readonly left: number;
@@ -205,6 +206,9 @@ const releverLOpacite = (
 
 export const sommeDOpacite = async (page: Page, selecteur: string, cadre: Cadre): Promise<number> =>
   (await releverLOpacite(page, selecteur, cadre)).somme;
+
+export const eclatMaximal = async (page: Page, selecteur: string, cadre: Cadre): Promise<number> =>
+  (await releverLOpacite(page, selecteur, cadre)).maximum;
 
 export const ecranDe = (page: Page): Cadre => {
   const taille = page.viewportSize();

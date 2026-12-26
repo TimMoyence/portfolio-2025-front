@@ -248,12 +248,12 @@ const grilleDuPlan = (page: Page) =>
   }));
 
 test.describe('VIT2-10 · le plan prend autant de colonnes que d étapes', () => {
-  test('VIT2-10 · accueil en 1440 px : cinq colonnes pour cinq phases, chacune avec son livrable', async ({
+  test('VIT2-10 · « Créer mon site » en 1440 px : cinq colonnes pour cinq phases, chacune avec son livrable', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await sansContenu(page);
-    await ouvrir(page, '/');
+    await ouvrir(page, '/offer');
 
     expect(await grilleDuPlan(page)).toEqual({ colonnes: 5, etapes: 5, livrables: 5 });
   });

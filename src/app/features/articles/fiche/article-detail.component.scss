@@ -98,7 +98,6 @@
   }
 
   @include bp.tablet {
-    top: 4rem;
     z-index: 2;
     padding-block: 0.5rem;
     border-bottom: 1px solid var(--border);

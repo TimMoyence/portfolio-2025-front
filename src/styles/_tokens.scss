@@ -33,6 +33,12 @@
   --danger: #ff9f8a;
 }
 
+@property --bas-de-l-entete {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 97px;
+}
+
 :root {
   --givre: #f6f9fc;
   --brume: #eef3f8;
@@ -86,7 +92,8 @@
   --s-6: 84px;
   --maxw: 1280px;
   --gutter: clamp(20px, 5vw, 72px);
-  --bas-de-l-entete: 97px;
+  --bas-de-l-entete: calc(4rem + 33px);
+  --crepuscule: #2f2a58;
   --sous-le-menu: 7rem;
 
   --r-sm: 8px;
@@ -102,6 +109,12 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   @include jour;
+}
+
+@media (max-width: 63.98rem) {
+  :root:has(.asili-nav.scrolled) {
+    --bas-de-l-entete: calc(2.75rem + 17px);
+  }
 }
 
 @media screen {

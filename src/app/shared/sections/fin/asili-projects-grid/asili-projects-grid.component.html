@@ -12,7 +12,11 @@
       <ng-content select="[headLink]"></ng-content>
     </div>
 
-    <div class="proj-grid" [class.proj-grid--liste]="enListe()">
+    <div
+      class="proj-grid"
+      [class.proj-grid--liste]="enListe()"
+      [class.proj-grid--lignes]="enLignes()"
+    >
       @for (project of projects(); track project.href; let rang = $index) {
         <article class="proj" [class.proj--seule]="seule()" [class.proj--moitie]="enMoitie(rang)">
           @if (!enListe()) {

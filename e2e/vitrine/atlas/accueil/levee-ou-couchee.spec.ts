@@ -89,14 +89,13 @@ test.describe('ACC-3 · l étoile et son lever sur Bordeaux', () => {
   test.describe('sans survol', () => {
     test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 664 } });
 
-    test('ACC-3 · les treize phrases sont affichées sous les noms', async ({ page }) => {
+    test('ACC-3 · les treize liens disent leur étoile au lecteur d écran', async ({ page }) => {
       await ouvrirLeCiel(page);
-      const phrases = atlas(page).locator('.atlas__phrase');
+      const liens = atlas(page).getByRole('link');
 
-      await expect(phrases).toHaveCount(13);
-      for (const phrase of await phrases.all()) {
-        await expect(phrase).toBeVisible();
-        await expect(phrase).toHaveText(/, (levée sur|sous l’horizon de) Bordeaux$/);
+      await expect(liens).toHaveCount(13);
+      for (const lien of await liens.all()) {
+        await expect(lien).toHaveAccessibleDescription(/, (levée sur|sous l’horizon de) Bordeaux$/);
       }
     });
   });

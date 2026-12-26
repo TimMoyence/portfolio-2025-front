@@ -2,9 +2,9 @@ import { type APIRequestContext, type Page } from '@playwright/test';
 import { baseAnglaise, baseSsr, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ouvrirLeCiel } from './atlas';
 
-export async function ouvrirLeCielAnglais(page: Page): Promise<void> {
+export async function ouvrirLeCielAnglais(page: Page, instant?: string): Promise<void> {
   exigerLaPorteSsr({ anglaise: true });
-  await ouvrirLeCiel(page, { chemin: `${baseAnglaise}/en` });
+  await ouvrirLeCiel(page, { chemin: `${baseAnglaise}/en`, instant });
 }
 
 export async function accueilServi(request: APIRequestContext): Promise<string> {

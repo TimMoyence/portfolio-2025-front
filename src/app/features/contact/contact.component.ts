@@ -32,6 +32,7 @@ import type { FormatDeContact } from '../../shared/directives/format-de-contact.
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
 import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
+import { EtoileParReponseComponent } from './etoile-par-reponse/etoile-par-reponse.component';
 
 const SAISIE_DE_CONTACT = zContactRequestDto.shape;
 
@@ -68,6 +69,7 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
     BornesDeSaisieDirective,
     FormatDeContactDirective,
     HoneypotDirective,
+    EtoileParReponseComponent,
   ],
   templateUrl: './contact.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -203,6 +205,10 @@ export class ContactComponent {
       format: 'telephone',
     },
   ];
+
+  protected repondu(form: NgForm, nom: string): boolean {
+    return nom in form.controls && form.controls[nom].valid;
+  }
 
   protected enErreur(
     controle: { invalid: boolean | null; touched: boolean | null } | undefined,

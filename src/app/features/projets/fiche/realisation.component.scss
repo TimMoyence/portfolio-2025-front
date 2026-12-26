@@ -18,6 +18,12 @@
   margin-bottom: clamp(40px, 7vh, 80px);
 }
 
+.fiche-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .fiche-retour {
   margin-bottom: clamp(16px, 4vh, 40px);
 }
@@ -88,6 +94,46 @@
   margin: 0;
   font-size: clamp(1.25rem, 1.5vw, 1.3125rem);
   line-height: 1.6;
+}
+
+.fiche-mesures {
+  display: grid;
+  gap: 16px;
+  grid-column: 2;
+  margin: 16px 0 0;
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px clamp(32px, 5vw, 72px);
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    gap: 8px;
+  }
+
+  dt {
+    order: 1;
+    color: var(--text);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--menthe);
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 6rem);
+    line-height: 0.9;
+  }
+
+  figcaption {
+    color: var(--text-mute);
+  }
+
+  @include bp.tablet {
+    grid-column: 1;
+  }
 }
 
 .fiche-fin {

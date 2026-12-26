@@ -10,10 +10,10 @@
   <app-asili-hero [titre]="titre" [kicker]="heroChip" [lead]="heroLead">
     <ng-container cta>
       <ng-container [ngTemplateOutlet]="parlerDeMonSite" />
-      <app-choix-de-la-vue />
       <a class="btn btn-ghost" routerLink="/projets" i18n="@@homeHeroVoirMesRealisations"
         >Voir mes réalisations</a
       >
+      <app-choix-de-la-vue />
     </ng-container>
   </app-asili-hero>
   <app-atlas class="ciel" [familles]="ciel"><app-ma-constellation /></app-atlas>
@@ -56,12 +56,12 @@
     </div>
   </section>
 
-  <app-socle-et-elan [kicker]="planKicker" />
+  <app-socle-et-elan enBref [kicker]="planKicker" />
   <p class="wrap appel-du-plan">
     <ng-container [ngTemplateOutlet]="parlerDeMonSite" />
   </p>
 
-  <app-asili-projects-grid [projects]="projects" [kicker]="projectsKicker">
+  <app-asili-projects-grid enLignes [projects]="projects" [kicker]="projectsKicker">
     <h2 heading class="h-xl projects-head__title" i18n="@@homeRealisationsTitre">
       Des réalisations, pas des promesses.
     </h2>

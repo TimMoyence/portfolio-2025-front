@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FiletDeSectionDirective } from '../../../directives/filet-de-section.directive';
 import { AsiliEnTeteDirective, EN_TETE_ASILI } from '../../asili-en-tete.directive';
 
@@ -6,7 +6,7 @@ export interface AsiliMethodStep {
   num: string;
   index?: string;
   title: string;
-  desc: string;
+  desc?: string;
   livrable?: string;
   duree?: string;
 }
@@ -21,4 +21,6 @@ export interface AsiliMethodStep {
 })
 export class AsiliMethodComponent extends AsiliEnTeteDirective {
   readonly steps = input.required<readonly AsiliMethodStep[]>();
+
+  readonly enBref = input(false, { transform: booleanAttribute });
 }

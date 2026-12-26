@@ -19,36 +19,7 @@ interface PresentationSkill {
   title: string;
   desc: string;
   stack: readonly string[];
-  icon: 'code' | 'ai' | 'chart';
 }
-
-interface IconeCompetence {
-  cercle: boolean;
-  traits: readonly { d: string; jointureArrondie: boolean }[];
-}
-
-const ICONES_COMPETENCES: Readonly<Record<PresentationSkill['icon'], IconeCompetence>> = {
-  code: {
-    cercle: false,
-    traits: [{ d: 'm8 6-6 6 6 6M16 6l6 6-6 6', jointureArrondie: true }],
-  },
-  ai: {
-    cercle: true,
-    traits: [
-      {
-        d: 'M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
-        jointureArrondie: false,
-      },
-    ],
-  },
-  chart: {
-    cercle: false,
-    traits: [
-      { d: 'M3 3v18h18', jointureArrondie: false },
-      { d: 'm7 14 3-3 3 3 5-6', jointureArrondie: true },
-    ],
-  },
-};
 
 interface PresentationMilestone {
   year: string;
@@ -116,11 +87,8 @@ export class PresentationComponent {
 
   protected readonly skillsKicker = $localize`:@@presentationSkillsKicker:Compétences & approche`;
 
-  protected readonly icones = ICONES_COMPETENCES;
-
   protected readonly skills: readonly PresentationSkill[] = [
     {
-      icon: 'code',
       title: $localize`:@@presentationSkill1Title:Sites et applications`,
       desc: $localize`:@@presentationSkill1Desc:Des sites rapides et clairs, des apps mobiles et des outils sur mesure. Construits pour durer, faciles à faire évoluer.`,
       stack: [
@@ -131,7 +99,6 @@ export class PresentationComponent {
       ],
     },
     {
-      icon: 'ai',
       title: $localize`:@@presentationSkill2Title:IA utile & mesurée`,
       desc: $localize`:@@presentationSkill2Desc:L'IA comme levier, pas comme gadget. J'intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
       stack: [
@@ -141,7 +108,6 @@ export class PresentationComponent {
       ],
     },
     {
-      icon: 'chart',
       title: $localize`:@@presentationSkill3Title:Conseil & stratégie`,
       desc: $localize`:@@presentationSkill3Desc:Avant la technique, la direction. Diagnostic, cadrage, priorisation\u00a0: je vous aide à décider quoi construire — et surtout quoi ne pas construire.`,
       stack: [
@@ -179,7 +145,7 @@ export class PresentationComponent {
     },
   ];
 
-  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L'IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
+  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L’IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
   protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
 
@@ -189,21 +155,12 @@ export class PresentationComponent {
 
   protected readonly milestones: readonly PresentationMilestone[] = [
     {
-      year: $localize`:@@presentationMilestone1Year:2026 →`,
-      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
-      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
+      year: $localize`:@@presentationMilestone4Year:2017–23`,
+      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
+      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
       tags: [
-        $localize`:@@presentationMilestone1Tag2:Musées`,
-        $localize`:@@presentationMilestone1Tag3:IA`,
-      ],
-    },
-    {
-      year: $localize`:@@presentationMilestone2Year:2025`,
-      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
-      tags: [
-        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
-        $localize`:@@presentationMilestone2Tag2:En ligne`,
+        $localize`:@@presentationMilestone4Tag1:Équipe`,
+        $localize`:@@presentationMilestone4Tag2:Terrain`,
       ],
     },
     {
@@ -217,12 +174,21 @@ export class PresentationComponent {
       ],
     },
     {
-      year: $localize`:@@presentationMilestone4Year:2017–23`,
-      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
+      year: $localize`:@@presentationMilestone2Year:2025`,
+      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
+      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
       tags: [
-        $localize`:@@presentationMilestone4Tag1:Équipe`,
-        $localize`:@@presentationMilestone4Tag2:Terrain`,
+        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
+        $localize`:@@presentationMilestone2Tag2:En ligne`,
+      ],
+    },
+    {
+      year: $localize`:@@presentationMilestone1Year:2026 →`,
+      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
+      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
+      tags: [
+        $localize`:@@presentationMilestone1Tag2:Musées`,
+        $localize`:@@presentationMilestone1Tag3:IA`,
       ],
     },
   ];
@@ -230,7 +196,7 @@ export class PresentationComponent {
   protected readonly closing: AsiliClosing = {
     faq: {
       kicker: $localize`:@@presentationFaqKicker:Questions fréquentes`,
-      title: $localize`:@@presentationFaqTitle:Ce qu'on me demande souvent.`,
+      title: $localize`:@@presentationFaqTitle:Ce qu’on me demande souvent.`,
       items: [
         {
           question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens\u00a0?`,
@@ -252,7 +218,7 @@ export class PresentationComponent {
     },
     cta: {
       kicker: $localize`:@@presentationCtaKicker:On en parle\u00a0?`,
-      title: $localize`:@@presentationCtaTitle:Votre projet mérite d'être clarifié avant d'être construit.`,
+      title: $localize`:@@presentationCtaTitle:Votre projet mérite d’être clarifié avant d’être construit.`,
       actions: [
         {
           libelle: $localize`:@@presentationCtaPrimary:Démarrer la conversation`,

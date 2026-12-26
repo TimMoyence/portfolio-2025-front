@@ -115,11 +115,11 @@
     "textes": {
       "fr": {
         "localBusiness": {
-          "description": "Création de sites web & apps mobiles à Bordeaux pour artisans, commerces et indépendants : des sites clairs, faciles à trouver sur Google comme dans les réponses des IA, et des formations pour les faire vivre."
+          "description": "Création de sites web & apps mobiles à Bordeaux pour artisans, commerces, cabinets et formateurs : des sites clairs, faciles à trouver sur Google comme dans les réponses des IA, et des formations pour les faire vivre."
         },
         "person": {
           "jobTitle": "Créateur de sites web & formateur",
-          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur à l’Ipac et à l’EPSI. Je crée les sites des artisans, commerces et indépendants : clairs, faciles à trouver et simples à faire vivre.",
+          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur à l’Ipac et à l’EPSI. Je crée les sites des artisans, commerces, cabinets et formateurs : clairs, faciles à trouver et simples à faire vivre.",
           "knowsAbout": [
             "Création de sites web",
             "Applications mobiles",
@@ -132,11 +132,11 @@
       },
       "en": {
         "localBusiness": {
-          "description": "Websites & mobile apps in Bordeaux for craftspeople, shops and independents: clear sites, easy to find on Google and in AI answers, plus training to keep them alive."
+          "description": "Websites & mobile apps in Bordeaux for craftspeople, shops, practices and trainers: clear sites, easy to find on Google and in AI answers, plus training to keep them alive."
         },
         "person": {
           "jobTitle": "Website creator & trainer",
-          "description": "Freelance website creator in Bordeaux. Six years as a manager at Decathlon, then developer and trainer at Ipac and EPSI. I build websites for craftspeople, shops and independents: clear, easy to find and simple to keep alive.",
+          "description": "Freelance website creator in Bordeaux. Six years as a manager at Decathlon, then developer and trainer at Ipac and EPSI. I build websites for craftspeople, shops, practices and trainers: clear, easy to find and simple to keep alive.",
           "knowsAbout": [
             "Website creation",
             "Mobile apps",
@@ -161,7 +161,7 @@
         "fr": {
           "title": "Asili Design — Création de sites web & apps mobiles à Bordeaux",
           "nom": "Accueil",
-          "description": "Je crée le site des artisans, commerces et indépendants de Bordeaux : clair à lire, facile à trouver sur Google comme dans les réponses des IA, avant vos concurrents.",
+          "description": "Je crée le site des artisans, commerces, cabinets et formateurs de Bordeaux : clair à lire, facile à trouver sur Google comme dans les réponses des IA, avant vos concurrents.",
           "ogTitle": "Asili Design — Votre métier mérite mieux qu'une page qu'on ne trouve pas",
           "ogDescription": "Création de sites web & apps mobiles à Bordeaux : clairs à lire, faciles à trouver, sur Google comme dans les IA.",
           "jsonLd": {
@@ -170,7 +170,7 @@
             "@id": "https://asilidesign.fr/#website",
             "name": "Asili Design — Tim Moyence",
             "url": "https://asilidesign.fr",
-            "description": "Création de sites web & apps mobiles pour artisans, commerces et indépendants à Bordeaux",
+            "description": "Création de sites web & apps mobiles pour artisans, commerces, cabinets et formateurs à Bordeaux",
             "inLanguage": ["fr-FR", "en-US"],
             "publisher": {
               "@id": "https://asilidesign.fr/#organization"
@@ -180,7 +180,7 @@
         "en": {
           "title": "Asili Design — Websites & mobile apps in Bordeaux",
           "nom": "Home",
-          "description": "I build websites for craftspeople, shops and independents in Bordeaux: clear to read, easy to find on Google and in AI answers, ahead of your competitors.",
+          "description": "I build websites for craftspeople, shops, practices and trainers in Bordeaux: clear to read, easy to find on Google and in AI answers, ahead of your competitors.",
           "ogTitle": "Asili Design — Your trade deserves better than a page nobody finds",
           "ogDescription": "Websites & mobile apps in Bordeaux: clear to read, easy to find, on Google and in AI answers.",
           "jsonLd": {
@@ -189,7 +189,7 @@
             "@id": "https://asilidesign.fr/#website",
             "name": "Asili Design — Tim Moyence",
             "url": "https://asilidesign.fr",
-            "description": "Websites & mobile apps for craftspeople, shops and independents in Bordeaux",
+            "description": "Websites & mobile apps for craftspeople, shops, practices and trainers in Bordeaux",
             "inLanguage": ["fr-FR", "en-US"],
             "publisher": {
               "@id": "https://asilidesign.fr/#organization"
@@ -208,7 +208,7 @@
       "locales": {
         "fr": {
           "title": "À propos — Tim Moyence Portfolio",
-          "description": "Tim Moyence, créateur de sites web à Bordeaux : six ans manager chez Decathlon, formateur à l’Ipac et à l’EPSI. Des sites clairs et faciles à trouver pour artisans, commerces et indépendants.",
+          "description": "Tim Moyence, créateur de sites web à Bordeaux : six ans manager chez Decathlon, formateur à l’Ipac et à l’EPSI. Des sites clairs et faciles à trouver pour artisans, commerces, cabinets et formateurs.",
           "ogTitle": "À propos de Tim Moyence",
           "ogDescription": "Parcours, compétences et approche pour créer des expériences web modernes.",
           "jsonLd": {
@@ -222,7 +222,7 @@
         },
         "en": {
           "title": "About — Tim Moyence Portfolio",
-          "description": "Tim Moyence, website creator in Bordeaux: six years as a manager at Decathlon, trainer at Ipac and EPSI. Clear websites that are easy to find, for craftspeople, shops and independents.",
+          "description": "Tim Moyence, website creator in Bordeaux: six years as a manager at Decathlon, trainer at Ipac and EPSI. Clear websites that are easy to find, for craftspeople, shops, practices and trainers.",
           "ogTitle": "About Tim Moyence",
           "ogDescription": "Background, skills, and approach to building modern web experiences.",
           "jsonLd": {
@@ -502,7 +502,7 @@
       "locales": {
         "fr": {
           "title": "Créer mon site — Sites web à Bordeaux",
-          "description": "Création de sites web à Bordeaux pour artisans, commerces et indépendants : rédaction avec vous, référencement Google et IA, mise en ligne et prise en main.",
+          "description": "Création de sites web à Bordeaux pour artisans, commerces, cabinets et formateurs : rédaction avec vous, référencement Google et IA, mise en ligne et prise en main.",
           "ogTitle": "Créer mon site avec Asili Design",
           "ogDescription": "Un site qui dit ce que vous faites, qu’on trouve sur Google et dans les réponses des IA, et qui fait appeler.",
           "jsonLd": {
@@ -541,7 +541,7 @@
         },
         "en": {
           "title": "Build my website — Websites in Bordeaux",
-          "description": "Website creation in Bordeaux for craftspeople, shops and independents: writing with you, Google and AI visibility, launch and handover.",
+          "description": "Website creation in Bordeaux for craftspeople, shops, practices and trainers: writing with you, Google and AI visibility, launch and handover.",
           "ogTitle": "Build my website with Asili Design",
           "ogDescription": "A website that says what you do, that people find on Google and in AI answers, and that makes the phone ring.",
           "jsonLd": {

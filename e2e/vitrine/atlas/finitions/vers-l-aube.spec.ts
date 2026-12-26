@@ -6,9 +6,9 @@ import { intercepterApi, servirJson, servirSansContenu } from '../../../fixtures
 import {
   ORDINATEUR,
   TELEPHONE,
+  cielAuBord,
   debordement,
   ouvrirALaTaille,
-  pixelALEcran,
   sansAnimationNiContenu,
 } from '../../ouvrir';
 import { JUILLET, atlas, ouvrirLeCiel } from '../accueil/atlas';
@@ -24,13 +24,6 @@ const placer = async (page: Page, selecteur: string, y: number): Promise<void> =
     .evaluate((element, haut) => {
       scrollTo({ top: element.getBoundingClientRect().top + scrollY - haut, behavior: 'instant' });
     }, y);
-};
-
-const cielAuBord = async (page: Page, y: number): Promise<readonly number[]> => {
-  const lus: (readonly number[])[] = [];
-  const { width } = page.viewportSize()!;
-  for (const x of [2, 10, 18, width - 18, width - 2]) lus.push(await pixelALEcran(page, { x, y }));
-  return lus.sort((un, autre) => un[0] + un[1] + un[2] - autre[0] - autre[1] - autre[2])[2];
 };
 
 const lueurAuDessusDesToits = async (page: Page): Promise<readonly number[]> => {
@@ -99,7 +92,7 @@ test.describe('AUB-1 · la nuit avance jusqu à l aube', () => {
 
 test.describe('AUB-2 · les étapes forment une constellation', () => {
   for (const [chemin, etapes] of [
-    ['/', 5],
+    ['/offer', 5],
     ['/projets', 4],
   ] as const) {
     test(`AUB-2 · ${chemin} sur ordinateur : des hauteurs inégales, la dernière au plus haut`, async ({

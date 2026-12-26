@@ -18,17 +18,24 @@ export interface RecitDeRealisation {
   readonly resultat: string;
 }
 
+export interface MesuresDeRealisation {
+  readonly performance: number;
+  readonly accessibilite: number;
+}
+
 interface EntreeDeRealisation {
   readonly slug: string;
   readonly famille: FamilleDeRealisation;
   readonly constellation: NomDeConstellation;
   readonly etiquettes: readonly Etiquette[];
   readonly recit: RecitDeRealisation;
+  readonly mesures?: MesuresDeRealisation;
   readonly largeurDeLaCapture: number;
   readonly dossierDeLaCapture?: string;
   readonly imageAlt: string;
   readonly depot?: string;
   readonly site?: string;
+  readonly appStore?: string;
 }
 
 export interface Realisation extends EntreeDeRealisation {
@@ -113,11 +120,12 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     ],
     recit: {
       defi: $localize`:@@realisationAtlanticbikeDefi:Les familles cherchaient un vélo pour leurs vacances, mais l'offre et les disponibilités se demandaient encore par téléphone.`,
-      construit: $localize`:@@realisationAtlanticbikeConstruit:Un site clair, une demande de réservation guidée pas à pas dont le devis se calcule côté serveur, et un espace de gestion pour le parc et l'atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.`,
+      construit: $localize`:@@realisationAtlanticbikeConstruit:Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l'atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.`,
       resultat: $localize`:@@realisationAtlanticbikeResultatRecit:Le nouveau site est en ligne\u00a0: la réservation s'y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.`,
     },
     largeurDeLaCapture: 2304,
     dossierDeLaCapture: 'atlanticbike-en-ligne',
+    mesures: { performance: 95, accessibilite: 100 },
     site: 'https://www.atlanticbike.fr',
     imageAlt: $localize`:@@realisationAtlanticbikeImageAlt:Capture du site AtlanticBike`,
   },
@@ -137,6 +145,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     },
     largeurDeLaCapture: 2304,
     dossierDeLaCapture: 'maria-naumenko-en-ligne',
+    mesures: { performance: 95, accessibilite: 96 },
     site: 'https://marianaumenko.com',
     imageAlt: $localize`:@@realisationMariaImageAlt:Capture du site de Maria Naumenko`,
   },
@@ -164,15 +173,17 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     constellation: 'Lyre',
     etiquettes: [
       secteur($localize`:@@realisationMusaiumSecteur:Culture & musées`),
-      resultat($localize`:@@realisationMusaiumResultat:App mobile et site vitrine`),
+      ETIQUETTE_EN_LIGNE,
+      resultat($localize`:@@realisationMusaiumResultat:App iPhone et site vitrine`),
     ],
     recit: {
       defi: $localize`:@@realisationMusaiumDefi:Devant une œuvre ou un monument, une notice figée ne répond ni à la curiosité du visiteur ni à sa langue.`,
       construit: $localize`:@@realisationMusaiumConstruit:Une app mobile qui reconnaît l'œuvre à partir d'une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l'app aux visiteurs et aux musées.`,
-      resultat: $localize`:@@realisationMusaiumResultatRecit:Le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.`,
+      resultat: $localize`:@@realisationMusaiumResultatRecit:L’app est sur l’App Store depuis avril 2026, gratuite\u00a0: le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.`,
     },
     largeurDeLaCapture: 1200,
     site: 'https://musaium.com',
+    appStore: 'https://apps.apple.com/app/id6761004268',
     imageAlt: $localize`:@@realisationMusaiumImageAlt:Capture de l'app mobile Musaium\u00a0: accueil, conversation sur une œuvre et carte des musées`,
   },
   {
@@ -182,7 +193,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     etiquettes: [
       secteur($localize`:@@realisationChaisSecteur:Viticulture`),
       ETIQUETTE_EN_PRODUCTION,
-      resultat($localize`:@@realisationChaisResultat:Traçabilité de la vigne à la bouteille`),
+      resultat($localize`:@@realisationChaisResultat:Traçabilité lot par lot`),
     ],
     recit: {
       defi: $localize`:@@realisationChaisDefi:Les informations de production étaient dispersées entre carnets et tableurs\u00a0: retracer un lot demandait des heures.`,
@@ -190,8 +201,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationChaisResultatRecit:L'outil est en production\u00a0: chaque mouvement se retrouve lot par lot.`,
     },
     largeurDeLaCapture: 1000,
-    dossierDeLaCapture: 'gestion-de-chais-demo',
-    imageAlt: $localize`:@@realisationChaisImageAlt:Capture de la démonstration de gestion de chais, données fictives`,
+    dossierDeLaCapture: 'gestion-de-chais-assemblage',
+    imageAlt: $localize`:@@realisationChaisImageAlt:Capture d’un écran redessiné de la gestion de chais\u00a0: quatre fûts et un assemblage de 500 litres, données fictives`,
   },
   {
     slug: 'ifs-academy',
@@ -208,8 +219,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationIfsResultatRecit:Le parcours est en production\u00a0: vérifications, relances et récapitulatif partent sans intervention.`,
     },
     largeurDeLaCapture: 1000,
-    dossierDeLaCapture: 'ifs-academy-dauphin',
-    imageAlt: $localize`:@@realisationIfsImageAlt:Capture de la fiche d’IFS Academy et de sa constellation, le Dauphin`,
+    dossierDeLaCapture: 'ifs-academy-parcours',
+    imageAlt: $localize`:@@realisationIfsImageAlt:Capture d’un écran redessiné d’IFS Academy\u00a0: les étapes d’arrivée d’une élève, données fictives`,
   },
   {
     slug: 'zenfirst-renta',
@@ -224,8 +235,9 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       construit: $localize`:@@realisationZenfirstConstruit:Un outil web sécurisé qui structure les hypothèses, calcule la rentabilité et garde la trace de chaque choix.`,
       resultat: $localize`:@@realisationZenfirstResultatRecit:L'outil montre d'où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.`,
     },
-    largeurDeLaCapture: 1200,
-    imageAlt: $localize`:@@realisationZenfirstImageAlt:Capture de l'aide à la décision de ZenFirst Renta`,
+    largeurDeLaCapture: 1000,
+    dossierDeLaCapture: 'zenfirst-renta-decision',
+    imageAlt: $localize`:@@realisationZenfirstImageAlt:Capture d’un écran redessiné de ZenFirst Renta\u00a0: tarif conseillé, tarif pratiqué et 250\u00a0€ d’écart, données fictives`,
   },
   {
     slug: 'morning-brief',
@@ -351,23 +363,14 @@ export function familleDeLaRealisation({ famille }: Realisation): FamilleDeReali
   return FAMILLES_DE_REALISATIONS.find(({ id }) => id === famille) ?? FAMILLES_DE_REALISATIONS[0];
 }
 
-const VITRINE_DE_L_ACCUEIL = [
-  'atlanticbike',
-  'maria-naumenko',
-  'musaium',
-  'gestion-de-chais',
-  'ifs-academy',
-  'zenfirst-renta',
-];
+const PROJETS_PHARES: readonly string[] = ['atlanticbike', 'maria-naumenko', 'musaium'];
 
 export function vitrineDeLAccueil(): readonly Realisation[] {
-  return VITRINE_DE_L_ACCUEIL.flatMap((slug) => realisationDuSlug(slug) ?? []);
+  return PROJETS_PHARES.flatMap((slug) => realisationDuSlug(slug) ?? []);
 }
 
-const DOMINANTS_DU_CIEL: readonly string[] = ['atlanticbike', 'maria-naumenko', 'musaium'];
-
 const tailleDansLeCiel = ({ slug, famille }: Realisation): ProjetDuCiel['taille'] => {
-  if (DOMINANTS_DU_CIEL.includes(slug)) return 'grande';
+  if (PROJETS_PHARES.includes(slug)) return 'grande';
   return famille === 'outils' ? 'petite' : 'moyenne';
 };
 

@@ -21,7 +21,7 @@
       #dc7f5b calc(var(--toits) * 1.3),
       #8a4c68 calc(var(--toits) * 1.3 + var(--lueur) * 0.45),
       #46305e calc(var(--toits) * 1.3 + var(--lueur)),
-      var(--crepuscule, var(--bg))
+      var(--lever-du-jour, var(--bg))
     );
   }
 }

@@ -32,9 +32,9 @@ test.describe('VUE-4 · le message revient dans l’écran à chaque envoi', () 
       page,
     }) => {
       await ouvrir(page, '/reset-password?token=jeton-d-essai', '/auth/reset-password');
-      const [premier, second] = await page.locator('form input[type="password"]').all();
-      await premier.fill(MOT_DE_PASSE);
-      await second.fill(AUTRE_MOT_DE_PASSE);
+      const champs = page.locator('form input[type="password"]');
+      await champs.nth(0).fill(MOT_DE_PASSE);
+      await champs.nth(1).fill(AUTRE_MOT_DE_PASSE);
 
       expect(await deuxEnvois(page, ...envoiDAcces(page))).toBe(DANS_L_ECRAN);
     });

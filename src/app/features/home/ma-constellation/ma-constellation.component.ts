@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { prefereMouvementReduit } from '../../../../cours/runtime/core/ecran/mouvement';
 import { dateDuSite } from '../../../shared/pipes/date-du-site.pipe';
 import { PressePapiersService } from '../../../shared/services/presse-papiers.service';
@@ -49,6 +49,7 @@ const ETOILES_A_RELIER = [
 @Component({
   selector: 'app-ma-constellation',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './ma-constellation.component.html',
   styleUrl: './ma-constellation.component.scss',
   providers: [PressePapiersService],
@@ -101,6 +102,9 @@ export class MaConstellationComponent {
   protected readonly nomDuDessin = computed(
     () => $localize`:@@maConstellationDessin:Dessin de la constellation ${this.nom()}:nom:`,
   );
+  protected readonly nomDuPartage = computed(
+    () => $localize`:@@maConstellationPartagerNom:Partager ${this.placee()?.nom}:nom:`,
+  );
   protected readonly lien = computed(() =>
     this.etape() === 'mienne'
       ? new URL(`#${ecrireLeLien(this.constellation())}`, this.document.baseURI).href
@@ -134,6 +138,11 @@ export class MaConstellationComponent {
 
   protected dessiner(): void {
     this.montrer('dessiner');
+  }
+
+  protected partager(placee: ConstellationPlacee): void {
+    this.mention.set(placee.mention);
+    this.montrer('mienne', placee);
   }
 
   protected ajouter(numero: number): void {

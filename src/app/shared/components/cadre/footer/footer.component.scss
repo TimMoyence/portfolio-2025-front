@@ -96,6 +96,11 @@
   margin-bottom: 16px;
 }
 
+.asili-footer__newsletter ::ng-deep h2 {
+  @include mono.capitales-mono(0.6875rem, 0.14em, var(--text-mute));
+  font-weight: 500;
+}
+
 .asili-footer__list {
   @include lists.list-reset;
   display: grid;

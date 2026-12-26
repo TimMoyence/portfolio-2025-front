@@ -13,7 +13,7 @@ describe('REC-05 · le héros promet un site qu on trouve', () => {
         'Votre métier mérite mieux qu’une page qu’on ne trouve pas.',
       );
       expect(texte(heros().querySelector('.lead'))).toBe(
-        'Je crée le site des artisans, commerces et indépendants\u00a0: clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.',
+        'Je crée des sites pour artisans, commerces, cabinets et formateurs\u00a0: clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.',
       );
     });
 
