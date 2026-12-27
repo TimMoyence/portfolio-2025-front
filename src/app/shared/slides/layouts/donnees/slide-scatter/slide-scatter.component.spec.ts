@@ -110,6 +110,19 @@ describe('SlideScatterComponent', () => {
     expect(racine.textContent).toContain('Ventes (k€)');
   });
 
+  it('DES-1 · le quadrillage tombe sur les graduations des deux axes', () => {
+    const racine = monter({ xRange: [0, 8], yRange: [4, 20], points: [{ x: 2, y: 9 }] });
+    const pas = (axe: 'x' | 'y'): number =>
+      100 / (textes(racine, `[data-testid="slide-scatter-graduation-${axe}"]`).length - 1);
+    const aire = racine.querySelector('.slide-scatter__area');
+    const [enLargeur, enHauteur] = getComputedStyle(aire ?? racine)
+      .backgroundSize.split(' ')
+      .map((taille) => Number.parseFloat(taille));
+
+    expect(enLargeur).toBeCloseTo(pas('x'), 1);
+    expect(enHauteur).toBeCloseTo(pas('y'), 1);
+  });
+
   it('QP-18 · garde la dernière graduation des abscisses dans son axe, sans la laisser déborder à droite', () => {
     const racine = monter({ xRange: [0, 2000], points: [{ x: 1000, y: 700 }] });
     expect(

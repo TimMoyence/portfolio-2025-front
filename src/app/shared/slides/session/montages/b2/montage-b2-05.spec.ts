@@ -1,7 +1,7 @@
 import { INSTANTANE_B2_05 } from '../../../../../../testing/fixtures/instantanes/b2/instantane-b2-05';
 import {
   decrireLeMontageDeLInstantane,
-  texteServiAuPosteEtudiant,
+  fautesDuRappel,
 } from '../../../../../../testing/page/montage-d-instantane';
 
 decrireLeMontageDeLInstantane('B2-05', INSTANTANE_B2_05, {
@@ -24,7 +24,7 @@ decrireLeMontageDeLInstantane('B2-05', INSTANTANE_B2_05, {
     'A4-05-FICHE-MEMO',
   ],
   textesAuPupitre: [
-    { ecran: 'B2-05-A1-04-ACQUIS', textes: ['B2-01', 'B2-04'] },
+    { ecran: 'B2-05-A1-04-ACQUIS', textes: ['Information chiffrée', 'Suites'] },
     { ecran: 'B2-05-A1-05-DOSSIER', textes: ['2031', 'Données fictives'] },
     { ecran: 'B2-05-A1-07-COURS-INTERETS-COMPOSES', textes: ['Cₙ'] },
     { ecran: 'B2-05-A3-03-COURS-EMPRUNT', textes: ['⁻ⁿ'] },
@@ -38,12 +38,10 @@ decrireLeMontageDeLInstantane('B2-05', INSTANTANE_B2_05, {
     },
   ],
   specifiques: () => {
-    it('sert au poste étudiant le rappel qui nomme le B2-01 et le B2-04', () => {
-      const rappel = texteServiAuPosteEtudiant(INSTANTANE_B2_05, 'B2-05-A1-04-ACQUIS');
-
-      for (const cours of ['B2-01 · Information chiffrée', 'B2-04 · Suites']) {
-        expect(rappel).toContain(cours);
-      }
+    it('rappelle sans code l’information chiffrée et les suites', () => {
+      expect(
+        fautesDuRappel(INSTANTANE_B2_05, 'B2-05-A1-04-ACQUIS', ['Information chiffrée', 'Suites']),
+      ).toEqual([]);
     });
   },
 });

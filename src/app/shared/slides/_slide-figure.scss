@@ -2,12 +2,41 @@
 @use '../../styles-shared/mise-en-page/mono';
 
 $trace-minimal: 12rem;
+$texte-minimal: 0.875rem;
+
+@mixin teintes-de-serie {
+  .tone-teal {
+    --bar: #277465;
+  }
+  .tone-gold {
+    --bar: #8a5e00;
+  }
+  .tone-ink {
+    --bar: #0a1220;
+  }
+}
+
+@mixin marqueur-de-serie {
+  display: inline-block;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: var(--bar, #277465);
+
+  &[data-marqueur='rond'] {
+    border-radius: 50%;
+  }
+
+  &[data-marqueur='losange'] {
+    transform: rotate(45deg) scale(0.85);
+  }
+}
 
 @mixin surtitre($teinte) {
   margin: 0;
   color: $teinte;
   @include mono.police;
-  font-size: 0.74rem;
+  font-size: $texte-minimal;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -79,11 +108,16 @@ $trace-minimal: 12rem;
   line-height: 1.5;
 }
 
+@mixin libelle {
+  font-size: clamp($texte-minimal, 1.2cqi, 0.95rem);
+  font-weight: 700;
+}
+
 @mixin graduation {
   position: absolute;
   color: var(--slide-text-muted);
   @include mono.police;
-  font-size: 0.72rem;
+  font-size: $texte-minimal;
   line-height: 1;
   white-space: nowrap;
 }
@@ -105,7 +139,7 @@ $trace-minimal: 12rem;
   margin: 0;
   padding: 0;
   color: var(--ink-soft, #344152);
-  font-size: 0.8rem;
+  font-size: $texte-minimal;
   list-style: none;
 
   li {
@@ -129,7 +163,7 @@ $trace-minimal: 12rem;
   border-radius: var(--r-pill, 999px);
   color: var(--slide-text-muted);
   @include mono.police;
-  font-size: 0.75rem;
+  font-size: $texte-minimal;
 }
 
 @mixin lecture($marge) {
@@ -143,7 +177,7 @@ $trace-minimal: 12rem;
     display: block;
     margin-bottom: 0.2rem;
     color: var(--teal-deep);
-    font-size: 0.78rem;
+    font-size: $texte-minimal;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -151,5 +185,5 @@ $trace-minimal: 12rem;
 
 @mixin source {
   margin: 0.65rem 0 0;
-  font-size: 0.74rem;
+  font-size: $texte-minimal;
 }

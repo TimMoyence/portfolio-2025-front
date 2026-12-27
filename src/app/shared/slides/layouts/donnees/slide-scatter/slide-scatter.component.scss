@@ -35,8 +35,7 @@ h2 {
 .slide-scatter__y-label,
 .slide-scatter__x-label {
   color: var(--ink-soft, #344152);
-  font-size: clamp(0.8rem, 1.2cqi, 0.95rem);
-  font-weight: 700;
+  @include figure.libelle;
 }
 
 .slide-scatter__y-label {
@@ -66,7 +65,7 @@ h2 {
   background-image:
     linear-gradient(to top, rgba(var(--ink-rgb), 0.08) 1px, transparent 1px),
     linear-gradient(to right, rgba(var(--ink-rgb), 0.08) 1px, transparent 1px);
-  background-size: 10% 10%;
+  background-size: calc(100% / var(--intervalles-x)) calc(100% / var(--intervalles-y));
 }
 
 .slide-scatter__x-axis {
@@ -114,7 +113,7 @@ h2 {
   border-left: 2px dashed #a3342b;
   background-color: rgba(163, 52, 43, 0.1);
   color: #a3342b;
-  font-size: clamp(0.75rem, 1.1cqi, 0.9rem);
+  font-size: clamp(figure.$texte-minimal, 1.1cqi, 0.9rem);
   font-weight: 700;
 }
 
@@ -140,6 +139,7 @@ h2 {
   bottom: 100%;
   left: 50%;
   margin-bottom: 0.25rem;
+  background-color: var(--givre, #f6f9fc);
   color: var(--ink-soft, #344152);
   transform: translateX(-50%);
   translate: var(--recul, 0px) 0;
@@ -176,6 +176,7 @@ h2 {
   position: absolute;
   bottom: 100%;
   left: 100%;
+  background-color: var(--givre, #f6f9fc);
   color: var(--ink, #0a1220);
   font-family: var(--font-display, Georgia, serif);
   font-size: 1.1rem;
@@ -188,16 +189,13 @@ h2 {
 
 .slide-scatter__legend-mean {
   @include figure.losange;
+  margin-inline: 0.15rem;
 }
 
 .slide-scatter__legend-line {
   width: 1.4rem;
   height: 2.5px;
   background-color: var(--gold-dark, #8a5e00);
-}
-
-.slide-scatter__reading {
-  @include figure.lecture(0);
 }
 
 .slide-scatter__data {

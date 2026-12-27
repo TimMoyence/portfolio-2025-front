@@ -2034,8 +2034,35 @@ export const zPresentationServie = z.union([
       formula: z.string().min(1).optional(),
       reading: z.string().min(1).optional(),
       source: z.string().min(1).optional(),
-      kind: z.enum(['bars', 'line']).optional(),
+      kind: z.enum(['bars', 'line', 'stacked']).optional(),
       description: z.string().min(1).optional(),
+    }),
+  }),
+  z.object({
+    version: z.literal(2),
+    screenId: z.string().min(1),
+    renderer: z.enum(['effectifs']),
+    props: z.object({
+      title: z.string().min(1),
+      subtitle: z.string().min(1).optional(),
+      groups: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            size: z.int().gte(1).lte(9007199254740991),
+            marked: z
+              .object({
+                label: z.string().min(1),
+                size: z.int().gte(0).lte(9007199254740991),
+              })
+              .optional(),
+          }),
+        )
+        .min(1),
+      total: z.number().optional(),
+      reading: z.string().min(1).optional(),
+      source: z.string().min(1).optional(),
+      description: z.string().min(1),
     }),
   }),
   z.object({

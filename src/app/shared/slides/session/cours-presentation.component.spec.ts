@@ -1461,6 +1461,7 @@ const RENDUS_A_TABLEAU: ReadonlySet<string> = new Set([
   'table',
   'chart',
   'boxplot',
+  'effectifs',
   'scatter',
   'courbe',
   'page',

@@ -6550,6 +6550,15 @@
         <target>View the data</target>
       </segment>
     </unit>
+    <unit id="donneesDeFigureResume">
+      <notes>
+        <note category="location">src/app/shared/slides/layouts/donnees/slide-boxplot/slide-boxplot.component.html:97,100</note>
+      </notes>
+      <segment>
+        <source>Voir les valeurs</source>
+        <target>View the values</target>
+      </segment>
+    </unit>
     <unit id="donneesDeFigureSource">
       <notes>
         <note category="location">src/app/shared/slides/donnees-de-figure/donnees-de-figure.component.html:9,15</note>
@@ -6593,24 +6602,6 @@
       <segment>
         <source>Du minimum au maximum</source>
         <target>From minimum to maximum</target>
-      </segment>
-    </unit>
-    <unit id="slideBoxplotLecture">
-      <notes>
-        <note category="location">src/app/shared/slides/layouts/donnees/slide-boxplot/slide-boxplot.component.html:92,94</note>
-      </notes>
-      <segment>
-        <source>Lecture professionnelle</source>
-        <target>Professional reading</target>
-      </segment>
-    </unit>
-    <unit id="slideBoxplotVoirDonnees">
-      <notes>
-        <note category="location">src/app/shared/slides/layouts/donnees/slide-boxplot/slide-boxplot.component.html:97,100</note>
-      </notes>
-      <segment>
-        <source>Voir les valeurs</source>
-        <target>View the values</target>
       </segment>
     </unit>
     <unit id="slideBoxplotSerie">
@@ -6688,22 +6679,34 @@
         <target> Next </target>
       </segment>
     </unit>
+    <unit id="slideEffectifsEffectif">
+      <segment>
+        <source>Effectif</source>
+        <target>Count</target>
+      </segment>
+    </unit>
+    <unit id="slideEffectifsGroupe">
+      <segment>
+        <source>Groupe</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="slideEffectifsMarques">
+      <segment>
+        <source>Points pleins</source>
+        <target>Filled dots</target>
+      </segment>
+    </unit>
+    <unit id="slideEffectifsTotal">
+      <segment>
+        <source> Total : <ph id="0" equiv="INTERPOLATION" disp="{{ formater(total()) }}"/> </source>
+        <target> Total: <ph id="0" equiv="INTERPOLATION" disp="{{ formater(total()) }}"/> </target>
+      </segment>
+    </unit>
     <unit id="slideScatterLegendePointMoyen">
       <segment>
         <source>G : point moyen</source>
         <target>G: mean point</target>
-      </segment>
-    </unit>
-    <unit id="slideScatterLecture">
-      <segment>
-        <source>Lecture professionnelle</source>
-        <target>Professional reading</target>
-      </segment>
-    </unit>
-    <unit id="slideScatterVoirDonnees">
-      <segment>
-        <source>Voir les valeurs</source>
-        <target>Show the values</target>
       </segment>
     </unit>
     <unit id="slideScatterSource">

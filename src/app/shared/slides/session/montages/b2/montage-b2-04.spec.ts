@@ -1,7 +1,7 @@
 import { INSTANTANE_B2_04 } from '../../../../../../testing/fixtures/instantanes/b2/instantane-b2-04';
 import {
   decrireLeMontageDeLInstantane,
-  texteServiAuPosteEtudiant,
+  fautesDuRappel,
 } from '../../../../../../testing/page/montage-d-instantane';
 
 decrireLeMontageDeLInstantane('B2-04', INSTANTANE_B2_04, {
@@ -25,7 +25,10 @@ decrireLeMontageDeLInstantane('B2-04', INSTANTANE_B2_04, {
     'A4-05-FICHE-MEMO',
   ],
   textesAuPupitre: [
-    { ecran: 'B2-04-A1-04-ACQUIS', textes: ['B2-01', 'B2-02', 'B2-03'] },
+    {
+      ecran: 'B2-04-A1-04-ACQUIS',
+      textes: ['Information chiffrée', 'Séries statistiques', 'Logique'],
+    },
     { ecran: 'B2-04-A1-05-HISTORIQUE', textes: ['826', 'Données fictives'] },
     { ecran: 'B2-04-A1-07-COURS-ARITHMETIQUE', textes: ['uₙ'] },
     { ecran: 'B2-04-A2-02-COURS-GEOMETRIQUE', textes: ['qⁿ'] },
@@ -39,16 +42,14 @@ decrireLeMontageDeLInstantane('B2-04', INSTANTANE_B2_04, {
     },
   ],
   specifiques: () => {
-    it('sert au poste étudiant le rappel qui nomme les trois premiers cours', () => {
-      const rappel = texteServiAuPosteEtudiant(INSTANTANE_B2_04, 'B2-04-A1-04-ACQUIS');
-
-      for (const cours of [
-        'B2-01 · Information chiffrée',
-        'B2-02 · Statistiques',
-        'B2-03 · Logique',
-      ]) {
-        expect(rappel).toContain(cours);
-      }
+    it('rappelle sans code l’information chiffrée, les séries statistiques et la logique', () => {
+      expect(
+        fautesDuRappel(INSTANTANE_B2_04, 'B2-04-A1-04-ACQUIS', [
+          'Information chiffrée',
+          'Séries statistiques',
+          'Logique',
+        ]),
+      ).toEqual([]);
     });
   },
 });

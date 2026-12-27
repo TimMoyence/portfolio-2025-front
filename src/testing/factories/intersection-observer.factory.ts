@@ -23,7 +23,9 @@ function remplacerIntersectionObserver(
   };
 }
 
-export function installerIntersectionObserverToujoursVisible(): () => void {
+export function installerIntersectionObserverToujoursVisible(
+  annonces: readonly boolean[] = [true],
+): () => void {
   return remplacerIntersectionObserver(
     class extends ObservateurInerte {
       constructor(private readonly rappel: IntersectionObserverCallback) {
@@ -31,7 +33,14 @@ export function installerIntersectionObserverToujoursVisible(): () => void {
       }
       override observe = (target: Element): void => {
         this.rappel(
-          [{ isIntersecting: true, intersectionRatio: 1, target } as IntersectionObserverEntry],
+          annonces.map(
+            (isIntersecting) =>
+              ({
+                isIntersecting,
+                intersectionRatio: isIntersecting ? 1 : 0,
+                target,
+              }) as IntersectionObserverEntry,
+          ),
           this as unknown as IntersectionObserver,
         );
       };

@@ -232,3 +232,15 @@ export function decrireLeMontageDeLInstantane(
     }
   });
 }
+
+export function fautesDuRappel(
+  instantane: InstantaneDuCoursB2,
+  ecran: string,
+  noms: readonly string[],
+): readonly string[] {
+  const rappel = texteServiAuPosteEtudiant(instantane, ecran);
+  return [
+    ...noms.filter((nom) => !rappel.includes(nom)).map((nom) => `${nom} absent`),
+    ...(rappel.match(/B[12]-\d{2}(?!-)/g) ?? []).map((code) => `code ${code} montré`),
+  ];
+}

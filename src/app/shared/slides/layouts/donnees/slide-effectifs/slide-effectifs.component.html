@@ -1,0 +1,77 @@
+<figure class="slide-effectifs">
+  <header>
+    <h2>{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="slide-effectifs__subtitle">{{ subtitle() }}</p>
+    }
+  </header>
+
+  <p class="slide-effectifs__description" [id]="idDescription">{{ description() }}</p>
+
+  <div
+    class="slide-effectifs__groupes"
+    role="img"
+    [attr.aria-label]="title()"
+    [attr.aria-describedby]="idDescription"
+    [style.--colonnes]="colonnes()"
+  >
+    @for (dessine of dessines(); track dessine.groupe.label) {
+      <div class="slide-effectifs__groupe" aria-hidden="true">
+        <p class="slide-effectifs__label" data-testid="slide-effectifs-groupe">
+          {{ dessine.groupe.label }}&nbsp;: {{ formater(dessine.groupe.size) }}
+        </p>
+        @if (dessine.groupe.marked; as marque) {
+          <p class="slide-effectifs__marques" data-testid="slide-effectifs-marques">
+            <span class="slide-effectifs__point est-colore est-marque"></span
+            >{{ marque.label }}&nbsp;: {{ formater(marque.size) }}
+          </p>
+        }
+        <div class="slide-effectifs__points">
+          @for (marque of dessine.points; track $index) {
+            <span
+              class="slide-effectifs__point"
+              data-testid="slide-effectifs-point"
+              [class.est-colore]="dessine.groupe.marked !== undefined"
+              [class.est-marque]="marque"
+            ></span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (total() !== undefined) {
+    <p
+      class="slide-effectifs__total"
+      data-testid="slide-effectifs-total"
+      i18n="@@slideEffectifsTotal"
+    >
+      Total&nbsp;: {{ formater(total()) }}
+    </p>
+  }
+
+  <app-donnees-de-figure bloc="slide-effectifs" [reading]="reading()" [source]="source()">
+    <thead>
+      <tr>
+        <th scope="col" i18n="@@slideEffectifsGroupe">Groupe</th>
+        <th scope="col" i18n="@@slideEffectifsEffectif">Effectif</th>
+        <th scope="col" i18n="@@slideEffectifsMarques">Points pleins</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (groupe of groups(); track groupe.label) {
+        <tr>
+          <th scope="row">{{ groupe.label }}</th>
+          <td>{{ formater(groupe.size) }}</td>
+          <td>
+            @if (groupe.marked; as marque) {
+              {{ marque.label }}&nbsp;: {{ formater(marque.size) }}
+            } @else {
+              {{ formater(undefined) }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </app-donnees-de-figure>
+</figure>

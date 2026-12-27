@@ -9,6 +9,7 @@ export { SlidePageComponent } from './layouts/medias/slide-page/slide-page.compo
 export { SlideTableComponent } from './layouts/donnees/slide-table/slide-table.component';
 export { SlideChartComponent } from './layouts/donnees/slide-chart/slide-chart.component';
 export { SlideBoxplotComponent } from './layouts/donnees/slide-boxplot/slide-boxplot.component';
+export { SlideEffectifsComponent } from './layouts/donnees/slide-effectifs/slide-effectifs.component';
 export { SlideLessonComponent } from './layouts/texte/slide-lesson/slide-lesson.component';
 export { SlidePromptComponent } from './layouts/texte/slide-prompt/slide-prompt.component';
 export { SlideScatterComponent } from './layouts/donnees/slide-scatter/slide-scatter.component';

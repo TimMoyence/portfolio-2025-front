@@ -2716,8 +2716,29 @@ export type PresentationServie =
         formula?: string;
         reading?: string;
         source?: string;
-        kind?: 'bars' | 'line';
+        kind?: 'bars' | 'line' | 'stacked';
         description?: string;
+      };
+    }
+  | {
+      version: 2;
+      screenId: string;
+      renderer: 'effectifs';
+      props: {
+        title: string;
+        subtitle?: string;
+        groups: Array<{
+          label: string;
+          size: number;
+          marked?: {
+            label: string;
+            size: number;
+          };
+        }>;
+        total?: number;
+        reading?: string;
+        source?: string;
+        description: string;
       };
     }
   | {

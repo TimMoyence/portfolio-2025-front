@@ -31,7 +31,12 @@
         >
       }
     </div>
-    <div class="slide-scatter__area" aria-hidden="true">
+    <div
+      class="slide-scatter__area"
+      aria-hidden="true"
+      [style.--intervalles-x]="graduationsX().length - 1"
+      [style.--intervalles-y]="graduationsY().length - 1"
+    >
       @if (permise(); as zone) {
         <span
           class="slide-scatter__zone"
@@ -120,17 +125,7 @@
     </ul>
   }
 
-  @if (reading()) {
-    <p class="slide-scatter__reading">
-      <strong i18n="@@slideScatterLecture">Lecture professionnelle</strong>{{ reading() }}
-    </p>
-  }
-
-  <app-donnees-de-figure
-    bloc="slide-scatter"
-    resume="Voir les valeurs"
-    i18n-resume="@@slideScatterVoirDonnees"
-  >
+  <app-donnees-de-figure bloc="slide-scatter" [reading]="reading()">
     <thead>
       <tr>
         <th scope="col">{{ xLabel() }}</th>

@@ -1,0 +1,35 @@
+@for (barre of barres(); track $index) {
+  <div class="barres-empilees__colonne" data-testid="slide-chart-colonne" aria-hidden="true">
+    <div class="barres-empilees__zone">
+      <span class="barres-empilees__total" data-testid="slide-chart-total">{{ barre.total }}</span>
+      <div
+        class="barres-empilees__pile"
+        data-testid="slide-chart-pile"
+        [style.--proportion]="barre.proportion"
+      >
+        @for (part of barre.parts; track part.serie.label) {
+          <span
+            class="barres-empilees__part"
+            data-testid="slide-chart-part"
+            [class]="'tone-' + (part.serie.tone ?? 'teal')"
+            [attr.data-motif]="part.marqueur"
+            [style.--hauteur]="part.hauteur + '%'"
+          ></span>
+        }
+      </div>
+    </div>
+    <span class="barres-empilees__libelle">{{ barre.libelle }}</span>
+    <ul class="barres-empilees__valeurs">
+      @for (part of barre.parts; track part.serie.label) {
+        <li>
+          <span
+            class="barres-empilees__marqueur"
+            [class]="'tone-' + (part.serie.tone ?? 'teal')"
+            [attr.data-marqueur]="part.marqueur"
+          ></span>
+          <span data-testid="slide-chart-valeur-de-part">{{ part.libelle }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+}

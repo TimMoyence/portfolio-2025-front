@@ -49,7 +49,7 @@ decrireLeMontageDeLInstantane('B2-02', INSTANTANE_B2_02, {
     );
 
     it(
-      'projette au pupitre l’illustration de la droite d’ajustement, image seule',
+      'dessine au pupitre la droite d’ajustement, ses trois points et leur point moyen',
       async () => {
         const monte = await monterEcran(
           ecranNomme(ecransDuPupitreDe(INSTANTANE_B2_02), 'B2-02-A3-02-ILLUSTRATION-DROITE'),
@@ -57,9 +57,12 @@ decrireLeMontageDeLInstantane('B2-02', INSTANTANE_B2_02, {
         );
 
         expect(monte.erreurs).toEqual([]);
-        expect(monte.element.querySelector('app-slide-illustration img')?.getAttribute('src')).toBe(
-          '/assets/cours/b2-02/v2/boutique-droite-moindres-carres.webp',
+        expect(monte.element.querySelector('app-slide-illustration')).toBeNull();
+        expect(monte.element.querySelectorAll('[data-testid="slide-scatter-point"]').length).toBe(
+          3,
         );
+        expect(monte.element.querySelector('[data-testid="slide-scatter-moyen"]')).not.toBeNull();
+        expect(monte.element.textContent).toContain('y = 2,5x + 1');
         monte.detruire();
       },
       DELAI_DE_MONTAGE_MS,
