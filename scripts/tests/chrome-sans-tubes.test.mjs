@@ -13,8 +13,9 @@ const RELAIS = cheminDuDepot('scripts/tests/chrome-sans-tubes.sh');
 const FAUX_CHROME = `#!${process.execPath}
 const { spawn } = require('node:child_process');
 const { writeFileSync } = require('node:fs');
-writeFileSync(process.env.TRACE, JSON.stringify(process.argv.slice(2)));
-spawn(process.execPath, ['-e', 'setTimeout(() => {}, 3000)'], { detached: true, stdio: 'inherit' }).unref();
+const descendant = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 20000)'], { detached: true, stdio: 'inherit' });
+descendant.unref();
+writeFileSync(process.env.TRACE, JSON.stringify({ recus: process.argv.slice(2), descendant: descendant.pid }));
 process.stdout.write('bavard');
 process.exit(7);
 `;
@@ -24,7 +25,6 @@ test('le relais lance le vrai chrome avec ses arguments et rend ses tubes dès s
   try {
     const fauxChrome = planterExecutable(racine, 'chrome', FAUX_CHROME);
     const trace = join(racine, 'trace.json');
-    const debut = Date.now();
 
     const { code, lu } = await new Promise((tenir) => {
       const enfant = spawn(RELAIS, ['--headless', 'http://localhost:9876/?id=1'], {
@@ -38,13 +38,14 @@ test('le relais lance le vrai chrome avec ses arguments et rend ses tubes dès s
       enfant.on('close', (fin) => tenir({ code: fin, lu: sortie }));
     });
 
-    assert.ok(Date.now() - debut < 2_000, `tubes rendus en ${Date.now() - debut} ms`);
+    const { recus, descendant } = JSON.parse(readFileSync(trace, 'utf8'));
+    assert.doesNotThrow(
+      () => process.kill(descendant, 'SIGKILL'),
+      'tubes rendus seulement à la mort du descendant',
+    );
     assert.equal(code, 7);
     assert.equal(lu, '');
-    assert.deepEqual(JSON.parse(readFileSync(trace, 'utf8')), [
-      '--headless',
-      'http://localhost:9876/?id=1',
-    ]);
+    assert.deepEqual(recus, ['--headless', 'http://localhost:9876/?id=1']);
   } finally {
     supprimerDossier(racine);
   }
