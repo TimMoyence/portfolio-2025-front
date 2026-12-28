@@ -22,7 +22,7 @@ test.describe('CAT-06 · catalogue des formations servi', () => {
     const cartes = page.locator('app-formations-list .formation');
     await expect(cartes).toHaveCount(CARTES);
 
-    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('amortissement');
+    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('valeur acquise');
 
     await expect(cartes).toHaveCount(1);
     await expect(cartes).toContainText('B2-05');
@@ -48,7 +48,7 @@ test.describe('CAT-06 · catalogue des formations servi', () => {
 
   test('CAT-06 · un rechargement rend un champ vide et tout le catalogue', async ({ page }) => {
     await ouvrirHydrate(page, `${baseSsr}/fr/formations`);
-    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('amortissement');
+    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('valeur acquise');
 
     await page.reload({ waitUntil: 'networkidle' });
 

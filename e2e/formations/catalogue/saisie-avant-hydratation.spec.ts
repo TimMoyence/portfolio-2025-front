@@ -49,10 +49,10 @@ test.describe('FOR-5 · un texte écrit pendant le chargement reste et compte', 
       page,
       `${baseSsr}/fr/formations`,
       '#recherche-de-formation',
-      'amortissement',
+      'valeur acquise',
     );
 
-    await expect(page.locator('#recherche-de-formation')).toHaveValue('amortissement');
+    await expect(page.locator('#recherche-de-formation')).toHaveValue('valeur acquise');
     await expect(page.locator('app-formations-list .formation')).toHaveCount(1);
   });
 });
