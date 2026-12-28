@@ -6,7 +6,7 @@ const opacite = (bouton: Element): string => getComputedStyle(bouton).opacity;
 test.describe('FOR-6 · l’atelier dit clairement ce qu’il attend', () => {
   test.beforeEach(async ({ page }) => {
     await sansContenu(page);
-    await page.goto('/formations/automatiser-avec-ia');
+    await page.goto('/formations/automatiser-avec-ia#etape-5');
   });
 
   test('le bouton paraît éteint tant que la réponse est trop courte, puis s’allume', async ({
@@ -24,7 +24,7 @@ test.describe('FOR-6 · l’atelier dit clairement ce qu’il attend', () => {
 
   test('une espace sépare la mention du lien vers la politique', async ({ page }) => {
     expect(await page.locator('#atelier-mention').innerText()).toContain(
-      'aucune donnée personnelle. Politique de confidentialité',
+      '«\u00a0Tout effacer\u00a0». Politique de confidentialité',
     );
   });
 });

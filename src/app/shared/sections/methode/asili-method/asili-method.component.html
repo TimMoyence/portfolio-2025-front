@@ -1,4 +1,4 @@
-<section class="method section-pad">
+<section class="method section-pad" [class.method--bref]="enBref()">
   <div class="wrap">
     <div class="method-head">
       <div>
@@ -18,7 +18,9 @@
             <span class="duree">{{ step.duree }}</span>
           }
           <h3>{{ step.title }}</h3>
-          <p>{{ step.desc }}</p>
+          @if (step.desc) {
+            <p>{{ step.desc }}</p>
+          }
           @if (step.livrable) {
             <p class="livrable">{{ step.livrable }}</p>
           }

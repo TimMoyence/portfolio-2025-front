@@ -25,7 +25,10 @@ export interface AsiliClosing {
   imports: [AsiliFaqComponent, AsiliCtaBandComponent],
   template: `
     @let faq = contenu().faq;
-    <app-asili-faq [kicker]="faq.kicker" [title]="faq.title" [items]="faq.items" />
+    <div class="vers-l-aube">
+      <ng-content />
+      <app-asili-faq [kicker]="faq.kicker" [title]="faq.title" [items]="faq.items" />
+    </div>
     <app-asili-cta-band [contenu]="contenu().cta" />
   `,
   styles: ':host { display: contents; }',

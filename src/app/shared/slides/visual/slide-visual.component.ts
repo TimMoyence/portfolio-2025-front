@@ -13,6 +13,7 @@ import {
   SlideChartComponent,
   SlideComparisonComponent,
   SlideCourbeComponent,
+  SlideEffectifsComponent,
   SlideGridComponent,
   SlideHeroComponent,
   SlideIllustrationComponent,
@@ -38,6 +39,7 @@ const layouts: Readonly<Record<RenduServi, Type<unknown>>> = {
   'method-path': SlideMethodPathComponent,
   chart: SlideChartComponent,
   boxplot: SlideBoxplotComponent,
+  effectifs: SlideEffectifsComponent,
   scatter: SlideScatterComponent,
   courbe: SlideCourbeComponent,
   arbre: SlideArbreComponent,
@@ -124,6 +126,9 @@ function comptesDuTri(
       :host {
         display: block;
         position: relative;
+      }
+      :host:has(> .slide-visual__source) {
+        --slide-marge-bloc: 2.25rem;
       }
       .slide-visual__source {
         position: absolute;

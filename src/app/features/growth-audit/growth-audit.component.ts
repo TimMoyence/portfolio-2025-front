@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   inject,
   PLATFORM_ID,
 } from '@angular/core';
@@ -52,6 +53,7 @@ import {
   sectionBadgeClass as sectionBadgeClassFn,
 } from './growth-audit-format.utils';
 import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
+import { SeptPointsComponent } from './components/sept-points/sept-points.component';
 import { PILIERS } from './piliers';
 
 function formulaireVierge(): AuditRequestPayload {
@@ -68,6 +70,7 @@ function formulaireVierge(): AuditRequestPayload {
   standalone: true,
   imports: [
     DansLaVueDirective,
+    SeptPointsComponent,
     CommonModule,
     FormsModule,
     AsiliHeroComponent,
@@ -85,6 +88,7 @@ function formulaireVierge(): AuditRequestPayload {
 export class GrowthAuditComponent implements OnInit, OnDestroy {
   private readonly auditService: AuditRequestPort = inject(AUDIT_REQUEST_PORT);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly hote: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly dansLeNavigateur = isPlatformBrowser(inject(PLATFORM_ID));
@@ -127,12 +131,15 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   readonly steps = [
     {
       title: $localize`:audit.steps.one.title@@auditStepOneTitle:1. Vous laissez vos infos`,
+      phrase: $localize`:@@auditStepOnePhrase:L’adresse de votre site et un e-mail ou un téléphone, rien d’autre.`,
     },
     {
       title: $localize`:audit.steps.two.title@@auditStepTwoTitle:2. Première analyse automatique`,
+      phrase: $localize`:@@auditStepTwoPhrase:Vos pages passent en revue en quelques minutes, sur les sept points ci-dessus.`,
     },
     {
       title: $localize`:audit.steps.three.title@@auditStepThreeTitle:3. Diagnostic relu par moi sous 24 h`,
+      phrase: $localize`:@@auditStepThreePhrase:Je relis tout moi-même, puis je vous envoie de quoi décider.`,
       highlights: [
         $localize`:audit.highlights.pdf@@auditHighlightsPdf:Rapport PDF détaillé`,
         $localize`:audit.highlights.score@@auditHighlightsScore:Une note claire, point par point`,
@@ -163,11 +170,9 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     },
     {
       question: $localize`:audit.faq.q5@@auditFaqQ5:Pour quels sites le diagnostic est-il utile\u00a0?`,
-      reponse: $localize`:audit.faq.a5@@auditFaqA5:Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, indépendants et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.`,
+      reponse: $localize`:audit.faq.a5@@auditFaqA5:Le diagnostic sert aux sites vitrines, aux boutiques en ligne, aux pages de présentation et aux outils en ligne. Il est fait pour les artisans, commerces, cabinets, formateurs et petites entreprises qui veulent être mieux trouvés et recevoir plus d’appels, sans se perdre dans la technique.`,
     },
   ];
-
-  readonly pillars = Object.values(PILIERS);
 
   readonly formLabels = {
     title: $localize`:audit.form.title@@auditFormTitle:Demander un diagnostic gratuit`,
@@ -175,21 +180,32 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     websiteLabel: $localize`:audit.form.websiteLabel@@auditFormWebsiteLabel:Nom du site ou URL`,
     websitePlaceholder: $localize`:audit.form.websitePlaceholder@@auditFormWebsitePlaceholder:ex. https://votresite.fr`,
     contactMethodLabel: $localize`:audit.form.contactMethodLabel@@auditFormContactMethodLabel:Méthode de contact`,
-    emailOption: $localize`:audit.form.contactEmail@@auditFormContactEmail:Email`,
-    phoneOption: $localize`:audit.form.contactPhone@@auditFormContactPhone:Téléphone`,
     contactValueLabel: $localize`:audit.form.contactValueLabel@@auditFormContactValueLabel:Coordonnée`,
     emailPlaceholder: $localize`:audit.form.emailPlaceholder@@auditFormEmailPlaceholder:ex. hello@votresite.fr`,
     phonePlaceholder: $localize`:audit.form.phonePlaceholder@@auditFormPhonePlaceholder:ex. ${COORDONNEES_DU_SITE.telephone}:telephone:`,
-    submit: $localize`:audit.form.submit@@auditFormSubmit:Demander mon diagnostic (analyse immédiate, relue par moi sous 24 h)`,
+    submit: $localize`:audit.form.submit@@auditFormSubmit:Demander mon diagnostic`,
+    submitNote: $localize`:@@auditFormSubmitNote:Analyse immédiate, relue par moi sous 24 h`,
     success: $localize`:audit.form.success@@auditFormSuccess:Merci\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
     confirmationEnvoyee: (heures: number) =>
       $localize`:@@auditFormConfirmationEnvoyee:Vérifiez votre boîte e-mail\u00a0: le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable ${heures}:heures: heures.`,
     confirmee: $localize`:@@auditFormConfirmee:Adresse confirmée\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
     lienDeConfirmationRefuse: $localize`:@@auditFormLienDeConfirmationRefuse:Ce lien de confirmation est invalide ou a expiré\u00a0: refaites la demande de diagnostic.`,
     error: $localize`:audit.form.error@@auditFormError:Impossible d'envoyer la demande. Réessayez dans un instant.`,
+    champsAVerifier: $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`,
     rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J'accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
     rgpdError: $localize`:audit.form.rgpdError@@auditFormRgpdError:Votre consentement est obligatoire pour lancer le diagnostic.`,
   };
+
+  protected readonly methodesDeContact: readonly {
+    readonly id: AuditContactMethod;
+    readonly libelle: string;
+  }[] = [
+    { id: 'EMAIL', libelle: $localize`:audit.form.contactEmail@@auditFormContactEmail:Email` },
+    {
+      id: 'PHONE',
+      libelle: $localize`:audit.form.contactPhone@@auditFormContactPhone:Téléphone`,
+    },
+  ];
 
   auditFormState: AuditRequestPayload = formulaireVierge();
 
@@ -236,26 +252,43 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
     }
   }
 
+  protected get refusALEcran(): boolean {
+    const { rgpdError, champsAVerifier } = this.formLabels;
+    return this.errorMessage === rgpdError || this.errorMessage === champsAVerifier;
+  }
+
+  protected refusLeve(form: NgForm): boolean {
+    return (
+      this.refusALEcran &&
+      (this.errorMessage === this.formLabels.rgpdError ? this.rgpdConsent : !!form.form.valid)
+    );
+  }
+
+  private montrerLePremierManque(): void {
+    this.cdr.detectChanges();
+    this.hote.nativeElement.querySelector<HTMLElement>('form [aria-invalid="true"]')?.focus();
+  }
+
   submit(form: NgForm): void {
     this.isSubmitted = true;
+
+    if (!this.rgpdConsent) {
+      this.errorMessage = this.formLabels.rgpdError;
+      this.montrerLePremierManque();
+      return;
+    }
+
+    if (!form.valid) {
+      this.errorMessage = this.formLabels.champsAVerifier;
+      this.montrerLePremierManque();
+      return;
+    }
+
     this.errorMessage = undefined;
     this.successMessage = undefined;
     this.auditSummary = undefined;
     this.clientReport = null;
     this.stopStream();
-
-    if (!this.rgpdConsent) {
-      this.errorMessage = this.formLabels.rgpdError;
-      this.cdr.markForCheck();
-      return;
-    }
-
-    if (!form.valid) {
-      this.errorMessage = this.formLabels.error;
-      this.cdr.markForCheck();
-      return;
-    }
-
     this.isSubmitting = true;
     const payload = {
       website: this.auditFormState.website,

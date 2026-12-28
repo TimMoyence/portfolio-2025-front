@@ -121,6 +121,13 @@ export const sheet = `
 :where(.fp-root) .fp-sheet__correction {
   display: grid;
   justify-items: end;
+  justify-content: end;
+}
+
+:where(:host(:not([data-papier])) [data-role='presentateur']) tr:not(:has(> :nth-child(10))) .fp-sheet__correction {
+  grid-auto-flow: column;
+  align-items: baseline;
+  column-gap: var(--fp-s-2);
 }
 
 :where(.fp-root) :is(.fp-sheet__cellule, .fp-sheet__champ)[data-nature='texte'] {
@@ -133,10 +140,12 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__correction[data-nature='texte'] {
   justify-items: start;
+  justify-content: start;
 }
 
 :where(.fp-root) .fp-sheet__correction:is([data-nature='logique'], [data-nature='erreur']) {
   justify-items: center;
+  justify-content: center;
 }
 
 :where(.fp-root) .fp-sheet__cellule--saisie {

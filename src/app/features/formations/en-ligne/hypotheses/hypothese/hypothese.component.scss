@@ -1,0 +1,292 @@
+@use '../../../../../styles-shared/composants/lists';
+@use '../../lecture';
+
+.hypothese,
+.refaire {
+  @include lecture.carte;
+  @include lecture.vitre;
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.refaire {
+  margin-top: var(--s-3);
+}
+
+.hypothese,
+.refaire {
+  @include lecture.deux-colonnes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+}
+
+.hypothese__cas,
+.hypothese__jeu {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.hypothese__nom,
+.refaire__titre {
+  grid-column: 1 / -1;
+}
+
+.hypothese:has(.hypothese__demande) {
+  @include lecture.deux-colonnes {
+    grid-template-rows: auto auto 1fr;
+
+    .hypothese__jeu {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+    }
+
+    .hypothese__demande {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+}
+
+.hypothese__demande {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+
+  section {
+    @include lecture.lisere;
+    padding: 0.75rem 1rem;
+  }
+
+  section:last-child {
+    border-left-color: var(--teal-deep);
+  }
+
+  h3 {
+    @include lecture.sous-titre;
+    margin-bottom: 0.35rem;
+  }
+
+  del {
+    color: var(--text-mute);
+    text-decoration-line: line-through;
+  }
+
+  ins {
+    color: var(--text-strong);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.hypothese__nom {
+  @include lecture.titre-d-etape;
+}
+
+.refaire__titre {
+  @include lecture.sous-titre;
+}
+
+p {
+  @include lecture.paragraphe;
+}
+
+.hypothese__echange {
+  @include lists.list-reset;
+  display: grid;
+  gap: var(--s-2);
+
+  li {
+    @include lecture.paragraphe;
+    justify-self: start;
+    max-width: 90%;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--r);
+    background: var(--bg);
+  }
+
+  li[data-de='lecteur'] {
+    justify-self: end;
+    background: var(--embrun);
+  }
+
+  b {
+    display: block;
+    color: var(--text-mute);
+    font-size: 0.85rem;
+  }
+}
+
+.hypothese__piece {
+  figcaption {
+    @include lecture.legende;
+  }
+
+  pre {
+    @include lecture.piece;
+    background: var(--bg);
+  }
+}
+
+.hypothese__saisie {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+
+  fieldset,
+  .hypothese__curseur {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+  }
+
+  legend,
+  .hypothese__curseur label {
+    margin-bottom: 0.6rem;
+    color: var(--text-strong);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  input {
+    accent-color: var(--teal-deep);
+  }
+}
+
+.hypothese__option {
+  @include lecture.option;
+
+  b {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+}
+
+.hypothese__curseur input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.hypothese__bornes {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-mute);
+  font-size: 0.9rem;
+}
+
+.hypothese__valeur {
+  min-height: 2rem;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.hypothese__refus {
+  color: var(--danger);
+  font-weight: 600;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.refaire__resultat {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.hypothese__resultat {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-3);
+  border-left: 3px solid var(--gold-deep);
+
+  &[data-issue='confirme'] {
+    border-left-color: var(--teal-deep);
+  }
+
+  @media (max-width: 44.99rem) {
+    gap: 0.4rem;
+    padding-left: 0.75rem;
+
+    p {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .hypothese__preuves {
+      gap: 0.6rem;
+
+      li {
+        gap: 0.35rem;
+      }
+    }
+
+    .hypothese__chiffre {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.hypothese__issue,
+.refaire__verdict {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.hypothese__effet strong {
+  color: var(--text-strong);
+}
+
+.hypothese__preuves {
+  @include lists.list-reset;
+  display: grid;
+  gap: var(--s-3);
+
+  li {
+    display: grid;
+    gap: 0.5rem;
+  }
+}
+
+.refaire__reessayer {
+  justify-self: start;
+}
+
+.hypothese__chiffre {
+  @include lecture.grand-chiffre;
+}
+
+.hypothese__source {
+  summary {
+    @include lecture.repli;
+  }
+
+  p {
+    margin-top: var(--s-2);
+  }
+}
+
+.hypothese__note {
+  @include lecture.note;
+  overflow-wrap: anywhere;
+}
+
+.hypothese__decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+
+  [aria-pressed='true'] {
+    @include lecture.choisi;
+  }
+}

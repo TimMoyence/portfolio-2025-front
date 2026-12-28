@@ -1,4 +1,4 @@
-import type { Pari } from './paris/pari.model';
+import type { Hypothese } from './hypotheses/hypothese.model';
 
 export type Note = `${number}`;
 
@@ -11,7 +11,8 @@ export interface SourceDatee {
 
 export interface TableauDeMesures {
   readonly legende: string;
-  readonly entetes: readonly string[];
+  readonly sujet: string;
+  readonly noms: readonly string[];
   readonly lignes: readonly { readonly intitule: string; readonly notes: readonly Note[] }[];
 }
 
@@ -20,6 +21,7 @@ export interface PassageExplique {
   readonly paragraphes: readonly string[];
   readonly points?: readonly string[];
   readonly tableau?: TableauDeMesures;
+  readonly saisie?: 'vos-chiffres';
 }
 
 export interface CasReel {
@@ -37,17 +39,16 @@ interface ContenuCommun {
   readonly promesses: readonly string[];
   readonly methode: { readonly mode: string; readonly aCopier: string };
   readonly limites: readonly string[];
+  readonly hypotheses: readonly Hypothese[];
 }
 
 export interface FormationACasReel extends ContenuCommun {
   readonly cas: CasReel;
   readonly explication: readonly PassageExplique[];
   readonly sources: readonly SourceDatee[];
-  readonly paris?: undefined;
 }
 
 export interface NiveauDeFormation extends ContenuCommun {
-  readonly paris: readonly Pari[];
   readonly cas?: undefined;
   readonly explication?: undefined;
   readonly sources?: undefined;

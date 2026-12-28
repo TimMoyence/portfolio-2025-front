@@ -10,7 +10,9 @@ export const SOURCES_DES_PAGES = {
   ...Object.fromEntries(
     ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
       `/formations/${slug}`,
-      ['titres', slug].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
+      ['titres', `cas-reel/${slug}`, `cas-reel/hypotheses-${slug}`].map(
+        (nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`,
+      ),
     ]),
   ),
   ...Object.fromEntries(
@@ -20,7 +22,7 @@ export const SOURCES_DES_PAGES = {
       ['developpeurs', 'preuves-des-agents'],
     ].map(([niveau, preuves]) => [
       `/formations/prompt-${niveau}`,
-      ['titres', `prompt/prompt-${niveau}`, `prompt/paris-${niveau}`, `prompt/${preuves}`].map(
+      ['titres', `prompt/prompt-${niveau}`, `prompt/hypotheses-${niveau}`, `prompt/${preuves}`].map(
         (nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`,
       ),
     ]),
@@ -31,7 +33,7 @@ export const SOURCES_DES_PAGES = {
       [
         'titres',
         `contredire/ia-contredit-ia-${niveau}`,
-        `contredire/paris-${niveau}`,
+        `contredire/hypotheses-${niveau}`,
         'contredire/preuves',
       ].map((nom) => `src/app/features/formations/en-ligne/contenus/${nom}.ts`),
     ]),

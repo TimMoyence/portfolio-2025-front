@@ -24,13 +24,14 @@ export async function attendreLaFinDuDefilement(page: Page): Promise<void> {
 
 export async function poserAuBasDeLEcran(page: Page, cible: Locator): Promise<void> {
   await page.evaluate(() =>
-    Promise.all(
+    Promise.allSettled(
       document
         .getAnimations()
         .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
         .map((animation) => animation.finished),
     ),
   );
+  await attendreLaFinDuDefilement(page);
   await cible.evaluate((element) => {
     const bandeau = document.querySelector('.cookie-banner');
     const basVisible = bandeau ? bandeau.getBoundingClientRect().top : innerHeight;
@@ -40,6 +41,7 @@ export async function poserAuBasDeLEcran(page: Page, cible: Locator): Promise<vo
 }
 
 export async function attendreDansLEcran(page: Page, cible: Locator): Promise<void> {
+  await expect.poll(() => placeDe(cible)).toBe(DANS_L_ECRAN);
   await attendreLaFinDuDefilement(page);
   expect(await placeDe(cible)).toBe(DANS_L_ECRAN);
 }

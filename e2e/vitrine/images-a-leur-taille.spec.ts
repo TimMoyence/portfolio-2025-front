@@ -57,12 +57,10 @@ for (const ecran of ECRANS) {
         mesurees: '.proj-shot img',
       })),
       ...[
-        { chemin: '/', visuels: '.hero-visuel img, .guide app-portrait img' },
-        { chemin: '/offer', visuels: '.hero-visuel img' },
-        { chemin: '/contact', visuels: '.hero-visuel img' },
+        { chemin: '/', visuels: '.guide app-portrait img' },
         { chemin: '/presentation', visuels: 'app-portrait img' },
       ].map(({ chemin, visuels }) => ({
-        titre: `VIT2-10 · ${chemin} en ${ecran.nom} : le logo, l illustration et le portrait restent sous le gaspillage toléré par Lighthouse`,
+        titre: `VIT2-10 · ${chemin} en ${ecran.nom} : le logo et le portrait restent sous le gaspillage toléré par Lighthouse`,
         chemin,
         attendue: visuels,
         etat: 'visible' as const,

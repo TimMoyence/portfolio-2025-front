@@ -14,6 +14,18 @@ export abstract class FpReponse<Question extends { readonly id: string }> extend
     return estVerdictDeReponse(valeur);
   }
 
+  protected override preparerLaReprise(questionId: string): void {
+    super.preparerLaReprise(questionId);
+    this.rouvrir();
+  }
+
+  protected override conclureLEnvoi(
+    evenement: string,
+    detail: Readonly<Record<string, unknown>>,
+  ): void {
+    super.conclureLEnvoi(evenement, { ...detail, ...this.essaiEnvoye(this.interne?.id) });
+  }
+
   render(): EscapedHtml {
     return this.interne === null ? this.attente() : this.rendreLaQuestion(this.interne);
   }

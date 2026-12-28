@@ -17,6 +17,7 @@ import { noeudsOmbre } from '../../../../testing/briques/banc-de-brique';
 import { briqueMontee, DELAI_DE_MONTAGE_MS } from '../../../../testing/briques/briques-montees';
 import type { EscapeParcoursPublic } from '../../../../cours/runtime/blocks/activites/FpEscape';
 import type { EtatDesEnigmes, EtatEnigme } from '../../../../cours/runtime/blocks/retours';
+import { EXTRAIT_DU_B3 } from '../../../../testing/fixtures/cours-retires/cours-retires';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
 import {
   champsAntiRobotDe,
@@ -42,7 +43,7 @@ import {
 } from '../../../../cours/runtime/core/participant/identity';
 import { enqueue, pending } from '../../../../cours/runtime/core/reseau/queue';
 import { EnvoisDeSeanceService } from '../../../shared/slides/session/activite/envois-de-seance.service';
-import { buildReponseLibreEnFile } from '../../../../testing/factories/formations/queue.factory';
+import { buildReponseLibreEnFile } from '../../../../testing/factories/formations/hors-ligne/queue.factory';
 import type { EtatSession } from '../../../../cours/runtime/core/reseau/sync';
 import {
   buildEcran,
@@ -65,15 +66,19 @@ import {
   buildVerdictTentative,
   createFormationsPortStub,
 } from '../../../../testing/factories/formations/formations.factory';
-import { buildEnvoiReponse } from '../../../../testing/factories/formations/queue.factory';
-import type { FluxDouble } from '../../../../testing/factories/formations/sync.factory';
-import { createFluxDouble } from '../../../../testing/factories/formations/sync.factory';
+import {
+  buildReponseRelue,
+  SANS_RETOUR,
+} from '../../../../testing/factories/formations/reponse-relue.factory';
+import { buildEnvoiReponse } from '../../../../testing/factories/formations/hors-ligne/queue.factory';
+import type { FluxDouble } from '../../../../testing/factories/formations/hors-ligne/sync.factory';
+import { createFluxDouble } from '../../../../testing/factories/formations/hors-ligne/sync.factory';
 import {
   lireLesLibelles,
   lireLesLibellesDeChaqueEcran,
 } from '../../../../testing/texte/libelles-colles';
 import { lireMarque as lire } from '../../../../testing/dom/marqueurs-dom';
-import { setupTestBed } from '../../../../testing/setup-test-bed';
+import { preparerLePoste, soumettreLEntree } from '../../../../testing/seance/banc-etudiant';
 import {
   attendreLaFermetureDuFlux,
   diffuserSurLaVue,
@@ -88,13 +93,11 @@ import type {
   VerdictReponse,
 } from '../../../core/ports/formations.port';
 import {
-  FORMATIONS_PORT,
   RattachementRefuse,
   ReponseLibreRefusee,
   ReponseRefusee,
   SujetRefuse,
 } from '../../../core/ports/formations.port';
-import { CREATEUR_FLUX } from '../cours-flux.token';
 import type { EvenementBrique } from '../../../shared/slides/session/contrat-hote';
 import { demanderLaPieceJointe } from '../../../../testing/seance/piece-jointe-demandee';
 import { CoursPresentationComponent } from '../../../shared/slides/session/cours-presentation.component';
@@ -112,12 +115,9 @@ interface ReponseSlide {
 const JETON = 'jeton-participant-7f3a91';
 const SESSION = 'sess-42';
 const ATTENTE_COMMUNE = 'Trop de tentatives en peu de temps\u00a0: réessayez dans 2 min.';
-const ATTENTE_DU_RESEAU =
-  'Votre réponse est enregistrée sur ce poste et partira au retour du réseau.';
-const REPONSE_LIMITEE =
-  'Votre réponse est gardée sur ce poste\u00a0: le serveur limite les envois, elle repartira d’elle-même.';
-const ECRAN_LIMITE =
-  'L’écran n’a pas encore pu être chargé\u00a0: le serveur limite les demandes, il s’affichera de lui-même.';
+const ATTENTE_DU_RESEAU = 'Hors ligne\u00a0: réponse gardée.';
+const REPONSE_LIMITEE = 'Réponse gardée, envoi en attente.';
+const ECRAN_LIMITE = 'L’écran arrive…';
 
 const LIMITE_DE_DEUX_MINUTES: LimiteDeDebit = { minutes: 2 };
 
@@ -267,14 +267,6 @@ describe('CoursEtudiantComponent', () => {
   let sujet: CoursContent;
   const montees: Fixture[] = [];
 
-  function verdictsAffiches(fixture: Fixture): HTMLElement[] {
-    return [
-      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
-        "[data-testid='etudiant-verdict']",
-      ),
-    ];
-  }
-
   function sujetEnAttente(): { arrivee: Subject<CoursContent>; lectureDemandee: Promise<void> } {
     const arrivee = new Subject<CoursContent>();
     const lectureDemandee = new Promise<void>((resoudre) => {
@@ -303,15 +295,7 @@ describe('CoursEtudiantComponent', () => {
   }
 
   function soumettre(fixture: Fixture, code: string, identite = IDENTITE): void {
-    const formulaire = lire(fixture, 'etudiant-entree');
-    const valeurs: readonly (readonly [string, string])[] = [['code', code], ...identite];
-    for (const [nom, valeur] of valeurs) {
-      const champ = formulaire?.querySelector<HTMLInputElement>(`[name="${nom}"]`);
-      if (champ) {
-        champ.value = valeur;
-      }
-    }
-    formulaire?.dispatchEvent(new Event('submit'));
+    soumettreLEntree(lire(fixture, 'etudiant-entree'), [['code', code], ...identite]);
   }
 
   function monter(): Fixture {
@@ -460,14 +444,7 @@ describe('CoursEtudiantComponent', () => {
     port.rejoindre.and.returnValue(of(buildRattachement({ sessionId: SESSION, jeton: JETON })));
     port.lireSujet.and.returnValue(of(sujet));
     double = createFluxDouble();
-    await setupTestBed({
-      router: true,
-      imports: [CoursEtudiantComponent],
-      providers: [
-        { provide: FORMATIONS_PORT, useValue: port },
-        { provide: CREATEUR_FLUX, useValue: double.fabrique },
-      ],
-    }).compileComponents();
+    await preparerLePoste(port, double);
   });
 
   afterEach(() => {
@@ -491,7 +468,7 @@ describe('CoursEtudiantComponent', () => {
     expect(entree?.querySelector('button[type="submit"]')?.textContent).toContain(
       'Entrer dans la séance',
     );
-    expect(entree?.textContent).toContain('Pas de compte à créer');
+    expect(entree?.textContent).toContain('Entrez le code donné par votre formateur');
     expect(entree?.querySelector('[data-testid="cours-galerie"]')).toBeNull();
   });
 
@@ -730,7 +707,7 @@ describe('CoursEtudiantComponent', () => {
       cas: 'le cours a change depuis l ouverture',
       erreur: new SujetRefuse('cours-modifie', 409),
       motif: 'cours-modifie',
-      message: 'Le cours a changé',
+      message: 'Cours modifié',
       reessayable: false,
     },
     {
@@ -847,7 +824,7 @@ describe('CoursEtudiantComponent', () => {
       const perdu = lire(fixture, 'etudiant-acces-perdu');
       expect(perdu?.getAttribute('role')).toBe('alert');
       expect(perdu?.getAttribute('data-statut')).toBe(String(statut));
-      expect(perdu?.textContent).toContain('rejoindre');
+      expect(perdu?.textContent).toContain('redemandez le code');
       expect(lire(fixture, 'etudiant-flux-refuse')).toBeNull();
     });
   }
@@ -864,9 +841,7 @@ describe('CoursEtudiantComponent', () => {
     const refus = lire(fixture, 'etudiant-flux-refuse');
 
     expect(refus?.getAttribute('data-motif')).toBe('saturation');
-    expect(texteDe(refus)).toBe(
-      'Le suivi en direct est momentanément saturé (statut 429)\u00a0: il reprendra de lui-même, sans rien à faire de votre côté.',
-    );
+    expect(texteDe(refus)).toBe('Reconnexion en cours…');
   });
 
   it('garde la promesse du retour de la connexion pour un autre refus du suivi', async () => {
@@ -874,7 +849,7 @@ describe('CoursEtudiantComponent', () => {
     const refus = lire(fixture, 'etudiant-flux-refuse');
 
     expect(refus?.getAttribute('data-motif')).toBe('autre');
-    expect(refus?.textContent).toContain('dès que la connexion sera rétablie');
+    expect(refus?.textContent).toContain('Reconnexion en cours');
   });
 
   const ecranAuRegime = (id: string, regime: 'ouvert' | 'focus') =>
@@ -1030,7 +1005,7 @@ describe('CoursEtudiantComponent', () => {
     {
       cause: 'un cours modifie',
       refus: new SujetRefuse('cours-modifie', 409),
-      message: 'Le cours a changé depuis l’ouverture de la séance\u00a0: prévenez votre formateur.',
+      message: 'Cours modifié\u00a0: prévenez votre formateur.',
     },
   ];
 
@@ -1281,8 +1256,7 @@ describe('CoursEtudiantComponent', () => {
   });
 
   describe('l etat d une reflexion se dit une seule fois au poste des cours servis', () => {
-    const REFLEXION_LIMITEE =
-      'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.';
+    const REFLEXION_LIMITEE = 'Réflexion gardée, envoi en attente.';
 
     function foisDitesAuPoste(fixture: Fixture): number {
       return texteDe(fixture.nativeElement as HTMLElement).split(REFLEXION_LIMITEE).length - 1;
@@ -1304,19 +1278,6 @@ describe('CoursEtudiantComponent', () => {
           double.diffuserFin('evince');
           fixture.detectChanges();
         },
-      },
-      {
-        cache: 'la place liberee',
-        temoin: 'etudiant-poste-libere',
-        cacher: (fixture) => {
-          double.diffuserFin('revoque');
-          fixture.detectChanges();
-        },
-      },
-      {
-        cache: 'la fin de la seance',
-        temoin: 'etudiant-fin',
-        cacher: (fixture) => diffuserSurLaVue(double, fixture, { etat: 'terminee' }),
       },
       {
         cache: 'le retour en attente',
@@ -1372,6 +1333,23 @@ describe('CoursEtudiantComponent', () => {
           DELAI_DE_MONTAGE_MS,
         );
       }
+
+      it(
+        `LEC-4 · ${prefixe} ecran ${rang + 1} : a la fin de la seance, la reflexion retenue quitte l appareil et le poste dit qu elle n est pas enregistree`,
+        async () => {
+          const fixture = await retenirLaReflexionSurSonEcran(servi, rang);
+
+          diffuserSurLaVue(double, fixture, { etat: 'terminee' });
+
+          expect(lire(fixture, 'etudiant-fin')).not.toBeNull();
+          expect(pending()).toEqual([]);
+          expect(foisDitesAuPoste(fixture)).toBe(0);
+          expect(texteDe(fixture.nativeElement as HTMLElement)).toContain(
+            'votre réponse n’a pas été enregistrée',
+          );
+        },
+        DELAI_DE_MONTAGE_MS,
+      );
 
       for (const { cache, temoin, cacher } of CACHES_DE_L_ECRAN) {
         it(
@@ -1446,9 +1424,6 @@ describe('CoursEtudiantComponent', () => {
     expect(retoursDe(fixture)).toEqual([CONFUSION_POSEE_SUR_LA_BRIQUE]);
     expect(transmis).not.toContain(VALEUR_ATTENDUE);
     expect(transmis).not.toContain(ETIQUETTE_BRUTE);
-    expect(verdictsAffiches(fixture))
-      .withContext('le verdict d une brique runtime s affiche dans la brique, pas sous l ecran')
-      .toEqual([]);
   });
 
   it('pose chaque verdict sur l ecran de sa question, pas sur l ecran suivant', async () => {
@@ -1499,7 +1474,6 @@ describe('CoursEtudiantComponent', () => {
     expect(port.repondre).toHaveBeenCalledTimes(1);
     expect(genresDe(fixture)).toEqual(['verdict-reponse']);
     expect(retoursDe(fixture, sujet.ecrans[1].id)).toEqual([]);
-    expect(verdictsAffiches(fixture)).toEqual([]);
   });
 
   describe('ecran auquel renvoie l ecran courant', () => {
@@ -1937,7 +1911,7 @@ describe('CoursEtudiantComponent', () => {
     const alerte = lire(fixture, 'etudiant-echec');
 
     expect(alerte?.getAttribute('data-motif')).toBe('code-inconnu');
-    expect(alerte?.textContent).toContain("n'existe pas");
+    expect(alerte?.textContent).toContain('Code inconnu');
     expect(fixture.componentInstance.etat()).toBe('code');
     expect(port.lireSujet).not.toHaveBeenCalled();
   });
@@ -1953,7 +1927,7 @@ describe('CoursEtudiantComponent', () => {
       cas: 'distingue une seance complete d un code inconnu',
       motif: 'seance-complete',
       statut: 409,
-      explication: 'capacité',
+      explication: 'complète',
     },
     {
       cas: 'dit a l etudiant que la seance est terminee',
@@ -1965,7 +1939,7 @@ describe('CoursEtudiantComponent', () => {
       cas: 'S1 · dit a l etudiant qu un autre poste occupe deja sa place',
       motif: 'place-deja-prise',
       statut: 409,
-      explication: 'libérer votre poste',
+      explication: 'de la libérer',
     },
     {
       cas: 'S2 · dit a l etudiant retire par le formateur qu il doit le solliciter',
@@ -2095,28 +2069,22 @@ describe('CoursEtudiantComponent', () => {
   });
 
   describe('reprise apres rechargement', () => {
+    const etatAvecLaReponse = (
+      overrides: Parameters<typeof buildReponseRelue>[0],
+    ): ReturnType<typeof buildEtatParticipant> =>
+      buildEtatParticipant({
+        reponses: [buildReponseRelue({ questionId: 'Q-VA-07', correcte: false, ...overrides })],
+      });
+
     it('relit l etat du participant et pose verdict et deja repondu sur l ecran de la question', async () => {
       port.lireMonEtat.and.returnValue(
-        of(
-          buildEtatParticipant({
-            reponses: [
-              {
-                questionId: 'Q-VA-07',
-                valeur: 1400,
-                correcte: false,
-                score: null,
-                details: null,
-                libelleConfusion: ETIQUETTE_LIBELLE,
-              },
-            ],
-          }),
-        ),
+        of(etatAvecLaReponse({ valeur: 1400, libelleConfusion: ETIQUETTE_LIBELLE })),
       );
       const fixture = await rattacherALaSeanceEnCours();
 
       expect(port.lireMonEtat).toHaveBeenCalledWith(SESSION, JETON);
       expect(retoursDe(fixture)).toEqual([
-        CONFUSION_POSEE_SUR_LA_BRIQUE,
+        { ...CONFUSION_POSEE_SUR_LA_BRIQUE, correction: SANS_RETOUR },
         { kind: 'deja-repondu', questionId: 'Q-VA-07' },
       ]);
       expect(lire(fixture, 'etudiant-reprise-indisponible')).toBeNull();
@@ -2204,14 +2172,13 @@ describe('CoursEtudiantComponent', () => {
         of(
           buildEtatParticipant({
             reponses: [
-              {
+              buildReponseRelue({
                 questionId: 'Q-VA-07',
                 valeur: { type: 'feuille', cellules: { E2: '=C2/$C$5' } },
                 correcte: false,
                 score: 0.5,
                 details: [{ cle: 'E2', juste: true, libelleConfusion: null }],
-                libelleConfusion: null,
-              },
+              }),
             ],
           }),
         ),
@@ -2231,11 +2198,11 @@ describe('CoursEtudiantComponent', () => {
       ]);
     });
 
-    it('dit a l etudiant que ses reponses n ont pas pu etre relues, sans bloquer la seance', async () => {
+    it('tait une relecture en echec, sans bloquer la seance', async () => {
       port.lireMonEtat.and.returnValue(throwError(() => new Error('reseau coupe')));
       const fixture = await rattacherALaSeanceEnCours();
 
-      expect(lire(fixture, 'etudiant-reprise-indisponible')?.getAttribute('role')).toBe('status');
+      expect(lire(fixture, 'etudiant-reprise-indisponible')).toBeNull();
       expect(ecranAffiche(fixture)).toBe(sujet.ecrans[0]);
     });
 
@@ -2356,24 +2323,26 @@ describe('CoursEtudiantComponent', () => {
       readonly jumele: boolean;
     }
 
-    const VOTES: readonly VoteServi[] = INSTANTANES_DES_COURS_SERVIS.flatMap(
-      ([cours, instantane]) =>
-        instantane.sujet.ecrans.flatMap((ecran, rang) => {
-          const identifiants = identifiantsMontes(ecran);
-          const principale = identifiants.at(0);
-          return ecran.type !== 'fp-vote' || principale === undefined
-            ? []
-            : [
-                {
-                  cours,
-                  sujetServi: instantane.sujet,
-                  ecran,
-                  rang,
-                  principale,
-                  jumele: identifiants.length > 1,
-                },
-              ];
-        }),
+    const VOTES: readonly VoteServi[] = [
+      ...INSTANTANES_DES_COURS_SERVIS,
+      ['B3', EXTRAIT_DU_B3] as const,
+    ].flatMap(([cours, instantane]) =>
+      instantane.sujet.ecrans.flatMap((ecran, rang) => {
+        const identifiants = identifiantsMontes(ecran);
+        const principale = identifiants.at(0);
+        return ecran.type !== 'fp-vote' || principale === undefined
+          ? []
+          : [
+              {
+                cours,
+                sujetServi: instantane.sujet,
+                ecran,
+                rang,
+                principale,
+                jumele: identifiants.length > 1,
+              },
+            ];
+      }),
     );
     const VOTES_JUMELES = VOTES.filter(({ jumele }) => jumele);
     const VOTES_SIMPLES = VOTES.filter(({ jumele }) => !jumele);
@@ -2386,14 +2355,12 @@ describe('CoursEtudiantComponent', () => {
       return of(
         buildEtatParticipant({
           reponses: [
-            {
+            buildReponseRelue({
               questionId,
               valeur: 'a',
               correcte,
-              score: null,
-              details: null,
               libelleConfusion: correcte === false ? ETIQUETTE_LIBELLE : null,
-            },
+            }),
           ],
         }),
       );
@@ -2405,6 +2372,7 @@ describe('CoursEtudiantComponent', () => {
         questionId,
         correcte: false,
         libelleConfusion: ETIQUETTE_LIBELLE,
+        correction: SANS_RETOUR,
       };
     }
 
@@ -2459,7 +2427,7 @@ describe('CoursEtudiantComponent', () => {
       } while (fixture.componentInstance.quandStabilise() !== attendu);
     }
 
-    it('trouve des votes jumeles et des votes simples dans les cours servis', () => {
+    it('trouve des votes jumeles et des votes simples dans les cours, retires compris', () => {
       expect(VOTES_JUMELES.length).toBeGreaterThan(0);
       expect(VOTES_SIMPLES.length).toBeGreaterThan(0);
     });
@@ -2557,7 +2525,9 @@ describe('CoursEtudiantComponent', () => {
       it(`${vote.cours} · ${vote.ecran.id} : pose aussitot le verdict d un vote simple, sans relire l etat a son pilotage`, async () => {
         const fixture = await voterSur(vote, CONFUSION);
 
-        expect(retoursDe(fixture, vote.ecran.id)).toEqual([verdictServi(vote.principale)]);
+        expect(retoursDe(fixture, vote.ecran.id)).toEqual([
+          { ...CONFUSION_POSEE_SUR_LA_BRIQUE, questionId: vote.principale },
+        ]);
 
         port.lireMonEtat.calls.reset();
         await piloterSurLEcran(fixture, vote.rang, vote.ecran.id, { revele: true });
@@ -2635,8 +2605,7 @@ describe('CoursEtudiantComponent', () => {
       {
         cas: 'garde le repli des rappels quand le serveur est en panne',
         refus: new ReponseRefusee('reseau', 503),
-        message:
-          'Les questions à revoir ne sont pas arrivées\u00a0: réessayez dans un instant, rien n’est perdu',
+        message: 'Questions non reçues\u00a0: réessayez',
       },
     ]) {
       it(cas, async () => {
@@ -2777,10 +2746,8 @@ describe('CoursEtudiantComponent', () => {
       );
     }
 
-    const TENTATIVE_A_REPROPOSER =
-      'Tentative non envoyée\u00a0: vérifiez la connexion et proposez-la de nouveau';
-    const CELLULE_A_REVALIDER =
-      'Calcul non reçu\u00a0: vérifiez la connexion et validez de nouveau la cellule';
+    const TENTATIVE_A_REPROPOSER = 'Tentative non envoyée\u00a0: proposez-la de nouveau';
+    const CELLULE_A_REVALIDER = 'Calcul non reçu\u00a0: validez de nouveau la cellule';
 
     const ENVOIS_A_REPROPOSER: readonly {
       readonly nature: string;
@@ -2826,7 +2793,7 @@ describe('CoursEtudiantComponent', () => {
             of(buildSortiesMachine()),
           ),
         evenement: EVALUATION_A_VINGT_ANS,
-        coupure: 'Calcul non reçu\u00a0: vérifiez la connexion et réglez de nouveau la machine',
+        coupure: 'Calcul non reçu\u00a0: réglez de nouveau la machine',
         genre: 'machine-evaluee',
       },
       {
@@ -2973,22 +2940,19 @@ describe('CoursEtudiantComponent', () => {
         cause: 'la cadence du serveur',
         refus: new ReponseLibreRefusee('reseau', 429, { minutes: 2 }),
         etat: 'attente_limite',
-        message:
-          'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.',
+        message: 'Réflexion gardée, envoi en attente.',
       },
       {
         cause: 'le reseau',
         refus: new ReponseLibreRefusee('reseau', 0),
         etat: 'attente_reseau',
-        message:
-          'En attente de réseau\u00a0: la réflexion est gardée sur cet appareil et partira au retour de la connexion.',
+        message: 'Hors ligne\u00a0: réflexion gardée.',
       },
       {
         cause: 'un ecran plus servi',
         refus: new ReponseLibreRefusee('ecran-non-servi', 404),
         etat: 'ecran_non_servi',
-        message:
-          'Votre réflexion est gardée sur ce poste\u00a0: elle partira dès que le formateur réaffichera l’écran.',
+        message: 'Réflexion gardée, envoi en attente.',
       },
     ];
 

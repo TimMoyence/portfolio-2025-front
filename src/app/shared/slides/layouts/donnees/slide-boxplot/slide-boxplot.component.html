@@ -89,18 +89,7 @@
     </li>
   </ul>
 
-  @if (reading()) {
-    <p class="slide-boxplot__reading">
-      <strong i18n="@@slideBoxplotLecture">Lecture professionnelle</strong>{{ reading() }}
-    </p>
-  }
-
-  <app-donnees-de-figure
-    bloc="slide-boxplot"
-    resume="Voir les valeurs"
-    i18n-resume="@@slideBoxplotVoirDonnees"
-    [source]="source()"
-  >
+  <app-donnees-de-figure bloc="slide-boxplot" [reading]="reading()" [source]="source()">
     <thead>
       <tr>
         <th scope="col" i18n="@@slideBoxplotSerie">Série</th>

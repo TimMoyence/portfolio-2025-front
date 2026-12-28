@@ -1,16 +1,16 @@
 import type { NiveauDeFormation } from '../../formation.model';
 import { TITRES } from '../titres';
-import { PARIS_DECIDEURS } from './paris-decideurs';
+import { HYPOTHESES_DECIDEURS } from './hypotheses-decideurs';
 
 export const IA_CONTREDIT_IA_DECIDEURS: NiveauDeFormation = {
   titre: TITRES['ia-contredit-ia-decideurs'],
-  accroche: $localize`:@@icd.dec.accroche:Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis\u00a0: pariez sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.`,
+  accroche: $localize`:@@icd.dec.accroche:Faire départager deux offres par une IA, lui demander de revoir sa réponse, lui glisser votre avis\u00a0: posez vos hypothèses sur cinq pratiques, lisez les études, puis faites contrôler le résumé d’un contrat.`,
   promesses: [
     $localize`:@@icd.dec.promesse.1:faire juger deux offres sans que leur ordre décide à votre place\u00a0;`,
     $localize`:@@icd.dec.promesse.2:faire contrôler une IA contre la pièce, et non contre elle-même\u00a0;`,
     $localize`:@@icd.dec.promesse.3:fixer le moment où une personne relit, avant de signer.`,
   ],
-  paris: PARIS_DECIDEURS,
+  hypotheses: HYPOTHESES_DECIDEURS,
   methode: {
     mode: $localize`:@@icd.dec.methode.mode:Remplacez ce qui est entre crochets, et joignez la pièce d’origine à la demande.`,
     aCopier: $localize`:@@icd.dec.methode.aCopier:Compare chaque phrase de ce résumé, fait par une autre IA, au texte de [la pièce] joint, et non à ce que tu sais en général.

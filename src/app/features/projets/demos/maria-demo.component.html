@@ -1,0 +1,48 @@
+<app-demo
+  titre="Trouvez votre point de départ"
+  i18n-titre="@@demoMariaTitre"
+  consigne="Maria exerce deux métiers. Trois réponses suffisent pour savoir lequel vous concerne."
+  i18n-consigne="@@demoMariaConsigne"
+>
+  <ng-container champs>
+    @for (question of questions; track question.intitule; let rang = $index) {
+      <fieldset class="demo-groupe">
+        <legend>{{ question.intitule }}</legend>
+        <div class="demo-options">
+          @for (orientation of orientations; track orientation) {
+            <label class="demo-option">
+              <input
+                type="radio"
+                [name]="'maria-' + rang"
+                [checked]="choisies()[rang] === orientation"
+                (change)="repondre(rang, orientation)"
+              />
+              {{ question.reponses[orientation] }}
+            </label>
+          }
+        </div>
+      </fieldset>
+    }
+  </ng-container>
+
+  <svg figure class="demo-figure" viewBox="0 0 420 120" aria-hidden="true">
+    @if (orientation()) {
+      <path d="M60 80 210 30 360 80" />
+    }
+    @for (etoile of etoiles; track etoile.x; let rang = $index) {
+      <circle [class.allumee]="choisies()[rang]" [attr.cx]="etoile.x" [attr.cy]="etoile.y" r="7" />
+    }
+  </svg>
+
+  @if (orientation(); as orientation) {
+    <dl class="demo-valeurs">
+      <div class="demo-large">
+        <dt i18n="@@demoMariaOrientation">Votre orientation</dt>
+        <dd class="demo-cle">{{ orientation.nom }}</dd>
+      </div>
+    </dl>
+    <p class="suite">{{ orientation.suite }}</p>
+  } @else {
+    <p i18n="@@demoMariaAttente">Répondez aux trois questions pour voir votre orientation.</p>
+  }
+</app-demo>

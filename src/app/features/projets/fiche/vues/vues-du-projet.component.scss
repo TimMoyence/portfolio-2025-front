@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.vues {
+  max-width: 1392px;
+  margin: 0 auto clamp(56px, 9vh, 112px);
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 56px);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--teinte) 46%, var(--night)),
+    color-mix(in srgb, var(--teinte) 14%, var(--night))
+  );
+}
+
+.vues h2 {
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+}
+
+.vues__rangee {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.vues figure {
+  --proportion: 0.4622;
+  flex: var(--proportion) 1 0;
+  max-width: 300px;
+  min-width: 0;
+  margin: 0;
+}
+
+.vues .ecran {
+  --proportion: 1.6;
+  max-width: 1152px;
+}
+
+.vues img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--proportion);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+}
+
+.vues figcaption {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media screen and (min-width: 1440px) {
+  .vues {
+    border-radius: var(--r-lg);
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .vues__rangee {
+    flex-wrap: wrap;
+    gap: 24px 12px;
+  }
+
+  .vues figure {
+    flex: 0 0 calc(50% - 6px);
+  }
+
+  .vues .ecran {
+    flex-basis: 100%;
+  }
+}

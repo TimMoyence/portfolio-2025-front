@@ -62,27 +62,46 @@
       <h2 class="parcours__titre" [id]="'parcours-' + section.id">
         {{ section.titre }} <span class="nombre">{{ section.cartes.length }}</span>
       </h2>
-      <div class="formation-grid">
+      <div
+        class="formation-grid"
+        [class.formation-grid--cours]="section.cartes[0].variant === 'live'"
+      >
         @for (formation of section.cartes; track formation.link) {
-          <article class="formation" [class.formation--live]="formation.variant === 'live'">
-            <span class="badge">{{ formation.badge }}</span>
-            <h3>{{ formation.title }}</h3>
-            <p>{{ formation.description }}</p>
-            <div class="f-meta">
-              @for (row of formation.meta; track row.key) {
-                <div>
-                  <span class="fk">{{ row.key }}</span>
-                  <span class="fv">{{ row.value }}</span>
-                </div>
+          @if (formation.slug; as slug) {
+            @let action = actionDe(slug);
+            <article class="formation">
+              <h3>{{ formation.title }}</h3>
+              <p>{{ formation.description }}</p>
+              <p class="f-ligne">
+                <span>{{ formation.duree }}</span>
+                @if (formation.prerequis) {
+                  &ngsp;<span>{{ formation.prerequis }}</span>
+                }
+              </p>
+              <a
+                class="btn"
+                [class.btn-teal]="action.fragment"
+                [class.btn-ghost]="!action.fragment"
+                [routerLink]="formation.link"
+                [fragment]="action.fragment"
+                >{{ action.libelle }}</a
+              >
+            </article>
+          } @else {
+            <article class="formation formation--live">
+              <h3>{{ formation.title }}</h3>
+              <p class="f-ligne">{{ formation.duree }}</p>
+              @for (cherche of [texteCite()]; track cherche) {
+                <details [open]="cherche !== ''">
+                  <summary i18n="@@formations-list.programme">Le programme</summary>
+                  <p>{{ formation.description }}</p>
+                </details>
               }
-            </div>
-            <div class="f-foot">
-              <span class="price">{{ formation.price }}</span>
-              <a class="link-arrow" [routerLink]="formation.link">
-                {{ formation.cta }} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <a [routerLink]="formation.link" i18n="@@formations-list.rejoindre"
+                >Rejoindre avec un code</a
+              >
+            </article>
+          }
         }
       </div>
     </div>

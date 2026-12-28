@@ -19,36 +19,7 @@ interface PresentationSkill {
   title: string;
   desc: string;
   stack: readonly string[];
-  icon: 'code' | 'ai' | 'chart';
 }
-
-interface IconeCompetence {
-  cercle: boolean;
-  traits: readonly { d: string; jointureArrondie: boolean }[];
-}
-
-const ICONES_COMPETENCES: Readonly<Record<PresentationSkill['icon'], IconeCompetence>> = {
-  code: {
-    cercle: false,
-    traits: [{ d: 'm8 6-6 6 6 6M16 6l6 6-6 6', jointureArrondie: true }],
-  },
-  ai: {
-    cercle: true,
-    traits: [
-      {
-        d: 'M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
-        jointureArrondie: false,
-      },
-    ],
-  },
-  chart: {
-    cercle: false,
-    traits: [
-      { d: 'M3 3v18h18', jointureArrondie: false },
-      { d: 'm7 14 3-3 3 3 5-6', jointureArrondie: true },
-    ],
-  },
-};
 
 interface PresentationMilestone {
   year: string;
@@ -85,7 +56,7 @@ export class PresentationComponent {
     },
   ];
 
-  protected readonly heroLead = $localize`:@@presentationHeroLead:Je m'appelle Tim Moyence — développeur full-stack & IA, freelance à Bordeaux (remote). Six ans manager chez Decathlon avant de me reconvertir au code. J'aide TPE, PME et solopreneurs à transformer un besoin flou en outils nets, robustes et durables — avec une exigence d'ingénierie forte.`;
+  protected readonly heroLead = $localize`:@@presentationHeroLead:Je m’appelle Tim Moyence. Je crée des sites, des applications et des outils à Bordeaux, après six ans comme manager chez Decathlon. Artisans, commerces, petites entreprises\u00a0: vous m’expliquez votre métier, je le traduis en un outil simple, solide et fait pour durer.`;
 
   protected readonly heroMeta: readonly AsiliHeroMetaRow[] = [
     {
@@ -116,11 +87,8 @@ export class PresentationComponent {
 
   protected readonly skillsKicker = $localize`:@@presentationSkillsKicker:Compétences & approche`;
 
-  protected readonly icones = ICONES_COMPETENCES;
-
   protected readonly skills: readonly PresentationSkill[] = [
     {
-      icon: 'code',
       title: $localize`:@@presentationSkill1Title:Sites et applications`,
       desc: $localize`:@@presentationSkill1Desc:Des sites rapides et clairs, des apps mobiles et des outils sur mesure. Construits pour durer, faciles à faire évoluer.`,
       stack: [
@@ -131,17 +99,15 @@ export class PresentationComponent {
       ],
     },
     {
-      icon: 'ai',
       title: $localize`:@@presentationSkill2Title:IA utile & mesurée`,
       desc: $localize`:@@presentationSkill2Desc:L'IA comme levier, pas comme gadget. J'intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
       stack: [
         $localize`:@@presentationSkill2Stack1:Automatisations`,
-        $localize`:@@presentationSkill2Stack2:Agents autonomes`,
+        $localize`:@@presentationSkill2Stack2:Contrôle humain`,
         $localize`:@@presentationSkill2Stack3:Assistants`,
       ],
     },
     {
-      icon: 'chart',
       title: $localize`:@@presentationSkill3Title:Conseil & stratégie`,
       desc: $localize`:@@presentationSkill3Desc:Avant la technique, la direction. Diagnostic, cadrage, priorisation\u00a0: je vous aide à décider quoi construire — et surtout quoi ne pas construire.`,
       stack: [
@@ -154,32 +120,32 @@ export class PresentationComponent {
 
   protected readonly aiMethodKicker = $localize`:@@presentationAiMethodKicker:Ma manière de travailler avec l'IA`;
 
-  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:Je travaille avec plusieurs agents IA\u00a0: un agent par tâche, une relecture croisée, une vérification qui cherche la faille avant de valider. Chaque changement commence par un test qui échoue, et le code est pensé pour durer — même sur mes projets perso.`;
+  protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:J’utilise l’IA comme une petite équipe d’assistants\u00a0: l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.`;
 
   protected readonly aiMethodSteps: readonly AsiliAiMethodStep[] = [
     {
       num: '01',
-      title: $localize`:@@presentationAiMethodStep1Title:Un agent par tâche`,
-      desc: $localize`:@@presentationAiMethodStep1Desc:Découpage clair, chaque agent a un rôle précis.`,
+      title: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
+      desc: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
     },
     {
       num: '02',
-      title: $localize`:@@presentationAiMethodStep2Title:Revue croisée`,
-      desc: $localize`:@@presentationAiMethodStep2Desc:Les agents se relisent\u00a0; rien ne passe sans contrôle.`,
+      title: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
+      desc: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
     },
     {
       num: '03',
-      title: $localize`:@@presentationAiMethodStep3Title:Vérification adversariale`,
-      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche activement à casser avant de valider.`,
+      title: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
+      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
     },
     {
       num: '04',
-      title: $localize`:@@presentationAiMethodStep4Title:Test d’abord, code qui dure`,
-      desc: $localize`:@@presentationAiMethodStep4Desc:Un test qui échoue d’abord\u00a0; une architecture qui tient ensuite.`,
+      title: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
+      desc: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
     },
   ];
 
-  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L'IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
+  protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L’IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
   protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
 
@@ -189,21 +155,12 @@ export class PresentationComponent {
 
   protected readonly milestones: readonly PresentationMilestone[] = [
     {
-      year: $localize`:@@presentationMilestone1Year:2026 →`,
-      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
-      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
+      year: $localize`:@@presentationMilestone4Year:2017–23`,
+      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
+      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
       tags: [
-        $localize`:@@presentationMilestone1Tag2:Musées`,
-        $localize`:@@presentationMilestone1Tag3:IA`,
-      ],
-    },
-    {
-      year: $localize`:@@presentationMilestone2Year:2025`,
-      title: $localize`:@@presentationMilestone2Title:Plateforme SaaS multi-apps`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un socle commun qui réunit plusieurs apps en production\u00a0: le diagnostic gratuit, les formations — avec comptes, RGPD et ressources offertes.`,
-      tags: [
-        $localize`:@@presentationMilestone2Tag1:Plusieurs apps`,
-        $localize`:@@presentationMilestone2Tag2:En production`,
+        $localize`:@@presentationMilestone4Tag1:Équipe`,
+        $localize`:@@presentationMilestone4Tag2:Terrain`,
       ],
     },
     {
@@ -217,12 +174,21 @@ export class PresentationComponent {
       ],
     },
     {
-      year: $localize`:@@presentationMilestone4Year:2017–23`,
-      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: leadership, équipes, priorités, décisions concrètes. La matière première de ma façon de cadrer un projet aujourd'hui.`,
+      year: $localize`:@@presentationMilestone2Year:2025`,
+      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
+      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
       tags: [
-        $localize`:@@presentationMilestone4Tag1:Leadership`,
-        $localize`:@@presentationMilestone4Tag2:Terrain`,
+        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
+        $localize`:@@presentationMilestone2Tag2:En ligne`,
+      ],
+    },
+    {
+      year: $localize`:@@presentationMilestone1Year:2026 →`,
+      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
+      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
+      tags: [
+        $localize`:@@presentationMilestone1Tag2:Musées`,
+        $localize`:@@presentationMilestone1Tag3:IA`,
       ],
     },
   ];
@@ -230,7 +196,7 @@ export class PresentationComponent {
   protected readonly closing: AsiliClosing = {
     faq: {
       kicker: $localize`:@@presentationFaqKicker:Questions fréquentes`,
-      title: $localize`:@@presentationFaqTitle:Ce qu'on me demande souvent.`,
+      title: $localize`:@@presentationFaqTitle:Ce qu’on me demande souvent.`,
       items: [
         {
           question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens\u00a0?`,
@@ -252,7 +218,7 @@ export class PresentationComponent {
     },
     cta: {
       kicker: $localize`:@@presentationCtaKicker:On en parle\u00a0?`,
-      title: $localize`:@@presentationCtaTitle:Votre projet mérite d'être clarifié avant d'être construit.`,
+      title: $localize`:@@presentationCtaTitle:Votre projet mérite d’être clarifié avant d’être construit.`,
       actions: [
         {
           libelle: $localize`:@@presentationCtaPrimary:Démarrer la conversation`,

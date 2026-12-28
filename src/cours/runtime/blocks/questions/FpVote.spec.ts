@@ -264,6 +264,21 @@ describe('FpVote', () => {
     expect(marque(hote, 'histogramme')).toBeNull();
   });
 
+  it('projette le decompte dans la marge de la carte, sans lui prendre de hauteur', () => {
+    presenter();
+    const sansDecompte = hote.getBoundingClientRect().height;
+    hote.resultats = RESULTATS;
+
+    const carte = hote.shadowRoot?.querySelector('.fp-carte')?.getBoundingClientRect();
+    const decompte = marque(hote, 'decompte')?.getBoundingClientRect();
+    const derniere = options(hote).at(-1)?.getBoundingClientRect();
+
+    expect(sansDecompte).toBeGreaterThan(0);
+    expect(hote.getBoundingClientRect().height).toBe(sansDecompte);
+    expect(decompte?.top).toBeGreaterThanOrEqual(derniere?.bottom ?? Number.POSITIVE_INFINITY);
+    expect(decompte?.bottom).toBeLessThanOrEqual(carte?.bottom ?? 0);
+  });
+
   it('projette l histogramme au presentateur une fois le vote clos', () => {
     presenter();
     hote.resultats = RESULTATS;
@@ -289,17 +304,50 @@ describe('FpVote', () => {
     });
   }
 
-  it('M3 · revele au presentateur un vote simple : sa seule question, sa bonne option en vert et son histogramme', () => {
+  function projeterLeCorrige(): void {
     presenter();
     hote.resultats = RESULTATS;
-
     hote.corrige = corrigeDe({ [QUESTION.id]: BONNE_REPONSE });
+  }
+
+  it('M3 · revele au presentateur un vote simple : sa seule question, sa bonne option en vert et son histogramme', () => {
+    projeterLeCorrige();
 
     expect(hote.shadowRoot?.querySelectorAll('legend').length).toBe(1);
     expect(noeudsOmbre(hote, 'histogramme').length).toBe(1);
     expect(
       hote.shadowRoot?.querySelector('[data-option="b"]')?.getAttribute('data-correction'),
     ).toBe('juste');
+  });
+
+  it('au presentateur, remplace a la revelation les options par leurs barres, la bonne marquee', () => {
+    projeterLeCorrige();
+
+    expect(noeudsOmbre(hote, 'option').length).toBe(0);
+    expect(
+      noeudsOmbre(hote, 'barre')
+        .filter((barre) => barre.getAttribute('data-correction') === 'juste')
+        .map((barre) => barre.getAttribute('data-option')),
+    ).toEqual(['b']);
+  });
+
+  it('sur une carte etroite, la piste ne cache pas la marque de la bonne barre', () => {
+    hote.style.display = 'block';
+    hote.style.width = '300px';
+    projeterLeCorrige();
+
+    const barre = hote.shadowRoot?.querySelector<HTMLElement>('[data-correction="juste"]');
+    const piste = barre?.querySelector<HTMLElement>('.fp-vote__barre__piste');
+    if (!barre || !piste) {
+      throw new Error('La bonne barre ou sa piste manque.');
+    }
+    const cadre = barre.getBoundingClientRect();
+    const rail = piste.getBoundingClientRect();
+
+    expect(rail.left - cadre.left).toBeGreaterThanOrEqual(2);
+    expect(rail.top - cadre.top).toBeGreaterThanOrEqual(2);
+    expect(cadre.right - rail.right).toBeGreaterThanOrEqual(2);
+    expect(cadre.bottom - rail.bottom).toBeGreaterThanOrEqual(2);
   });
 
   it('marque comme fausse l option choisie par l etudiant quand ce n est pas la bonne', () => {

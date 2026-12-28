@@ -29,7 +29,7 @@ decrireLeMontageDeLInstantane('B1-03', INSTANTANE_B1_03, {
       ecran: 'B1-03-A1-06-ENFANT-TAS',
       textes: [
         'Un tas par couleur',
-        'regrouper les ventes par canal, puis additionner les montants',
+        'regrouper les bonbons par couleur, puis additionner les montants de chaque tas',
       ],
     },
     { ecran: 'B1-03-A1-07-COURS-CHAMP-CALCULE', textes: ['Le calcul se fait sur les sommes'] },

@@ -31,30 +31,13 @@
   <div class="skills-grid">
     @for (skill of skills; track skill.title) {
       <article class="skill">
-        <div class="s-ic" aria-hidden="true">
-          @let icone = icones[skill.icon];
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            @if (icone.cercle) {
-              <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7" />
-            }
-            @for (trait of icone.traits; track trait.d) {
-              <path
-                [attr.d]="trait.d"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                [attr.stroke-linejoin]="trait.jointureArrondie ? 'round' : null"
-              />
-            }
-          </svg>
-        </div>
         <h3>{{ skill.title }}</h3>
         <p>{{ skill.desc }}</p>
-        <div class="stack">
+        <ul class="stack">
           @for (tech of skill.stack; track tech) {
-            <span>{{ tech }}</span>
+            <li>{{ tech }}</li>
           }
-        </div>
+        </ul>
       </article>
     }
   </div>
@@ -69,34 +52,44 @@
 >
   <h2 heading class="h-xl ai-method-title">
     <ng-container i18n="@@presentationAiMethodHeading"
-      >L'IA amplifie une expertise. Elle ne la <em>remplace pas</em>.</ng-container
+      >L’IA amplifie une expertise. Elle ne la <em>remplace pas</em>.</ng-container
     >
   </h2>
 </app-asili-ai-method>
 
-<section class="section-pad" appAsiliSectionTete [kicker]="timelineKicker">
-  <h2 class="h-lg" i18n="@@presentationTimelineHeading">
-    Quelques jalons,<br />racontés simplement.
-  </h2>
-  <a class="link-arrow" routerLink="/projets">
-    {{ timelineHeadLink }} <span aria-hidden="true">→</span>
-  </a>
-  <ol class="timeline">
-    @for (item of milestones; track item.title) {
-      <li class="tl-item">
-        <div class="tl-year">{{ item.year }}</div>
-        <div>
-          <h3>{{ item.title }}</h3>
-          <p [innerHTML]="item.descHtml"></p>
-          <div class="tl-tags">
-            @for (tag of item.tags; track tag) {
-              <span>{{ tag }}</span>
-            }
-          </div>
-        </div>
-      </li>
-    }
-  </ol>
-</section>
-
-<app-asili-closing [contenu]="closing" />
+<app-asili-closing [contenu]="closing">
+  <section class="section-pad" appAsiliSectionTete [kicker]="timelineKicker">
+    <h2 class="h-lg" i18n="@@presentationTimelineHeading">
+      Quelques jalons,<br />racontés simplement.
+    </h2>
+    <a class="link-arrow" routerLink="/projets">
+      {{ timelineHeadLink }} <span aria-hidden="true">→</span>
+    </a>
+    <div class="parcours">
+      <svg
+        class="timeline-traits"
+        viewBox="0 0 4 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polyline points="0,100 1,42 2,66 3,0" />
+      </svg>
+      <ol class="timeline">
+        @for (item of milestones; track item.title) {
+          <li class="tl-item">
+            <div class="tl-year">{{ item.year }}</div>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p [innerHTML]="item.descHtml"></p>
+              <div class="tl-tags">
+                @for (tag of item.tags; track tag) {
+                  <span>{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</app-asili-closing>

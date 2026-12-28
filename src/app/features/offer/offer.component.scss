@@ -31,14 +31,14 @@
 
 .formule-promesse {
   margin: 0;
-  color: var(--ink-mute);
+  color: var(--text-mute);
 }
 
 .formule-prix {
   @include mono.police;
   margin: 0;
   font-size: 0.875rem;
-  color: var(--teal-deep);
+  color: var(--accent-text);
 }
 
 .inclus-grille {
@@ -60,7 +60,7 @@
     gap: 8px var(--s-4);
     align-items: baseline;
     padding-block: 22px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border);
   }
 
   h3 {
@@ -71,7 +71,7 @@
 
   p {
     margin: 0;
-    color: var(--ink-mute);
+    color: var(--text-mute);
   }
 }
 
@@ -82,8 +82,9 @@
   align-items: center;
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--r-lg);
-  background: var(--ink);
-  color: var(--brume);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-strong);
   text-decoration: none;
 
   .arrow {
@@ -117,7 +118,7 @@
 }
 
 .diagnostic-texte {
-  color: rgba(238, 243, 248, 0.78);
+  color: var(--text);
   max-width: 60ch;
 }
 

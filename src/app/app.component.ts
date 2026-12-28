@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import type { ActivatedRouteSnapshot } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import type { ActivatedRouteSnapshot, Data } from '@angular/router';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AdresseAVerifierComponent } from './shared/components/auth/adresse-a-verifier/adresse-a-verifier.component';
@@ -13,13 +13,20 @@ import { SeoManagerComponent } from './shared/components/seo-manager.component';
 import { SessionRetryComponent } from './shared/components/auth/session-retry/session-retry.component';
 import { SkipLinkComponent } from './shared/components/skip-link.component';
 
-function porteLaCoquille(racine: ActivatedRouteSnapshot): boolean {
+type FondDePage = 'nuit' | 'feuille' | 'jour';
+
+function donneesDeLaPage(racine: ActivatedRouteSnapshot): Data {
   let route = racine;
   while (route.firstChild) {
     route = route.firstChild;
   }
-  return route.data['coquille'] !== false;
+  return route.data;
 }
+
+const porteLaCoquille = (donnees: Data): boolean => donnees['coquille'] !== false;
+
+const fondDeLaPage = (donnees: Data): FondDePage =>
+  porteLaCoquille(donnees) ? ((donnees['fond'] as FondDePage | undefined) ?? 'feuille') : 'jour';
 
 @Component({
   selector: 'app-root',
@@ -57,7 +64,7 @@ function porteLaCoquille(racine: ActivatedRouteSnapshot): boolean {
       </main>
       @if (coquille()) {
         <app-footer></app-footer>
-        @defer (on idle) {
+        @defer (on idle; on timer(2s)) {
           <app-cookie-banner></app-cookie-banner>
         }
       }
@@ -74,6 +81,7 @@ function porteLaCoquille(racine: ActivatedRouteSnapshot): boolean {
       }
     `,
   ],
+  host: { '(mousedown)': 'garderLeBoutonSousLaSouris($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
@@ -81,11 +89,27 @@ export class AppComponent {
 
   private readonly router = inject(Router);
 
-  protected readonly coquille = toSignal(
-    this.router.events.pipe(
-      filter((evenement) => evenement instanceof NavigationEnd),
-      map(() => porteLaCoquille(this.router.routerState.snapshot.root)),
-    ),
-    { initialValue: true },
+  private readonly document = inject(DOCUMENT);
+
+  private readonly pagesOuvertes = this.router.events.pipe(
+    filter((evenement) => evenement instanceof NavigationEnd),
+    map(() => donneesDeLaPage(this.router.routerState.snapshot.root)),
   );
+
+  protected readonly coquille = toSignal(this.pagesOuvertes.pipe(map(porteLaCoquille)), {
+    initialValue: true,
+  });
+
+  protected garderLeBoutonSousLaSouris(appui: MouseEvent): void {
+    if (!matchMedia('(hover: hover)').matches) return;
+    if (appui.target instanceof Element && appui.target.closest('form [type="submit"]')) {
+      appui.preventDefault();
+    }
+  }
+
+  constructor() {
+    this.pagesOuvertes
+      .pipe(map(fondDeLaPage), takeUntilDestroyed())
+      .subscribe((fond) => this.document.documentElement.setAttribute('data-fond', fond));
+  }
 }

@@ -47,8 +47,8 @@
 
 .step .ix {
   @include mono.police;
-  font-size: 0.6875rem;
-  color: var(--teal-deep);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
   display: inline-block;
   margin-top: 22px;
 }
@@ -67,21 +67,43 @@
   @include mono.police;
   display: inline-block;
   margin-top: 22px;
-  font-size: 0.6875rem;
-  color: var(--teal-deep);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
 }
 
 .step .livrable {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-size: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--text);
 }
 
 .step p {
   font-size: 0.9375rem;
-  color: var(--ink-mute);
+  color: var(--text-mute);
+}
+
+@media (min-width: 1024px) {
+  .step:nth-child(1) {
+    margin-top: 110px;
+  }
+
+  .step:nth-child(2) {
+    margin-top: 40px;
+  }
+
+  .step:nth-child(3) {
+    margin-top: 130px;
+  }
+
+  .step:nth-child(4) {
+    margin-top: 70px;
+  }
+
+  .step:last-child {
+    margin-top: 0;
+  }
 }
 
 @include bp.tablet {
@@ -96,7 +118,75 @@
 }
 
 @include bp.mobile {
+  .method-head {
+    margin-bottom: var(--s-4);
+  }
+
   .method-steps {
     grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: var(--s-3);
+    align-content: start;
+    padding: 0;
+  }
+
+  .step > * {
+    grid-column: 2;
+  }
+
+  .step .num {
+    grid-area: 1 / 1 / span 5;
+  }
+
+  .step :is(.ix, .duree, h3:nth-child(2)) {
+    margin-top: 0;
+  }
+}
+
+.method--bref {
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-4) clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .method-head {
+    margin-bottom: 0;
+  }
+
+  .method-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .step:nth-child(n) {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    column-gap: var(--s-3);
+    align-items: center;
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step > :nth-child(n) {
+    grid-area: auto;
+    margin: 0;
+  }
+
+  .step .duree {
+    order: 1;
+  }
+}
+
+@include bp.tablet {
+  .method--bref .wrap {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

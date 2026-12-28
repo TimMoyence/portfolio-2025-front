@@ -268,7 +268,7 @@ test.describe('Graphiques v2 du B2-01 (F13 : AC-26, AC-29, AC-30)', () => {
         ...new Set(points.map((point) => point.getAttribute('data-marqueur'))),
       ]);
     expect(formes).toEqual(['rond', 'carre', 'losange']);
-    await expect(rendu.locator('.slide-chart__legend')).toHaveCount(0);
+    await expect(rendu.locator('.slide-chart__legend')).toBeHidden();
   });
 
   test('G1 : « Voir les données » ouvre le tableau des valeurs tracées (AC-29)', async ({

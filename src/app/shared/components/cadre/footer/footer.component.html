@@ -2,14 +2,7 @@
   <div class="asili-footer__inner">
     <div class="asili-footer__grid">
       <div class="asili-footer__brand">
-        <a
-          class="asili-logo"
-          routerLink="/"
-          aria-label="Asili Design — accueil"
-          i18n-aria-label="footer.logo.alt|Footer logo alt@@footerLogoAlt"
-        >
-          <app-marque />
-        </a>
+        <a app-marque routerLink="/" i18n="@@NavbarCompanyTitle">Asili Design</a>
         <p class="asili-footer__baseline">{{ brandBaseline }}</p>
 
         <ul class="asili-footer__social">
@@ -40,7 +33,7 @@
       @for (column of navColumns; track $index) {
         <nav class="asili-footer__col" [attr.aria-label]="column.heading">
           @if (column.heading) {
-            <h4 class="asili-footer__heading">{{ column.heading }}</h4>
+            <h2 class="asili-footer__heading">{{ column.heading }}</h2>
           }
           <ul class="asili-footer__list" data-testid="footer-column">
             @for (link of column.links; track $index) {

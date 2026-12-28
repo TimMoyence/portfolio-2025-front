@@ -1,0 +1,1963 @@
+{
+  "graine": 0,
+  "empreinte": "d1184221b5d00d78b258506042bddf463c22d27fe5e80ddbb00c909cc411259d",
+  "sujet": {
+    "id": "b3-01-donnee-brute-decision",
+    "titre": "Expert Data : de la donnée brute à la décision",
+    "niveau": "B3",
+    "duree": 176,
+    "concepts": [
+      "reference-de-cellule",
+      "jeu-de-donnees",
+      "cle-et-relation",
+      "granularite",
+      "qualite-des-donnees",
+      "nettoyage",
+      "recherche-dans-une-table",
+      "agregation-conditionnelle",
+      "calcul-sur-dates",
+      "indicateur-statistique",
+      "tableau-croise-dynamique",
+      "choix-du-graphique",
+      "tableau-de-bord"
+    ],
+    "ecrans": [
+      {
+        "id": "B3-01-A1-09-VOTE-CA-TEXTE",
+        "type": "fp-vote",
+        "titre": "Vote : un CA aligné à gauche",
+        "duree": 2,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b3-01-a1-ca-texte",
+            "enonce": "Dans la colonne ca_ht, une cellule affiche « 1 150,00 € », alignée à gauche. Que fait =SOMME(L:L) de cette cellule ?",
+            "options": [
+              {
+                "id": "elle-affiche-une-erreur-valeur-09701c18",
+                "libelle": "Elle affiche une erreur #VALEUR!"
+              },
+              {
+                "id": "elle-l-ignore-sans-aucun-message-91c3e7b3",
+                "libelle": "Elle l’ignore, sans aucun message"
+              },
+              {
+                "id": "elle-l-ajoute-au-total-a8577e65",
+                "libelle": "Elle l’ajoute au total"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "B3-01-A1-13-TRI-ANOMALIES",
+        "type": "fp-cardsort",
+        "titre": "Exercice 3 — Classer les anomalies",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "plan": {
+            "id": "b3-01-a1-anomalies",
+            "intitule": "Classez chaque anomalie du fichier dans la grille de la qualité des données.",
+            "cartes": [
+              {
+                "id": "ville-mal-ecrite",
+                "libelle": "Ville écrite « BORDEAUX » ou entourée d’espaces"
+              },
+              {
+                "id": "ligne-en-double",
+                "libelle": "Ligne exportée deux fois, à l’identique"
+              },
+              {
+                "id": "prix-dix-fois",
+                "libelle": "Prix unitaire égal à dix fois le prix catalogue"
+              },
+              {
+                "id": "produit-inconnu",
+                "libelle": "produit_id absent du référentiel Produits"
+              },
+              {
+                "id": "client-en-double",
+                "libelle": "Deux client_id pour la même raison sociale dans la même ville"
+              },
+              {
+                "id": "ca-mal-calcule",
+                "libelle": "ca_ht saisi sans appliquer la remise de la ligne"
+              },
+              {
+                "id": "livraison-avant-commande",
+                "libelle": "Livraison antérieure à la commande"
+              },
+              {
+                "id": "quantite-negative",
+                "libelle": "Quantité négative"
+              },
+              {
+                "id": "date-autre-systeme",
+                "libelle": "Date « 08/04/26 » venue d’un autre système"
+              },
+              {
+                "id": "ca-en-texte",
+                "libelle": "ca_ht stocké en texte : « 1 150,00 € »"
+              }
+            ],
+            "categories": [
+              {
+                "id": "faux-automatique",
+                "libelle": "Faux · correction automatique"
+              },
+              {
+                "id": "faux-humain",
+                "libelle": "Faux · à demander à un humain"
+              },
+              {
+                "id": "suspect-automatique",
+                "libelle": "Suspect · correction automatique"
+              },
+              {
+                "id": "suspect-humain",
+                "libelle": "Suspect · à demander à un humain"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["qualite-des-donnees"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 8,
+              "modalite": "binome",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-01-A3-12-CAHIER-DE-REGLES",
+        "type": "fp-pro",
+        "titre": "Cahier de règles : niveaux 5 et 6, puis relecture",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B3-01-A3-12-CAHIER-DE-REGLES",
+            "metier": "Analyste data — Norvane Équipement (réseau de 12 agences)",
+            "situation": "Règles dites avant les pauses : niveau 1 « Je relie les tables par un identifiant, jamais par un libellé » ; niveau 2 « Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux et je demande » ; niveau 3 « Avant la fonction, je nomme la famille du problème » ; niveau 4 « Je travaille sur un tableau structuré, jamais sur une plage fixe ».",
+            "geste": "Écrivez une règle pour le niveau 5 et une pour le niveau 6, puis choisissez parmi les six celle que l’agent de la séance 2 recevra en premier.",
+            "consequence": "Une règle que l’agent n’a pas reçue, il ne l’appliquera pas.",
+            "questionsLibres": [
+              {
+                "id": "b3-01-a3-regles:regle-visualiser",
+                "question": "Niveau 5 · Visualiser : votre règle avant de choisir un graphique.",
+                "placeholder": "Avant le graphique, je…"
+              },
+              {
+                "id": "b3-01-a3-regles:regle-decider",
+                "question": "Niveau 6 · Décider : votre règle pour écrire une recommandation.",
+                "placeholder": "Je recommande…"
+              },
+              {
+                "id": "b3-01-a3-regles:regle-la-plus-utile",
+                "question": "Parmi les six règles de la séance, laquelle confieriez-vous en premier à un agent, et pourquoi ?",
+                "placeholder": "La règle du niveau … parce que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["choix-du-graphique", "tableau-de-bord"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 4,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+        "type": "fp-story",
+        "titre": "L’IA analyste, tous ensemble",
+        "duree": 30,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+              "renderer": "prompt",
+              "props": {
+                "title": "L’IA analyste, tous ensemble",
+                "subtitle": "Le formateur colle ce prompt dans son IA, avec le classeur ; la classe compare ses chiffres aux vôtres.",
+                "prompt": "Rôle\nTu es analyste data pour Norvane Équipement, un réseau de 12 agences.\n\nDonnées\nLe classeur joint, la reprise nettoyée de l’export des ventes :\n- Commandes (colonnes A à M) : une ligne par produit commandé ; date_commande, date_livraison, agence_id, produit_id, quantite, ca_ht ;\n- Quarantaine : les lignes douteuses, à laisser de côté ;\n- Clients ; Agences (agence_id, ville, region) ; Produits (produit_id, categorie, cout_unitaire) ; Objectifs.\nDéfinitions :\n- date promise = 5 jours ouvrés après date_commande ;\n- délai = jours ouvrés entre date_commande et date_livraison, jour de commande exclu, sans jours fériés ;\n- marge = ca_ht − quantite × cout_unitaire, cout_unitaire pris dans Produits.\n\nRègles\n1. Je relie les tables par un identifiant, jamais par un libellé.\n2. Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux, je ne supprime rien.\n3. J’écris la période dans chaque critère, la même pour le chiffre et pour sa comparaison.\n4. Pour un délai typique je prends la médiane ; pour un taux, le ratio des sommes.\n5. J’écris le dénominateur de chaque pourcentage.\n6. Je montre la méthode de chaque chiffre et le nombre de lignes retenues.\n\nQuestions\nQ1. CA HT de Rennes (AG06) en informatique, de janvier à septembre 2026, en euros.\nQ2. Délai médian de livraison de Strasbourg (AG12) en 2026, en jours ouvrés.\nQ3. Nombre de lignes du réseau commandées en 2026 et livrées après leur date promise.\nQ4. Part de l’informatique dans le CA HT de Rennes (AG06), de janvier à septembre 2026, en %.\nQ5. Évolution du CA HT du réseau de janvier à septembre 2026 par rapport aux mêmes mois de 2025, en %.\nQ6. Taux de marque de Marseille (AG09), marge ÷ CA HT, de janvier à septembre 2026, en %.\n\nFormat\nUn tableau : question, chiffre, méthode ou code, lignes retenues."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["ia-analyste"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 30,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "pieceJointe": {
+          "libelle": "Classeur de reprise nettoyé",
+          "reservee": true
+        }
+      },
+      {
+        "id": "B3-03-A1-04-PAGE-IMPORTER",
+        "type": "fp-story",
+        "titre": "Page : importer un texte brut",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-04-PAGE-IMPORTER",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-04-PAGE-IMPORTER",
+              "renderer": "page",
+              "props": {
+                "title": "Page : importer un texte brut",
+                "page": {
+                  "orientation": "portrait",
+                  "marks": true,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "RAPPORT D’ACTIVITÉ DU FOURNIL DU PORT"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "empty",
+                      "runs": [],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "empty",
+                      "runs": []
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf arrive en mars."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word, marques de paragraphe affichées : le texte importé est en style Normal, un paragraphe vide sépare chaque ligne.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › Objet › Texte d’un fichier, ou clic droit › Options de collage › Conserver uniquement le texte pour coller le texte seul.",
+                  "Le piège : coller par Ctrl + V une page web ou un courriel : sa police et ses couleurs entrent avec le texte.",
+                  "Exemple : le rapport du Fournil du Port, exemple inventé, arrive en Normal, un paragraphe vide entre deux lignes."
+                ],
+                "items": [
+                  "Pastille 1 → le texte entre en style Normal",
+                  "Pastille 2 → la ligne vide du fichier devient un paragraphe vide",
+                  "Pastille 3 → la police est celle du document, pas de la source"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["texte-brut"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A1-08-PAGE-CARACTERES",
+        "type": "fp-story",
+        "titre": "Page : mettre en forme les caractères",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-08-PAGE-CARACTERES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-08-PAGE-CARACTERES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : mettre en forme les caractères",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de brioches battent un "
+                        },
+                        {
+                          "text": "record",
+                          "bold": true
+                        },
+                        {
+                          "text": " en avril."
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "La farine vient du "
+                        },
+                        {
+                          "text": "Moulin de Kerlann",
+                          "italic": true
+                        },
+                        {
+                          "text": ", livrée le "
+                        },
+                        {
+                          "text": "3 mai",
+                          "underline": true
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf réduit la cuisson de "
+                        },
+                        {
+                          "text": "dix minutes",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 3
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un mot en gras, un nom en italique, une date soulignée, deux mots en couleur.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Police : police, taille, Gras Ctrl + G, Italique Ctrl + I, Souligné Ctrl + U, couleur ; Maj + F3 change la casse ; Ctrl + Espace retire la mise en forme directe.",
+                  "Le piège : créer un style pour un seul mot : une mise en forme directe suffit.",
+                  "Exemple : dans le rapport inventé, « record » en gras, le nom du moulin en italique."
+                ],
+                "items": [
+                  "Pastille 1 → le gras marque un mot, à la main",
+                  "Pastille 2 → italique et souligné, sur le mot seul",
+                  "Pastille 3 → la couleur, prise dans le thème"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-caracteres"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+        "type": "fp-story",
+        "titre": "Page : aligner, retirer, espacer",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-02-PAGE-PARAGRAPHES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : aligner, retirer, espacer",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "title",
+                      "align": "center",
+                      "runs": [
+                        {
+                          "text": "Rapport d’activité 2026"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "indent": true,
+                      "runs": [
+                        {
+                          "text": "Le fournil a cuit plus de pain que jamais, malgré un hiver doux qui a ralenti les ventes de viennoiseries."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "2. Les projets"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "runs": [
+                        {
+                          "text": "Ouvrir un second fournil à Lorient."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un titre centré, un paragraphe justifié en retrait, un titre de partie lié au paragraphe qui le suit.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Paragraphe : alignement (Ctrl + L, E, R, J), retraits, interligne, espacement avant et après ; onglet Enchaînements.",
+                  "Le piège : décaler par des espaces ou espacer par une ligne vide : tout bouge au moindre changement.",
+                  "Exemple : corps justifié, 6 points après chaque paragraphe, titre lié au paragraphe suivant, dans le rapport inventé."
+                ],
+                "items": [
+                  "Pastille 1 → l’alignement centré",
+                  "Pastille 2 → justifié, avec un retrait de première ligne",
+                  "Pastille 3 → Paragraphes solidaires : le titre reste avec la suite"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-paragraphes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+        "type": "fp-story",
+        "titre": "Page : en-tête et pied de page",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+              "renderer": "page",
+              "props": {
+                "title": "Page : en-tête et pied de page",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · Rapport 2026 · exemple inventé"
+                      }
+                    ],
+                    "marker": 1
+                  },
+                  "footer": {
+                    "style": "normal",
+                    "align": "center",
+                    "runs": [
+                      {
+                        "text": "15/06/2026",
+                        "field": true
+                      }
+                    ],
+                    "marker": 3
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "1. Bilan de l’année"
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un en-tête aligné à droite, un titre de partie, et en pied une date insérée par un champ.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › En-tête ou Pied de page, ou double-clic dans la marge ; cochez Première page différente ; Insertion › Date et heure, Mettre à jour automatiquement.",
+                  "Le piège : laisser en-tête et numéro sur la page de titre.",
+                  "Exemple : en-tête « Fournil du Port · Rapport 2026 » à droite, date en pied, page de titre sans en-tête."
+                ],
+                "items": [
+                  "Pastille 1 → l’en-tête, répété sur chaque page",
+                  "Pastille 2 → le corps, que l’en-tête ne touche pas",
+                  "Pastille 3 → la date, un champ qui se met à jour"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+        "type": "fp-story",
+        "titre": "Page : marges, orientation et sections",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+              "renderer": "page",
+              "props": {
+                "title": "Page : marges, orientation et sections",
+                "page": {
+                  "orientation": "landscape",
+                  "marginMarker": 1,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "3. Annexe"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "table",
+                      "rows": [
+                        ["Produit", "Janvier", "Février", "Mars"],
+                        ["Baguette", "4 210", "3 980", "4 450"],
+                        ["Brioche", "610", "590", "720"]
+                      ],
+                      "marker": 2
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word en paysage : une marge marquée, un titre d’annexe et un large tableau de ventes mensuelles.",
+                "paragraphs": [
+                  "Syntaxe : Mise en page › Marges, Orientation ; Mise en page › Sauts › Page suivante crée une section.",
+                  "Le piège : passer en paysage après un simple saut de page : tout le document bascule.",
+                  "Exemple : l’annexe du rapport inventé en paysage, seule dans sa section, marges de 2 cm."
+                ],
+                "items": [
+                  "Pastille 1 → la marge, réglée par section",
+                  "Pastille 2 → le tableau large, qui demande le paysage",
+                  "Pastille 3 → la section de l’annexe, après un saut Page suivante"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "deroule": {
+    "id": "b3-01-donnee-brute-decision",
+    "titre": "Expert Data : de la donnée brute à la décision",
+    "niveau": "B3",
+    "duree": 176,
+    "concepts": [
+      "reference-de-cellule",
+      "jeu-de-donnees",
+      "cle-et-relation",
+      "granularite",
+      "qualite-des-donnees",
+      "nettoyage",
+      "recherche-dans-une-table",
+      "agregation-conditionnelle",
+      "calcul-sur-dates",
+      "indicateur-statistique",
+      "tableau-croise-dynamique",
+      "choix-du-graphique",
+      "tableau-de-bord"
+    ],
+    "ecrans": [
+      {
+        "id": "B3-01-A1-09-VOTE-CA-TEXTE",
+        "type": "fp-vote",
+        "titre": "Vote : un CA aligné à gauche",
+        "duree": 2,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b3-01-a1-ca-texte",
+            "enonce": "Dans la colonne ca_ht, une cellule affiche « 1 150,00 € », alignée à gauche. Que fait =SOMME(L:L) de cette cellule ?",
+            "options": [
+              {
+                "id": "elle-affiche-une-erreur-valeur-09701c18",
+                "libelle": "Elle affiche une erreur #VALEUR!"
+              },
+              {
+                "id": "elle-l-ignore-sans-aucun-message-91c3e7b3",
+                "libelle": "Elle l’ignore, sans aucun message"
+              },
+              {
+                "id": "elle-l-ajoute-au-total-a8577e65",
+                "libelle": "Elle l’ajoute au total"
+              }
+            ]
+          }
+        },
+        "notes": "• Faire repérer dans le fichier une cellule de ca_ht alignée à gauche : l’indice d’un texte.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b3-01-a1-ca-texte",
+            "bonneReponse": "Elle l’ignore, sans aucun message",
+            "optionId": "elle-l-ignore-sans-aucun-message-91c3e7b3",
+            "confusions": [
+              {
+                "id": "texte-pris-pour-nombre",
+                "libelle": "Additionner une colonne dont certains nombres sont du texte : la somme les ignore sans prévenir."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b3-01-a1-ca-texte",
+            "enonce": "Dans la colonne ca_ht, une cellule affiche « 1 150,00 € », alignée à gauche. Que fait =SOMME(L:L) de cette cellule ?",
+            "options": [
+              {
+                "id": "elle-affiche-une-erreur-valeur-09701c18",
+                "libelle": "Elle affiche une erreur #VALEUR!"
+              },
+              {
+                "id": "elle-l-ignore-sans-aucun-message-91c3e7b3",
+                "libelle": "Elle l’ignore, sans aucun message"
+              },
+              {
+                "id": "elle-l-ajoute-au-total-a8577e65",
+                "libelle": "Elle l’ajoute au total"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-01-A1-13-TRI-ANOMALIES",
+        "type": "fp-cardsort",
+        "titre": "Exercice 3 — Classer les anomalies",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "plan": {
+            "id": "b3-01-a1-anomalies",
+            "intitule": "Classez chaque anomalie du fichier dans la grille de la qualité des données.",
+            "cartes": [
+              {
+                "id": "ville-mal-ecrite",
+                "libelle": "Ville écrite « BORDEAUX » ou entourée d’espaces"
+              },
+              {
+                "id": "ligne-en-double",
+                "libelle": "Ligne exportée deux fois, à l’identique"
+              },
+              {
+                "id": "prix-dix-fois",
+                "libelle": "Prix unitaire égal à dix fois le prix catalogue"
+              },
+              {
+                "id": "produit-inconnu",
+                "libelle": "produit_id absent du référentiel Produits"
+              },
+              {
+                "id": "client-en-double",
+                "libelle": "Deux client_id pour la même raison sociale dans la même ville"
+              },
+              {
+                "id": "ca-mal-calcule",
+                "libelle": "ca_ht saisi sans appliquer la remise de la ligne"
+              },
+              {
+                "id": "livraison-avant-commande",
+                "libelle": "Livraison antérieure à la commande"
+              },
+              {
+                "id": "quantite-negative",
+                "libelle": "Quantité négative"
+              },
+              {
+                "id": "date-autre-systeme",
+                "libelle": "Date « 08/04/26 » venue d’un autre système"
+              },
+              {
+                "id": "ca-en-texte",
+                "libelle": "ca_ht stocké en texte : « 1 150,00 € »"
+              }
+            ],
+            "categories": [
+              {
+                "id": "faux-automatique",
+                "libelle": "Faux · correction automatique"
+              },
+              {
+                "id": "faux-humain",
+                "libelle": "Faux · à demander à un humain"
+              },
+              {
+                "id": "suspect-automatique",
+                "libelle": "Suspect · correction automatique"
+              },
+              {
+                "id": "suspect-humain",
+                "libelle": "Suspect · à demander à un humain"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["qualite-des-donnees"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 8,
+              "modalite": "binome",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• Réflexion : rappeler les deux questions de la grille avant de trier.\n• Pièges : corriger seul une date douteuse ; renvoyer à un humain une erreur que le fichier corrige.\n• Corriger case par case ; finir par la case vide.\n• Transition : « Au travail sur le vrai fichier : exercice 4. »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [],
+        "questions": [
+          {
+            "id": "b3-01-a1-anomalies",
+            "enonce": "Classez chaque anomalie du fichier dans la grille de la qualité des données.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": {
+          "type": "classement",
+          "attendus": [
+            {
+              "carteId": "ville-mal-ecrite",
+              "categorieId": "faux-automatique",
+              "justification": "erreur certaine ; SUPPRESPACE et NOMPROPRE la corrigent"
+            },
+            {
+              "carteId": "ca-en-texte",
+              "categorieId": "faux-automatique",
+              "justification": "erreur certaine ; SUBSTITUE puis CNUM la corrigent"
+            },
+            {
+              "carteId": "ligne-en-double",
+              "categorieId": "faux-automatique",
+              "justification": "doublon exact : Supprimer les doublons, toutes colonnes cochées"
+            },
+            {
+              "carteId": "ca-mal-calcule",
+              "categorieId": "faux-automatique",
+              "justification": "la bonne valeur se recalcule depuis la ligne"
+            },
+            {
+              "carteId": "produit-inconnu",
+              "categorieId": "faux-humain",
+              "justification": "erreur certaine, mais le bon produit n’est pas dans le fichier"
+            },
+            {
+              "carteId": "livraison-avant-commande",
+              "categorieId": "faux-humain",
+              "justification": "impossible, mais laquelle des deux dates est fausse ?"
+            },
+            {
+              "carteId": "date-autre-systeme",
+              "categorieId": "suspect-humain",
+              "justification": "8 avril ou 4 août ? Seul l’émetteur le sait"
+            },
+            {
+              "carteId": "quantite-negative",
+              "categorieId": "suspect-humain",
+              "justification": "erreur de saisie ou avoir : on demande"
+            },
+            {
+              "carteId": "prix-dix-fois",
+              "categorieId": "suspect-humain",
+              "justification": "faute de virgule ou produit sur mesure : on demande"
+            },
+            {
+              "carteId": "client-en-double",
+              "categorieId": "suspect-humain",
+              "justification": "doublon ou deux établissements : on demande"
+            }
+          ]
+        },
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "faux-automatique",
+            "texte": "Ville mal écrite, nombre en texte, doublon exact, ca_ht mal calculé : l’erreur est certaine et la bonne valeur se déduit du fichier. On corrige par formule, dans une nouvelle colonne ; le doublon exact se retire par Supprimer les doublons, sur une copie."
+          },
+          {
+            "reference": "faux-humain",
+            "texte": "Produit inconnu, livraison avant la commande : l’erreur est certaine, mais la bonne valeur n’est pas dans le fichier. On signale et on demande."
+          },
+          {
+            "reference": "suspect-automatique",
+            "texte": "Case vide : une donnée douteuse ne se corrige jamais seule. Lire « 08/04/26 » jour d’abord, c’est parier sur le format."
+          },
+          {
+            "reference": "suspect-humain",
+            "texte": "Date d’un autre système, quantité négative, prix dix fois trop élevé, client en double : peut-être une erreur, peut-être un avoir, un produit sur mesure ou deux établissements. On signale et on demande."
+          }
+        ]
+      },
+      {
+        "id": "B3-01-A3-12-CAHIER-DE-REGLES",
+        "type": "fp-pro",
+        "titre": "Cahier de règles : niveaux 5 et 6, puis relecture",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B3-01-A3-12-CAHIER-DE-REGLES",
+            "metier": "Analyste data — Norvane Équipement (réseau de 12 agences)",
+            "situation": "Règles dites avant les pauses : niveau 1 « Je relie les tables par un identifiant, jamais par un libellé » ; niveau 2 « Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux et je demande » ; niveau 3 « Avant la fonction, je nomme la famille du problème » ; niveau 4 « Je travaille sur un tableau structuré, jamais sur une plage fixe ».",
+            "geste": "Écrivez une règle pour le niveau 5 et une pour le niveau 6, puis choisissez parmi les six celle que l’agent de la séance 2 recevra en premier.",
+            "consequence": "Une règle que l’agent n’a pas reçue, il ne l’appliquera pas.",
+            "questionsLibres": [
+              {
+                "id": "b3-01-a3-regles:regle-visualiser",
+                "question": "Niveau 5 · Visualiser : votre règle avant de choisir un graphique.",
+                "placeholder": "Avant le graphique, je…"
+              },
+              {
+                "id": "b3-01-a3-regles:regle-decider",
+                "question": "Niveau 6 · Décider : votre règle pour écrire une recommandation.",
+                "placeholder": "Je recommande…"
+              },
+              {
+                "id": "b3-01-a3-regles:regle-la-plus-utile",
+                "question": "Parmi les six règles de la séance, laquelle confieriez-vous en premier à un agent, et pourquoi ?",
+                "placeholder": "La règle du niveau … parce que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["choix-du-graphique", "tableau-de-bord"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 4,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 3 min d’écriture individuelle, puis 1 min pour lire deux réponses à la troisième question.\n• Règles modèles, à montrer après la saisie : « Je pose la question avant de choisir le graphique » ; « Je recommande par un constat chiffré, sa cause et une action. »\n• Annoncer la séance 2 : l’agent Data Analyst appliquera les six règles de la séance au prochain export de Nadia.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+        "type": "fp-story",
+        "titre": "L’IA analyste, tous ensemble",
+        "duree": 30,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+              "renderer": "prompt",
+              "props": {
+                "title": "L’IA analyste, tous ensemble",
+                "subtitle": "Le formateur colle ce prompt dans son IA, avec le classeur ; la classe compare ses chiffres aux vôtres.",
+                "prompt": "Rôle\nTu es analyste data pour Norvane Équipement, un réseau de 12 agences.\n\nDonnées\nLe classeur joint, la reprise nettoyée de l’export des ventes :\n- Commandes (colonnes A à M) : une ligne par produit commandé ; date_commande, date_livraison, agence_id, produit_id, quantite, ca_ht ;\n- Quarantaine : les lignes douteuses, à laisser de côté ;\n- Clients ; Agences (agence_id, ville, region) ; Produits (produit_id, categorie, cout_unitaire) ; Objectifs.\nDéfinitions :\n- date promise = 5 jours ouvrés après date_commande ;\n- délai = jours ouvrés entre date_commande et date_livraison, jour de commande exclu, sans jours fériés ;\n- marge = ca_ht − quantite × cout_unitaire, cout_unitaire pris dans Produits.\n\nRègles\n1. Je relie les tables par un identifiant, jamais par un libellé.\n2. Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux, je ne supprime rien.\n3. J’écris la période dans chaque critère, la même pour le chiffre et pour sa comparaison.\n4. Pour un délai typique je prends la médiane ; pour un taux, le ratio des sommes.\n5. J’écris le dénominateur de chaque pourcentage.\n6. Je montre la méthode de chaque chiffre et le nombre de lignes retenues.\n\nQuestions\nQ1. CA HT de Rennes (AG06) en informatique, de janvier à septembre 2026, en euros.\nQ2. Délai médian de livraison de Strasbourg (AG12) en 2026, en jours ouvrés.\nQ3. Nombre de lignes du réseau commandées en 2026 et livrées après leur date promise.\nQ4. Part de l’informatique dans le CA HT de Rennes (AG06), de janvier à septembre 2026, en %.\nQ5. Évolution du CA HT du réseau de janvier à septembre 2026 par rapport aux mêmes mois de 2025, en %.\nQ6. Taux de marque de Marseille (AG09), marge ÷ CA HT, de janvier à septembre 2026, en %.\n\nFormat\nUn tableau : question, chiffre, méthode ou code, lignes retenues."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["ia-analyste"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 30,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "pieceJointe": {
+          "libelle": "Classeur de reprise nettoyé",
+          "reservee": true
+        },
+        "notes": "• 30 min : 3 pour ouvrir l’IA sur le compte du formateur et lui donner le classeur, 2 pour coller le prompt, 15 pour la laisser calculer et lire sa méthode, 10 pour comparer avec la classe.\n• Chiffres de référence, ceux des exercices 3 à 6 : Q1 : 8 342 € ; Q2 : 8 jours ouvrés ; Q3 : 99 lignes ; Q4 : 27,2 % ; Q5 : +8,6 % ; Q6 : 26,9 %.\n• Quand un chiffre de l’IA diffère, faire dire la règle en cause, puis demander à l’IA sa méthode.\n• Transition : « Gardez la fiche mémo de l’IA analyste. »",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-03-A1-04-PAGE-IMPORTER",
+        "type": "fp-story",
+        "titre": "Page : importer un texte brut",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-04-PAGE-IMPORTER",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-04-PAGE-IMPORTER",
+              "renderer": "page",
+              "props": {
+                "title": "Page : importer un texte brut",
+                "page": {
+                  "orientation": "portrait",
+                  "marks": true,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "RAPPORT D’ACTIVITÉ DU FOURNIL DU PORT"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "empty",
+                      "runs": [],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "empty",
+                      "runs": []
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf arrive en mars."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word, marques de paragraphe affichées : le texte importé est en style Normal, un paragraphe vide sépare chaque ligne.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › Objet › Texte d’un fichier, ou clic droit › Options de collage › Conserver uniquement le texte pour coller le texte seul.",
+                  "Le piège : coller par Ctrl + V une page web ou un courriel : sa police et ses couleurs entrent avec le texte.",
+                  "Exemple : le rapport du Fournil du Port, exemple inventé, arrive en Normal, un paragraphe vide entre deux lignes."
+                ],
+                "items": [
+                  "Pastille 1 → le texte entre en style Normal",
+                  "Pastille 2 → la ligne vide du fichier devient un paragraphe vide",
+                  "Pastille 3 → la police est celle du document, pas de la source"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["texte-brut"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Montrer les deux chemins : Insertion › Objet › Texte d’un fichier, et clic droit › Options de collage › Conserver uniquement le texte (sur Mac : Édition › Coller et respecter le style).",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-03-A1-08-PAGE-CARACTERES",
+        "type": "fp-story",
+        "titre": "Page : mettre en forme les caractères",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-08-PAGE-CARACTERES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-08-PAGE-CARACTERES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : mettre en forme les caractères",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de brioches battent un "
+                        },
+                        {
+                          "text": "record",
+                          "bold": true
+                        },
+                        {
+                          "text": " en avril."
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "La farine vient du "
+                        },
+                        {
+                          "text": "Moulin de Kerlann",
+                          "italic": true
+                        },
+                        {
+                          "text": ", livrée le "
+                        },
+                        {
+                          "text": "3 mai",
+                          "underline": true
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf réduit la cuisson de "
+                        },
+                        {
+                          "text": "dix minutes",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 3
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un mot en gras, un nom en italique, une date soulignée, deux mots en couleur.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Police : police, taille, Gras Ctrl + G, Italique Ctrl + I, Souligné Ctrl + U, couleur ; Maj + F3 change la casse ; Ctrl + Espace retire la mise en forme directe.",
+                  "Le piège : créer un style pour un seul mot : une mise en forme directe suffit.",
+                  "Exemple : dans le rapport inventé, « record » en gras, le nom du moulin en italique."
+                ],
+                "items": [
+                  "Pastille 1 → le gras marque un mot, à la main",
+                  "Pastille 2 → italique et souligné, sur le mot seul",
+                  "Pastille 3 → la couleur, prise dans le thème"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-caracteres"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Sur Mac : ⌘ + B, ⌘ + I, ⌘ + U. Reproduire la mise en forme (le pinceau) recopie celle d’un mot sur un autre.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+        "type": "fp-story",
+        "titre": "Page : aligner, retirer, espacer",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-02-PAGE-PARAGRAPHES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : aligner, retirer, espacer",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "title",
+                      "align": "center",
+                      "runs": [
+                        {
+                          "text": "Rapport d’activité 2026"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "indent": true,
+                      "runs": [
+                        {
+                          "text": "Le fournil a cuit plus de pain que jamais, malgré un hiver doux qui a ralenti les ventes de viennoiseries."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "2. Les projets"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "runs": [
+                        {
+                          "text": "Ouvrir un second fournil à Lorient."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un titre centré, un paragraphe justifié en retrait, un titre de partie lié au paragraphe qui le suit.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Paragraphe : alignement (Ctrl + L, E, R, J), retraits, interligne, espacement avant et après ; onglet Enchaînements.",
+                  "Le piège : décaler par des espaces ou espacer par une ligne vide : tout bouge au moindre changement.",
+                  "Exemple : corps justifié, 6 points après chaque paragraphe, titre lié au paragraphe suivant, dans le rapport inventé."
+                ],
+                "items": [
+                  "Pastille 1 → l’alignement centré",
+                  "Pastille 2 → justifié, avec un retrait de première ligne",
+                  "Pastille 3 → Paragraphes solidaires : le titre reste avec la suite"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-paragraphes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Ouvrir la boîte Paragraphe (le petit lanceur du groupe) : onglet Retrait et espacement, onglet Enchaînements.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+        "type": "fp-story",
+        "titre": "Page : en-tête et pied de page",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+              "renderer": "page",
+              "props": {
+                "title": "Page : en-tête et pied de page",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · Rapport 2026 · exemple inventé"
+                      }
+                    ],
+                    "marker": 1
+                  },
+                  "footer": {
+                    "style": "normal",
+                    "align": "center",
+                    "runs": [
+                      {
+                        "text": "15/06/2026",
+                        "field": true
+                      }
+                    ],
+                    "marker": 3
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "1. Bilan de l’année"
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un en-tête aligné à droite, un titre de partie, et en pied une date insérée par un champ.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › En-tête ou Pied de page, ou double-clic dans la marge ; cochez Première page différente ; Insertion › Date et heure, Mettre à jour automatiquement.",
+                  "Le piège : laisser en-tête et numéro sur la page de titre.",
+                  "Exemple : en-tête « Fournil du Port · Rapport 2026 » à droite, date en pied, page de titre sans en-tête."
+                ],
+                "items": [
+                  "Pastille 1 → l’en-tête, répété sur chaque page",
+                  "Pastille 2 → le corps, que l’en-tête ne touche pas",
+                  "Pastille 3 → la date, un champ qui se met à jour"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Double-clic dans la marge du haut pour entrer dans l’en-tête, double-clic dans le corps pour en sortir.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+        "type": "fp-story",
+        "titre": "Page : marges, orientation et sections",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+              "renderer": "page",
+              "props": {
+                "title": "Page : marges, orientation et sections",
+                "page": {
+                  "orientation": "landscape",
+                  "marginMarker": 1,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "3. Annexe"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "table",
+                      "rows": [
+                        ["Produit", "Janvier", "Février", "Mars"],
+                        ["Baguette", "4 210", "3 980", "4 450"],
+                        ["Brioche", "610", "590", "720"]
+                      ],
+                      "marker": 2
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word en paysage : une marge marquée, un titre d’annexe et un large tableau de ventes mensuelles.",
+                "paragraphs": [
+                  "Syntaxe : Mise en page › Marges, Orientation ; Mise en page › Sauts › Page suivante crée une section.",
+                  "Le piège : passer en paysage après un simple saut de page : tout le document bascule.",
+                  "Exemple : l’annexe du rapport inventé en paysage, seule dans sa section, marges de 2 cm."
+                ],
+                "items": [
+                  "Pastille 1 → la marge, réglée par section",
+                  "Pastille 2 → le tableau large, qui demande le paysage",
+                  "Pastille 3 → la section de l’annexe, après un saut Page suivante"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "notes": "• 2 min ; afficher les marques pour voir le saut de section, « Saut de section (page suivante) ».\n• Une section garde ses propres marges, son orientation et son en-tête.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      }
+    ]
+  },
+  "catalogue": {
+    "id": "b3-01-donnee-brute-decision",
+    "titre": "Expert Data : de la donnée brute à la décision",
+    "niveau": "B3",
+    "duree": 176,
+    "concepts": [
+      "reference-de-cellule",
+      "jeu-de-donnees",
+      "cle-et-relation",
+      "granularite",
+      "qualite-des-donnees",
+      "nettoyage",
+      "recherche-dans-une-table",
+      "agregation-conditionnelle",
+      "calcul-sur-dates",
+      "indicateur-statistique",
+      "tableau-croise-dynamique",
+      "choix-du-graphique",
+      "tableau-de-bord"
+    ],
+    "ecrans": [
+      {
+        "id": "B3-01-A1-09-VOTE-CA-TEXTE",
+        "type": "ecran-verrouille",
+        "titre": "Vote : un CA aligné à gauche",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {}
+      },
+      {
+        "id": "B3-01-A1-13-TRI-ANOMALIES",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 3 — Classer les anomalies",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {}
+      },
+      {
+        "id": "B3-01-A3-12-CAHIER-DE-REGLES",
+        "type": "ecran-verrouille",
+        "titre": "Cahier de règles : niveaux 5 et 6, puis relecture",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {}
+      },
+      {
+        "id": "B3-02-A3-04-PROMPT-TOUS-ENSEMBLE",
+        "type": "ecran-verrouille",
+        "titre": "L’IA analyste, tous ensemble",
+        "duree": 30,
+        "interactif": false,
+        "donnees": {}
+      },
+      {
+        "id": "B3-03-A1-04-PAGE-IMPORTER",
+        "type": "fp-story",
+        "titre": "Page : importer un texte brut",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-04-PAGE-IMPORTER",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-04-PAGE-IMPORTER",
+              "renderer": "page",
+              "props": {
+                "title": "Page : importer un texte brut",
+                "page": {
+                  "orientation": "portrait",
+                  "marks": true,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "RAPPORT D’ACTIVITÉ DU FOURNIL DU PORT"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "empty",
+                      "runs": [],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "empty",
+                      "runs": []
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf arrive en mars."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word, marques de paragraphe affichées : le texte importé est en style Normal, un paragraphe vide sépare chaque ligne.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › Objet › Texte d’un fichier, ou clic droit › Options de collage › Conserver uniquement le texte pour coller le texte seul.",
+                  "Le piège : coller par Ctrl + V une page web ou un courriel : sa police et ses couleurs entrent avec le texte.",
+                  "Exemple : le rapport du Fournil du Port, exemple inventé, arrive en Normal, un paragraphe vide entre deux lignes."
+                ],
+                "items": [
+                  "Pastille 1 → le texte entre en style Normal",
+                  "Pastille 2 → la ligne vide du fichier devient un paragraphe vide",
+                  "Pastille 3 → la police est celle du document, pas de la source"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["texte-brut"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A1-08-PAGE-CARACTERES",
+        "type": "fp-story",
+        "titre": "Page : mettre en forme les caractères",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A1-08-PAGE-CARACTERES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A1-08-PAGE-CARACTERES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : mettre en forme les caractères",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de brioches battent un "
+                        },
+                        {
+                          "text": "record",
+                          "bold": true
+                        },
+                        {
+                          "text": " en avril."
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "La farine vient du "
+                        },
+                        {
+                          "text": "Moulin de Kerlann",
+                          "italic": true
+                        },
+                        {
+                          "text": ", livrée le "
+                        },
+                        {
+                          "text": "3 mai",
+                          "underline": true
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Le four neuf réduit la cuisson de "
+                        },
+                        {
+                          "text": "dix minutes",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "marker": 3
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un mot en gras, un nom en italique, une date soulignée, deux mots en couleur.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Police : police, taille, Gras Ctrl + G, Italique Ctrl + I, Souligné Ctrl + U, couleur ; Maj + F3 change la casse ; Ctrl + Espace retire la mise en forme directe.",
+                  "Le piège : créer un style pour un seul mot : une mise en forme directe suffit.",
+                  "Exemple : dans le rapport inventé, « record » en gras, le nom du moulin en italique."
+                ],
+                "items": [
+                  "Pastille 1 → le gras marque un mot, à la main",
+                  "Pastille 2 → italique et souligné, sur le mot seul",
+                  "Pastille 3 → la couleur, prise dans le thème"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-caracteres"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+        "type": "fp-story",
+        "titre": "Page : aligner, retirer, espacer",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-02-PAGE-PARAGRAPHES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-02-PAGE-PARAGRAPHES",
+              "renderer": "page",
+              "props": {
+                "title": "Page : aligner, retirer, espacer",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "title",
+                      "align": "center",
+                      "runs": [
+                        {
+                          "text": "Rapport d’activité 2026"
+                        }
+                      ],
+                      "marker": 1
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "indent": true,
+                      "runs": [
+                        {
+                          "text": "Le fournil a cuit plus de pain que jamais, malgré un hiver doux qui a ralenti les ventes de viennoiseries."
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "2. Les projets"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "normal",
+                      "align": "justify",
+                      "runs": [
+                        {
+                          "text": "Ouvrir un second fournil à Lorient."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un titre centré, un paragraphe justifié en retrait, un titre de partie lié au paragraphe qui le suit.",
+                "paragraphs": [
+                  "Syntaxe : Accueil › Paragraphe : alignement (Ctrl + L, E, R, J), retraits, interligne, espacement avant et après ; onglet Enchaînements.",
+                  "Le piège : décaler par des espaces ou espacer par une ligne vide : tout bouge au moindre changement.",
+                  "Exemple : corps justifié, 6 points après chaque paragraphe, titre lié au paragraphe suivant, dans le rapport inventé."
+                ],
+                "items": [
+                  "Pastille 1 → l’alignement centré",
+                  "Pastille 2 → justifié, avec un retrait de première ligne",
+                  "Pastille 3 → Paragraphes solidaires : le titre reste avec la suite"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-forme-des-paragraphes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+        "type": "fp-story",
+        "titre": "Page : en-tête et pied de page",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-06-PAGE-EN-TETE-PIED",
+              "renderer": "page",
+              "props": {
+                "title": "Page : en-tête et pied de page",
+                "page": {
+                  "orientation": "portrait",
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · Rapport 2026 · exemple inventé"
+                      }
+                    ],
+                    "marker": 1
+                  },
+                  "footer": {
+                    "style": "normal",
+                    "align": "center",
+                    "runs": [
+                      {
+                        "text": "15/06/2026",
+                        "field": true
+                      }
+                    ],
+                    "marker": 3
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "1. Bilan de l’année"
+                        }
+                      ],
+                      "marker": 2
+                    },
+                    {
+                      "style": "normal",
+                      "runs": [
+                        {
+                          "text": "Les ventes de pain progressent au printemps."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word : un en-tête aligné à droite, un titre de partie, et en pied une date insérée par un champ.",
+                "paragraphs": [
+                  "Syntaxe : Insertion › En-tête ou Pied de page, ou double-clic dans la marge ; cochez Première page différente ; Insertion › Date et heure, Mettre à jour automatiquement.",
+                  "Le piège : laisser en-tête et numéro sur la page de titre.",
+                  "Exemple : en-tête « Fournil du Port · Rapport 2026 » à droite, date en pied, page de titre sans en-tête."
+                ],
+                "items": [
+                  "Pastille 1 → l’en-tête, répété sur chaque page",
+                  "Pastille 2 → le corps, que l’en-tête ne touche pas",
+                  "Pastille 3 → la date, un champ qui se met à jour"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      },
+      {
+        "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+        "type": "fp-story",
+        "titre": "Page : marges, orientation et sections",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B3-03-A2-07-PAGE-MISE-EN-PAGE",
+              "renderer": "page",
+              "props": {
+                "title": "Page : marges, orientation et sections",
+                "page": {
+                  "orientation": "landscape",
+                  "marginMarker": 1,
+                  "header": {
+                    "style": "normal",
+                    "align": "right",
+                    "runs": [
+                      {
+                        "text": "Fournil du Port · exemple inventé",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  "blocks": [
+                    {
+                      "style": "heading1",
+                      "runs": [
+                        {
+                          "text": "3. Annexe"
+                        }
+                      ],
+                      "marker": 3
+                    },
+                    {
+                      "style": "table",
+                      "rows": [
+                        ["Produit", "Janvier", "Février", "Mars"],
+                        ["Baguette", "4 210", "3 980", "4 450"],
+                        ["Brioche", "610", "590", "720"]
+                      ],
+                      "marker": 2
+                    }
+                  ]
+                },
+                "pageAlt": "Une page Word en paysage : une marge marquée, un titre d’annexe et un large tableau de ventes mensuelles.",
+                "paragraphs": [
+                  "Syntaxe : Mise en page › Marges, Orientation ; Mise en page › Sauts › Page suivante crée une section.",
+                  "Le piège : passer en paysage après un simple saut de page : tout le document bascule.",
+                  "Exemple : l’annexe du rapport inventé en paysage, seule dans sa section, marges de 2 cm."
+                ],
+                "items": [
+                  "Pastille 1 → la marge, réglée par section",
+                  "Pastille 2 → le tableau large, qui demande le paysage",
+                  "Pastille 3 → la section de l’annexe, après un saut Page suivante"
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["mise-en-page"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

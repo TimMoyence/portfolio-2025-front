@@ -1,0 +1,255 @@
+<article [class]="refaire() ? 'refaire' : 'hypothese'">
+  @if (refaire()) {
+    <h3 class="refaire__titre" i18n="@@hypothese.refaire.titre">À refaire</h3>
+  } @else {
+    <h2 class="hypothese__nom" tabindex="-1">{{ hypothese().nom }}</h2>
+  }
+  <div class="hypothese__cas">
+    <p>{{ hypothese().situation }}</p>
+
+    @if (hypothese().echange; as echange) {
+      <ul class="hypothese__echange">
+        @for (replique of echange; track $index) {
+          <li [attr.data-de]="replique.de">
+            <b>
+              @if (replique.signature) {
+                {{ replique.signature }}
+              } @else if (replique.de === 'lecteur') {
+                <ng-container i18n="@@hypothese.echange.lecteur">Vous</ng-container>
+              } @else {
+                <ng-container i18n="@@hypothese.echange.ia">L’IA</ng-container>
+              }
+            </b>
+            <span>{{ replique.texte }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (hypothese().piece; as piece) {
+      <figure class="hypothese__piece">
+        <figcaption>{{ piece.titre }}</figcaption>
+        <pre tabindex="0"><code>{{ piece.texte }}</code></pre>
+      </figure>
+    }
+  </div>
+
+  <div class="hypothese__jeu">
+    <form
+      #formulaire
+      class="hypothese__saisie"
+      autocomplete="off"
+      (submit)="$event.preventDefault(); valider(formulaire)"
+    >
+      @for (question of questions(); track question.intitule; let rang = $index) {
+        <fieldset [disabled]="resultat() !== null">
+          <legend>{{ question.intitule }}</legend>
+          @for (option of question.options; track option.nom; let choix = $index) {
+            <label class="hypothese__option">
+              <input type="radio" [attr.name]="nomDuChamp(rang)" [attr.value]="choix" />
+              <span>
+                <b>{{ option.nom }}</b>
+                @if (option.texte) {
+                  &ngsp;<span class="hypothese__extrait">{{ option.texte }}</span>
+                }
+              </span>
+            </label>
+          }
+        </fieldset>
+      }
+
+      @if (curseur(); as curseur) {
+        <div class="hypothese__curseur">
+          <label [attr.for]="nomDuChamp(0)">{{ curseur.intitule }}</label>
+          <input
+            #champ
+            type="range"
+            [attr.min]="curseur.bornes.min"
+            [attr.max]="curseur.bornes.max"
+            [attr.step]="curseur.pas"
+            [attr.value]="curseur.depart"
+            [attr.id]="nomDuChamp(0)"
+            [attr.name]="nomDuChamp(0)"
+            [attr.aria-valuetext]="valeur() === null ? null : enClair(valeur()!)"
+            [disabled]="resultat() !== null"
+            (input)="valeur.set(champ.valueAsNumber)"
+          />
+          <p class="hypothese__bornes" aria-hidden="true">
+            <span>{{ enClair(curseur.bornes.min) }}</span>
+            <span>{{ enClair(curseur.bornes.max) }}</span>
+          </p>
+          <output class="hypothese__valeur" [attr.for]="nomDuChamp(0)">{{
+            valeur() === null ? '' : enClair(valeur()!)
+          }}</output>
+        </div>
+      }
+
+      @if (resultat() === null) {
+        <button
+          type="button"
+          class="btn btn-teal hypothese__valider"
+          i18n="@@hypothese.valider"
+          (click)="valider(formulaire)"
+        >
+          Je valide
+        </button>
+      }
+    </form>
+
+    <p class="hypothese__refus" role="alert">{{ refus() }}</p>
+
+    @if (resultat(); as resultat) {
+      @if (refaire()) {
+        <div class="refaire__resultat" appDansLaVue>
+          <p #titre class="refaire__verdict" tabindex="-1" [attr.data-issue]="resultat.issue">
+            @if (resultat.issue === 'confirme') {
+              <ng-container i18n="@@hypothese.refaire.bienVu">Bien vu</ng-container>
+            } @else if (dernierEssai()) {
+              {{ resultat.bonneReponse }}
+            } @else {
+              <ng-container i18n="@@hypothese.refaire.pasEncore">Pas encore</ng-container>
+            }
+          </p>
+          @if (resultat.issue === 'dementi' && (!dernierEssai() || revue())) {
+            <button
+              type="button"
+              class="btn btn-teal refaire__reessayer"
+              (click)="reessayer(formulaire)"
+            >
+              @if (dernierEssai()) {
+                <ng-container i18n="@@hypothese.refaire.refaireCeCas">Refaire ce cas</ng-container>
+              } @else {
+                <ng-container i18n="@@hypothese.refaire.reessayer">Réessayer</ng-container>
+              }
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="hypothese__resultat" [attr.data-issue]="resultat.issue">
+          <h3 #titre class="hypothese__issue" tabindex="-1">
+            @if (resultat.issue === 'confirme') {
+              <ng-container i18n="@@hypothese.confirme">Hypothèse confirmée</ng-container>
+            } @else {
+              <ng-container i18n="@@hypothese.dementi">Hypothèse démentie</ng-container>
+            }
+          </h3>
+          <p class="hypothese__releve">{{ resultat.releve }}</p>
+          @if (resultat.tolerance) {
+            <p class="hypothese__note hypothese__tolerance" i18n="@@hypothese.tolerance">
+              J’accepte {{ resultat.tolerance }}&nbsp;: c’est ma tolérance, pas un chiffre de
+              l’étude.
+            </p>
+          }
+          @if (resultat.effet) {
+            <p class="hypothese__effet">
+              <ng-container i18n="@@hypothese.effet">Ce que vaut cette pratique&nbsp;:</ng-container
+              >&ngsp;
+              <strong>{{ resultat.effet }}</strong>
+            </p>
+          }
+          @if (hypothese().preuves.length > 0) {
+            <ul class="hypothese__preuves">
+              @for (preuve of hypothese().preuves; track preuve.etude.lien) {
+                <li class="hypothese__preuve">
+                  <p class="hypothese__constat">
+                    <strong class="hypothese__chiffre">{{ preuve.chiffre }}</strong
+                    >&ngsp;
+                    <span class="hypothese__sujet">{{ preuve.sujet }}</span>
+                  </p>
+                  <app-schema [barres]="preuve.schema | barresDuSchema" />
+                  <details class="hypothese__source">
+                    <summary i18n="@@hypothese.etude-en-detail">L’étude en détail</summary>
+                    <p class="hypothese__mesure">{{ preuve.mesure }}</p>
+                    <p class="hypothese__limite" i18n="@@hypothese.limite">
+                      Sa limite&nbsp;: {{ preuve.limite }}
+                    </p>
+                    <p class="hypothese__note">
+                      <a
+                        [href]="preuve.etude.lien"
+                        lang="en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ preuve.etude.titre }}</a
+                      >,
+                      <ng-container i18n="@@hypothese.depot">déposée le</ng-container>
+                      <time [attr.datetime]="preuve.etude.date">
+                        {{ preuve.etude.date | dateDuSite }}</time
+                      >. {{ preuve.etude.modeles }}.
+                    </p>
+                  </details>
+                </li>
+              }
+            </ul>
+          }
+          <p class="hypothese__lecon">{{ hypothese().lecon }}</p>
+
+          <div
+            class="hypothese__decision"
+            role="group"
+            aria-label="Votre décision"
+            i18n-aria-label="@@hypothese.decision"
+          >
+            <button
+              type="button"
+              class="btn btn-ghost"
+              [attr.aria-pressed]="decision() === 'garde'"
+              (click)="decide.emit('garde')"
+              i18n="@@hypothese.garde"
+            >
+              Je garde ma façon de faire
+            </button>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              [attr.aria-pressed]="decision() === 'change'"
+              (click)="decide.emit('change')"
+              i18n="@@hypothese.change"
+            >
+              Je change ma façon de faire
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!refaire() && resultat()) {
+    <div class="hypothese__demande">
+      @for (ecart of ['retire', 'ajoute']; track ecart) {
+        <section>
+          <h3>
+            @if (ecart === 'retire') {
+              <ng-container i18n="@@hypothese.demande.avant">Avant</ng-container>
+            } @else {
+              <ng-container i18n="@@hypothese.demande.apres">Après</ng-container>
+            }
+          </h3>
+          <p>
+            @for (morceau of hypothese().demande; track $index) {
+              @if (morceau.etat === 'garde') {
+                {{ morceau.texte }}
+              } @else if (morceau.etat === ecart) {
+                @if (ecart === 'retire') {
+                  <del>{{ morceau.texte }}</del>
+                } @else {
+                  <ins>{{ morceau.texte }}</ins>
+                }
+              }
+              &ngsp;
+            }
+          </p>
+        </section>
+      }
+    </div>
+  }
+</article>
+
+@if (!refaire() && resultat()) {
+  <app-hypothese
+    [hypothese]="aRefaire()"
+    [refaire]="true"
+    [revue]="revue()"
+    [passage]="passage()"
+    (essaie)="essaie.emit($event)"
+  />
+}

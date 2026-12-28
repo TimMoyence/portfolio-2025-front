@@ -21,8 +21,42 @@ import {
   type FamilleDeFormation,
   LIENS_DE_LA_FAMILLE,
 } from '../../../core/config/formations/familles-de-formation';
+import {
+  FORMATIONS_EN_LIGNE,
+  type SlugDeFormation,
+} from '../../../core/config/formations/formations-en-ligne';
+import { CONTENUS } from '../en-ligne/contenus/contenus';
+import { etapesDe, fragmentDeLEtape } from '../en-ligne/etapes/etapes';
+import { relireAuRetourDuLecteur } from '../en-ligne/reprise/au-retour-du-lecteur';
+import { cleDuProgres, lireLeProgres } from '../en-ligne/reprise/progres';
 import { FORMATIONS, PARCOURS, type FormationCard, type Parcours } from './formations-list.data';
 
+interface ActionDeCarte {
+  readonly libelle: string;
+  readonly fragment?: string;
+}
+
+const COMMENCER: ActionDeCarte = {
+  libelle: $localize`:@@formations-list.commencer:Commencer`,
+};
+
+function actionGardee(slug: SlugDeFormation): ActionDeCarte {
+  const contenu = CONTENUS[slug];
+  const { etape } = lireLeProgres({ slug, contenu, passe: 1 });
+  if (etape === 1) {
+    return COMMENCER;
+  }
+  return {
+    libelle:
+      etape === etapesDe(contenu).length
+        ? $localize`:@@reprise.bilan:Revoir mon bilan`
+        : $localize`:@@formations-list.reprendre:Reprendre`,
+    fragment: fragmentDeLEtape(etape),
+  };
+}
+
+const SLUGS = FORMATIONS_EN_LIGNE.map(({ slug }) => slug);
+const CLES = SLUGS.map(cleDuProgres);
 const formeCherchable = (texte: string): string =>
   texte
     .normalize('NFD')
@@ -32,26 +66,25 @@ const formeCherchable = (texte: string): string =>
     .trim()
     .toLowerCase();
 
-const texteCherchable = ({
-  badge,
-  title,
-  description,
-  meta,
-  price,
-  assistants = [],
-}: FormationCard): string =>
-  formeCherchable(
-    [badge, title, description, ...meta.map(({ value }) => value), price, ...assistants].join(' '),
-  );
+const TITRES_DES_PARCOURS = new Map(PARCOURS.map(({ id, titre }) => [id, titre]));
 
-const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, texte: texteCherchable(carte) }));
+const textesCherchables = (carte: FormationCard): readonly string[] =>
+  [
+    carte.title,
+    carte.description,
+    carte.duree,
+    carte.prerequis ?? '',
+    TITRES_DES_PARCOURS.get(carte.parcours) ?? '',
+  ].map(formeCherchable);
+
+const CHERCHABLES = FORMATIONS.map((carte) => ({ carte, textes: textesCherchables(carte) }));
 
 const TETES: Readonly<
   Record<FamilleDeFormation | 'toutes', { readonly titre: string; readonly phrase: string }>
 > = {
   toutes: {
     titre: $localize`:@@formations.titre:Formations`,
-    phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG et du Bachelor, à suivre en séance.`,
+    phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG, à suivre en séance.`,
   },
   digitale: {
     titre: $localize`:@@formations.digitale.titre:Formation digitale`,
@@ -59,7 +92,7 @@ const TETES: Readonly<
   },
   cours: {
     titre: $localize`:@@formations.cours.titre:Formation cours`,
-    phrase: $localize`:@@formations.cours.phrase:Les cours interactifs du BTS CG et du Bachelor, à suivre en séance avec votre formateur.`,
+    phrase: $localize`:@@formations.cours.phrase:Les cours interactifs du BTS CG, à suivre en séance avec votre formateur.`,
   },
 };
 
@@ -104,7 +137,7 @@ export class FormationsListComponent {
   private readonly trouvees = computed(() => {
     const cherche = formeCherchable(this.recherche());
     return this.cherchables()
-      .filter(({ texte }) => texte.includes(cherche))
+      .filter(({ textes }) => textes.some((texte) => texte.includes(cherche)))
       .map(({ carte }) => carte);
   });
 
@@ -138,8 +171,18 @@ export class FormationsListComponent {
 
   private readonly champ = viewChild.required<ElementRef<HTMLInputElement>>('champ');
 
+  private readonly actions = signal<ReadonlyMap<SlugDeFormation, ActionDeCarte>>(new Map());
+
   constructor() {
     reprendreLaSaisieDejaPresente(this.champ, this.recherche);
+    relireAuRetourDuLecteur(
+      (cle) => CLES.includes(cle),
+      () => this.actions.set(new Map(SLUGS.map((slug) => [slug, actionGardee(slug)]))),
+    );
+  }
+
+  protected actionDe(slug: SlugDeFormation): ActionDeCarte {
+    return this.actions().get(slug) ?? COMMENCER;
   }
 
   protected chercher(evenement: Event): void {

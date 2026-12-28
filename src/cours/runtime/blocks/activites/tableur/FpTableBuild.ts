@@ -224,7 +224,7 @@ export class FpTableBuild extends FpProductionEvaluee<
     const corrige = this.corrigeVisible();
     return safeHtml`
       <section class="fp-carte fp-scene fp-table-build__atelier">
-        <p class="fp-table-build__consigne">${escapeHtml(this.texte(this.consigne()))}</p>
+        <p class="fp-table-build__consigne">${escapeHtml(this.texte('table-build-consigne'))}</p>
         ${this.consignes(plan)}
         ${this.tableau(tableau, 'saisie')}
         ${this.soldeFinal(tableau)}
@@ -331,12 +331,6 @@ export class FpTableBuild extends FpProductionEvaluee<
 
   private colonnes(): readonly TableColonne[] {
     return this.interne?.colonnes ?? [];
-  }
-
-  private consigne(): string {
-    return this.colonnes().some((colonne) => colonne.role === 'deduite')
-      ? 'table-build-consigne'
-      : 'table-build-consigne-saisie';
   }
 
   private cellules(): readonly { readonly rang: number; readonly colonne: TableColonne }[] {

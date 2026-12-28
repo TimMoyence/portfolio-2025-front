@@ -30,7 +30,7 @@ import {
   buildReponseLibreEnFile,
   reponsesLibresEnFile,
   viderLaFileDEnvois,
-} from '../../../../../testing/factories/formations/queue.factory';
+} from '../../../../../testing/factories/formations/hors-ligne/queue.factory';
 import { presentationDe } from '../../visual/presentation-v2';
 import type { ReflectionInteraction } from './slide-reflection.component';
 import { SlideReflectionComponent } from './slide-reflection.component';
@@ -38,8 +38,7 @@ import { contrasteDuContour } from '../../../../../testing/rendu/contraste';
 
 const cleEtudiante = (): string => readIdentity()?.studentKey ?? '';
 
-const REFLEXION_LIMITEE =
-  'Le serveur limite les envois\u00a0: la réflexion est gardée sur cet appareil et repartira d’elle-même.';
+const REFLEXION_LIMITEE = 'Réflexion gardée, envoi en attente.';
 
 interface ReflexionServie {
   readonly screenId: string;
@@ -353,8 +352,8 @@ describe('SlideReflectionComponent', () => {
         'attente_reseau',
       );
 
-      expect(racine(fixture).textContent).toContain('En attente de réseau');
-      expect(racine(fixture).textContent).not.toContain('Échec');
+      expect(racine(fixture).textContent).toContain('réflexion gardée');
+      expect(racine(fixture).textContent).not.toContain('Non enregistrée');
       expect(clesEnAttente(sessionId)).toEqual([CLE(sessionId)]);
 
       formations.enregistrerReponseLibre.and.returnValue(of({ status: 'enregistre' }));
@@ -408,14 +407,14 @@ describe('SlideReflectionComponent', () => {
       const sessionId = `seance-ecran-non-servi-${Date.now()}`;
       const fixture = await garderSurEcranNonServi(sessionId);
 
-      expect(racine(fixture).textContent).toContain('pas encore ouvert');
+      expect(racine(fixture).textContent).toContain('Réflexion gardée, envoi en attente.');
       expect(clesEnAttente(sessionId)).toEqual([CLE(sessionId)]);
     });
 
     const REFUS: readonly (readonly [MotifRefusReponseLibre, number, string, string])[] = [
-      ['seance-terminee', 409, 'seance_terminee', 'La séance est terminée'],
+      ['seance-terminee', 409, 'seance_terminee', 'la séance est terminée'],
       ['seance-non-demarree', 409, 'seance_non_demarree', 'pas encore démarré'],
-      ['refusee', 400, 'echec', 'Échec'],
+      ['refusee', 400, 'echec', 'Non enregistrée'],
     ];
 
     for (const [motif, statut, attendu, message] of REFUS) {

@@ -20,6 +20,34 @@
     "duree": 121
   },
   {
+    "slug": "b1-06-suites-arithmetiques-geometriques",
+    "duree": 121
+  },
+  {
+    "slug": "b1-07-seuils-cumuls-algorithmes",
+    "duree": 120
+  },
+  {
+    "slug": "b1-08-placer-de-l-argent",
+    "duree": 118
+  },
+  {
+    "slug": "b1-09-emprunter",
+    "duree": 117
+  },
+  {
+    "slug": "b1-10-fixer-un-prix",
+    "duree": 117
+  },
+  {
+    "slug": "b1-11-suivre-une-croissance",
+    "duree": 117
+  },
+  {
+    "slug": "b1-12-epreuve-blanche",
+    "duree": 101
+  },
+  {
     "slug": "b2-01-traitement-information-chiffree",
     "duree": 202
   },
@@ -54,21 +82,5 @@
   {
     "slug": "b2-09-probabilites-conditionnelles",
     "duree": 135
-  },
-  {
-    "slug": "b3-01-donnee-brute-decision",
-    "duree": 176
-  },
-  {
-    "slug": "b3-02-formules-et-ia-analyste",
-    "duree": 156
-  },
-  {
-    "slug": "b3-03-traitement-de-texte",
-    "duree": 180
-  },
-  {
-    "slug": "b3-04-publipostage",
-    "duree": 180
   }
 ]

@@ -11,6 +11,9 @@ import {
 import {
   cadreDuTexte,
   cadreDuTrace,
+  type CadreDuTrace,
+  cadreFixe,
+  ECART_LISIBLE_PX,
   cotesDuPoint,
   decale,
   memesElements,
@@ -164,7 +167,7 @@ export class SlideScatterComponent {
 
   private degagerLesEtiquettes(): void {
     const rendu: HTMLElement = this.elementRef.nativeElement;
-    const trace = cadreDuTrace(rendu, '.slide-scatter__plot');
+    const trace = this.traceADroiteDeLAxe(rendu);
     const echelle = trace?.echelle ?? 1;
     const graduations = Array.from(
       rendu.querySelectorAll<HTMLElement>('.slide-scatter__x-tick'),
@@ -175,7 +178,9 @@ export class SlideScatterComponent {
       ...graduations.flatMap((cadres, rang) => (rang % pas === 0 ? cadres : [])),
       ...Array.from(rendu.querySelectorAll<HTMLElement>(TEXTES_FIXES), cadreDuTexte),
     ];
-    const points = Array.from(rendu.querySelectorAll<HTMLElement>('.slide-scatter__point'));
+    const points = Array.from(
+      rendu.querySelectorAll<HTMLElement>('.slide-scatter__point, .slide-scatter__mean'),
+    );
     const reculs = new Map<number, number>();
     const retournees = new Set<number>();
     const horsPlace = new Set<number>();
@@ -187,32 +192,47 @@ export class SlideScatterComponent {
       const cotes = cotesDuPoint(etiquette, sonPoint?.getBoundingClientRect(), false).map((cadre) =>
         decale(cadre, -reculDe(etiquette), trace),
       );
-      const recul = reculDansLeTrace(cotes[0], trace);
+      const demi = etiquette.offsetWidth / 2;
+      const places = [0, -demi, demi].flatMap((ecart) =>
+        cotes.map((cote) => {
+          const recul = ecart + reculDansLeTrace(decale(cote, ecart, trace), trace);
+          return { recul, cadre: decale(cote, recul, trace) };
+        }),
+      );
+      const place = places.find(
+        ({ cadre }) =>
+          points.every(
+            (point) =>
+              point === sonPoint || !touchent(cadre, point.getBoundingClientRect(), echelle),
+          ) && poses.every((voisin) => !seGenent(cadre, voisin, echelle)),
+      );
+      const { recul, cadre } = place ?? places[0];
       if (recul !== 0) {
         reculs.set(rang, recul);
       }
-      const place = cotes
-        .map((cadre) => decale(cadre, recul, trace))
-        .find(
-          (cadre) =>
-            points.every(
-              (point) =>
-                point === sonPoint || !touchent(cadre, point.getBoundingClientRect(), echelle),
-            ) && poses.every((voisin) => !seGenent(cadre, voisin, echelle)),
-        );
       if (place === undefined) {
         horsPlace.add(rang);
         continue;
       }
-      if (place.top > cotes[0].top) {
+      if (cadre.top > cotes[0].top) {
         retournees.add(rang);
       }
-      poses.push(place);
+      poses.push(cadre);
     }
     this.pasDesGraduationsX.set(pas);
     this.reculsDesEtiquettes.set(reculs);
     this.etiquettesRetournees.set(retournees);
     this.etiquettesHorsPlace.set(horsPlace);
+  }
+
+  private traceADroiteDeLAxe(rendu: HTMLElement): CadreDuTrace | undefined {
+    const trace = cadreDuTrace(rendu, '.slide-scatter__plot');
+    const aire = cadreDuTrace(rendu, '.slide-scatter__area');
+    if (trace === undefined || aire === undefined) {
+      return trace;
+    }
+    const left = aire.cadre.left + ECART_LISIBLE_PX * trace.echelle;
+    return { ...trace, cadre: { ...cadreFixe(trace.cadre), left } };
   }
 
   private placer(point: SlideScatterPoint): PointPlace {

@@ -41,6 +41,8 @@ import {
   touchent,
   type Cadre,
 } from '../garder-dans-le-trace';
+import { BarresEmpileesComponent } from './barres-empilees/barres-empilees.component';
+import { marqueurDeSerie, type MarqueurDeSerie } from './marqueur-de-serie';
 
 export interface SlideChartSeries {
   readonly label: string;
@@ -48,9 +50,7 @@ export interface SlideChartSeries {
   readonly tone?: 'teal' | 'gold' | 'ink';
 }
 
-export type SlideChartKind = 'bars' | 'line';
-
-type MarqueurDeSerie = 'rond' | 'carre' | 'losange';
+export type SlideChartKind = 'bars' | 'line' | 'stacked';
 
 interface PointDeTrace {
   readonly cle: string;
@@ -77,18 +77,27 @@ interface Barre {
   readonly libelle: string;
 }
 
+interface TableauDeValeurs {
+  readonly colonnes: readonly string[];
+  readonly lignes: readonly {
+    readonly libelle: string;
+    readonly valeurs: readonly number[];
+  }[];
+}
+
 interface GroupeDeBarres {
   readonly libelle: string;
   readonly barres: readonly Barre[];
 }
 
-const MARQUEURS: readonly MarqueurDeSerie[] = ['rond', 'carre', 'losange'];
 const PAS_AUTOMATIQUES = [1, 2, 2.5, 5, 10];
 const ECART_DES_ETIQUETTES = 7.5;
 const BAS_DE_ZONE = 12;
+const PART_VISIBLE_AVANT_DE_JOUER = 0.25;
 const FORMES = '.slide-chart__bar, .slide-chart__marqueur--barre, .slide-chart__point';
 const VALEURS = '.slide-chart__value, .slide-chart__point-value';
 const TEXTES_DU_TRACE = '.slide-chart__tick, .slide-chart__axis-title, .slide-chart__serie-label';
+const BASE_DU_TRACE = '.slide-chart__base';
 const TRACE = '.slide-chart__plot';
 
 let compteurDeGraphiques = 0;
@@ -161,7 +170,7 @@ function plusLarge(rendu: HTMLElement, selecteur: string): number {
 @Component({
   selector: 'app-slide-chart',
   standalone: true,
-  imports: [DefileurDeTableauComponent, DonneesDeFigureComponent],
+  imports: [BarresEmpileesComponent, DefileurDeTableauComponent, DonneesDeFigureComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './slide-chart.component.html',
   styleUrl: './slide-chart.component.scss',
@@ -188,7 +197,6 @@ export class SlideChartComponent {
   protected readonly pasDesGraduations = signal(1);
   protected readonly pasDesValeurs = signal(1);
   protected readonly largeurDuTrace = signal(0);
-  protected readonly largeurDesEtiquettes = signal(0);
   private readonly ecartDesEtiquettes = signal(ECART_DES_ETIQUETTES);
   protected readonly valeursRetournees = signal<ReadonlySet<string>>(new Set(), {
     equal: memesElements,
@@ -228,6 +236,21 @@ export class SlideChartComponent {
       libelle: this.formatValue(arrondir(min + ((max - min) * hauteur) / 100)),
       position: hauteur,
     }));
+  });
+  protected readonly tableau = computed<TableauDeValeurs>(() => {
+    const libelles = this.series().map(({ label }) => label);
+    return this.kind() === 'stacked'
+      ? {
+          colonnes: libelles,
+          lignes: this.labels().map((libelle, index) => ({
+            libelle,
+            valeurs: this.series().map(({ values }) => values[index]),
+          })),
+        }
+      : {
+          colonnes: this.labels(),
+          lignes: this.series().map(({ label, values }) => ({ libelle: label, valeurs: values })),
+        };
   });
   protected readonly groupes = computed<readonly GroupeDeBarres[]>(() =>
     this.labels().map((libelle, index) => ({
@@ -309,9 +332,7 @@ export class SlideChartComponent {
 
   protected readonly formatValue = enFrancais;
 
-  protected marqueur(seriesIndex: number): MarqueurDeSerie {
-    return MARQUEURS[seriesIndex % MARQUEURS.length];
-  }
+  protected readonly marqueur = marqueurDeSerie;
 
   protected play(): void {
     this.stop();
@@ -362,7 +383,6 @@ export class SlideChartComponent {
     this.largeurDuTrace.set(
       this.labels().length * formesParAbscisse * (plusLarge(rendu, VALEURS) + 2 * ECART_LISIBLE_PX),
     );
-    this.largeurDesEtiquettes.set(plusLarge(rendu, '.slide-chart__serie-label'));
     const zone = rendu.querySelector('.slide-chart__zone')?.getBoundingClientRect().height ?? 0;
     if (zone > 0) {
       const etiquette = Math.max(
@@ -373,7 +393,10 @@ export class SlideChartComponent {
         ),
       );
       this.ecartDesEtiquettes.set(
-        Math.max(ECART_DES_ETIQUETTES, ((etiquette + ECART_LISIBLE_PX * echelle) / zone) * 100),
+        Math.max(
+          ECART_DES_ETIQUETTES,
+          Math.round(((etiquette + ECART_LISIBLE_PX * echelle) / zone) * 1000) / 10,
+        ),
       );
     }
     this.placerLesValeurs(rendu);
@@ -384,7 +407,10 @@ export class SlideChartComponent {
       cle: forme.dataset['cle'],
       cadre: cadreDeLaForme(forme),
     }));
-    const textes = Array.from(rendu.querySelectorAll<HTMLElement>(TEXTES_DU_TRACE), cadreDuTexte);
+    const textes = [
+      ...Array.from(rendu.querySelectorAll<HTMLElement>(TEXTES_DU_TRACE), cadreDuTexte),
+      ...Array.from(rendu.querySelectorAll(BASE_DU_TRACE), (base) => base.getBoundingClientRect()),
+    ];
     const points = new Map(
       (this.kind() === 'line' ? this.traces() : []).flatMap((trace) =>
         trace.points.map((point) => [point.cle, point] as const),
@@ -444,14 +470,14 @@ export class SlideChartComponent {
     }
 
     this.observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting && !this.hasPlayed()) {
+      (annonces) => {
+        if (annonces.some(({ isIntersecting }) => isIntersecting) && !this.hasPlayed()) {
           this.hasPlayed.set(true);
           this.play();
           this.observer?.disconnect();
         }
       },
-      { threshold: 0.45 },
+      { threshold: PART_VISIBLE_AVANT_DE_JOUER },
     );
     this.observer.observe(this.elementRef.nativeElement);
   }

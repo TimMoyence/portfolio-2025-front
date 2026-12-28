@@ -1,5 +1,5 @@
 import { of } from 'rxjs';
-import type { CorrectionRendueDto } from '../../../../contrat/types.gen';
+import type { CorrectionRendueDto, ProgresDUneFormationDto } from '../../../../contrat/types.gen';
 import type { AtelierPort } from '../../../app/core/ports/atelier.port';
 
 export const AVIS_RENDU: CorrectionRendueDto = {
@@ -22,9 +22,28 @@ export const AVIS_RENDU: CorrectionRendueDto = {
   passagesEcartes: [],
 };
 
+export function buildProgres(
+  surcharge: Partial<ProgresDUneFormationDto> = {},
+): ProgresDUneFormationDto {
+  return {
+    formation: 'prompt-grand-public',
+    casRefaits: 0,
+    hypotheses: [],
+    atelier: { corrections: 0 },
+    ...surcharge,
+  };
+}
+
 export function createAtelierPortStub(): jasmine.SpyObj<AtelierPort> {
-  const port = jasmine.createSpyObj<AtelierPort>('AtelierPort', ['epreuve', 'corriger']);
+  const port = jasmine.createSpyObj<AtelierPort>('AtelierPort', [
+    'epreuve',
+    'corriger',
+    'compter',
+    'progres',
+  ]);
   port.epreuve.and.returnValue(of({ jeton: 'jeton-d-essai', difficulte: 1 }));
   port.corriger.and.returnValue(of(AVIS_RENDU));
+  port.compter.and.returnValue(of(null));
+  port.progres.and.returnValue(of([]));
   return port;
 }

@@ -7,7 +7,12 @@ import { DESACTIVE, type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../../c
 import { formaterPart } from '../../core/texte/typographie';
 import { estChaineNonVide } from '../../core/texte/valeurs';
 import { suivreLesZonesDeSaisie } from '../../core/saisie/zone-de-saisie';
-import type { DetailDeVerdict, VerdictDeProduction, VerdictDeReponse } from '../retours';
+import type {
+  CorrectionServie,
+  DetailDeVerdict,
+  VerdictDeProduction,
+  VerdictDeReponse,
+} from '../retours';
 
 const ATTRIBUTS_DE_REPERE: readonly string[] = [
   'data-testid',
@@ -25,6 +30,14 @@ interface Foyer {
   readonly selecteur: string;
   readonly debut: number | null;
   readonly fin: number | null;
+}
+
+export function estAcquis({ correcte, correction }: VerdictDeReponse): boolean {
+  return correcte || correction?.secondEssaiJuste === true;
+}
+
+function cleDuVerdict(juste: boolean): string {
+  return juste ? 'verdict-juste' : 'verdict-a-revoir';
 }
 
 function echapperAttribut(valeur: string): string {
@@ -66,6 +79,7 @@ export abstract class FpBlock extends HTMLElement {
   private interneErreur: string | null = null;
   private interneExplications: readonly ExplicationServie[] = [];
   private brouillonRepris = false;
+  private readonly secondsEssais = new Map<string, 'ouverte' | 'envoyee'>();
   private arreterSesZonesDeSaisie: () => void = () => undefined;
 
   constructor() {
@@ -206,6 +220,7 @@ export abstract class FpBlock extends HTMLElement {
     const foyer = this.reperer(this.racine.activeElement);
     this.racine.innerHTML = safeHtml`<div class="fp-root" data-role="${escapeHtml(this.roleActuel())}">${this.render()}${this.explicationsRevelees()}</div>`;
     this.bind(this.racine);
+    this.brancherLeVerdict(this.racine);
     suivreLesDefileurs(this.racine);
     this.suivreSesZonesDeSaisie();
     if (foyer !== null && this.racine.activeElement === null) {
@@ -296,11 +311,87 @@ export abstract class FpBlock extends HTMLElement {
     if (verdict === null) {
       return VIDE;
     }
+    const { questionId, correction } = verdict;
+    const repris = correction?.secondEssaiJuste === true;
+    const acquis = estAcquis(verdict);
+    const indice = acquis ? null : (correction?.indice ?? verdict.libelleConfusion);
     const confusion =
-      verdict.correcte || verdict.libelleConfusion === null
+      indice === null
         ? VIDE
-        : safeHtml` <span class="fp-verdict__confusion" data-testid="confusion">${escapeHtml(verdict.libelleConfusion)}</span>`;
-    return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict" data-etat="${escapeHtml(verdict.correcte ? 'confirme' : 'a-revoir')}"><strong>${escapeHtml(this.texte(verdict.correcte ? 'verdict-juste' : 'verdict-a-revoir'))}</strong>${confusion}</p>`;
+        : safeHtml` <span class="fp-verdict__confusion" data-testid="confusion">${escapeHtml(indice)}</span>`;
+    const reessayer = this.peutReessayer(questionId, correction?.secondEssaiOuvert === true)
+      ? safeHtml`<button type="button" class="fp-bouton-neutre" data-testid="reessayer" data-cle="${escapeHtml(questionId)}">${escapeHtml(this.texte('reessayer'))}</button>`
+      : VIDE;
+    const titre = repris ? 'verdict-juste-au-second' : cleDuVerdict(acquis);
+    return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict" data-etat="${escapeHtml(acquis ? 'confirme' : 'a-revoir')}"><strong>${escapeHtml(this.texte(titre))}</strong>${confusion}</p>${reessayer}${this.correctionDuVerdict(correction, acquis)}`;
+  }
+
+  protected correctionDuVerdict(
+    correction: CorrectionServie | undefined,
+    acquis: boolean,
+  ): EscapedHtml {
+    if (correction === undefined) {
+      return VIDE;
+    }
+    const { calcul, bonneReponse, lecon, leconServie } = correction;
+    const explique = this.interneExplications.some(({ texte }) => texte === calcul);
+    const detail =
+      calcul === null || explique
+        ? VIDE
+        : safeHtml`<p class="fp-encadre" data-testid="calcul">${escapeHtml(calcul)}</p>`;
+    const reponse =
+      acquis || calcul !== null || bonneReponse === null
+        ? VIDE
+        : safeHtml`<p class="fp-encadre" data-testid="bonne-reponse-servie">${escapeHtml(this.texte('bonne-reponse'))} ${escapeHtml(bonneReponse)}</p>`;
+    if (lecon === null) {
+      return safeHtml`${detail}${reponse}`;
+    }
+    const renvoi = leconServie
+      ? safeHtml`<button type="button" class="fp-bouton-neutre" data-testid="lecon">${escapeHtml(lecon)}</button>`
+      : safeHtml`<p class="fp-annonce" data-testid="lecon">${escapeHtml(lecon)}</p>`;
+    return safeHtml`${detail}${reponse}${renvoi}`;
+  }
+
+  protected seReprend(): boolean {
+    return true;
+  }
+
+  protected preparerLaReprise(questionId: string): void {
+    this.secondsEssais.set(questionId, 'ouverte');
+    this.interneErreur = null;
+  }
+
+  protected auSecondEssai(questionId: string | undefined): boolean {
+    return questionId !== undefined && this.secondsEssais.get(questionId) === 'ouverte';
+  }
+
+  protected essaiEnvoye(questionId: string | undefined): { readonly secondEssai?: true } {
+    if (questionId === undefined || !this.auSecondEssai(questionId)) {
+      return {};
+    }
+    this.secondsEssais.set(questionId, 'envoyee');
+    return { secondEssai: true };
+  }
+
+  private peutReessayer(questionId: string, ouvert: boolean): boolean {
+    const reprise = this.secondsEssais.get(questionId);
+    return (
+      ouvert &&
+      this.seReprend() &&
+      !this.presentateur() &&
+      !this.cloture &&
+      (reprise === undefined || (reprise === 'envoyee' && this.interneErreur !== null))
+    );
+  }
+
+  private brancherLeVerdict(racine: ShadowRoot): void {
+    this.brancherLesBoutons(racine, '[data-testid="reessayer"]', false, ({ dataset }) => {
+      this.preparerLaReprise(dataset['cle'] ?? '');
+      this.refresh();
+    });
+    this.brancherLesBoutons(racine, 'button[data-testid="lecon"]', false, ({ textContent }) =>
+      this.emit('fp-lecon-ouvrir', { titre: textContent }),
+    );
   }
 
   protected verdictDeProduction(
@@ -313,10 +404,10 @@ export abstract class FpBlock extends HTMLElement {
       return VIDE;
     }
     if (verdict.neSaitPas) {
-      return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict"><strong>${escapeHtml(this.texte('verdict-ne-sait-pas'))}</strong></p>`;
+      return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict"><strong>${escapeHtml(this.texte('verdict-ne-sait-pas'))}</strong></p>${this.correctionDuVerdict(verdict.correction, false)}`;
     }
     const pourcentage = formaterPart(verdict.score);
-    return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict" data-etat="${escapeHtml(verdict.correcte ? 'confirme' : 'a-revoir')}"><strong>${escapeHtml(this.texte(verdict.correcte ? 'verdict-juste' : 'verdict-a-revoir'))}</strong> <span data-testid="decompte">${escapeHtml(this.texte(cleDuDecompte))} ${justes}/${total}</span> <span data-testid="score">${escapeHtml(this.texte('verdict-score'))} ${escapeHtml(pourcentage)}</span></p>`;
+    return safeHtml`<p class="fp-verdict" role="status" data-testid="verdict" data-etat="${escapeHtml(verdict.correcte ? 'confirme' : 'a-revoir')}"><strong>${escapeHtml(this.texte(cleDuVerdict(verdict.correcte)))}</strong> <span data-testid="decompte">${escapeHtml(this.texte(cleDuDecompte))} ${justes}/${total}</span> <span data-testid="score">${escapeHtml(this.texte('verdict-score'))} ${escapeHtml(pourcentage)}</span></p>${this.correctionDuVerdict(verdict.correction, verdict.correcte)}`;
   }
 
   protected boutonNeSaitPas(desactive: boolean): EscapedHtml {

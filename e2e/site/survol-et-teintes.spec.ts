@@ -11,6 +11,7 @@ import {
   servirSansContenu,
 } from '../fixtures';
 import { ouvrirEtParcourir, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import { surChaqueEtape } from '../formations/etapes/ouvrir-l-etape';
 import { attendreAngular } from '../vitrine/ouvrir';
 
 const ARTICLE = buildRecitDuMatin({ slug: 'morning-brief-2026-11-10' });
@@ -64,13 +65,18 @@ test.describe('REC-16 · hors vitrine, le survol attend (hover: hover) et l acce
       await ouvrir(page, chemin);
 
       expect(await survolsHorsHover(page)).toEqual([]);
-      expect(await page.locator('body').evaluate(contrastesInsuffisants)).toEqual([]);
-      expect(await violationsAxe(page)).toEqual([]);
+      const verifierLesContrastes = async (): Promise<void> => {
+        expect(await page.locator('body').evaluate(contrastesInsuffisants)).toEqual([]);
+        expect(await violationsAxe(page)).toEqual([]);
+      };
+      await (chemin.startsWith('/formations/')
+        ? surChaqueEtape(page, verifierLesContrastes)
+        : verifierLesContrastes());
     });
   }
 
   test('REC-16 · le bouton Copier d une formation tient 4,5:1 au survol', async ({ page }) => {
-    await ouvrir(page, '/formations/automatiser-avec-ia');
+    await ouvrir(page, '/formations/automatiser-avec-ia#etape-8');
     const copier = page.getByRole('button', { name: 'Copier' }).first();
     await copier.hover();
     await copier.evaluate((bouton) =>

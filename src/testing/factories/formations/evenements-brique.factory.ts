@@ -47,6 +47,7 @@ const DETAILS: Readonly<Partial<Record<string, Readonly<Record<string, unknown>>
   'fp-concept4-reglage': { reglages: { prix: 250, taux: -12 } },
   'fp-concept4-evaluation': { reglages: { tauxUn: 50, tauxDeux: -50 } },
   'fp-plot-reglage': { reglages: { taux: 4 } },
+  'fp-lecon-ouvrir': { titre: 'Leçon : le taux d’évolution' },
   'fp-pro-submit': {
     casId: 'B2-01-A1-03-MISSION',
     reponses: {

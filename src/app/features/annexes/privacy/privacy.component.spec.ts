@@ -109,7 +109,7 @@ describe('PrivacyComponent', () => {
   });
 
   it('date la politique du jour où elle a nommé ces données', () => {
-    expect(rendre().textContent).toContain('Dernière mise à jour\u00a0: 19 décembre 2026');
+    expect(rendre().textContent).toContain('Dernière mise à jour\u00a0: 25 décembre 2026');
   });
 
   it('nomme chaque cookie et stockage local du poste, sans choix à proposer', () => {
@@ -119,6 +119,8 @@ describe('PrivacyComponent', () => {
       'Session du compte',
       'Séance de cours',
       "Bandeau d'information",
+      'Progression des formations',
+      'Vue des réalisations',
     ]);
     expect(texteNormalise(cookies)).toContain('ils ne demandent donc pas votre consentement');
   });

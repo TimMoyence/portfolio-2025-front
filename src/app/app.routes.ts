@@ -13,11 +13,15 @@ import {
   cleSeoDeLaRealisation,
   REALISATIONS,
 } from './features/projets/realisations.data';
+import { apresLeVol } from './shared/components/atlas/vol';
 
 const pageDuLienDeLaNewsletter = () =>
   import('./features/articles/newsletter/lien-de-la-newsletter.component').then(
     (m) => m.LienDeLaNewsletterComponent,
   );
+
+const pageDUneRealisation = () =>
+  import('./features/projets/fiche/realisation.component').then((m) => m.RealisationComponent);
 
 export const routes: Routes = [
   {
@@ -25,6 +29,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
     data: {
       seoKey: 'home',
+      fond: 'nuit',
     },
   },
   {
@@ -93,11 +98,21 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'profil/progres-des-formations',
+    canActivate: [authGuard, roleGuard('admin')],
+    loadComponent: () =>
+      import('./features/formations/progres/progres.component').then((m) => m.ProgresComponent),
+    data: {
+      seoKey: 'formations-progres',
+    },
+  },
+  {
     path: 'presentation',
     loadComponent: () =>
       import('./features/presentation/presentation.component').then((m) => m.PresentationComponent),
     data: {
       seoKey: 'presentation',
+      fond: 'nuit',
     },
   },
   {
@@ -106,14 +121,16 @@ export const routes: Routes = [
       import('./features/projets/projets.component').then((m) => m.ProjetsComponent),
     data: {
       seoKey: 'projets',
+      fond: 'nuit',
     },
   },
   ...REALISATIONS.map(({ slug }) => ({
     path: cheminDeLaFiche(slug),
-    loadComponent: () =>
-      import('./features/projets/fiche/realisation.component').then((m) => m.RealisationComponent),
+    canActivate: [apresLeVol(pageDUneRealisation)],
+    loadComponent: pageDUneRealisation,
     data: {
       seoKey: cleSeoDeLaRealisation(slug),
+      fond: 'nuit',
       slug,
     },
   })),
@@ -139,6 +156,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/offer/offer.component').then((m) => m.OfferComponent),
     data: {
       seoKey: 'offer',
+      fond: 'nuit',
     },
   },
   {
@@ -147,6 +165,7 @@ export const routes: Routes = [
       import('./features/contact/contact.component').then((m) => m.ContactComponent),
     data: {
       seoKey: 'contact',
+      fond: 'nuit',
     },
   },
   {
@@ -171,6 +190,7 @@ export const routes: Routes = [
       import('./features/growth-audit/growth-audit.component').then((m) => m.GrowthAuditComponent),
     data: {
       seoKey: 'growth-audit',
+      fond: 'nuit',
     },
   },
   {
@@ -231,6 +251,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-presenter',
+      coquille: false,
     },
   },
   {
@@ -266,6 +287,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-synthese',
+      fond: 'jour',
     },
   },
   {
@@ -274,6 +296,7 @@ export const routes: Routes = [
       import('./features/annexes/not-found/not-found.component').then((m) => m.NotFoundComponent),
     data: {
       seoKey: 'not-found',
+      fond: 'nuit',
     },
   },
 ];

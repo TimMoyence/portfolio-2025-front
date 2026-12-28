@@ -21,13 +21,13 @@
   p {
     font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
     line-height: 1.6;
-    color: var(--ink-soft);
+    color: var(--text);
     margin-bottom: 20px;
     max-width: 54ch;
   }
 
   p strong {
-    color: var(--ink);
+    color: var(--text-strong);
     font-weight: 600;
   }
 }
@@ -36,119 +36,136 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.875rem;
-  color: var(--teal-deep);
+  color: var(--accent-text);
   margin-top: 10px;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
 .skill {
-  padding: 30px;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  background: rgba(246, 249, 252, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  @include cartes.carte-survolee;
-
-  .s-ic {
-    @include surfaces.icon-tile;
-  }
+  display: grid;
+  grid-template-columns: 5fr 6fr 3fr;
+  gap: var(--s-2) var(--s-5);
+  align-items: baseline;
+  padding-block: clamp(24px, 4vh, 40px);
+  border-top: 1px solid var(--border);
 
   h3 {
-    font-size: 1.5625rem;
-    margin-bottom: 10px;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.05;
   }
 
   p {
-    font-size: 0.9375rem;
-    color: var(--ink-mute);
+    font-size: 1.0625rem;
   }
 
   .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 16px;
+    @include lists.list-reset;
+    display: grid;
+    gap: 4px;
+    font-size: 0.9375rem;
+    color: var(--accent-text);
   }
+}
 
-  .stack span {
-    @include mono.police;
-    font-size: 0.6875rem;
-    @include badges.pastille-opaque(var(--teal-deep));
-    padding: 4px 10px;
-  }
+.parcours {
+  position: relative;
+  --ecart: 32px;
 }
 
 .timeline {
   @include lists.list-reset;
   display: grid;
-  gap: 0;
-  max-width: 880px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ecart);
+}
+
+.timeline-traits {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + var(--ecart));
+  height: 190px;
+  overflow: visible;
+  fill: none;
+
+  polyline {
+    stroke: var(--menthe);
+    stroke-width: 1.5;
+    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
 }
 
 .tl-item {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: var(--s-4);
-  padding: 30px 0;
-  border-top: 1px solid var(--line);
-  align-items: start;
+  position: relative;
+  padding-top: 28px;
 
-  &:last-child {
-    border-bottom: 1px solid var(--line);
+  &::before {
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--menthe);
+    box-shadow: 0 0 24px 6px rgba(var(--teal-rgb), 0.45);
+    content: '';
   }
 
   .tl-year {
-    @include mono.police;
-    font-size: 0.8125rem;
-    color: var(--teal-deep);
-    padding-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.4vw, 4rem);
+    line-height: 1;
+    color: var(--text-strong);
+    white-space: nowrap;
+    margin-bottom: 14px;
   }
 
   h3 {
-    font-size: 1.6875rem;
+    font-size: 1.4375rem;
     margin-bottom: 8px;
   }
 
   p {
-    font-size: 0.96875rem;
-    color: var(--ink-mute);
-    max-width: 60ch;
+    font-size: 1rem;
+    color: var(--text);
   }
 
   .tl-tags {
     display: flex;
-    gap: 7px;
     flex-wrap: wrap;
+    gap: 4px 14px;
     margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--accent-text);
+  }
+}
+
+@media (min-width: 861px) {
+  .tl-item:nth-child(1) {
+    margin-top: 190px;
   }
 
-  .tl-tags span {
-    @include mono.police;
-    font-size: 0.6875rem;
-    color: var(--ink-mute);
-    border: 1px solid var(--line);
-    padding: 3px 9px;
-    border-radius: var(--r-pill);
+  .tl-item:nth-child(2) {
+    margin-top: 80px;
+  }
+
+  .tl-item:nth-child(3) {
+    margin-top: 125px;
   }
 }
 
 @include bp.tablet {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .skill,
+  .timeline,
   .intro-split {
     grid-template-columns: 1fr;
   }
 
+  .timeline-traits {
+    display: none;
+  }
+
   .tl-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    padding: 0 0 0 28px;
   }
 }

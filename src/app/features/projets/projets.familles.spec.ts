@@ -22,14 +22,7 @@ const FAMILLES = [
   ['Outils', ['Schema-Atlas', 'Slide-Shot', 'Outillage-Claude', 'Fourmizzz-Suite']],
 ] as const;
 
-const VITRINE = [
-  'AtlanticBike',
-  'Maria Naumenko',
-  'Musaium',
-  'Gestion de chais',
-  'IFS Academy',
-  'ZenFirst Renta',
-];
+const VITRINE = ['AtlanticBike', 'Maria Naumenko', 'Musaium'];
 
 describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et outils', () => {
   describe('la liste', () => {
@@ -71,7 +64,7 @@ describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et 
       expect(enLigne.length).toBeGreaterThan(0);
     });
 
-    it('VIT2-08 · la vitrine de l accueil suit sa liste de six réalisations', () => {
+    it('VIT2-08 · la vitrine de l accueil suit sa liste de trois réalisations', () => {
       expect(vitrineDeLAccueil().map(({ titre }) => titre)).toEqual(VITRINE);
     });
   });
@@ -134,13 +127,13 @@ describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et 
     }
   });
 
-  it('MN-9 · AtlanticBike dit que sa mise en ligne est en cours, sur sa carte comme dans son récit', () => {
+  it('PRE-1 · AtlanticBike dit qu il est en ligne, sur sa carte comme dans son récit', () => {
     const atlanticbike = REALISATIONS.find(({ slug }) => slug === 'atlanticbike');
 
     expect(atlanticbike?.etiquettes.map(({ libelle }) => libelle)).toEqual([
       'Location de vélos',
-      'Mise en ligne en cours',
+      'En ligne',
     ]);
-    expect(atlanticbike?.recit.resultat).toContain('en cours de mise en ligne');
+    expect(atlanticbike?.recit.resultat).toContain('Le nouveau site est en ligne');
   });
 });

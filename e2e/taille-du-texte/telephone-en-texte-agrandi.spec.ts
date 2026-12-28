@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
-import { poserLePari } from '../formations/jouer-les-paris';
-import { ouvrir, sansContenu } from '../vitrine/ouvrir';
+import { poserLHypothese } from '../formations/repondre-aux-hypotheses';
+import { creer, fenetre, ouvrirLaFenetre } from '../vitrine/atlas/visiteur/visiteur';
+import { debordement, ouvrir, sansContenu } from '../vitrine/ouvrir';
 import { test } from './navigateur-regle';
 
 const TELEPHONES = [320, 360, 375, 390];
@@ -51,6 +52,50 @@ const boutonsCoupes = (page: Page): Promise<{ vus: number; coupes: string[] }> =
     };
   });
 
+for (const [taille, largeur] of [
+  [20, 320],
+  [24, 390],
+] as const) {
+  test(`JUR-1 · navigateur à ${taille} px, écran de ${largeur} px : aucune page ne défile en largeur`, async ({
+    enTexteDe,
+  }) => {
+    const debords = await enTexteDe(taille, async (page) => {
+      await sansContenu(page);
+      await page.setViewportSize({ width: largeur, height: 800 });
+      const lus = [];
+      for (const chemin of CHEMINS) {
+        await ouvrir(page, chemin);
+        await page.evaluate(() => document.fonts.ready);
+        lus.push([chemin, await debordement(page)]);
+      }
+      return lus;
+    });
+
+    expect(debords.filter(([, debord]) => Number(debord) > 0)).toEqual([]);
+  });
+}
+
+for (const [taille, largeur] of [
+  [20, 320],
+  [24, 360],
+  [24, 390],
+] as const) {
+  test(`JUR-1 · navigateur à ${taille} px, écran de ${largeur} px : une constellation placée garde ses boutons à l écran`, async ({
+    enTexteDe,
+  }) => {
+    const { coupes, debord } = await enTexteDe(taille, async (page) => {
+      await page.setViewportSize({ width: largeur, height: 800 });
+      await ouvrirLaFenetre(page);
+      await creer(page, [3, 7, 12, 21], 'Le Voilier');
+      await fenetre(page).getByRole('button', { name: 'La placer dans le ciel' }).click();
+      await expect(page.getByRole('button', { name: 'Partager Le Voilier' })).toBeVisible();
+      return { ...(await boutonsCoupes(page)), debord: await debordement(page) };
+    });
+
+    expect({ coupes, debord: Math.max(0, debord) }).toEqual({ coupes: [], debord: 0 });
+  });
+}
+
 test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran', () => {
   for (const taille of [16, 20] as const) {
     for (const chemin of CHEMINS) {
@@ -58,7 +103,7 @@ test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran',
         const releves = await enTexteDe(taille, async (page) => {
           await sansContenu(page);
           await ouvrir(page, chemin);
-          if (chemin === FORMATION) await poserLePari(page, 0, 0);
+          if (chemin === FORMATION) await poserLHypothese(page, 0, 0);
           await page.evaluate(() => document.fonts.ready);
           const parLargeur = [];
           for (const largeur of TELEPHONES) {
@@ -93,19 +138,19 @@ test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran',
     });
   }
 
-  test('REM-4 · au réglage normal, le bouton du pari reste sur une ligne à 320 px', async ({
+  test('REM-4 · au réglage normal, le bouton de l’hypothèse reste sur une ligne à 320 px', async ({
     enTexteDe,
   }) => {
     const hauteurs = await enTexteDe(16, async (page) => {
       await sansContenu(page);
       await ouvrir(page, FORMATION);
-      await poserLePari(page, 0, 0);
+      await poserLHypothese(page, 0, 0);
       const lues = [];
       for (const largeur of [320, 640]) {
         await page.setViewportSize({ width: largeur, height: 800 });
         lues.push(
           await page
-            .locator('.pari__resultat .btn')
+            .locator('.hypothese__resultat .btn')
             .first()
             .evaluate((bouton) => bouton.getBoundingClientRect().height),
         );

@@ -12,7 +12,7 @@ interface Zone {
 }
 
 const zonesDe = (page: Page): Promise<readonly Zone[]> =>
-  page.locator('.pari, app-atelier textarea, .avis').evaluateAll((zones) =>
+  page.locator('.hypothese, app-atelier textarea, .avis').evaluateAll((zones) =>
     zones.map((zone) => {
       const style = getComputedStyle(zone);
       return {

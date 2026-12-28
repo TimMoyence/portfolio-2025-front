@@ -12,7 +12,7 @@ export function preparerLeGraphique(): void {
   });
 }
 
-export function jouerLesGraphiquesJusquAuBout(): void {
+export function jouerLesGraphiquesJusquAuBout(annonces?: readonly boolean[]): void {
   let restaurerLObservateur: () => void = () => undefined;
 
   beforeEach(() => {
@@ -20,7 +20,7 @@ export function jouerLesGraphiquesJusquAuBout(): void {
     spyOn(window, 'matchMedia').and.callFake((requete: string) =>
       reelle(requete === REQUETE_MOUVEMENT_REDUIT ? 'all' : requete),
     );
-    restaurerLObservateur = installerIntersectionObserverToujoursVisible();
+    restaurerLObservateur = installerIntersectionObserverToujoursVisible(annonces);
   });
 
   afterEach(() => restaurerLObservateur());

@@ -42,11 +42,11 @@ const EXTRAITS_ADMIS: Readonly<Partial<Record<string, readonly ExtraitAdmis[]>>>
         'la phrase fausse de Théo, que la réflexion fait corriger ; elle ne livre pas la cellule C2 du tableur A1-10',
     },
   ],
-  'B2-08-A4-01-VOTE-SOLUTIONS': [
+  'B2-08-A4-01-QUESTION': [
     {
       extrait: 'f(2) = 25',
       raison:
-        'la valeur d une fonction croissante quelconque, donnée de la question jumelle ; elle ne livre pas le prix de 25 € qui annule R′(p) dans l atelier A3-10',
+        'la valeur d une fonction croissante quelconque, donnée de la question jumelle ; elle ne livre pas le prix de 25 € qui annule R′(p) dans le cas neuf A3-07',
     },
   ],
   'B2-03-A2-01-CONTRAIRE': [
@@ -413,11 +413,13 @@ const SOURCES_DE_REPONSE: readonly (readonly [string, Partial<EcranDeroule>])[] 
 ];
 
 describe('livret papier des cours servis', () => {
+  const EPREUVES: ReadonlySet<string> = new Set(['B1-12']);
+
   for (const [cours, instantane] of INSTANTANES_DES_COURS_SERVIS) {
     const fiches = feuillesDuLivretEtudiant(instantane.sujet, instantane.deroule);
 
-    it(`${cours} · imprime au moins une fiche à la suite de la précédente`, () => {
-      expect(fiches.some(({ aLaSuite }) => aLaSuite)).toBeTrue();
+    it(`${cours} · imprime au moins une fiche à la suite de la précédente, sauf une épreuve, une partie par page`, () => {
+      expect(fiches.some(({ aLaSuite }) => aLaSuite)).toBe(!EPREUVES.has(cours));
     });
 
     it(`${cours} · aucune fiche imprimée à la suite ne cite une réponse d une fiche de sa page`, () => {

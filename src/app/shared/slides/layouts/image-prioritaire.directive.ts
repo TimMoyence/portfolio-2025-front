@@ -4,6 +4,7 @@ import { Directive, input } from '@angular/core';
   selector: 'img[appImagePrioritaire]',
   standalone: true,
   host: {
+    loading: 'lazy',
     '[attr.loading]': "appImagePrioritaire() ? 'eager' : 'lazy'",
     '[attr.fetchpriority]': "appImagePrioritaire() ? 'high' : null",
     decoding: 'async',

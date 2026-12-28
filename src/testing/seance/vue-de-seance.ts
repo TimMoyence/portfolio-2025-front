@@ -6,7 +6,7 @@ import type { EtatSession, ResultatsDuFlux } from '../../cours/runtime/core/rese
 import { SlideActivityComponent } from '../../app/shared/slides/session/activite/slide-activity.component';
 import { attendreQueLaMiseEnPageSePose, deuxImages } from '../texte/deux-images';
 import { elementsCoupes } from '../texte/elements-coupes';
-import type { FluxDouble } from '../factories/formations/sync.factory';
+import type { FluxDouble } from '../factories/formations/hors-ligne/sync.factory';
 import { type LectureDesLibelles, lireLesLibellesDeChaqueEcran } from '../texte/libelles-colles';
 
 interface VueDeSeance {

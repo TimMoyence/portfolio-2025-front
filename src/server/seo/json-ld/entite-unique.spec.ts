@@ -114,7 +114,7 @@ describe('SEO-6 · l entreprise et la personne ne sont décrites qu une fois, da
       expect(entreprise).toEqual(
         jasmine.objectContaining({
           telephone: '+33698503282',
-          email: 'moyencet@gmail.com',
+          email: 'contact@asilidesign.fr',
           address: jasmine.objectContaining({ postalCode: '33100' }),
           hasMap: CARTE,
         }),

@@ -13,8 +13,9 @@ import {
   ecransDuPupitreB2_01,
   ecransPublicsB2_01,
 } from '../../../../testing/fixtures/instantanes/b2/instantane-b2-01';
+import { INSTANTANE_B1_07 } from '../../../../testing/fixtures/instantanes/b1/instantane-b1-07';
 import { INSTANTANE_B2_04 } from '../../../../testing/fixtures/instantanes/b2/instantane-b2-04';
-import { INSTANTANE_B3_01 } from '../../../../testing/fixtures/instantanes/b3/instantane-b3-01';
+import { EXTRAIT_DU_B3 } from '../../../../testing/fixtures/cours-retires/cours-retires';
 import {
   ecranReveleAuPosteEtudiant,
   ecransDuPupitreDe,
@@ -47,12 +48,14 @@ const IMAGES_DU_MONTAGE = 30;
 
 const ECRANS_MONTES_ENSEMBLE = 6;
 
-const COURS_MESURES = INSTANTANES_DES_COURS_SERVIS.map(([code, instantane]) => ({
-  code,
-  instantane,
-  pupitre: ecransDuPupitreDe(instantane),
-  publics: ecransPublicsDe(instantane),
-}));
+const COURS_MESURES = [...INSTANTANES_DES_COURS_SERVIS, ['B3', EXTRAIT_DU_B3] as const].map(
+  ([code, instantane]) => ({
+    code,
+    instantane,
+    pupitre: ecransDuPupitreDe(instantane),
+    publics: ecransPublicsDe(instantane),
+  }),
+);
 
 const ECRAN_MONTE = [
   '[data-testid="slide-activity-host"] > *',
@@ -84,14 +87,59 @@ const TABLEURS_PROJETES = TABLEURS_DES_COURS.flatMap((tableur) =>
   standalone: true,
   imports: [CoursPresentationComponent],
   template: `
-    <app-cours-presentation mode="projection" [slide]="slide()" [surimpression]="calque" />
+    <app-cours-presentation
+      mode="projection"
+      [slide]="slide()"
+      [surimpression]="revele() ? calque : null"
+    />
     <ng-template #calque
-      ><p data-testid="surimpression" style="margin: 0; block-size: 15rem">45,5</p></ng-template
-    >
+      ><p
+        data-testid="surimpression"
+        style="margin: 0"
+        [textContent]="'45,5'"
+        [style.block-size.rem]="hauteur()"
+      ></p
+    ></ng-template>
   `,
 })
 class HoteAvecSurimpressionComponent {
   readonly slide = input.required<EcranContent>();
+  readonly revele = input(true);
+  readonly hauteur = input(15);
+}
+
+async function monterSousUneSurimpression(ecran: EcranContent, hauteur: number) {
+  const cadre = document.createElement('div');
+  cadre.style.cssText = 'position:fixed;top:0;left:0;width:1280px;height:720px;display:flex;';
+  document.body.appendChild(cadre);
+  const fixture = TestBed.createComponent(HoteAvecSurimpressionComponent);
+  const racine = fixture.nativeElement as HTMLElement;
+  racine.style.cssText = 'flex:1;block-size:100%;';
+  cadre.appendChild(racine);
+  const afficher = async (suivant: EcranContent, revele: boolean): Promise<void> => {
+    fixture.componentRef.setInput('slide', suivant);
+    fixture.componentRef.setInput('revele', revele);
+    await attendreQue(
+      fixture,
+      () => racine.querySelector(ECRAN_MONTE) !== null,
+      'l écran sous sa surimpression',
+    );
+    for (let tour = 0; tour < 8; tour += 1) {
+      await new Promise((suite) => setTimeout(suite, 50));
+      fixture.detectChanges();
+    }
+  };
+  fixture.componentRef.setInput('hauteur', hauteur);
+  await afficher(ecran, true);
+  fixture.autoDetectChanges();
+  return {
+    racine,
+    afficher,
+    detruire: () => {
+      fixture.destroy();
+      cadre.remove();
+    },
+  };
 }
 
 interface EcranCadre {
@@ -283,6 +331,18 @@ function constaterLesProjectionsARenvoi(
   );
 }
 
+async function parLots<T, R>(
+  elements: readonly T[],
+  relever: (element: T) => Promise<R>,
+): Promise<R[]> {
+  const releves: R[] = [];
+  for (let rang = 0; rang < elements.length; rang += ECRANS_MONTES_ENSEMBLE) {
+    const lot = elements.slice(rang, rang + ECRANS_MONTES_ENSEMBLE);
+    releves.push(...(await Promise.all(lot.map(relever))));
+  }
+  return releves;
+}
+
 async function fautesDesEcrans(
   ecrans: readonly EcranContent[],
   pupitre: readonly EcranContent[],
@@ -295,12 +355,7 @@ async function fautesDesEcrans(
     monte.detruire();
     return faute;
   };
-  const fautes: (string | null)[] = [];
-  for (let rang = 0; rang < ecrans.length; rang += ECRANS_MONTES_ENSEMBLE) {
-    const ensemble = ecrans.slice(rang, rang + ECRANS_MONTES_ENSEMBLE);
-    fautes.push(...(await Promise.all(ensemble.map(fauteDe))));
-  }
-  return fautes.filter((faute) => faute !== null);
+  return (await parLots(ecrans, fauteDe)).filter((faute) => faute !== null);
 }
 
 function itSansEcranFautif(
@@ -520,15 +575,20 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
     const trace = monte.hote.querySelector<HTMLElement>('[data-testid="slide-chart-zone"]');
     const interligne = Number.parseFloat(getComputedStyle(titre as HTMLElement).fontSize) * 1.5;
     expect(titre?.offsetHeight).toBeLessThan(interligne);
-    expect(trace?.offsetHeight).toBeGreaterThanOrEqual(200);
+    expect(trace?.getBoundingClientRect().height).toBeGreaterThanOrEqual(200);
     monte.detruire();
   });
 
   it(
     'QF-15 · en projection, un écran encore illisible une fois sa colonne élargie retire la diapositive commentée et reprend toute la toile',
     async () => {
-      const releves: string[] = [];
-      for (const { ecran, renvoi } of ecransARenvoiDesCours(ecransDuPupitreDe)) {
+      const relever = async ({
+        ecran,
+        renvoi,
+      }: {
+        readonly ecran: EcranContent;
+        readonly renvoi: EcranContent | null;
+      }): Promise<string> => {
         const monte = await monterDansUnCadre(
           ecran,
           'projection',
@@ -551,9 +611,10 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
             .withContext(ecran.id)
             .toBeGreaterThanOrEqual(ECHELLE_MINIMALE - 0.001);
         }
-        releves.push(`${ecran.id} ${masque ? 'masqué' : 'gardé'}`);
         monte.detruire();
-      }
+        return `${ecran.id} ${masque ? 'masqué' : 'gardé'}`;
+      };
+      const releves = await parLots(ecransARenvoiDesCours(ecransDuPupitreDe), relever);
 
       expect(releves.filter((releve) => releve.endsWith('masqué')).length)
         .withContext(releves.join(' | '))
@@ -609,7 +670,7 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
           await stabiliser(monte, 8);
           const contenu = monte.hote.querySelector<HTMLElement>('[data-testid="cours-contenu"]');
           const diapositive = contenu?.querySelector<HTMLElement>('app-slide');
-          const etale = (contenu?.style.inlineSize ?? '') !== '';
+          const etale = Number.parseFloat(contenu?.style.inlineSize ?? '') > 100;
           const hauteur = diapositive?.getBoundingClientRect().height ?? 0;
           return etale && hauteur < 720 * 0.55
             ? `${ecran.id} (${String(Math.round(hauteur))})`
@@ -626,7 +687,7 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
     'R-03 · en projection, une activité corrigée trop haute s étale sur toute la largeur de la toile au lieu de rester plafonnée au centre',
     async () => {
       const monte = await monterReveleEnProjection(
-        ecransDuPupitreDe(INSTANTANE_B3_01),
+        ecransDuPupitreDe(EXTRAIT_DU_B3),
         'A1-13-TRI-ANOMALIES',
       );
       const blocs = monte.hote.querySelector<HTMLElement>('.slide-activity__blocks');
@@ -731,24 +792,27 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
     fixture.destroy();
   });
 
+  it('garde à un écran la même taille, qu’il s’ouvre seul ou après une correction révélée', async () => {
+    const pupitre = ecransDuPupitreDe(INSTANTANE_B1_07);
+    const [rappel, fiche] = pupitre.slice(-2);
+    const enchaine = await monterSousUneSurimpression(rappel, 24);
+    await enchaine.afficher(fiche, false);
+    const tailleDe = (racine: HTMLElement): string | undefined =>
+      racine.querySelector<HTMLElement>('[data-testid="cours-contenu"]')?.style.transform;
+    const apresLaCorrection = tailleDe(enchaine.racine);
+    enchaine.detruire();
+    const seul = await monterDansUnCadre(fiche, 'projection', 1280, 720);
+    await stabiliser(seul, 4);
+
+    expect(apresLaCorrection).toBe(tailleDe(seul.hote));
+    seul.detruire();
+  });
+
   it('QF-23 · réserve au contenu la place que prend la surimpression, sans la laisser le recouvrir', async () => {
-    const cadre = document.createElement('div');
-    cadre.style.cssText = 'position:fixed;top:0;left:0;width:1280px;height:720px;display:flex;';
-    document.body.appendChild(cadre);
-    const fixture = TestBed.createComponent(HoteAvecSurimpressionComponent);
-    const racine = fixture.nativeElement as HTMLElement;
-    racine.style.cssText = 'flex:1;block-size:100%;';
-    cadre.appendChild(racine);
-    fixture.componentRef.setInput('slide', ecranDuPupitre('A2-03-ATELIER-1'));
-    await attendreQue(
-      fixture,
-      () => racine.querySelector(ECRAN_MONTE) !== null,
-      'l écran sous sa surimpression',
+    const { racine, detruire } = await monterSousUneSurimpression(
+      ecranDuPupitre('A2-03-ATELIER-1'),
+      15,
     );
-    for (let tour = 0; tour < 4; tour += 1) {
-      await new Promise((suite) => setTimeout(suite, 50));
-      fixture.detectChanges();
-    }
 
     const bord = (selecteur: string): DOMRect | undefined =>
       racine.querySelector<HTMLElement>(selecteur)?.getBoundingClientRect();
@@ -763,8 +827,7 @@ describe('CoursPresentationComponent : un seul écran pour la projection et le p
       (surimpression?.top ?? 0) + 1,
     );
     expect(surimpression?.bottom).toBeLessThanOrEqual((toile?.bottom ?? 0) + 1);
-    fixture.destroy();
-    cadre.remove();
+    detruire();
   });
 
   it('G1 · garde la même taille logique de titre quelle que soit la largeur du cadre', async () => {
@@ -1383,18 +1446,25 @@ describe('QP-20 · au téléphone, l écran rappelé se lit comme lui-même, plu
     const aRenvoi = publics.filter(({ renvoi }) => renvoi !== undefined);
     if (aRenvoi.length > 0) {
       itSansEcranFautif(
-        `QP-20 · ${code} · au téléphone, chaque écran rappelé s affiche en pleine largeur, à une taille d au moins 0,8, au-dessus de la question`,
+        `QP-20 · ${code} · au téléphone, chaque écran rappelé reste derrière un bouton, puis remplace la question en pleine largeur, à une taille d au moins 0,8`,
         aRenvoi,
         pupitre,
         monterAuTelephone,
         async (_ecran, monte) => {
           await stabiliser(monte, 3);
-          return renvoiIllisibleOuMalPlace(monte);
+          const replie = documentVisible(monte) ? ['ouvert sans bouton'] : [];
+          monte.hote.querySelector<HTMLElement>('[data-testid="cours-document"]')?.click();
+          await stabiliser(monte, 3);
+          return [...replie, ...renvoiIllisibleOuMalPlace(monte)];
         },
       );
     }
   }
 });
+
+function documentVisible(monte: EcranCadre): boolean {
+  return monte.hote.querySelector('[data-testid="cours-renvoi"]')?.checkVisibility() ?? false;
+}
 
 function renvoiIllisibleOuMalPlace(monte: EcranCadre): string[] {
   const toile = monte.hote.querySelector<HTMLElement>('.cours-renvoi__toile');
@@ -1403,20 +1473,15 @@ function renvoiIllisibleOuMalPlace(monte: EcranCadre): string[] {
     return ['écran rappelé absent'];
   }
   const renvoi = toile.getBoundingClientRect();
-  const question = contenu.getBoundingClientRect();
   const echelle = renvoi.width / Math.max(1, toile.offsetWidth);
-  const bas = Math.max(
-    renvoi.bottom,
-    ...elementsDe(toile)
-      .filter((element) => element.checkVisibility())
-      .map((element) => element.getBoundingClientRect().bottom),
-  );
+  const largeur = monte.cadre.clientWidth;
   return [
     ...(echelle < ECHELLE_MINIMALE ? [`taille ${echelle.toFixed(2)}`] : []),
-    ...(Math.abs(renvoi.width - question.width) > 1
-      ? [`largeur ${renvoi.width.toFixed(0)} sur ${question.width.toFixed(0)}`]
+    ...(renvoi.width < 0.9 * largeur || renvoi.width > largeur
+      ? [`largeur ${renvoi.width.toFixed(0)} sur ${largeur}`]
       : []),
-    ...(bas > question.top + 1 ? ['pas au-dessus de la question'] : []),
+    ...(documentVisible(monte) ? [] : ['resté fermé']),
+    ...(contenu.checkVisibility() ? ['question encore affichée'] : []),
   ];
 }
 
@@ -1459,6 +1524,7 @@ const RENDUS_A_TABLEAU: ReadonlySet<string> = new Set([
   'table',
   'chart',
   'boxplot',
+  'effectifs',
   'scatter',
   'courbe',
   'page',
@@ -2178,8 +2244,7 @@ describe('CoursPresentationComponent : pièce jointe d un écran', () => {
       await monte.rafraichir();
 
       expect(retenue).toEqual({
-        annonce:
-          'Classeur pas encore disponible\u00a0: réessayez quand votre formateur aura révélé les activités qu’il reprend.',
+        annonce: 'Classeur disponible plus tard.',
         role: 'status',
         echec: null,
         desactive: false,

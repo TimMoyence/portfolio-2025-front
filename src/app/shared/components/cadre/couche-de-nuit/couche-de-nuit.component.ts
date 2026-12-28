@@ -13,12 +13,19 @@ import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angula
       inset: 0;
       z-index: 0;
       pointer-events: none;
+      opacity: var(--eclat-du-fond, 1);
     }
 
     .couche-de-nuit {
       display: block;
       width: 100%;
       height: 100%;
+    }
+
+    @media print {
+      :host {
+        display: none;
+      }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

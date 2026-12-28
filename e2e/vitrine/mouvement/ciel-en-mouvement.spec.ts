@@ -3,13 +3,13 @@ import { ouvrir } from '../ouvrir';
 import {
   COUCHE_DE_LA_TETE,
   TOILE_DE_FOND,
+  allerAuxRealisations,
+  boiteDeTete,
   cacherLOnglet,
   effacerLesTextes,
-  exigerPerseeEntiere,
+  exigerCassiopeeEntiere,
   image,
   lireLaFigure,
-  placerLeProbleme,
-  redimensionnerLEcran,
   sansMouvement,
   sommeDOpacite,
   surUneToileSansSemis,
@@ -17,70 +17,66 @@ import {
 
 surUneToileSansSemis();
 
-const ouvrirLAccueilSansTexte = async (page: Page): Promise<void> => {
-  await ouvrir(page, '/');
+const ouvrirSansTexte = async (page: Page, chemin: string): Promise<void> => {
+  await ouvrir(page, chemin);
   await page.clock.runFor(3000);
   await effacerLesTextes(page);
 };
 
-test('NUI-3 · accueil : Cassiopée sur la nuit de la tête, cinq étoiles et quatre traits plus francs qu avant', async ({
-  page,
-}) => {
-  await ouvrirLAccueilSansTexte(page);
-  await page.clock.runFor(2000);
-  const { etoiles, traits } = await lireLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée');
-
-  expect(etoiles).toHaveLength(5);
-  expect(Math.min(...etoiles)).toBeGreaterThan(180);
-  expect(traits).toHaveLength(4);
-  expect(Math.min(...traits)).toBeGreaterThan(0.33 * 255);
-  expect(Math.max(...traits)).toBeLessThanOrEqual(0.5 * 255 + 2);
-});
-
-test('NUI-3 · du héros au problème, Persée se forme : 50 ms après, rien à pleine opacité ; 2,5 s après, entière', async ({
-  page,
-}) => {
-  await ouvrirLAccueilSansTexte(page);
-  await placerLeProbleme(page);
-
-  await page.clock.runFor(50);
+const partirVersLesRealisations = async (page: Page, depuis: string, duree: number) => {
+  await ouvrirSansTexte(page, depuis);
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
+  await allerAuxRealisations(page);
+  await page.clock.runFor(duree);
   await cacherLOnglet(page, true);
-  const naissante = await lireLaFigure(page, TOILE_DE_FOND, 'Persée');
-  expect(naissante.etoiles.filter((opacite) => opacite > 130)).toEqual([]);
-  expect(naissante.traits.filter((opacite) => opacite > 45)).toEqual([]);
-
+  const enChemin = await lireLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée');
   await cacherLOnglet(page, false);
   await page.clock.runFor(2500);
-  await exigerPerseeEntiere(page);
-});
+  return enChemin;
+};
 
-test('NUI-3 · l accueil passé de 1350×940 à 412×823 : Cassiopée entière dans la nouvelle boîte à l image suivante', async ({
+test('NUI-3 · /projets : Cassiopée sur la nuit de la tête, cinq étoiles et quatre traits francs', async ({
   page,
 }) => {
-  await ouvrirLAccueilSansTexte(page);
-  await redimensionnerLEcran(page, { width: 412, height: 823 });
-  await page.clock.runFor(17);
+  await ouvrirSansTexte(page, '/projets');
+  await page.clock.runFor(2000);
+  await exigerCassiopeeEntiere(page);
+  expect(await sommeDOpacite(page, COUCHE_DE_LA_TETE, boiteDeTete(page))).toBeGreaterThan(0);
+});
 
-  const { etoiles } = await lireLaFigure(page, COUCHE_DE_LA_TETE, 'Cassiopée');
-  expect(Math.min(...etoiles)).toBeGreaterThan(180);
+test('NUI-3 · de Contact à Réalisations, Cassiopée se forme : 50 ms après, rien à pleine opacité ; 2,5 s après, entière', async ({
+  page,
+}) => {
+  const naissante = await partirVersLesRealisations(page, '/contact', 50);
+
+  expect(naissante.etoiles.filter((opacite) => opacite > 130)).toEqual([]);
+  expect(naissante.traits.filter((opacite) => opacite > 45)).toEqual([]);
+  await exigerCassiopeeEntiere(page);
+});
+
+test('CIEL-05 · de /offer à /projets, les étoiles d Orion glissent vers Cassiopée : une image après, elles n y sont pas ; 2,5 s après, entière', async ({
+  page,
+}) => {
+  const { etoiles } = await partirVersLesRealisations(page, '/offer', 17);
+
+  expect(etoiles.filter((opacite) => opacite > 130).length).toBeLessThan(2);
+  await exigerCassiopeeEntiere(page);
 });
 
 test.describe('sans mouvement', () => {
   sansMouvement();
 
-  test('NUI-3 · avec « réduire », Persée est posée d emblée, entière, sans scintillement', async ({
+  test('NUI-3 · avec « réduire », Cassiopée est posée d emblée, entière, sans scintillement', async ({
     page,
   }) => {
-    await ouvrir(page, '/');
-    await page.clock.runFor(200);
-    await effacerLesTextes(page);
-    await placerLeProbleme(page);
+    await ouvrirSansTexte(page, '/contact');
+    await allerAuxRealisations(page);
     await page.clock.runFor(100);
 
-    await exigerPerseeEntiere(page);
-    const posee = await image(page);
+    await exigerCassiopeeEntiere(page);
+    const posee = await image(page, COUCHE_DE_LA_TETE);
     await page.clock.runFor(1000);
-    expect(await image(page)).toBe(posee);
+    expect(await image(page, COUCHE_DE_LA_TETE)).toBe(posee);
   });
 
   for (const chemin of ['/contact', '/growth-audit']) {
@@ -88,7 +84,7 @@ test.describe('sans mouvement', () => {
       page,
     }) => {
       const horsDuCoin = { left: 200, top: 200, width: 1100, height: 500 };
-      await ouvrir(page, '/');
+      await ouvrir(page, '/projets');
       await page.clock.runFor(200);
       expect(await sommeDOpacite(page, COUCHE_DE_LA_TETE, horsDuCoin)).toBeGreaterThan(0);
 

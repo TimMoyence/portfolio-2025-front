@@ -3,7 +3,7 @@ import type { NavigationExtras, Router, UrlTree } from '@angular/router';
 export const CHEMIN_DE_CONNEXION = '/login';
 
 export function retourApresConnexion(returnUrl: string): NavigationExtras {
-  return { queryParams: { returnUrl } };
+  return { queryParams: { returnUrl: returnUrl.split('#')[0] } };
 }
 
 export function versLaConnexion(router: Router, returnUrl: string): UrlTree {

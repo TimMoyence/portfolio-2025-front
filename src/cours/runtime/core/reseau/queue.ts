@@ -1,11 +1,11 @@
-import { persistJson, readJson, writeJson } from '../participant/storage';
+import { persistJson, readJson, removeKey, writeJson } from '../participant/storage';
 
 const CLE = 'fp.file-reponses';
 const CAPACITE_MAX = 200;
 const ECHEC_ECRITURE =
   "Le stockage local de ce poste n'a pas accepté l'écriture — la réponse n'a pas été mise en file";
 
-export type NatureEnvoi = 'reponse' | 'production' | 'jalon' | 'libre';
+export type NatureEnvoi = 'reponse' | 'second-essai' | 'production' | 'jalon' | 'libre';
 
 export interface EnvoiReponse {
   id: number;
@@ -80,6 +80,12 @@ export function purgerLesAutresEnvois(sessionId: string): boolean {
   const file = pending();
   const restants = file.filter((envoi) => envoi.sessionId === sessionId);
   return restants.length === file.length || persistJson(CLE, restants);
+}
+
+export function abandonnerLaFile(): boolean {
+  const enAttente = pending().length > 0;
+  removeKey(CLE);
+  return enAttente;
 }
 
 export async function flush(envoyer: Envoyeur, studentKey?: string): Promise<void> {

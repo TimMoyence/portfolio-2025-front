@@ -1,0 +1,23 @@
+<section class="sept-points" data-testid="points-du-diagnostic">
+  <div class="sept-points__tete">
+    <h2 i18n="@@auditPillarsTitle">Le diagnostic en 7 points</h2>
+    <p i18n="@@auditPillarsSubtitle">
+      Un diagnostic concret, qui suit les 7 points du rapport que vous recevez.
+    </p>
+    <svg viewBox="0 0 397 176" aria-hidden="true">
+      <path [attr.d]="trace" />
+      @for (etoile of etoiles; track $index) {
+        <circle [attr.cx]="etoile.x" [attr.cy]="etoile.y" r="5" />
+        <text [attr.x]="etoile.numero.x" [attr.y]="etoile.numero.y">{{ $index + 1 }}</text>
+      }
+    </svg>
+  </div>
+  <ol>
+    @for (point of points; track point.nom) {
+      <li>
+        <h3>{{ point.nom }}</h3>
+        <p>{{ point.description }}</p>
+      </li>
+    }
+  </ol>
+</section>

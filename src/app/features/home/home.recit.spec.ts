@@ -41,12 +41,12 @@ describe('REC-06 · l accueil raconte l histoire du client dans l ordre', () => 
     expect(guide).toContain('J’enseigne, donc j’explique sans jargon.');
   });
 
-  it('VIT2-10 · Le plan déroule les cinq phases de Socle & Élan, chacune avec son livrable et sa durée, sous un titre qui nomme la méthode', () => {
+  it('VIT2-10 · Le plan déroule les cinq phases de Socle & Élan, chacune avec sa seule durée, sous un titre qui nomme la méthode', () => {
     const plan = page.racine.querySelector('app-asili-method') as Element;
     const etapes = [...plan.querySelectorAll('.step')].map((etape) => [
       texte(etape.querySelector('h3')),
       texte(etape.querySelector('.duree')),
-      texte(etape.querySelector('.livrable')).length > 0,
+      etape.querySelectorAll('p').length,
     ]);
 
     expect(texte(plan.querySelector('h2'))).toBe(
@@ -54,11 +54,11 @@ describe('REC-06 · l accueil raconte l histoire du client dans l ordre', () => 
     );
     expect(texte(plan.querySelector('h2'))).not.toMatch(/trois|quatre|three|four/i);
     expect(etapes).toEqual([
-      ['Cadrer', 'jours 1-2', true],
-      ['Écrire', 'semaine 1', true],
-      ['Construire', 'semaines 2 à 3', true],
-      ['Lancer', 'semaines 3 à 4', true],
-      ['Élan', '30 jours après', true],
+      ['Cadrer', 'jours 1-2', 0],
+      ['Écrire', 'semaine 1', 0],
+      ['Construire', 'semaines 2 à 3', 0],
+      ['Lancer', 'semaines 3 à 4', 0],
+      ['Élan', '30 jours après', 0],
     ]);
   });
 

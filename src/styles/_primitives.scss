@@ -5,8 +5,8 @@
 
 @layer components {
   .btn {
-    --btn-bg: var(--ink);
-    --btn-fg: var(--givre);
+    --btn-bg: var(--text-strong);
+    --btn-fg: var(--bg);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -87,7 +87,7 @@
     font-weight: 600;
     color: var(--text-strong);
     font-size: 0.9375rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 3px;
     @include survol.en-mouvement {
       transition:
@@ -98,17 +98,17 @@
     @include survol.survol {
       gap: 13px;
       border-color: var(--teal-deep);
-      color: var(--teal-deep);
+      color: var(--accent-text);
     }
   }
 
   .tag {
     @include mono.police;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 5px 11px;
-    @include badges.pastille-opaque(var(--teal-deep));
+    @include badges.pastille-opaque(var(--accent-text));
     display: inline-flex;
     gap: 6px;
   }
@@ -125,6 +125,35 @@
   }
 }
 
+.vers-l-aube {
+  --filet: transparent;
+
+  @media screen {
+    background-image: linear-gradient(
+      transparent,
+      rgb(24 34 84 / 0.5) 40%,
+      rgb(38 36 88 / 0.85) 78%,
+      var(--crepuscule)
+    );
+  }
+
+  ~ app-asili-cta-band {
+    --lever-du-jour: var(--crepuscule);
+  }
+}
+
 .texte-servi {
   white-space: pre-line;
+}
+
+:root:has(app-etoile-par-reponse) {
+  scroll-padding-top: calc(var(--bas-de-l-entete) + 2.5rem);
+
+  @media (min-height: 35em) {
+    scroll-padding-top: calc(var(--bas-de-l-entete) + 72px + 2.5rem);
+  }
+}
+
+[aria-invalid='true'] {
+  scroll-margin-block: calc(var(--bas-de-l-entete) + 3rem);
 }

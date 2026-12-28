@@ -159,11 +159,12 @@ describe('app routes', () => {
       await verifieReserveAUnFormateur('cours/presenter/:slug/livret', 'CoursLivretComponent');
     });
 
-    it('sort de la coquille du site le poste etudiant, la scene et le livret, et eux seuls', () => {
+    it('sort de la coquille du site le poste etudiant, le pupitre, la scene et le livret, et eux seuls', () => {
       const sansCoquille = routes.filter((route) => route.data?.['coquille'] === false);
 
       expect(sansCoquille.map((route) => route.path)).toEqual([
         'cours/rejoindre',
+        'cours/presenter/:slug',
         'cours/presenter/:slug/livret',
         'cours/presenter/:slug/scene/:sessionId',
       ]);

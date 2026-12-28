@@ -67,8 +67,8 @@
 .une__etiquette {
   padding: 0.3rem 0.6rem;
   border-radius: var(--r-pill);
-  background: var(--teal-deep);
-  color: var(--brume);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .une__titre {
@@ -104,12 +104,7 @@
 }
 
 .une__image {
-  @include edition.image-creditee;
-  margin: 0;
-
-  img {
-    aspect-ratio: 16 / 10;
-  }
+  --format: 16 / 10;
 }
 
 .une__lire {

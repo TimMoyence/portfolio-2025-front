@@ -1,6 +1,5 @@
 import { texteDe as texte } from '../../../testing/texte/textes-dom';
 import { pageMontee } from '../../../testing/page/montage-page';
-import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import { HomeComponent } from './home.component';
 
 describe('REC-05 · le héros promet un site qu on trouve', () => {
@@ -14,7 +13,7 @@ describe('REC-05 · le héros promet un site qu on trouve', () => {
         'Votre métier mérite mieux qu’une page qu’on ne trouve pas.',
       );
       expect(texte(heros().querySelector('.lead'))).toBe(
-        'Je crée le site des artisans, commerces et indépendants\u00a0: clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.',
+        'Je crée des sites pour artisans, commerces, cabinets et formateurs\u00a0: clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.',
       );
     });
 
@@ -30,23 +29,9 @@ describe('REC-05 · le héros promet un site qu on trouve', () => {
       ]);
     });
 
-    it('VIT2-01 · l illustration de Tim au travail, au premier plan, chargée en priorité et servie à sa largeur', () => {
-      const illustration = heros().querySelector<HTMLImageElement>('.hero-visuel img');
-
-      expect(illustration?.getAttribute('src')).toBe('/assets/images/audit.webp');
-      expect(illustration?.getAttribute('srcset')).toBe(
-        variantesDeLargeur('/assets/images/audit', 1022),
-      );
-      expect([illustration?.getAttribute('width'), illustration?.getAttribute('height')]).toEqual([
-        '1022',
-        '952',
-      ]);
-      expect(illustration?.getAttribute('fetchpriority')).toBe('high');
-      expect(illustration?.getAttribute('loading')).not.toBe('lazy');
-      expect(illustration?.getAttribute('alt')).toBe(
-        'Tim Moyence au travail sur son ordinateur portable',
-      );
-      expect(heros().querySelector('.cadre-navigateur')).toBeNull();
+    it('VIT2-01 · NTE-3 · la tête est tout entière au ciel, sans image', () => {
+      expect(heros().querySelector('h1')).not.toBeNull();
+      expect(heros().querySelector('img')).toBeNull();
     });
 
     it('REC-05 · ni point clignotant, ni barre défiler, ni piliers ni formats', () => {

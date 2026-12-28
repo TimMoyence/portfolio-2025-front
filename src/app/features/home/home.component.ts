@@ -1,5 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AtlasComponent, type FamilleDuCiel } from '../../shared/components/atlas/atlas.component';
+import { ChoixDeLaVueComponent } from '../../shared/components/atlas/choix-de-la-vue.component';
 import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
 import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
@@ -10,21 +13,32 @@ import {
   AsiliHeroComponent,
   AsiliProjectsGridComponent,
   type AsiliProject,
-  IllustrationDuHerosComponent,
   type MorceauDeTitre,
   PortraitComponent,
   SocleEtElanComponent,
 } from '../../shared/sections';
-import { carteDeRealisation, vitrineDeLAccueil } from '../projets/realisations.data';
+import { BoutonDuSonComponent } from './son/bouton-du-son.component';
+import { MaConstellationComponent } from './ma-constellation/ma-constellation.component';
+import {
+  FAMILLES_DE_REALISATIONS,
+  REALISATIONS,
+  carteDeRealisation,
+  projetDuCiel,
+  vitrineDeLAccueil,
+} from '../projets/realisations.data';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     FiletDeSectionDirective,
     AsiliHeroComponent,
-    IllustrationDuHerosComponent,
+    AtlasComponent,
+    ChoixDeLaVueComponent,
+    BoutonDuSonComponent,
+    MaConstellationComponent,
     PortraitComponent,
     SocleEtElanComponent,
     AsiliProjectsGridComponent,
@@ -49,7 +63,14 @@ export class HomeComponent {
 
   protected readonly heroChip = $localize`:@@homeHeroKicker:Création de sites web · Bordeaux`;
 
-  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée le site des artisans, commerces et indépendants\u00a0: clair à lire, facile à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
+  protected readonly heroLead = $localize`:@@homeHeroAccroche:Je crée des sites pour artisans, commerces, cabinets et formateurs\u00a0: clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.`;
+
+  protected readonly ciel: readonly FamilleDuCiel[] = FAMILLES_DE_REALISATIONS.map(
+    ({ id, titre }) => ({
+      titre,
+      projets: REALISATIONS.filter(({ famille }) => famille === id).map(projetDuCiel),
+    }),
+  );
 
   protected readonly planKicker = $localize`:@@homePlanKicker:Le plan`;
 

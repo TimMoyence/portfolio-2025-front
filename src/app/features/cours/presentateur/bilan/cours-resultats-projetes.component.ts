@@ -164,8 +164,7 @@ function resultatsProjetes(
                 data-testid="resultats-projetes-echec"
                 i18n="@@resultatsProjetesEchec"
               >
-                Les réponses libres n’ont pas pu être relues&nbsp;: elles le seront au prochain
-                résultat.
+                Réponses libres en retard.
               </p>
             }
             @if (questions().length === 0 && groupes().length === 0) {

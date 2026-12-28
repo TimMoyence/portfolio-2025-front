@@ -1,4 +1,4 @@
-import type { Curseur } from '../../paris/pari.model';
+import type { Curseur } from '../../hypotheses/hypothese.model';
 
 export const CURSEUR_DE_LA_PART_ENTIERE: Omit<Curseur, 'intitule'> = {
   bornes: { min: 0, max: 100 },

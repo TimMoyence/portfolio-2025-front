@@ -63,6 +63,9 @@ test.describe('REC-16 · les pages de vente se lisent à 4,5:1', () => {
     page,
   }) => {
     await ouvrir(page, '/');
+    await page.locator('html').evaluate((html) => {
+      html.style.background = 'rgb(246, 249, 252)';
+    });
     await page.evaluate(() => {
       const sonde = document.createElement('p');
       sonde.id = 'sonde';
@@ -143,6 +146,8 @@ test.describe('REC-16 · les états du contact se lisent à 4,5:1', () => {
     );
 
     await expect(page.getByText('Message envoyé')).toBeVisible();
+    await page.locator('h1').click();
+    await expect(page.locator('main form [appfielderrors]')).toHaveCount(0);
     expect(await formulaire(page)).toEqual([]);
   });
 });

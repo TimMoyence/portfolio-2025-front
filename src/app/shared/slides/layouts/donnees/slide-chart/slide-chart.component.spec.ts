@@ -273,7 +273,8 @@ describe('SlideChartComponent', () => {
       'Chiffre d’affaires',
       'Charges',
     ]);
-    expect(rendu.querySelector('.slide-chart__legend')).toBeNull();
+    expect(rendu.querySelector('.slide-chart__legend')?.checkVisibility()).toBeFalse();
+    expect(rendu.querySelector('.slide-chart__serie-label')?.checkVisibility()).toBeTrue();
   });
 
   it('écarte les étiquettes directes de deux courbes qui finissent côte à côte', () => {
@@ -488,6 +489,7 @@ function unSurN(nombre: number, pas: number): number[] {
   return Array.from({ length: Math.floor((nombre - 1) / pas) + 1 }, (_, rang) => rang * pas);
 }
 
+const LARGEURS_AUX_NOMS_EN_BOUT = [50, 56, 64, 65, 80];
 const LARGEURS_DU_TELEPHONE_A_LA_PROJECTION = [18, 21, 24, 27, 30, 34, 38, 44, 50];
 
 async function lireAChaqueLargeur<T extends object>(
@@ -525,6 +527,46 @@ async function lireAChaqueHauteurJusquAuTraceMinimal<T extends object>(
   await tracerALaHauteur(fixture, '12rem');
   return lectures;
 }
+
+describe('SlideChartComponent · DES-1, un graphique annoncé caché puis visible d un seul coup', () => {
+  preparerLeGraphique();
+  jouerLesGraphiquesJusquAuBout([false, true]);
+
+  it('dessine ses barres, au lieu de rester vide', () => {
+    const fixture = monterLeGraphique({
+      title: 'Loyer',
+      labels: LIBELLES,
+      series: SERIES,
+    });
+    fixture.detectChanges();
+
+    expect(element(fixture).querySelectorAll('.slide-chart__bar.is-visible')).toHaveSize(6);
+  });
+});
+
+describe('SlideChartComponent · DES-1, le nom d une courbe tient dans la place réservée', () => {
+  preparerLeGraphique();
+  jouerLesGraphiquesJusquAuBout();
+
+  for (const [id, props] of GRAPHIQUES_SERVIS.filter(([, { kind }]) => kind === 'line')) {
+    it(`${id} : au livret, sur une toile de 1024 et en dessous, aucun nom ne dépasse du tracé`, async () => {
+      const lectures = await lireAChaqueLargeur(
+        monterLeGraphique(props),
+        LARGEURS_AUX_NOMS_EN_BOUT,
+        (vue) => {
+          const droite = vue.querySelector('.slide-chart__plot')?.getBoundingClientRect().right;
+          return {
+            depassent: Array.from(vue.querySelectorAll('.slide-chart__serie-label'))
+              .filter((nom) => nom.getBoundingClientRect().right > (droite ?? 0) + 0.5)
+              .map((nom) => nom.textContent),
+          };
+        },
+      );
+
+      expect(lectures.filter(({ depassent }) => depassent.length > 0)).toEqual([]);
+    });
+  }
+});
 
 describe('SlideChartComponent · QP-02, des libellés qui ne se touchent jamais', () => {
   preparerLeGraphique();

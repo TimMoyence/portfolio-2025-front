@@ -319,6 +319,22 @@
         <article class="pf-card full">
           <h2 class="pf-card-title" i18n="@@profileSessionTitle">Préférences &amp; session</h2>
           <p class="ch-sub" i18n="@@profileSessionSub">Gérez votre accès à l'écosystème Asili.</p>
+          @if (authState.hasRole('admin')) {
+            <div class="pf-line">
+              <div>
+                <div class="k" i18n="@@progres.titre">Progrès des formations</div>
+                <div class="v" i18n="@@profileProgresValue">
+                  Les réponses justes, avant et après
+                </div>
+              </div>
+              <a
+                class="edit"
+                routerLink="/profil/progres-des-formations"
+                i18n="@@profileProgresLien"
+                >Voir les progrès</a
+              >
+            </div>
+          }
           <div class="pf-line">
             <div>
               <div class="k" i18n="@@profileSessionLabel">Session</div>

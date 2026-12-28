@@ -2,19 +2,19 @@ import { formationMontee } from '../../../../../testing/formations/formation-mon
 import { texteDe, textes } from '../../../../../testing/texte/textes-dom';
 import { FORMATIONS_EN_LIGNE } from '../../../../core/config/formations/formations-en-ligne';
 import { CONTENUS } from '../contenus/contenus';
-import { FORMATIONS_A_PARIER } from '../contenus/titres';
+import { FORMATIONS_A_ETUDES } from '../../../../../testing/formations/formations-a-etudes';
 
 const JOUR = /^\d{4}-\d{2}-\d{2}$/;
 
 describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
   for (const { slug } of FORMATIONS_EN_LIGNE) {
-    const estUnNiveau = FORMATIONS_A_PARIER.includes(slug);
+    const estUnNiveau = FORMATIONS_A_ETUDES.includes(slug);
 
     it(`${slug} → chacune de ses parties a un nom et un corps`, () => {
       const page = formationMontee(slug);
       const attendues = textes(page, '.partie__nom');
 
-      expect(attendues.length).toBeGreaterThan(5);
+      expect(attendues.length).toBe(estUnNiveau ? 5 : 7);
       const corps = [...page.querySelectorAll('.partie')].map((partie) =>
         texteDe(partie)
           .replace(texteDe(partie.querySelector('.partie__nom')), '')
@@ -30,7 +30,7 @@ describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
       if (estUnNiveau) {
         const niveau = formationMontee(slug);
         expect(niveau.querySelector('.cas')).toBeNull();
-        expect(niveau.querySelectorAll('.pari').length).toBeGreaterThan(4);
+        expect(niveau.querySelectorAll('.hypothese').length).toBeGreaterThan(4);
         return;
       }
 
@@ -48,7 +48,7 @@ describe('GAB-1 · PUB-3 · les parties d’une formation', () => {
       const contenu = CONTENUS[slug];
       const sources =
         contenu.sources ??
-        contenu.paris
+        contenu.hypotheses
           .flatMap(({ preuves }) => preuves.map(({ etude }) => etude))
           .filter(({ lien }, rang, etudes) => etudes.findIndex((e) => e.lien === lien) === rang);
 

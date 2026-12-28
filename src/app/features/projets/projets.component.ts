@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { nomCourtServi } from '../../core/seo/site-servi';
 import {
   AsiliCtaBandComponent,
@@ -19,6 +20,7 @@ import { carteDeRealisation, FAMILLES_DE_REALISATIONS, REALISATIONS } from './re
     AsiliProjectsGridComponent,
     AsiliMethodComponent,
     AsiliCtaBandComponent,
+    RouterLink,
   ],
   templateUrl: './projets.component.html',
   styleUrl: './projets.component.scss',
@@ -27,14 +29,14 @@ import { carteDeRealisation, FAMILLES_DE_REALISATIONS, REALISATIONS } from './re
 export class ProjetsComponent {
   protected readonly titre: readonly MorceauDeTitre[] = [
     {
-      texte: $localize`:Titre des réalisations, première ligne@@projetsHeroTitreDebut:Des preuves,`,
+      texte: $localize`:Titre des réalisations, première ligne@@projetsHeroTitreDebut:Des projets`,
     },
     {
-      texte: $localize`:Titre des réalisations, avant l’accent@@projetsHeroTitreSuite:pas des `,
+      texte: $localize`:Titre des réalisations, avant l’accent@@projetsHeroTitreSuite:à regarder `,
       aLaLigne: true,
     },
     {
-      texte: $localize`:Titre des réalisations, en accent@@projetsHeroTitreAccent:promesses`,
+      texte: $localize`:Titre des réalisations, en accent@@projetsHeroTitreAccent:de près`,
       accent: true,
     },
     { texte: '.' },
@@ -46,6 +48,9 @@ export class ProjetsComponent {
 
   protected readonly familles = FAMILLES_DE_REALISATIONS.map((famille) => ({
     ...famille,
+    ancre: `famille-${famille.id}`,
+    enListe: famille.id === 'outils',
+    enLignes: famille.id === 'sites',
     cartes: REALISATIONS.filter((realisation) => realisation.famille === famille.id).map(
       (realisation) => carteDeRealisation(realisation),
     ),
@@ -82,7 +87,7 @@ export class ProjetsComponent {
 
   protected readonly ctaKicker = $localize`:@@projetsCtaKicker:Un projet en tête\u00a0?`;
 
-  protected readonly ctaTitle = $localize`:@@projetsCtaTitle:Racontez-moi votre situation. On verra ce qui mérite d'être construit.`;
+  protected readonly ctaTitle = $localize`:@@projetsCtaTitle:Racontez-moi votre situation. On verra ce qui mérite d’être construit.`;
 
   protected readonly ctaActions: readonly AsiliCtaAction[] = [
     {

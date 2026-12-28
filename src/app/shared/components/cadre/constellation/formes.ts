@@ -1,4 +1,7 @@
-import type { Position } from './voisins';
+export interface Position {
+  readonly x: number;
+  readonly y: number;
+}
 
 export interface Boite {
   readonly left: number;

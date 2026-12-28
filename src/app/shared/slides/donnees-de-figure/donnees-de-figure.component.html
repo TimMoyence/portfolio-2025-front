@@ -1,3 +1,9 @@
+@if (reading()) {
+  <p class="donnees-de-figure__lecture" [class]="bloc() + '__reading'">
+    <strong i18n="@@slideChartLecture">Lecture professionnelle</strong>{{ reading() }}
+  </p>
+}
+
 <details class="donnees-de-figure">
   <summary>{{ resume() }}</summary>
   <app-defileur-de-tableau>

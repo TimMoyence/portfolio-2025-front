@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import type { ChangeDetectorRef } from '@angular/core';
-import { of, throwError, EMPTY } from 'rxjs';
+import { of, throwError, EMPTY, Subject } from 'rxjs';
 import { refusDuBack } from '../../../testing/factories/serveur/probleme-http.factory';
 import type { MessagesDeRefus } from './form-submit.utils';
 import { confirmationIntacte, handleFormSubmit, messageDuRefus } from './form-submit.utils';
@@ -34,6 +34,35 @@ describe('handleFormSubmit', () => {
 
   beforeEach(() => {
     cdr = jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['markForCheck']);
+  });
+
+  describe('le champ actif à l envoi rend le curseur au succès, avant que le formulaire se vide', () => {
+    const monter = () => {
+      const formulaire = document.createElement('form');
+      const [champ, autre] = [document.createElement('input'), document.createElement('input')];
+      formulaire.append(champ, autre);
+      document.body.append(formulaire);
+      champ.focus();
+      return { formulaire, champ, autre };
+    };
+
+    for (const { cas, reponse, change, actif } of [
+      { cas: 'succès', reponse: of('ok'), change: false, actif: 'aucun' },
+      { cas: 'refus', reponse: throwError(() => refusHttp(400)), change: false, actif: 'champ' },
+      { cas: 'succès, curseur déjà ailleurs', reponse: of('ok'), change: true, actif: 'autre' },
+    ]) {
+      it(`${cas} : ${actif}`, () => {
+        const { formulaire, champ, autre } = monter();
+        const envoi = new Subject<string>();
+        handleFormSubmit(envoi, cdr, { fallbackError: REPLI });
+        if (change) autre.focus();
+        reponse.subscribe(envoi);
+        const lu = { [String(document.activeElement === champ)]: 'champ' }['true'];
+
+        expect(lu ?? (document.activeElement === autre ? 'autre' : 'aucun')).toBe(actif);
+        formulaire.remove();
+      });
+    }
   });
 
   it('devrait appeler onSuccess et markForCheck sur next', () => {

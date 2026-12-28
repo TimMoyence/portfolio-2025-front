@@ -17,6 +17,7 @@ import type {
 import type {
   CommandePilotage,
   AnnotationFormateur,
+  BilanDeSeance,
   DemandeDeFeuille,
   FichierTelecharge,
   FormationsPort,
@@ -48,6 +49,7 @@ import type {
 } from '../../ports/formations.port';
 import {
   ActionSurLePosteRefusee,
+  BilanRefuse,
   PieceJointeRefusee,
   RattachementRefuse,
   ReponseLibreRefusee,
@@ -59,6 +61,7 @@ import { STATUT_LIMITE_DE_DEBIT } from '../../../../cours/runtime/core/reseau/st
 import { limiteDeLaReponse } from '../../http/limite-de-debit';
 import { derouleDuFil, livretDuFil, sujetDuFil } from './formations-fil';
 import {
+  zBilanEtudiantResponseDto as bilanServi,
   zCodeDErreur,
   zDerouleResponseDto as derouleServi,
   zEtatParticipantResponseDto as etatParticipantServi,
@@ -83,6 +86,7 @@ import {
   zTentativeEnigmeResponseDto as verdictTentativeServi,
 } from '../../../../../contrat/zod.gen';
 import { luPar } from './lu-par';
+import { retourServi } from './retours-brique';
 import type { Reglages } from '../../../../cours/runtime/blocks/rendu/animation';
 import { ENTETE_JETON_PARTICIPANT } from '../../../../cours/runtime/core/participant/jeton-participant';
 import { urlDeLaSeance } from '../../../../cours/runtime/core/participant/adresse-de-seance';
@@ -106,6 +110,10 @@ const MOTIFS_DE_RATTACHEMENT_PAR_CODE: MotifsParCode<MotifRefusRattachement> = {
 
 const MOTIFS_D_ECRITURE_PAR_CODE: MotifsParCode<MotifRefusReponse> = {
   REPONSE_DEJA_ENREGISTREE: 'deja-repondue',
+  SECOND_ESSAI_DEJA_ENVOYE: 'deja-repondue',
+  REPONSE_DEJA_JUSTE: 'deja-repondue',
+  VERDICT_RETENU: 'deja-repondue',
+  SECOND_ESSAI_IMPOSSIBLE: 'deja-repondue',
   ENIGME_DEJA_RESOLUE: 'deja-repondue',
   SEANCE_NON_DEMARREE: 'seance-non-demarree',
   SEANCE_TERMINEE: 'seance-terminee',
@@ -130,6 +138,14 @@ function selonLaReponse<R>(
 
 function refusRelance<T>(refuser: (erreur: unknown) => Error): MonoTypeOperatorFunction<T> {
   return catchError((erreur: unknown) => throwError(() => refuser(erreur)));
+}
+
+function refusAttendu<T>(
+  refuser: (erreur: unknown) => Promise<Error>,
+): MonoTypeOperatorFunction<T> {
+  return catchError((erreur: unknown) =>
+    from(refuser(erreur)).pipe(mergeMap((refus) => throwError(() => refus))),
+  );
 }
 
 function refuserRattachement(erreur: unknown): RattachementRefuse {
@@ -215,6 +231,21 @@ function refuserPieceJointe(erreur: unknown): Promise<PieceJointeRefusee> {
       return new PieceJointeRefusee(
         code === 'PIECE_JOINTE_RETENUE' ? 'retenue' : 'indisponible',
         reponse.status,
+      );
+    },
+  );
+}
+
+function refuserBilan(erreur: unknown): Promise<BilanRefuse> {
+  return selonLaReponse(
+    erreur,
+    async () => new BilanRefuse('indisponible', 0),
+    async (reponse) => {
+      const code = codeDe(await corpsDuFichierRefuse(reponse.error));
+      return new BilanRefuse(
+        code === 'SEANCE_EFFACEE' ? 'effacee' : 'indisponible',
+        reponse.status,
+        limiteDeLaReponse(reponse),
       );
     },
   );
@@ -316,6 +347,16 @@ export class FormationsHttpAdapter implements FormationsPort {
       .pipe(luPar(livretServi), map(livretDuFil));
   }
 
+  lireBilan(sessionId: string, jeton: string): Observable<BilanDeSeance> {
+    return this.http
+      .get<unknown>(this.urlDuBilan(sessionId), { headers: entetes(jeton) })
+      .pipe(luPar(bilanServi), refusAttendu(refuserBilan));
+  }
+
+  telechargerBilan(sessionId: string, jeton: string): Observable<FichierTelecharge> {
+    return this.telecharger(`${this.urlDuBilan(sessionId)}/pdf`, entetes(jeton), refuserBilan);
+  }
+
   lireSujet(sessionId: string, jeton: string): Observable<CoursContent> {
     return this.http
       .get<unknown>(`${this.urlSeance(sessionId)}/sujet`, { headers: entetes(jeton) })
@@ -384,13 +425,34 @@ export class FormationsHttpAdapter implements FormationsPort {
   }
 
   repondre(sessionId: string, jeton: string, reponse: ReponseEtudiant): Observable<VerdictReponse> {
+    return this.envoyerReponse(sessionId, jeton, 'answers', reponse);
+  }
+
+  reprendre(
+    sessionId: string,
+    jeton: string,
+    reponse: ReponseEtudiant,
+  ): Observable<VerdictReponse> {
+    return this.envoyerReponse(sessionId, jeton, 'second-essai', reponse);
+  }
+
+  private envoyerReponse(
+    sessionId: string,
+    jeton: string,
+    route: 'answers' | 'second-essai',
+    reponse: ReponseEtudiant,
+  ): Observable<VerdictReponse> {
     return ecritureEtudiante(
-      this.http.post<unknown>(`${this.urlSeance(sessionId)}/answers`, reponse, {
+      this.http.post<unknown>(`${this.urlSeance(sessionId)}/${route}`, reponse, {
         headers: entetes(jeton),
       }),
     ).pipe(
       luPar(verdictReponseServi),
-      map(({ correcte, libelleConfusion }) => ({ reussite: correcte, libelleConfusion })),
+      map((verdict) => ({
+        reussite: verdict.correcte,
+        libelleConfusion: verdict.libelleConfusion,
+        correction: retourServi(verdict),
+      })),
     );
   }
 
@@ -562,6 +624,10 @@ export class FormationsHttpAdapter implements FormationsPort {
     return `${this.urlSeance(sessionId)}/participants/${encodeURIComponent(participantId)}`;
   }
 
+  private urlDuBilan(sessionId: string): string {
+    return `${this.urlSeance(sessionId)}/bilan`;
+  }
+
   private urlDuDefi(sessionId: string, defiId: string): string {
     return `${this.urlSeance(sessionId)}/defis/${encodeURIComponent(defiId)}`;
   }
@@ -570,13 +636,14 @@ export class FormationsHttpAdapter implements FormationsPort {
     return urlDeLaSeance(this.baseUrl, sessionId);
   }
 
-  private telecharger(url: string, headers?: HttpHeaders): Observable<FichierTelecharge> {
-    return this.http.get(url, { headers, observe: 'response', responseType: 'blob' }).pipe(
-      catchError((erreur: unknown) =>
-        from(refuserPieceJointe(erreur)).pipe(mergeMap((refus) => throwError(() => refus))),
-      ),
-      map(fichierTelecharge),
-    );
+  private telecharger(
+    url: string,
+    headers?: HttpHeaders,
+    refuser: (erreur: unknown) => Promise<Error> = refuserPieceJointe,
+  ): Observable<FichierTelecharge> {
+    return this.http
+      .get(url, { headers, observe: 'response', responseType: 'blob' })
+      .pipe(refusAttendu(refuser), map(fichierTelecharge));
   }
 }
 

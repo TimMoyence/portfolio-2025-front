@@ -4,21 +4,54 @@ export type SlugDAtelier = keyof typeof ATELIERS_SERVIS;
 
 export const SUFFIXE_DU_REFAIRE = '-refaire';
 
+export type PublicDeFormation = 'grand-public' | 'decideurs' | 'developpeurs';
+
 interface FormationDuSite {
   readonly slug: Exclude<SlugDAtelier, `${string}${typeof SUFFIXE_DU_REFAIRE}`>;
+  readonly public: PublicDeFormation;
   readonly dureeEnMinutes: number;
   readonly relueLe: string;
 }
 
 const FORMATIONS = [
-  { slug: 'prompt-grand-public', dureeEnMinutes: 25, relueLe: '2026-12-20' },
-  { slug: 'automatiser-avec-ia', dureeEnMinutes: 25, relueLe: '2026-12-19' },
-  { slug: 'prompt-decideurs', dureeEnMinutes: 25, relueLe: '2026-12-20' },
-  { slug: 'audit-seo-diy', dureeEnMinutes: 20, relueLe: '2026-12-19' },
-  { slug: 'ia-contredit-ia-decideurs', dureeEnMinutes: 20, relueLe: '2026-12-21' },
-  { slug: 'prompt-developpeurs', dureeEnMinutes: 20, relueLe: '2026-12-20' },
-  { slug: 'prouver-son-code-avec-une-ia', dureeEnMinutes: 30, relueLe: '2026-12-19' },
-  { slug: 'ia-contredit-ia-developpeurs', dureeEnMinutes: 20, relueLe: '2026-12-21' },
+  {
+    slug: 'prompt-grand-public',
+    public: 'grand-public',
+    dureeEnMinutes: 25,
+    relueLe: '2026-12-20',
+  },
+  {
+    slug: 'automatiser-avec-ia',
+    public: 'grand-public',
+    dureeEnMinutes: 30,
+    relueLe: '2026-12-26',
+  },
+  { slug: 'prompt-decideurs', public: 'decideurs', dureeEnMinutes: 25, relueLe: '2026-12-20' },
+  { slug: 'audit-seo-diy', public: 'decideurs', dureeEnMinutes: 25, relueLe: '2026-12-26' },
+  {
+    slug: 'ia-contredit-ia-decideurs',
+    public: 'decideurs',
+    dureeEnMinutes: 20,
+    relueLe: '2026-12-21',
+  },
+  {
+    slug: 'prompt-developpeurs',
+    public: 'developpeurs',
+    dureeEnMinutes: 20,
+    relueLe: '2026-12-20',
+  },
+  {
+    slug: 'prouver-son-code-avec-une-ia',
+    public: 'developpeurs',
+    dureeEnMinutes: 35,
+    relueLe: '2026-12-26',
+  },
+  {
+    slug: 'ia-contredit-ia-developpeurs',
+    public: 'developpeurs',
+    dureeEnMinutes: 20,
+    relueLe: '2026-12-21',
+  },
 ] as const satisfies readonly FormationDuSite[];
 
 export type SlugDeFormation = (typeof FORMATIONS)[number]['slug'];
@@ -43,6 +76,13 @@ export function formationEnLigne(slug: SlugDeFormation): FormationEnLigne {
     throw new Error(`${slug} : formation absente du site`);
   }
   return formation;
+}
+
+export function formationSuivante(slug: SlugDeFormation): FormationEnLigne | undefined {
+  const formation = formationEnLigne(slug);
+  return FORMATIONS_EN_LIGNE.slice(FORMATIONS_EN_LIGNE.indexOf(formation) + 1).find(
+    (candidate) => candidate.public === formation.public,
+  );
 }
 
 export function dureeDeLaFormation(slug: SlugDeFormation): string {

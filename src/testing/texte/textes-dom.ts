@@ -20,8 +20,6 @@ export function etiquettesMasquees(racine: HTMLElement): string[] {
     .map(texteDe);
 }
 
-export function textes(racine: HTMLElement, selecteur: string): (string | undefined)[] {
-  return Array.from(racine.querySelectorAll(selecteur)).map((noeud) =>
-    noeud.textContent?.replace(/[ \t\n\r\f]+/g, ' ').trim(),
-  );
+export function textes(racine: Element, selecteur: string): string[] {
+  return Array.from(racine.querySelectorAll(selecteur)).map(texteDe);
 }

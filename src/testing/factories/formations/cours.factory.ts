@@ -10,7 +10,7 @@ import {
   type TableauEvalue,
   type ValeurAffichee,
 } from '../../../cours/content/types';
-import type { CardsortPlanPublic } from '../../../cours/runtime/blocks/questions/FpCardsort';
+import type { CardsortPlanPublic } from '../../../cours/runtime/blocks/activites/FpCardsort';
 import type { ChallengeProblemePublic } from '../../../cours/runtime/blocks/activites/FpChallenge';
 import type { Concept4Definition } from '../../../cours/runtime/blocks/contenus/FpConcept4';
 import type { EscapeParcoursPublic } from '../../../cours/runtime/blocks/activites/FpEscape';

@@ -7,6 +7,7 @@ import {
   withI18nSupport,
 } from '@angular/platform-browser';
 import {
+  UrlSerializer,
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
@@ -21,6 +22,7 @@ import { ContactHttpAdapter } from './core/adapters/contact-http.adapter';
 import { NewsletterHttpAdapter } from './core/adapters/newsletter-http.adapter';
 import { FormationsHttpAdapter } from './core/adapters/formations/formations-http.adapter';
 import { configurationDeLApplication } from './core/config/configuration-de-l-application';
+import { AdressesTolerantes } from './core/utils/adresses-tolerantes';
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
 import { adresseDuVisiteurInterceptor } from './core/http/interceptors/adresse-du-visiteur.interceptor';
 import { requestIdInterceptor } from './core/http/interceptors/request-id.interceptor';
@@ -46,6 +48,7 @@ export const appConfig: ApplicationConfig = {
         onViewTransitionCreated: transitionDeVignette,
       }),
     ),
+    { provide: UrlSerializer, useClass: AdressesTolerantes },
     provideClientHydration(
       withEventReplay(),
       withI18nSupport(),

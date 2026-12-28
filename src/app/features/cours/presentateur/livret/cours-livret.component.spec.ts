@@ -191,9 +191,7 @@ describe('CoursLivretComponent', () => {
   it('annonce les fiches à distribuer sans les confondre avec des pages imprimées', async () => {
     const { fixture } = await monter(of(LIVRET_B2_02));
 
-    expect(annonce(fixture)).toEqual([
-      '14 fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse\u00a0; les plus longues en occupent plusieurs',
-    ]);
+    expect(annonce(fixture)).toEqual(['14 fiches']);
 
     basculerSurLeCorrige(fixture);
 

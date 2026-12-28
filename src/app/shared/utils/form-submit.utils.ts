@@ -49,11 +49,20 @@ export interface FormSubmitOptions<T> {
   fallbackError: string;
 }
 
+function champActif(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  const actif = document.activeElement;
+  return actif instanceof HTMLElement && actif.matches('form :is(input, textarea, select)')
+    ? actif
+    : null;
+}
+
 export function handleFormSubmit<T>(
   source$: Observable<T>,
   cdr: ChangeDetectorRef,
   options: FormSubmitOptions<T>,
 ): Subscription {
+  const champ = champActif();
   return source$
     .pipe(
       finalize(() => {
@@ -63,6 +72,7 @@ export function handleFormSubmit<T>(
     )
     .subscribe({
       next: (result) => {
+        champ?.blur();
         options.onSuccess?.(result);
         cdr.markForCheck();
       },

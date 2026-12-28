@@ -32,21 +32,27 @@ export const vote = `
 
 :where(.fp-root) .fp-vote__histogramme {
   display: grid;
-  gap: var(--fp-s-2);
+  gap: var(--fp-s-1);
   width: 100%;
   container-type: inline-size;
 }
 
+:where(.fp-root) .fp-vote__histogramme:empty {
+  display: none;
+}
+
 :where(.fp-root) .fp-vote__barre {
   display: grid;
-  grid-template-columns: minmax(6ch, 26%) minmax(0, 1fr) 5ch;
+  grid-template-columns: minmax(6ch, 50%) minmax(0, 1fr) 5ch;
   align-items: center;
   gap: var(--fp-s-2);
+  padding: 0.0625rem 0.375rem;
+  border-radius: var(--fp-r);
 }
 
 :where(.fp-root) .fp-vote__barre__libelle {
   color: var(--fp-texte-fort);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 :where(.fp-root) .fp-vote__barre__piste {
@@ -75,7 +81,8 @@ export const vote = `
 @container (max-width: 28rem) {
   :where(.fp-root) .fp-vote__barre {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--fp-s-1) var(--fp-s-2);
+    gap: 0 var(--fp-s-2);
+    padding-block: 0 0.1875rem;
   }
 
   :where(.fp-root) .fp-vote__barre__pourcentage {
@@ -84,6 +91,7 @@ export const vote = `
 
   :where(.fp-root) .fp-vote__barre__piste {
     grid-area: 2 / 1 / auto / -1;
+    height: 0.25rem;
   }
 }
 
@@ -103,7 +111,14 @@ export const vote = `
 
 :where(.fp-root) .fp-vote__decompte {
   justify-self: end;
+  font-size: calc(0.85rem * var(--fp-echelle));
   color: var(--fp-ink-mute);
   font-variant-numeric: tabular-nums;
+}
+
+:where(.fp-root) .fp-vote__decompte:last-of-type {
+  position: absolute;
+  inset: auto var(--fp-marge-carte) 0 auto;
+  line-height: var(--fp-marge-carte);
 }
 `;

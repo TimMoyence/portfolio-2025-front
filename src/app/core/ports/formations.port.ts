@@ -1,4 +1,5 @@
 import type {
+  BilanEtudiantResponseDto,
   ControlSessionRequestDto,
   EvaluerFeuilleRequestDto,
   FreeResponseResponseDto,
@@ -37,6 +38,7 @@ import type {
 } from '../../../cours/content/types';
 import type { Reglages } from '../../../cours/runtime/blocks/rendu/animation';
 import type { SpacedQuestionPublique } from '../../../cours/runtime/blocks/donnees-publiques';
+import type { CorrectionServie } from '../../../cours/runtime/blocks/retours';
 import type {
   EvaluationDeFeuille,
   EvaluationDeTableau,
@@ -80,9 +82,12 @@ export type IncidentEtudiant = IncidentEntryDto;
 export type ParticipantRapporte = RapportParticipantResponseDto;
 export type RapportSeance = SessionResultsResponseDto;
 
+export type RetourServi = Omit<CorrectionServie, 'secondEssaiJuste' | 'leconServie'>;
+
 export interface VerdictReponse {
   reussite: boolean | null;
   libelleConfusion: string | null;
+  correction?: RetourServi;
 }
 
 export type MotifRefusRattachement =
@@ -111,11 +116,11 @@ export function limiteDuRefus(erreur: unknown): LimiteDeDebit | null {
 }
 
 const MESSAGES_REFUS_RATTACHEMENT: Readonly<Record<MotifRefusRattachement, string>> = {
-  'code-inconnu': $localize`:cours.refusCodeInconnu|@@coursRefusCodeInconnu:Ce code de séance n'existe pas\u00a0: vérifiez les caractères dictés.`,
-  'seance-complete': $localize`:cours.refusSeanceComplete|@@coursRefusSeanceComplete:Cette séance a atteint sa capacité\u00a0: demandez à votre formateur de libérer une place.`,
-  'seance-terminee': $localize`:cours.refusSeanceTerminee|@@coursRefusSeanceTerminee:Cette séance est terminée\u00a0: elle n’accepte plus de nouveau participant.`,
-  'place-deja-prise': $localize`:cours.refusPlaceDejaPrise|@@coursRefusPlaceDejaPrise:Votre place est déjà ouverte sur un autre appareil\u00a0: demandez au formateur de libérer votre poste.`,
-  'participant-evince': $localize`:cours.refusParticipantEvince|@@coursRefusParticipantEvince:Le formateur vous a retiré de cette séance\u00a0: adressez-vous à lui pour être réadmis.`,
+  'code-inconnu': $localize`:cours.refusCodeInconnu|@@coursRefusCodeInconnu:Code inconnu\u00a0: vérifiez-le.`,
+  'seance-complete': $localize`:cours.refusSeanceComplete|@@coursRefusSeanceComplete:Séance complète\u00a0: prévenez votre formateur.`,
+  'seance-terminee': $localize`:cours.refusSeanceTerminee|@@coursRefusSeanceTerminee:Séance terminée.`,
+  'place-deja-prise': $localize`:cours.refusPlaceDejaPrise|@@coursRefusPlaceDejaPrise:Place ouverte sur un autre appareil\u00a0: demandez à votre formateur de la libérer.`,
+  'participant-evince': $localize`:cours.refusParticipantEvince|@@coursRefusParticipantEvince:Votre formateur vous a retiré de la séance.`,
   'rattachement-impossible': $localize`:cours.refusRattachementImpossible|@@coursRefusRattachementImpossible:Le rattachement à la séance a échoué.`,
 };
 
@@ -142,7 +147,7 @@ export class RattachementRefuse extends RefusDuServeur<MotifRefusRattachement> {
 export type MotifRefusSujet = 'cours-modifie' | 'sujet-indisponible';
 
 const MESSAGES_REFUS_SUJET: Readonly<Record<MotifRefusSujet, string>> = {
-  'cours-modifie': $localize`:cours.refusCoursModifie|@@coursRefusCoursModifie:Le cours a changé depuis l’ouverture de la séance\u00a0: prévenez votre formateur.`,
+  'cours-modifie': $localize`:cours.refusCoursModifie|@@coursRefusCoursModifie:Cours modifié\u00a0: prévenez votre formateur.`,
   'sujet-indisponible': $localize`:cours.refusSujetIndisponible|@@coursRefusSujetIndisponible:Le sujet de la séance n’a pas pu être chargé.`,
 };
 
@@ -168,19 +173,19 @@ export type MotifRefusReponse =
   | 'refusee';
 
 const MESSAGES_REFUS_REPONSE: Readonly<Record<MotifRefusReponse, string>> = {
-  reseau: $localize`:cours.reponseReseau|@@coursReponseReseau:Votre réponse n’a pas pu partir\u00a0: ce poste la renverra dès que le serveur répondra.`,
-  'deja-repondue': $localize`:cours.reponseDejaRepondue|@@coursReponseDejaRepondue:Votre réponse à cette question était déjà enregistrée.`,
-  'seance-non-demarree': $localize`:cours.reponseSeanceNonDemarree|@@coursReponseSeanceNonDemarree:La séance n’a pas encore démarré\u00a0: votre réponse n’a pas été enregistrée. Attendez le signal de votre formateur.`,
-  'seance-terminee': $localize`:cours.reponseSeanceTerminee|@@coursReponseSeanceTerminee:La séance est terminée\u00a0: votre réponse n’a pas été enregistrée.`,
+  reseau: $localize`:cours.reponseReseau|@@coursReponseReseau:Réponse gardée, envoi en attente.`,
+  'deja-repondue': $localize`:cours.reponseDejaRepondue|@@coursReponseDejaRepondue:Réponse déjà enregistrée.`,
+  'seance-non-demarree': $localize`:cours.reponseSeanceNonDemarree|@@coursReponseSeanceNonDemarree:La séance n’a pas encore démarré\u00a0: votre réponse n’a pas été enregistrée.`,
+  'seance-terminee': $localize`:cours.reponseSeanceTerminee|@@coursReponseSeanceTerminee:Séance terminée\u00a0: votre réponse n’a pas été enregistrée.`,
   'ecran-non-servi': $localize`:cours.reponseEcranNonServi|@@coursReponseEcranNonServi:Cet écran n’est pas encore ouvert`,
   'phase-fermee': $localize`:cours.reponsePhaseFermee|@@coursReponsePhaseFermee:Le vote est fermé pour cette question`,
   'enigme-verrouillee': $localize`:cours.reponseEnigmeVerrouillee|@@coursReponseEnigmeVerrouillee:Verrouillée\u00a0: l’énigme précédente l’ouvrira`,
-  'tentatives-epuisees': $localize`:cours.reponseTentativesEpuisees|@@coursReponseTentativesEpuisees:Tentatives épuisées\u00a0: l’énigme suivante s’ouvre, sans fragment`,
-  'reprises-epuisees': $localize`:cours.reponseReprisesEpuisees|@@coursReponseReprisesEpuisees:Production déjà envoyée trois fois\u00a0: votre dernière version reste enregistrée jusqu’à la correction.`,
+  'tentatives-epuisees': $localize`:cours.reponseTentativesEpuisees|@@coursReponseTentativesEpuisees:Tentatives épuisées\u00a0: énigme suivante, sans fragment`,
+  'reprises-epuisees': $localize`:cours.reponseReprisesEpuisees|@@coursReponseReprisesEpuisees:Trois envois faits\u00a0: le dernier compte.`,
   'production-vide': $localize`:cours.reponseProductionVide|@@coursReponseProductionVide:Saisissez au moins une valeur ou choisissez «\u00a0Je ne sais pas\u00a0»`,
   'saisie-non-numerique': $localize`:cours.reponseSaisieNonNumerique|@@coursRuntimeSaisieNonNumerique:Saisissez un nombre — la virgule décimale est acceptée`,
-  evince: $localize`:cours.reponseEvince|@@coursReponseEvince:Votre formateur a retiré ce poste de la séance\u00a0: votre réponse n’a pas été enregistrée.`,
-  refusee: $localize`:cours.reponseRefusee|@@coursReponseRefusee:Votre réponse n’a pas été acceptée par le serveur\u00a0: prévenez votre formateur.`,
+  evince: $localize`:cours.reponseEvince|@@coursReponseEvince:Poste retiré\u00a0: votre réponse n’a pas été enregistrée.`,
+  refusee: $localize`:cours.reponseRefusee|@@coursReponseRefusee:Réponse refusée\u00a0: prévenez votre formateur.`,
 };
 
 export class ReponseRefusee extends RefusDuServeur<MotifRefusReponse> {
@@ -215,12 +220,14 @@ export type RetourBrique =
       readonly questionId: string;
       readonly correcte: boolean;
       readonly libelleConfusion: string | null;
+      readonly correction?: CorrectionServie;
     }
   | {
       readonly kind: 'verdict-production';
       readonly questionId: string;
       readonly correcte: boolean;
       readonly score: number;
+      readonly correction?: CorrectionServie;
       readonly details: readonly {
         readonly cle: string;
         readonly juste: boolean;
@@ -268,6 +275,21 @@ export class PieceJointeRefusee extends RefusDuServeur<MotifRefusPieceJointe> {
   }
 }
 
+export type BilanDeSeance = BilanEtudiantResponseDto;
+
+export type MotifRefusBilan = 'effacee' | 'indisponible';
+
+const MESSAGES_REFUS_BILAN: Readonly<Record<MotifRefusBilan, string>> = {
+  effacee: $localize`:cours.bilanEfface|@@coursBilanEfface:Cette séance est terminée et effacée.`,
+  indisponible: $localize`:cours.bilanIndisponible|@@coursBilanIndisponible:Votre bilan n’a pas pu être chargé.`,
+};
+
+export class BilanRefuse extends RefusDuServeur<MotifRefusBilan> {
+  constructor(motif: MotifRefusBilan, statut: number, limite: LimiteDeDebit | null = null) {
+    super('BilanRefuse', motif, statut, limite, MESSAGES_REFUS_BILAN[motif]);
+  }
+}
+
 export interface FormationsPort {
   ouvrirSeance(courseSlug: string, options?: { capacite?: number }): Observable<SeanceOuverte>;
   lireDeroule(sessionId: string): Observable<DerouleCours>;
@@ -299,6 +321,7 @@ export interface FormationsPort {
   lireParticipants(sessionId: string): Observable<{ participants: readonly ParticipantDeSeance[] }>;
   rejoindre(code: string, inscription: InscriptionParticipant): Observable<Rattachement>;
   repondre(sessionId: string, jeton: string, reponse: ReponseEtudiant): Observable<VerdictReponse>;
+  reprendre(sessionId: string, jeton: string, reponse: ReponseEtudiant): Observable<VerdictReponse>;
   enregistrerReponseLibre(
     sessionId: string,
     jeton: string,
@@ -353,6 +376,8 @@ export interface FormationsPort {
   ): Observable<StrategiesDuDefi>;
   lireStrategies(sessionId: string, jeton: string, defiId: string): Observable<StrategiesDuDefi>;
   lireMonEtat(sessionId: string, jeton: string): Observable<EtatParticipant>;
+  lireBilan(sessionId: string, jeton: string): Observable<BilanDeSeance>;
+  telechargerBilan(sessionId: string, jeton: string): Observable<FichierTelecharge>;
   lireSyntheseRappels(sessionId: string): Observable<{ concepts: readonly SyntheseConcept[] }>;
   evincerParticipant(sessionId: string, participantId: string): Observable<void>;
   readmettreParticipant(sessionId: string, participantId: string): Observable<void>;

@@ -68,7 +68,11 @@
 }
 .lg-body ::ng-deep section {
   margin-bottom: clamp(40px, 6vh, 70px);
-  scroll-margin-top: 100px;
+  scroll-margin-top: var(--bas-de-l-entete);
+
+  &:focus {
+    outline: none;
+  }
 }
 .lg-body ::ng-deep h2 {
   font-family: var(--font-display);

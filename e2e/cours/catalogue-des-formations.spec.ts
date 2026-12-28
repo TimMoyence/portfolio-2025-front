@@ -22,7 +22,7 @@ test.describe('CAT-06 · catalogue des formations servi', () => {
     const cartes = page.locator('app-formations-list .formation');
     await expect(cartes).toHaveCount(CARTES);
 
-    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('amortissement');
+    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('valeur acquise');
 
     await expect(cartes).toHaveCount(1);
     await expect(cartes).toContainText('B2-05');
@@ -32,23 +32,23 @@ test.describe('CAT-06 · catalogue des formations servi', () => {
   test('CAT-06 · une puce ne garde que son parcours et s annonce pressée', async ({ page }) => {
     await ouvrirHydrate(page, `${baseSsr}/fr/formations`);
     const puce = page.getByRole('group', { name: 'Parcours' }).getByRole('button', {
-      name: /^Bachelor 3/,
+      name: /^BTS CG 2e année/,
     });
 
     await puce.click();
 
     await expect(puce).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('app-formations-list .formation')).toHaveCount(
-      COURS_EN_SEANCE.filter((slug) => slug.startsWith('b3-')).length,
+      COURS_EN_SEANCE.filter((slug) => slug.startsWith('b2-')).length,
     );
     await expect(page.locator('app-formations-list').getByRole('heading', { level: 2 })).toHaveText(
-      [/^\s*Bachelor 3/],
+      [/^\s*BTS CG 2e année/],
     );
   });
 
   test('CAT-06 · un rechargement rend un champ vide et tout le catalogue', async ({ page }) => {
     await ouvrirHydrate(page, `${baseSsr}/fr/formations`);
-    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('amortissement');
+    await page.getByRole('searchbox', { name: 'Rechercher une formation' }).fill('valeur acquise');
 
     await page.reload({ waitUntil: 'networkidle' });
 

@@ -1,5 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
-import { ouvrir } from '../ouvrir';
+import { expect, test, type Locator } from '@playwright/test';
+import { ouvrir, pixelALEcran } from '../ouvrir';
 import { opaciteAutour, placer, sansMouvement, surLaToile } from './toile';
 
 surLaToile();
@@ -8,7 +8,7 @@ sansMouvement();
 const COUCHE = '.ai-method canvas.couche-de-nuit';
 const DEMI_PERIODE_DU_POINTILLE = 4;
 const NUIT = [7, 12, 22];
-const BLANC_FROID = 'rgb(246, 249, 252)';
+const FOND_DE_NUIT = 'rgb(7, 12, 22)';
 
 const formeDuRond = (rond: Locator) =>
   rond.evaluate((element) => {
@@ -34,31 +34,13 @@ const sousLeChiffre = async (rond: Locator): Promise<{ x: number; y: number }> =
   };
 };
 
-const pixelALEcran = async (page: Page, { x, y }: { x: number; y: number }): Promise<number[]> => {
-  const capture = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
-  return page.evaluate(
-    async (source) => {
-      const vignette = new Image();
-      vignette.src = source;
-      await vignette.decode();
-      const toile = document.createElement('canvas');
-      toile.width = 1;
-      toile.height = 1;
-      const contexte = toile.getContext('2d');
-      contexte?.drawImage(vignette, 0, 0);
-      return [...(contexte?.getImageData(0, 0, 1, 1).data.slice(0, 3) ?? [])];
-    },
-    `data:image/png;base64,${capture.toString('base64')}`,
-  );
-};
-
-test('MET-01 · /projets : le rond de Socle & Élan est plein, 60 px, sur le blanc froid', async ({
+test('MET-01 · /projets : le rond de Socle & Élan est plein, 60 px, sur la nuit', async ({
   page,
 }) => {
   await ouvrir(page, '/projets');
 
   expect(await formeDuRond(page.locator('app-asili-method .num').first())).toEqual(
-    expect.objectContaining({ largeur: 60, hauteur: 60, arrondi: '50%', fond: BLANC_FROID }),
+    expect.objectContaining({ largeur: 60, hauteur: 60, arrondi: '50%', fond: FOND_DE_NUIT }),
   );
 });
 

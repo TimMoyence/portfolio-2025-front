@@ -15,7 +15,7 @@ test.describe('FIN-2 · le contour des champs se voit', () => {
 
       const base = await baseDe(page);
       const champs = await page
-        .locator('app-atelier textarea, .pari__option')
+        .locator('app-atelier textarea, .hypothese__option')
         .evaluateAll((elements) =>
           elements.map((element) => {
             const fonds: string[] = [];

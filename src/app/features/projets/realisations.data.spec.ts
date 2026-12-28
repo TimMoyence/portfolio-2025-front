@@ -4,8 +4,12 @@ import {
   cheminDeLaFiche,
   cleSeoDeLaRealisation,
   familleDeLaRealisation,
+  projetDuCiel,
+  REALISATIONS,
   type Realisation,
   realisationDuSlug,
+  realisationSuivante,
+  tientEnGrand,
   variantesDeLaCapture,
   vignetteDeLaRealisation,
 } from './realisations.data';
@@ -13,6 +17,7 @@ import {
 const realisation: Realisation = {
   slug: 'atelier-test',
   famille: 'apps',
+  constellation: 'Lyre',
   titre: 'Atelier test',
   description: 'Une description',
   etiquettes: [
@@ -24,6 +29,29 @@ const realisation: Realisation = {
   largeurDeLaCapture: 627,
   imageAlt: 'Capture',
 };
+
+describe('projetDuCiel', () => {
+  it('CPA-3 · porte le lien, le métier et la vignette du projet', () => {
+    expect(projetDuCiel(realisation)).toEqual({
+      slug: 'atelier-test',
+      titre: 'Atelier test',
+      lien: '/projets/atelier-test',
+      constellation: 'Lyre',
+      taille: 'moyenne',
+      metier: 'Artisanat',
+      vignette: '/assets/images/projects/apps/atelier-test/360.webp',
+    });
+  });
+
+  it('CPA-2 · trois projets en grand, six entre les deux, les quatre outils en petit', () => {
+    const tailles = REALISATIONS.map((projet) => projetDuCiel(projet).taille);
+
+    expect(tailles.filter((taille) => taille === 'grande')).toHaveSize(3);
+    expect(tailles.filter((taille) => taille === 'moyenne')).toHaveSize(6);
+    expect(projetDuCiel({ ...realisation, famille: 'outils' }).taille).toBe('petite');
+    expect(tailles.filter((taille) => taille === 'petite')).toHaveSize(4);
+  });
+});
 
 describe('carteDeRealisation', () => {
   it('mène à sa fiche et nomme sa capture', () => {
@@ -45,6 +73,19 @@ describe('carteDeRealisation', () => {
   });
 });
 
+describe('tientEnGrand', () => {
+  for (const [largeurDeLaCapture, attendu] of [
+    [627, false],
+    [1151, false],
+    [1152, true],
+    [2304, true],
+  ] as const) {
+    it(`une capture de ${largeurDeLaCapture} px ${attendu ? 'tient' : 'ne tient pas'} dans le grand visuel`, () => {
+      expect(tientEnGrand({ ...realisation, largeurDeLaCapture })).toBe(attendu);
+    });
+  }
+});
+
 describe('variantesDeLaCapture', () => {
   const largeurs = (largeurDeLaCapture: number): string[] =>
     variantesDeLaCapture({ slug: 'atelier-test', famille: 'apps', largeurDeLaCapture })
@@ -61,7 +102,6 @@ describe('variantesDeLaCapture', () => {
       '680w',
       '800w',
       '960w',
-      '1000w',
       '1200w',
     ]);
   });
@@ -107,5 +147,16 @@ describe('les repères d une réalisation', () => {
 
   it('rattachent une réalisation au besoin de contact de sa famille', () => {
     expect(familleDeLaRealisation(realisation).besoin).toBe('app-mobile');
+  });
+});
+
+describe('realisationSuivante', () => {
+  it('RYT-4 · mène chaque réalisation à celle qui la suit, et la dernière à la première', () => {
+    const slugs = REALISATIONS.map(({ slug }) => slug);
+
+    expect(REALISATIONS.map((une) => realisationSuivante(une).slug)).toEqual([
+      ...slugs.slice(1),
+      slugs[0],
+    ]);
   });
 });

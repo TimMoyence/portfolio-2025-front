@@ -15,6 +15,7 @@
   }
   body {
     margin: 0;
+    accent-color: var(--teal-deep);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -78,6 +79,11 @@
   select {
     background-color: transparent;
   }
+  .theme-night option,
+  [data-fond='nuit'] option {
+    background-color: var(--surface);
+    color: var(--text-strong);
+  }
   a {
     color: inherit;
     text-decoration: none;
@@ -118,6 +124,9 @@
 .section-pad {
   position: relative;
   padding-block: clamp(80px, 12vh, 160px);
+  @include bp.mobile {
+    padding-block: 48px;
+  }
 }
 .section-pad::before {
   content: '';
@@ -125,7 +134,7 @@
   top: 0;
   inset-inline: calc(max(0px, (100% - var(--maxw)) / 2) + var(--gutter));
   height: 1px;
-  background: var(--border);
+  background: var(--filet, var(--border));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1.2s var(--ease);
@@ -144,8 +153,31 @@
   display: flow-root;
   padding-top: var(--sous-le-menu);
 }
-:root:has(app-asili-hero) .sous-le-menu {
-  background: var(--night);
+[data-fond='feuille'] {
+  .feuille,
+  main > router-outlet + :not(:has(.feuille)) {
+    display: flow-root;
+    max-width: calc(var(--maxw) + 5rem);
+    margin: 0 auto var(--s-5);
+    background: var(--bg);
+    border-radius: var(--r-lg);
+    overflow: clip;
+  }
+}
+.feuille {
+  padding-bottom: var(--s-4);
+}
+@media screen {
+  [data-fond='feuille'] {
+    background: var(--night);
+  }
+}
+@media print {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 .sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);
@@ -186,6 +218,26 @@
 .sec-head {
   @include heads.section-head;
 }
-.sec-head h2 {
+.sec-head h2,
+h2[heading] {
   margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    transition: opacity 0.5s var(--ease);
+  }
+  [data-vol='aller'] main {
+    opacity: 0;
+    transition-duration: 0.7s;
+  }
+  [data-vol='retour'] main {
+    animation: apparaitre 0.9s var(--ease);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
 }

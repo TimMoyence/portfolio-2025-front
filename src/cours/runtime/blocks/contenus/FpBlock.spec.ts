@@ -13,7 +13,28 @@ import {
 } from '../../../../testing/environnement/horloge-simulee';
 import { compterLesAbonnesAuxPolices } from '../../../../testing/rendu/polices';
 import { type EscapedHtml, safeHtml } from '../../core/texte/html';
-import { FpBlock } from './FpBlock';
+import { buildVerdictDeReponse } from '../../../../testing/factories/formations/cours.factory';
+import { SANS_RETOUR } from '../../../../testing/factories/formations/reponse-relue.factory';
+import { estAcquis, FpBlock } from './FpBlock';
+
+describe('estAcquis', () => {
+  const apres = (correcte: boolean, secondEssaiJuste: boolean | null): boolean =>
+    estAcquis(
+      buildVerdictDeReponse({ correcte, correction: { ...SANS_RETOUR, secondEssaiJuste } }),
+    );
+
+  it('tient pour acquise une réponse juste, au premier essai comme au second', () => {
+    expect([apres(true, null), apres(false, true)]).toEqual([true, true]);
+  });
+
+  it('ne tient pas pour acquise une erreur sans second essai juste', () => {
+    expect([
+      apres(false, null),
+      apres(false, false),
+      estAcquis(buildVerdictDeReponse({ correcte: false })),
+    ]).toEqual([false, false, false]);
+  });
+});
 
 class FpDemo extends FpBlock {
   render(): EscapedHtml {

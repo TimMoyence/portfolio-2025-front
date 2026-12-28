@@ -1,18 +1,22 @@
 @forward '../../styles-shared/mise-en-page/mono' show police;
 @use 'slide-toile' as toile;
 
-@mixin cadre-centre($marge) {
+@mixin colonne-pleine($marge) {
   width: 100%;
-  min-height: 100cqh;
+  min-height: var(--slide-hauteur-du-cadre, 100cqh);
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
   padding: $marge;
 
   @media print {
     min-height: 0;
   }
+}
+
+@mixin cadre-centre($marge) {
+  @include colonne-pleine($marge);
+  align-items: center;
 }
 
 @mixin titre-projete {
@@ -28,9 +32,9 @@
 }
 
 @mixin interaction {
-  @include cadre-centre(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
   max-width: 50rem;
   margin: 0 auto;
+  @include cadre-centre(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
 }
 
 @mixin sous-titre($largeur, $marge, $taille, $interligne) {
@@ -51,16 +55,7 @@
 }
 
 @mixin section {
-  width: 100%;
-  min-height: 100cqh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem);
-
-  @media print {
-    min-height: 0;
-  }
+  @include colonne-pleine(var(--slide-marge-bloc, 4rem) var(--slide-marge-ligne, 2rem));
 
   @include titre-projete {
     text-align: center;

@@ -1,4 +1,6 @@
-import { INSTANTANE_B3_03 } from '../../../../../../testing/fixtures/instantanes/b3/instantane-b3-03';
+import { EXTRAIT_DU_B3 } from '../../../../../../testing/fixtures/cours-retires/cours-retires';
+import { monterEcran } from '../../../../../../testing/briques/briques-montees';
+import { ecransPublicsDe } from '../../../../../../testing/fixtures/instantane-de-cours';
 import {
   monterUnRendu,
   proprietesServies,
@@ -11,7 +13,7 @@ const BLOC = '[data-testid="slide-page-bloc"]';
 const PASTILLE = '[data-testid="slide-page-pastille"]';
 
 const monter = (id: string, largeur = '64rem'): Promise<HTMLElement> =>
-  monterUnRendu(SlidePageComponent, proprietesServies(INSTANTANE_B3_03, id, 'page'), largeur);
+  monterUnRendu(SlidePageComponent, proprietesServies(EXTRAIT_DU_B3, id, 'page'), largeur);
 
 const propre = (texte: string | null | undefined): string =>
   (texte ?? '').replace(/[ \t\n\r\f]+/g, ' ').trim();
@@ -34,6 +36,16 @@ function morceau(racine: Element, texte: string): Element {
 
 describe('SlidePageComponent', () => {
   afterEach(() => retirerDuCorps('app-slide-page'));
+
+  for (const ecran of ecransPublicsDe(EXTRAIT_DU_B3).filter(({ id }) => id.includes('-PAGE-'))) {
+    it(`PAG-01 · ${ecran.id} : une séance monte ce rendu par la page`, async () => {
+      const monte = await monterEcran(ecran, 'etudiant');
+
+      expect(monte.erreurs).toEqual([]);
+      expect(monte.element.querySelectorAll('app-slide-visual app-slide-page').length).toBe(1);
+      monte.detruire();
+    });
+  }
 
   it('PAG-01 · dessine la feuille servie : en-tête, corps et pied, chaque bloc avec son style, son alignement et sa pastille', async () => {
     const racine = await monter('B3-03-A2-06-PAGE-EN-TETE-PIED');

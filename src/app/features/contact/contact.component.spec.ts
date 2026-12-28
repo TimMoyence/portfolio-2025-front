@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { throwError } from 'rxjs';
 import { CONTACT_PORT, type ContactPort } from '../../core/ports/contact.port';
+import { CONTACT_METHODS } from '../../shared/data/contact-methods';
 import { ContactComponent } from './contact.component';
 import { annonces } from '../../../testing/dom/annonces';
 import { erreursApresSaisie, texteDuBlocDuChamp } from '../../../testing/dom/champ-de-formulaire';
@@ -100,7 +101,7 @@ describe('ContactComponent', () => {
       expect(await saisir('#message', 'a'.repeat(9))).toEqual({
         minlength: { requiredLength: 10, actualLength: 9 },
       });
-      expect(texteDuBlocDuChamp(page.fixture, '#message')).toContain(
+      expect(texteDuBlocDuChamp(page.fixture, '#message', 'div')).toContain(
         'Ce champ doit contenir au moins 10 caractères.',
       );
       expect(await saisir('#message', 'a'.repeat(2001))).toEqual({
@@ -131,7 +132,7 @@ describe('ContactComponent', () => {
 
     it('refuse un téléphone que le back refuse, et le dit sous le champ', async () => {
       expect(await saisir('#phone', '06 98 a0 32 82')).toEqual({ phone: true });
-      expect(texteDuBlocDuChamp(page.fixture, '#phone')).toContain(
+      expect(texteDuBlocDuChamp(page.fixture, '#phone', 'div')).toContain(
         'Merci d’entrer un numéro de téléphone valide.',
       );
       expect(await saisir('#phone', '06 98 40 32 82')).toBeNull();
@@ -205,16 +206,22 @@ describe('ContactComponent', () => {
     });
   });
 
-  it('VIT2-02 · s ouvre sur le héros de la charte : « Parlons de votre site » et l illustration de Tim au premier plan', () => {
+  it('VIT2-02 · s ouvre sur le héros de la charte : « Parlons de votre site », sans image', () => {
     const heros = page.racine.querySelector('app-asili-hero');
 
     expect(texteDe(heros?.querySelector('.kicker'))).toBe('Contact');
     expect(texteDe(heros?.querySelector('h1'))).toBe('Parlons de votre site');
     expect(texteDe(heros?.querySelector('.lead'))).toBe(
-      'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48 h ouvrées avec une proposition claire.',
+      'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48\u00a0h ouvrées avec une proposition claire.',
     );
-    expect(heros?.querySelector('.hero-visuel img')?.getAttribute('src')).toBe(
-      '/assets/images/audit.webp',
+    expect(heros?.querySelector('img')).toBeNull();
+  });
+
+  it('chaque moyen de contact est un lien vers son adresse, dans l ouverture', () => {
+    const liens = [...page.racine.querySelectorAll('app-asili-hero a[href]')];
+
+    expect(liens.map((lien) => [lien.getAttribute('href'), texteDe(lien)])).toEqual(
+      CONTACT_METHODS.map(({ href, value }) => [href, value]),
     );
   });
 

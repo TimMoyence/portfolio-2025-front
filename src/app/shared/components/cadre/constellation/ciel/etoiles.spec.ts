@@ -30,15 +30,21 @@ const journal = (ciel: Ciel, reduit: boolean) => {
 };
 
 describe('CIEL-05 · le passage d une figure à la suivante', () => {
-  it('CIEL-05 · l étoile i glisse vers l étoile i : 12 % du chemin par image, sans saut', () => {
-    const ciel = pose(CASSIOPEE, rangee(5, 0));
-    const premiere = ciel.etoiles[0];
+  for (const [cas, depart, arrivee] of [
+    ['d une section à l autre', 'une', 'autre'],
+    ['dans la même boîte de tête', 'tete', 'tete'],
+  ]) {
+    it(`CIEL-05 · ${cas}, l étoile i glisse vers l étoile i : 12 % du chemin par image, sans saut`, () => {
+      const ciel = cielVide();
+      suivreLeCiel(ciel, { figure: CASSIOPEE, section: depart }, rangee(5, 0), 0, true);
+      const premiere = ciel.etoiles[0];
 
-    suivreLeCiel(ciel, en(DAUPHIN), rangee(5, 100), IMAGE, false);
+      suivreLeCiel(ciel, { figure: DAUPHIN, section: arrivee }, rangee(5, 100), IMAGE, false);
 
-    expect(ciel.etoiles[0]).toBe(premiere);
-    expect(ciel.etoiles.map(({ y }) => Math.round(y * 100) / 100)).toEqual([12, 12, 12, 12, 12]);
-  });
+      expect(ciel.etoiles[0]).toBe(premiere);
+      expect(ciel.etoiles.map(({ y }) => Math.round(y * 100) / 100)).toEqual([12, 12, 12, 12, 12]);
+    });
+  }
 
   it('CIEL-05 · Cassiopée (5) → Lyre (6) : la 6e étoile naît sur sa place et apparaît en 400 ms', () => {
     const ciel = pose(CASSIOPEE, rangee(5, 0));
@@ -159,5 +165,20 @@ describe('CIEL-04 · CIEL-05 · un décor en fondu qui scintille', () => {
     }
     expect(new Set(avant.map((opacite) => opacite.toFixed(4))).size).toBe(5);
     expect(apres).not.toEqual(avant);
+  });
+});
+
+describe('VOL-1 · la constellation en vol', () => {
+  it('VOL-1 · posée entière dès la première image, sans voile, puis collée à sa boîte', () => {
+    const ciel = pose(CASSIOPEE, rangee(5, 0));
+    const enVol: Place = { figure: LYRE, section: 'aller', enVol: true };
+
+    suivreLeCiel(ciel, enVol, rangee(6, 40), IMAGE, false);
+    expect(ciel.etoiles.map(({ y }) => y)).toEqual([40, 40, 40, 40, 40, 40]);
+    expect(ciel.trace).toBe(1);
+    expect(marquesDuCiel(ciel, true).some(({ voilee }) => !voilee)).toBeTrue();
+
+    suivreLeCiel(ciel, enVol, rangee(6, 90), IMAGE, false);
+    expect(ciel.etoiles.map(({ y }) => y)).toEqual([90, 90, 90, 90, 90, 90]);
   });
 });

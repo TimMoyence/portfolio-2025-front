@@ -1,5 +1,5 @@
 import type { MetadonneesBrique, RegimeVerrou } from '../../content/types';
-import type { CardsortPlanPublic as CardsortPlanBrique } from './questions/FpCardsort';
+import type { CardsortPlanPublic as CardsortPlanBrique } from './activites/FpCardsort';
 import type { ChallengeProblemePublic } from './activites/FpChallenge';
 import type { Concept4Definition } from './contenus/FpConcept4';
 import type {

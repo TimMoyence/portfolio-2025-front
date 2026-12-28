@@ -17,8 +17,8 @@ const PROJECTS: readonly AsiliProject[] = [
       { label: 'Artisanat', prod: false },
       { label: 'En ligne', prod: true },
     ],
-    image: '/assets/images/projects/reliure.webp',
-    srcset: '/assets/images/projects/vignettes/reliure/360.webp 360w',
+    image: '/assets/images/projects/apps/musaium/800.webp',
+    srcset: '/assets/images/projects/apps/musaium/360.webp 360w',
     imageAlt: 'Capture du site de reliure',
     href: '/projets/reliure',
     vignette: 'realisation-reliure',
@@ -27,8 +27,8 @@ const PROJECTS: readonly AsiliProject[] = [
     title: 'Cave du port',
     desc: 'Une boutique trouvée sur Google.',
     tags: [{ label: 'Commerce', prod: false }],
-    image: '/assets/images/projects/cave.webp',
-    srcset: '/assets/images/projects/vignettes/cave/360.webp 360w',
+    image: '/assets/images/projects/outils/fourmizzz-suite/800.webp',
+    srcset: '/assets/images/projects/outils/fourmizzz-suite/360.webp 360w',
     imageAlt: 'Capture de la cave',
     href: '/projets/cave',
     vignette: 'realisation-cave',
@@ -37,8 +37,8 @@ const PROJECTS: readonly AsiliProject[] = [
     title: 'Suivi de chantier',
     desc: 'Un outil métier pour une équipe de terrain.',
     tags: [{ label: 'Bâtiment', prod: false }],
-    image: '/assets/images/projects/chantier.webp',
-    srcset: '/assets/images/projects/vignettes/chantier/360.webp 360w',
+    image: '/assets/images/projects/outils/outillage-claude/800.webp',
+    srcset: '/assets/images/projects/outils/outillage-claude/360.webp 360w',
     imageAlt: 'Capture du suivi de chantier',
     href: '/projets/chantier',
     vignette: 'realisation-chantier',
@@ -120,9 +120,22 @@ describe('AsiliProjectsGridComponent', () => {
         image.getAttribute('height'),
       ]),
     ).toEqual([
-      ['lazy', 'async', '800', '600'],
-      ['lazy', 'async', '800', '600'],
-      ['lazy', 'async', '800', '600'],
+      ['lazy', 'async', '800', '500'],
+      ['lazy', 'async', '800', '500'],
+      ['lazy', 'async', '800', '500'],
+    ]);
+  });
+
+  it('PIM-1 · en tête de page, seule la première capture est prioritaire', () => {
+    fixture = monter('browser', { projects: PROJECTS });
+    fixture.componentRef.setInput('enTeteDePage', true);
+    fixture.detectChanges();
+    const images = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.proj-shot img')];
+
+    expect(images.map((image) => image.getAttribute('fetchpriority'))).toEqual([
+      'high',
+      null,
+      null,
     ]);
   });
 
@@ -133,19 +146,56 @@ describe('AsiliProjectsGridComponent', () => {
 
     expect(images.map((image) => [image.getAttribute('srcset'), image.sizes])).toEqual([
       [
-        '/assets/images/projects/vignettes/reliure/360.webp 360w',
+        '/assets/images/projects/apps/musaium/360.webp 360w',
         `${tablette}, calc((${grille} - 44px) / 3)`,
       ],
       [
-        '/assets/images/projects/vignettes/cave/360.webp 360w',
+        '/assets/images/projects/outils/fourmizzz-suite/360.webp 360w',
         `${tablette}, calc((${grille} - 44px) / 3)`,
       ],
       [
-        '/assets/images/projects/vignettes/chantier/360.webp 360w',
+        '/assets/images/projects/outils/outillage-claude/360.webp 360w',
         `${tablette}, calc((${grille} - 44px) / 3)`,
       ],
     ]);
   });
+
+  it('en liste, aucune capture : le titre porte le lien', () => {
+    fixture = monter('browser', { projects: PROJECTS });
+    fixture.componentRef.setInput('enListe', true);
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+
+    expect(racine.querySelectorAll('img').length).toBe(0);
+    expect(
+      [...racine.querySelectorAll('h3 a')].map((lien) => [
+        lien.textContent?.trim(),
+        lien.getAttribute('href'),
+      ]),
+    ).toEqual(PROJECTS.map(({ title, href }) => [title, href]));
+  });
+
+  for (const [nombre, moities] of [
+    [1, 0],
+    [2, 2],
+    [3, 0],
+    [5, 2],
+    [6, 0],
+  ]) {
+    it(`${nombre} carte(s) : ${moities} en moitié de rangée, à la fin`, () => {
+      const projects = Array.from({ length: nombre }, (_, rang) => ({
+        ...PROJECTS[0],
+        href: `/projets/${rang}`,
+      }));
+      fixture = monter('browser', { projects });
+      fixture.detectChanges();
+      const cartes = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.proj')];
+
+      expect(cartes.map((carte) => carte.classList.contains('proj--moitie'))).toEqual(
+        projects.map((_, rang) => rang >= nombre - moities),
+      );
+    });
+  }
 
   decrireRenduServeur(monter, (racine) => {
     expect(racine.querySelectorAll('.proj').length).toBe(PROJECTS.length);

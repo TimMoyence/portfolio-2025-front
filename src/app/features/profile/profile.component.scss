@@ -23,8 +23,8 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--teal-deep), var(--teal-deep));
-  color: var(--givre);
+  background: var(--accent);
+  color: var(--on-accent);
   display: grid;
   place-items: center;
   font-family: var(--font-display);

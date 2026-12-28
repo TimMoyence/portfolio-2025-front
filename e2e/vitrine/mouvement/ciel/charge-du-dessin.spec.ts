@@ -3,40 +3,24 @@ import { ouvrir, sansContenu } from '../../ouvrir';
 import {
   COUCHE_DE_LA_BANDE,
   COUCHE_DE_LA_TETE,
+  ETOILES_ET_POINTS,
   TOILE_DE_FOND,
   afficherLaBarreDAdresse,
+  allerAuxRealisations,
   cacherLOnglet,
-  exigerPerseeEntiere,
+  compterLesMarques,
+  exigerCassiopeeEntiere,
   image,
+  marquesDessinees,
   placer,
-  placerLeProbleme,
   preparerLaToile,
+  semer,
 } from '../toile';
-
-const ETOILES_AU_PLUS = 620;
-const POINTS_DU_RESEAU = 80;
-const RESEAU_SUPERPOSE = POINTS_DU_RESEAU + (POINTS_DU_RESEAU * (POINTS_DU_RESEAU - 1)) / 2;
 
 const tailleDe = (page: Page, selecteur: string) =>
   page
     .locator(selecteur)
     .evaluate((toile) => [(toile as HTMLCanvasElement).width, (toile as HTMLCanvasElement).height]);
-
-const compterLesDessins = (page: Page): Promise<unknown> =>
-  page.addInitScript(() => {
-    const dessins: number[] = [];
-    Object.assign(window, { dessins });
-    const dessiner = WebGL2RenderingContext.prototype.drawArraysInstanced;
-    Object.defineProperty(WebGL2RenderingContext.prototype, 'drawArraysInstanced', {
-      value(this: WebGL2RenderingContext, ...appel: [number, number, number, number]) {
-        dessins.push(appel[3]);
-        return dessiner.apply(this, appel);
-      },
-    });
-  });
-
-const dessins = (page: Page): Promise<number[]> =>
-  page.evaluate(() => [...(Reflect.get(window, 'dessins') as number[])]);
 
 const ouvrirLAccueil = async (page: Page): Promise<void> => {
   await preparerLaToile(page);
@@ -58,7 +42,7 @@ const ralentirLeDessin = async (page: Page): Promise<void> => {
 };
 
 test.beforeEach(async ({ page }) => {
-  await compterLesDessins(page);
+  await compterLesMarques(page);
 });
 
 test('NUI-5 · une machine qui dessine lentement garde du temps libre, et le ciel continue', async ({
@@ -79,28 +63,29 @@ test('NUI-5 · une machine qui dessine lentement garde du temps libre, et le cie
         requestIdleCallback(compter, { timeout: 500 });
       }),
   );
-  const avant = (await dessins(page)).length;
+  const avant = (await marquesDessinees(page)).length;
 
   expect(partLibre).toBeGreaterThan(10);
-  await expect.poll(async () => (await dessins(page)).length).toBeGreaterThan(avant);
+  await expect.poll(async () => (await marquesDessinees(page)).length).toBeGreaterThan(avant);
 });
 
 test.describe('machine lente, écran 1350×940', () => {
   test.use({ viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1 });
 
-  test('NUI-3 · NUI-5 · le ciel saute des images sans prendre de retard : Persée est entière 2,5 s après', async ({
+  test('NUI-3 · NUI-5 · le ciel saute des images sans prendre de retard : Cassiopée est entière 2,5 s après', async ({
     page,
   }) => {
     await sansContenu(page);
+    await semer(page, 0);
     await ralentirLeDessin(page);
-    await ouvrir(page, '/');
+    await ouvrir(page, '/contact');
     await page.addStyleTag({ content: 'body * { visibility: hidden !important; }' });
-    await placerLeProbleme(page);
+    await allerAuxRealisations(page);
     await page.evaluate(() => new Promise<void>((fin) => setTimeout(() => fin(), 2500)));
     await cacherLOnglet(page, true);
 
-    expect((await dessins(page)).length).toBeLessThan(100);
-    await exigerPerseeEntiere(page);
+    expect((await marquesDessinees(page)).length).toBeLessThan(100);
+    await exigerCassiopeeEntiere(page);
   });
 });
 
@@ -126,23 +111,23 @@ test.describe('téléphone à densité 3', () => {
 
     expect(await tailleDe(page, TOILE_DE_FOND)).toEqual([750, 1624]);
     expect((await tailleDe(page, COUCHE_DE_LA_TETE))[0]).toBe(750);
-    expect((await dessins(page)).length).toBeGreaterThan(0);
+    expect((await marquesDessinees(page)).length).toBeGreaterThan(0);
   });
 });
 
 test.describe('écran 1920×1080', () => {
   test.use({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 
-  test('NUI-5 · 620 étoiles au plus, dessinées avec le réseau en un seul appel par fond', async ({
+  test('NUI-5 · 620 étoiles au plus, dessinées avec les points en un seul appel par fond', async ({
     page,
   }) => {
     await preparerLaToile(page, 0);
     await ouvrir(page, '/contact');
     await page.clock.runFor(100);
-    const scenes = (await dessins(page)).filter((marques) => marques >= ETOILES_AU_PLUS);
+    const scenes = (await marquesDessinees(page)).filter((marques) => marques >= ETOILES_ET_POINTS);
 
     expect(scenes.length).toBeGreaterThan(0);
-    expect(new Set(scenes)).toEqual(new Set([ETOILES_AU_PLUS + RESEAU_SUPERPOSE]));
+    expect(new Set(scenes)).toEqual(new Set([ETOILES_ET_POINTS]));
   });
 
   test('NUI-5 · onglet caché : plus aucun dessin, image inchangée ; au retour, il reprend', async ({
@@ -150,12 +135,12 @@ test.describe('écran 1920×1080', () => {
   }) => {
     await ouvrirLAccueil(page);
     await cacherLOnglet(page, true);
-    const avant = await dessins(page);
+    const avant = await marquesDessinees(page);
     const cachee = await image(page, COUCHE_DE_LA_TETE);
     expect(avant.length).toBeGreaterThan(0);
 
     await page.clock.runFor(1000);
-    expect(await dessins(page)).toEqual(avant);
+    expect(await marquesDessinees(page)).toEqual(avant);
     expect(await image(page, COUCHE_DE_LA_TETE)).toBe(cachee);
 
     await cacherLOnglet(page, false);
@@ -167,7 +152,7 @@ test.describe('écran 1920×1080', () => {
     page,
   }) => {
     await ouvrirLAccueil(page);
-    expect((await dessins(page)).length).toBeGreaterThan(0);
+    expect((await marquesDessinees(page)).length).toBeGreaterThan(0);
     expect(await tailleDe(page, COUCHE_DE_LA_BANDE)).toEqual([300, 150]);
 
     await placer(page, '.cta', 100);

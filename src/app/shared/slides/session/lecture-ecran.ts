@@ -182,6 +182,18 @@ export function titreDeLEcran(ecran: EcranContent): string | null {
   return candidats.find(estChaineNonVide) ?? null;
 }
 
+const PAS_DU_TEMPS_RESTANT = 5;
+
+export function minutesRestantes(
+  ecrans: readonly Pick<EcranContent, 'duree'>[],
+  rang: number,
+): number {
+  const exactes = ecrans.slice(rang).reduce((somme, { duree }) => somme + duree, 0);
+  return exactes < PAS_DU_TEMPS_RESTANT
+    ? 0
+    : Math.round(exactes / PAS_DU_TEMPS_RESTANT) * PAS_DU_TEMPS_RESTANT;
+}
+
 export function identifiantsDesQuestions(ecran: EcranContent): readonly string[] {
   return questionsDeLEcran(ecran).map((question) => question.id);
 }

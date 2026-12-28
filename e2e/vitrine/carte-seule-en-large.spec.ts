@@ -103,19 +103,15 @@ test.describe('PROJ-01 · une famille d une seule réalisation s étend sur tout
     expect(musaium.texte.top).toBeGreaterThanOrEqual(musaium.capture.bottom - 1);
   });
 
-  test('PROJ-01 · une famille de plusieurs cartes garde ses tiers, carte orpheline d Outils comprise', async ({
-    page,
-  }) => {
+  test('PROJ-01 · une famille de plusieurs cartes garde ses tiers', async ({ page }) => {
     await ouvrirLesRealisations(page, 1440);
-    const atlanticBike = await mesurer(carteDe(page, 'AtlanticBike'));
-    const fourmizzz = await mesurer(carteDe(page, 'Fourmizzz-Suite'));
+    const chais = await mesurer(carteDe(page, 'Gestion de chais'));
 
-    expect(Math.round(atlanticBike.carte.width)).toBe(unTiers(atlanticBike));
-    expect(Math.round(fourmizzz.carte.width)).toBe(unTiers(fourmizzz));
-    expect(fourmizzz.texte.top).toBeGreaterThanOrEqual(fourmizzz.capture.bottom - 1);
+    expect(Math.round(chais.carte.width)).toBe(unTiers(chais));
+    expect(chais.texte.top).toBeGreaterThanOrEqual(chais.capture.bottom - 1);
   });
 
-  for (const chemin of ['/', '/offer']) {
+  for (const chemin of ['/offer']) {
     test(`PROJ-01 · ${chemin} à 1440 px : toutes les cartes au tiers, aucune en large`, async ({
       page,
     }) => {

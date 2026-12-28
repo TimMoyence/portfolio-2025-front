@@ -4,6 +4,10 @@
 .formation {
   max-width: 90rem;
   padding-block: clamp(3rem, 8vh, 5rem);
+
+  &:has(.formation__entete--reduite) {
+    padding-top: 1.75rem;
+  }
 }
 
 .formation__entete {
@@ -18,7 +22,42 @@
   @include lecture.note;
 }
 
-.partie {
+.formation__entete--reduite {
+  gap: 0.5rem;
+  padding-bottom: var(--s-2);
+  border-bottom: 0;
+
+  h1 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+}
+
+.lead[hidden],
+.formation__signature[hidden],
+.partie[hidden] {
+  display: none;
+}
+
+app-hypotheses {
+  display: block;
+  margin-top: var(--s-3);
+}
+
+.depart__actions,
+.etapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.bilan {
+  padding-top: var(--s-4);
+}
+
+.partie,
+.suivante {
   padding-top: var(--s-5);
 
   @include lecture.deux-colonnes {
@@ -29,10 +68,10 @@
 
     > .partie__nom {
       position: sticky;
-      top: calc(var(--bas-de-l-entete) + var(--s-3));
+      top: calc(var(--bas-de-l-entete) + 5rem);
     }
 
-    &:has(app-atelier, app-paris) > * {
+    &:has(app-atelier) > * {
       position: static;
       grid-column: 1 / -1;
     }
@@ -56,11 +95,13 @@
   }
 }
 
-.partie__nom {
-  color: var(--text-strong);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.4rem);
-  line-height: 1.1;
+.partie__nom,
+.bilan__nom {
+  @include lecture.titre-d-etape;
+}
+
+h3.partie__nom {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
 }
 
 .formation__liste {
@@ -136,7 +177,16 @@
   margin-block: var(--s-3);
 }
 
-.sources {
+.depart__note {
+  margin-top: var(--s-3);
+  @include lecture.note;
+}
+
+app-atelier + .partie__nom {
+  margin-top: var(--s-5);
+}
+
+.repli {
   margin-top: var(--s-3);
 
   summary {
@@ -148,11 +198,21 @@
   @include lecture.lien;
 }
 
+.suivante__nom {
+  @include lecture.titre-d-etape;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.effacer,
 .formation__fin {
   max-width: 44rem;
   margin-top: var(--s-5);
   padding-top: var(--s-4);
   border-top: 1px solid var(--border);
+
+  @include lecture.deux-colonnes {
+    margin-left: auto;
+  }
 
   p {
     @include lecture.paragraphe;

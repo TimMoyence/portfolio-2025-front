@@ -16,8 +16,8 @@ import {
   buildReponseLibreFormateur,
   createFormationsPortStub,
 } from '../factories/formations/formations.factory';
-import type { FluxDouble } from '../factories/formations/sync.factory';
-import { createFluxDouble } from '../factories/formations/sync.factory';
+import type { FluxDouble } from '../factories/formations/hors-ligne/sync.factory';
+import { createFluxDouble } from '../factories/formations/hors-ligne/sync.factory';
 import { setupTestBed } from '../setup-test-bed';
 
 export const JETON_FORMATEUR = 'jwt-formateur';

@@ -1,0 +1,48 @@
+<app-demo
+  [refus]="message()"
+  titre="Calculez votre location"
+  i18n-titre="@@demoVelosTitre"
+  [consigne]="consigne"
+>
+  <ng-container champs>
+    <app-champ-de-demo
+      libelle="Nombre de vélos"
+      i18n-libelle="@@demoVelosNombre"
+      [(valeur)]="velos"
+      [refuse]="devis().refus === 'velos'"
+    />
+    <app-champ-de-demo
+      libelle="Début"
+      i18n-libelle="@@demoVelosDebut"
+      mode="date"
+      [(valeur)]="debut"
+      [refuse]="devis().refus === 'dates' && !debut()"
+    />
+    <app-champ-de-demo
+      libelle="Fin"
+      i18n-libelle="@@demoVelosFin"
+      mode="date"
+      [(valeur)]="fin"
+      [refuse]="devis().refus === 'ordre' || (devis().refus === 'dates' && !fin())"
+    />
+  </ng-container>
+
+  <svg figure class="demo-figure" viewBox="0 0 420 148" aria-hidden="true">
+    @for (point of points(); track point.cle) {
+      <circle [class.loue]="point.loue" [attr.cx]="point.x" [attr.cy]="point.y" r="4.5" />
+    }
+  </svg>
+
+  @if (prix(); as prix) {
+    <dl class="demo-valeurs">
+      <div>
+        <dt i18n="@@demoVelosTotal">Total</dt>
+        <dd class="demo-cle">{{ prix.total }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@demoVelosDuree">Durée</dt>
+        <dd class="demo-cle">{{ prix.duree }}</dd>
+      </div>
+    </dl>
+  }
+</app-demo>

@@ -10,6 +10,7 @@ import { AuthStateService, type IssueDuRafraichissement } from '../../services/a
 import { ENTETE_JETON_PARTICIPANT } from '../../../../cours/runtime/core/participant/jeton-participant';
 import { vaVersLApi } from '../api-config';
 import { enteteDAutorisation } from '../entete-d-autorisation';
+import { SANS_LE_COMPTE } from '../sans-le-compte';
 
 const REFRESH_PATH = '/auth/refresh';
 const DEFI_DU_JETON_DE_SESSION = /^Bearer\b/i;
@@ -57,7 +58,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const config = inject(APP_CONFIG);
 
-  const targetsOwnApi = vaVersLApi(req.url);
+  const targetsOwnApi = vaVersLApi(req.url) && !req.context.get(SANS_LE_COMPTE);
   const route = req.url.slice(config.apiBaseUrl.length);
   const isSilentRefresh = req.url === `${config.apiBaseUrl}${REFRESH_PATH}`;
   const concernsTeacherSession =

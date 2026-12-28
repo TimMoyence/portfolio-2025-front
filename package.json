@@ -29,7 +29,7 @@
     "ci:check": "npm run lint && npm run format:check && npm run typecheck && npm run contrat:check && npm run quality:dup && npm run quality:dup:tests && npm run quality:knip && npm run test:guards && npm run guard:cours-runtime && npm run guard:comments && npm run test:ci && npm run build && npm run guard:cours-bundle && npm run test:e2e:portail",
     "extract-i18n": "ng extract-i18n --output-path src/locale --format xlf",
     "test:e2e": "npx playwright test --project=chromium",
-    "test:e2e:cours": "npx playwright test --project=chromium e2e/cours/cours-b2-server.spec.ts e2e/cours/cours-pupitre.spec.ts e2e/cours/cours-reprise.spec.ts e2e/cours/cours-runtime.spec.ts e2e/cours/cours-session.spec.ts e2e/cours/slide-engine.spec.ts",
+    "test:e2e:cours": "npx playwright test --project=chromium e2e/cours/cours-b2-server.spec.ts e2e/cours/cours-pupitre.spec.ts e2e/cours/entree/cours-reprise.spec.ts e2e/cours/cours-runtime.spec.ts e2e/cours/entree/cours-session.spec.ts e2e/cours/slide-engine.spec.ts",
     "test:e2e:portail": "SSR_BASE_URL=http://localhost:4400 SSR_EN_BASE_URL=http://localhost:4401 npx playwright test --project=chromium",
     "test:e2e:ui": "npx playwright test --project=chromium --ui",
     "build:banc": "ng build --configuration banc",

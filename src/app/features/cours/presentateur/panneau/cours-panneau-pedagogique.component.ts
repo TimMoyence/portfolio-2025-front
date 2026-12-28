@@ -122,8 +122,7 @@ function fusionnerLesAnnotations(
           data-testid="panneau-lecture-echec"
           i18n="@@panneauPedagogiqueLectureEchec"
         >
-          Les notes et réponses de la séance n’ont pas pu être relues&nbsp;: l’affichage peut être
-          en retard.
+          Affichage en retard.
         </p>
       }
       <app-panneau-lecture-classe

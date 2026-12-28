@@ -4,13 +4,13 @@ import {
   formationEnLigne,
   type SlugDeFormation,
 } from '../../../core/config/formations/formations-en-ligne';
-import { resoudreLEpreuve } from './atelier/preuve-de-calcul';
+import { resoudreLEpreuve } from './atelier/anti-robot/preuve-de-calcul';
 
 describe('la fiche d’une formation en ligne', () => {
   it('rend son chemin, sa durée et sa date de relecture', () => {
     expect(cheminDeLaFormation('automatiser-avec-ia')).toBe('/formations/automatiser-avec-ia');
-    expect(dureeDeLaFormation('automatiser-avec-ia')).toBe('25 min');
-    expect(formationEnLigne('automatiser-avec-ia').relueLe).toBe('2026-12-19');
+    expect(dureeDeLaFormation('automatiser-avec-ia')).toBe('30 min');
+    expect(formationEnLigne('automatiser-avec-ia').relueLe).toBe('2026-12-26');
   });
 
   it('refuse une formation absente du site', () => {

@@ -1,7 +1,38 @@
 @use '../../styles-shared/mise-en-page/heads' as heads;
+@use '../../styles-shared/composants/survol';
 
 :host {
   display: block;
+}
+
+app-asili-projects-grid:focus {
+  outline: none;
+}
+
+.sommaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-strong);
+
+    @include survol.survol {
+      border-color: var(--border-survol);
+    }
+  }
+}
+
+.sommaire__nombre {
+  color: var(--menthe);
 }
 
 .method-head__title {

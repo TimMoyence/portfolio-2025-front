@@ -1,4 +1,4 @@
-<section class="hero theme-night">
+<section class="hero theme-night" [class.hero--courte]="courte()">
   <div class="hero-veil" aria-hidden="true"></div>
   <app-couche-de-nuit />
   <div class="hero-inner">
@@ -34,13 +34,12 @@
         </div>
 
         <div class="hero-cta">
-          <ng-content select="[cta]"></ng-content>
+          <ng-content select="[cta]" />
         </div>
-      </div>
-
-      <div class="hero-visuel">
-        <ng-content select="[visuel]"></ng-content>
       </div>
     </div>
   </div>
+  @if (constellation) {
+    <p class="hero-constellation">{{ constellation }}</p>
+  }
 </section>

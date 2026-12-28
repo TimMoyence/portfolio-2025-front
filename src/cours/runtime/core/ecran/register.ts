@@ -37,7 +37,7 @@ export const BLOCS: ReadonlyArray<{
   },
   {
     nom: 'fp-cardsort',
-    charge: async () => (await import('../../blocks/questions/FpCardsort')).FpCardsort,
+    charge: async () => (await import('../../blocks/activites/FpCardsort')).FpCardsort,
   },
   {
     nom: 'fp-escape',

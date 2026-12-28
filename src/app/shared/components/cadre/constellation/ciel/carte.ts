@@ -15,7 +15,7 @@ export interface Carte {
 }
 
 export const PORTEE_DU_VOILE = 22;
-const VOILE_DU_TEXTE = 0.16;
+const VOILE_DU_TEXTE = 0.08;
 const NOMBRES_PAR_MARQUE = 10;
 const NOMBRES_PAR_TEXTE = 4;
 

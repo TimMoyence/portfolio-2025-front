@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { Observable } from 'rxjs';
 import { firstValueFrom, lastValueFrom } from 'rxjs';
 import type {
@@ -107,11 +107,187 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
     CoursPresentationComponent,
     CoursResultatsProjetesComponent,
     PanneauParticipantsComponent,
+    RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: '',
   template: `
     <div class="cours-presentateur">
+      <header class="presentateur-tete">
+        <a
+          class="presentateur-retour"
+          routerLink="/"
+          i18n="presentateur.retourAuSite|@@presentateurRetourAuSite"
+          >Retour au site</a
+        >
+        @if (deroule() === null) {
+          <h1 class="sr-only" i18n="presentateur.titreChargement|@@presentateurTitreChargement">
+            Pupitre
+          </h1>
+        }
+        @if (deroule(); as cours) {
+          <div class="course-heading">
+            <div>
+              <h1 data-testid="presentateur-titre">{{ cours.titre }}</h1>
+            </div>
+            <span class="session-state" data-testid="presentateur-statut">
+              @if (statut() === 'ouverte') {
+                <span i18n="presentateur.statutOuverte|@@presentateurStatutOuverte"
+                  >Prête à démarrer</span
+                >
+              } @else if (statut() === 'en_cours') {
+                <span i18n="presentateur.statutEnCours|@@presentateurStatutEnCours">En cours</span>
+              } @else {
+                <span i18n="presentateur.statutTerminee|@@presentateurStatutTerminee"
+                  >Terminée</span
+                >
+              }
+            </span>
+          </div>
+        }
+        @if (code() !== null) {
+          <section class="join-panel">
+            <div>
+              <h2 i18n="presentateur.codeTitre|@@presentateurCodeTitre">
+                Code à dicter à la classe
+              </h2>
+              <p class="code-seance" data-testid="presentateur-code">{{ code() }}</p>
+            </div>
+            <div class="join-panel__meta">
+              <p data-testid="presentateur-participants">
+                <span i18n="presentateur.participants|@@presentateurParticipants"
+                  >Participants</span
+                >
+                <strong data-testid="presentateur-participants-nombre">{{ participants() }}</strong>
+              </p>
+              <span i18n="presentateur.participantsEnDirect|@@presentateurParticipantsEnDirect"
+                >connectés à cette séance</span
+              >
+              @if (resultats()?.statistiques; as statistiques) {
+                <dl class="join-panel__stats" data-testid="presentateur-statistiques">
+                  <div>
+                    <dt i18n="@@presentateurStatParticipation">Participation</dt>
+                    <dd>{{ formaterPart(statistiques.tauxParticipation) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@presentateurStatReussite">Réussite</dt>
+                    <dd>{{ formaterPart(statistiques.tauxReussite) }}</dd>
+                  </div>
+                  <div class="join-panel__problemes">
+                    <dt i18n="@@presentateurStatProblemes">Questions problématiques</dt>
+                    <dd>
+                      @for (libelle of questionsProblematiques(); track $index) {
+                        <span class="join-panel__probleme">{{ libelle }}</span>
+                      } @empty {
+                        <span i18n="@@presentateurStatAucunProbleme">Aucune</span>
+                      }
+                    </dd>
+                  </div>
+                </dl>
+              }
+              @switch (lectureDeLaNotation()) {
+                @case ('lue') {
+                  @if (regleDeNotation(); as regle) {
+                    <div class="notation-help">
+                      <button
+                        type="button"
+                        class="notation-help__button"
+                        data-testid="presentateur-notation-help"
+                        aria-describedby="presentateur-notation-tooltip"
+                        aria-label="Afficher la règle de notation"
+                        i18n-aria-label="@@presentateurNotationAide"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M12 10.5v6"></path>
+                          <circle cx="12" cy="7.25" r="0.8"></circle>
+                        </svg>
+                      </button>
+                      <div
+                        id="presentateur-notation-tooltip"
+                        class="notation-help__tooltip"
+                        role="tooltip"
+                        data-testid="presentateur-notation-tooltip"
+                      >
+                        {{ regle }}
+                      </div>
+                    </div>
+                  }
+                }
+                @case ('echec') {
+                  <p
+                    class="join-panel__notation"
+                    data-testid="presentateur-notation-echec"
+                    i18n="@@presentateurNotationEchec"
+                  >
+                    La règle de notation n’a pas pu être lue.
+                  </p>
+                }
+              }
+            </div>
+          </section>
+        }
+        @if (deroule() !== null) {
+          @if (statut() === 'ouverte') {
+            <button
+              type="button"
+              class="btn btn-teal"
+              data-testid="presentateur-demarrer"
+              [disabled]="pilotageBloque()"
+              (click)="demarrer()"
+              i18n="presentateur.demarrer|@@presentateurDemarrer"
+            >
+              Démarrer la séance
+            </button>
+          }
+        }
+        @if (statut() === 'ouverte' || statut() === 'en_cours') {
+          <button
+            #boutonDeCloture
+            type="button"
+            class="control-danger presentateur-cloture"
+            data-testid="presentateur-cloturer"
+            (click)="demanderLaCloture()"
+            i18n="presentateur.cloturer|@@presentateurCloturer"
+          >
+            Clôturer la séance
+          </button>
+        }
+      </header>
+      @if (clotureDemandee() && statut() !== 'terminee') {
+        <div
+          class="presentateur-confirmation"
+          data-testid="presentateur-cloture-confirmation"
+          role="alertdialog"
+          aria-labelledby="presentateur-cloture-question"
+        >
+          <p
+            id="presentateur-cloture-question"
+            i18n="presentateur.clotureQuestion|@@presentateurClotureQuestion"
+          >
+            Clôturer la séance maintenant&nbsp;? Les participants ne pourront plus répondre.
+          </p>
+          <button
+            type="button"
+            class="control-danger"
+            data-testid="presentateur-cloture-confirmer"
+            (click)="confirmerLaCloture()"
+            i18n="presentateur.clotureConfirmer|@@presentateurClotureConfirmer"
+          >
+            Confirmer la clôture
+          </button>
+          <button
+            #retourALaSeance
+            type="button"
+            class="control-btn"
+            data-testid="presentateur-cloture-annuler"
+            (click)="annulerLaCloture()"
+            i18n="presentateur.clotureAnnuler|@@presentateurClotureAnnuler"
+          >
+            Revenir à la séance
+          </button>
+        </div>
+      }
       @if (statut() === 'fermee' && seance() === undefined && ouverture() === 'echec') {
         <button
           type="button"
@@ -191,8 +367,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
           @switch (etatDuFlux()) {
             @case ('reconnexion') {
               <span i18n="presentateur.fluxReconnexion|@@presentateurFluxReconnexion"
-                >Suivi de la séance interrompu&nbsp;: reconnexion en cours. Les résultats et la
-                scène peuvent être en retard.</span
+                >Reconnexion en cours…</span
               >
             }
             @case ('refuse') {
@@ -200,22 +375,17 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
                 @switch (refus.motif) {
                   @case ('session') {
                     <span i18n="presentateur.fluxRefusSession|@@presentateurFluxRefusSession"
-                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }})&nbsp;:
-                      rechargez le pupitre, reconnectez-vous si la connexion est demandée&nbsp;; la
-                      séance reprendra.</span
+                      >Session expirée&nbsp;: rechargez le pupitre.</span
                     >
                   }
                   @case ('saturation') {
                     <span i18n="presentateur.fluxRefusSaturation|@@presentateurFluxRefusSaturation"
-                      >Trop de connexions au suivi de cette séance (statut
-                      {{ refus.statut }})&nbsp;: fermez les onglets en trop&nbsp;; nouvel essai
-                      automatique.</span
+                      >Trop d’onglets ouverts sur cette séance&nbsp;: fermez-en.</span
                     >
                   }
                   @default {
                     <span i18n="presentateur.fluxRefus|@@presentateurFluxRefus"
-                      >Le serveur refuse le suivi de la séance (statut {{ refus.statut }})&nbsp;:
-                      nouvel essai automatique.</span
+                      >Reconnexion en cours…</span
                     >
                   }
                 }
@@ -228,84 +398,6 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
             }
           }
         </p>
-      }
-      @if (code() !== null) {
-        <section class="join-panel">
-          <div>
-            <h2 i18n="presentateur.codeTitre|@@presentateurCodeTitre">Code à dicter à la classe</h2>
-            <p class="code-seance" data-testid="presentateur-code">{{ code() }}</p>
-          </div>
-          <div class="join-panel__meta">
-            <p data-testid="presentateur-participants">
-              <span i18n="presentateur.participants|@@presentateurParticipants">Participants</span>
-              <strong data-testid="presentateur-participants-nombre">{{ participants() }}</strong>
-            </p>
-            <span i18n="presentateur.participantsEnDirect|@@presentateurParticipantsEnDirect"
-              >connectés à cette séance</span
-            >
-            @if (resultats()?.statistiques; as statistiques) {
-              <dl class="join-panel__stats" data-testid="presentateur-statistiques">
-                <div>
-                  <dt i18n="@@presentateurStatParticipation">Participation</dt>
-                  <dd>{{ formaterPart(statistiques.tauxParticipation) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@presentateurStatReussite">Réussite</dt>
-                  <dd>{{ formaterPart(statistiques.tauxReussite) }}</dd>
-                </div>
-                <div class="join-panel__problemes">
-                  <dt i18n="@@presentateurStatProblemes">Questions problématiques</dt>
-                  <dd>
-                    @for (libelle of questionsProblematiques(); track $index) {
-                      <span class="join-panel__probleme">{{ libelle }}</span>
-                    } @empty {
-                      <span i18n="@@presentateurStatAucunProbleme">Aucune</span>
-                    }
-                  </dd>
-                </div>
-              </dl>
-            }
-            @switch (lectureDeLaNotation()) {
-              @case ('lue') {
-                @if (regleDeNotation(); as regle) {
-                  <div class="notation-help">
-                    <button
-                      type="button"
-                      class="notation-help__button"
-                      data-testid="presentateur-notation-help"
-                      aria-describedby="presentateur-notation-tooltip"
-                      aria-label="Afficher la règle de notation"
-                      i18n-aria-label="@@presentateurNotationAide"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M12 10.5v6"></path>
-                        <circle cx="12" cy="7.25" r="0.8"></circle>
-                      </svg>
-                    </button>
-                    <div
-                      id="presentateur-notation-tooltip"
-                      class="notation-help__tooltip"
-                      role="tooltip"
-                      data-testid="presentateur-notation-tooltip"
-                    >
-                      {{ regle }}
-                    </div>
-                  </div>
-                }
-              }
-              @case ('echec') {
-                <p
-                  class="join-panel__notation"
-                  data-testid="presentateur-notation-echec"
-                  i18n="@@presentateurNotationEchec"
-                >
-                  La règle de notation n’a pas pu être lue.
-                </p>
-              }
-            }
-          </div>
-        </section>
       }
       @switch (lectureDeroule()) {
         @case ('chargement') {
@@ -335,41 +427,8 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
           </button>
         }
       }
-      @if (deroule() === null) {
-        <h1 class="sr-only" i18n="presentateur.titreChargement|@@presentateurTitreChargement">
-          Pupitre
-        </h1>
-      }
       @if (deroule(); as cours) {
-        <div class="course-heading">
-          <div>
-            <h1 data-testid="presentateur-titre">{{ cours.titre }}</h1>
-          </div>
-          <span class="session-state" data-testid="presentateur-statut">
-            @if (statut() === 'ouverte') {
-              <span i18n="presentateur.statutOuverte|@@presentateurStatutOuverte"
-                >Prête à démarrer</span
-              >
-            } @else if (statut() === 'en_cours') {
-              <span i18n="presentateur.statutEnCours|@@presentateurStatutEnCours">En cours</span>
-            } @else {
-              <span i18n="presentateur.statutTerminee|@@presentateurStatutTerminee">Terminée</span>
-            }
-          </span>
-        </div>
         @if (statut() === 'ouverte' || statut() === 'en_cours') {
-          @if (statut() === 'ouverte') {
-            <button
-              type="button"
-              class="btn btn-teal"
-              data-testid="presentateur-demarrer"
-              [disabled]="pilotageBloque()"
-              (click)="demarrer()"
-              i18n="presentateur.demarrer|@@presentateurDemarrer"
-            >
-              Démarrer la séance
-            </button>
-          }
           <div class="presentateur-controls">
             <nav
               class="presentateur-control-nav"
@@ -526,8 +585,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
                         role="status"
                         i18n="@@presentateurMaitriseEchec"
                       >
-                        La carte de maîtrise n’a pas pu être lue&nbsp;: elle sera relue au prochain
-                        résultat.
+                        Carte de maîtrise en retard.
                       </p>
                     }
                   </div>
@@ -610,52 +668,6 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
             </div>
           }
         }
-      }
-      @if (statut() === 'ouverte' || statut() === 'en_cours') {
-        <button
-          #boutonDeCloture
-          type="button"
-          class="control-danger presentateur-cloture"
-          data-testid="presentateur-cloturer"
-          (click)="demanderLaCloture()"
-          i18n="presentateur.cloturer|@@presentateurCloturer"
-        >
-          Clôturer la séance
-        </button>
-      }
-      @if (clotureDemandee() && statut() !== 'terminee') {
-        <div
-          class="presentateur-confirmation"
-          data-testid="presentateur-cloture-confirmation"
-          role="alertdialog"
-          aria-labelledby="presentateur-cloture-question"
-        >
-          <p
-            id="presentateur-cloture-question"
-            i18n="presentateur.clotureQuestion|@@presentateurClotureQuestion"
-          >
-            Clôturer la séance maintenant&nbsp;? Les participants ne pourront plus répondre.
-          </p>
-          <button
-            type="button"
-            class="control-danger"
-            data-testid="presentateur-cloture-confirmer"
-            (click)="confirmerLaCloture()"
-            i18n="presentateur.clotureConfirmer|@@presentateurClotureConfirmer"
-          >
-            Confirmer la clôture
-          </button>
-          <button
-            #retourALaSeance
-            type="button"
-            class="control-btn"
-            data-testid="presentateur-cloture-annuler"
-            (click)="annulerLaCloture()"
-            i18n="presentateur.clotureAnnuler|@@presentateurClotureAnnuler"
-          >
-            Revenir à la séance
-          </button>
-        </div>
       }
       @if (statut() === 'terminee') {
         <p

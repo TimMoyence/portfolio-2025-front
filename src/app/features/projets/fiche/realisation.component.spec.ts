@@ -17,24 +17,9 @@ import { nomCourt } from '../../../core/seo/noms-courts';
 import { NotFoundComponent } from '../../annexes/not-found/not-found.component';
 import { ProjetsComponent } from '../projets.component';
 import { carteDeRealisation, REALISATIONS } from '../realisations.data';
+import { SLUGS_DES_REALISATIONS } from '../../../../testing/fixtures/slugs-des-realisations';
 import { RealisationComponent } from './realisation.component';
 import { joueLaTransition, transitionDeVignette } from './transition-de-vignette';
-
-const SLUGS = [
-  'atlanticbike',
-  'maria-naumenko',
-  'asilidesign',
-  'musaium',
-  'gestion-de-chais',
-  'ifs-academy',
-  'zenfirst-renta',
-  'morning-brief',
-  'portail-eg',
-  'schema-atlas',
-  'slide-shot',
-  'outillage-claude',
-  'fourmizzz-suite',
-];
 
 const pages = METADONNEES_DU_SITE.pages;
 
@@ -56,8 +41,8 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
         .map(({ path }) => path ?? '')
         .filter((chemin) => chemin.startsWith('projets/'));
 
-      expect(REALISATIONS.map(({ slug }) => slug)).toEqual(SLUGS);
-      expect(chemins).toEqual(SLUGS.map((slug) => `projets/${slug}`));
+      expect(REALISATIONS.map(({ slug }) => slug)).toEqual(SLUGS_DES_REALISATIONS);
+      expect(chemins).toEqual(SLUGS_DES_REALISATIONS.map((slug) => `projets/${slug}`));
     });
 
     it('REC-11 · chaque fiche a son titre « <nom court dans la langue> — Asili Design » et la description de sa carte, en fr et en en', () => {
@@ -105,7 +90,7 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
         expect(parties).toEqual([
           ['Le défi', realisation.recit.defi],
           ['Ce que j’ai construit', realisation.recit.construit],
-          ['Le résultat', realisation.recit.resultat],
+          ['Aujourd’hui', realisation.recit.resultat],
         ]);
         expect(texte(appel)).toBe('Un projet comparable\u00a0? Parlons de votre site');
         expect(appel?.getAttribute('href')).toBe(`/contact?besoin=${besoin}`);

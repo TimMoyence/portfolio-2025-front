@@ -1,0 +1,49 @@
+@use '../../../../../styles-shared/composants/lists';
+
+.schema {
+  @include lists.list-reset;
+  display: grid;
+  gap: 0.45rem;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.75rem;
+    align-items: baseline;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
+
+.schema__valeur {
+  color: var(--text-strong);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.schema__rail {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--embrun);
+}
+
+.schema__barre {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 0.3rem;
+  background: var(--line-champ);
+
+  li:first-child & {
+    background: var(--teal-deep);
+  }
+}
+
+.schema__zero {
+  position: absolute;
+  inset-block: -0.25rem;
+  width: 2px;
+  background: var(--text-strong);
+}

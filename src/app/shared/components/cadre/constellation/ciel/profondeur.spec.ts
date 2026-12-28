@@ -3,6 +3,7 @@ import {
   eclatDeLAstre,
   nombreDAstres,
   placerLAstre,
+  pousserParLElan,
   regardPose,
   semer,
   suivreLeRegard,
@@ -111,5 +112,17 @@ describe('NUI-1 · un champ d étoiles à plusieurs profondeurs', () => {
     expect(nombreDAstres(3840, 2160)).toBe(620);
     expect(nombreDAstres(375, 812)).toBeLessThan(200);
     expect(semer(nombreDAstres(375, 812), () => 0.5).length).toBe(nombreDAstres(375, 812));
+  });
+});
+
+describe('VOL-1 · le vol écarte les étoiles du centre', () => {
+  const pousser = (etoile: Astre, elan: number) =>
+    pousserParLElan({ x: 900, y: 500 }, etoile, elan, LARGEUR, HAUTEUR);
+
+  it('VOL-1 · sans élan, rien ne bouge ; en vol, une étoile proche s écarte plus', () => {
+    expect(pousser(PROCHE, 0)).toEqual({ x: 900, y: 500 });
+    expect(pousser(LOINTAINE, 1).x).toBeGreaterThan(900);
+    expect(pousser(PROCHE, 1).x).toBeGreaterThan(pousser(LOINTAINE, 1).x);
+    expect(pousser(PROCHE, 1).y).toBeGreaterThan(pousser(LOINTAINE, 1).y);
   });
 });

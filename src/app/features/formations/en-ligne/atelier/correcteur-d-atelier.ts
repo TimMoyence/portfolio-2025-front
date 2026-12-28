@@ -4,7 +4,7 @@ import { firstValueFrom, type ObservedValueOf } from 'rxjs';
 import type { CorrigerUnAtelierRequestDto } from '../../../../../../contrat/types.gen';
 import type { SlugDAtelier } from '../../../../core/config/formations/formations-en-ligne';
 import { ATELIER_PORT, type AtelierPort } from '../../../../core/ports/atelier.port';
-import { resoudreLEpreuve } from './preuve-de-calcul';
+import { resoudreLEpreuve } from './anti-robot/preuve-de-calcul';
 
 const STATUT_EPREUVE_REFUSEE = 403;
 

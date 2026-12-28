@@ -1,14 +1,17 @@
 @use '../../../../styles-shared/mise-en-page/mono';
 
-:host {
-  display: contents;
-}
-
 .asili-logo_img {
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
   align-self: center;
+}
+
+@media (max-width: 63.98rem) {
+  :host-context(.scrolled) .asili-logo_img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .asili-logo__texte {
@@ -31,5 +34,23 @@
 @media (max-width: 22.4375rem), (min-width: 64rem) and (max-width: 79.9375rem) {
   :host-context(.asili-nav__inner) .asili-logo__metier {
     display: none;
+  }
+}
+
+@media (max-width: 24.3125rem) {
+  :host-context(.asili-nav__inner) .asili-logo__metier {
+    max-width: 17ch;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 13rem) {
+  .asili-logo__texte {
+    width: min-content;
+  }
+
+  .asili-logo__name {
+    font-size: 0.55em;
+    white-space: normal;
   }
 }

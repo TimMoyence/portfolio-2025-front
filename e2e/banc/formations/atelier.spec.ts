@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import ATELIERS from '../../../contrat/ateliers-servis.gen.json';
 import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations/formations-en-ligne';
+import { suivreVersLAtelier } from '../../formations/etapes/ouvrir-l-etape';
 import { erreursDe } from '../../vitrine/ouvrir';
 
 const REPONSE =
@@ -19,6 +20,7 @@ test.describe('NAV-1 · le parcours d’une formation sur le vrai back', () => {
         await page.setViewportSize({ width: largeur, height: 900 });
 
         await page.goto(`/fr/formations/${slug}`);
+        await suivreVersLAtelier(page);
         await page.locator('#atelier-reponse').pressSequentially(REPONSE, { delay: 20 });
         const correction = page.waitForResponse((reponse) =>
           reponse.url().endsWith(`/ateliers/${slug}/corrections`),

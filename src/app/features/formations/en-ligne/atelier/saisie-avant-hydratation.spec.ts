@@ -1,4 +1,4 @@
-import { liensAffiches } from '../../../../../testing/dom/catalogue-des-formations';
+import { liensAffiches } from '../../../../../testing/dom/catalogue/catalogue-des-formations';
 import { saisieDejaPresente } from '../../../../../testing/dom/saisie-deja-presente';
 import { createAtelierPortStub } from '../../../../../testing/factories/formations/atelier.factory';
 import { monterAvecLePort, REPONSE_VALIDE } from '../../../../../testing/formations/atelier-monte';
@@ -20,14 +20,14 @@ describe('GAB-7 · un texte écrit avant que la page réponde', () => {
   });
 
   it('reste dans la recherche du catalogue et filtre les cartes', async () => {
-    saisieDejaPresente('input', 'amortissement');
+    saisieDejaPresente('input', 'valeur acquise');
     const page = monterAvecRouteur(FormationsListComponent);
     await page.whenStable();
     page.detectChanges();
     const racine = page.nativeElement as HTMLElement;
 
     expect(racine.querySelector<HTMLInputElement>('#recherche-de-formation')?.value).toBe(
-      'amortissement',
+      'valeur acquise',
     );
     expect(liensAffiches(racine)).toEqual(['/formations/b2-05-mathematiques-financieres']);
   });

@@ -14,7 +14,7 @@ import {
   buildReponseLibreEnFile,
   reponsesLibresEnFile,
   viderLaFileDEnvois,
-} from '../../../../../testing/factories/formations/queue.factory';
+} from '../../../../../testing/factories/formations/hors-ligne/queue.factory';
 import { saturationDuStockage } from '../../../../../testing/environnement/sans-stockage';
 import type { AccuseDeReponseLibre as Accuse } from '../../../../../testing/seance/poste-etudiant';
 import { cleDeReponseLibre, EnvoisDeSeanceService } from './envois-de-seance.service';

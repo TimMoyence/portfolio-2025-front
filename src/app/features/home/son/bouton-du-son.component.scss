@@ -1,0 +1,131 @@
+@use '../../../styles-shared/composants/survol';
+
+:host {
+  position: fixed;
+  top: calc((var(--bas-de-l-entete) - 45px) / 2);
+  right: calc(var(--gutter) + 50px);
+  z-index: 100;
+}
+
+@media (min-width: 64rem) {
+  :host {
+    position: absolute;
+    top: 0;
+    right: auto;
+    left: calc(48% - 52px);
+    z-index: 4;
+  }
+
+  @supports (anchor-name: --surtitre) {
+    :host {
+      top: anchor(--surtitre center);
+      left: calc(anchor(--surtitre right) + 28px);
+      translate: 0 -50%;
+    }
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-strong);
+  cursor: pointer;
+
+  @include survol.survol {
+    border-color: var(--menthe);
+  }
+}
+
+.libelle {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  button {
+    display: flex;
+    gap: 11px;
+    width: auto;
+    padding-inline: 15px;
+    border-radius: 22px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .libelle {
+    display: inline;
+  }
+}
+
+.onde {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.onde:not(.active)::after {
+  position: absolute;
+  inset: 50% -4px auto;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+  outline: 2px solid var(--bg);
+  rotate: -45deg;
+  content: '';
+}
+
+i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentcolor;
+}
+
+i:nth-child(odd) {
+  scale: 1 0.55;
+}
+
+.active {
+  color: var(--menthe);
+
+  @include survol.en-mouvement {
+    i {
+      animation: onduler 1.6s ease-in-out infinite alternate;
+    }
+
+    i:nth-child(2) {
+      animation-delay: -0.9s;
+    }
+
+    i:nth-child(3) {
+      animation-delay: -0.4s;
+    }
+
+    i:nth-child(4) {
+      animation-delay: -1.3s;
+    }
+  }
+}
+
+@keyframes onduler {
+  from {
+    scale: 1 0.25;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}

@@ -15,18 +15,10 @@
 .atelier__enonce,
 .atelier__reponse {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: var(--s-4);
   min-width: 0;
-}
-
-.atelier__enonce {
-  @include lecture.deux-colonnes {
-    position: sticky;
-    top: var(--bas-de-l-entete);
-    max-height: calc(100dvh - var(--bas-de-l-entete) - var(--s-4));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
 }
 
 h3 {
@@ -35,6 +27,24 @@ h3 {
 
 p {
   @include lecture.paragraphe;
+}
+
+@include lecture.deux-colonnes {
+  .atelier__enonce {
+    align-self: stretch;
+    align-content: start;
+  }
+
+  .atelier__consigne {
+    @media (min-height: 45rem) {
+      position: sticky;
+      top: calc(var(--bas-de-l-entete) + 2.7rem);
+      z-index: 1;
+      padding-block: var(--s-2);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+  }
 }
 
 .atelier__depart {
@@ -133,10 +143,7 @@ p {
 
 .avis__critere {
   padding: var(--s-3);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--text-mute);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  @include lecture.lisere;
 
   &[data-etat='reussi'] {
     border-left-color: var(--teal-deep);

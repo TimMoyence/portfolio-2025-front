@@ -1,0 +1,56 @@
+<app-demo
+  [refus]="message()"
+  titre="Testez une activité"
+  i18n-titre="@@demoRentaTitre"
+  consigne="Changez une hypothèse&nbsp;: le résultat et la marge se recalculent aussitôt."
+  i18n-consigne="@@demoRentaConsigne"
+>
+  <ng-container champs>
+    <app-champ-de-demo
+      libelle="Nombre de prestations"
+      i18n-libelle="@@demoRentaPrestations"
+      [(valeur)]="prestations"
+      [refuse]="refuse('prestations')"
+    />
+    <app-champ-de-demo
+      libelle="Prix d'une prestation, en euros"
+      i18n-libelle="@@demoRentaPrix"
+      mode="decimal"
+      [(valeur)]="prix"
+      [refuse]="refuse('prix')"
+    />
+    <app-champ-de-demo
+      libelle="Charges, en euros"
+      i18n-libelle="@@demoRentaCharges"
+      mode="decimal"
+      [(valeur)]="charges"
+      [refuse]="refuse('charges')"
+    />
+  </ng-container>
+
+  <div figure class="barres" aria-hidden="true">
+    @for (barre of barres(); track barre.nom) {
+      <span>{{ barre.nom }}</span>
+      <i [class.ventes]="barre.ventes" [style.transform]="'scaleX(' + barre.part + ')'"></i>
+    }
+  </div>
+
+  @if (bilan(); as bilan) {
+    <dl class="demo-valeurs">
+      <div class="demo-large">
+        <dt i18n="@@demoRentaResultat">Résultat</dt>
+        <dd class="demo-cle">{{ bilan.resultat }}</dd>
+      </div>
+      <div class="demo-large">
+        <dt i18n="@@demoRentaMarge">Marge</dt>
+        @if (bilan.marge) {
+          <dd class="demo-cle">{{ bilan.marge }}</dd>
+        } @else {
+          <dd i18n="@@demoRentaSansVente">
+            Sans vente, la marge ne se calcule pas&nbsp;: ajoutez une prestation.
+          </dd>
+        }
+      </div>
+    </dl>
+  }
+</app-demo>

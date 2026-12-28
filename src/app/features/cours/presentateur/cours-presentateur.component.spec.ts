@@ -42,7 +42,7 @@ import {
   buildStatistiquesSeance,
 } from '../../../../testing/factories/formations/formations.factory';
 import { refusDuBack } from '../../../../testing/factories/serveur/probleme-http.factory';
-import type { FluxDouble } from '../../../../testing/factories/formations/sync.factory';
+import type { FluxDouble } from '../../../../testing/factories/formations/hors-ligne/sync.factory';
 import { ecransDuPupitreB2_01 } from '../../../../testing/fixtures/instantanes/b2/instantane-b2-01';
 import { DELAI_DE_MONTAGE_MS } from '../../../../testing/briques/briques-montees';
 import {
@@ -751,14 +751,14 @@ describe('CoursPresentateurComponent', () => {
       const coupe = annoncer(fixture, { etat: 'reconnexion' });
 
       expect(coupe.getAttribute('data-etat')).toBe('reconnexion');
-      expect(coupe.textContent).toContain('reconnexion en cours');
+      expect(coupe.textContent).toContain('Reconnexion en cours');
     });
 
     for (const [statut, consigne] of [
-      [401, 'rechargez le pupitre, reconnectez-vous si la connexion est demandée'],
-      [403, 'rechargez le pupitre, reconnectez-vous si la connexion est demandée'],
-      [429, 'Trop de connexions'],
-      [404, 'nouvel essai automatique'],
+      [401, 'rechargez le pupitre'],
+      [403, 'rechargez le pupitre'],
+      [429, 'Trop d’onglets ouverts'],
+      [404, 'Reconnexion en cours'],
     ] as const) {
       it(`affiche explicitement un refus ${statut} du flux jusqu a la connexion suivante`, async () => {
         const fixture = await ouvrirLaSeance();
@@ -768,7 +768,6 @@ describe('CoursPresentateurComponent', () => {
         expect(refus.getAttribute('data-etat')).toBe('refuse');
         expect(refus.getAttribute('data-statut')).toBe(String(statut));
         expect(refus.textContent).toContain(consigne);
-        expect(refus.textContent).toContain(String(statut));
 
         attendreLeBandeauRetireALaConnexion(fixture);
       });
@@ -1409,6 +1408,11 @@ describe('CoursPresentateurComponent', () => {
       'activite-etayage',
       'activite-questions',
     ];
+    const TYPES_DE_PRODUCTION: ReadonlySet<string> = new Set([
+      'fp-sheet',
+      'fp-table-build',
+      'fp-cardsort',
+    ]);
     const vuesDuPupitre = (servi: DerouleCours): readonly string[] =>
       VUES_DU_PUPITRE.filter(
         (vue) =>
@@ -1416,6 +1420,8 @@ describe('CoursPresentateurComponent', () => {
           (vue !== 'cours-correction' ||
             servi.ecrans.some((ecran) => correctionsAffichees(ecran).length > 0)) &&
           (vue !== 'activite-phase' || servi.ecrans.some(estVoteJumele)) &&
+          (vue !== 'activite-production' ||
+            servi.ecrans.some(({ type }) => TYPES_DE_PRODUCTION.has(type))) &&
           (vue !== 'activite-production-cles' ||
             servi.ecrans.some((ecran) => libellesDesElements(ecran).size > 0)),
       );

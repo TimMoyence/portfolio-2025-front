@@ -150,10 +150,22 @@ export async function servirSansContenu(route: Route): Promise<void> {
 
 export async function servirFlux(route: Route, ...etats: readonly EtatSession[]): Promise<void> {
   etats.forEach((etat) => etatServi.parse(etat));
+  await servirEvenements(
+    route,
+    etats.map((etat) => ['etat', etat]),
+  );
+}
+
+export async function servirEvenements(
+  route: Route,
+  evenements: readonly (readonly [nom: string, donnees: unknown])[],
+): Promise<void> {
   await route.fulfill({
     status: 200,
     headers: { ...EN_TETES_CORS, 'content-type': 'text/event-stream' },
-    body: etats.map((etat) => `event: etat\ndata: ${JSON.stringify(etat)}\n\n`).join(''),
+    body: evenements
+      .map(([nom, donnees]) => `event: ${nom}\ndata: ${JSON.stringify(donnees)}\n\n`)
+      .join(''),
   });
 }
 

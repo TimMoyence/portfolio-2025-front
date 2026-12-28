@@ -12,6 +12,16 @@ const ESSAIS_D_ATTENTE = 300;
 export const REPONSE_VALIDE =
   'Garde un message seulement s’il porte un lien vers l’article, sinon écarte-le.';
 
+export function ecrireLaReponse(
+  atelier: HTMLElement | undefined,
+  reponse: string = REPONSE_VALIDE,
+): void {
+  const zone = atelier?.querySelector('textarea');
+  if (!zone) return;
+  zone.value = reponse;
+  zone.dispatchEvent(new Event('input'));
+}
+
 export interface AtelierMonte {
   readonly fixture: ComponentFixture<AtelierComponent>;
   readonly racine: HTMLElement;
@@ -63,12 +73,8 @@ export function monterLAtelier(
     corrige: () => racine.querySelector('details'),
     texte,
     ecrire: (reponse) => {
-      const zone = champ();
-      if (zone !== null) {
-        zone.value = reponse;
-        zone.dispatchEvent(new Event('input'));
-        fixture.detectChanges();
-      }
+      ecrireLaReponse(racine, reponse);
+      fixture.detectChanges();
     },
     envoyer,
     jusqua,

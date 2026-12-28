@@ -7,7 +7,6 @@ const SURVOLS = [
   { chemin: '/projets', selecteur: '.step' },
   { chemin: '/projets', selecteur: '.proj' },
   { chemin: '/offer', selecteur: '.diagnostic' },
-  { chemin: '/presentation', selecteur: '.skill' },
   { chemin: '/presentation', selecteur: '.ai-step' },
   { chemin: '/formations', selecteur: '.formation' },
 ];

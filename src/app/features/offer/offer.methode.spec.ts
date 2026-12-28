@@ -6,10 +6,9 @@ import { OfferComponent } from './offer.component';
 describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', () => {
   const page = pageMontee(OfferComponent);
 
-  it('VIT2-05 · le héros porte l illustration de Tim au travail', () => {
-    expect(page.racine.querySelector('app-asili-hero .hero-visuel img')?.getAttribute('src')).toBe(
-      '/assets/images/audit.webp',
-    );
+  it('VIT2-05 · NTE-3 · la tête dit la promesse sans image', () => {
+    expect(texte(page.racine.querySelector('app-asili-hero h1'))).toBe('Créer mon site');
+    expect(page.racine.querySelector('app-asili-hero img')).toBeNull();
   });
 
   it('VIT2-05 · la méthode déroule ses cinq phases, chacune avec sa durée, sa phrase et son livrable', () => {

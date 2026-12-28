@@ -787,15 +787,7 @@ describe('FpTableBuild sur les tables des cours servis', () => {
     [1, 'V'],
     [0, 'F'],
   ]);
-  const seDeduit = (plan: TableBuildPlanPublic): boolean =>
-    plan.colonnes.some((colonne) => colonne.role === 'deduite');
-
   beforeAll(() => enregistrerBrique('fp-table-build', FpTableBuild));
-
-  it('sert des tables avec et sans colonne déduite', () => {
-    expect(TABLES_SERVIES.filter(({ plan }) => seDeduit(plan)).length).toBeGreaterThan(0);
-    expect(TABLES_SERVIES.filter(({ plan }) => !seDeduit(plan)).length).toBeGreaterThan(0);
-  });
 
   const TABLES_CORRIGEES = INSTANTANES_DES_COURS_SERVIS.flatMap(([, instantane]) =>
     ecransDuPupitreDe(instantane)
@@ -870,15 +862,14 @@ describe('FpTableBuild sur les tables des cours servis', () => {
   }
 
   for (const { id, plan } of TABLES_SERVIES) {
-    it(`${id} : ne dit « les autres colonnes se calculent seules » que si une colonne se déduit`, () => {
+    it(`${id} : demande de remplir les cellules à saisir`, () => {
       const table = creerBrique<FpTableBuild>('fp-table-build', (brique) => {
         brique.plan = plan;
       });
       const consigne =
         table.shadowRoot?.querySelector('.fp-table-build__consigne')?.textContent ?? '';
 
-      expect(consigne).toContain('Remplissez les cellules à saisir ligne par ligne');
-      expect(consigne.includes('se calculent seules')).toBe(seDeduit(plan));
+      expect(consigne).toContain('Remplissez les cellules à saisir');
       table.remove();
     });
   }

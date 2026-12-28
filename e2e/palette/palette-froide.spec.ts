@@ -7,6 +7,7 @@ import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../
 import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../sondes-de-style';
 import { ouvrirLeTiroirDeplie } from '../vitrine/ouvrir';
 import { BLANC_FROID, teintesDeLaPage } from './blanc-froid';
+import { NUIT, ouvrirLeMenuFormation } from './nuit';
 
 const ARTICLE = buildRecitDuMatin({ slug: 'recit-en-blanc-froid' });
 
@@ -59,16 +60,16 @@ const servir = (route: Route, chemin: string): Promise<void> => {
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-test.describe('PAL-1 · le site est sur blanc froid, sans beige ni brun chaud', () => {
+test.describe('PAL-1 · le site est sur la nuit ou le blanc froid, sans beige ni brun chaud', () => {
   test.beforeEach(async ({ page }) => {
     await intercepterApi(page, servir);
   });
 
   for (const chemin of ROUTES) {
-    test(`PAL-1 · ${chemin} : fond blanc froid, aucune teinte chaude`, async ({ page }) => {
+    test(`PAL-1 · ${chemin} : fond de nuit, aucune teinte chaude`, async ({ page }) => {
       await ouvrirEtParcourir(page, chemin);
 
-      await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
+      await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
       expect(await teintesDeLaPage(page)).toEqual([]);
     });
   }
@@ -96,7 +97,7 @@ test.describe('PAL-1 · le site est sur blanc froid, sans beige ni brun chaud', 
     }
 
     expect(chaudes).toEqual(SONDES.map(({ chaude }) => chaude));
-    await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
+    await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
   });
 
   test('PAL-1 · le texte posé sur l accent est blanc froid', async ({ page }) => {
@@ -108,9 +109,7 @@ test.describe('PAL-1 · le site est sur blanc froid, sans beige ni brun chaud', 
   test('PAL-1 · menu Formation ouvert et bandeau de cookies affiché', async ({ page }) => {
     await ouvrirEtParcourir(page, '/');
     await expect(page.locator('app-cookie-banner > *').first()).toBeVisible();
-    await page.locator('.asili-nav__links .asili-nav__trigger').focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.asili-nav__links .asili-dropdown')).toHaveCSS('opacity', '1');
+    await ouvrirLeMenuFormation(page);
 
     expect(await teintesDeLaPage(page)).toEqual([]);
   });

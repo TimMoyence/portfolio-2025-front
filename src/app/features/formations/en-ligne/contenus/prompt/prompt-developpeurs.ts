@@ -1,16 +1,16 @@
 import type { NiveauDeFormation } from '../../formation.model';
 import { TITRES } from '../titres';
-import { PARIS_DEVELOPPEURS } from './paris-developpeurs';
+import { HYPOTHESES_DEVELOPPEURS } from './hypotheses-developpeurs';
 
 export const PROMPT_DEVELOPPEURS: NiveauDeFormation = {
   titre: TITRES['prompt-developpeurs'],
-  accroche: $localize`:@@dev.accroche:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches avant de coder\u00a0: pariez sur cinq conseils donnés à propos des agents de code, lisez les études, puis réécrivez une demande de correction.`,
+  accroche: $localize`:@@dev.accroche:«\u00a0Fini quand les tests passent\u00a0», un AGENTS.md soigné, plusieurs approches avant de coder\u00a0: posez vos hypothèses sur cinq conseils donnés à propos des agents de code, lisez les études, puis réécrivez une demande de correction.`,
   promesses: [
     $localize`:@@dev.promesse.1:écrire une condition de fin qui s’observe dans le produit\u00a0;`,
     $localize`:@@dev.promesse.2:choisir ce que vous dites à l’agent, et ce que vous le laissez trouver dans le dépôt\u00a0;`,
     $localize`:@@dev.promesse.3:réclamer une preuve que vous pouvez rejouer.`,
   ],
-  paris: PARIS_DEVELOPPEURS,
+  hypotheses: HYPOTHESES_DEVELOPPEURS,
   methode: {
     mode: $localize`:@@dev.methode.mode:Remplacez ce qui est entre crochets. Cette demande convient à un agent qui lit votre dépôt et lance des commandes.`,
     aCopier: $localize`:@@dev.methode.aCopier:Le problème\u00a0: [ce que le produit fait] au lieu de [ce qu’il doit faire].

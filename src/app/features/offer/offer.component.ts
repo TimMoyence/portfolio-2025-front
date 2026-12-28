@@ -10,7 +10,6 @@ import {
   AsiliHeroComponent,
   type AsiliProject,
   AsiliProjectsGridComponent,
-  IllustrationDuHerosComponent,
   type MorceauDeTitre,
   SocleEtElanComponent,
 } from '../../shared/sections';
@@ -29,7 +28,6 @@ interface Formule {
   imports: [
     RouterLink,
     AsiliHeroComponent,
-    IllustrationDuHerosComponent,
     SocleEtElanComponent,
     AsiliProjectsGridComponent,
     AsiliClosingComponent,

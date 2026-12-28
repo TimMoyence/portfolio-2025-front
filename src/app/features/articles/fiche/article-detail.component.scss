@@ -98,7 +98,6 @@
   }
 
   @include bp.tablet {
-    top: 4rem;
     z-index: 2;
     padding-block: 0.5rem;
     border-bottom: 1px solid var(--border);
@@ -266,12 +265,8 @@
 }
 
 .recit__image {
-  @include edition.image-creditee;
+  --hauteur-au-plus: 26rem;
   margin-block: 1.5rem;
-
-  img {
-    max-height: 26rem;
-  }
 }
 
 .graphique {
@@ -441,7 +436,7 @@
 
   ::ng-deep blockquote {
     padding-left: 1rem;
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--accent-text);
     color: var(--text-mute);
   }
 

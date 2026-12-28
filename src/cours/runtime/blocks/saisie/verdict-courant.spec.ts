@@ -9,7 +9,7 @@ import {
 } from '../../../../testing/factories/formations/cours.factory';
 import { ecransPublicsDe } from '../../../../testing/fixtures/instantane-de-cours';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../testing/fixtures/instantanes-des-cours';
-import { FpCardsort } from '../questions/FpCardsort';
+import { FpCardsort } from '../activites/FpCardsort';
 import { FpRecall } from '../questions/FpRecall';
 import { FpSheet } from '../activites/tableur/FpSheet';
 import { FpTableBuild } from '../activites/tableur/FpTableBuild';

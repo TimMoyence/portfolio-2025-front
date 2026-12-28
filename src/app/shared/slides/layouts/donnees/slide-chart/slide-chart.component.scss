@@ -21,7 +21,7 @@
   margin: 0 0 0.75rem;
   color: var(--teal-deep);
   @include figure.police;
-  font-size: 0.73rem;
+  font-size: figure.$texte-minimal;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -66,6 +66,7 @@ h2 {
   --plot-h: clamp(15rem, #{toile.part-de-hauteur(0.4)}, 22rem);
   --axe: clamp(3.25rem, 7cqi, 4.75rem);
   --marge-droite: 0rem;
+  --ecart-du-nom: 2.25rem;
   display: grid;
   grid-template-columns: var(--axe) minmax(0, 1fr) var(--marge-droite);
   grid-template-rows: var(--plot-h) auto;
@@ -85,7 +86,7 @@ h2 {
 .slide-chart__labels {
   color: var(--slide-text-muted);
   @include figure.police;
-  font-size: 0.72rem;
+  font-size: figure.$texte-minimal;
 }
 
 :where(.slide-chart__axis) {
@@ -161,7 +162,7 @@ h2 {
 .slide-chart__group {
   display: flex;
   justify-content: center;
-  gap: min(clamp(0.25rem, 0.7cqi, 0.55rem), 8%);
+  gap: min(clamp(0.35rem, 0.7cqi, 0.55rem), 8%);
   min-width: 0;
   padding-inline: min(clamp(0.3rem, 1.4cqi, 1.1rem), 12%);
 }
@@ -197,7 +198,8 @@ h2 {
 .slide-chart__point-value {
   position: absolute;
   color: var(--ink, #0a1220);
-  @include figure.police;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -209,7 +211,7 @@ h2 {
 .slide-chart__value {
   bottom: calc(var(--hauteur) + 0.45rem);
   left: 50%;
-  font-size: clamp(0.62rem, 1.05cqi, 0.8rem);
+  font-size: figure.$texte-minimal;
   transform: translateX(-50%);
 }
 
@@ -229,14 +231,14 @@ h2 {
 }
 
 .slide-chart__point-value {
-  bottom: calc(var(--y) + 0.85rem);
+  bottom: calc(var(--y) + 1rem);
   left: var(--x);
-  font-size: clamp(0.68rem, 1.1cqi, 0.85rem);
+  font-size: figure.$texte-minimal;
   transform: translateX(-50%);
 }
 
 .slide-chart__point-value.is-below {
-  top: calc(100% - var(--y) + 0.85rem);
+  top: calc(100% - var(--y) + 1rem);
   bottom: auto;
 }
 
@@ -253,19 +255,7 @@ h2 {
 }
 
 .slide-chart__marqueur {
-  display: inline-block;
-  flex: none;
-  width: 0.8rem;
-  height: 0.8rem;
-  background-color: var(--bar, #277465);
-}
-
-.slide-chart__marqueur[data-marqueur='rond'] {
-  border-radius: 50%;
-}
-
-.slide-chart__marqueur[data-marqueur='losange'] {
-  transform: rotate(45deg) scale(0.85);
+  @include figure.marqueur-de-serie;
 }
 
 .slide-chart__marqueur--barre,
@@ -331,13 +321,15 @@ h2 {
 .slide-chart__serie-label {
   position: absolute;
   bottom: var(--y);
-  left: calc(var(--x) + 1.15rem);
+  left: calc(var(--x) + var(--ecart-du-nom));
+  background-color: var(--givre, #f6f9fc);
   color: var(--ink, #0a1220);
   font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: clamp(0.78rem, 1.2cqi, 0.95rem);
+  font-size: clamp(figure.$texte-minimal, 1.2cqi, 0.95rem);
   font-weight: 700;
   line-height: 1.1;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100% - var(--x) - var(--ecart-du-nom) + var(--marge-droite));
   transform: translateY(50%);
 }
 
@@ -348,7 +340,7 @@ h2 {
   grid-template-columns: repeat(var(--count, 1), minmax(0, 1fr));
   gap: 0.5rem;
   padding-top: 0.85rem;
-  font-size: 0.75rem;
+  font-size: figure.$texte-minimal;
   text-align: center;
 }
 
@@ -364,13 +356,17 @@ h2 {
   line-height: 1.45;
 }
 
-.slide-chart__reading {
-  @include figure.lecture(-0.35rem 0 0);
-}
-
 .slide-chart__data {
   --donnees-largeur-min: 34rem;
   --donnees-alignement: left;
+}
+
+.slide-chart__empilees ~ .slide-chart__data {
+  --donnees-largeur-min: 0;
+
+  th {
+    white-space: normal;
+  }
 }
 
 .slide-chart__legend {
@@ -381,7 +377,11 @@ h2 {
   padding: 0;
   list-style: none;
   color: var(--slide-text-muted);
-  font-size: 0.82rem;
+  font-size: figure.$texte-minimal;
+}
+
+.slide-chart__legend.is-line {
+  display: none;
 }
 
 .slide-chart__legend li {
@@ -390,15 +390,7 @@ h2 {
   gap: 0.5rem;
 }
 
-.tone-teal {
-  --bar: #277465;
-}
-.tone-gold {
-  --bar: #8a5e00;
-}
-.tone-ink {
-  --bar: #0a1220;
-}
+@include figure.teintes-de-serie;
 
 @container (max-width: 44rem) {
   .slide-chart__header {
@@ -425,8 +417,16 @@ h2 {
     grid-template-columns: var(--axe) minmax(var(--largeur-du-trace, 0px), 1fr) var(--marge-droite);
   }
 
-  .slide-chart__plot.is-line {
-    --marge-droite: calc(var(--largeur-des-etiquettes, 3.85rem) + 1.15rem);
+  .slide-chart__plot.is-line:not(.has-right-axis) {
+    --marge-droite: 0rem;
+  }
+
+  .slide-chart__serie-label {
+    display: none;
+  }
+
+  .slide-chart__legend.is-line {
+    display: flex;
   }
 }
 
@@ -448,13 +448,13 @@ h2 {
     max-width: none;
   }
 
-  .slide-chart__defileur {
+  .slide-chart__defileur,
+  .slide-chart__empilees {
     flex: 1 0 auto;
   }
 
   .slide-chart__plot {
     grid-template-rows: minmax(figure.$trace-minimal, 1fr) auto;
-    padding-top: 1.75rem;
   }
 }
 

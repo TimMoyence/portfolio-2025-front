@@ -3,7 +3,7 @@
 @mixin carte-survolee {
   @include survol.survol {
     box-shadow: var(--shadow-card);
-    border-color: var(--embrun-fonce);
+    border-color: var(--border-survol);
   }
 
   @include survol.en-mouvement {
@@ -24,10 +24,10 @@
 
 @mixin carte-brume($padding) {
   padding: $padding;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  background: var(--brume);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text-strong);
 }
 
 @mixin capture-de-site {

@@ -1,4 +1,5 @@
 import { type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../../core/texte/html';
+import { estAcquis } from '../contenus/FpBlock';
 import { FpReponse } from '../saisie/reponse';
 import { type ContenuDeBrique, copierLeSocle } from '../rendu/projection';
 import { bonneReponseRevelee, lireBonneReponse, marqueDeCorrection } from '../retours';
@@ -67,8 +68,9 @@ export class FpNumeric extends FpReponse<NumericQuestionPublique> {
   }
 
   private marqueDeSaisie(): EscapedHtml {
+    const verdict = this.interneVerdict;
     return marqueDeCorrection(
-      this.bonneReponse === null ? null : (this.interneVerdict?.correcte ?? null),
+      this.bonneReponse === null || verdict === null ? null : estAcquis(verdict),
     );
   }
 

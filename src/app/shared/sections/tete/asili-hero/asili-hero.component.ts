@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { constellationDe } from '../../../components/atlas/constellations';
+import { figureDeLaPage } from '../../../components/cadre/constellation/ciel/ciel';
 import { CoucheDeNuitComponent } from '../../../components/cadre/couche-de-nuit/couche-de-nuit.component';
 
 export interface AsiliHeroMetaRow {
@@ -27,5 +30,11 @@ export class AsiliHeroComponent {
 
   readonly lead = input<string | null>(null);
 
+  readonly courte = input(false, { transform: booleanAttribute });
+
   readonly metaRows = input<readonly AsiliHeroMetaRow[]>([]);
+
+  private readonly figure = figureDeLaPage(inject(Router).url);
+
+  protected readonly constellation = this.figure && constellationDe(this.figure).nom;
 }

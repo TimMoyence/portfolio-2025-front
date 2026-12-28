@@ -1,0 +1,77 @@
+@use '../../../../styles-shared/composants/forms';
+@use '../lecture';
+
+.chiffres {
+  @include lecture.carte;
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+
+  p {
+    @include lecture.paragraphe;
+  }
+}
+
+.chiffres__titre {
+  @include lecture.sous-titre;
+}
+
+.chiffres__saisie {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+
+  @media (min-width: 45rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.chiffres__champ {
+  width: 100%;
+  color: var(--text-strong);
+  font-weight: 600;
+
+  input {
+    @include forms.field-input;
+    min-height: 44px;
+    margin-top: 0.4rem;
+
+    &:focus-visible {
+      @include forms.field-input-focus;
+    }
+  }
+}
+
+.chiffres__refus {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.chiffres__refus,
+.chiffres__resultat,
+.chiffres__conseil {
+  &:empty {
+    display: none;
+  }
+}
+
+.chiffres__taux {
+  @include lecture.grand-chiffre;
+}
+
+.chiffres__choix {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 0.6rem;
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+
+  label {
+    @include lecture.option;
+  }
+}

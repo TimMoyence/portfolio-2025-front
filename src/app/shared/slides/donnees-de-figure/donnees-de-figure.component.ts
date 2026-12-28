@@ -13,6 +13,7 @@ import { DefileurDeTableauComponent } from '../defileur-de-tableau/defileur-de-t
 })
 export class DonneesDeFigureComponent {
   readonly bloc = input.required<string>();
-  readonly resume = input.required<string>();
+  readonly resume = input($localize`:@@donneesDeFigureResume:Voir les valeurs`);
+  readonly reading = input<string>('');
   readonly source = input<string>('');
 }

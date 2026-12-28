@@ -6,9 +6,9 @@ import {
   COUCHE_DE_LA_TETE,
   TOILE_DE_FOND,
   afficherLaBarreDAdresse,
+  boiteDeTete,
   cadresDesTextes,
   distanceAuxTextes,
-  ecranDe,
   effacerLesTextes,
   exigerUnPointSurChaque,
   figureDuCiel,
@@ -45,6 +45,17 @@ const partVoilee = async (
   return sousLeTexte / horsTexte;
 };
 
+const etoileLoinDesMots = async (page: Page) => {
+  await ouvrir(page, '/projets');
+  await redessiner(page);
+  const cadres = await cadresDesTextes(page);
+  const etoile = figureDuCiel('Cassiopée', boiteDeTete(page)).sommets.find(
+    (sommet) => distanceAuxTextes(sommet, cadres) > 60,
+  );
+  if (etoile === undefined) throw new Error('aucune étoile loin du texte');
+  return { etoile, eclat: () => opaciteAutour(page, COUCHE_DE_LA_TETE, etoile.x, etoile.y, 1) };
+};
+
 test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
   sansMouvement();
 
@@ -54,14 +65,7 @@ test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
     test('NUI-2 · dans le texte, au plus un quart ; à 10 px, entre les deux ; à 23 px, entière', async ({
       page,
     }) => {
-      await ouvrir(page, '/');
-      await redessiner(page);
-      const cadres = await cadresDesTextes(page);
-      const etoile = figureDuCiel('Cassiopée', ecranDe(page)).sommets.find(
-        (sommet) => distanceAuxTextes(sommet, cadres) > 60,
-      );
-      if (etoile === undefined) throw new Error('aucune étoile loin du texte');
-      const eclat = () => opaciteAutour(page, COUCHE_DE_LA_TETE, etoile.x, etoile.y, 1);
+      const { etoile, eclat } = await etoileLoinDesMots(page);
       const eclatAvecUnTexteA = async (ecart: number): Promise<number> => {
         await page.evaluate(
           ([x, y, distance]) => {
@@ -89,6 +93,27 @@ test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
       expect(aDix).toBeLessThan(entiere * 0.95);
       expect(await eclatAvecUnTexteA(23)).toBe(entiere);
     });
+
+    for (const [nom, selecteur] of [
+      ['le bouton « Formation » du menu', '.asili-nav__trigger'],
+      ['un bouton de la page', 'main .btn'],
+    ] as const) {
+      test(`INT-6 · ${nom} voile lui aussi l étoile qu il couvre`, async ({ page }) => {
+        const { etoile, eclat } = await etoileLoinDesMots(page);
+        const entiere = await eclat();
+        expect(entiere).toBeGreaterThan(150);
+        await page
+          .locator(selecteur)
+          .first()
+          .evaluate((bouton, { x, y }) => {
+            const { left, top, width, height } = bouton.getBoundingClientRect();
+            bouton.style.transform = `translate(${x - left - width / 2}px, ${y - top - height / 2}px)`;
+          }, etoile);
+        await redessiner(page);
+
+        expect(await eclat()).toBeLessThanOrEqual(entiere * PART_VOILEE);
+      });
+    }
   });
 
   test.describe('le ciel entier derrière les textes du site', () => {
@@ -105,6 +130,29 @@ test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
       await ouvrir(page, '/');
       await placer(page, '.cta', 120);
       expect(await partVoilee(page, COUCHE_DE_LA_BANDE, '.cta .cta-lead')).toBeLessThanOrEqual(
+        PART_VOILEE,
+      );
+    });
+
+    for (const [chemin, zone, toile] of [
+      ['/', '.hero-cta a, .hero-cta button', COUCHE_DE_LA_TETE],
+      ['/presentation', '.hero-meta-rows .row', COUCHE_DE_LA_TETE],
+      ['/offer', 'main summary', TOILE_DE_FOND],
+    ] as const) {
+      test(`INT-6 · ${chemin} : au plus un quart derrière « ${zone} »`, async ({ page }) => {
+        await ouvrir(page, chemin);
+        await placer(page, zone.split(',')[0], 300);
+
+        expect(await partVoilee(page, toile, zone)).toBeLessThanOrEqual(PART_VOILEE);
+      });
+    }
+
+    test('INT-6 · contact : aucune étoile ne brille derrière les liens du menu', async ({
+      page,
+    }) => {
+      await ouvrir(page, '/contact');
+
+      expect(await partVoilee(page, COUCHE_DE_LA_TETE, '.asili-nav a')).toBeLessThanOrEqual(
         PART_VOILEE,
       );
     });
@@ -140,9 +188,9 @@ test.describe('NUI-2 · le ciel s efface derrière le texte', () => {
     }) => {
       await ouvrir(page, '/privacy');
       await placer(page, 'main h2 >> nth=2', 300);
-      expect((await cadresDesTextes(page)).length).toBeGreaterThan(13);
+      expect((await cadresDesTextes(page, 'main')).length).toBeGreaterThan(13);
 
-      expect(await partVoilee(page, TOILE_DE_FOND, 'body', 12)).toBeLessThanOrEqual(PART_VOILEE);
+      expect(await partVoilee(page, TOILE_DE_FOND, 'main', 12)).toBeLessThanOrEqual(PART_VOILEE);
     });
   });
 });

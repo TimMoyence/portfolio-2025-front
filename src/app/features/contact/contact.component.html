@@ -1,13 +1,37 @@
-<app-asili-hero [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead">
-  <app-illustration-du-heros visuel />
+<app-asili-hero courte [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead">
+  <ul cta class="flex flex-col gap-x-8 gap-y-1 md:flex-row">
+    @for (moyen of moyensDeContact; track moyen.href) {
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center gap-3 hover:underline"
+          [href]="moyen.href"
+          [attr.aria-label]="moyen.label + ': ' + moyen.value"
+        >
+          <app-svg-icon aria-hidden="true" [name]="moyen.icon" [size]="1.25" />
+          {{ moyen.value }}
+        </a>
+      </li>
+    }
+  </ul>
 </app-asili-hero>
 
-<section class="py-6 md:py-8 lg:py-12">
-  <div
-    class="wrap grid grid-cols-1 items-start gap-y-12 md:grid-flow-row md:grid-cols-3 md:gap-x-12 lg:grid-flow-col lg:gap-x-20 lg:gap-y-16"
-  >
+<section class="pb-10 md:pb-12 lg:pb-16">
+  <div class="wrap">
+    <app-etoile-par-reponse
+      [envoiPossible]="contactFormRef.form.valid"
+      [reponses]="[
+        repondu(contactFormRef, 'besoin'),
+        repondu(contactFormRef, 'role'),
+        repondu(contactFormRef, 'firstName'),
+        repondu(contactFormRef, 'lastName'),
+        repondu(contactFormRef, 'email'),
+        repondu(contactFormRef, 'message'),
+        repondu(contactFormRef, 'terms'),
+      ]"
+    />
+
     <form
-      class="col-span-full md:col-span-3 grid md:grid-cols-2 gap-3"
+      class="grid gap-4 [&_[aria-invalid]]:scroll-mt-0 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-flow-row-dense md:grid-cols-2 md:p-8"
       #contactFormRef="ngForm"
       (ngSubmit)="handleContactSubmit(contactFormRef)"
     >
@@ -19,7 +43,7 @@
         </label>
 
         <div
-          class="rounded-form border border-scheme-champ w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-down.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
+          class="rounded-form border border-scheme-champ w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-de-liste.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
           [class.border-scheme-danger]="enErreur(besoinCtrl)"
         >
           <select
@@ -54,17 +78,16 @@
         }
       </div>
 
-      <fieldset class="grid w-full grid-cols-2 gap-x-3 gap-y-5 py-3 md:col-span-2 md:py-4">
-        <legend class="mb-3 md:mb-4 font-medium text-scheme-text" i18n="@@contactFormActivite">
+      <fieldset class="flex w-full flex-wrap gap-2 pb-2 md:col-span-2">
+        <legend class="mb-2 font-medium text-scheme-text" i18n="@@contactFormActivite">
           Votre activité
         </legend>
         @let activite = contactFormRef.controls['role'];
         @for (role of activites; track role) {
           <label
             for="{{ role }}"
-            class="flex items-center justify-between space-x-2 gap-2 rounded border border-scheme-border p-3 text-sm font-medium shadow-sm transition-colors hover:bg-scheme-surface-hover has-checked:border-scheme-accent has-checked:ring-1 has-checked:ring-scheme-accent"
+            class="relative inline-flex min-h-11 items-center rounded-full border border-scheme-champ px-4 text-sm font-medium transition-colors hover:bg-scheme-surface-hover has-[:checked]:border-scheme-accent has-[:checked]:bg-scheme-accent md:px-5"
           >
-            <p class="text-scheme-text">{{ role }}</p>
             <input
               [(ngModel)]="contactForm.role"
               type="radio"
@@ -74,8 +97,12 @@
               id="{{ role }}"
               [attr.aria-invalid]="enErreur(activite) || null"
               [attr.aria-describedby]="enErreur(activite) ? 'role-erreur' : null"
-              class="size-5 border-scheme-champ"
+              class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full"
             />
+            @if (contactForm.role === role) {
+              <span aria-hidden="true" class="absolute left-1 text-xs md:left-1.5">✓</span>
+            }
+            <p class="text-scheme-text">{{ role }}</p>
           </label>
         }
         @if (enErreur(activite)) {
@@ -83,15 +110,26 @@
             appFieldErrors
             role="alert"
             id="role-erreur"
-            class="col-span-2 mt-1 text-sm md:text-base text-scheme-danger"
+            class="mt-1 w-full text-sm md:text-base text-scheme-danger"
             [errors]="activite.errors"
           ></p>
         }
       </fieldset>
 
-      <div class="grid grid-cols-1 content-start gap-3 lg:grid-cols-2">
+      <div class="grid grid-cols-1 content-start gap-4 lg:grid-cols-2">
         @for (field of contactFields; track field.key) {
-          <div class="relative">
+          <div class="grid content-start gap-2">
+            <label
+              [for]="field.key"
+              class="font-medium"
+              [ngClass]="enErreur(control) ? 'text-scheme-danger' : 'text-scheme-text'"
+            >
+              {{ field.label }}
+              @if (!field.required) {
+                <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
+              }
+            </label>
+
             <input
               [type]="field.type"
               [id]="field.key"
@@ -101,33 +139,12 @@
               [required]="field.required"
               [appBornesDeSaisie]="field.bornes ?? null"
               [appFormatDeContact]="field.format ?? null"
-              placeholder=" "
-              class="peer block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+              class="block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
               #control="ngModel"
               [attr.aria-invalid]="enErreur(control) || null"
               [attr.aria-describedby]="enErreur(control) ? field.key + '-erreur' : null"
               [class.border-scheme-danger]="enErreur(control)"
             />
-
-            <label
-              [for]="field.key"
-              class="absolute left-3 px-1 text-sm font-medium pointer-events-none transition-all duration-200 peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-focus:text-scheme-accent peer-focus:bg-scheme-background"
-              [ngClass]="
-                (contactForm[field.key]
-                  ? '-top-3 text-sm md:text-base bg-scheme-background '
-                  : 'top-2 text-sm bg-transparent ') +
-                (enErreur(control)
-                  ? 'text-scheme-danger'
-                  : contactForm[field.key]
-                    ? 'text-scheme-accent'
-                    : 'text-scheme-text')
-              "
-            >
-              {{ field.label }}
-              @if (!field.required) {
-                <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
-              }
-            </label>
 
             @if (enErreur(control)) {
               <p
@@ -143,38 +160,28 @@
         }
       </div>
 
-      <div class="relative">
+      <div class="flex flex-col gap-2">
+        <label
+          for="message"
+          class="font-medium"
+          [ngClass]="enErreur(messageCtrl) ? 'text-scheme-danger' : 'text-scheme-text'"
+          i18n="@@contactFormMessageLabel"
+        >
+          Votre projet
+        </label>
+
         <textarea
           id="message"
           name="message"
           required
           [appBornesDeSaisie]="bornesDuMessage"
           [(ngModel)]="contactForm.message"
-          placeholder=" "
-          class="peer block w-full min-h-[11.25rem] md:min-h-[17rem] rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+          class="block w-full min-h-[11.25rem] grow rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
           #messageCtrl="ngModel"
           [attr.aria-invalid]="enErreur(messageCtrl) || null"
           [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"
           [class.border-scheme-danger]="enErreur(messageCtrl)"
         ></textarea>
-
-        <label
-          for="message"
-          class="absolute left-3 px-1 text-sm font-medium pointer-events-none transition-all duration-200 peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-focus:text-scheme-accent peer-focus:bg-scheme-background"
-          [ngClass]="
-            (contactForm.message
-              ? '-top-3 text-sm md:text-base bg-scheme-background '
-              : 'top-2 text-sm bg-transparent ') +
-            (enErreur(messageCtrl)
-              ? 'text-scheme-danger'
-              : contactForm.message
-                ? 'text-scheme-accent'
-                : 'text-scheme-text')
-          "
-          i18n="@@contactFormMessageLabel"
-        >
-          Votre projet
-        </label>
 
         @if (enErreur(messageCtrl)) {
           <p
@@ -187,7 +194,7 @@
         }
       </div>
 
-      <div class="grid col-span-1 md:col-span-2 gap-1">
+      <div class="grid content-start gap-1">
         <label class="flex items-center space-x-2 text-sm md:text-base">
           <input
             type="checkbox"
@@ -198,7 +205,10 @@
             [attr.aria-invalid]="enErreur(termsCtrl) || null"
             [attr.aria-describedby]="enErreur(termsCtrl) ? 'terms-erreur' : null"
           />
-          <span class="text-scheme-text" i18n="@@contactFormTerms">J'accepte les conditions</span>
+          <span class="text-scheme-text" i18n="@@contactFormTerms"
+            >J'accepte les
+            <a routerLink="/terms" target="_blank" class="underline">conditions</a></span
+          >
         </label>
         @if (enErreur(termsCtrl)) {
           <p
@@ -211,10 +221,10 @@
         }
       </div>
 
-      <div class="grid col-span-1 md:col-span-2 gap-4">
+      <div class="grid content-start gap-4">
         <button
           type="submit"
-          class="inline-flex items-center justify-center gap-3 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
+          class="inline-flex items-center justify-center gap-3 md:justify-self-start md:px-16 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
           [disabled]="isContactLoading"
           [attr.aria-busy]="isContactLoading"
         >
@@ -258,7 +268,7 @@
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq1Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq1Q">
           Sous quel délai ai-je une réponse&nbsp;?
         </h3>
         <p
@@ -271,7 +281,7 @@
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq2Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq2Q">
           Quels types de projets acceptez-vous&nbsp;?
         </h3>
         <p
@@ -280,24 +290,24 @@
         >
           Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne
           suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces,
-          indépendants et PME en priorité.
+          cabinets, formateurs et PME en priorité.
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq3Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq3Q">
           Intervenez-vous en présentiel à Bordeaux&nbsp;?
         </h3>
         <p
           class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
           i18n="@@contactFaq3A"
         >
-          Oui, sur Bordeaux et la métropole pour des ateliers d'équipe ou des réunions de cadrage.
-          Le reste du travail est en remote, avec des points Google Meet réguliers. Possibilité de
-          déplacement au national pour les missions longues (devis personnalisé).
+          Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage.
+          Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en
+          France, sur devis.
         </p>
       </div>
       <div>
-        <h3 class="mb-2 font-semibold text-base md:text-lg" i18n="@@contactFaq4Q">
+        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq4Q">
           Comment se déroule un premier contact&nbsp;?
         </h3>
         <p
@@ -312,5 +322,3 @@
     </div>
   </div>
 </section>
-
-<app-cta-contact [leadParagraphs]="contactSection.leadParagraphs"></app-cta-contact>

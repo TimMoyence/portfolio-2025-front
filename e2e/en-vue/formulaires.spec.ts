@@ -57,6 +57,48 @@ test.describe('VUE-3 · le message d’un formulaire vient dans l’écran', () 
     });
   });
 
+  for (const { chemin, fin, champ, bouton } of [
+    {
+      chemin: '/growth-audit',
+      fin: '/audits',
+      champ: '#contactValue',
+      bouton: 'Demander mon diagnostic',
+    },
+    { chemin: '/contact', fin: '/contacts', champ: '#email', bouton: 'Envoyer' },
+    {
+      chemin: '/forgot-password',
+      fin: '/auth/forgot-password',
+      champ: 'main input[type="email"]',
+      bouton: /lien/i,
+    },
+  ]) {
+    test(`${chemin}, e-mail faux puis clic → le clic compte, même quand l’erreur pousse le bouton`, async ({
+      page,
+    }) => {
+      await ouvrir(page, chemin, fin);
+      await page.locator(champ).fill('visiteur');
+      const envoi = page
+        .locator('main form')
+        .getByRole('button', { name: bouton, exact: typeof bouton === 'string' });
+      const envois = await page.evaluateHandle(() => {
+        const compte = { total: 0 };
+        document.addEventListener('submit', () => (compte.total += 1), true);
+        return compte;
+      });
+      await poserAuBasDeLEcran(page, envoi);
+      await page.locator(champ).focus();
+      const { x, y, width } = (await envoi.boundingBox())!;
+      await page.mouse.move(x + width / 2, y + 3);
+      await page.mouse.down();
+      await page.evaluate(
+        () => new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(suite))),
+      );
+      await page.mouse.up();
+
+      expect(await envois.evaluate(({ total }) => total)).toBe(1);
+    });
+  }
+
   test.describe('sans défilement inutile', () => {
     test.use({ viewport: ECRANS[1].viewport });
 
