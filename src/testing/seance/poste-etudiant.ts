@@ -4,7 +4,7 @@ import { FORMATIONS_PORT } from '../../app/core/ports/formations.port';
 import { SlideActivityComponent } from '../../app/shared/slides/session/activite/slide-activity.component';
 import { saveIdentity } from '../../cours/runtime/core/participant/identity';
 import { createFormationsPortStub } from '../factories/formations/formations.factory';
-import { viderLaFileDEnvois } from '../factories/formations/queue.factory';
+import { viderLaFileDEnvois } from '../factories/formations/hors-ligne/queue.factory';
 import { setupTestBed } from '../setup-test-bed';
 
 export type AccuseDeReponseLibre =

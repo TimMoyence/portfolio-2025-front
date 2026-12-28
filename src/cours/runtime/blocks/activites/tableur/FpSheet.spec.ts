@@ -394,7 +394,7 @@ describe('FpSheet', () => {
     saisir(hote, 'C1', '=1');
     cliquerOmbre(hote, 'recopier');
 
-    expect(texteOmbre(hote, 'retour')).toContain('La cellule voisine est imposée');
+    expect(texteOmbre(hote, 'retour')).toContain('Cellule voisine imposée');
     expect(demandes).toEqual([]);
   });
 
@@ -464,7 +464,7 @@ describe('FpSheet', () => {
     const demandes = evaluations(hote);
     saisir(hote, 'C6', '=A3*2');
     cliquerOmbre(hote, 'recopier');
-    expect(texteOmbre(hote, 'retour')).toContain('rien où aller');
+    expect(texteOmbre(hote, 'retour')).toContain('Aucune cellule dessous');
     expect(barre(hote).value).toBe('=A3*2');
     expect(demandes).toEqual([]);
   });
@@ -475,7 +475,7 @@ describe('FpSheet', () => {
     saisir(hote, 'C3', MONTANT_HT);
     selectionner(hote, 'C6');
     cliquerOmbre(hote, 'recopier');
-    expect(texteOmbre(hote, 'retour')).toContain('rien où aller');
+    expect(texteOmbre(hote, 'retour')).toContain('Aucune cellule dessous');
     selectionner(hote, 'C3');
     cliquerOmbre(hote, 'recopier');
     expect(texteOmbre(hote, 'retour')).toBe('');
@@ -762,9 +762,7 @@ describe('FpSheet', () => {
     ]);
     cliquerOmbre(hote, 'recopier');
 
-    expect(texteOmbre(hote, 'retour')).toBe(
-      'La cellule voisine est déjà juste\u00a0: la recopie s’arrête ici',
-    );
+    expect(texteOmbre(hote, 'retour')).toBe('Cellule voisine déjà juste\u00a0: recopie arrêtée');
     expect(demandes.filter((demande) => demande['recopie'] !== undefined)).toEqual([]);
   });
 

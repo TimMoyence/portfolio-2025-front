@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, openSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as patienter } from 'node:timers/promises';
 
+import { chromium } from '@playwright/test';
+
 import { RACINE as RACINE_FRONT } from '../lib/depot.mjs';
 import { messageDErreur } from '../../src/server/api/lecture-api.ts';
 import {
@@ -89,7 +91,11 @@ function lancerLApi(environnement) {
   const journal = openSync(JOURNAL_API, 'w');
   return lancerEnGroupe('node', ['dist/main.js'], {
     cwd: RACINE_BACK,
-    env: { ...process.env, ...environnement },
+    env: {
+      PUPPETEER_EXECUTABLE_PATH: chromium.executablePath(),
+      ...process.env,
+      ...environnement,
+    },
     stdio: ['ignore', journal, journal],
   });
 }

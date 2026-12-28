@@ -151,15 +151,43 @@ async function repondreAuNumerique(bloc: Locator, numero: number): Promise<void>
   await validerPourUnVerdict(bloc);
 }
 
-async function questionnaire(zone: Locator, numero: number): Promise<void> {
+export async function repondreSansVerdict(page: Page): Promise<void> {
+  const zone = principal(page);
+  for (const vote of await zone.locator('fp-vote').all()) {
+    await voter(vote, 0);
+  }
+  for (const numerique of await zone.locator('fp-numeric').all()) {
+    await numerique.locator('[data-testid="champ"]').fill('12,5');
+    await envoyerPourUnRetour(numerique, 'valider');
+  }
+  await expect(zone.locator('[data-testid="verdict"]')).toHaveCount(0);
+}
+
+async function questionnaire(zone: Locator, numero: number, premierVote = 0): Promise<void> {
   const votes = zone.locator('fp-vote');
   const numeriques = zone.locator('fp-numeric');
-  for (let rang = 0; rang < (await votes.count()); rang += 1) {
+  for (let rang = premierVote; rang < (await votes.count()); rang += 1) {
     await voter(votes.nth(rang), numero + rang);
   }
   for (let rang = 0; rang < (await numeriques.count()); rang += 1) {
     await repondreAuNumerique(numeriques.nth(rang), numero + rang);
   }
+}
+
+export async function seTromperPuisSeReprendre(
+  page: Page,
+  bonneOption: string,
+  numero: number,
+): Promise<void> {
+  const zone = principal(page);
+  const vote = zone.locator('fp-vote').first();
+  const verdict = vote.locator('[data-testid="verdict"]');
+  await vote.locator(`[data-testid="option"]:not([data-option="${bonneOption}"])`).first().click();
+  await expect(verdict).toHaveAttribute('data-etat', 'a-revoir');
+  await vote.locator('[data-testid="reessayer"]').click();
+  await vote.locator(`[data-option="${bonneOption}"]`).click();
+  await expect(verdict).toHaveAttribute('data-etat', 'confirme');
+  await questionnaire(zone, numero, 1);
 }
 
 async function rappel(zone: Locator, numero: number): Promise<void> {
@@ -185,9 +213,11 @@ async function reflexion(zone: Locator, numero: number): Promise<void> {
 
 async function pro(zone: Locator, numero: number): Promise<void> {
   const bloc = zone.locator('fp-pro');
-  await remplirChaqueChamp(bloc.locator('textarea[data-question]'), numero, (rang) =>
-    texteRapide(rang, 'Mission'),
-  );
+  const champs = bloc.locator('textarea[data-question]');
+  if ((await champs.count()) === 0) {
+    return;
+  }
+  await remplirChaqueChamp(champs, numero, (rang) => texteRapide(rang, 'Mission'));
   await envoyerPourUnRetour(bloc, 'valider');
 }
 
@@ -247,7 +277,11 @@ async function curseurs(zone: Locator, nom: string, numero: number): Promise<voi
   if ((await reglages.count()) > 0) {
     await reglages.nth(numero % (await reglages.count())).click();
   }
-  const curseur = bloc.locator('input[data-testid="curseur"]').first();
+  const curseurs = bloc.locator('input[data-testid="curseur"]');
+  if ((await curseurs.count()) === 0) {
+    return;
+  }
+  const curseur = curseurs.first();
   await curseur.focus();
   await curseur.press(numero % 2 === 0 ? 'ArrowRight' : 'ArrowLeft');
 }

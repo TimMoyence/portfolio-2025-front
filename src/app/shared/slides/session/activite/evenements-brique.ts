@@ -40,6 +40,7 @@ export const EVENEMENTS_DES_BRIQUES: readonly string[] = [
   'fp-concept4-reglage',
   'fp-concept4-evaluation',
   'fp-plot-reglage',
+  'fp-lecon-ouvrir',
 ];
 
 const DUREE_MAX_MS = zSubmitAnswerRequestDto.shape.dureeMs.maxValue ?? Number.MAX_SAFE_INTEGER;
@@ -58,9 +59,19 @@ function reponse(
   questionId: unknown,
   valeur: unknown,
   dureeMs: number,
+  secondEssai = false,
 ): EvenementBrique[] {
   return estChaineNonVide(questionId) && estValeurDeReponse(valeur)
-    ? [{ kind: 'reponse', screenId, questionId, valeur, dureeMs }]
+    ? [
+        {
+          kind: 'reponse',
+          screenId,
+          questionId,
+          valeur,
+          dureeMs,
+          ...(secondEssai ? { secondEssai } : {}),
+        },
+      ]
     : [];
 }
 
@@ -229,13 +240,14 @@ function defi(screenId: string, detail: Detail, dureeMs: number): EvenementBriqu
 }
 
 function selon(nom: string, screenId: string, detail: Detail, dureeMs: number): EvenementBrique[] {
+  const repris = detail['secondEssai'] === true;
   switch (nom) {
     case 'fp-numeric-submit':
     case 'fp-vote-submit':
-      return reponse(screenId, detail['questionId'], detail['valeur'], dureeMs);
+      return reponse(screenId, detail['questionId'], detail['valeur'], dureeMs, repris);
     case 'fp-recall-submit':
       return [
-        ...reponse(screenId, detail['questionId'], detail['valeur'], dureeMs),
+        ...reponse(screenId, detail['questionId'], detail['valeur'], dureeMs, repris),
         ...libre(screenId, `${String(detail['questionId'])}:rappel`, detail['rappel'], dureeMs),
       ];
     case 'fp-spaced-reponse':
@@ -257,6 +269,10 @@ export function evenementsDe(nom: string, brut: unknown, screenId: string): Even
   const detail = objet(brut);
   if (detail === null) {
     return [];
+  }
+  if (nom === 'fp-lecon-ouvrir') {
+    const titre = detail['titre'];
+    return estChaineNonVide(titre) ? [{ kind: 'lecon', screenId, titre }] : [];
   }
   if (nom === 'fp-pulse-change') {
     return jalon(screenId, detail);

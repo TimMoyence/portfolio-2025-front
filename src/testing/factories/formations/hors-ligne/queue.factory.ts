@@ -1,6 +1,6 @@
-import type { EnvoiReponse } from '../../../cours/runtime/core/reseau/queue';
-import { pending } from '../../../cours/runtime/core/reseau/queue';
-import { removeKey } from '../../../cours/runtime/core/participant/storage';
+import type { EnvoiReponse } from '../../../../cours/runtime/core/reseau/queue';
+import { pending } from '../../../../cours/runtime/core/reseau/queue';
+import { removeKey } from '../../../../cours/runtime/core/participant/storage';
 
 export function buildEnvoiReponse(
   overrides: Partial<Omit<EnvoiReponse, 'id'>> = {},

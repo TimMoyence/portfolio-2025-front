@@ -12,6 +12,7 @@ import { FormationsListComponent } from './formations-list.component';
 import { FORMATIONS } from './formations-list.data';
 
 const B1_05 = 'b1-05-logique-conditions';
+const B1_09 = 'b1-09-emprunter';
 const B2_05 = 'b2-05-mathematiques-financieres';
 
 const racineDe = (fixture: ComponentFixture<FormationsListComponent>): HTMLElement =>
@@ -46,11 +47,16 @@ describe('ESS-2 · un cours, une ligne', () => {
     ).toEqual([]);
   });
 
-  it('« amortissement » → B2-05 seul, programme ouvert', () => {
+  it('« amortissement » → B1-09 et B2-05, programmes ouverts', () => {
     saisir(page(), 'amortissement');
 
-    expect(liensAffiches(racine())).toEqual([`/${cheminDuCoursEnSeance(B2_05)}`]);
-    expect(racine().querySelector('details')?.open).toBeTrue();
+    expect(liensAffiches(racine())).toEqual(
+      [B1_09, B2_05].map((slug) => `/${cheminDuCoursEnSeance(slug)}`),
+    );
+    expect(Array.from(racine().querySelectorAll('details'), ({ open }) => open)).toEqual([
+      true,
+      true,
+    ]);
   });
 });
 

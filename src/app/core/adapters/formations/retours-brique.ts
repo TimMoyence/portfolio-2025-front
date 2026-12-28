@@ -2,12 +2,23 @@ import type { EtatParticipant } from '../../../../cours/content/types';
 import type {
   MotifRefusReponse,
   RetourBrique,
+  RetourServi,
   VerdictProduction,
   VerdictReponse,
   VerdictTentative,
 } from '../../ports/formations.port';
 
 type RetoursParEcran = ReadonlyMap<string, readonly RetourBrique[]>;
+
+export function retourServi({
+  indice,
+  secondEssaiOuvert,
+  calcul,
+  bonneReponse,
+  lecon,
+}: RetourServi): RetourServi {
+  return { indice, secondEssaiOuvert, calcul, bonneReponse, lecon };
+}
 
 export function retourDeReponse(questionId: string, verdict: VerdictReponse): RetourBrique | null {
   if (verdict.reussite === null) {
@@ -18,22 +29,86 @@ export function retourDeReponse(questionId: string, verdict: VerdictReponse): Re
     questionId,
     correcte: verdict.reussite,
     libelleConfusion: verdict.libelleConfusion,
+    ...correctionDe(verdict.correction),
   };
+}
+
+function correctionDe(
+  retour: RetourServi | undefined,
+  secondEssaiJuste: boolean | null = null,
+): Pick<Extract<RetourBrique, { kind: 'verdict-reponse' }>, 'correction'> {
+  return retour === undefined
+    ? {}
+    : { correction: { ...retourServi(retour), secondEssaiJuste, leconServie: false } };
+}
+
+export function retourDuSecondEssai(questionId: string, verdict: VerdictReponse): RetourBrique {
+  return {
+    kind: 'verdict-reponse',
+    questionId,
+    correcte: false,
+    libelleConfusion: verdict.libelleConfusion,
+    ...correctionDe(verdict.correction, verdict.reussite),
+  };
+}
+
+export function avecLesLeconsServies(
+  retours: RetoursParEcran,
+  titresServis: ReadonlySet<string>,
+  essaisEnFile: ReadonlySet<string> = new Set(),
+): RetoursParEcran {
+  return new Map(
+    [...retours].map(([screenId, lot]) => [
+      screenId,
+      lot.map((retour) => {
+        if (retour.kind !== 'verdict-reponse' && retour.kind !== 'verdict-production') {
+          return retour;
+        }
+        const { correction, questionId } = retour;
+        return correction === undefined
+          ? retour
+          : {
+              ...retour,
+              correction: {
+                ...correction,
+                leconServie: correction.lecon !== null && titresServis.has(correction.lecon),
+                secondEssaiOuvert: correction.secondEssaiOuvert && !essaisEnFile.has(questionId),
+              },
+            };
+      }),
+    ]),
+  );
 }
 
 export function retourDeProduction(
   questionId: string,
-  verdict: VerdictProduction,
+  verdict: Pick<VerdictProduction, 'correcte' | 'score' | 'details'> &
+    Partial<Pick<VerdictProduction, 'calcul' | 'bonneReponse' | 'lecon'>>,
   envoyee: EtatParticipant['reponses'][number]['valeur'],
-): RetourBrique {
+): RetourBrique | null {
+  const { correcte, score, details } = verdict;
+  if (correcte === null || score === null || details === null) {
+    return null;
+  }
   const neSaitPas = typeof envoyee === 'object' && 'neSaitPas' in envoyee;
   return {
     kind: 'verdict-production',
     questionId,
-    correcte: verdict.correcte,
-    score: verdict.score,
-    details: neSaitPas ? [] : verdict.details,
+    correcte,
+    score,
+    details: neSaitPas ? [] : details,
     neSaitPas,
+    ...correctionDe(
+      verdict.calcul == null && verdict.bonneReponse == null && verdict.lecon == null
+        ? undefined
+        : {
+            indice: null,
+            secondEssaiOuvert: false,
+            calcul: verdict.calcul ?? null,
+            bonneReponse: verdict.bonneReponse ?? null,
+            lecon: verdict.lecon ?? null,
+          },
+    ),
   };
 }
 
@@ -62,19 +137,21 @@ export function retourDeRefus(motif: MotifRefusReponse, message: string): Retour
 function verdictRepris(reponse: EtatParticipant['reponses'][number]): readonly RetourBrique[] {
   const { questionId, correcte, details, libelleConfusion } = reponse;
   if (details === null) {
-    const retour = retourDeReponse(questionId, { reussite: correcte, libelleConfusion });
+    const verdict = { reussite: correcte, libelleConfusion, correction: retourServi(reponse) };
+    if (reponse.secondEssai !== null && correcte !== null) {
+      return [
+        retourDuSecondEssai(questionId, { ...verdict, reussite: reponse.secondEssai.correcte }),
+      ];
+    }
+    const retour = retourDeReponse(questionId, verdict);
     return retour === null ? [] : [retour];
   }
-  if (correcte === null) {
-    return [];
-  }
-  return [
-    retourDeProduction(
-      questionId,
-      { correcte, score: reponse.score ?? 0, details, libelleConfusion },
-      reponse.valeur,
-    ),
-  ];
+  const retour = retourDeProduction(
+    questionId,
+    { ...retourServi(reponse), correcte, score: reponse.score ?? 0, details },
+    reponse.valeur,
+  );
+  return retour === null ? [] : [retour];
 }
 
 function retoursDesReponses(etat: EtatParticipant): { id: string; retours: RetourBrique[] }[] {

@@ -22,6 +22,12 @@ const reponseServie = fc.record({
   score: fc.option(fc.double({ min: 0, max: 1, noNaN: true }), { nil: null }),
   details: fc.option(fc.array(detail, { maxLength: 3 }), { nil: null }),
   libelleConfusion: fc.option(identifiant, { nil: null }),
+  indice: fc.option(identifiant, { nil: null }),
+  secondEssaiOuvert: fc.boolean(),
+  secondEssai: fc.option(fc.record({ valeur: identifiant, correcte: fc.boolean() }), { nil: null }),
+  calcul: fc.option(identifiant, { nil: null }),
+  bonneReponse: fc.option(identifiant, { nil: null }),
+  lecon: fc.option(identifiant, { nil: null }),
 });
 
 const parcoursServi = fc.record({

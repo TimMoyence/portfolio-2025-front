@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: 1fr;
   width: 100%;
-  min-height: 100cqh;
+  min-height: var(--slide-hauteur-du-cadre, 100cqh);
   align-items: center;
   gap: 2rem;
   padding: 2rem;
@@ -87,12 +87,12 @@
 @container (min-height: 0px) {
   .slide-image {
     grid-template-columns: 1fr 1fr;
-    min-height: 100cqh;
+    min-height: var(--slide-hauteur-du-cadre, 100cqh);
     padding: 2.5rem 3rem;
   }
 
   .slide-image__media img {
-    max-height: calc(100cqh - 5rem);
+    max-height: calc(var(--slide-hauteur-de-toile, 100cqh) - 5rem);
     object-fit: contain;
   }
 

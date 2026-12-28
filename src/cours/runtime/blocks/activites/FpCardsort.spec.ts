@@ -154,7 +154,7 @@ describe('FpCardsort', () => {
     ).toEqual(PLAN.cartes.map((carteDuPlan) => carteDuPlan.libelle));
     expect(hote.shadowRoot?.querySelectorAll('button, select').length).toBe(0);
     expect(noeudOmbre(hote, 'progression')).toBeNull();
-    expect(texteOmbre(hote, 'consigne-papier')).toContain('copie');
+    expect(texteOmbre(hote, 'consigne-papier')).toContain('Cochez la catégorie');
   });
 
   it('garde l ordre des cartes servi par le serveur, sans melange local', () => {

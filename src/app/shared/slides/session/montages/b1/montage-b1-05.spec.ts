@@ -5,36 +5,30 @@ import {
 } from '../../../../../../testing/page/montage-d-instantane';
 
 decrireLeMontageDeLInstantane('B1-05', INSTANTANE_B1_05, {
-  ecrans: 33,
+  ecrans: 26,
   publicsAuCatalogue: [
-    'A1-02-ACCROCHE',
-    'A1-04-DOSSIER',
-    'A1-06-ENFANT-SERRURES',
-    'A1-06-COURS-CONNECTEURS',
-    'A1-07-ENFANT-PLUIE',
-    'A1-07-COURS-IMPLICATION',
-    'A2-02-ENFANT-PORTILLON',
-    'A2-02-COURS-MORGAN',
-    'A2-03-ENFANT-TOISE',
-    'A2-03-COURS-PREDICATS',
-    'A3-02-ENFANT-PANIER',
-    'A3-02-COURS-QUANTIFICATEURS',
-    'A3-03-ENFANT-CLES',
-    'A3-03-COURS-ORDRE',
-    'A4-02-FICHE-MEMO',
+    'A1-01-ACCROCHE',
+    'A2-02-GROUPES',
+    'A2-03-COURS',
+    'A3-02-ENFANT-PORTILLON',
+    'A3-03-KARTING',
+    'A3-04-COURS',
+    'A4-02-VITRINE',
+    'A4-03-COURS',
+    'A5-02-FICHE-MEMO',
   ],
   textesAuPupitre: [
     {
-      ecran: 'B1-05-A1-04-DOSSIER',
-      textes: ['Les règles commerciales de Partie Libre', 'Données fictives'],
+      ecran: 'B1-05-A4-05-FICHIER-CLIENTS',
+      textes: ['Le fichier des clients de la boutique en ligne', 'Données fictives'],
     },
   ],
   specifiques: () => {
-    it('TST-01 · sert au poste étudiant le dossier de l’entreprise fictive, déclaré tel', () => {
-      const dossier = texteServiAuPosteEtudiant(INSTANTANE_B1_05, 'B1-05-A1-04-DOSSIER');
+    it('TST-01 · sert au poste étudiant des données fictives déclarées telles', () => {
+      const servi = texteServiAuPosteEtudiant(INSTANTANE_B1_05, 'B1-05-A4-05-FICHIER-CLIENTS');
 
-      expect(dossier).toContain('Les règles commerciales de Partie Libre');
-      expect(dossier).toContain('Données fictives');
+      expect(servi).toContain('Le fichier des clients de la boutique en ligne');
+      expect(servi).toContain('Données fictives');
     });
   },
 });

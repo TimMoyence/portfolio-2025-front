@@ -1,7 +1,7 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import type { EcranDeroule } from '../../../../../cours/content/types';
-import type { CardsortPlanPublic } from '../../../../../cours/runtime/blocks/questions/FpCardsort';
+import type { CardsortPlanPublic } from '../../../../../cours/runtime/blocks/activites/FpCardsort';
 import type { EscapeParcoursPublic } from '../../../../../cours/runtime/blocks/activites/FpEscape';
 import type { TableBuildPlanPublic } from '../../../../../cours/runtime/blocks/activites/tableur/FpTableBuild';
 import { ecransDuPupitreDe } from '../../../../../testing/fixtures/instantane-de-cours';

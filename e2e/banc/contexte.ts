@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { APIRequestContext, APIResponse, Page } from '@playwright/test';
+import type { APIRequestContext, APIResponse, Cookie, Page } from '@playwright/test';
 
 import { connecterLeFormateur as connecterLeFormateurALApi } from '../../scripts/banc/amorcage.mjs';
 
@@ -525,7 +525,25 @@ export function phaseDuPoste(page: Page): import('@playwright/test').Locator {
   return page.locator('[data-testid="slide-activity-host"] fp-vote .fp-carte[data-phase]');
 }
 
+let cookiesDuFormateur: readonly Cookie[] = [];
+
+function garderLaConnexion(page: Page): void {
+  const contexte = page.context();
+  contexte.on('response', (reponse) => {
+    if (/\/auth\/(login|refresh)$/.test(reponse.url()) && reponse.ok()) {
+      void contexte.cookies().then((cookies) => {
+        cookiesDuFormateur = cookies;
+      });
+    }
+  });
+}
+
 async function connecterLeFormateur(page: Page): Promise<void> {
+  garderLaConnexion(page);
+  if (cookiesDuFormateur.length > 0) {
+    await page.context().addCookies([...cookiesDuFormateur]);
+    return;
+  }
   await page.goto('/fr/login');
   await page.locator('#auth-trigger-log-in').click();
   await page.locator('#auth-tab-log-in #login-email').fill(IDENTIFIANTS_FORMATEUR.email);
@@ -539,9 +557,9 @@ export async function ouvrirLeLivret(page: Page): Promise<void> {
   await page.goto(`/fr/cours/presenter/${SLUG_B2}/livret`);
 }
 
-export async function ouvrirLePupitre(page: Page): Promise<Seance> {
+export async function ouvrirLePupitre(page: Page, slug = SLUG_B2): Promise<Seance> {
   await connecterLeFormateur(page);
-  await page.goto(`/fr/cours/presenter/${SLUG_B2}`);
+  await page.goto(`/fr/cours/presenter/${slug}`);
   await expect(page.getByTestId('bandeau-cookies-compris')).toBeHidden();
   await expect(page.getByTestId('presentateur-code')).toHaveText(/^\d{4}$/);
   const code = ((await page.getByTestId('presentateur-code').textContent()) ?? '').trim();

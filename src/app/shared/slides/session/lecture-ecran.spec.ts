@@ -28,6 +28,7 @@ import {
   enteteDeQuestionnaire,
   identifiantPorte,
   identifiantsDesQuestions,
+  minutesRestantes,
   identifiantsDuMontage,
   planDeMontage,
   PROPRIETES_PAR_BRIQUE,
@@ -416,6 +417,22 @@ describe('resultat, corrige et question servie d un identifiant de question', ()
         expect(questionServie(ecran, `${ecran.id}-absente`)).toBeUndefined();
       }
       expect(lues).toBeGreaterThan(0);
+    });
+  }
+});
+
+describe('LEC-3 · minutes restantes', () => {
+  const ecrans = [{ duree: 58 }, { duree: 57 }, { duree: 2 }, { duree: 4 }];
+
+  for (const [rang, attendu] of [
+    [0, 120],
+    [1, 65],
+    [2, 5],
+    [3, 0],
+    [4, 0],
+  ] as const) {
+    it(`compte l écran courant et les suivants, à 5 minutes près : rang ${rang} → ${attendu}`, () => {
+      expect(minutesRestantes(ecrans, rang)).toBe(attendu);
     });
   }
 });

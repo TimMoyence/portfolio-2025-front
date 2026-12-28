@@ -1,5 +1,5 @@
 import * as fc from 'fast-check';
-import { buildEnvoiReponse } from '../../../../testing/factories/formations/queue.factory';
+import { buildEnvoiReponse } from '../../../../testing/factories/formations/hors-ligne/queue.factory';
 import { verifierLaProprieteAsynchrone } from '../../../../testing/rendu/proprietes';
 import { enqueue, flush, pending } from './queue';
 import { removeKey } from '../participant/storage';

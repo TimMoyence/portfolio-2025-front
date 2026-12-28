@@ -571,6 +571,11 @@ export const zCadrageDuRenvoiResponseDto = z.object({
   extrait: zExtraitDuRenvoiResponseDto.optional(),
 });
 
+export const zPartieResponseDto = z.object({
+  rang: z.int().gte(1),
+  total: z.int().gte(1),
+});
+
 export const zFormeMemeQueResponseDto = z.object({
   memeQue: z.string(),
 });
@@ -710,6 +715,7 @@ export const zEcranPublicResponseDto = z.object({
     .union([zPieceJointePubliqueResponseDto, zPieceJointeReserveeResponseDto])
     .optional(),
   ecranCorrige: z.string().optional(),
+  partie: zPartieResponseDto.optional(),
   resoluPar: z.array(z.string()).optional(),
   correction: zCorrectionServieResponseDto.optional(),
 });
@@ -801,6 +807,7 @@ export const zResultatQuestionResponseDto = z.object({
   questionId: z.string(),
   total: z.number(),
   correctes: z.number(),
+  repris: z.number(),
   neSaitPas: z.number(),
   confusions: z.array(zConfusionCompteeResponseDto),
   ecranId: z.string(),
@@ -913,6 +920,18 @@ export const zResultatsEnDirectResponseDto = z.object({
   enigmes: z.array(zProgressionEnigmeResponseDto),
 });
 
+export const zLigneDuBilanResponseDto = z.object({
+  questionId: z.string(),
+  enonce: z.string(),
+  reussite: z.string(),
+  erreurs: z.string().nullable(),
+});
+
+export const zBilanDuFormateurResponseDto = z.object({
+  lignes: z.array(zLigneDuBilanResponseDto),
+  sansReponse: z.array(zLigneDuBilanResponseDto),
+});
+
 export const zConceptFragileResponseDto = z.object({
   concept: z.string(),
   libelle: z.string(),
@@ -922,6 +941,7 @@ export const zConceptFragileResponseDto = z.object({
 export const zRapportReponseLibreResponseDto = z.object({
   screenId: z.string(),
   activityId: z.string(),
+  enonce: z.string(),
   reponse: z.string(),
 });
 
@@ -945,10 +965,12 @@ export const zRapportIncidentResponseDto = z.object({
 
 export const zRapportQuestionResponseDto = z.object({
   questionId: z.string(),
+  enonce: z.string(),
   concept: z.string(),
   valeur: z.string(),
   reponse: z.string(),
   correcte: z.boolean(),
+  repris: z.boolean(),
   misconception: z.string().nullable(),
   libelleConfusion: z.string().nullable(),
   dureeMs: z.number(),
@@ -981,10 +1003,13 @@ export const zRegleDeNotationResponseDto = z.object({
 });
 
 export const zSessionResultsResponseDto = z.object({
+  bilan: zBilanDuFormateurResponseDto,
   courseSlug: z.string(),
   code: z.string(),
   ouverteLe: z.iso.datetime(),
   fermeeLe: z.iso.datetime().nullable(),
+  syntheseParMail: z.enum(['en-attente', 'envoyee', 'non-partie']).nullable(),
+  effacementLe: z.iso.datetime().nullable(),
   conceptsFragiles: z.array(zConceptFragileResponseDto),
   statistiques: zStatistiquesSeanceResponseDto,
   participants: z.array(zRapportParticipantResponseDto),
@@ -1031,6 +1056,7 @@ export const zEcranDerouleResponseDto = z.object({
     .union([zPieceJointePubliqueResponseDto, zPieceJointeReserveeResponseDto])
     .optional(),
   ecranCorrige: z.string().optional(),
+  partie: zPartieResponseDto.optional(),
   resoluPar: z.array(z.string()).optional(),
   correction: zCorrectionServieResponseDto.optional(),
   notes: z.string(),
@@ -1131,19 +1157,25 @@ export const zCodeDErreur = z.enum([
   'PIECE_JOINTE_RETENUE',
   'PLACE_DEJA_PRISE',
   'PLAFOND_DE_FLUX_ATTEINT',
+  'PREMIERE_REPONSE_ABSENTE',
   'PRODUCTION_INVALIDE',
   'PRODUCTION_VIDE',
   'REPONSE_DEJA_ENREGISTREE',
+  'REPONSE_DEJA_JUSTE',
   'REPONSE_INTROUVABLE',
   'REPRISES_EPUISEES',
   'REVISION_OBSOLETE',
   'SAISIE_NON_NUMERIQUE',
   'SEANCE_COMPLETE',
+  'SEANCE_EFFACEE',
   'SEANCE_INTROUVABLE',
   'SEANCE_NON_DEMARREE',
   'SEANCE_TERMINEE',
+  'SECOND_ESSAI_DEJA_ENVOYE',
+  'SECOND_ESSAI_IMPOSSIBLE',
   'TENTATIVES_EPUISEES',
   'TYPE_DE_QUESTION',
+  'VERDICT_RETENU',
 ]);
 
 export const zProblemeDeFormationResponseDto = z.object({
@@ -1185,9 +1217,32 @@ export const zSubmitAnswerRequestDto = z.object({
 });
 
 export const zSubmitAnswerResponseDto = z.object({
+  calcul: z.string().nullable(),
+  bonneReponse: z.string().nullable(),
+  lecon: z.string().nullable(),
+  indice: z.string().nullable(),
+  secondEssaiOuvert: z.boolean(),
   correcte: z.boolean().nullable(),
   misconception: z.string().nullable(),
   libelleConfusion: z.string().nullable(),
+});
+
+export const zQuestionDuBilanResponseDto = z.object({
+  calcul: z.string().nullable(),
+  bonneReponse: z.string().nullable(),
+  lecon: z.string().nullable(),
+  questionId: z.string(),
+  enonce: z.string(),
+  mention: z.string().nullable(),
+  aReprendre: z.boolean(),
+});
+
+export const zBilanEtudiantResponseDto = z.object({
+  cours: z.string(),
+  acquis: z.array(zQuestionDuBilanResponseDto),
+  aRevoir: z.array(zQuestionDuBilanResponseDto),
+  aVenir: z.array(zQuestionDuBilanResponseDto),
+  sansReponse: z.array(zQuestionDuBilanResponseDto),
 });
 
 export const zSaveFreeResponseRequestDto = z.object({
@@ -1250,9 +1305,12 @@ export const zDetailVerdictResponseDto = z.object({
 });
 
 export const zSubmitProductionResponseDto = z.object({
-  correcte: z.boolean(),
-  score: z.number(),
-  details: z.array(zDetailVerdictResponseDto),
+  calcul: z.string().nullable(),
+  bonneReponse: z.string().nullable(),
+  lecon: z.string().nullable(),
+  correcte: z.boolean().nullable(),
+  score: z.number().nullable(),
+  details: z.array(zDetailVerdictResponseDto).nullable(),
   libelleConfusion: z.string().nullable(),
 });
 
@@ -1301,22 +1359,6 @@ export const zTenterEnigmeRequestDto = z.object({
   dureeMs: z.int().gte(0).lte(18000000),
 });
 
-export const zEtatDEnigme = z.enum(['resolue', 'epuisee', 'ouverte', 'verrouillee']);
-
-export const zEtatDEnigmeResponseDto = z.object({
-  etat: zEtatDEnigme,
-  tentativesRestantes: z.number().gte(0).lte(10),
-});
-
-export const zTentativeEnigmeResponseDto = z.object({
-  etats: z.record(z.string(), zEtatDEnigmeResponseDto),
-  enigmeOuverte: z.string().nullable(),
-  acheve: z.boolean(),
-  correcte: z.boolean(),
-  fragment: z.string().nullable(),
-  tentativesRestantes: z.number().gte(0).lte(10),
-});
-
 export const zEtatPulse = z.enum(['perdu', 'ca-va', 'clair']);
 
 export const zDeclarerJalonRequestDto = z.object({
@@ -1338,7 +1380,17 @@ export const zStrategiesDefiResponseDto = z.object({
   strategies: z.array(zStrategieDefiResponseDto),
 });
 
+export const zSecondEssaiResponseDto = z.object({
+  valeur: z.union([z.number(), z.string()]),
+  correcte: z.boolean(),
+});
+
 export const zReponseParticipantResponseDto = z.object({
+  calcul: z.string().nullable(),
+  bonneReponse: z.string().nullable(),
+  lecon: z.string().nullable(),
+  indice: z.string().nullable(),
+  secondEssaiOuvert: z.boolean(),
   questionId: z.string(),
   valeur: z.union([
     z.number(),
@@ -1352,6 +1404,7 @@ export const zReponseParticipantResponseDto = z.object({
   score: z.number().nullable(),
   details: z.array(zDetailVerdictResponseDto).nullable(),
   libelleConfusion: z.string().nullable(),
+  secondEssai: zSecondEssaiResponseDto.nullable(),
 });
 
 export const zReponseLibreParticipantResponseDto = z.object({
@@ -1362,6 +1415,25 @@ export const zReponseLibreParticipantResponseDto = z.object({
 export const zJalonParticipantResponseDto = z.object({
   sondageId: z.string(),
   etat: zEtatPulse,
+});
+
+export const zEtatDEnigme = z.enum(['resolue', 'epuisee', 'ouverte', 'verrouillee']);
+
+export const zEtatDEnigmeResponseDto = z.object({
+  etat: zEtatDEnigme,
+  tentativesRestantes: z.number().gte(0).lte(10),
+});
+
+export const zTentativeEnigmeResponseDto = z.object({
+  etats: z.record(z.string(), zEtatDEnigmeResponseDto),
+  enigmeOuverte: z.string().nullable(),
+  acheve: z.boolean(),
+  calcul: z.string().nullable(),
+  bonneReponse: z.string().nullable(),
+  lecon: z.string().nullable(),
+  correcte: z.boolean(),
+  fragment: z.string().nullable(),
+  tentativesRestantes: z.number().gte(0).lte(10),
 });
 
 export const zEnigmeResolueResponseDto = z.object({
@@ -3846,7 +3918,7 @@ export const zFormationsPresenterControllerExportCsvPath = z.object({
 });
 
 /**
- * Classeur réservé à la séance, en pièce jointe
+ * Fichier réservé à la séance, en pièce jointe
  */
 export const zFormationsPresenterControllerExportCsvResponse = z.string();
 
@@ -3865,7 +3937,7 @@ export const zFormationsPresenterControllerPieceJointeDuDeroulePath = z.object({
 });
 
 /**
- * Classeur réservé à la séance, en pièce jointe
+ * Fichier réservé à la séance, en pièce jointe
  */
 export const zFormationsPresenterControllerPieceJointeDuDerouleResponse = z.string();
 
@@ -3959,6 +4031,29 @@ export const zFormationsStudentControllerAnswerPath = z.object({
 });
 
 export const zFormationsStudentControllerAnswerResponse = zSubmitAnswerResponseDto;
+
+export const zFormationsStudentControllerReprendreBody = zSubmitAnswerRequestDto;
+
+export const zFormationsStudentControllerReprendrePath = z.object({
+  id: z.string(),
+});
+
+export const zFormationsStudentControllerReprendreResponse = zSubmitAnswerResponseDto;
+
+export const zFormationsStudentControllerBilanPath = z.object({
+  id: z.string(),
+});
+
+export const zFormationsStudentControllerBilanResponse = zBilanEtudiantResponseDto;
+
+export const zFormationsStudentControllerBilanEnPdfPath = z.object({
+  id: z.string(),
+});
+
+/**
+ * Fichier réservé à la séance, en pièce jointe
+ */
+export const zFormationsStudentControllerBilanEnPdfResponse = z.string();
 
 export const zFormationsStudentControllerProductionBody = zSubmitProductionRequestDto;
 
@@ -4070,7 +4165,7 @@ export const zFormationsStudentControllerPieceJointePath = z.object({
 });
 
 /**
- * Classeur réservé à la séance, en pièce jointe
+ * Fichier réservé à la séance, en pièce jointe
  */
 export const zFormationsStudentControllerPieceJointeResponse = z.string();
 

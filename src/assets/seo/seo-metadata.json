@@ -1484,6 +1484,356 @@
       }
     },
     {
+      "id": "formations-b1-06-suites-arithmetiques-geometriques",
+      "path": "/formations/b1-06-suites-arithmetiques-geometriques",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Suites arithmétiques et géométriques — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : suite arithmétique, suite géométrique, terme de rang n et somme des termes.",
+          "ogTitle": "Suites arithmétiques et géométriques — B1",
+          "ogDescription": "Un cours interactif pour prévoir une évolution régulière et le total versé.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Suites arithmétiques et géométriques",
+            "description": "Formation B1 interactive : suite arithmétique, suite géométrique, terme de rang n et somme des termes.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-06-suites-arithmetiques-geometriques"
+          }
+        },
+        "en": {
+          "title": "Arithmetic and geometric sequences — B1 — Tim Moyence",
+          "description": "Interactive B1 course: arithmetic sequence, geometric sequence, nth term and sum of terms.",
+          "ogTitle": "Arithmetic and geometric sequences — B1",
+          "ogDescription": "An interactive course to forecast a steady change and the total paid.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Arithmetic and geometric sequences",
+            "description": "Interactive B1 course: arithmetic sequence, geometric sequence, nth term and sum of terms.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-06-suites-arithmetiques-geometriques"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-07-seuils-cumuls-algorithmes",
+      "path": "/formations/b1-07-seuils-cumuls-algorithmes",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Seuils, cumuls et algorithmes — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : recherche d’un seuil, cumul de termes et boucle « Tant que ».",
+          "ogTitle": "Seuils, cumuls et algorithmes — B1",
+          "ogDescription": "Un cours interactif pour savoir quand un seuil est franchi, et le faire chercher par un algorithme.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Seuils, cumuls et algorithmes",
+            "description": "Formation B1 interactive : recherche d’un seuil, cumul de termes et boucle « Tant que ».",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-07-seuils-cumuls-algorithmes"
+          }
+        },
+        "en": {
+          "title": "Thresholds, running totals and algorithms — B1 — Tim Moyence",
+          "description": "Interactive B1 course: threshold search, running totals and the “while” loop.",
+          "ogTitle": "Thresholds, running totals and algorithms — B1",
+          "ogDescription": "An interactive course to know when a threshold is crossed, and let an algorithm find it.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Thresholds, running totals and algorithms",
+            "description": "Interactive B1 course: threshold search, running totals and the “while” loop.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-07-seuils-cumuls-algorithmes"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-08-placer-de-l-argent",
+      "path": "/formations/b1-08-placer-de-l-argent",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Placer de l’argent — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : intérêts composés, valeur actuelle et versements réguliers.",
+          "ogTitle": "Placer de l’argent — B1",
+          "ogDescription": "Un cours interactif pour savoir ce que rapporte un placement et comparer deux offres.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Placer de l’argent",
+            "description": "Formation B1 interactive : intérêts composés, valeur actuelle et versements réguliers.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-08-placer-de-l-argent"
+          }
+        },
+        "en": {
+          "title": "Investing money — B1 — Tim Moyence",
+          "description": "Interactive B1 course: compound interest, present value and regular payments.",
+          "ogTitle": "Investing money — B1",
+          "ogDescription": "An interactive course to know what an investment earns and compare two offers.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Investing money",
+            "description": "Interactive B1 course: compound interest, present value and regular payments.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT2H",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-08-placer-de-l-argent"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-09-emprunter",
+      "path": "/formations/b1-09-emprunter",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Emprunter — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : annuité constante, tableau d’amortissement et coût du crédit.",
+          "ogTitle": "Emprunter — B1",
+          "ogDescription": "Un cours interactif pour lire l’offre d’une banque et chiffrer le coût d’un crédit.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Emprunter",
+            "description": "Formation B1 interactive : annuité constante, tableau d’amortissement et coût du crédit.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-09-emprunter"
+          }
+        },
+        "en": {
+          "title": "Borrowing — B1 — Tim Moyence",
+          "description": "Interactive B1 course: constant annual payments, repayment schedule and cost of credit.",
+          "ogTitle": "Borrowing — B1",
+          "ogDescription": "An interactive course to read a bank’s offer and work out the cost of a loan.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Borrowing",
+            "description": "Interactive B1 course: constant annual payments, repayment schedule and cost of credit.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-09-emprunter"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-10-fixer-un-prix",
+      "path": "/formations/b1-10-fixer-un-prix",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Fixer un prix — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : fonction affine, sommet d’une parabole, recette et bénéfice.",
+          "ogTitle": "Fixer un prix — B1",
+          "ogDescription": "Un cours interactif pour trouver par le calcul le prix qui donne le plus grand bénéfice.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Fixer un prix",
+            "description": "Formation B1 interactive : fonction affine, sommet d’une parabole, recette et bénéfice.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-10-fixer-un-prix"
+          }
+        },
+        "en": {
+          "title": "Setting a price — B1 — Tim Moyence",
+          "description": "Interactive B1 course: linear functions, the vertex of a parabola, revenue and profit.",
+          "ogTitle": "Setting a price — B1",
+          "ogDescription": "An interactive course to find by calculation the price that gives the highest profit.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Setting a price",
+            "description": "Interactive B1 course: linear functions, the vertex of a parabola, revenue and profit.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-10-fixer-un-prix"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-11-suivre-une-croissance",
+      "path": "/formations/b1-11-suivre-une-croissance",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Suivre une croissance — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : dérivée, fonction exponentielle et logarithme.",
+          "ogTitle": "Suivre une croissance — B1",
+          "ogDescription": "Un cours interactif pour mesurer une croissance et prévoir quand un objectif sera atteint.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Suivre une croissance",
+            "description": "Formation B1 interactive : dérivée, fonction exponentielle et logarithme.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-11-suivre-une-croissance"
+          }
+        },
+        "en": {
+          "title": "Tracking growth — B1 — Tim Moyence",
+          "description": "Interactive B1 course: derivatives, the exponential function and the logarithm.",
+          "ogTitle": "Tracking growth — B1",
+          "ogDescription": "An interactive course to measure growth and forecast when a target will be reached.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Tracking growth",
+            "description": "Interactive B1 course: derivatives, the exponential function and the logarithm.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H55M",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-11-suivre-une-croissance"
+          }
+        }
+      }
+    },
+    {
+      "id": "formations-b1-12-epreuve-blanche",
+      "path": "/formations/b1-12-epreuve-blanche",
+      "index": false,
+      "changefreq": "monthly",
+      "priority": 0.8,
+      "lastmod": "2026-12-27",
+      "locales": {
+        "fr": {
+          "title": "Épreuve blanche — B1 — Tim Moyence",
+          "description": "Formation B1 interactive : évolutions, suites, algorithme, ajustement affine et prévision, sur un vrai sujet de BTS.",
+          "ogTitle": "Épreuve blanche — B1",
+          "ogDescription": "Un vrai sujet d’examen, sa correction question par question et un plan de révision.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Épreuve blanche",
+            "description": "Formation B1 interactive : évolutions, suites, algorithme, ajustement affine et prévision, sur un vrai sujet de BTS.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H40M",
+            "courseMode": "online",
+            "inLanguage": "fr",
+            "url": "https://asilidesign.fr/fr/formations/b1-12-epreuve-blanche"
+          }
+        },
+        "en": {
+          "title": "Mock exam — B1 — Tim Moyence",
+          "description": "Interactive B1 course: percentage changes, sequences, algorithms, linear fitting and forecasting, on a real past paper.",
+          "ogTitle": "Mock exam — B1",
+          "ogDescription": "A real exam paper, its correction question by question and a revision plan.",
+          "jsonLd": {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Mock exam",
+            "description": "Interactive B1 course: percentage changes, sequences, algorithms, linear fitting and forecasting, on a real past paper.",
+            "provider": {
+              "@id": "https://asilidesign.fr/#organization"
+            },
+            "isAccessibleForFree": true,
+            "duration": "PT1H40M",
+            "courseMode": "online",
+            "inLanguage": "en",
+            "url": "https://asilidesign.fr/en/formations/b1-12-epreuve-blanche"
+          }
+        }
+      }
+    },
+    {
       "id": "formations-b2-01-traitement-information-chiffree",
       "path": "/formations/b2-01-traitement-information-chiffree",
       "index": false,

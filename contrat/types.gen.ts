@@ -665,6 +665,11 @@ export type CadrageDuRenvoiResponseDto = {
   extrait?: ExtraitDuRenvoiResponseDto;
 };
 
+export type PartieResponseDto = {
+  rang: number;
+  total: number;
+};
+
 export type FormeMemeQueResponseDto = {
   /**
    * Cellule dont la forme R1C1 doit etre reprise
@@ -843,6 +848,10 @@ export type EcranPublicResponseDto = {
    * Ecran dont celui-ci porte la correction
    */
   ecranCorrige?: string;
+  /**
+   * Partie du cours, absente d un cours ecrit sans actes
+   */
+  partie?: PartieResponseDto;
   /**
    * Ecrans qui corrigent celui-ci
    */
@@ -1120,6 +1129,10 @@ export type ResultatQuestionResponseDto = {
   questionId: string;
   total: number;
   correctes: number;
+  /**
+   * Etudiants repris au second essai
+   */
+  repris: number;
   neSaitPas: number;
   /**
    * Confusions triees par frequence
@@ -1301,6 +1314,24 @@ export type ComptesJalonResponseDto = {
   total: number;
 };
 
+export type LigneDuBilanResponseDto = {
+  /**
+   * Cle d echange, jamais affichee
+   */
+  questionId: string;
+  enonce: string;
+  reussite: string;
+  erreurs: string | null;
+};
+
+export type BilanDuFormateurResponseDto = {
+  /**
+   * Questions repondues, de la plus manquee a la moins manquee
+   */
+  lignes: Array<LigneDuBilanResponseDto>;
+  sansReponse: Array<LigneDuBilanResponseDto>;
+};
+
 export type ConceptFragileResponseDto = {
   concept: string;
   libelle: string;
@@ -1313,6 +1344,10 @@ export type ConceptFragileResponseDto = {
 export type RapportReponseLibreResponseDto = {
   screenId: string;
   activityId: string;
+  /**
+   * Titre de l ecran qui porte l activite
+   */
+  enonce: string;
   reponse: string;
 };
 
@@ -1337,6 +1372,10 @@ export type RapportIncidentResponseDto = {
 
 export type RapportQuestionResponseDto = {
   questionId: string;
+  /**
+   * Enonce lu par cet etudiant, ou titre de l ecran
+   */
+  enonce: string;
   concept: string;
   /**
    * Valeur envoyee par l etudiant
@@ -1347,6 +1386,10 @@ export type RapportQuestionResponseDto = {
    */
   reponse: string;
   correcte: boolean;
+  /**
+   * Premiere reponse fausse, second essai juste
+   */
+  repris: boolean;
   misconception: string | null;
   libelleConfusion: string | null;
   dureeMs: number;
@@ -1412,6 +1455,7 @@ export type RegleDeNotationResponseDto = {
 };
 
 export type SessionResultsResponseDto = {
+  bilan: BilanDuFormateurResponseDto;
   courseSlug: string;
   code: string;
   ouverteLe: string;
@@ -1419,6 +1463,14 @@ export type SessionResultsResponseDto = {
    * Date de cloture, null tant que la seance est ouverte
    */
   fermeeLe: string | null;
+  /**
+   * Mail de synthese au formateur : la seance ne s efface qu une fois ce mail parti. Null tant que la seance est ouverte
+   */
+  syntheseParMail: 'en-attente' | 'envoyee' | 'non-partie' | null;
+  /**
+   * Heure a partir de laquelle la seance s efface, null tant que la synthese n est pas remise
+   */
+  effacementLe: string | null;
   /**
    * Concepts fragiles de la classe, du plus touché au moins touché
    */
@@ -1504,6 +1556,10 @@ export type EcranDerouleResponseDto = {
    * Ecran dont celui-ci porte la correction
    */
   ecranCorrige?: string;
+  /**
+   * Partie du cours, absente d un cours ecrit sans actes
+   */
+  partie?: PartieResponseDto;
   /**
    * Ecrans qui corrigent celui-ci
    */
@@ -1728,19 +1784,25 @@ export type CodeDErreur =
   | 'PIECE_JOINTE_RETENUE'
   | 'PLACE_DEJA_PRISE'
   | 'PLAFOND_DE_FLUX_ATTEINT'
+  | 'PREMIERE_REPONSE_ABSENTE'
   | 'PRODUCTION_INVALIDE'
   | 'PRODUCTION_VIDE'
   | 'REPONSE_DEJA_ENREGISTREE'
+  | 'REPONSE_DEJA_JUSTE'
   | 'REPONSE_INTROUVABLE'
   | 'REPRISES_EPUISEES'
   | 'REVISION_OBSOLETE'
   | 'SAISIE_NON_NUMERIQUE'
   | 'SEANCE_COMPLETE'
+  | 'SEANCE_EFFACEE'
   | 'SEANCE_INTROUVABLE'
   | 'SEANCE_NON_DEMARREE'
   | 'SEANCE_TERMINEE'
+  | 'SECOND_ESSAI_DEJA_ENVOYE'
+  | 'SECOND_ESSAI_IMPOSSIBLE'
   | 'TENTATIVES_EPUISEES'
-  | 'TYPE_DE_QUESTION';
+  | 'TYPE_DE_QUESTION'
+  | 'VERDICT_RETENU';
 
 export type ProblemeDeFormationResponseDto = {
   type: string;
@@ -1798,7 +1860,27 @@ export type SubmitAnswerRequestDto = {
 
 export type SubmitAnswerResponseDto = {
   /**
-   * Verdict de la reponse, null tant que l ecran d un vote a deux tours n est pas revele
+   * Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas
+   */
+  calcul: string | null;
+  /**
+   * Bonne reponse, servie au meme moment que le calcul
+   */
+  bonneReponse: string | null;
+  /**
+   * Titre de la lecon qui reprend la confusion reperee
+   */
+  lecon: string | null;
+  /**
+   * Indice de 110 signes au plus, sans la bonne reponse
+   */
+  indice: string | null;
+  /**
+   * La question attend encore son unique second essai
+   */
+  secondEssaiOuvert: boolean;
+  /**
+   * Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele
    */
   correcte: boolean | null;
   /**
@@ -1806,9 +1888,48 @@ export type SubmitAnswerResponseDto = {
    */
   misconception: string | null;
   /**
-   * Libelle humain de la confusion detectee
+   * Phrase ecrite pour l etudiant sur la confusion detectee
    */
   libelleConfusion: string | null;
+};
+
+export type QuestionDuBilanResponseDto = {
+  /**
+   * Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas
+   */
+  calcul: string | null;
+  /**
+   * Bonne reponse, servie au meme moment que le calcul
+   */
+  bonneReponse: string | null;
+  /**
+   * Titre de la lecon qui reprend la confusion reperee
+   */
+  lecon: string | null;
+  /**
+   * Cle d echange, jamais affichee
+   */
+  questionId: string;
+  /**
+   * Enonce lu par l etudiant, titre de l ecran d une production
+   */
+  enonce: string;
+  mention: string | null;
+  /**
+   * La question accepte encore un envoi
+   */
+  aReprendre: boolean;
+};
+
+export type BilanEtudiantResponseDto = {
+  cours: string;
+  acquis: Array<QuestionDuBilanResponseDto>;
+  aRevoir: Array<QuestionDuBilanResponseDto>;
+  /**
+   * Questions dont la correction est encore retenue
+   */
+  aVenir: Array<QuestionDuBilanResponseDto>;
+  sansReponse: Array<QuestionDuBilanResponseDto>;
 };
 
 export type SaveFreeResponseRequestDto = {
@@ -1883,14 +2004,29 @@ export type DetailVerdictResponseDto = {
 };
 
 export type SubmitProductionResponseDto = {
-  correcte: boolean;
   /**
-   * Part des attendus justes, de 0 a 1
+   * Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas
    */
-  score: number;
-  details: Array<DetailVerdictResponseDto>;
+  calcul: string | null;
   /**
-   * Libelle de la confusion la plus frequente du detail
+   * Bonne reponse, servie au meme moment que le calcul
+   */
+  bonneReponse: string | null;
+  /**
+   * Titre de la lecon qui reprend la confusion reperee
+   */
+  lecon: string | null;
+  /**
+   * Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele
+   */
+  correcte: boolean | null;
+  /**
+   * Part des attendus justes, de 0 a 1, null tant que le verdict est retenu
+   */
+  score: number | null;
+  details: Array<DetailVerdictResponseDto> | null;
+  /**
+   * Phrase ecrite pour l etudiant sur la confusion la plus frequente du detail
    */
   libelleConfusion: string | null;
 };
@@ -1977,13 +2113,6 @@ export type TenterEnigmeRequestDto = {
   dureeMs: number;
 };
 
-export type EtatDEnigme = 'resolue' | 'epuisee' | 'ouverte' | 'verrouillee';
-
-export type EtatDEnigmeResponseDto = {
-  etat: EtatDEnigme;
-  tentativesRestantes: number;
-};
-
 export type TentativeEnigmeResponseDto = {
   /**
    * Etat et tentatives restantes de chaque enigme du parcours, par identifiant
@@ -1999,6 +2128,18 @@ export type TentativeEnigmeResponseDto = {
    * Parcours fini : plus aucune enigme ouverte
    */
   acheve: boolean;
+  /**
+   * Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas
+   */
+  calcul: string | null;
+  /**
+   * Bonne reponse, servie au meme moment que le calcul
+   */
+  bonneReponse: string | null;
+  /**
+   * Titre de la lecon qui reprend la confusion reperee
+   */
+  lecon: string | null;
   correcte: boolean;
   /**
    * Fragment du code, livre seulement a la resolution
@@ -2034,7 +2175,35 @@ export type StrategiesDefiResponseDto = {
   strategies: Array<StrategieDefiResponseDto>;
 };
 
+export type SecondEssaiResponseDto = {
+  /**
+   * Nombre, identifiant d option ou « je ne sais pas »
+   */
+  valeur: number | string;
+  correcte: boolean;
+};
+
 export type ReponseParticipantResponseDto = {
+  /**
+   * Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas
+   */
+  calcul: string | null;
+  /**
+   * Bonne reponse, servie au meme moment que le calcul
+   */
+  bonneReponse: string | null;
+  /**
+   * Titre de la lecon qui reprend la confusion reperee
+   */
+  lecon: string | null;
+  /**
+   * Indice de 110 signes au plus, sans la bonne reponse
+   */
+  indice: string | null;
+  /**
+   * La question attend encore son unique second essai
+   */
+  secondEssaiOuvert: boolean;
   questionId: string;
   /**
    * Valeur enregistree : nombre, texte ou identifiant d option, « je ne sais pas » ou production
@@ -2047,7 +2216,7 @@ export type ReponseParticipantResponseDto = {
     | ProductionClassementDto
     | ProductionNeSaitPasDto;
   /**
-   * Verdict de la reponse, null tant que l ecran d un vote a deux tours n est pas revele
+   * Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele
    */
   correcte: boolean | null;
   /**
@@ -2056,6 +2225,10 @@ export type ReponseParticipantResponseDto = {
   score: number | null;
   details: Array<DetailVerdictResponseDto> | null;
   libelleConfusion: string | null;
+  /**
+   * Seconde reponse, gardee a part de la premiere
+   */
+  secondEssai: SecondEssaiResponseDto | null;
 };
 
 export type ReponseLibreParticipantResponseDto = {
@@ -2066,6 +2239,13 @@ export type ReponseLibreParticipantResponseDto = {
 export type JalonParticipantResponseDto = {
   sondageId: string;
   etat: EtatPulse;
+};
+
+export type EtatDEnigme = 'resolue' | 'epuisee' | 'ouverte' | 'verrouillee';
+
+export type EtatDEnigmeResponseDto = {
+  etat: EtatDEnigme;
+  tentativesRestantes: number;
 };
 
 export type EnigmeResolueResponseDto = {
@@ -4855,7 +5035,7 @@ export type FormationsPresenterControllerExportCsvErrors = {
 
 export type FormationsPresenterControllerExportCsvResponses = {
   /**
-   * Classeur réservé à la séance, en pièce jointe
+   * Fichier réservé à la séance, en pièce jointe
    */
   200: Blob | File;
 };
@@ -4916,7 +5096,7 @@ export type FormationsPresenterControllerPieceJointeDuDerouleErrors = {
 
 export type FormationsPresenterControllerPieceJointeDuDerouleResponses = {
   /**
-   * Classeur réservé à la séance, en pièce jointe
+   * Fichier réservé à la séance, en pièce jointe
    */
   200: Blob | File;
 };
@@ -5275,6 +5455,122 @@ export type FormationsStudentControllerAnswerResponses = {
 
 export type FormationsStudentControllerAnswerResponse =
   FormationsStudentControllerAnswerResponses[keyof FormationsStudentControllerAnswerResponses];
+
+export type FormationsStudentControllerReprendreData = {
+  body: SubmitAnswerRequestDto;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/formations/sessions/{id}/second-essai';
+};
+
+export type FormationsStudentControllerReprendreErrors = {
+  /**
+   * Saisie illisible, sans consommer l essai : code SAISIE_NON_NUMERIQUE, ou option inconnue
+   */
+  400: unknown;
+  /**
+   * Jeton de participant invalide
+   */
+  401: unknown;
+  /**
+   * Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE
+   */
+  403: unknown;
+  /**
+   * Ecran non encore projete par le formateur : code ECRAN_NON_SERVI
+   */
+  404: unknown;
+  /**
+   * Second essai refuse, cause dans le champ code du corps : SEANCE_NON_DEMARREE, SEANCE_TERMINEE, VERDICT_RETENU, PHASE_FERMEE, PREMIERE_REPONSE_ABSENTE, REPONSE_DEJA_JUSTE, SECOND_ESSAI_DEJA_ENVOYE ou SECOND_ESSAI_IMPOSSIBLE
+   */
+  409: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type FormationsStudentControllerReprendreResponses = {
+  201: SubmitAnswerResponseDto;
+};
+
+export type FormationsStudentControllerReprendreResponse =
+  FormationsStudentControllerReprendreResponses[keyof FormationsStudentControllerReprendreResponses];
+
+export type FormationsStudentControllerBilanData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/formations/sessions/{id}/bilan';
+};
+
+export type FormationsStudentControllerBilanErrors = {
+  /**
+   * Jeton de participant invalide
+   */
+  401: unknown;
+  /**
+   * Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE
+   */
+  403: unknown;
+  /**
+   * Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type FormationsStudentControllerBilanResponses = {
+  200: BilanEtudiantResponseDto;
+};
+
+export type FormationsStudentControllerBilanResponse =
+  FormationsStudentControllerBilanResponses[keyof FormationsStudentControllerBilanResponses];
+
+export type FormationsStudentControllerBilanEnPdfData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/v1/portfolio25/formations/sessions/{id}/bilan/pdf';
+};
+
+export type FormationsStudentControllerBilanEnPdfErrors = {
+  /**
+   * Jeton de participant invalide
+   */
+  401: unknown;
+  /**
+   * Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE
+   */
+  403: unknown;
+  /**
+   * Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)
+   */
+  404: unknown;
+  /**
+   * Trop de requetes
+   */
+  429: unknown;
+};
+
+export type FormationsStudentControllerBilanEnPdfResponses = {
+  /**
+   * Fichier réservé à la séance, en pièce jointe
+   */
+  200: Blob | File;
+};
+
+export type FormationsStudentControllerBilanEnPdfResponse =
+  FormationsStudentControllerBilanEnPdfResponses[keyof FormationsStudentControllerBilanEnPdfResponses];
 
 export type FormationsStudentControllerProductionData = {
   body: SubmitProductionRequestDto;
@@ -5791,7 +6087,7 @@ export type FormationsStudentControllerPieceJointeErrors = {
 
 export type FormationsStudentControllerPieceJointeResponses = {
   /**
-   * Classeur réservé à la séance, en pièce jointe
+   * Fichier réservé à la séance, en pièce jointe
    */
   200: Blob | File;
 };

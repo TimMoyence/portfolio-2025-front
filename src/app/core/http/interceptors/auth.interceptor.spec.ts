@@ -20,7 +20,7 @@ import {
   buildReponseEn401,
   createAuthPortStub,
 } from '../../../../testing/factories/auth.factory';
-import { createVerrouEnMemoire } from '../../../../testing/factories/formations/verrou.factory';
+import { createVerrouEnMemoire } from '../../../../testing/factories/formations/hors-ligne/verrou.factory';
 import { reveillerApres } from '../../../../testing/environnement/horloge-simulee';
 import { setupTestBed } from '../../../../testing/setup-test-bed';
 import { ENTETE_JETON_PARTICIPANT } from '../../../../cours/runtime/core/participant/jeton-participant';

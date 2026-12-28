@@ -108,6 +108,22 @@ describe('SlideGridComponent', () => {
     });
   }
 
+  it('garde le titre dans sa carte quand le verso porte une formule insécable', () => {
+    const { fixture, carte } = carteRetournable('y=COEFFICIENT.DIRECTEUR(B2:B7;A2:A7)*x+ORDONNEE');
+    const largeurs = () =>
+      [...(carte?.querySelectorAll<HTMLElement>('.slide-grid__face') ?? [])].map(
+        ({ offsetWidth }) => offsetWidth,
+      );
+
+    expect(Math.max(...largeurs())).toBeLessThanOrEqual(carte?.clientWidth ?? 0);
+
+    carte?.click();
+    fixture.detectChanges();
+
+    expect(Math.max(...largeurs())).toBeLessThanOrEqual(carte?.clientWidth ?? 0);
+    expect(carte?.scrollWidth ?? Infinity).toBeLessThanOrEqual(carte?.clientWidth ?? 0);
+  });
+
   it('pose chaque étape du verso sur sa propre ligne', () => {
     const fixture = TestBed.createComponent(SlideGridComponent);
     fixture.componentRef.setInput('items', [

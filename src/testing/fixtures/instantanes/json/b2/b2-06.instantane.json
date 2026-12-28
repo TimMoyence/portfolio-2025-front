@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "f1a3e896ac4238db076286983da3d5302180c3a22a7dd6ce1d19db3b2e9720a5",
+  "empreinte": "f54f362381e19f42946d66da04fb2f3491ad8f70e488ac51d038108502167a2f",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -52,6 +52,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -86,6 +90,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -123,6 +131,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -181,6 +193,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -242,6 +258,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -286,6 +306,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -314,6 +338,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -370,6 +398,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -414,6 +446,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -470,6 +506,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -523,6 +563,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -615,7 +659,11 @@
             }
           ]
         },
-        "renvoi": "B2-06-A1-05-DOSSIER"
+        "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-11-TABLEUR-VENTES",
@@ -722,6 +770,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -742,6 +794,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -776,7 +832,11 @@
             }
           }
         },
-        "renvoi": "B2-06-A1-05-DOSSIER"
+        "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-02-ILLUSTRATION-RECIPROQUE",
@@ -804,6 +864,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -832,6 +896,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -889,6 +957,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -917,6 +989,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1032,6 +1108,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1088,6 +1168,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1141,6 +1225,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1233,7 +1321,11 @@
             }
           ]
         },
-        "renvoi": "B2-06-A1-05-DOSSIER"
+        "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-06-TABLEUR-OBJECTIFS",
@@ -1336,6 +1428,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1356,6 +1452,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1398,6 +1498,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1435,6 +1539,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1478,6 +1586,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1534,6 +1646,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1600,6 +1716,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1656,6 +1776,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1709,6 +1833,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1873,6 +2001,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1969,7 +2101,11 @@
             }
           ]
         },
-        "renvoi": "B2-06-A1-05-DOSSIER"
+        "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-09-JALON",
@@ -1989,6 +2125,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -2016,6 +2156,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -2033,7 +2177,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",
@@ -2098,6 +2241,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -2153,6 +2300,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Chacun répond sans calculatrice.\n• Piège : prendre le taux (0,03) pour le coefficient ; tout l’acte 1 prolonge ces puissances.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -2230,6 +2381,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Rappeler en une phrase le B2-05 : le financement du second atelier est bouclé ; Hélène lance maintenant une nouvelle gamme.\n• Annoncer le plan : un rappel rapide du B2-02, du B2-04 et du B2-05, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo pour finir.\n• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2273,6 +2428,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Dire où chaque acquis resservira : la raison devient le coefficient e^k, PENTE ajuste z = ln y.",
         "diffusion": "seance",
@@ -2391,6 +2550,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis devient une fonction aujourd’hui ? » La puissance qⁿ, prolongée à tout x.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2459,6 +2622,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Relier aux notions du jour : une ligne du dossier par notion.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2510,6 +2677,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que les ventes gagnent de plus en plus de sacs chaque mois ; elles sont multipliées, pas augmentées d’un nombre fixe.\n• Question 2 : faire émerger qu’il faudrait « défaire » l’exponentielle ; c’est l’acte 2.\n• Question 3 : faire dire que la demande baisse de moins en moins vite ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2544,6 +2715,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Faire lire le piège du bas : e^0,4 n’est pas e × 0,1 × 4.",
         "diffusion": "catalogue",
@@ -2608,6 +2783,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Avant l’exemple, demander : « Une suite géométrique a-t-elle une valeur au rang 2,5 ? » Non : la fonction exponentielle comble les trous.\n• Relier au B2-04 et au B2-05 : qⁿ et (1 + t)ⁿ multiplient, ils n’ajoutent pas.\n• Faire trouver la touche eˣ sur les calculatrices de la salle.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2658,6 +2837,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Que lit-on en 0, et que dit le signe de k ? » La valeur de départ et le sens de variation.",
         "diffusion": "catalogue",
@@ -2722,6 +2905,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire comparer k = 0,02 et le taux 2,02 % : proches, mais pas égaux ; l’écart grandit avec k.\n• Faire taper la formule sans $ sur un poste volontaire, puis la recopier : la colonne devient fausse, l’erreur fixe la règle.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2781,6 +2968,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur l’écart entre k = 0,05 et le taux 5,13 % (étape 3) et sur le signe de k (étape 4).\n• Transition : « À vous, sur les ventes en ligne de la gamme Sillage : exercice 1. »",
         "diffusion": "seance",
@@ -2881,6 +3072,10 @@
           ]
         },
         "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire a et k du modèle, puis l’exposant à calculer, avant la calculatrice.\n• Pièges : e × k × x ; 1,06⁵ au lieu de e^0,3 ; k pris pour le taux ; une exponentielle qui croîtrait toujours.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer tous les mois par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3113,6 +3308,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de B2, puis ce qu’elle devient en B3 une fois recopiée.\n• Erreurs à chercher : EXP(1)*k*x ; PUISSANCE(1+k;x) ; E1 sans $ : la colonne tombe à 0 ; G1 sans $ ou A2 figé à tort : elle reste à 400 ; =B3/B2 pour le taux.\n• Papier : formules écrites sur la copie, puis les valeurs à la calculatrice.\n• Projeter la feuille d’un poste volontaire, relire la formule de B2 et montrer les $ qui la font recopier.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3325,6 +3524,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la trace écrite A1-08 sur le taux e^k − 1 après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -3366,6 +3569,10 @@
           }
         },
         "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Pour défaire × 5, on divise. Pour défaire une puissance de e, on fait quoi ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -3408,6 +3615,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « × 4 a pour inverse ÷ 4 ; quel est l’inverse de eˣ ? » Laisser venir ln.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3442,6 +3653,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Que devient × 2 quand on passe au ln ? » Une addition de 0,693.",
         "diffusion": "catalogue",
@@ -3507,6 +3722,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• 2 min après les deux illustrations ; garder la réflexion précédente sous les yeux.\n• Faire vérifier e^(ln 5) = 5 à la calculatrice : ln défait l’exponentielle.\n• Faire taper log 5 puis ln 5 : deux touches, deux résultats ; seule ln sert aujourd’hui.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3541,6 +3760,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Comment trouver le rang sans tâtonner ? » On passe l’exposant devant ln.",
         "diffusion": "catalogue",
@@ -3664,6 +3887,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « Quel est le signe de ln 0,7 ? » Négatif : diviser par ln 0,7 change le sens.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3727,6 +3954,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• 2 min après les deux illustrations, enchaînées sur la page 1 : 8 min pour les deux pages et leurs quatre illustrations.\n• Relier au B2-04 : le seuil se trouvait en tâtonnant ; ln le donne en une ligne.\n• Question : « ln 0,8 est-il positif ? » Non : diviser par ln 0,8 change le sens.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3786,6 +4017,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur le premier entier (étape 3) et sur le sens qui change (étape 4).\n• Transition : « À vous, sur la capacité de l’atelier : exercice 3. »",
         "diffusion": "seance",
@@ -3886,6 +4121,10 @@
           ]
         },
         "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : pour chaque question, écrire l’inéquation, puis le signe du nombre par lequel on divisera.\n• Pièges : diviser au lieu de passer par ln ; garder le sens avec ln 0,8 ; arrondir le seuil en dessous.\n• Papier : exercice 3 du livret.\n• Transition : « Et pour d’autres objectifs que 1 000 sacs ? Le tableur : exercice 4. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4114,6 +4353,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire en français les deux étapes de la résolution de 400e^(0,06x) = s, puis les formules de B2 et C2.\n• Erreurs à chercher : =A2/$E$1 sans LN ; =LN(A2)/LN($E$1) ; E1 ou G1 sans $ : la recopie affiche une erreur.\n• Papier : formules écrites sur la copie, puis les valeurs à la calculatrice.\n• Projeter la feuille d’un poste volontaire ; comparer la ligne des 1 000 sacs à la réponse de l’exercice 3.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4313,6 +4556,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple 1,5ⁿ ≥ 10 de la trace écrite A2-03.",
         "diffusion": "seance",
         "seuil": null,
@@ -4362,6 +4609,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• 2 min : faire décrire la courbe avant de lire la légende.\n• Question : « La demande perd-elle le même nombre de sacs à chaque hausse de 5 € ? » Non : de moins en moins.\n• Transition : « Quel modèle choisir ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4405,6 +4656,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -4508,6 +4763,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « Comment voir si on ajoute ou si on multiplie ? » On calcule les rapports successifs.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4570,6 +4829,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Faire calculer au tableau deux rapports successifs du graphique : 860 ÷ 1 100 et 670 ÷ 860.\n• Lien au dossier : « La demande des boutiques : modèle affine ou exponentiel ? »",
         "diffusion": "catalogue",
@@ -4644,6 +4907,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « Comment rendre droite une série qui courbe ? » On passe aux logarithmes.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4707,6 +4974,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Relier au B2-02 : la droite des moindres carrés est la même ; seules les ordonnées changent, z au lieu de y.\n• Question : « β est-il le coefficient a ? » Non : a = e^β.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4766,6 +5037,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur le retour au modèle (étape 4) : a = e^β, pas β.\n• Transition : « À vous, sur la demande des boutiques : exercice 5. »",
         "diffusion": "seance",
@@ -4937,6 +5212,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Réflexion : vérifier sur la calculatrice que ln 1 100 est un peu au-dessus de 7.\n• Piège : la touche log, qui donne des valeurs autour de 3.\n• Papier : tableau du livret, rempli à la main, au millième.\n• Projeter le tableau juste ; faire remarquer que z baisse d’environ 0,25 à chaque hausse de 5 €.\n• Transition : « Une droite pour z : exercice 6. »",
         "diffusion": "seance",
@@ -5200,6 +5479,10 @@
           ]
         },
         "renvoi": "B2-06-A1-05-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire le retour de z à y, puis l’équation du prix, avant de calculer.\n• Pièges : a = 8 ; a = −0,05 ; 0,95³⁸ ; le signe de k oublié ; diviser sans ln.\n• Papier : exercice 6 du livret.\n• Transition : « Faisons le point sur les modèles exponentiels. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5353,6 +5636,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -5386,6 +5673,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Tous reçoivent les deux questions obligatoires (seuil par ln, retour au coefficient a), en plus de leurs points faibles.\n• Correction de « 1 » : comme toute puissance d’exposant nul.\n• Correction de « Elle décroît » : k = −0,2 est négatif.\n• Correction de « Environ 3,05 % » : e^0,03 − 1.\n• Correction de « Environ 442,07 » : 400 × e^0,1.\n• Correction de « Environ 1,95 » : x = ln 7.\n• Correction de « n ≥ ln 3 ÷ ln 1,1 » : environ 11,53.\n• Correction de « a = e³ » : environ 20,09.",
         "diffusion": "seance",
@@ -5712,7 +6003,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",
@@ -5778,6 +6068,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5812,7 +6106,11 @@
         "titre": "Rappel : un capital placé à 3 %",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-02-ACCROCHE",
@@ -5846,6 +6144,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5854,7 +6156,11 @@
         "titre": "Vote : deux rappels, suites et séries statistiques",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-04-ACQUIS",
@@ -5912,6 +6218,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5973,6 +6283,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5981,7 +6295,11 @@
         "titre": "Votre mission : chiffrer la gamme Sillage",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-07-ILLUSTRATION-PUISSANCES",
@@ -6009,6 +6327,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6065,6 +6387,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6109,6 +6435,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6165,6 +6495,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6173,7 +6507,11 @@
         "titre": "Exemple guidé : 200 abonnés et e^(0,05x)",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-10-ATELIER-VENTES",
@@ -6181,7 +6519,11 @@
         "titre": "Exercice 1 — Les ventes en ligne",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-11-TABLEUR-VENTES",
@@ -6189,7 +6531,11 @@
         "titre": "Exercice 2 — Les ventes au tableur",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A1-12-JALON",
@@ -6197,7 +6543,11 @@
         "titre": "Jalon 1 : fonction exponentielle",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-01-REFLEXION-RECIPROQUE",
@@ -6205,7 +6555,11 @@
         "titre": "Réfléchir : remonter de 1 000 sacs au mois",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-02-ILLUSTRATION-RECIPROQUE",
@@ -6233,6 +6587,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6261,6 +6619,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6318,6 +6680,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6346,6 +6712,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6461,6 +6831,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6517,6 +6891,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6525,7 +6903,11 @@
         "titre": "Exemple guidé : doubler, puis perdre la moitié",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-05-ATELIER-SEUILS",
@@ -6533,7 +6915,11 @@
         "titre": "Exercice 3 — La capacité de l’atelier",
         "duree": 11,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-06-TABLEUR-OBJECTIFS",
@@ -6541,7 +6927,11 @@
         "titre": "Exercice 4 — Les objectifs de ventes au tableur",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A2-07-JALON",
@@ -6549,7 +6939,11 @@
         "titre": "Jalon 2 : logarithme et seuils",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-01-GRAPHIQUE",
@@ -6591,6 +6985,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6599,7 +6997,11 @@
         "titre": "Vote : quel modèle pour la demande ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-03-ILLUSTRATION-MODELES",
@@ -6642,6 +7044,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6698,6 +7104,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6764,6 +7174,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6820,6 +7234,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6828,7 +7246,11 @@
         "titre": "Exemple guidé : quatre relevés et z = ln y",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-06-TABLEAU-LOGARITHMES",
@@ -6836,7 +7258,11 @@
         "titre": "Exercice 5 — Le changement de variable z = ln y",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-07-ATELIER-DEMANDE",
@@ -6844,7 +7270,11 @@
         "titre": "Exercice 6 — Le modèle de la demande",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A3-09-JALON",
@@ -6852,7 +7282,11 @@
         "titre": "Jalon 3 : modèles exponentiels",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A4-04-RAPPEL",
@@ -6860,7 +7294,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-06-A4-05-FICHE-MEMO",
@@ -6877,7 +7315,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",
@@ -6942,6 +7379,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

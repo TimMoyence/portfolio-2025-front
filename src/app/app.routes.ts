@@ -251,7 +251,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-presenter',
-      fond: 'jour',
+      coquille: false,
     },
   },
   {

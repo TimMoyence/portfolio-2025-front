@@ -16,6 +16,12 @@ export type EvenementBrique =
       readonly questionId: string;
       readonly valeur: number | string;
       readonly dureeMs: number;
+      readonly secondEssai?: boolean;
+    }
+  | {
+      readonly kind: 'lecon';
+      readonly screenId: string;
+      readonly titre: string;
     }
   | {
       readonly kind: 'production';

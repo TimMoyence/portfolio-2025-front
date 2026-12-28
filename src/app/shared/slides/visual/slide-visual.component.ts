@@ -127,6 +127,9 @@ function comptesDuTri(
         display: block;
         position: relative;
       }
+      :host:has(> .slide-visual__source) {
+        --slide-marge-bloc: 2.25rem;
+      }
       .slide-visual__source {
         position: absolute;
         inset-inline: 3rem;

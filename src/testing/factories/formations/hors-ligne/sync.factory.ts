@@ -1,13 +1,13 @@
-import type { CreateurFlux } from '../../../app/features/cours/cours-flux.token';
-import { abonner, diffuserA, type Ecoute } from '../../../cours/runtime/core/saisie/ecoutes';
+import type { CreateurFlux } from '../../../../app/features/cours/cours-flux.token';
+import { abonner, diffuserA, type Ecoute } from '../../../../cours/runtime/core/saisie/ecoutes';
 import type {
   EtatSession,
   RaisonDeFin,
   ResultatsDuFlux,
   StatutFlux,
   Sync,
-} from '../../../cours/runtime/core/reseau/sync';
-import { buildResultatsDuFlux } from './formations.factory';
+} from '../../../../cours/runtime/core/reseau/sync';
+import { buildResultatsDuFlux } from '../formations.factory';
 
 export interface FluxDouble {
   readonly fabrique: jasmine.Spy<CreateurFlux>;

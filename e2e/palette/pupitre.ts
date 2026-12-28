@@ -4,6 +4,7 @@ import type { DerouleDuFil } from '../../src/app/core/adapters/formations/format
 import {
   zDerouleResponseDto as derouleServi,
   zFreeResponsesResponseDto as reponsesLibresServies,
+  zResultatsEnDirectResponseDto as resultatsEnDirectServis,
   zSessionParticipantsResponseDto as participantsServis,
   zSessionResultsResponseDto as rapportServi,
   zTeacherAnnotationResponseDto as annotationServie,
@@ -19,7 +20,7 @@ import {
   ETAT_EN_COURS,
   intercepterApi,
   rapportDeSeance,
-  servirFlux,
+  servirEvenements,
   servirJson,
   servirSansContenu,
 } from '../fixtures';
@@ -62,7 +63,7 @@ export const ECRAN: DerouleDuFil['ecrans'][number] = {
   reflexion: null,
 };
 
-const DEROULE: DerouleDuFil = {
+export const DEROULE: DerouleDuFil = {
   id: SLUG,
   titre: 'Lire et contrôler l’information chiffrée',
   niveau: 'B2',
@@ -100,12 +101,40 @@ const RAPPORT = rapportDeSeance({
         confusionDominante: null,
         part: 0.375,
         sousLeSeuil: true,
+        repris: 0,
         remediation: null,
       },
     ],
   },
   statistiques: STATISTIQUES,
 });
+
+function votesPartages({ ecrans }: DerouleDuFil) {
+  const [modele] = RAPPORT.resultats.questions;
+  return resultatsEnDirectServis.parse({
+    participants: 2,
+    questions: ecrans.flatMap((ecran) =>
+      ecran.questions.map(({ id, options }) => ({
+        ...modele,
+        questionId: id,
+        ecranId: ecran.id,
+        type: options === null ? 'numeric' : 'vote',
+        total: 2,
+        correctes: 1,
+        neSaitPas: 0,
+        parOption:
+          options === null
+            ? null
+            : Object.fromEntries(options.slice(0, 2).map((option) => [option.id, 1])),
+      })),
+    ),
+    confusions: [],
+    statistiques: STATISTIQUES,
+    bareme: RAPPORT.bareme,
+    jalons: {},
+    enigmes: [],
+  });
+}
 
 const ETAT_DU_FLUX = { ...ETAT_EN_COURS, participants: 24 };
 
@@ -132,10 +161,19 @@ interface Journal {
   readonly bilansExportes: () => number;
 }
 
-export async function installerLePupitre(page: Page): Promise<Journal> {
+interface SeanceServie {
+  readonly deroule?: DerouleDuFil;
+  readonly etat?: Partial<typeof ETAT_EN_COURS>;
+  readonly votes?: boolean;
+}
+
+export async function installerLePupitre(
+  page: Page,
+  { deroule = DEROULE, etat = {}, votes = false }: SeanceServie = {},
+): Promise<Journal> {
   const annotations: SaisieAnnotation[] = [];
   let bilansExportes = 0;
-  let ecranPilote = 0;
+  let ecranPilote = etat.ecranCourant ?? 0;
 
   const pilotageApplique = async (route: Route, corps: Corps): Promise<void> => {
     if (typeof corps['ecran'] === 'number') {
@@ -165,7 +203,7 @@ export async function installerLePupitre(page: Page): Promise<Journal> {
   const lectures = new Map<string, (route: Route) => Promise<void>>([
     ['/auth/me', (route) => servirJson(route, utilisateurServi, FORMATEUR)],
     [`/sessions/${SESSION}/results`, (route) => servirJson(route, rapportServi, RAPPORT)],
-    [`/sessions/${SESSION}/deroule`, (route) => servirJson(route, derouleServi, DEROULE)],
+    [`/sessions/${SESSION}/deroule`, (route) => servirJson(route, derouleServi, deroule)],
     [
       `/sessions/${SESSION}/free-responses`,
       (route) => servirJson(route, reponsesLibresServies, { responses: [] }),
@@ -204,7 +242,10 @@ export async function installerLePupitre(page: Page): Promise<Journal> {
       bilansExportes += 1;
       await servirJson(route, rapportServi, RAPPORT);
     } else if (chemin.includes(`/sessions/${SESSION}/`) && chemin.endsWith('stream')) {
-      await servirFlux(route, { ...ETAT_DU_FLUX, ecranCourant: ecranPilote });
+      await servirEvenements(route, [
+        ['etat', { ...ETAT_DU_FLUX, ...etat, ecranCourant: ecranPilote }],
+        ...(votes ? [['resultats', votesPartages(deroule)] as const] : []),
+      ]);
     } else if (lecture !== undefined) {
       await lecture[1](route);
     } else {

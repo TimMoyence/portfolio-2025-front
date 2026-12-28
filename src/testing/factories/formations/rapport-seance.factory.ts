@@ -4,6 +4,7 @@ import type {
   ResumeBareme,
   StatistiquesSeance,
 } from '../../../cours/content/types';
+import type { LigneDuBilanResponseDto } from '../../../../contrat/types.gen';
 import type {
   RapportSeance,
   Rattachement,
@@ -29,6 +30,7 @@ export function buildResultatQuestion(overrides: Partial<ResultatQuestion> = {})
     part: 16 / 24,
     sousLeSeuil: false,
     remediation: null,
+    repris: 0,
     ...overrides,
   };
 }
@@ -79,6 +81,18 @@ export function buildResumeBareme(overrides: Partial<ResumeBareme> = {}): Resume
   };
 }
 
+export function buildLigneDuBilan(
+  overrides: Partial<LigneDuBilanResponseDto> = {},
+): LigneDuBilanResponseDto {
+  return {
+    questionId: 'Q-CAP-03',
+    enonce: 'Que vaut le capital après dix ans ?',
+    reussite: '25 % au premier essai, 2 repris',
+    erreurs: '3 étudiants s’y sont trompés',
+    ...overrides,
+  };
+}
+
 export function buildRapportSeance(overrides: Partial<RapportSeance> = {}): RapportSeance {
   return {
     courseSlug: 'b1-09-interets-composes',
@@ -93,6 +107,9 @@ export function buildRapportSeance(overrides: Partial<RapportSeance> = {}): Rapp
     bareme: buildResumeBareme(),
     jalons: {},
     enigmes: [],
+    bilan: { lignes: [], sansReponse: [] },
+    syntheseParMail: 'en-attente',
+    effacementLe: null,
     ...overrides,
   };
 }

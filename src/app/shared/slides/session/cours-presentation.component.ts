@@ -71,8 +71,13 @@ const MARGES_EN_LIGNE_DE_LA_TOILE_DU_RENVOI = 64;
 const LARGEUR_MINIMALE_DU_RENVOI = 720;
 const PAS_D_ELARGISSEMENT_DU_RENVOI = 1.15;
 const ELARGISSEMENT_MAXIMAL = 2;
+const ELARGISSEMENT_MINIMAL = 0.65;
 const GAIN_D_ELARGISSEMENT_UTILE = 0.05;
-const ESSAIS_D_ELARGISSEMENT = 6;
+const ESSAIS_D_ELARGISSEMENT = 10;
+const ECART_ENTRE_ESSAIS = 0.015;
+const PAS_D_AFFINAGE = [0.03, 0.06];
+const ECHELLE_A_AMELIORER = 1.125;
+const ECHELLE_MINIMALE_AVEC_RENVOI = 0.89;
 const REMPLISSAGE_MINIMAL = 0.6;
 const PRECISION_D_ELARGISSEMENT = 0.001;
 const FICHIER_DE_PIECE_JOINTE =
@@ -125,13 +130,33 @@ function debordementEnLargeur(contenu: HTMLElement): number {
             [style.block-size.px]="hauteurDeToile()"
           >
             <div class="cours-toile__scene">
-              <div class="cours-toile__principal" #principal>
+              @if (compacte() && renvoiAffiche() !== null) {
+                <button
+                  type="button"
+                  class="cours-document"
+                  data-testid="cours-document"
+                  (click)="documentOuvert.set(!documentOuvert())"
+                >
+                  @if (documentOuvert()) {
+                    <span i18n="@@coursDocumentFermer">Revenir à la question</span>
+                  } @else {
+                    <span i18n="@@coursDocumentOuvrir">Voir le document</span>
+                  }
+                </button>
+              }
+              <div
+                class="cours-toile__principal"
+                #principal
+                [class.cours-toile__replie]="compacte() && documentOuvert()"
+              >
                 <div
                   class="cours-toile__contenu"
                   #contenu
                   data-testid="cours-contenu"
                   [style.transform]="ajustement()"
                   [style.inline-size.%]="etalement()?.largeur"
+                  [style.min-block-size.%]="etalement()?.hauteur"
+                  [style.--part-de-toile]="partDeToile()"
                   [style.margin-inline-start.%]="etalement()?.retrait"
                 >
                   <app-slide #diapositive [id]="screen.id">
@@ -204,8 +229,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
                             data-testid="cours-piece-jointe-retenue"
                             i18n="@@coursPieceJointeRetenue"
                           >
-                            Classeur pas encore disponible&nbsp;: réessayez quand votre formateur
-                            aura révélé les activités qu’il reprend.
+                            Classeur disponible plus tard.
                           </p>
                         }
                       }
@@ -217,6 +241,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
                 <aside
                   class="cours-renvoi"
                   data-testid="cours-renvoi"
+                  [class.cours-toile__replie]="compacte() && !documentOuvert()"
                   [style.transform]="suiviDuRenvoi()"
                 >
                   <p class="cours-renvoi__legende" i18n="@@coursRenvoiLegende">
@@ -317,6 +342,13 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       justify-content: safe center;
       min-block-size: 100%;
       transform-origin: 50% 0;
+    }
+
+    :host(:not(.cours-presentation--etudiant)) .cours-toile__contenu {
+      --slide-texte-largeur-max: none;
+      --slide-hauteur-du-cadre: calc(100cqh * var(--part-de-toile, 1));
+      --slide-hauteur-de-toile: calc(100cqh * var(--part-de-toile, 1));
+      --fp-hauteur-de-toile-imposee: calc(100cqh * var(--part-de-toile, 1));
     }
 
     .cours-piece-jointe {
@@ -479,8 +511,35 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       overflow: visible;
     }
 
+    :host(.cours-presentation--compacte) .cours-toile__replie {
+      display: none;
+    }
+
+    .cours-document {
+      position: sticky;
+      z-index: 1;
+      inset-block-start: 0;
+      min-block-size: 2.75rem;
+      margin: 0.5rem 1rem 0;
+      border: 1px solid var(--teal-ink);
+      border-radius: 0.5rem;
+      background: #fff;
+      color: var(--teal-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cours-document:focus-visible {
+      outline: 3px solid var(--teal-ink);
+      outline-offset: 2px;
+    }
+
+    :host(.cours-presentation--compacte) .cours-renvoi__legende {
+      display: none;
+    }
+
     :host(.cours-presentation--compacte) .cours-renvoi {
-      order: -1;
       flex-basis: auto;
       padding: 1rem 1rem 0;
       border-inline-start: 0;
@@ -506,6 +565,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
     }
   `,
   host: {
+    '[class.cours-presentation--etudiant]': "mode() === 'etudiant'",
     '[class.cours-presentation--projection]': "mode() === 'projection'",
     '[class.cours-presentation--formateur]': "mode() === 'formateur'",
     '[class.cours-presentation--compacte]': 'compacte()',
@@ -548,6 +608,7 @@ export class CoursPresentationComponent {
   private readonly defilementDuCadre = signal(0);
   protected readonly renvoiReduit = signal(false);
   protected readonly renvoiMasque = signal(false);
+  protected readonly documentOuvert = signal(false);
   private readonly elargissement = signal(1);
   private readonly elargissementMesure = signal(1);
   private readonly hauteurNaturelle = signal<number | null>(null);
@@ -602,6 +663,16 @@ export class CoursPresentationComponent {
       error: (erreur: unknown) => signaler(attenteDuRefus(erreur) ?? issueDuRefus(erreur)),
     });
   }
+
+  private readonly etapesRevelees = computed(() => {
+    const pilotage = this.mode() === 'etudiant' ? undefined : this.direct()?.pilotage;
+    return (
+      Number(pilotage?.revele === true) +
+      (pilotage?.explicationsDevoilees ?? 0) +
+      (pilotage?.etayage ?? 0)
+    );
+  });
+  private readonly reveleEnProjection = computed(() => this.etapesRevelees() > 0);
 
   protected readonly renvoiAffiche = computed(() => {
     const renvoi = this.renvoi();
@@ -685,6 +756,22 @@ export class CoursPresentationComponent {
       : reductionPourTenir(place, contenu);
   });
 
+  private readonly placeDuContenu = computed(() => {
+    const place = this.place();
+    const contenu = this.hauteurDuContenu();
+    return place === null || contenu === null || contenu === 0 || this.mode() === 'etudiant'
+      ? this.reduction()
+      : place / contenu;
+  });
+
+  private readonly placeNaturelle = computed(() => {
+    const place = this.place();
+    const contenu = this.hauteurNaturelle();
+    return place === null || contenu === null || contenu === 0
+      ? Number.POSITIVE_INFINITY
+      : place / (contenu * this.elargissementMesure());
+  });
+
   private readonly reductionLisible = computed(() => {
     const echelle = this.echelleDeToile();
     return echelle === null ? ECHELLE_LISIBLE : ECHELLE_LISIBLE / Math.max(1, echelle);
@@ -705,7 +792,7 @@ export class CoursPresentationComponent {
     }
     const echelle = this.defilante()
       ? this.reductionLisible()
-      : Math.min(1 / elargissement, reduction ?? 1);
+      : Math.min(1 / elargissement, this.placeDuContenu() ?? 1);
     return `scale(${echelle})`;
   });
 
@@ -713,8 +800,16 @@ export class CoursPresentationComponent {
     const elargissement = this.elargissement();
     return elargissement === 1
       ? null
-      : { largeur: elargissement * 100, retrait: (1 - elargissement) * 50 };
+      : {
+          largeur: elargissement * 100,
+          hauteur: this.mode() === 'etudiant' ? null : elargissement * 100,
+          retrait: (1 - elargissement) * 50,
+        };
   });
+
+  protected readonly partDeToile = computed(() =>
+    this.mode() === 'etudiant' ? null : this.elargissement(),
+  );
 
   protected readonly suiviDuRenvoi = computed(() => {
     const echelle = this.echelleDeToile();
@@ -728,30 +823,26 @@ export class CoursPresentationComponent {
   constructor() {
     effect(() => {
       this.ecranAffiche();
+      this.etapesRevelees();
       untracked(() => {
         this.renvoiReduit.set(false);
-        this.renvoiMasque.set(false);
-        this.elargissement.set(1);
+        this.documentOuvert.set(false);
         this.elargissementDuRenvoi.set(1);
-        this.essaisRestants = ESSAIS_D_ELARGISSEMENT;
-        this.largeurExigee = 1;
-        this.echellesEssayees.clear();
-        this.hauteurDuContenu.set(null);
-        this.hauteurNaturelle.set(null);
         this.defilementDuCadre.set(0);
+        this.recommencerLesEssais();
       });
-      afterNextRender(() => this.remesurerLeContenu(), { injector: this.injecteur });
     });
     effect(() => {
       const reduction = this.reduction();
       const etudiant = this.mode() === 'etudiant';
-      const seuil = etudiant ? this.reductionLisible() : ECHELLE_LISIBLE;
-      const illisible = reduction !== null && reduction < seuil;
+      const illisible = etudiant
+        ? reduction !== null && reduction < this.reductionLisible()
+        : this.reveleEnProjection() && this.placeNaturelle() < ECHELLE_LISIBLE;
       const rogne = this.debordementDuContenu().enLargeur > 1;
       if (this.renvoi() === null || !(illisible || rogne)) {
         return;
       }
-      if (!untracked(this.renvoiReduit)) {
+      if (etudiant && !untracked(this.renvoiReduit)) {
         this.renvoiReduit.set(true);
       } else if (!etudiant || rogne) {
         this.renvoiMasque.set(true);
@@ -762,7 +853,7 @@ export class CoursPresentationComponent {
       const contenu = this.hauteurNaturelle();
       const { enLargeur } = this.debordementDuContenu();
       const sansEtalement =
-        this.renvoiAffiche() !== null ||
+        (this.renvoiAffiche() !== null && this.mode() === 'etudiant') ||
         Math.abs(this.elargissementMesure() - untracked(this.elargissement)) >
           PRECISION_D_ELARGISSEMENT;
       if (sansEtalement || place === null || contenu === null || contenu === 0) {
@@ -806,7 +897,12 @@ export class CoursPresentationComponent {
       const style = getComputedStyle(element);
       const marges =
         Number.parseFloat(style.paddingBlockStart) + Number.parseFloat(style.paddingBlockEnd);
-      this.place.set(element.clientHeight - marges);
+      const place = element.clientHeight - marges;
+      const connue = untracked(this.place);
+      this.place.set(place);
+      if (connue !== null && connue !== place && untracked(this.mode) !== 'etudiant') {
+        this.recommencerLesEssais();
+      }
     });
     this.observer(this.contenuObserve, (element) => this.mesurerLeContenu(element));
     this.observer(this.diapositiveObservee, () => this.remesurerLeContenu());
@@ -839,6 +935,27 @@ export class CoursPresentationComponent {
     });
   }
 
+  private recommencerLesEssais(): void {
+    this.renvoiMasque.set(false);
+    this.reprendreLesEssais();
+  }
+
+  private reprendreLesEssais(): void {
+    this.elargissement.set(this.mode() === 'etudiant' ? 1 : ELARGISSEMENT_MINIMAL);
+    this.essaisRestants = ESSAIS_D_ELARGISSEMENT;
+    this.largeurExigee = 1;
+    this.echellesEssayees.clear();
+    this.hauteurDuContenu.set(null);
+    this.hauteurNaturelle.set(null);
+    afterNextRender(() => this.remesurerLeContenu(), { injector: this.injecteur });
+  }
+
+  private remesurerApresLeRendu(): void {
+    afterNextRender(() => queueMicrotask(() => this.remesurerLeContenu()), {
+      injector: this.injecteur,
+    });
+  }
+
   private mesurerLeContenu(contenu: HTMLElement): void {
     const diapositive = contenu.firstElementChild;
     this.elargissementMesure.set(Number.parseFloat(contenu.style.inlineSize || '100') / 100);
@@ -861,6 +978,11 @@ export class CoursPresentationComponent {
   private etalerLeContenu(parLaHauteur: number, enLargeur: number): void {
     const elargissement = untracked(this.elargissement);
     const rogne = enLargeur > 1;
+    if (rogne && elargissement < 1) {
+      this.echellesEssayees.set(elargissement, Number.NEGATIVE_INFINITY);
+      this.essayer(1);
+      return;
+    }
     if (rogne) {
       this.largeurExigee = Math.max(
         this.largeurExigee,
@@ -869,7 +991,7 @@ export class CoursPresentationComponent {
     }
     const remplissage = 1 / (elargissement * parLaHauteur);
     if (
-      elargissement !== 1 &&
+      elargissement > 1 &&
       this.largeurExigee === 1 &&
       remplissage < REMPLISSAGE_MINIMAL &&
       this.essaisRestants > 0
@@ -878,27 +1000,52 @@ export class CoursPresentationComponent {
       this.essayer(1);
       return;
     }
-    if (elargissement === 1 && !rogne && parLaHauteur >= ECHELLE_LISIBLE) {
-      return;
-    }
     this.echellesEssayees.set(
       elargissement,
       rogne ? Number.NEGATIVE_INFINITY : Math.min(1 / elargissement, parLaHauteur),
     );
     const equilibre = arrondi(Math.sqrt(elargissement / parLaHauteur));
-    const vise = bornerEntre(Math.max(equilibre, this.largeurExigee), 1, ELARGISSEMENT_MAXIMAL);
-    const dejaEssaye = [...this.echellesEssayees.keys()].some(
-      (essai) => Math.abs(essai - vise) <= GAIN_D_ELARGISSEMENT_UTILE,
+    const vise = bornerEntre(
+      rogne || this.largeurExigee > 1 ? Math.max(equilibre, this.largeurExigee) : equilibre,
+      ELARGISSEMENT_MINIMAL,
+      ELARGISSEMENT_MAXIMAL,
     );
-    if (!dejaEssaye && this.essaisRestants > 0) {
+    if (!this.dejaEssaye(vise) && this.essaisRestants > 0) {
       this.essayer(vise);
       return;
     }
-    const [meilleur] = [...this.echellesEssayees].reduce<readonly [number, number]>(
+    this.affinerOuConclure(elargissement);
+  }
+
+  private affinerOuConclure(elargissement: number): void {
+    const [meilleur, echelle] = [...this.echellesEssayees].reduce<readonly [number, number]>(
       (retenu, essai) => (essai[1] > retenu[1] ? essai : retenu),
       [elargissement, Number.NEGATIVE_INFINITY],
     );
+    const revele = untracked(this.reveleEnProjection);
+    const echelleExigee = revele ? ECHELLE_A_AMELIORER : ECHELLE_MINIMALE_AVEC_RENVOI;
+    const renvoiDeTrop = echelle < echelleExigee && untracked(this.renvoiAffiche) !== null;
+    const voisin = PAS_D_AFFINAGE.map((pas) => arrondi(meilleur - pas)).find(
+      (essai) => essai >= ELARGISSEMENT_MINIMAL && !this.dejaEssaye(essai),
+    );
+    const aAffiner =
+      echelle < ECHELLE_A_AMELIORER && this.largeurExigee === 1 && this.essaisRestants > 0;
+    if (voisin !== undefined && aAffiner && !(revele && renvoiDeTrop)) {
+      this.essayer(voisin);
+      return;
+    }
+    if (renvoiDeTrop) {
+      this.renvoiMasque.set(true);
+      this.reprendreLesEssais();
+      return;
+    }
     this.elargissement.set(meilleur);
+  }
+
+  private dejaEssaye(elargissement: number): boolean {
+    return [...this.echellesEssayees.keys()].some(
+      (essai) => Math.abs(essai - elargissement) <= ECART_ENTRE_ESSAIS,
+    );
   }
 
   private elargirPourLaLargeur(enLargeur: number, plafond: number): void {
@@ -913,6 +1060,7 @@ export class CoursPresentationComponent {
   private essayer(elargissement: number): void {
     this.essaisRestants -= 1;
     this.elargissement.set(elargissement);
+    this.remesurerApresLeRendu();
   }
 
   private observer(

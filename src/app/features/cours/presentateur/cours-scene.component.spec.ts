@@ -40,7 +40,7 @@ import {
   buildVoteQuestion,
 } from '../../../../testing/factories/formations/cours.factory';
 import { buildVisualSlide } from '../../../../testing/factories/formations/visual-slide.factory';
-import type { FluxDouble } from '../../../../testing/factories/formations/sync.factory';
+import type { FluxDouble } from '../../../../testing/factories/formations/hors-ligne/sync.factory';
 import { cibleMarque } from '../../../../testing/dom/marqueurs-dom';
 import {
   attendreAucunFluxApresLaDestruction,

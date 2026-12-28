@@ -1,13 +1,13 @@
 import {
   buildEnvoiReponse,
   buildReponseLibreEnFile,
-} from '../../../../testing/factories/formations/queue.factory';
+} from '../../../../testing/factories/formations/hors-ligne/queue.factory';
 import {
   sansStockageLocal,
   saturationDuStockage,
 } from '../../../../testing/environnement/sans-stockage';
 import { removeKey } from '../participant/storage';
-import { enqueue, flush, pending, type EnvoiReponse } from './queue';
+import { abandonnerLaFile, enqueue, flush, pending, type EnvoiReponse } from './queue';
 
 const CLE = 'fp.file-reponses';
 
@@ -18,6 +18,15 @@ describe('queue', () => {
 
   it('demarre vide', () => {
     expect(pending()).toEqual([]);
+  });
+
+  it('abandonne tout ce qui attend et dit s il y avait quelque chose', () => {
+    enqueue(buildEnvoiReponse());
+    enqueue(buildReponseLibreEnFile());
+
+    expect(abandonnerLaFile()).toBeTrue();
+    expect(pending()).toEqual([]);
+    expect(abandonnerLaFile()).toBeFalse();
   });
 
   it('ne garde que le dernier texte d une meme reflexion d un etudiant, sans toucher a celle d un autre', () => {

@@ -2,19 +2,20 @@ import { expect, test, type Page } from '@playwright/test';
 import type {
   DerouleDuFil,
   SujetDuFil,
-} from '../../src/app/core/adapters/formations/formations-fil';
+} from '../../../src/app/core/adapters/formations/formations-fil';
 import {
   zDerouleResponseDto as derouleServi,
   zSessionResultsResponseDto as rapportServi,
   zSubmitAnswerResponseDto as verdictReponseServi,
   zSujetResponseDto as sujetServi,
-} from '../../contrat/zod.gen';
+} from '../../../contrat/zod.gen';
 import {
   zAuthResponseDto as sessionServie,
   zUserResponseDto as utilisateurServi,
-} from '../../contrat/zod.gen';
-import type { AuthSession } from '../../src/app/core/models/auth.model';
-import { buildAuthSession, buildAuthUser } from '../../src/testing/factories/auth.factory';
+} from '../../../contrat/zod.gen';
+import type { AuthSession } from '../../../src/app/core/models/auth.model';
+import { buildVerdictServi } from '../../../src/testing/factories/formations/reponse-relue.factory';
+import { buildAuthSession, buildAuthUser } from '../../../src/testing/factories/auth.factory';
 import {
   ETAT_EN_COURS,
   intercepterApi,
@@ -25,7 +26,7 @@ import {
   servirLaJonction,
   servirRefus,
   servirSansContenu,
-} from '../fixtures';
+} from '../../fixtures';
 
 const SESSION = '11111111-1111-4111-8111-111111111111';
 const PARTICIPANT = '22222222-2222-4222-8222-222222222222';
@@ -136,12 +137,7 @@ async function installerApiEtudiant(
       }
     } else if (chemin.endsWith(`/sessions/${SESSION}/answers`) && methode === 'POST') {
       reponses += 1;
-      await servirJson(
-        route,
-        verdictReponseServi,
-        { correcte: true, misconception: null, libelleConfusion: null },
-        201,
-      );
+      await servirJson(route, verdictReponseServi, buildVerdictServi(), 201);
     } else {
       await route.continue();
     }

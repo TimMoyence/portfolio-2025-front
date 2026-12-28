@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import {
   zFreeResponseSavedResponseDto as reponseLibreEnregistreeServie,
   zSubmitAnswerResponseDto as verdictReponseServi,
-} from '../../contrat/zod.gen';
+} from '../../../contrat/zod.gen';
 import {
   RAPPEL_DE_SORTIE,
   ETAT_EN_COURS,
@@ -11,8 +11,12 @@ import {
   installerLaSeanceDeSortie,
   remplirLaJonction,
   servirJson,
-} from '../fixtures';
-import type { SeanceDeSortie } from '../fixtures';
+} from '../../fixtures';
+import type { SeanceDeSortie } from '../../fixtures';
+import {
+  buildReponseRelue,
+  buildVerdictServi,
+} from '../../../src/testing/factories/formations/reponse-relue.factory';
 
 const PARTICIPANT = '22222222-2222-4222-8222-222222222222';
 const SEANCE_A = { id: '11111111-1111-4111-8111-111111111111', code: '4821' };
@@ -21,14 +25,12 @@ const TEXTE = 'Le passage du taux annuel au taux mensuel reste flou';
 const CONFUSION = 'Taux annuel divisé par 12';
 const DELAI_ENTREE_MS = 20_000;
 
-const REPONSE_ENREGISTREE = {
+const REPONSE_ENREGISTREE = buildReponseRelue({
   questionId: RAPPEL_DE_SORTIE.id,
   valeur: 'b',
   correcte: false,
-  score: null,
-  details: null,
   libelleConfusion: CONFUSION,
-};
+});
 
 async function installerLaSeance(page: Page, seance: SeanceDeSortie): Promise<void> {
   let repondu = false;
@@ -47,7 +49,7 @@ async function installerLaSeance(page: Page, seance: SeanceDeSortie): Promise<vo
         return servirJson(
           route,
           verdictReponseServi,
-          { correcte: false, misconception: null, libelleConfusion: CONFUSION },
+          buildVerdictServi({ correcte: false, libelleConfusion: CONFUSION }),
           201,
         );
       },

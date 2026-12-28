@@ -141,6 +141,41 @@ export const FORMATIONS: readonly FormationCard[] = [
     description: $localize`:@@formations-list.b1-05.description:Écrire les règles commerciales d’une entreprise avec et, ou, non, si… alors, les nier par les lois de Morgan, dire «\u00a0pour tout\u00a0» ou «\u00a0il existe\u00a0» et trouver le contre-exemple qui suffit, puis contrôler une règle au tableur. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
   }),
   coursEnSeance({
+    slug: 'b1-06-suites-arithmetiques-geometriques',
+    title: $localize`:@@formations-list.b1-06.title:B1-06 — Suites arithmétiques et géométriques`,
+    description: $localize`:@@formations-list.b1-06.description:Prévoir une grandeur qui gagne chaque année le même montant ou le même pourcentage, reconnaître la suite arithmétique ou géométrique, calculer un terme sans passer par tous les autres, puis additionner les termes pour connaître le total versé. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-07-seuils-cumuls-algorithmes',
+    title: $localize`:@@formations-list.b1-07.title:B1-07 — Seuils, cumuls et algorithmes`,
+    description: $localize`:@@formations-list.b1-07.description:Trouver quand une salle sera trop petite ou quand un budget sera dépensé, cumuler des montants jusqu’à un seuil, puis lire et compléter la boucle «\u00a0Tant que\u00a0» qui fait la recherche à votre place. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-08-placer-de-l-argent',
+    title: $localize`:@@formations-list.b1-08.title:B1-08 — Placer de l’argent`,
+    description: $localize`:@@formations-list.b1-08.description:Calculer ce que vaudra un placement à intérêts composés, retrouver la somme à placer aujourd’hui pour en disposer plus tard, chiffrer une épargne faite de versements réguliers, puis comparer deux propositions. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-09-emprunter',
+    title: $localize`:@@formations-list.b1-09.title:B1-09 — Emprunter`,
+    description: $localize`:@@formations-list.b1-09.description:Lire l’offre d’une banque, calculer une annuité constante, séparer les intérêts de la part qui réduit la dette dans un tableau d’amortissement, puis chiffrer ce que le crédit coûte en tout, selon le nombre d’années. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-10-fixer-un-prix',
+    title: $localize`:@@formations-list.b1-10.title:B1-10 — Fixer un prix`,
+    description: $localize`:@@formations-list.b1-10.description:Relier le prix d’une place au nombre de clients par une fonction affine, trouver le sommet de la courbe de recette, puis choisir le prix qui donne le plus grand bénéfice, et comprendre pourquoi ce n’est pas le même. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-11-suivre-une-croissance',
+    title: $localize`:@@formations-list.b1-11.title:B1-11 — Suivre une croissance`,
+    description: $localize`:@@formations-list.b1-11.description:Mesurer à quelle vitesse une activité grandit avec la dérivée, modéliser un décollage par une fonction exponentielle, puis trouver avec le logarithme le moment où un objectif sera atteint. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
+    slug: 'b1-12-epreuve-blanche',
+    title: $localize`:@@formations-list.b1-12.title:B1-12 — Épreuve blanche`,
+    description: $localize`:@@formations-list.b1-12.description:S’entraîner sur un vrai sujet de BTS Comptabilité et gestion, seul et en silence comme le jour de l’examen, puis lire la correction de chaque question, la leçon de chaque erreur et son plan de révision. À suivre en séance accompagnée, avec le code donné par votre formateur.`,
+  }),
+  coursEnSeance({
     slug: 'b2-01-traitement-information-chiffree',
     title: $localize`:@@formations-list.b2.title:B2-01 — Lire et contrôler l’information chiffrée`,
     description: $localize`:@@formations-list.b2.description:Lire, contrôler et expliquer une information chiffrée\u00a0: proportions, pourcentages, évolutions. À suivre en séance accompagnée, avec le code donné par votre formateur.`,

@@ -162,7 +162,7 @@ h2 {
 .slide-chart__group {
   display: flex;
   justify-content: center;
-  gap: min(clamp(0.25rem, 0.7cqi, 0.55rem), 8%);
+  gap: min(clamp(0.35rem, 0.7cqi, 0.55rem), 8%);
   min-width: 0;
   padding-inline: min(clamp(0.3rem, 1.4cqi, 1.1rem), 12%);
 }
@@ -455,7 +455,6 @@ h2 {
 
   .slide-chart__plot {
     grid-template-rows: minmax(figure.$trace-minimal, 1fr) auto;
-    padding-top: 1.75rem;
   }
 }
 

@@ -45,9 +45,7 @@ type VueDuLivret = 'sujet' | 'corrige';
               </p>
             } @else {
               <p class="livret__annonce" data-testid="livret-annonce" i18n="@@livretAnnonceFiches">
-                {{ feuillesEtudiant().length }} fiches · chacune commence sur une nouvelle page,
-                sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et
-                qu’elle n’en reprend aucune réponse&nbsp;; les plus longues en occupent plusieurs
+                {{ feuillesEtudiant().length }} fiches
               </p>
             }
           }

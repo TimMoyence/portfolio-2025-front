@@ -3,6 +3,7 @@ import type {
   EnigmesParticipantResponseDto,
   EtatDEnigme,
   StrategieDefiResponseDto,
+  SubmitAnswerResponseDto,
   SyntheseConceptResponseDto,
 } from '../../../../contrat/types.gen';
 import type { FeuilleEvaluee, QuestionRevelee, TableauEvalue } from '../../content/types';
@@ -10,10 +11,21 @@ import { type EscapedHtml, escapeHtml, safeHtml, VIDE } from '../core/texte/html
 import { chaineDe, estChaineOuNul, estObjet } from '../core/texte/valeurs';
 import type { OptionPublique } from './rendu/projection';
 
+export interface CorrectionServie extends Readonly<
+  Pick<
+    SubmitAnswerResponseDto,
+    'indice' | 'secondEssaiOuvert' | 'calcul' | 'bonneReponse' | 'lecon'
+  >
+> {
+  readonly secondEssaiJuste: boolean | null;
+  readonly leconServie: boolean;
+}
+
 export interface VerdictDeReponse {
   readonly questionId: string;
   readonly correcte: boolean;
   readonly libelleConfusion: string | null;
+  readonly correction?: CorrectionServie;
 }
 
 export type DetailDeVerdict = DetailVerdictResponseDto;
@@ -24,6 +36,7 @@ export interface VerdictDeProduction {
   readonly score: number;
   readonly details: readonly DetailDeVerdict[];
   readonly neSaitPas: boolean;
+  readonly correction?: CorrectionServie;
 }
 
 export interface VerdictDeTentative extends EtatDesEnigmes {

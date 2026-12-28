@@ -14,7 +14,7 @@ import { VERROU_INTER_ONGLETS } from '../app/core/services/verrou-inter-onglets'
 import { NEWSLETTER_PORT } from '../app/core/ports/newsletter.port';
 import { buildAppConfig } from './factories/app-config.factory';
 import { createNewsletterPortStub } from './factories/newsletter.factory';
-import { createVerrouEnMemoire } from './factories/formations/verrou.factory';
+import { createVerrouEnMemoire } from './factories/formations/hors-ligne/verrou.factory';
 
 export interface SetupTestBedOptions extends TestModuleMetadata {
   appConfig?: Partial<AppConfig>;

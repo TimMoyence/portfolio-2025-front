@@ -1,45 +1,32 @@
 import type { ComponentFixture } from '@angular/core/testing';
-import { TestBed } from '@angular/core/testing';
-import type { Observable } from 'rxjs';
-import { isObservable, of, throwError } from 'rxjs';
-import type {
-  FichierTelecharge,
-  ParticipantRapporte,
-  RapportSeance,
-} from '../../../../core/ports/formations.port';
+import { of, throwError } from 'rxjs';
+import type { ParticipantRapporte, RapportSeance } from '../../../../core/ports/formations.port';
 import type {
   RapportQuestionResponseDto as ReponseRapportee,
   RapportReponseLibreResponseDto as ReponseLibreRapportee,
 } from '../../../../../../contrat/types.gen';
 import { LIBELLES_DES_INCIDENTS } from '../../../../core/models/libelles-des-incidents';
-import { FORMATIONS_PORT } from '../../../../core/ports/formations.port';
-import type {
-  ConfusionComptee,
-  DerouleCours,
-  ResultatQuestion,
-  ResultatsSeance,
-} from '../../../../../cours/content/types';
-import {
-  buildNumericQuestion,
-  buildVoteQuestion,
-} from '../../../../../testing/factories/formations/cours.factory';
+import type { ConfusionComptee, ResultatsSeance } from '../../../../../cours/content/types';
 import {
   buildDerouleCours,
-  buildEcranDeroule,
   buildFichierTelecharge,
+  buildLigneDuBilan,
   buildParticipantRapporte,
   buildRapportSeance,
   buildReponseRapportee,
   buildResultatQuestion,
   buildResultatsDeChaqueQuestion,
   buildResultatsSeance,
-  createFormationsPortStub,
 } from '../../../../../testing/factories/formations/formations.factory';
 import { EXTRAIT_DU_B3 } from '../../../../../testing/fixtures/cours-retires/cours-retires';
 import { DELAI_DE_MONTAGE_MS } from '../../../../../testing/briques/briques-montees';
 import { INSTANTANES_DES_COURS_SERVIS } from '../../../../../testing/fixtures/instantanes-des-cours';
 import { lireLesLibelles } from '../../../../../testing/texte/libelles-colles';
-import { setupTestBed } from '../../../../../testing/setup-test-bed';
+import {
+  monterLaSynthese,
+  ouvrirLeDetail,
+  textes,
+} from '../../../../../testing/seance/banc-de-la-synthese';
 import { enoncesDesActivites } from '../../../../shared/slides/session/lecture-ecran';
 import { CoursSyntheseComponent } from './cours-synthese.component';
 
@@ -95,54 +82,9 @@ function rapportDe(
   });
 }
 
-function textes(fixture: Fixture, nom: string): readonly string[] {
-  const racine = fixture.nativeElement as HTMLElement;
-  return [...racine.querySelectorAll(`[data-testid='${nom}']`)].map((element) =>
-    (element.textContent ?? '').trim(),
-  );
-}
-
-async function monter(
-  rapport: RapportSeance | Observable<RapportSeance>,
-  deroule: Observable<DerouleCours> = of(buildDerouleCours()),
-  csv: Observable<FichierTelecharge> = of(buildFichierTelecharge()),
-): Promise<Fixture> {
-  const port = createFormationsPortStub();
-  port.lireResultats.and.returnValue(isObservable(rapport) ? rapport : of(rapport));
-  port.lireDeroule.and.returnValue(deroule);
-  port.telechargerRapportCsv.and.returnValue(csv);
-  setupTestBed({
-    imports: [CoursSyntheseComponent],
-    providers: [{ provide: FORMATIONS_PORT, useValue: port }],
-  });
-  const fixture = TestBed.createComponent(CoursSyntheseComponent);
-  fixture.componentRef.setInput('sessionId', 'S-1');
-  fixture.detectChanges();
-  await fixture.componentInstance.quandStabilise();
-  fixture.detectChanges();
-  return fixture;
-}
-
-function resultatsDe(
-  participants: number,
-  questions: readonly Partial<ResultatQuestion>[],
-): ResultatsSeance {
-  return buildResultatsSeance({
-    participants,
-    questions: questions.map((question) => buildResultatQuestion(question)),
-  });
-}
-
-function monterMalikFace(
-  participants: number,
-  questions: readonly Partial<ResultatQuestion>[],
-): Promise<Fixture> {
-  return monter(rapportDe([MALIK], resultatsDe(participants, questions)));
-}
-
 describe('CoursSyntheseComponent', () => {
   it('classe les etudiants du moins avance au plus avance, sans aucune note', async () => {
-    const fixture = await monter(rapportDe([MALIK, CHLOE, NORA]));
+    const fixture = await monterLaSynthese(rapportDe([MALIK, CHLOE, NORA]));
 
     expect(textes(fixture, 'synthese-nom')).toEqual([
       'Chloe Durand',
@@ -153,8 +95,18 @@ describe('CoursSyntheseComponent', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Score');
   });
 
+  it('garde au bouton d export la largeur de son libellé', async () => {
+    const fixture = await monterLaSynthese(rapportDe([MALIK, NORA]));
+    const racine = fixture.nativeElement as HTMLElement;
+    const page = racine.querySelector<HTMLElement>('.cours-synthese');
+    const bouton = racine.querySelector<HTMLElement>("[data-testid='synthese-export']");
+
+    expect(bouton?.offsetWidth).toBeGreaterThan(0);
+    expect(bouton?.offsetWidth).toBeLessThan((page?.offsetWidth ?? 0) / 2);
+  });
+
   it('affiche les concepts fragiles servis, leur libellé et leur effectif, sans les recompter', async () => {
-    const fixture = await monter(rapportDe([MALIK, NORA, CHLOE]));
+    const fixture = await monterLaSynthese(rapportDe([MALIK, NORA, CHLOE]));
 
     expect(textes(fixture, 'synthese-fragile-concept')).toEqual([
       'Intérêts composés',
@@ -164,7 +116,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('exprime l avancement en pourcentage des questions notées', async () => {
-    const fixture = await monter(rapportDe([MALIK, NORA]));
+    const fixture = await monterLaSynthese(rapportDe([MALIK, NORA]));
 
     expect(textes(fixture, 'synthese-avancement').map((texte) => texte.replace(/\s/g, ''))).toEqual(
       ['25%', '50%'],
@@ -172,7 +124,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('montre les confusions de la seance dans l ordre servi, sans les recompter par question', async () => {
-    const fixture = await monter(
+    const fixture = await monterLaSynthese(
       rapportDe(
         [MALIK],
         buildResultatsSeance({
@@ -190,7 +142,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('garde cinq confusions au plus meme si la seance en sert davantage', async () => {
-    const fixture = await monter(
+    const fixture = await monterLaSynthese(
       rapportDe(
         [MALIK],
         buildResultatsSeance({
@@ -215,72 +167,57 @@ describe('CoursSyntheseComponent', () => {
     ]);
   });
 
-  it('affiche a zero une question a laquelle personne n a repondu', async () => {
-    const fixture = await monterMalikFace(3, [
-      { questionId: 'Q-1' },
-      { questionId: 'Q-2', total: 0, correctes: 0, neSaitPas: 0, confusions: [] },
-    ]);
+  describe('tableau des questions', () => {
+    const TENUE = buildLigneDuBilan({
+      questionId: 'Q-1',
+      enonce: 'Que vaut le capital apres dix ans ?',
+      reussite: '100 % au premier essai',
+      erreurs: null,
+    });
+    const MUETTE = buildLigneDuBilan({
+      questionId: 'Q-2',
+      enonce: 'Quelle valeur acquise ?',
+      reussite: 'Sans réponse',
+      erreurs: null,
+    });
+    const RAPPORT = {
+      ...rapportDe([MALIK]),
+      bilan: { lignes: [TENUE], sansReponse: [MUETTE] },
+    };
 
-    expect(textes(fixture, 'synthese-question-id')).toEqual(['Q-1', 'Q-2']);
-    expect(textes(fixture, 'synthese-question-correctes')).toEqual(['16', '0']);
-    expect(textes(fixture, 'synthese-question-total')).toEqual(['24', '0']);
-    expect(textes(fixture, 'synthese-question-ne-sait-pas')).toEqual(['2', '0']);
-  });
+    it('garde la question a laquelle personne n a repondu, sans aucun identifiant', async () => {
+      const fixture = await monterLaSynthese(RAPPORT);
 
-  describe('tableau des resultats par question', () => {
-    const VOTE = buildVoteQuestion({ id: 'Q-1', enonce: 'Que vaut le capital apres dix ans ?' });
-    const NUMERIQUE = buildNumericQuestion({ id: 'Q-2', enonce: 'Quelle valeur acquise ?' });
-
-    function resultatsDeDeuxQuestions(): ResultatsSeance {
-      return resultatsDe(3, [{ questionId: 'Q-1' }, { questionId: 'Q-2' }]);
-    }
-
-    function derouleDesDeuxQuestions(): DerouleCours {
-      return buildDerouleCours({
-        ecrans: [
-          buildEcranDeroule({ type: 'fp-vote', donnees: { question: VOTE } }),
-          buildEcranDeroule({
-            type: 'questionnaire',
-            donnees: { questions: [{ brique: 'fp-numeric', donnees: { question: NUMERIQUE } }] },
-          }),
-        ],
-      });
-    }
+      expect(textes(fixture, 'synthese-question-libelle')).toEqual([TENUE.enonce, MUETTE.enonce]);
+      expect(textes(fixture, 'synthese-question-reussite')).toEqual([
+        TENUE.reussite,
+        MUETTE.reussite,
+      ]);
+      expect((fixture.nativeElement as HTMLElement).textContent).not.toMatch(/Q-[12]/);
+    });
 
     it('porte une legende', async () => {
-      const fixture = await monter(rapportDe([MALIK], resultatsDeDeuxQuestions()));
+      const fixture = await monterLaSynthese(RAPPORT);
       const legende = (fixture.nativeElement as HTMLElement).querySelector(
         "[data-testid='synthese-questions'] caption",
       );
 
-      expect(legende).not.toBeNull();
       expect(legende?.textContent?.trim()).toContain('question');
     });
 
-    it('nomme chaque question par son enonce au deroule, en gardant son identifiant', async () => {
-      const fixture = await monter(
-        rapportDe([MALIK], resultatsDeDeuxQuestions()),
-        of(derouleDesDeuxQuestions()),
-      );
-
-      expect(textes(fixture, 'synthese-question-libelle')).toEqual([VOTE.enonce, NUMERIQUE.enonce]);
-      expect(textes(fixture, 'synthese-question-id')).toEqual(['Q-1', 'Q-2']);
-    });
-
-    it('nomme la question par son identifiant quand le deroule ne peut pas etre lu', async () => {
-      const fixture = await monter(
-        rapportDe([MALIK], resultatsDeDeuxQuestions()),
+    it('nomme chaque question meme quand le deroule ne peut pas etre lu', async () => {
+      const fixture = await monterLaSynthese(
+        RAPPORT,
         throwError(() => new Error('reseau coupe')),
       );
 
-      expect(textes(fixture, 'synthese-question-libelle')).toEqual([]);
-      expect(textes(fixture, 'synthese-question-id')).toEqual(['Q-1', 'Q-2']);
+      expect(textes(fixture, 'synthese-question-libelle')).toEqual([TENUE.enonce, MUETTE.enonce]);
       expect(textes(fixture, 'synthese-echec')).toEqual([]);
     });
   });
 
-  it('montre au formateur les incidents de chaque poste : heure de Paris, type lisible et contexte', async () => {
-    const fixture = await monter(
+  it('montre au formateur les incidents de chaque poste : heure de Paris et type lisible, sans contexte technique', async () => {
+    const fixture = await monterLaSynthese(
       rapportDe([
         MALIK,
         {
@@ -303,19 +240,17 @@ describe('CoursSyntheseComponent', () => {
       LIBELLES_DES_INCIDENTS.paste_attempt,
     ]);
     expect(textes(fixture, 'synthese-incident-heure')[0]).toContain('10:05:30');
-    expect(textes(fixture, 'synthese-incident-contexte')).toEqual([
-      'champ : reponse, longueur : 42',
-    ]);
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('longueur');
   });
 
   it('ne montre aucune section d incidents quand aucun poste n en a releve', async () => {
-    const fixture = await monter(rapportDe([MALIK, NORA]));
+    const fixture = await monterLaSynthese(rapportDe([MALIK, NORA]));
 
     expect(textes(fixture, 'synthese-incidents')).toEqual([]);
   });
 
   it('marque l etudiant sans aucune reponse au lieu de lui donner un avancement de zero', async () => {
-    const fixture = await monter(rapportDe([MALIK, THEO]));
+    const fixture = await monterLaSynthese(rapportDe([MALIK, THEO]));
 
     const marques = textes(fixture, 'synthese-sans-reponse');
     expect(marques.length).toBe(1);
@@ -338,7 +273,7 @@ describe('CoursSyntheseComponent', () => {
       texte: string,
       screenId = 'B3-01-A3-12-CAHIER-DE-REGLES',
     ): ReponseLibreRapportee {
-      return { screenId, activityId, reponse: texte };
+      return { screenId, activityId, enonce: 'Cahier de règles', reponse: texte };
     }
 
     const ANA = {
@@ -357,7 +292,7 @@ describe('CoursSyntheseComponent', () => {
     };
 
     function monterLeB301(participants: ParticipantRapporte[]): Promise<Fixture> {
-      return monter(rapportDe(participants), of(EXTRAIT_DU_B3.deroule));
+      return monterLaSynthese(rapportDe(participants), of(EXTRAIT_DU_B3.deroule));
     }
 
     it('affiche les réponses libres de chaque étudiant sous son nom, chacune avec sa question', async () => {
@@ -378,17 +313,20 @@ describe('CoursSyntheseComponent', () => {
       ]);
     });
 
-    it('nomme une règle par son activité quand le déroulé ne peut pas être lu', async () => {
-      const fixture = await monter(
+    it('nomme une règle par l énoncé de son écran quand le déroulé ne peut pas être lu', async () => {
+      const fixture = await monterLaSynthese(
         rapportDe([BASILE]),
         throwError(() => new Error('reseau coupe')),
       );
 
-      expect(textes(fixture, 'synthese-libre-question')).toEqual([REGLE_VISUALISER, REGLE_DECIDER]);
+      expect(textes(fixture, 'synthese-libre-question')).toEqual([
+        'Cahier de règles',
+        'Cahier de règles',
+      ]);
     });
 
     it('n affiche aucune section de règles quand le rapport n en porte pas', async () => {
-      const fixture = await monter(rapportDe([MALIK, NORA]));
+      const fixture = await monterLaSynthese(rapportDe([MALIK, NORA]));
 
       expect(
         (fixture.nativeElement as HTMLElement).querySelector("[data-testid='synthese-libres']"),
@@ -416,11 +354,17 @@ describe('CoursSyntheseComponent', () => {
       const LEA = {
         ...etudiant('Lea', []),
         reponsesLibres: [
-          { screenId, activityId, reponse: 'La marge se calcule sur le prix de vente.' },
+          {
+            screenId,
+            activityId,
+            enonce: 'Défi',
+            reponse: 'La marge se calcule sur le prix de vente.',
+          },
         ],
       };
 
-      const fixture = await monter(rapportDe([LEA]), of(deroule));
+      const fixture = await monterLaSynthese(rapportDe([LEA]), of(deroule));
+      ouvrirLeDetail(fixture);
       const question = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
         "[data-testid='synthese-libre-question']",
       );
@@ -445,7 +389,7 @@ describe('CoursSyntheseComponent', () => {
       nom: 'session-4821.csv',
       contenu: new Blob(['﻿prénom;nom'], { type: 'text/csv; charset=utf-8' }),
     });
-    const fixture = await monter(rapportDe([MALIK]), of(buildDerouleCours()), of(csv));
+    const fixture = await monterLaSynthese(rapportDe([MALIK]), of(buildDerouleCours()), of(csv));
 
     exporter(fixture);
     const telecharge = creation.calls.mostRecent().args[0] as Blob;
@@ -462,7 +406,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('signale un export CSV en échec', async () => {
-    const fixture = await monter(
+    const fixture = await monterLaSynthese(
       rapportDe([MALIK]),
       of(buildDerouleCours()),
       throwError(() => new Error('500')),
@@ -474,7 +418,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('L4-F17 · alerte quand le rapport de la seance ne peut pas etre lu', async () => {
-    const fixture = await monter(throwError(() => new Error('reseau coupe')));
+    const fixture = await monterLaSynthese(throwError(() => new Error('reseau coupe')));
 
     expect(textes(fixture, 'synthese-echec')).toEqual([
       "La synthèse n'a pas pu être lue. Rechargez la page, puis réessayez.",
@@ -483,7 +427,7 @@ describe('CoursSyntheseComponent', () => {
   });
 
   it('une seance sans participant affiche un message plutot qu un tableau vide', async () => {
-    const fixture = await monter(rapportDe([]));
+    const fixture = await monterLaSynthese(rapportDe([]));
 
     const racine = fixture.nativeElement as HTMLElement;
     expect(racine.querySelector("[data-testid='synthese-vide']")).toBeTruthy();
@@ -504,21 +448,29 @@ describe('CoursSyntheseComponent', () => {
       it(
         `${prefixe} : sépare chaque libellé de sa valeur, réponses libres comprises`,
         async () => {
+          const resultats = buildResultatsDeChaqueQuestion(servi.ecrans);
           const reponsesLibres = servi.ecrans.flatMap((ecran) =>
             [...enoncesDesActivites(ecran).keys()].map((activityId) => ({
               screenId: ecran.id,
               activityId,
+              enonce: ecran.titre ?? '',
               reponse: 'Je compare les bases avant les pourcentages.',
             })),
           );
-          const fixture = await monter(
-            rapportDe(
-              [{ ...MALIK, reponsesLibres }, NORA, CHLOE, THEO],
-              buildResultatsDeChaqueQuestion(servi.ecrans),
-            ),
+          const fixture = await monterLaSynthese(
+            {
+              ...rapportDe([{ ...MALIK, reponsesLibres }, NORA, CHLOE, THEO], resultats),
+              bilan: {
+                lignes: [],
+                sansReponse: resultats.questions.map(({ questionId }) =>
+                  buildLigneDuBilan({ questionId, erreurs: null }),
+                ),
+              },
+            },
             of(servi),
           );
 
+          ouvrirLeDetail(fixture);
           expect(lireLesLibelles(fixture.nativeElement, VUES_DE_LA_SYNTHESE)).toEqual({
             colles: [],
             vuesAbsentes: [],

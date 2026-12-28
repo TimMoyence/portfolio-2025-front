@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { buildAuthSession, createAuthPortStub } from '../../../testing/factories/auth.factory';
-import { createFluxDouble } from '../../../testing/factories/formations/sync.factory';
+import { createFluxDouble } from '../../../testing/factories/formations/hors-ligne/sync.factory';
 import { reveillerApres } from '../../../testing/environnement/horloge-simulee';
 import { setupTestBed } from '../../../testing/setup-test-bed';
 import { getApiBaseUrl } from '../../core/http/api-config';

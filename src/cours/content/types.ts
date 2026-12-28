@@ -14,6 +14,7 @@ import type {
   MachineEvalueeResponseDto,
   MetadonneesBrique as MetadonneesServies,
   PacingMode as PacingModeServi,
+  PartieResponseDto,
   PhaseDeVote,
   PilotageServiResponseDto,
   ProgressionEnigmeResponseDto,
@@ -136,6 +137,7 @@ export interface EcranContent {
   renvoi?: string;
   cadrageDuRenvoi?: CadrageDuRenvoi;
   pieceJointe?: PieceJointe;
+  partie?: PartieResponseDto;
   ecranSource?: string;
   resoluPar?: readonly string[];
   revelation?: RevelationServie;

@@ -35,6 +35,7 @@ import type {
   WorkedExemple,
 } from '../../../../cours/runtime/blocks/donnees-publiques';
 import type { ResultatsDuFlux } from '../../../../cours/runtime/core/reseau/sync';
+import { buildReponseRelue } from '../../../../testing/factories/formations/reponse-relue.factory';
 import {
   COLONNE_COEFFICIENT_TOILE,
   buildConcept4Definition,
@@ -105,6 +106,7 @@ const RESULTAT = {
   part: 15 / 24,
   sousLeSeuil: false,
   remediation: null,
+  repris: 0,
 } satisfies ResultatQuestion;
 
 const PARCOURS = {
@@ -123,6 +125,8 @@ const PARCOURS = {
   ],
   metadonnees: METADONNEES,
 } satisfies EscapeParcoursPublic;
+
+const SANS_CORRECTION = { calcul: null, bonneReponse: null, lecon: null };
 
 const SPACED = {
   questionId: 'b2-01-r-compensation',
@@ -249,6 +253,7 @@ describe('Contrats figés du cours B2-01 côté front', () => {
         revision: 7,
         reponses: [
           {
+            ...buildReponseRelue(),
             questionId: 'b2-01-a4-feuille-canaux',
             valeur: PRODUCTION,
             correcte: false,
@@ -257,6 +262,7 @@ describe('Contrats figés du cours B2-01 côté front', () => {
             libelleConfusion: 'Taux et valeur confondus.',
           },
           {
+            ...buildReponseRelue(),
             questionId: 'b2-01-a3-vote-hausse-baisse',
             valeur: 'plus-bas-que-le-depart-1a2b3c4d',
             correcte: true,
@@ -534,12 +540,14 @@ describe('Contrats figés du cours B2-01 côté front', () => {
         pilotage: { screenId: 'B2-01-A3-06-INDICE-ET-TAUX-MOYEN', etayage: 1 },
       } satisfies CommandePilotage;
       const production = {
+        ...SANS_CORRECTION,
         correcte: true,
         score: 14 / 17,
         details: [{ cle: 'E2', juste: true, libelleConfusion: null }],
         libelleConfusion: null,
       } satisfies VerdictProduction;
       const tentative = {
+        ...SANS_CORRECTION,
         correcte: false,
         fragment: null,
         tentativesRestantes: 8,

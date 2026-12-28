@@ -9,7 +9,7 @@ export const numeric = `
   margin-bottom: var(--fp-s-3);
   padding-bottom: var(--fp-s-2);
   color: var(--fp-texte-fort);
-  font-size: calc(1.25rem * var(--fp-echelle));
+  font-size: var(--fp-titre-serre, calc(1.25rem * var(--fp-echelle)));
   line-height: 1.3;
 }
 

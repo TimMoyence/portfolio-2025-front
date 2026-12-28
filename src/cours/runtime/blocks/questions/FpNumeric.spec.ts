@@ -2,6 +2,7 @@ import {
   buildNumericQuestion,
   buildVerdictDeReponse,
 } from '../../../../testing/factories/formations/cours.factory';
+import { SANS_RETOUR } from '../../../../testing/factories/formations/reponse-relue.factory';
 import { attendreUneRegionLive } from '../../../../testing/briques/assertions-briques';
 import { ROLES_DE_MONTAGE } from '../../../../testing/briques/briques-montees';
 import {
@@ -261,6 +262,17 @@ describe('FpNumeric', () => {
     expect(champDe(hote)?.getAttribute('data-correction')).toBe('fausse');
 
     hote.verdict = buildVerdictDeReponse({ questionId: QUESTION_NOTEE.id, correcte: true });
+    expect(champDe(hote)?.getAttribute('data-correction')).toBe('juste');
+  });
+
+  it('LEC-6 · marque juste un nombre trouvé au second essai', () => {
+    hote.corrige = CORRIGE;
+    hote.verdict = buildVerdictDeReponse({
+      questionId: QUESTION_NOTEE.id,
+      correcte: false,
+      correction: { ...SANS_RETOUR, secondEssaiJuste: true },
+    });
+
     expect(champDe(hote)?.getAttribute('data-correction')).toBe('juste');
   });
 

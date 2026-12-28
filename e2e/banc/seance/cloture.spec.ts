@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { RapportSeance } from '../../../src/app/core/ports/formations.port';
 import {
   avancerLePupitre,
   cloturerDepuisLePupitre,
@@ -45,13 +46,17 @@ test.describe('Banc — clôture et synthèse', () => {
     }
     await expect(page.getByTestId('presentateur-participants-nombre')).toHaveText(String(POSTES));
 
+    const rapport = page.waitForResponse((reponse) => reponse.url().endsWith('/results'));
     await cloturerDepuisLePupitre(page, seance, postes);
+    const { bilan } = (await (await rapport).json()) as RapportSeance;
 
     await expect(page.getByTestId('synthese-ligne')).toHaveCount(POSTES);
-    const ligne = page.getByTestId('synthese-question-ligne').filter({
-      has: page.getByTestId('synthese-question-id').filter({ hasText: vote.activiteId }),
-    });
-    await expect(ligne.getByTestId('synthese-question-total')).toHaveText(String(POSTES));
+    expect(bilan.lignes.map(({ questionId }) => questionId)).toEqual([vote.activiteId]);
+    await page.getByTestId('synthese-detail').locator('summary').click();
+    const synthese = page.locator('.cours-synthese');
+    await expect(synthese).toContainText(bilan.lignes[0].enonce);
+    await expect(synthese).toContainText(bilan.lignes[0].reussite);
+    await expect(synthese).not.toContainText(vote.activiteId);
 
     await Promise.all(postes.map((poste) => poste.context().close()));
   });

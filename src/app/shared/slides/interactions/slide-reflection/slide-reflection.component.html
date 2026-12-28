@@ -27,8 +27,7 @@
           data-testid="slide-reflection-apercu"
           i18n="@@slideReflectionApercu"
         >
-          Aperçu&nbsp;: aucune séance n’est ouverte. Cette réflexion reste sur cet écran, elle n’est
-          ni envoyée ni conservée.
+          Aperçu&nbsp;: rien n’est envoyé.
         </p>
       } @else if (figee()) {
         @if (modifiable()) {
@@ -71,41 +70,29 @@
               <span i18n="@@slideReflectionSaved">Réflexion enregistrée.</span>
             }
             @case ('attente_reseau') {
-              <span i18n="@@slideReflectionAttenteReseau"
-                >En attente de réseau&nbsp;: la réflexion est gardée sur cet appareil et partira au
-                retour de la connexion.</span
-              >
+              <span i18n="@@slideReflectionAttenteReseau">Hors ligne&nbsp;: réflexion gardée.</span>
             }
             @case ('attente_limite') {
-              <span i18n="@@slideReflectionAttenteLimite"
-                >Le serveur limite les envois&nbsp;: la réflexion est gardée sur cet appareil et
-                repartira d’elle-même.</span
-              >
+              <span i18n="@@slideReflectionAttenteLimite">Réflexion gardée, envoi en attente.</span>
             }
             @case ('ecran_non_servi') {
-              <span i18n="@@slideReflectionEcranNonServi"
-                >Cet écran n’est pas encore ouvert&nbsp;: la réflexion est gardée sur cet appareil
-                et repartira dès que le formateur y arrivera.</span
-              >
+              <span i18n="@@slideReflectionEcranNonServi">Réflexion gardée, envoi en attente.</span>
             }
             @case ('seance_non_demarree') {
               <span i18n="@@slideReflectionSeanceNonDemarree"
-                >La séance n’a pas encore démarré&nbsp;: cette réflexion n’a pas été
-                enregistrée.</span
+                >Non enregistrée&nbsp;: la séance n’a pas encore démarré.</span
               >
             }
             @case ('seance_terminee') {
               <span i18n="@@slideReflectionSeanceTerminee"
-                >La séance est terminée&nbsp;: cette réflexion n’a pas été enregistrée.</span
+                >Non enregistrée&nbsp;: la séance est terminée.</span
               >
             }
             @case ('phase_fermee') {
               <span>{{ phaseFermeeNonEnregistree }}</span>
             }
             @case ('echec') {
-              <span i18n="@@slideReflectionSaveFailed"
-                >Échec d’enregistrement&nbsp;: nouvelle tentative nécessaire.</span
-              >
+              <span i18n="@@slideReflectionSaveFailed">Non enregistrée&nbsp;: réessayez.</span>
             }
           }
         }

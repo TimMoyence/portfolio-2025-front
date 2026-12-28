@@ -80,7 +80,7 @@ function verdictFaux(verdict: Partial<VerdictDeTentative>): VerdictDeTentative {
   return buildVerdictDeTentative({ correcte: false, fragment: null, ...verdict });
 }
 
-const A_CHERCHER = 'Ce n’est pas encore cela\u00a0: relisez l’énoncé et proposez autre chose';
+const A_CHERCHER = 'Pas encore\u00a0: relisez l’énoncé';
 
 function seuilManqueUneFois(): VerdictDeTentative {
   return verdictFaux({
@@ -316,7 +316,7 @@ describe('FpEscape', () => {
     ];
     expect(etats(hote)).toEqual(['epuisee', 'ouverte', 'verrouillee']);
     expect(libelleOmbre(hote, 'epuisee')).toBe(
-      'Tentatives épuisées\u00a0: l’énigme suivante s’ouvre, sans fragment',
+      'Tentatives épuisées\u00a0: énigme suivante, sans fragment',
     );
   });
 
@@ -412,9 +412,7 @@ describe('FpEscape', () => {
     expect(libelleOmbre(hote, 'annonce')).toBe(
       'Parcours terminé sans tous les fragments, le code reste incomplet\u00a0: TRES·',
     );
-    expect(libelleOmbre(hote, 'epuisee')).toBe(
-      'Tentatives épuisées\u00a0: cette dernière énigme ne livre pas son fragment',
-    );
+    expect(libelleOmbre(hote, 'epuisee')).toBe('Tentatives épuisées, sans fragment');
   });
 
   it('reprend la progression servie apres rechargement', () => {
@@ -516,7 +514,7 @@ describe('FpEscape', () => {
   it('signale le budget annonce depasse sans rien fermer', () => {
     jasmine.clock().tick(BUDGET_MS);
     expect(noeudOmbre(hote, 'minuteur')?.getAttribute('data-echu')).toBe('true');
-    expect(libelleOmbre(hote, 'echeance')).toContain('rien ne se ferme');
+    expect(libelleOmbre(hote, 'echeance')).toContain('vous pouvez continuer');
     expect(noeudOmbre(hote, 'saisie')).not.toBeNull();
   });
 

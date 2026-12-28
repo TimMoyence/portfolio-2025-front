@@ -7,7 +7,7 @@ import {
 } from '../../../../../../testing/page/montage-d-instantane';
 import { SlideArbreComponent } from './slide-arbre.component';
 
-const ARBRE_DES_PAIEMENTS = 'B2-09-A2-04-ARBRE-EXEMPLE';
+const ARBRE_DES_PAIEMENTS = 'B2-09-A2-03-ARBRE-PAIEMENTS';
 const TETE = '[data-testid="slide-arbre-tete"]';
 const FEUILLE = '[data-testid="slide-arbre-feuille"]';
 

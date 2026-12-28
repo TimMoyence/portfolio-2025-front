@@ -6,9 +6,11 @@ import { firstValueFrom, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
   buildAnnotationFormateur,
+  buildBilanDeSeance,
   buildEtatParticipant,
   buildFichierTelecharge,
   buildParticipantDeSeance,
+  buildQuestionDuBilan,
   buildRapportSeance,
   buildRegleNotation,
   buildReponseLibreFormateur,
@@ -47,6 +49,7 @@ import type {
 } from '../../ports/formations.port';
 import {
   ActionSurLePosteRefusee,
+  BilanRefuse,
   FORMATIONS_PORT,
   limiteDuRefus,
   PieceJointeRefusee,
@@ -328,6 +331,77 @@ describe('FormationsHttpAdapter', () => {
       );
 
       attendreLAttenteCommune(refus, 'indisponible');
+    });
+    describe('LEC-4 · bilan du participant', () => {
+      const URL_BILAN = `${URL_SEANCE}/bilan`;
+      const effacee = buildProblemeHttp({ status: 404, code: 'SEANCE_EFFACEE' });
+
+      const refusDuBilan = (
+        lecture: Observable<unknown>,
+        url: string,
+        repondre: (requete: TestRequest) => void,
+      ): Promise<unknown> => {
+        const refus = new Promise<unknown>((rendre) => lecture.subscribe({ error: rendre }));
+        repondre(attendre(url, 'GET'));
+        return refus;
+      };
+
+      it('lireBilan GETe le bilan avec l en-tete de participant', () => {
+        const bilan = buildBilanDeSeance({ acquis: [buildQuestionDuBilan()] });
+        const recus: unknown[] = [];
+        adapter.lireBilan(SESSION_ID, JETON).subscribe((recu) => recus.push(recu));
+        const requete = attendre(URL_BILAN, 'GET');
+
+        expect(requete.request.headers.get(ENTETE_JETON)).toBe(JETON);
+
+        requete.flush(bilan);
+
+        expect(recus).toEqual([bilan]);
+      });
+
+      it('telechargerBilan GETe le PDF avec l en-tete de participant', () => {
+        expect(telecharge(adapter.telechargerBilan(SESSION_ID, JETON), `${URL_BILAN}/pdf`)).toEqual(
+          {
+            recus: [FICHIER],
+            jeton: JETON,
+            reponse: 'blob',
+          },
+        );
+      });
+
+      it('dit la séance effacée, à la lecture comme au téléchargement', async () => {
+        const statut = { status: 404, statusText: 'Not Found' };
+        const lecture = await refusDuBilan(
+          adapter.lireBilan(SESSION_ID, JETON),
+          URL_BILAN,
+          (requete) => requete.flush(effacee, statut),
+        );
+        const pdf = await refusDuBilan(
+          adapter.telechargerBilan(SESSION_ID, JETON),
+          `${URL_BILAN}/pdf`,
+          (requete) =>
+            requete.flush(
+              new Blob([JSON.stringify(effacee)], { type: 'application/problem+json' }),
+              statut,
+            ),
+        );
+
+        for (const refus of [lecture, pdf]) {
+          expect(refus).toBeInstanceOf(BilanRefuse);
+          expect((refus as BilanRefuse).motif).toBe('effacee');
+        }
+      });
+
+      it('dit le bilan indisponible sur une coupure du réseau', async () => {
+        const refus = await refusDuBilan(
+          adapter.lireBilan(SESSION_ID, JETON),
+          URL_BILAN,
+          (requete) => requete.error(new ProgressEvent('error')),
+        );
+
+        expect(refus).toBeInstanceOf(BilanRefuse);
+        expect((refus as BilanRefuse).motif).toBe('indisponible');
+      });
     });
   });
 
@@ -741,6 +815,33 @@ describe('FormationsHttpAdapter', () => {
     });
   });
 
+  const RETOUR = {
+    indice: 'Comparez à la valeur de départ.',
+    secondEssaiOuvert: true,
+    calcul: null,
+    bonneReponse: null,
+    lecon: null,
+  };
+
+  it('reprendre POSTe le second essai sur sa propre route et rend le calcul servi', () => {
+    const reponse = { questionId: 'Q-CAP-03', valeur: 1338.23, dureeMs: 42000 };
+    const correction = {
+      ...RETOUR,
+      indice: null,
+      secondEssaiOuvert: false,
+      calcul: '1 000 × 1,06⁵',
+    };
+    const recus: VerdictReponse[] = [];
+
+    adapter.reprendre(SESSION_ID, JETON, reponse).subscribe((verdict) => recus.push(verdict));
+
+    const req = attendre(`${URL_SEANCE}/second-essai`, 'POST');
+    expect(req.request.headers.get(ENTETE_JETON)).toBe(JETON);
+    expect(req.request.body).toEqual(reponse);
+    req.flush({ correcte: true, misconception: null, libelleConfusion: null, ...correction });
+    expect(recus).toEqual([{ reussite: true, libelleConfusion: null, correction }]);
+  });
+
   it('repondre POSTe la reponse sur answers avec l en-tete de participant', () => {
     const reponse = { questionId: 'Q-CAP-03', valeur: 1338.23, dureeMs: 42000 };
 
@@ -749,10 +850,10 @@ describe('FormationsHttpAdapter', () => {
     const req = attendre(`${URL_SEANCE}/answers`, 'POST');
     expect(req.request.headers.get(ENTETE_JETON)).toBe(JETON);
     expect(req.request.body).toEqual(reponse);
-    req.flush({ correcte: true, misconception: null, libelleConfusion: null });
+    req.flush({ correcte: true, misconception: null, libelleConfusion: null, ...RETOUR });
   });
 
-  it('repondre traduit le correcte du serveur en reussite et ne rend que ca avec le libelle de confusion', () => {
+  it('repondre traduit le correcte du serveur en reussite et ne rend que ca, le libelle de confusion et le retour servi', () => {
     const recus: VerdictReponse[] = [];
 
     adapter
@@ -763,10 +864,15 @@ describe('FormationsHttpAdapter', () => {
       correcte: false,
       misconception: 'interet-simple',
       libelleConfusion: 'Intérêts simples au lieu de composés',
+      ...RETOUR,
     });
 
     expect(recus).toEqual([
-      { reussite: false, libelleConfusion: 'Intérêts simples au lieu de composés' },
+      {
+        reussite: false,
+        libelleConfusion: 'Intérêts simples au lieu de composés',
+        correction: RETOUR,
+      },
     ]);
   });
 
@@ -783,11 +889,12 @@ describe('FormationsHttpAdapter', () => {
       correcte: false,
       misconception: null,
       libelleConfusion: null,
+      ...RETOUR,
       solution: 1338.23,
     });
 
     expect(erreurs).toEqual([jasmine.any(Error)]);
-    expect(recus).toEqual([{ reussite: false, libelleConfusion: null }]);
+    expect(recus).toEqual([{ reussite: false, libelleConfusion: null, correction: RETOUR }]);
   });
 
   describe('refus d une reponse', () => {
@@ -1144,6 +1251,11 @@ describe('FormationsHttpAdapter', () => {
 
       const cas: readonly (readonly [number, string | undefined, MotifRefusReponse])[] = [
         [409, 'REPONSE_DEJA_ENREGISTREE', 'deja-repondue'],
+        [409, 'SECOND_ESSAI_DEJA_ENVOYE', 'deja-repondue'],
+        [409, 'REPONSE_DEJA_JUSTE', 'deja-repondue'],
+        [409, 'VERDICT_RETENU', 'deja-repondue'],
+        [409, 'SECOND_ESSAI_IMPOSSIBLE', 'deja-repondue'],
+        [409, 'PREMIERE_REPONSE_ABSENTE', 'refusee'],
         [409, 'ENIGME_DEJA_RESOLUE', 'deja-repondue'],
         [409, 'SEANCE_NON_DEMARREE', 'seance-non-demarree'],
         [409, 'SEANCE_TERMINEE', 'seance-terminee'],

@@ -31,6 +31,10 @@ export interface VoteResultats {
   readonly parOption: Readonly<Record<string, number>>;
 }
 
+function histogramme(barres: EscapedHtml): EscapedHtml {
+  return safeHtml`<div class="fp-vote__histogramme" data-testid="histogramme">${barres}</div>`;
+}
+
 function projeter(valeur: VoteQuestionPublique | null): VoteQuestionPublique | null {
   if (valeur === null) {
     return null;
@@ -116,6 +120,11 @@ export class FpVote extends FpVerdicts {
     return this.resultatsDeLaJumelle;
   }
 
+  protected override preparerLaReprise(questionId: string): void {
+    super.preparerLaReprise(questionId);
+    this.choix.delete(questionId);
+  }
+
   protected verdictAttendu(questionId: string): boolean {
     return questionId === this.principale?.id || questionId === this.jumelle?.id;
   }
@@ -169,10 +178,11 @@ export class FpVote extends FpVerdicts {
     const proposees = this.presentateur() ? question.options : this.toutesLesOptions(question);
     const correction = this.corrections.get(question.id) ?? null;
     const bonneOption = correction?.optionId ?? null;
+    const barres = this.barresProjetees(question, bonneOption);
     return safeHtml`<fieldset class="fp-vote__options">
         <legend class="fp-enonce">${escapeHtml(question.enonce)}</legend>
         <div class="fp-vote__corps">
-          ${proposees.map((option) => this.bouton(question, option, bonneOption))}
+          ${barres ?? proposees.map((option) => this.bouton(question, option, bonneOption))}
         </div>
       </fieldset>
       ${this.presentateur() ? this.suiviProjete(question) : this.suiviEtudiant(question)}
@@ -199,10 +209,26 @@ export class FpVote extends FpVerdicts {
 
   private suiviProjete(question: VoteQuestionPublique): EscapedHtml {
     const resultats = this.resultatsDe(question);
-    if (!this.revelee() && !this.cloture) {
-      return this.decompte(resultats);
+    const vide = this.votesMontres() && !resultats?.total;
+    return safeHtml`${vide ? histogramme(VIDE) : VIDE}${this.decompte(resultats)}`;
+  }
+
+  private votesMontres(): boolean {
+    return this.presentateur() && (this.revelee() || this.cloture);
+  }
+
+  private barresProjetees(
+    question: VoteQuestionPublique,
+    bonneOption: string | null,
+  ): EscapedHtml | null {
+    const resultats = this.resultatsDe(question);
+    if (!this.votesMontres() || !resultats?.total) {
+      return null;
     }
-    return safeHtml`${this.histogramme(question, resultats)}${this.decompte(resultats)}`;
+    const barres = this.toutesLesOptions(question).map((option) =>
+      this.barre(option, part(resultats.parOption[option.id] ?? 0, resultats.total), bonneOption),
+    );
+    return histogramme(safeHtml`${barres}`);
   }
 
   bind(racine: ShadowRoot): void {
@@ -220,6 +246,9 @@ export class FpVote extends FpVerdicts {
     }
     if (this.enApercu()) {
       return true;
+    }
+    if (this.auSecondEssai(question.id)) {
+      return !this.cloture;
     }
     const repondue =
       (this.choix.has(question.id) && this.erreur === null) || this.recus.a(question.id);
@@ -259,6 +288,7 @@ export class FpVote extends FpVerdicts {
       questionId: question.id,
       valeur,
       dureeMs: this.depuisAffichage(),
+      ...this.essaiEnvoye(question.id),
     });
     this.refresh();
   }
@@ -270,20 +300,11 @@ export class FpVote extends FpVerdicts {
     return safeHtml`<p class="fp-vote__decompte" data-testid="decompte">${escapeHtml(this.texte('pulse-total'))} ${resultats.total}</p>`;
   }
 
-  private barre({ id, libelle }: OptionPublique, partDesVotes: number): EscapedHtml {
-    return safeHtml`<div class="fp-vote__barre" data-testid="barre" data-option="${escapeHtml(id)}"><span class="fp-vote__barre__libelle" data-testid="barre-libelle">${escapeHtml(libelle)}</span><span class="fp-vote__barre__piste"><span class="fp-vote__barre__valeur" data-testid="barre-valeur" style="width:${partDesVotes * 100}%"></span></span><span class="fp-vote__barre__pourcentage">${escapeHtml(formaterPart(partDesVotes))}</span></div>`;
-  }
-
-  private histogramme(
-    question: VoteQuestionPublique,
-    resultats: VoteResultats | null,
+  private barre(
+    { id, libelle }: OptionPublique,
+    partDesVotes: number,
+    bonneOption: string | null,
   ): EscapedHtml {
-    if (!resultats || resultats.total === 0) {
-      return safeHtml`<div class="fp-vote__histogramme" data-testid="histogramme"></div>`;
-    }
-    const barres = this.toutesLesOptions(question).map((option) =>
-      this.barre(option, part(resultats.parOption[option.id] ?? 0, resultats.total)),
-    );
-    return safeHtml`<div class="fp-vote__histogramme" data-testid="histogramme">${barres}</div>`;
+    return safeHtml`<div class="fp-vote__barre" data-testid="barre" data-option="${escapeHtml(id)}"${marqueDOption(id, bonneOption, false)}><span class="fp-vote__barre__libelle" data-testid="barre-libelle">${escapeHtml(libelle)}</span><span class="fp-vote__barre__piste"><span class="fp-vote__barre__valeur" data-testid="barre-valeur" style="width:${partDesVotes * 100}%"></span></span><span class="fp-vote__barre__pourcentage">${escapeHtml(formaterPart(partDesVotes))}</span></div>`;
   }
 }

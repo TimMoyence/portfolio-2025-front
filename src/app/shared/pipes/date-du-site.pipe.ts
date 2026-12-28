@@ -18,6 +18,13 @@ export const dateDuSite = auFuseauDuSite({ dateStyle: 'long' });
 
 export const heureDuSite = auFuseauDuSite({ timeStyle: 'medium' });
 
+const heureEtMinutes = auFuseauDuSite({ timeStyle: 'short' });
+
+export function heureCourteDuSite(instant: string, locale: string): string {
+  const heure = heureEtMinutes(instant, locale);
+  return locale.startsWith('fr') ? heure.replace(':', '\u00a0h\u00a0') : heure;
+}
+
 const FORMATS_DE_JOUR = {
   entier: auFuseauDuSite({ dateStyle: 'full' }),
   court: auFuseauDuSite({ day: 'numeric', month: 'short' }),

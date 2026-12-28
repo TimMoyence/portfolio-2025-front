@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "a02a065722f7db3a537f1ef007d644a42fbebfa26d1c86d5cc9afdba38cd6899",
+  "empreinte": "0b257e260651405556499ce18c32068498683249c5ae27b0b6d347874a4bede5",
   "sujet": {
     "id": "b2-05-mathematiques-financieres",
     "titre": "Mathématiques financières : placer, emprunter",
@@ -52,6 +52,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -82,6 +86,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -119,6 +127,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -182,6 +194,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -239,6 +255,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -279,6 +299,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -307,6 +331,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -364,6 +392,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -403,6 +435,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -449,6 +485,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -502,6 +542,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -594,7 +638,11 @@
             }
           ]
         },
-        "renvoi": "B2-05-A1-05-DOSSIER"
+        "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-11-TABLEUR-PLACEMENT",
@@ -720,6 +768,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -740,6 +792,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -774,7 +830,11 @@
             }
           }
         },
-        "renvoi": "B2-05-A1-05-DOSSIER"
+        "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-02-ILLUSTRATION-VERSEMENTS",
@@ -802,6 +862,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -858,6 +922,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -911,6 +979,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1003,7 +1075,11 @@
             }
           ]
         },
-        "renvoi": "B2-05-A1-05-DOSSIER"
+        "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-06-TABLEUR-EPARGNE",
@@ -1109,6 +1185,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1129,6 +1209,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1193,6 +1277,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1230,6 +1318,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1275,6 +1367,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1332,6 +1428,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1377,6 +1477,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1423,6 +1527,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1476,6 +1584,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1568,7 +1680,11 @@
             }
           ]
         },
-        "renvoi": "B2-05-A1-05-DOSSIER"
+        "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-07-TABLEAU-AMORTISSEMENT",
@@ -1730,6 +1846,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1750,6 +1870,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1777,6 +1901,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1794,7 +1922,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",
@@ -1860,6 +1987,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1915,6 +2046,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Chacun répond sans calculatrice.\n• Piège : prendre le taux (0,02) pour la raison ; tout l’acte 1 repose sur ce coefficient.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -1988,6 +2123,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Rappeler en une phrase le B2-04 : le plan à cinq ans est prêt ; Hélène monte maintenant le dossier de financement du second atelier.\n• Annoncer le plan : un rappel rapide du B2-01 et du B2-04, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo pour finir.\n• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2031,6 +2170,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Dire où chaque acquis resservira : la réciproque pour actualiser, le nombre de termes pour les annuités.\n• Correction de « Par 0,8 » : 1 ÷ 1,25.\n• Correction de « Cinq termes » : 4 − 0 + 1.",
         "diffusion": "seance",
@@ -2154,6 +2297,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis servira à calculer la somme à placer aujourd’hui ? » La réciproque : on divise par le coefficient.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2218,6 +2365,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois lignes du plan : placer une fois, placer chaque année, emprunter.\n• Relier aux notions du jour : une ligne du dossier par notion.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2265,6 +2416,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un placement surestimé, et le chantier manque d’argent ; un emprunt sous-estimé, et les annuités pèsent sur la trésorerie pendant cinq ans.\n• Question 1 : faire dire que les intérêts de la deuxième année portent aussi sur ceux de la première.\n• Question 2 : faire dire que chaque versement ne rapporte pas pendant la même durée.\n• Question 3 : faire émerger qu’une annuité paie aussi des intérêts ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2299,6 +2454,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lire : « 3 % pendant 10 ans, est-ce 30 % ? » Laisser venir les intérêts des intérêts.",
         "diffusion": "catalogue",
@@ -2364,6 +2523,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : × 1,03, jamais × 0,03.\n• Relier au B2-04 : le capital placé est une suite géométrique de raison 1 + t.\n• Lien au dossier : « La trésorerie d’Hélène, placée combien d’années avant le chantier ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2409,6 +2572,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « 1 210 € dans deux ans, combien aujourd’hui ? » On divise : la valeur actuelle est plus petite.",
         "diffusion": "catalogue",
@@ -2462,6 +2629,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Faire répéter le moyen mnémotechnique : vers le futur, on multiplie ; vers le présent, on divise.\n• Relier au vote de rappel : annuler une hausse, c’est diviser par son coefficient ; actualiser, c’est annuler n hausses.\n• Faire taper la formule sans $ sur un poste volontaire, puis la recopier : la colonne se fige, l’erreur fixe la règle.",
         "diffusion": "catalogue",
@@ -2522,6 +2693,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur l’écart avec les intérêts simples (étape 4) et sur le sens de l’actualisation (étape 5).\n• Transition : « À vous, sur la trésorerie d’Hélène : exercice 1. »",
         "diffusion": "seance",
@@ -2622,6 +2797,10 @@
           ]
         },
         "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire le capital, le taux décimal et la durée avant de calculer ; dire, pour chaque question, s’il faut capitaliser ou actualiser.\n• Pièges : taux pris pour le coefficient ; intérêts simples ; une année de trop ; multiplier pour actualiser.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer tout le placement par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2873,6 +3052,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de C3, puis ce qu’elle devient en C4 une fois recopiée.\n• Erreurs à chercher : =C2*$G$1 (le taux seul) ; G1 sans $ : la colonne reste bloquée à 41 000 ; des intérêts toujours égaux à 1 000 €.\n• Papier : formules écrites sur la copie, puis les valeurs à la calculatrice.\n• Projeter la feuille d’un poste volontaire, relire la formule de C3 et montrer les $ qui la font recopier.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3046,6 +3229,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la trace écrite A1-08 sur le sens de l’actualisation après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -3087,6 +3274,10 @@
           }
         },
         "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Le versement de fin 2030 rapporte-t-il des intérêts avant fin 2030 ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -3128,6 +3319,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Trois versements de 1 000 €, donc 3 000 € ? » Non : chacun a rapporté selon sa durée.",
         "diffusion": "catalogue",
@@ -3192,6 +3387,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire tracer au tableau une frise de 2026 à 2030, une flèche par versement jusqu’à fin 2030.\n• Faire répéter le moyen mnémotechnique : « × (1 + t), puis + a » : l’épargne de l’an passé grossit, puis le versement arrive.\n• Question : « Le total des intérêts, c’est la dernière ligne de la colonne ? » Non : une somme.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3251,6 +3450,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur les durées (étape 1) et sur l’écart avec la durée pleine (étape 5).\n• Transition : « À vous, sur l’épargne des machines : exercice 3. »",
         "diffusion": "seance",
@@ -3351,6 +3554,10 @@
           ]
         },
         "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : dessiner la frise des cinq versements et écrire sous chacun sa durée de placement.\n• Pièges : chaque versement placé cinq ans ; versements additionnés sans intérêts ; intérêts simples.\n• Papier : exercice 3 du livret.\n• Transition : « Faisons tenir l’épargne dans un tableau : exercice 4. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3586,6 +3793,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : dire en français la formule de B3, puis l’écrire sur papier.\n• Erreurs à chercher : =B2+$H$1 (pas d’intérêts) ; F1 ou H1 sans $ ; =C6 pour le total.\n• Papier : formules écrites sur la copie, puis les valeurs à la calculatrice.\n• Projeter la feuille d’un poste volontaire ; comparer B6 à la réponse de l’exercice 3.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3748,6 +3959,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la frise des versements de la trace écrite A2-02.",
         "diffusion": "seance",
         "seuil": null,
@@ -3819,6 +4034,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• 2 min : faire décrire les deux couleurs avant de lire la légende.\n• Question : « La hauteur totale de chaque barre change-t-elle ? » Non : c’est l’annuité, constante.\n• Transition : « Pourquoi les intérêts baissent-ils ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3862,6 +4081,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Correction de « 11 000 € » : l’annuité moins les intérêts.\n• Correction de « 1 200 € » : le total remboursé moins le capital.",
         "diffusion": "seance",
@@ -3967,6 +4190,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « L’annuité ne change pas : pourquoi les intérêts baissent-ils ? » Le capital dû baisse.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4031,6 +4258,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Remplir au tableau la première ligne de l’exemple, puis la deuxième : faire dire sur quel capital portent les intérêts.\n• Faire répéter le moyen mnémotechnique : les intérêts d’abord, le reste rembourse.\n• Prévenir : l’amortissement d’un emprunt n’a rien à voir avec la dotation aux amortissements d’une immobilisation.\n• Lien au dossier : « L’emprunt d’Hélène, 60 000 € : combien d’intérêts la première année ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4082,6 +4313,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Avant de lire : faire calculer 3 × 3 672,09 au tableau, puis demander combien on paie en plus.",
         "diffusion": "catalogue",
@@ -4135,6 +4370,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Faire répéter le moyen mnémotechnique : VPM prend le capital avec un signe moins.\n• Faire taper VPM sans le signe moins sur un poste volontaire : l’annuité sort négative, l’erreur fixe la règle.\n• Question : « Le coût du crédit, c’est ce que je rembourse ? » Non : ce que je rembourse en plus.",
         "diffusion": "catalogue",
@@ -4195,6 +4434,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur la base des intérêts de l’année 2 (étape 3) et sur le coût (étape 4).\n• Transition : « À vous, sur l’emprunt d’Hélène : exercice 5. »",
         "diffusion": "seance",
@@ -4295,6 +4538,10 @@
           ]
         },
         "renvoi": "B2-05-A1-05-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire C, t et n, puis poser la formule de l’annuité sans l’effectuer.\n• Pièges : 60 000 ÷ 5 ; intérêts toujours sur 60 000 € ; total remboursé pris pour le coût ; VPM sans signe moins.\n• Papier : exercice 5 du livret.\n• Transition : « L’annuité est trouvée : remplissons le tableau d’amortissement, exercice 6. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4582,6 +4829,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : dire en français comment passer d’une ligne à la suivante.\n• Pièges : intérêts sur 60 000 € chaque année ; annuité écrite comme amortissement.\n• Papier : tableau du livret, rempli à la main, calculs arrondis au centime.\n• Projeter le tableau juste, ligne par ligne ; faire lire la colonne des intérêts de haut en bas.\n• Transition : « Faisons le point sur les emprunts. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4783,6 +5034,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4816,6 +5071,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « 1 102,50 € » : 1 000 × 1,05².\n• Correction de « 1 000 € » : 1 210 ÷ 1,1².\n• Correction de « Non » : 3 060,40 €, intérêts compris.\n• Correction de « Ils baissent » : le capital restant dû diminue.",
         "diffusion": "seance",
@@ -5142,7 +5401,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",
@@ -5209,6 +5467,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5243,7 +5505,11 @@
         "titre": "Rappel : un capital qui gagne 2 % par an",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-02-ACCROCHE",
@@ -5273,6 +5539,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5281,7 +5551,11 @@
         "titre": "Vote : deux rappels, information chiffrée et suites",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-04-ACQUIS",
@@ -5344,6 +5618,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5401,6 +5679,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5409,7 +5691,11 @@
         "titre": "Votre mission : le dossier de financement",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-07-ILLUSTRATION-LIVRET",
@@ -5437,6 +5723,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5494,6 +5784,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5533,6 +5827,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5579,6 +5877,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5587,7 +5889,11 @@
         "titre": "Exemple guidé : placer 8 000 € à 2 %",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-10-ATELIER-PLACEMENT",
@@ -5595,7 +5901,11 @@
         "titre": "Exercice 1 — Placer la trésorerie",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-11-TABLEUR-PLACEMENT",
@@ -5603,7 +5913,11 @@
         "titre": "Exercice 2 — Le placement au tableur",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A1-12-JALON",
@@ -5611,7 +5925,11 @@
         "titre": "Jalon 1 : intérêts composés",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-01-REFLEXION-VERSEMENTS",
@@ -5619,7 +5937,11 @@
         "titre": "Réfléchir : 6 000 € par an pendant cinq ans",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-02-ILLUSTRATION-VERSEMENTS",
@@ -5647,6 +5969,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5703,6 +6029,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5711,7 +6041,11 @@
         "titre": "Exemple guidé : 1 500 € par an à 2,5 %",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-05-ATELIER-ANNUITES",
@@ -5719,7 +6053,11 @@
         "titre": "Exercice 3 — L’épargne des machines",
         "duree": 12,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-06-TABLEUR-EPARGNE",
@@ -5727,7 +6065,11 @@
         "titre": "Exercice 4 — L’épargne au tableur",
         "duree": 12,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A2-07-JALON",
@@ -5735,7 +6077,11 @@
         "titre": "Jalon 2 : suites d’annuités",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-01-GRAPHIQUE",
@@ -5799,6 +6145,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5807,7 +6157,11 @@
         "titre": "Vote : rembourser et payer les intérêts",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-03-ILLUSTRATION-ANNUITE",
@@ -5852,6 +6206,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5909,6 +6267,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5954,6 +6316,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6000,6 +6366,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6008,7 +6378,11 @@
         "titre": "Exemple guidé : emprunter 24 000 € à 3 %",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-06-ATELIER-EMPRUNT",
@@ -6016,7 +6390,11 @@
         "titre": "Exercice 5 — L’emprunt de 60 000 €",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-07-TABLEAU-AMORTISSEMENT",
@@ -6024,7 +6402,11 @@
         "titre": "Exercice 6 — Le tableau d’amortissement",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A3-09-JALON",
@@ -6032,7 +6414,11 @@
         "titre": "Jalon 3 : emprunts",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A4-04-RAPPEL",
@@ -6040,7 +6426,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-05-A4-05-FICHE-MEMO",
@@ -6057,7 +6447,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",
@@ -6123,6 +6512,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

@@ -10,7 +10,12 @@ import {
   buildVerdictTentative,
 } from '../../../../testing/factories/formations/formations.factory';
 import {
+  buildReponseRelue,
+  SANS_RETOUR,
+} from '../../../../testing/factories/formations/reponse-relue.factory';
+import {
   ajouterRetours,
+  avecLesLeconsServies,
   questionsAuVerdictRetenu,
   remplacerRetour,
   retirerLesRefus,
@@ -18,6 +23,8 @@ import {
   retourDeRefus,
   retourDeReponse,
   retourDeTentative,
+  retourDuSecondEssai,
+  retourServi,
   retoursDeLEtat,
   verdictsServis,
 } from './retours-brique';
@@ -40,16 +47,8 @@ const VERDICT_DU_NE_SAIT_PAS = {
   libelleConfusion: null,
 };
 
-function reponseServie(overrides: Record<string, unknown> = {}) {
-  return {
-    questionId: QUESTION,
-    valeur: 0.2,
-    correcte: true,
-    score: null,
-    details: null,
-    libelleConfusion: null,
-    ...overrides,
-  };
+function reponseServie(overrides: Parameters<typeof buildReponseRelue>[0] = {}) {
+  return buildReponseRelue({ questionId: QUESTION, ...overrides });
 }
 
 describe('traduction des verdicts du serveur en retours de brique', () => {
@@ -76,7 +75,6 @@ describe('traduction des verdicts du serveur en retours de brique', () => {
           correcte: false,
           score: 0.5,
           details: [DETAIL],
-          libelleConfusion: 'Base de départ oubliée',
         },
         FEUILLE_ENVOYEE,
       ),
@@ -187,7 +185,9 @@ describe('AC-33 : reconstruction des retours à la reprise', () => {
   const ecranDe = (identifiant: string): string | null =>
     identifiant === 'hors-deck' ? null : `ecran-de-${identifiant}`;
 
-  const productionReprise = (overrides: Record<string, unknown>): RetourBrique | undefined => {
+  const productionReprise = (
+    overrides: Parameters<typeof reponseServie>[0],
+  ): RetourBrique | undefined => {
     const etat = buildEtatParticipant({
       reponses: [reponseServie({ questionId: PRODUCTION, ...overrides })],
     });
@@ -216,6 +216,7 @@ describe('AC-33 : reconstruction des retours à la reprise', () => {
         questionId: QUESTION,
         correcte: true,
         libelleConfusion: 'Confusion A',
+        correction: SANS_RETOUR,
       },
       { kind: 'deja-repondu', questionId: QUESTION },
     ]);
@@ -232,10 +233,27 @@ describe('AC-33 : reconstruction des retours à la reprise', () => {
     ]);
   });
 
+  it('LEC-2 · reprend le calcul et la leçon d’une production corrigée', () => {
+    const production = productionReprise({
+      details: [DETAIL],
+      correcte: false,
+      calcul: 'E2 × 1,05',
+      lecon: 'Leçon',
+    });
+
+    expect(production).toEqual(
+      jasmine.objectContaining({
+        correction: { ...SANS_RETOUR, calcul: 'E2 × 1,05', lecon: 'Leçon' },
+      }),
+    );
+  });
+
   it('QA-06 · reprend un « je ne sais pas » à une production comme le verdict envoyé en direct', () => {
     const production = productionReprise({ valeur: NE_SAIT_PAS, ...VERDICT_DU_NE_SAIT_PAS });
 
-    expect(production).toEqual(retourDeProduction(PRODUCTION, VERDICT_DU_NE_SAIT_PAS, NE_SAIT_PAS));
+    expect([production]).toEqual([
+      retourDeProduction(PRODUCTION, VERDICT_DU_NE_SAIT_PAS, NE_SAIT_PAS) ?? undefined,
+    ]);
     expect(production).toEqual(
       jasmine.objectContaining({ kind: 'verdict-production', details: [], neSaitPas: true }),
     );
@@ -283,6 +301,7 @@ describe('AC-33 : reconstruction des retours à la reprise', () => {
             questionId: QUESTION,
             correcte: false,
             libelleConfusion: 'Taux annuel divisé par 12',
+            correction: SANS_RETOUR,
           },
         ],
       ],
@@ -320,6 +339,49 @@ describe('AC-33 : reconstruction des retours à la reprise', () => {
 
   it('rend une carte vide pour un état sans réponse ni énigme', () => {
     expect(retoursDeLEtat(buildEtatParticipant(), ecranDe).size).toBe(0);
+  });
+});
+
+describe('LEC-2 · retour d’une question corrigée', () => {
+  const { secondEssaiJuste, leconServie, ...SERVI } = SANS_RETOUR;
+  const CORRIGE = { ...SERVI, calcul: '80 × 1,2', lecon: 'Leçon : évolutions' };
+
+  it('ne garde du verdict servi que son retour', () => {
+    expect(retourServi({ ...CORRIGE, solution: 96 } as typeof CORRIGE)).toEqual(CORRIGE);
+  });
+
+  it('garde fausse la première réponse d’un second essai juste', () => {
+    expect(
+      retourDuSecondEssai(QUESTION, {
+        reussite: true,
+        libelleConfusion: null,
+        correction: CORRIGE,
+      }),
+    ).toEqual({
+      kind: 'verdict-reponse',
+      questionId: QUESTION,
+      correcte: false,
+      libelleConfusion: null,
+      correction: { ...CORRIGE, secondEssaiJuste: true, leconServie },
+    });
+  });
+
+  it('n’ouvre que la leçon dont l’écran est servi, et laisse les autres retours intacts', () => {
+    const verdict = retourDuSecondEssai(QUESTION, {
+      reussite: secondEssaiJuste,
+      libelleConfusion: null,
+      correction: CORRIGE,
+    });
+    const refus = retourDeRefus('reseau', 'Coupure.');
+    const retoursPoses = new Map([[ECRAN, [verdict, refus]]]);
+
+    expect(avecLesLeconsServies(retoursPoses, new Set(['Autre leçon']))).toEqual(retoursPoses);
+    expect(avecLesLeconsServies(retoursPoses, new Set(['Leçon : évolutions'])).get(ECRAN)).toEqual([
+      jasmine.objectContaining({
+        correction: { ...CORRIGE, secondEssaiJuste, leconServie: true },
+      }),
+      refus,
+    ]);
   });
 });
 

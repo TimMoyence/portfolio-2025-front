@@ -18,6 +18,7 @@ import {
 } from '../../../app/shared/slides/session/lecture-ecran';
 import type {
   AnnotationFormateur,
+  BilanDeSeance,
   FichierTelecharge,
   FormationsPort,
   LivretDuCours,
@@ -38,6 +39,7 @@ import {
   buildTableauEvalue,
 } from './cours.factory';
 import {
+  buildLigneDuBilan,
   buildRapportSeance,
   buildRattachement,
   buildRegleNotation,
@@ -49,6 +51,7 @@ import {
 
 export {
   buildCoursContent,
+  buildLigneDuBilan,
   buildRapportSeance,
   buildRattachement,
   buildRegleNotation,
@@ -156,6 +159,9 @@ export function buildVerdictProduction(
       { cle: 'E3', juste: false, libelleConfusion: 'Référence relative non figée.' },
     ],
     libelleConfusion: 'Référence relative non figée.',
+    calcul: null,
+    bonneReponse: null,
+    lecon: null,
     ...overrides,
   };
 }
@@ -177,6 +183,9 @@ export function buildVerdictTentative(overrides: Partial<VerdictTentative> = {})
     correcte: true,
     fragment: '7',
     tentativesRestantes: 9,
+    calcul: null,
+    bonneReponse: null,
+    lecon: null,
     ...buildEtatDesEnigmes(),
     ...overrides,
   };
@@ -239,6 +248,8 @@ export function buildReponseRapportee(
 ): RapportQuestionResponseDto {
   return {
     questionId: 'Q-CAP-03',
+    enonce: 'Quelle est la valeur acquise ?',
+    repris: false,
     concept: 'capitalisation',
     type: 'numeric',
     score: null,
@@ -363,6 +374,32 @@ export function buildFichierTelecharge(
   };
 }
 
+type QuestionDuBilan = BilanDeSeance['acquis'][number];
+
+export function buildQuestionDuBilan(overrides: Partial<QuestionDuBilan> = {}): QuestionDuBilan {
+  return {
+    questionId: 'Q-BILAN-01',
+    enonce: 'Quel est le coefficient multiplicateur ?',
+    mention: null,
+    aReprendre: false,
+    calcul: null,
+    bonneReponse: null,
+    lecon: null,
+    ...overrides,
+  };
+}
+
+export function buildBilanDeSeance(overrides: Partial<BilanDeSeance> = {}): BilanDeSeance {
+  return {
+    cours: 'Lire et contrôler l’information chiffrée',
+    acquis: [],
+    aRevoir: [],
+    aVenir: [],
+    sansReponse: [],
+    ...overrides,
+  };
+}
+
 export function createFormationsPortStub(): jasmine.SpyObj<FormationsPort> {
   const port = jasmine.createSpyObj<FormationsPort>('FormationsPort', [
     'ouvrirSeance',
@@ -383,6 +420,7 @@ export function createFormationsPortStub(): jasmine.SpyObj<FormationsPort> {
     'lireParticipants',
     'rejoindre',
     'repondre',
+    'reprendre',
     'enregistrerReponseLibre',
     'signalerIncidents',
     'envoyerProduction',
@@ -395,6 +433,8 @@ export function createFormationsPortStub(): jasmine.SpyObj<FormationsPort> {
     'envoyerDefi',
     'lireStrategies',
     'lireMonEtat',
+    'lireBilan',
+    'telechargerBilan',
     'lireSyntheseRappels',
     'evincerParticipant',
     'readmettreParticipant',
@@ -420,6 +460,7 @@ export function createFormationsPortStub(): jasmine.SpyObj<FormationsPort> {
   port.lireParticipants.and.returnValue(of({ participants: [] }));
   port.rejoindre.and.returnValue(of(buildRattachement()));
   port.repondre.and.returnValue(of({ reussite: true, libelleConfusion: null }));
+  port.reprendre.and.returnValue(of({ reussite: true, libelleConfusion: null }));
   port.enregistrerReponseLibre.and.returnValue(of({ status: 'enregistre' }));
   port.signalerIncidents.and.returnValue(of(undefined));
   port.envoyerProduction.and.returnValue(of(buildVerdictProduction()));
@@ -432,6 +473,15 @@ export function createFormationsPortStub(): jasmine.SpyObj<FormationsPort> {
   port.envoyerDefi.and.returnValue(of({ strategies: [buildStrategieServie()] }));
   port.lireStrategies.and.returnValue(of({ strategies: [buildStrategieServie()] }));
   port.lireMonEtat.and.returnValue(of(buildEtatParticipant()));
+  port.lireBilan.and.returnValue(of(buildBilanDeSeance()));
+  port.telechargerBilan.and.returnValue(
+    of(
+      buildFichierTelecharge({
+        nom: 'bilan-de-seance.pdf',
+        contenu: new Blob(['%PDF'], { type: 'application/pdf' }),
+      }),
+    ),
+  );
   port.lireSyntheseRappels.and.returnValue(of({ concepts: [buildSyntheseConcept()] }));
   port.evincerParticipant.and.returnValue(of(undefined));
   port.readmettreParticipant.and.returnValue(of(undefined));

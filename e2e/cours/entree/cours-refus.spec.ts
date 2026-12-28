@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import type { EtatSession } from '../../src/cours/runtime/core/reseau/sync';
+import type { EtatSession } from '../../../src/cours/runtime/core/reseau/sync';
 import {
   ETAT_EN_COURS,
   etatDuParticipant,
   installerLaSeanceDeSortie,
   remplirLaJonction,
   servirRefus,
-} from '../fixtures';
+} from '../../fixtures';
 
 const SEANCE = { id: '77777777-7777-4777-8777-777777777777', code: '7412' };
 const PARTICIPANT = '88888888-8888-4888-8888-888888888888';

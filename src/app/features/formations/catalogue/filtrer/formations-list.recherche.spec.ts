@@ -26,7 +26,7 @@ describe('CAT-03 · recherche dans le catalogue', () => {
   const statut = (): string => texteDe(racine().querySelector('[role="status"]'));
 
   it('CAT-03 · garde les seules cartes qui contiennent le texte et masque les sections vides', () => {
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
 
     expect(
       sectionsRendues(racine()).map(({ titre, nombre, liens }) => [titre, nombre, liens]),
@@ -67,7 +67,7 @@ describe('CAT-03 · recherche dans le catalogue', () => {
   });
 
   it('CAT-03 · rend tout le catalogue pour une saisie vide ou faite d espaces', () => {
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
     saisir(page(), '   ');
 
     expect(liensAffiches(racine()).length).toBe(FORMATIONS.length);
@@ -92,7 +92,7 @@ describe('CAT-03 · recherche dans le catalogue', () => {
 
   it('CAT-03 · dit dans une zone de statut le nombre de formations affichées, accordé', () => {
     const auChargement = statut();
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
 
     expect(auChargement).toBe(`${FORMATIONS.length} formations`);
     expect(statut()).toBe('1 formation');
@@ -106,7 +106,7 @@ describe('CTG-2 · la recherche suit ce que la carte montre', () => {
     racine().querySelector<HTMLDetailsElement>('.formation--live details')!;
 
   it('programme refermé, puis autre recherche → la même carte rouvre son programme', () => {
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
     expect(programme().open).toBeTrue();
     programme().open = false;
     saisir(page(), 'VPM');
@@ -116,9 +116,9 @@ describe('CTG-2 · la recherche suit ce que la carte montre', () => {
   });
 
   it('programme refermé, recherche inchangée → il reste fermé', () => {
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
     programme().open = false;
-    saisir(page(), 'amortissement ');
+    saisir(page(), 'valeur acquise ');
 
     expect(programme().open).toBeFalse();
   });

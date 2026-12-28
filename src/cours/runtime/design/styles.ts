@@ -165,6 +165,7 @@ export const base = `
 }
 
 :where(.fp-root) .fp-carte {
+  position: relative;
   background: var(--fp-surface);
   border: 1px solid var(--fp-bordure);
   border-radius: var(--fp-r-lg);
@@ -240,6 +241,42 @@ export const base = `
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 22rem), 40%), 1fr));
   gap: var(--fp-s-1) var(--fp-s-4);
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']:has(> .fp-explications)) {
+  --fp-densite: calc(0.5 * var(--fp-densite-imposee, 1));
+  --fp-marge-carte: calc(0.8 * var(--fp-marge-carte-imposee, 2rem));
+  --fp-titre: calc(0.9 * var(--fp-titre-impose, 2.25rem));
+  --fp-titre-serre: var(--fp-titre);
+  line-height: 1.35;
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-encadre {
+  padding: var(--fp-s-1) var(--fp-s-2);
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications,
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications li {
+  display: block;
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications:has(li + li) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications ul:has(> li + li) {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+}
+
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications__titre,
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications ul:not(:has(> li + li)),
+:where(:host(:not([data-papier])) .fp-root[data-role='presentateur']) .fp-explications ul:not(:has(> li + li)) > li {
+  display: inline;
+  margin-inline-end: 0.4em;
+  padding: 0;
 }
 
 :where(.fp-root) .fp-dossier {

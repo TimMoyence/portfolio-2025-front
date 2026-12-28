@@ -107,6 +107,10 @@ export class FpSpaced extends FpVerdicts {
     this.refreshSiConnecte();
   }
 
+  protected override seReprend(): boolean {
+    return false;
+  }
+
   render(): EscapedHtml {
     return safeHtml`
       <section class="fp-carte fp-scene fp-spaced__seance">

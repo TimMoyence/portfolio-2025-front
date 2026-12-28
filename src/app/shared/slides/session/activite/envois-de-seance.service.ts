@@ -25,6 +25,7 @@ import {
 import {
   type EtatEnvoiLibre,
   ETATS_EN_FILE,
+  estUnRefus,
 } from '../../../../../cours/runtime/core/envoi/etat-libre';
 
 type MotifDefinitif = Exclude<MotifRefusReponseLibre, 'reseau' | 'ecran-non-servi'>;
@@ -55,6 +56,11 @@ function texteApres(
     return { lu: texte, enFile: null };
   }
   return { lu, enFile: ETATS_EN_FILE.includes(etat) ? texte : null };
+}
+
+export interface ReflexionRefusee {
+  readonly screenId: string;
+  readonly etat: EtatEnvoiLibre;
 }
 
 type EnvoiEnFile = Omit<EnvoiReponse, 'id' | 'studentKey' | 'horodatage'>;
@@ -92,6 +98,8 @@ export class EnvoisDeSeanceService {
   readonly envoisReussis: Observable<void> = this.reussites.asObservable();
   private readonly limites = new Subject<LimiteDeDebit>();
   readonly limitesAtteintes: Observable<LimiteDeDebit> = this.limites.asObservable();
+  private readonly refusees = new Subject<ReflexionRefusee>();
+  readonly reflexionsRefusees: Observable<ReflexionRefusee> = this.refusees.asObservable();
   private readonly series = new Map<string, Promise<unknown>>();
   private readonly enVol = new Map<string, number>();
   private readonly refus = signal(false);
@@ -107,10 +115,10 @@ export class EnvoisDeSeanceService {
       (connus) =>
         new Map([
           ...connus,
-          ...reponses.map(
-            ({ activityId, response }) =>
-              [cleDeTexteGarde(sessionId, activityId), { lu: response, enFile: null }] as const,
-          ),
+          ...reponses.map(({ activityId, response }) => {
+            const cle = cleDeTexteGarde(sessionId, activityId);
+            return [cle, { lu: response, enFile: connus.get(cle)?.enFile ?? null }] as const;
+          }),
         ]),
     );
   }
@@ -140,6 +148,14 @@ export class EnvoisDeSeanceService {
 
   reponsesEnAttente(sessionId: string): boolean {
     return pending().some((envoi) => envoi.sessionId === sessionId && envoi.nature !== 'libre');
+  }
+
+  secondsEssaisEnFile(sessionId: string | null): ReadonlySet<string> {
+    return new Set(
+      pending()
+        .filter((envoi) => envoi.sessionId === sessionId && envoi.nature === 'second-essai')
+        .map(({ questionId }) => questionId),
+    );
   }
 
   private noter(envoi: ReponseLibreEnFile, etat: EtatEnvoiLibre): EtatEnvoiLibre {
@@ -273,6 +289,8 @@ export class EnvoisDeSeanceService {
     const etat = this.noter(envoi, await this.issueDeLEnvoi(jeton, envoi));
     if (etat === 'enregistre') {
       this.reussites.next();
+    } else if (estUnRefus(etat)) {
+      this.refusees.next({ screenId: envoi.screenId ?? '', etat });
     }
     return etat;
   }

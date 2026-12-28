@@ -32,7 +32,12 @@ import {
 } from '../../../../cours/runtime/core/participant/identity';
 import type { Lock } from '../../../../cours/runtime/core/reseau/lock';
 import { createLock } from '../../../../cours/runtime/core/reseau/lock';
-import type { EnvoiReponse, NatureEnvoi } from '../../../../cours/runtime/core/reseau/queue';
+import {
+  abandonnerLaFile,
+  type EnvoiReponse,
+  type NatureEnvoi,
+} from '../../../../cours/runtime/core/reseau/queue';
+import { BilanDeSeanceComponent } from './bilan-de-seance.component';
 import type { Brouillons } from '../../../../cours/runtime/core/participant/storage';
 import {
   creerBrouillons,
@@ -66,9 +71,9 @@ import type {
   ReponseEtudiant,
   RetourBrique,
   ValeurReponse,
-  VerdictReponse,
 } from '../../../core/ports/formations.port';
 import {
+  BilanRefuse,
   FORMATIONS_PORT,
   limiteDuRefus,
   RattachementRefuse,
@@ -77,6 +82,8 @@ import {
 } from '../../../core/ports/formations.port';
 import {
   ajouterRetours,
+  avecLesLeconsServies,
+  retourDuSecondEssai,
   questionsAuVerdictRetenu,
   remplacerRetour,
   retirerLesRefus,
@@ -93,8 +100,8 @@ import {
   ecranDIdentifiant,
   ecranDuRappel,
   ecransDesIdentifiants,
+  minutesRestantes,
   identifiantPorte,
-  identifiantsDesQuestions,
 } from '../../../shared/slides/session/lecture-ecran';
 import { memeValeur } from '../../../shared/slides/session/reprise/reinjection';
 import type { LimiteDeDebit } from '../../../core/models/limite-de-debit';
@@ -105,6 +112,7 @@ import {
 import {
   cleDeReponseLibre,
   EnvoisDeSeanceService,
+  type ReflexionRefusee,
 } from '../../../shared/slides/session/activite/envois-de-seance.service';
 import {
   CoursPresentationComponent,
@@ -117,8 +125,18 @@ import { suivreLaDestruction } from '../lecture-suivie';
 
 type EtatEtudiant = 'code' | 'rattachement' | 'chargement' | 'sujet-refuse' | 'seance';
 
+const STATUT_INTROUVABLE = 404;
+
 type VueDeSeance =
-  'evince' | 'libere' | 'terminee' | 'echec-ecran' | 'refus' | 'attente' | 'chargement' | 'ecran';
+  | 'evince'
+  | 'libere'
+  | 'bilan'
+  | 'echec-ecran'
+  | 'refus'
+  | 'attente'
+  | 'chargement'
+  | 'ecran-ferme'
+  | 'ecran';
 
 type MotifEchec = MotifRefusRattachement | 'code-invalide' | 'identite-refusee';
 
@@ -147,27 +165,29 @@ interface Envoi {
 
 type IssueDeLEnvoi = 'transmise' | { readonly limitee: boolean };
 
-interface VerdictRecu {
-  readonly reussite: boolean;
-  readonly etiquette: string | null;
-}
-
 interface VerdictRetenu {
   readonly screenId: string;
   readonly pilotage: PilotageEcran | undefined;
 }
 
-interface VerdictAffiche extends VerdictRecu {
-  readonly questionId: string;
-  readonly rang: number;
-}
-
-const MESSAGE_CODE = $localize`:cours.codeInvalide|@@coursCodeInvalide:Le code de séance compte quatre chiffres\u00a0: recopiez-le sans autre caractère.`;
-const MESSAGE_IDENTITE = $localize`:cours.identiteRefusee|@@coursIdentiteRefusee:Vérifiez votre prénom, votre nom et votre adresse e-mail, puis réessayez.`;
-const MESSAGE_ECHEC = $localize`:cours.rattachementEchec|@@coursRattachementEchec:Le rattachement à la séance a échoué. Prévenez votre formateur.`;
-const MESSAGE_ECRAN_INDISPONIBLE = $localize`:cours.ecranIndisponible|@@coursEcranIndisponible:L’écran n’est pas encore disponible pour cette séance.`;
+const MESSAGE_CODE = $localize`:cours.codeInvalide|@@coursCodeInvalide:Le code compte quatre chiffres.`;
+const MESSAGE_IDENTITE = $localize`:cours.identiteRefusee|@@coursIdentiteRefusee:Vérifiez prénom, nom et adresse e-mail.`;
+const MESSAGE_ECHEC = $localize`:cours.rattachementEchec|@@coursRattachementEchec:Connexion impossible\u00a0: prévenez votre formateur.`;
+const SEANCE_CLOSE: RefusDeReponse = {
+  motif: 'seance-terminee',
+  message: new ReponseRefusee('seance-terminee', 0).message,
+};
+const PLACE_REPRISE: RefusDeReponse = {
+  motif: 'evince',
+  message: new ReponseRefusee('evince', 0).message,
+};
+const REFUS_D_UNE_PLACE_PERDUE: readonly MotifRefusReponse[] = ['refusee', 'evince'];
+const REFLEXION_PERDUE: RefusDeReponse = {
+  motif: 'refusee',
+  message: $localize`:cours.reflexionPerdue|@@coursReflexionPerdue:Votre réflexion n’a pas été enregistrée.`,
+};
 const MESSAGE_ECRAN_ECHEC = $localize`:cours.ecranChargementEchec|@@coursEcranChargementEchec:L’écran n’a pas pu être chargé.`;
-const MESSAGE_ECRAN_LIMITE = $localize`:cours.ecranLimite|@@coursEcranLimite:L’écran n’a pas encore pu être chargé\u00a0: le serveur limite les demandes, il s’affichera de lui-même.`;
+const MESSAGE_ECRAN_LIMITE = $localize`:cours.ecranLimite|@@coursEcranLimite:L’écran arrive…`;
 
 const MOTIF_CODE = /^\d{4}$/;
 const ESPACES = /\s+/g;
@@ -261,7 +281,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
 @Component({
   selector: 'app-cours-etudiant',
   standalone: true,
-  imports: [CoursPresentationComponent, RouterLink],
+  imports: [BilanDeSeanceComponent, CoursPresentationComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="cours-etudiant">
@@ -317,6 +337,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   <p class="student-progress" data-testid="etudiant-progression">
                     {{ indexEcran() + 1 }} / {{ cours.ecrans.length }}
                   </p>
+                  <p class="student-progress" data-testid="etudiant-partie">{{ repere() }}</p>
                 }
                 <button
                   type="button"
@@ -338,8 +359,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
             @switch (vueDeSeance()) {
               @case ('evince') {
                 <p data-testid="etudiant-evince" role="alert" i18n="cours.evince|@@coursEvince">
-                  Votre formateur vous a retiré de la séance. S’il vous y réadmet, rejoignez-la à
-                  nouveau avec le même code depuis ce poste.
+                  Votre formateur vous a retiré de la séance.
                 </p>
               }
               @case ('libere') {
@@ -348,23 +368,27 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="alert"
                   i18n="cours.posteLibere|@@coursPosteLibere"
                 >
-                  Votre formateur a libéré cette place pour un autre poste&nbsp;: ce poste ne suit
-                  plus la séance.
+                  Votre place est passée sur un autre poste.
                 </p>
               }
-              @case ('terminee') {
-                <p
-                  class="student-session__fin"
-                  data-testid="etudiant-fin"
-                  role="status"
-                  i18n="cours.fin|@@coursFin"
-                >
-                  La séance est terminée. Merci de votre participation.
-                </p>
+              @case ('bilan') {
+                @if (sessionId(); as id) {
+                  <app-bilan-de-seance
+                    data-testid="etudiant-bilan"
+                    [sessionId]="id"
+                    [jeton]="jeton()"
+                    [terminee]="terminee()"
+                  />
+                }
               }
               @case ('echec-ecran') {
                 <p data-testid="etudiant-ecran-echec" role="alert">
                   {{ echecEcran()?.message }}
+                </p>
+              }
+              @case ('ecran-ferme') {
+                <p class="student-status" data-testid="etudiant-ecran-ferme" role="status">
+                  {{ messageEcranFerme() }}
                 </p>
               }
               @case ('refus') {
@@ -377,9 +401,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       [attr.data-statut]="refus.statut"
                       i18n="cours.accesPerdu|@@coursAccesPerdu"
                     >
-                      Votre accès à cette séance n’est plus valable (statut {{ refus.statut }}).
-                      Attendre ne le rétablira pas&nbsp;: redemandez le code à votre formateur et
-                      recommencez à rejoindre la séance.
+                      Accès expiré&nbsp;: redemandez le code à votre formateur.
                     </p>
                   } @else if (refus.motif === 'saturation') {
                     <p
@@ -390,8 +412,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       [attr.data-motif]="refus.motif"
                       i18n="cours.fluxSature|@@coursFluxSature"
                     >
-                      Le suivi en direct est momentanément saturé (statut {{ refus.statut }})&nbsp;:
-                      il reprendra de lui-même, sans rien à faire de votre côté.
+                      Reconnexion en cours…
                     </p>
                   } @else {
                     <p
@@ -402,8 +423,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                       [attr.data-motif]="refus.motif"
                       i18n="cours.fluxRefuse|@@coursFluxRefuse"
                     >
-                      Le suivi en direct a été refusé par le serveur (statut {{ refus.statut }}).
-                      Les activités réapparaîtront dès que la connexion sera rétablie.
+                      Reconnexion en cours…
                     </p>
                   }
                 }
@@ -415,8 +435,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="status"
                   i18n="cours.attenteDemarrage|@@coursAttenteDemarrage"
                 >
-                  La séance n’a pas encore démarré&nbsp;: le premier écran s’affichera dès que votre
-                  formateur la lancera.
+                  La séance va bientôt commencer.
                 </p>
               }
               @case ('chargement') {
@@ -431,75 +450,68 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
               }
               @case ('ecran') {
                 @if (ecranPresente(); as ecran) {
-                  <div class="student-session__cadre">
+                  <div class="student-session__cadre" [hidden]="leconAffichee() !== null">
                     <app-cours-presentation
                       mode="etudiant"
                       [slide]="ecran"
                       [renvoi]="ecranRenvoye()"
                       [sessionId]="sessionId()"
                       [jeton]="jeton()"
-                      [retours]="retours()"
+                      [retours]="retoursAffiches()"
                       [direct]="direct()"
                       [brouillons]="brouillons()"
                       [telechargement]="telechargement()"
                       (evenement)="surEvenement($event)"
                     />
                   </div>
-                }
-                <div class="student-session__navigation">
-                  @if (peutReculer()) {
-                    <button
-                      type="button"
-                      class="btn btn-ghost"
-                      data-testid="etudiant-precedent"
-                      (click)="reculer()"
-                      i18n="cours.ecranPrecedent|@@coursEcranPrecedent"
-                    >
-                      Écran précédent
-                    </button>
-                  }
-                  @if (peutAvancer()) {
+                  @if (leconAffichee(); as lecon) {
+                    <div class="student-session__cadre" data-testid="etudiant-lecon">
+                      <app-cours-presentation
+                        mode="etudiant"
+                        [slide]="lecon"
+                        [sessionId]="sessionId()"
+                        [jeton]="jeton()"
+                      />
+                    </div>
                     <button
                       type="button"
                       class="btn btn-teal"
-                      data-testid="etudiant-suivant"
-                      (click)="avancer()"
-                      i18n="cours.ecranSuivant|@@coursEcranSuivant"
+                      data-testid="etudiant-lecon-fermer"
+                      (click)="leconOuverte.set(null)"
+                      i18n="cours.revenirALaQuestion|@@coursRevenirALaQuestion"
                     >
-                      Écran suivant
+                      Revenir à la question
                     </button>
                   }
-                </div>
+                }
               }
             }
-            <ul class="student-verdicts" data-testid="etudiant-verdicts" aria-live="polite">
-              @for (verdict of verdictsAffiches(); track verdict.questionId) {
-                <li
-                  data-testid="etudiant-verdict"
-                  [attr.data-question]="verdict.questionId"
-                  [attr.data-reussite]="verdict.reussite"
-                >
-                  @if (verdict.reussite) {
-                    <span
-                      data-testid="etudiant-verdict-libelle"
-                      i18n="cours.questionReussie|@@coursQuestionReussie"
-                    >
-                      Question {{ verdict.rang }}&nbsp;: Réussi
-                    </span>
-                  } @else {
-                    <span
-                      data-testid="etudiant-verdict-libelle"
-                      i18n="cours.questionManquee|@@coursQuestionManquee"
-                    >
-                      Question {{ verdict.rang }}&nbsp;: Manqué
-                    </span>
-                  }
-                  @if (verdict.etiquette; as etiquette) {
-                    <span data-testid="etudiant-confusion">{{ etiquette }}</span>
-                  }
-                </li>
-              }
-            </ul>
+            @if (navigationOuverte()) {
+              <div class="student-session__navigation">
+                @if (peutReculer() || bilanOuvert()) {
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-testid="etudiant-precedent"
+                    (click)="reculer()"
+                    i18n="cours.ecranPrecedent|@@coursEcranPrecedent"
+                  >
+                    Écran précédent
+                  </button>
+                }
+                @if (peutAvancer() || (bilanPossible() && !bilanOuvert())) {
+                  <button
+                    type="button"
+                    class="btn btn-teal"
+                    data-testid="etudiant-suivant"
+                    (click)="avancer()"
+                    i18n="cours.ecranSuivant|@@coursEcranSuivant"
+                  >
+                    Écran suivant
+                  </button>
+                }
+              </div>
+            }
             @if (enAttente()) {
               @if (fileLimitee()) {
                 <p
@@ -508,8 +520,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="status"
                   i18n="cours.fileLimitee|@@coursFileLimitee"
                 >
-                  Votre réponse est gardée sur ce poste&nbsp;: le serveur limite les envois, elle
-                  repartira d’elle-même.
+                  Réponse gardée, envoi en attente.
                 </p>
               } @else {
                 <p
@@ -518,22 +529,11 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                   role="status"
                   i18n="cours.horsLigne|@@coursHorsLigne"
                 >
-                  Votre réponse est enregistrée sur ce poste et partira au retour du réseau.
+                  Hors ligne&nbsp;: réponse gardée.
                 </p>
               }
             }
-            @if (repriseIndisponible()) {
-              <p
-                class="student-feedback"
-                data-testid="etudiant-reprise-indisponible"
-                role="status"
-                i18n="cours.repriseIndisponible|@@coursRepriseIndisponible"
-              >
-                Vos réponses déjà envoyées n’ont pas pu être relues&nbsp;: elles restent
-                enregistrées et réapparaîtront au prochain chargement.
-              </p>
-            }
-            @if (refusReponse(); as refus) {
+            @if (refusAffiche(); as refus) {
               <p
                 class="student-feedback"
                 data-testid="etudiant-reponse-refusee"
@@ -553,20 +553,17 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 @switch (etat) {
                   @case ('attente_limite') {
                     <span i18n="@@slideReflectionAttenteLimite"
-                      >Le serveur limite les envois&nbsp;: la réflexion est gardée sur cet appareil
-                      et repartira d’elle-même.</span
+                      >Réflexion gardée, envoi en attente.</span
                     >
                   }
                   @case ('attente_reseau') {
                     <span i18n="@@slideReflectionAttenteReseau"
-                      >En attente de réseau&nbsp;: la réflexion est gardée sur cet appareil et
-                      partira au retour de la connexion.</span
+                      >Hors ligne&nbsp;: réflexion gardée.</span
                     >
                   }
                   @default {
                     <span i18n="cours.reflexionEnAttente|@@coursReflexionEnAttente"
-                      >Votre réflexion est gardée sur ce poste&nbsp;: elle partira dès que le
-                      formateur réaffichera l’écran.</span
+                      >Réflexion gardée, envoi en attente.</span
                     >
                   }
                 }
@@ -579,7 +576,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 role="alert"
                 i18n="cours.fileRefusee|@@coursFileRefusee"
               >
-                Ce poste n’a pas pu mettre votre réponse de côté&nbsp;: prévenez votre formateur.
+                Réponse non gardée&nbsp;: prévenez votre formateur.
               </p>
             }
           </section>
@@ -592,8 +589,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
               </p>
               <h1 i18n="cours.entreeTitre|@@coursEntreeTitre">Rejoindre une séance</h1>
               <p class="student-entry__lead" i18n="cours.entreeIntro|@@coursEntreeIntro">
-                Votre formateur vous a donné un code. Entrez-le pour afficher le bon écran au bon
-                moment, répondre aux activités et suivre la séance avec le groupe.
+                Entrez le code donné par votre formateur.
               </p>
               <ol class="student-entry__steps">
                 <li>
@@ -642,7 +638,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
               <div class="student-entry__field student-entry__field--wide">
                 <label for="etudiant-email" i18n="cours.email|@@coursEmail">Adresse e-mail</label>
                 <span class="student-entry__hint" i18n="cours.emailIndice|@@coursEmailIndice"
-                  >Utilisée uniquement pour retrouver votre participation</span
+                  >Pour retrouver votre place</span
                 >
                 <input
                   id="etudiant-email"
@@ -667,7 +663,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
                 class="student-entry__privacy"
                 i18n="cours.entreeConfidentialite|@@coursEntreeConfidentialite"
               >
-                Pas de compte à créer. Ces informations restent liées à cette séance.
+                Sans compte. Ces informations ne servent qu’à cette séance.
               </p>
               @if (retourFormateur(); as connexion) {
                 <a
@@ -706,18 +702,28 @@ export class CoursEtudiantComponent {
   readonly posteLibere = signal(false);
   readonly peutAvancer = signal(false);
   readonly peutReculer = signal(false);
+  protected readonly bilanPossible = signal(false);
+  private readonly bilanDemande = signal(false);
+  protected readonly bilanOuvert = computed(
+    () => this.terminee() || (this.bilanDemande() && this.bilanPossible()),
+  );
   readonly statutSeance = signal<StatutSession | null>(null);
   readonly refusReponse = signal<RefusDeReponse | null>(null);
   readonly refusDuFlux = signal<RefusDuFlux | null>(null);
   readonly echecEcran = signal<RefusAffiche | null>(null);
   readonly chargementEcran = signal(false);
   readonly retours = signal<ReadonlyMap<string, readonly RetourBrique[]>>(new Map());
-  readonly repriseIndisponible = signal(false);
   protected readonly pleinEcran = pleinEcranDeLaPage();
+  private readonly perte = signal<RefusDeReponse | null>(null);
+  private dernierRefus: MotifRefusReponse | null = null;
+  private envoisAboutis = 0;
+  protected readonly refusAffiche = computed<RefusDeReponse | null>(
+    () => this.perte() ?? this.refusReponse(),
+  );
 
   readonly reflexionEnAttente = computed<EtatEnvoiLibre | null>(() => {
     const sessionId = this.sessionId();
-    if (sessionId === null) {
+    if (sessionId === null || this.terminee()) {
       return null;
     }
     const ecran = this.ecranPresente();
@@ -739,21 +745,34 @@ export class CoursEtudiantComponent {
 
   readonly accesPerdu = computed<boolean>(() => this.refusDuFlux()?.motif === 'session');
 
+  private readonly ecranServi = computed(() => ecranAuRang(this.sujet(), this.indexEcran()));
+
   readonly ecranCourant = computed<EcranContent | null>(() => {
-    const ecran = ecranAuRang(this.sujet(), this.indexEcran());
+    const ecran = this.ecranServi();
     return estEcranVerrouille(ecran) ? null : (ecran ?? null);
   });
 
   readonly vueDeSeance = computed<VueDeSeance>(() => {
     if (this.evince()) return 'evince';
     if (this.posteLibere()) return 'libere';
-    if (this.terminee()) return 'terminee';
+    if (this.terminee()) return 'bilan';
     if (this.echecEcran() !== null) return 'echec-ecran';
     if (this.refusDuFlux() !== null) return 'refus';
     if (this.statutSeance() !== 'en_cours') return 'attente';
+    if (this.bilanOuvert()) return 'bilan';
     if (this.chargementEcran()) return 'chargement';
-    return 'ecran';
+    return estEcranVerrouille(this.ecranServi()) ? 'ecran-ferme' : 'ecran';
   });
+
+  protected readonly navigationOuverte = computed(
+    () =>
+      !this.terminee() &&
+      ['ecran', 'ecran-ferme', 'echec-ecran', 'bilan'].includes(this.vueDeSeance()),
+  );
+
+  protected readonly messageEcranFerme = computed(() =>
+    texte(this.ecranServi()?.ecranSource === undefined ? 'ecran-ferme' : 'ecran-source-ferme'),
+  );
 
   readonly ecranPresente = computed<EcranContent | null>(() =>
     this.vueDeSeance() === 'ecran' ? this.ecranCourant() : null,
@@ -765,29 +784,50 @@ export class CoursEtudiantComponent {
     return cible === undefined || estEcranVerrouille(cible) ? null : cible;
   });
 
+  protected readonly leconOuverte = signal<string | null>(null);
+  private readonly ecransServis = computed(() =>
+    (this.sujet()?.ecrans ?? []).filter((ecran) => !estEcranVerrouille(ecran)),
+  );
+
+  protected readonly leconAffichee = computed<EcranContent | null>(() => {
+    const titre = this.leconOuverte();
+    return titre === null
+      ? null
+      : (this.ecransServis().find((ecran) => ecran.titre === titre) ?? null);
+  });
+
+  protected readonly retoursAffiches = computed(() =>
+    avecLesLeconsServies(
+      this.retours(),
+      new Set(this.ecransServis().flatMap(({ titre }) => titre ?? [])),
+      this.indexEcran() >= 0 && this.enAttente()
+        ? this.envois.secondsEssaisEnFile(this.sessionId())
+        : undefined,
+    ),
+  );
+
   readonly direct = computed(() => directDeLEcranCourant(this.ecranCourant(), this.pilotage()));
 
   protected readonly brouillons = signal<Brouillons | null>(null);
 
   private readonly pilotage = signal<Readonly<Record<string, PilotageEcran>>>({});
-  private readonly verdicts = signal<ReadonlyMap<string, VerdictRecu>>(new Map());
+
+  protected readonly repere = computed(() => {
+    const partie = this.ecranCourant()?.partie;
+    const minutes = minutesRestantes(this.sujet()?.ecrans ?? [], this.indexEcran());
+    const temps =
+      minutes === 0
+        ? $localize`:@@coursTempsRestantCourt:moins de 5 min`
+        : $localize`:@@coursTempsRestant:environ ${minutes}:minutes: min`;
+    return partie === undefined
+      ? temps
+      : $localize`:@@coursPartie:Partie ${partie.rang}:rang: sur ${partie.total}:total:` +
+          ` · ${temps}`;
+  });
 
   private readonly ecranVisuel = computed(() => {
     const ecran = this.ecranCourant();
     return ecran !== null && aUnePresentation(ecran);
-  });
-
-  private readonly questionsDeLEcran = computed<readonly string[]>(() => {
-    const ecran = this.ecranCourant();
-    return ecran === null || !this.ecranVisuel() ? [] : identifiantsDesQuestions(ecran);
-  });
-
-  readonly verdictsAffiches = computed<readonly VerdictAffiche[]>(() => {
-    const recus = this.verdicts();
-    return this.questionsDeLEcran().flatMap((questionId, index) => {
-      const recu = recus.get(questionId);
-      return recu === undefined ? [] : [{ questionId, rang: index + 1, ...recu }];
-    });
   });
 
   private readonly ecransDesIdentifiants = computed<ReadonlyMap<string, string>>(() => {
@@ -835,6 +875,7 @@ export class CoursEtudiantComponent {
   private deck: Deck | null = null;
   private rythmeDistant: PacingMode = 'pilote';
   private rappelsDemandes = false;
+  private etatARelire = false;
   private relectureEnCours = false;
   private lectureDuSujet: Promise<CoursContent> | null = null;
   private readonly estDetruit = suivreLaDestruction(() => {
@@ -869,10 +910,14 @@ export class CoursEtudiantComponent {
       });
     }
     this.envois.envoisReussis.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.envoisAboutis += 1;
       this.reprendreEnFondCeQuiAttend();
     });
     this.envois.limitesAtteintes.pipe(takeUntilDestroyed()).subscribe((limite) => {
       this.repartirApresLaLimite(limite);
+    });
+    this.envois.reflexionsRefusees.pipe(takeUntilDestroyed()).subscribe((refusee) => {
+      this.direLaReflexionPerdue(refusee);
     });
   }
 
@@ -928,10 +973,18 @@ export class CoursEtudiantComponent {
   }
 
   protected avancer(): void {
+    if (this.bilanPossible()) {
+      this.bilanDemande.set(true);
+      return;
+    }
     this.deck?.next();
   }
 
   protected reculer(): void {
+    if (this.bilanOuvert()) {
+      this.bilanDemande.set(false);
+      return;
+    }
     this.deck?.previous();
   }
 
@@ -1066,6 +1119,9 @@ export class CoursEtudiantComponent {
     flux.onState((etat) => this.suivreLeFlux(deck, etat));
     flux.onStatut((statut) => {
       this.refusDuFlux.set(refusDuFlux(statut));
+      if (this.refusDuFlux()?.statut === STATUT_INTROUVABLE) {
+        this.chantier = this.reconnaitreLEffacement();
+      }
     });
     flux.onFin((raison) => this.finirSelon(raison));
     flux.ouvrir();
@@ -1076,6 +1132,14 @@ export class CoursEtudiantComponent {
   }
 
   private finirSelon(raison: RaisonDeFin | null): void {
+    const placePerdue = raison === 'evince' || raison === 'revoque';
+    if (
+      placePerdue &&
+      this.dernierRefus !== null &&
+      REFUS_D_UNE_PLACE_PERDUE.includes(this.dernierRefus)
+    ) {
+      this.perte.set(PLACE_REPRISE);
+    }
     if (raison === 'evince') {
       this.evince.set(true);
       return;
@@ -1084,18 +1148,39 @@ export class CoursEtudiantComponent {
     this.clore();
   }
 
+  private async reconnaitreLEffacement(): Promise<void> {
+    await this.pourLaSeance(async (sessionId, jeton) => {
+      try {
+        await firstValueFrom(this.port.lireBilan(sessionId, jeton));
+      } catch (erreur) {
+        if (erreur instanceof BilanRefuse && erreur.motif === 'effacee' && !this.estDetruit()) {
+          this.clore();
+        }
+      }
+    });
+  }
+
   private clore(): void {
     this.terminee.set(true);
+    const abandonnee = abandonnerLaFile();
+    if (abandonnee && this.retenuesDuVidage === null) {
+      this.direLaFileAbandonnee();
+    }
+    this.enAttente.set(false);
     this.brouillons()?.purger();
     clearIdentity();
+  }
+
+  private direLaFileAbandonnee(): void {
+    this.perte.set(this.posteLibere() ? PLACE_REPRISE : SEANCE_CLOSE);
   }
 
   private monterLeDeck(sujet: CoursContent, rattachement: Rattachement): Deck {
     const deck = createDeck(sujet, { role: 'etudiant' });
     deck.subscribe(() => this.suivreLeDeck(deck));
+    this.rythmeDistant = rattachement.modeRythme;
     deck.setPacing(rattachement.modeRythme, null);
     deck.applyRemote(rattachement.ecranCourant);
-    this.rythmeDistant = rattachement.modeRythme;
     this.deck = deck;
     return deck;
   }
@@ -1104,13 +1189,17 @@ export class CoursEtudiantComponent {
     const index = deck.current();
     if (index !== this.indexEcran()) {
       this.indexEcran.set(index);
-      this.verdicts.set(new Map());
+      this.echecEcran.set(null);
+      this.leconOuverte.set(null);
+      this.bilanDemande.set(false);
       this.configurerLeVerrou(ecranAuRang(this.sujet(), index));
       this.chantier = this.chargerLecranSiNecessaire(index);
     }
-    const verrouille = estEcranVerrouille(ecranAuRang(this.sujet(), index));
-    this.peutAvancer.set(!verrouille && deck.canNavigate(index + 1));
-    this.peutReculer.set(!verrouille && deck.canNavigate(index - 1));
+    this.peutAvancer.set(deck.canNavigate(index + 1));
+    this.peutReculer.set(deck.canNavigate(index - 1));
+    this.bilanPossible.set(
+      this.rythmeDistant === 'libre' && index + 1 === this.sujet()?.ecrans.length,
+    );
   }
 
   private configurerLeVerrou(ecran: EcranContent | undefined): void {
@@ -1146,16 +1235,7 @@ export class CoursEtudiantComponent {
         this.sujet.set(sujet);
         const relu = ecranAuRang(sujet, index);
         this.configurerLeVerrou(relu);
-        if (this.deck !== null) {
-          this.peutAvancer.set(!estEcranVerrouille(relu) && this.deck.canNavigate(index + 1));
-          this.peutReculer.set(!estEcranVerrouille(relu) && this.deck.canNavigate(index - 1));
-        }
-        if (estEcranVerrouille(relu)) {
-          this.echecEcran.set({
-            motif: 'sujet-indisponible',
-            message: MESSAGE_ECRAN_INDISPONIBLE,
-          });
-        } else {
+        if (!estEcranVerrouille(relu)) {
           await this.chargerLesDonneesDeLEcran(relu);
         }
       }
@@ -1212,6 +1292,9 @@ export class CoursEtudiantComponent {
     if (etat.etat === 'en_cours' && this.refusReponse()?.motif === 'seance-non-demarree') {
       this.refusReponse.set(null);
     }
+    if (etat.etat === 'en_cours' && this.perte()?.motif === 'seance-non-demarree') {
+      this.perte.set(null);
+    }
     this.pilotage.set(etat.pilotage);
     const bascule = etat.modeRythme !== this.rythmeDistant;
     this.rythmeDistant = etat.modeRythme;
@@ -1231,12 +1314,14 @@ export class CoursEtudiantComponent {
       this.viderLaFile(),
       this.relireLEcranRetenu(),
       this.relireLesRevelations(),
+      this.etatARelire ? this.relireMonEtat() : undefined,
     ]).then(() => undefined);
   }
 
   private relecturesEnRetard(sujet: CoursContent): readonly string[] {
     const pilotage = this.pilotage();
-    return sujet.ecrans.flatMap((ecran) => {
+    const reveles = Object.values(pilotage).filter(({ revele }) => revele === true).length;
+    return sujet.ecrans.flatMap((ecran, index) => {
       const courant = pilotage[ecran.id];
       const servi = ecran.donnees?.['etayage'];
       if (
@@ -1252,6 +1337,14 @@ export class CoursEtudiantComponent {
         pilotage[ecran.ecranSource]?.revele === true
       ) {
         return [`verrou:${ecran.id}`];
+      }
+      if (
+        estEcranVerrouille(ecran) &&
+        ecran.ecranSource === undefined &&
+        index === this.indexEcran() &&
+        reveles > 0
+      ) {
+        return [`ferme:${ecran.id}:${reveles}`];
       }
       if (ecran.revelation === undefined && sourceRevelee(ecran, courant)) {
         return [`source:${ecran.id}`];
@@ -1294,14 +1387,9 @@ export class CoursEtudiantComponent {
   }
 
   private suivreLeSujetRelu(relu: CoursContent): void {
-    const index = this.indexEcran();
-    const ecran = ecranAuRang(relu, index);
-    if (estEcranVerrouille(ecran) || this.deck === null) {
-      return;
+    if (!estEcranVerrouille(ecranAuRang(relu, this.indexEcran()))) {
+      this.echecEcran.set(null);
     }
-    this.echecEcran.set(null);
-    this.peutAvancer.set(this.deck.canNavigate(index + 1));
-    this.peutReculer.set(this.deck.canNavigate(index - 1));
   }
 
   private async pourLaSeance(
@@ -1370,8 +1458,13 @@ export class CoursEtudiantComponent {
     }
     try {
       const vu = this.pilotage();
+      const aboutis = this.envoisAboutis;
       const etat = await firstValueFrom(this.port.lireMonEtat(sessionId, this.jeton()));
-      this.repriseIndisponible.set(false);
+      if (aboutis !== this.envoisAboutis) {
+        await this.relireMonEtat();
+        return;
+      }
+      this.etatARelire = false;
       this.envois.restaurer(sessionId, etat.reponsesLibres);
       const rappels = new Set(etat.rappels.questionIds);
       const ecranDesRappels = ecranDuRappel(sujet);
@@ -1390,8 +1483,9 @@ export class CoursEtudiantComponent {
             : this.lireLesStrategies(sessionId, screenId, defi.defiId);
         }),
       );
-    } catch {
-      this.repriseIndisponible.set(true);
+    } catch (erreur) {
+      this.etatARelire = true;
+      this.repartirApresLaLimite(limiteDuRefus(erreur));
     }
   }
 
@@ -1400,10 +1494,20 @@ export class CoursEtudiantComponent {
       return;
     }
     this.retours.update((existants) => retirerLesRefus(existants, evenement.screenId));
+    if (evenement.kind !== 'lecon') {
+      this.perte.set(null);
+      this.dernierRefus = null;
+    }
     this.remonterLesIncidents();
     switch (evenement.kind) {
       case 'reponse':
-        return this.envoyerOuMettreEnFile({ nature: 'reponse', ...evenement }, evenement.screenId);
+        return this.envoyerOuMettreEnFile(
+          { nature: evenement.secondEssai === true ? 'second-essai' : 'reponse', ...evenement },
+          evenement.screenId,
+        );
+      case 'lecon':
+        this.leconOuverte.set(evenement.titre);
+        return;
       case 'production':
         return this.envoyerOuMettreEnFile(
           { nature: 'production', ...evenement },
@@ -1451,6 +1555,7 @@ export class CoursEtudiantComponent {
   ): Promise<IssueDeLEnvoi> {
     try {
       const retour = await this.envoyer(sessionId, envoi);
+      this.envoisAboutis += 1;
       this.refusReponse.set(null);
       if (screenId !== null && retour !== null) {
         this.ajouter(screenId, [retour]);
@@ -1470,6 +1575,7 @@ export class CoursEtudiantComponent {
 
   private async envoyer(sessionId: string, envoi: Envoi): Promise<RetourBrique | null> {
     const jeton = this.jeton();
+    const vu = this.pilotage();
     if (envoi.nature === 'production') {
       const verdict = await firstValueFrom(
         this.port.envoyerProduction(sessionId, jeton, {
@@ -1478,7 +1584,15 @@ export class CoursEtudiantComponent {
           dureeMs: envoi.dureeMs,
         }),
       );
-      return retourDeProduction(envoi.questionId, verdict, envoi.valeur as ValeurProduction);
+      const retour = retourDeProduction(
+        envoi.questionId,
+        verdict,
+        envoi.valeur as ValeurProduction,
+      );
+      if (retour === null) {
+        this.retenirLeVerdict(envoi.questionId, vu);
+      }
+      return retour;
     }
     if (envoi.nature === 'jalon') {
       await firstValueFrom(
@@ -1491,10 +1605,18 @@ export class CoursEtudiantComponent {
       valeur: envoi.valeur as ValeurReponse,
       dureeMs: envoi.dureeMs,
     };
-    const vu = this.pilotage();
-    const verdict = await firstValueFrom(this.port.repondre(sessionId, jeton, reponse));
-    this.afficherVerdict(envoi.questionId, verdict, vu);
-    return retourDeReponse(envoi.questionId, verdict);
+    const repris = envoi.nature === 'second-essai';
+    const verdict = await firstValueFrom(
+      repris
+        ? this.port.reprendre(sessionId, jeton, reponse)
+        : this.port.repondre(sessionId, jeton, reponse),
+    );
+    if (verdict.reussite === null) {
+      this.retenirLeVerdict(envoi.questionId, vu);
+    }
+    return repris
+      ? retourDuSecondEssai(envoi.questionId, verdict)
+      : retourDeReponse(envoi.questionId, verdict);
   }
 
   private async traiterLeRefus(
@@ -1513,7 +1635,8 @@ export class CoursEtudiantComponent {
     if (screenId !== null) {
       this.ajouter(screenId, [retourDeRefus(refus.motif, refus.message)]);
     }
-    if (depuisLaFile || screenId === null || this.ecranVisuel()) {
+    this.retenirLaPerte(refus, depuisLaFile);
+    if (screenId === null || this.ecranVisuel()) {
       this.refusReponse.set({ motif: refus.motif, message: refus.message });
     }
   }
@@ -1528,6 +1651,7 @@ export class CoursEtudiantComponent {
             dureeMs: evenement.dureeMs,
           }),
         );
+        this.envoisAboutis += 1;
         this.ajouter(evenement.screenId, [
           retourDeTentative(evenement.parcoursId, evenement.enigmeId, verdict),
         ]);
@@ -1551,7 +1675,28 @@ export class CoursEtudiantComponent {
     const message =
       refus.motif === 'reseau' && limiteDuRefus(refus) === null ? texte(coupure) : refus.message;
     this.ajouter(screenId, [retourDeRefus(refus.motif, message)]);
+    if (coupure === 'tentatives-reseau') {
+      this.retenirLaPerte(refus);
+    }
     return refus;
+  }
+
+  private retenirLaPerte({ motif, message }: ReponseRefusee, depuisLaFile = false): void {
+    this.dernierRefus = motif;
+    if (depuisLaFile || motif === 'seance-terminee') {
+      this.perte.set({ motif, message });
+    }
+  }
+
+  private direLaReflexionPerdue({ screenId, etat }: ReflexionRefusee): void {
+    if (etat === 'seance_terminee') {
+      this.perte.set(SEANCE_CLOSE);
+      return;
+    }
+    this.dernierRefus = etat === 'echec' ? 'refusee' : null;
+    if (this.ecranPresente()?.id !== screenId) {
+      this.perte.set(REFLEXION_PERDUE);
+    }
   }
 
   private evaluer(evenement: DemandeDEvaluation): Promise<void> {
@@ -1603,6 +1748,7 @@ export class CoursEtudiantComponent {
             dureeMs: evenement.dureeMs,
           }),
         );
+        this.envoisAboutis += 1;
         this.envois.restaurer(sessionId, [
           { activityId: evenement.defiId, response: evenement.texte },
         ]);
@@ -1626,20 +1772,6 @@ export class CoursEtudiantComponent {
         dureeMs: evenement.dureeMs,
       }),
     );
-  }
-
-  private afficherVerdict(
-    questionId: string,
-    { reussite, libelleConfusion }: VerdictReponse,
-    vu: Readonly<Record<string, PilotageEcran>>,
-  ): void {
-    if (reussite === null) {
-      this.retenirLeVerdict(questionId, vu);
-      return;
-    }
-    const verdicts = new Map(this.verdicts());
-    verdicts.set(questionId, { reussite, etiquette: libelleConfusion });
-    this.verdicts.set(verdicts);
   }
 
   private retenirLeVerdict(questionId: string, vu: Readonly<Record<string, PilotageEcran>>): void {
@@ -1703,13 +1835,17 @@ export class CoursEtudiantComponent {
     const retenues: boolean[] = [];
     this.retenuesDuVidage = retenues;
     try {
-      await this.envois.reprendre(sessionId, this.jeton(), async (envoi) => {
+      const libres = await this.envois.reprendre(sessionId, this.jeton(), async (envoi) => {
         const issue = await this.renvoyer(envoi);
         if (issue !== 'transmise') {
           retenues.push(issue.limitee);
         }
         return issue === 'transmise';
       });
+      const encoreEnFile = [...libres.values()].some((etat) => ETATS_EN_FILE.includes(etat));
+      if (this.terminee() && (retenues.length > 0 || encoreEnFile)) {
+        this.direLaFileAbandonnee();
+      }
     } finally {
       this.retenuesDuVidage = null;
       this.enAttente.set(this.envois.reponsesEnAttente(sessionId));

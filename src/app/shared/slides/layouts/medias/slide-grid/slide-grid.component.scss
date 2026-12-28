@@ -60,6 +60,7 @@
 .slide-grid__card--flip {
   appearance: none;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   width: 100%;
   text-align: center;
@@ -88,6 +89,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   backface-visibility: hidden;
   transition:
     opacity 180ms ease,

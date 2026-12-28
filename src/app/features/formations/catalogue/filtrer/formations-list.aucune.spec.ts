@@ -23,7 +23,7 @@ describe('CAT-05 · aucune formation ne correspond', () => {
     );
 
   it('CAT-05 · ne dit rien tant qu une carte correspond', () => {
-    saisir(page(), 'amortissement');
+    saisir(page(), 'valeur acquise');
 
     expect(liensAffiches(racine()).length).toBe(1);
     expect(texte()).not.toContain(MESSAGE);

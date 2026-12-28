@@ -56,9 +56,9 @@ describe('B3F-1 · plus de Bachelor au catalogue', () => {
     expect(resolveRedirect('/fr/formations/cours')).toBeNull();
   });
 
-  it('menu → « BTS CG, en séance · 14 cours »', () => {
+  it('menu → « BTS CG, en séance · 21 cours »', () => {
     expect(ENTREES_DE_FORMATION.find(({ lien }) => lien === '/formations/cours')?.detail).toBe(
-      'BTS CG, en séance · 14 cours',
+      'BTS CG, en séance · 21 cours',
     );
   });
 

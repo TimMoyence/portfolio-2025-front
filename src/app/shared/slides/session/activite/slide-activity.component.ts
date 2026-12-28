@@ -108,6 +108,7 @@ interface MontageActif extends MontageIdentifie {
       (fp-concept4-reglage)="relayer($event)"
       (fp-concept4-evaluation)="relayer($event)"
       (fp-plot-reglage)="relayer($event)"
+      (fp-lecon-ouvrir)="relayer($event)"
       (fp-brouillon)="memoriser($event)"
       (fp-block-error)="showError()"
     ></div>
@@ -205,8 +206,35 @@ interface MontageActif extends MontageIdentifie {
       gap: 0.75rem;
       width: 100%;
     }
+
+    :host(.slide-activity--en-colonnes.slide-activity--revelee) .slide-activity__entete {
+      margin-block-end: 0.5rem;
+      line-height: 1.35;
+    }
+
+    :host(.slide-activity--en-colonnes) .slide-activity__blocks {
+      display: block;
+      columns: 17rem;
+      column-gap: 0.75rem;
+    }
+
+    :host(.slide-activity--en-colonnes) .slide-activity__blocks:not(:has(> :nth-child(3))) {
+      column-count: 2;
+    }
+
+    :host(.slide-activity--en-colonnes) .slide-activity__blocks > * {
+      display: block;
+      break-inside: avoid;
+    }
+
+    :host(.slide-activity--en-colonnes) .slide-activity__blocks > :not(:last-child) {
+      margin-block-end: 0.75rem;
+    }
   `,
   host: {
+    '[class.slide-activity--en-colonnes]':
+      "entete() !== null && role() === 'presentateur' && !papier()",
+    '[class.slide-activity--revelee]': 'revele() || explicationsRevelees().length > 0',
     '[class.slide-activity--questionnaire]': 'entete() !== null',
   },
 })
@@ -267,7 +295,7 @@ export class SlideActivityComponent {
       questions: 'questions' in slide && Array.isArray(slide.questions) ? slide.questions : [],
     };
   });
-  private readonly explicationsRevelees = computed<readonly ExplicationServie[]>(() => {
+  protected readonly explicationsRevelees = computed<readonly ExplicationServie[]>(() => {
     const slide = this.slide();
     if (this.role() !== 'presentateur') {
       return slide.revelation?.explications ?? [];

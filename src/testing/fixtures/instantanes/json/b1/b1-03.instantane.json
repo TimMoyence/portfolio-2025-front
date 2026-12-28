@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "91737a77b07046c24fd4dfaa29e67af0fe0109267beca043dbd926e37723d311",
+  "empreinte": "ef1c62e9b7b578b5a28852153020b6abc7e71b7e2fb3ea9d7c04357c87d17d7a",
   "sujet": {
     "id": "b1-03-tcd-serie-une-variable",
     "titre": "Traiter un fichier : TCD et série à une variable",
@@ -53,6 +53,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -83,6 +87,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -120,6 +128,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -177,6 +189,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -217,6 +233,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -249,6 +269,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -305,6 +329,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -337,6 +365,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -392,6 +424,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -445,6 +481,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -535,6 +575,10 @@
         "pieceJointe": {
           "libelle": "Les ventes d’octobre de Partie Libre (classeur Excel)",
           "reservee": true
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -555,6 +599,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -588,6 +636,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -662,6 +714,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -718,6 +774,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -750,6 +810,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -805,6 +869,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -858,6 +926,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -943,6 +1015,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1304,6 +1380,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1324,6 +1404,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1361,6 +1445,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1393,6 +1481,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1448,6 +1540,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1480,6 +1576,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1535,6 +1635,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1588,6 +1692,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1642,6 +1750,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1732,7 +1844,11 @@
             }
           ]
         },
-        "renvoi": "B1-03-A3-05-BOITES-CANAUX"
+        "renvoi": "B1-03-A3-05-BOITES-CANAUX",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-07-JALON",
@@ -1752,6 +1868,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1784,6 +1904,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1801,7 +1925,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",
@@ -1872,6 +1995,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1928,6 +2055,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 25 % » : 10 ÷ 40.",
         "diffusion": "seance",
@@ -2001,6 +2132,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Raconter : en 1890, les machines de Hollerith trient et comptent les fiches du recensement américain ; un TCD fait ce tri en un clic.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2044,6 +2179,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -2161,6 +2300,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qu’est une ligne du fichier : une vente.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2208,6 +2351,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès présente ces chiffres au comité de novembre.\n• Question 3 : ne pas donner le bon taux, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2246,6 +2393,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Compte-t-on les bonbons ou additionne-t-on leurs prix ? » Les prix : la Somme, pas le Nombre.",
         "diffusion": "catalogue",
@@ -2310,6 +2461,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : lignes, colonnes, valeurs.\n• Au pupitre, montrer le geste dans Excel sur le fichier d’octobre, sans lire les résultats.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2348,6 +2503,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Calcule-t-on le taux vente par vente, ou sur les pots ? » Sur les pots, les sommes.",
         "diffusion": "catalogue",
@@ -2411,6 +2570,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : le calcul se fait sur les sommes.\n• Lien à la mission : la moyenne de Théo pèse autant une vente de 10 € qu’une vente de 200 €.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2470,6 +2633,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le total général (étape 3) et sur la moyenne des taux (étape 5).\n• Transition : « À vous, dans Excel, sur les ventes d’octobre : exercice 1. »",
         "diffusion": "seance",
@@ -2567,6 +2734,10 @@
         "pieceJointe": {
           "libelle": "Les ventes d’octobre de Partie Libre (classeur Excel)",
           "reservee": true
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Réflexion : écrire sur la copie quel champ va en Lignes et lesquels en Valeurs.\n• Pièges : Nombre au lieu de Somme ; marge divisée par le CA ; moyenne des taux.\n• Pas d’équivalent papier : un poste avec Excel par étudiant ou par binôme ; sinon, le formateur construit le TCD au pupitre et la classe lit les valeurs.\n• Projeter le TCD juste au pupitre, champ calculé compris.",
         "diffusion": "seance",
@@ -2692,6 +2863,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre le geste du TCD au pupitre après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2731,6 +2906,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Combien de paniers dépassent la moyenne ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
@@ -2820,6 +2999,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « Que faut-il faire avant de couper ? » Ranger.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2883,6 +3066,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : d’abord ranger, puis couper.\n• Insister : le rang d’un quartile s’arrondit toujours au-dessus.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2921,6 +3108,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Quelle équipe a le plus petit écart ? » Celle de gauche.",
         "diffusion": "catalogue",
@@ -2984,6 +3175,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : P comme population.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3043,6 +3238,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur l’arrondi au-dessus du rang (étape 3).\n• Transition : « À vous, à la main : exercice 2. »",
         "diffusion": "seance",
@@ -3135,6 +3334,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Réflexion : ranger les neuf paniers sur la copie avant tout calcul.\n• Pièges : milieu sans ranger ; rang arrondi au-dessous ; quartile tiré de la médiane.\n• Papier : exercice 2 du livret.\n• Transition : « Faisons faire le travail au tableur : exercice 3. »",
         "diffusion": "seance",
@@ -3609,6 +3812,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de E2, puis ce qu’elle devient en F2 une fois recopiée vers la droite.\n• Erreurs à chercher : ECARTYPE au lieu d’ECARTYPEP ; ARRONDI oublié ; étendue au lieu de l’écart interquartile.\n• Papier : formules écrites sur la copie avec la grille des cellules.\n• Transition : « Comparez les deux colonnes : jalon 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3800,6 +4007,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple des neuf notes de la trace écrite A2-02.",
         "diffusion": "seance",
         "seuil": null,
@@ -3843,6 +4054,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Correction de « 30 € » : le milieu de la tranche.",
         "diffusion": "seance",
@@ -3935,6 +4150,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « Quelle part de la file tient dans la boîte ? » La moitié.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3997,6 +4216,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : le centre, puis la boîte.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4035,6 +4258,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « Regarde-t-on encore chaque bille ? » Non : chaque boîte.",
         "diffusion": "catalogue",
@@ -4098,6 +4325,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : le milieu représente la classe.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4157,6 +4388,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur la longue moustache (étape 3) et sur les centres (étape 4).\n• Transition : « Vos résultats de l’exercice 3, en boîtes. »",
         "diffusion": "seance",
@@ -4218,6 +4453,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• 1 min : faire lire les deux boîtes, sans conclure ; l’exercice 4 conclut.",
         "diffusion": "seance",
@@ -4316,6 +4555,10 @@
           ]
         },
         "renvoi": "B1-03-A3-05-BOITES-CANAUX",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : comparer d’abord les médianes, puis les boîtes.\n• Pièges : partie longue lue comme plus peuplée ; moyenne malgré la valeur extrême ; borne au lieu du centre.\n• Papier : exercice 4 du livret, boîtes imprimées.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4454,6 +4697,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4492,6 +4739,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « 50 % » : 200 ÷ 400.\n• Correction de « 46,4 % » : (500 + 10) ÷ 1 100.\n• Correction de « 5 » : la série rangée 1, 4, 5, 7, 9 a 5 en son milieu.\n• Correction de « 5 » : (4 + 6) ÷ 2.\n• Correction de « Rang 3 » : 10 ÷ 4 = 2,5, arrondi au-dessus.\n• Correction de « =ECARTYPEP(B2:B22) » : sur toute la population.\n• Correction de « A est plus régulière » : sa moitié centrale est plus serrée.\n• Correction de « 20 » : le centre de la classe, (10 + 30) ÷ 2.",
         "diffusion": "seance",
@@ -4818,7 +5069,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",
@@ -4890,6 +5140,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4925,7 +5179,11 @@
         "titre": "Diagnostic : un taux de marge, sans calculatrice",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A1-02-ACCROCHE",
@@ -4955,6 +5213,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4963,7 +5225,11 @@
         "titre": "Vote : regrouper, puis calculer",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A1-04-DOSSIER",
@@ -5020,6 +5286,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5028,7 +5298,11 @@
         "titre": "Votre mission : quel canal rapporte le plus ?",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A1-06-ENFANT-TAS",
@@ -5060,6 +5334,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5116,6 +5394,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5148,6 +5430,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5203,6 +5489,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5211,7 +5501,11 @@
         "titre": "Exemple guidé : les ventes d’un samedi à Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A1-09-ATELIER-TCD",
@@ -5219,7 +5513,11 @@
         "titre": "Exercice 1 — Le TCD des ventes d’octobre, dans Excel",
         "duree": 15,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A1-10-JALON",
@@ -5227,7 +5525,11 @@
         "titre": "Jalon 1 : regrouper et calculer sur les sommes",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A2-01-REFLEXION-PANIER",
@@ -5235,7 +5537,11 @@
         "titre": "Réfléchir : le panier typique du site web",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A2-02-ENFANT-FILE",
@@ -5309,6 +5615,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5365,6 +5675,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5397,6 +5711,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5452,6 +5770,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5460,7 +5782,11 @@
         "titre": "Exemple guidé : treize paniers d’un mardi",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A2-05-ATELIER-MARKETPLACE",
@@ -5468,7 +5794,11 @@
         "titre": "Exercice 2 — Les neuf paniers de la marketplace",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A2-06-TABLEUR-PANIERS",
@@ -5476,7 +5806,11 @@
         "titre": "Exercice 3 — Résumer les paniers au tableur",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A2-07-JALON",
@@ -5484,7 +5818,11 @@
         "titre": "Jalon 2 : résumer une série",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-01-VOTE-COMPARER",
@@ -5492,7 +5830,11 @@
         "titre": "Vote : comparer sans tout relire",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-02-ENFANT-BOITE",
@@ -5524,6 +5866,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5579,6 +5925,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5611,6 +5961,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5666,6 +6020,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5674,7 +6032,11 @@
         "titre": "Exemple guidé : deux boutiques, deux boîtes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-05-BOITES-CANAUX",
@@ -5682,7 +6044,11 @@
         "titre": "Les paniers des deux canaux en boîtes",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-06-ATELIER-COMPARER",
@@ -5690,7 +6056,11 @@
         "titre": "Exercice 4 — Choisir un résumé",
         "duree": 13,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A3-07-JALON",
@@ -5698,7 +6068,11 @@
         "titre": "Jalon 3 : comparer et choisir un résumé",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A4-01-RAPPEL",
@@ -5706,7 +6080,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-03-A4-02-FICHE-MEMO",
@@ -5723,7 +6101,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",
@@ -5794,6 +6171,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

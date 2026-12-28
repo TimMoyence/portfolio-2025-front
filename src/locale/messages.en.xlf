@@ -2179,7 +2179,7 @@
         <target>Saved.</target>
       </segment>
     </unit>
-    <unit id="slideReflectionSaveFailed"><segment><source> Échec d’enregistrement : nouvelle tentative nécessaire. </source><target>Save failed: please try again.</target></segment></unit>
+    <unit id="slideReflectionSaveFailed"><segment><source>Non enregistrée : réessayez.</source><target>Not saved: try again.</target></segment></unit>
 
     <unit id="offerFaqKicker">
       <notes>
@@ -4640,8 +4640,8 @@
         <note category="location">src/app/shared/slides/session/cours-presentation.component.ts:179,180</note>
       </notes>
       <segment>
-        <source> Classeur pas encore disponible : réessayez quand votre formateur aura révélé les activités qu’il reprend. </source>
-        <target> Workbook not available yet: try again once your instructor has revealed the activities it builds on. </target>
+        <source>Classeur disponible plus tard.</source>
+        <target>Workbook available later.</target>
       </segment>
     </unit>
     <unit id="coursPieceJointeEchec">
@@ -4688,8 +4688,8 @@
         <note category="meaning">cours.accesPerdu</note>
       </notes>
       <segment>
-        <source>Votre accès à cette séance n’est plus valable (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>). Attendre ne le rétablira pas : redemandez le code à votre formateur et recommencez à rejoindre la séance.</source>
-        <target>Your access to this session is no longer valid (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>). Waiting will not restore it: ask your trainer for the code again and rejoin the session.</target>
+        <source>Accès expiré : redemandez le code à votre formateur.</source>
+        <target>Access expired: ask your trainer for the code again.</target>
       </segment>
     </unit>
     <unit id="coursFluxRefuse">
@@ -4698,8 +4698,8 @@
         <note category="meaning">cours.fluxRefuse</note>
       </notes>
       <segment>
-        <source>Le suivi en direct a été refusé par le serveur (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>). Les activités réapparaîtront dès que la connexion sera rétablie.</source>
-        <target>Live tracking was refused by the server (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>). Activities will reappear when the connection is restored.</target>
+        <source>Reconnexion en cours…</source>
+        <target>Reconnecting…</target>
       </segment>
     </unit>
     <unit id="coursFluxSature">
@@ -4708,8 +4708,8 @@
         <note category="meaning">cours.fluxSature</note>
       </notes>
       <segment>
-        <source>Le suivi en direct est momentanément saturé (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>) : il reprendra de lui-même, sans rien à faire de votre côté.</source>
-        <target>Live tracking is temporarily saturated (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>): it will resume on its own, with nothing for you to do.</target>
+        <source>Reconnexion en cours…</source>
+        <target>Reconnecting…</target>
       </segment>
     </unit>
     <unit id="coursChargementSujet">
@@ -4738,8 +4738,8 @@
         <note category="meaning">cours.fin</note>
       </notes>
       <segment>
-        <source> La séance est terminée. Merci de votre participation. </source>
-        <target> The session has ended. Thank you for taking part. </target>
+        <source>Séance terminée.</source>
+        <target>Session over.</target>
       </segment>
     </unit>
     <unit id="coursEvince">
@@ -4748,8 +4748,8 @@
         <note category="meaning">cours.evince</note>
       </notes>
       <segment>
-        <source> Votre formateur vous a retiré de la séance. S’il vous y réadmet, rejoignez-la à nouveau avec le même code depuis ce poste. </source>
-        <target> Your trainer has removed you from the session. If they let you back in, join again with the same code from this computer. </target>
+        <source>Votre formateur vous a retiré de la séance.</source>
+        <target>Your trainer removed you from the session.</target>
       </segment>
     </unit>
     <unit id="coursPosteLibere">
@@ -4758,8 +4758,8 @@
         <note category="meaning">cours.posteLibere</note>
       </notes>
       <segment>
-        <source> Votre formateur a libéré cette place pour un autre poste : ce poste ne suit plus la séance. </source>
-        <target> Your trainer has freed this seat for another computer: this computer no longer follows the session. </target>
+        <source>Votre place est passée sur un autre poste.</source>
+        <target>Your seat has moved to another device.</target>
       </segment>
     </unit>
     <unit id="coursEcranSuivant">
@@ -4772,34 +4772,14 @@
         <target> Next screen </target>
       </segment>
     </unit>
-    <unit id="coursQuestionReussie">
-      <notes>
-        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:166,167</note>
-        <note category="meaning">cours.questionReussie</note>
-      </notes>
-      <segment>
-        <source> Question <ph id="0" equiv="INTERPOLATION" disp="{{ verdict.rang }}"/> : Réussi </source>
-        <target> Question <ph id="0" equiv="INTERPOLATION" disp="{{ verdict.rang }}"/>: Passed </target>
-      </segment>
-    </unit>
-    <unit id="coursQuestionManquee">
-      <notes>
-        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:173,174</note>
-        <note category="meaning">cours.questionManquee</note>
-      </notes>
-      <segment>
-        <source> Question <ph id="0" equiv="INTERPOLATION" disp="{{ verdict.rang }}"/> : Manqué </source>
-        <target> Question <ph id="0" equiv="INTERPOLATION" disp="{{ verdict.rang }}"/>: Missed </target>
-      </segment>
-    </unit>
     <unit id="coursHorsLigne">
       <notes>
         <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:188,191</note>
         <note category="meaning">cours.horsLigne</note>
       </notes>
       <segment>
-        <source> Votre réponse est enregistrée sur ce poste et partira au retour du réseau. </source>
-        <target> Your answer is saved on this device and will be sent once the network is back. </target>
+        <source>Hors ligne : réponse gardée.</source>
+        <target>Offline: answer kept.</target>
       </segment>
     </unit>
     <unit id="coursFileLimitee">
@@ -4808,8 +4788,8 @@
         <note category="meaning">cours.fileLimitee</note>
       </notes>
       <segment>
-        <source> Votre réponse est gardée sur ce poste : le serveur limite les envois, elle repartira d’elle-même. </source>
-        <target> Your answer is kept on this device: the server is limiting submissions, it will be sent again on its own. </target>
+        <source>Réponse gardée, envoi en attente.</source>
+        <target>Answer kept, waiting to be sent.</target>
       </segment>
     </unit>
     <unit id="coursReflexionEnAttente">
@@ -4818,8 +4798,8 @@
         <note category="meaning">cours.reflexionEnAttente</note>
       </notes>
       <segment>
-        <source>Votre réflexion est gardée sur ce poste : elle partira dès que le formateur réaffichera l’écran.</source>
-        <target>Your reflection is kept on this device: it will be sent as soon as your teacher shows the screen again.</target>
+        <source>Réflexion gardée, envoi en attente.</source>
+        <target>Reflection kept, waiting to be sent.</target>
       </segment>
     </unit>
     <unit id="coursFileRefusee">
@@ -4828,8 +4808,8 @@
         <note category="meaning">cours.fileRefusee</note>
       </notes>
       <segment>
-        <source> Ce poste n’a pas pu mettre votre réponse de côté : prévenez votre formateur. </source>
-        <target> This device could not set your answer aside: tell your teacher. </target>
+        <source>Réponse non gardée : prévenez votre formateur.</source>
+        <target>Answer not kept: tell your trainer.</target>
       </segment>
     </unit>
     <unit id="coursCode">
@@ -5206,8 +5186,8 @@
         <note category="meaning">synthese.vide</note>
       </notes>
       <segment>
-        <source> Aucun participant n&apos;a rejoint cette séance : il n&apos;y a rien à analyser. </source>
-        <target> No participant joined this session: there is nothing to analyze. </target>
+        <source>Aucun participant n&apos;a rejoint cette séance.</source>
+        <target>No participant joined this session.</target>
       </segment>
     </unit>
     <unit id="syntheseEtudiant">
@@ -5240,64 +5220,14 @@
         <target> Did not answer any question </target>
       </segment>
     </unit>
-    <unit id="syntheseQuestionsTitre">
-      <notes>
-        <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:126,128</note>
-        <note category="meaning">synthese.questionsTitre</note>
-      </notes>
-      <segment>
-        <source>Résultats par question</source>
-        <target>Results by question</target>
-      </segment>
-    </unit>
-    <unit id="syntheseQuestionColonne">
-      <notes>
-        <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:131,133</note>
-        <note category="meaning">synthese.questionColonne</note>
-      </notes>
-      <segment>
-        <source> Question </source>
-        <target> Question </target>
-      </segment>
-    </unit>
-    <unit id="syntheseCorrectesColonne">
-      <notes>
-        <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:134,136</note>
-        <note category="meaning">synthese.correctesColonne</note>
-      </notes>
-      <segment>
-        <source> Bonnes réponses </source>
-        <target> Correct answers </target>
-      </segment>
-    </unit>
-    <unit id="syntheseTotalColonne">
-      <notes>
-        <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:136,137</note>
-        <note category="meaning">synthese.totalColonne</note>
-      </notes>
-      <segment>
-        <source>Total</source>
-        <target>Total</target>
-      </segment>
-    </unit>
-    <unit id="syntheseNeSaitPasColonne">
-      <notes>
-        <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:138,141</note>
-        <note category="meaning">synthese.neSaitPasColonne</note>
-      </notes>
-      <segment>
-        <source> Je ne sais pas </source>
-        <target> Don&apos;t know </target>
-      </segment>
-    </unit>
     <unit id="syntheseConfusionsTitre">
       <notes>
         <note category="location">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts:156,158</note>
         <note category="meaning">synthese.confusionsTitre</note>
       </notes>
       <segment>
-        <source> Confusions fréquentes de la classe </source>
-        <target> Frequent confusions in the class </target>
+        <source>Erreurs fréquentes</source>
+        <target>Common mistakes</target>
       </segment>
     </unit>
     <unit id="syntheseFragiles">
@@ -5306,8 +5236,8 @@
         <note category="meaning">synthese.fragiles</note>
       </notes>
       <segment>
-        <source>Ce qui a le plus accroché</source>
-        <target>What tripped up the class the most</target>
+        <source>Notions fragiles</source>
+        <target>Weak concepts</target>
       </segment>
     </unit>
     <unit id="syntheseSeSontTrompes">
@@ -5326,8 +5256,8 @@
         <note category="meaning">synthese.libresTitre</note>
       </notes>
       <segment>
-        <source>Réponses libres des étudiants</source>
-        <target>Students' free-text answers</target>
+        <source>Réponses libres</source>
+        <target>Free answers</target>
       </segment>
     </unit>
     <unit id="syntheseIncidentsTitre">
@@ -5336,8 +5266,8 @@
         <note category="meaning">synthese.incidentsTitre</note>
       </notes>
       <segment>
-        <source> Incidents relevés sur les postes </source>
-        <target> Incidents recorded on the devices </target>
+        <source>Incidents</source>
+        <target>Incidents</target>
       </segment>
     </unit>
     <unit id="syntheseExport">
@@ -5376,8 +5306,8 @@
         <note category="meaning">cours.refusCodeInconnu</note>
       </notes>
       <segment>
-        <source>Ce code de séance n&apos;existe pas : vérifiez les caractères dictés.</source>
-        <target>This session code does not exist: check the characters you were given.</target>
+        <source>Code inconnu : vérifiez-le.</source>
+        <target>Unknown code: check it.</target>
       </segment>
     </unit>
     <unit id="coursRefusSeanceComplete">
@@ -5386,8 +5316,8 @@
         <note category="meaning">cours.refusSeanceComplete</note>
       </notes>
       <segment>
-        <source>Cette séance a atteint sa capacité : demandez à votre formateur de libérer une place.</source>
-        <target>This session has reached its capacity: ask your trainer to free up a seat.</target>
+        <source>Séance complète : prévenez votre formateur.</source>
+        <target>Session full: tell your trainer.</target>
       </segment>
     </unit>
     <unit id="coursRefusSeanceTerminee">
@@ -5396,8 +5326,8 @@
         <note category="meaning">cours.refusSeanceTerminee</note>
       </notes>
       <segment>
-        <source>Cette séance est terminée : elle n’accepte plus de nouveau participant.</source>
-        <target>This session is over: it no longer accepts new participants.</target>
+        <source>Séance terminée.</source>
+        <target>Session over.</target>
       </segment>
     </unit>
     <unit id="coursRefusPlaceDejaPrise">
@@ -5405,8 +5335,8 @@
         <note category="meaning">cours.refusPlaceDejaPrise</note>
       </notes>
       <segment>
-        <source>Votre place est déjà ouverte sur un autre appareil : demandez au formateur de libérer votre poste.</source>
-        <target>Your seat is already open on another device: ask the trainer to release your seat.</target>
+        <source>Place ouverte sur un autre appareil : demandez à votre formateur de la libérer.</source>
+        <target>Seat open on another device: ask your trainer to free it.</target>
       </segment>
     </unit>
     <unit id="coursRefusParticipantEvince">
@@ -5414,8 +5344,8 @@
         <note category="meaning">cours.refusParticipantEvince</note>
       </notes>
       <segment>
-        <source>Le formateur vous a retiré de cette séance : adressez-vous à lui pour être réadmis.</source>
-        <target>The trainer removed you from this session: ask them to readmit you.</target>
+        <source>Votre formateur vous a retiré de la séance.</source>
+        <target>Your trainer removed you from the session.</target>
       </segment>
     </unit>
     <unit id="coursRefusPosteSeanceComplete">
@@ -5461,8 +5391,8 @@
         <note category="meaning">cours.refusCoursModifie</note>
       </notes>
       <segment>
-        <source>Le cours a changé depuis l’ouverture de la séance : prévenez votre formateur.</source>
-        <target>The course has changed since the session was opened: tell your trainer.</target>
+        <source>Cours modifié : prévenez votre formateur.</source>
+        <target>Course changed: tell your trainer.</target>
       </segment>
     </unit>
     <unit id="coursRefusSujetIndisponible">
@@ -5481,8 +5411,8 @@
         <note category="meaning">cours.reponseReseau</note>
       </notes>
       <segment>
-        <source>Votre réponse n’a pas pu partir : ce poste la renverra dès que le serveur répondra.</source>
-        <target>Your answer could not be sent: this device will resend it as soon as the server responds.</target>
+        <source>Réponse gardée, envoi en attente.</source>
+        <target>Answer kept, waiting to be sent.</target>
       </segment>
     </unit>
     <unit id="coursReponseDejaRepondue">
@@ -5491,8 +5421,8 @@
         <note category="meaning">cours.reponseDejaRepondue</note>
       </notes>
       <segment>
-        <source>Votre réponse à cette question était déjà enregistrée.</source>
-        <target>Your answer to this question was already recorded.</target>
+        <source>Réponse déjà enregistrée.</source>
+        <target>Answer already saved.</target>
       </segment>
     </unit>
     <unit id="coursReponseSeanceNonDemarree">
@@ -5501,8 +5431,8 @@
         <note category="meaning">cours.reponseSeanceNonDemarree</note>
       </notes>
       <segment>
-        <source>La séance n’a pas encore démarré : votre réponse n’a pas été enregistrée. Attendez le signal de votre formateur.</source>
-        <target>The session has not started yet: your answer was not recorded. Wait for your trainer's signal.</target>
+        <source>La séance n’a pas encore démarré : votre réponse n’a pas été enregistrée.</source>
+        <target>The session has not started yet: your answer was not saved.</target>
       </segment>
     </unit>
     <unit id="coursReponseRefusee">
@@ -5511,8 +5441,8 @@
         <note category="meaning">cours.reponseRefusee</note>
       </notes>
       <segment>
-        <source>Votre réponse n’a pas été acceptée par le serveur : prévenez votre formateur.</source>
-        <target>Your answer was not accepted by the server: tell your trainer.</target>
+        <source>Réponse refusée : prévenez votre formateur.</source>
+        <target>Answer refused: tell your trainer.</target>
       </segment>
     </unit>
     <unit id="coursReponseSeanceTerminee">
@@ -5521,8 +5451,8 @@
         <note category="meaning">cours.reponseSeanceTerminee</note>
       </notes>
       <segment>
-        <source>La séance est terminée : votre réponse n’a pas été enregistrée.</source>
-        <target>The session has ended: your answer was not recorded.</target>
+        <source>Séance terminée : votre réponse n’a pas été enregistrée.</source>
+        <target>Session over: your answer was not saved.</target>
       </segment>
     </unit>
     <unit id="coursReponseEcranNonServi">
@@ -5561,8 +5491,8 @@
         <note category="meaning">cours.reponseTentativesEpuisees</note>
       </notes>
       <segment>
-        <source>Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment</source>
-        <target>No attempts left: the next puzzle opens, without a code piece</target>
+        <source>Tentatives épuisées : énigme suivante, sans fragment</source>
+        <target>No attempts left: next puzzle, no fragment</target>
       </segment>
     </unit>
     <unit id="coursReponseReprisesEpuisees">
@@ -5571,8 +5501,8 @@
         <note category="meaning">cours.reponseReprisesEpuisees</note>
       </notes>
       <segment>
-        <source>Production déjà envoyée trois fois : votre dernière version reste enregistrée jusqu’à la correction.</source>
-        <target>Work already sent three times: your latest version stays saved until the answer is revealed.</target>
+        <source>Trois envois faits : le dernier compte.</source>
+        <target>Three attempts sent: the last one counts.</target>
       </segment>
     </unit>
     <unit id="coursReponseProductionVide">
@@ -5585,14 +5515,24 @@
         <target>Enter at least one value or choose “I don’t know”</target>
       </segment>
     </unit>
+    <unit id="coursReflexionPerdue">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:186</note>
+        <note category="meaning">cours.reflexionPerdue</note>
+      </notes>
+      <segment>
+        <source>Votre réflexion n’a pas été enregistrée.</source>
+        <target>Your reflection was not saved.</target>
+      </segment>
+    </unit>
     <unit id="coursReponseEvince">
       <notes>
         <note category="location">src/app/core/ports/formations.port.ts:263</note>
         <note category="meaning">cours.reponseEvince</note>
       </notes>
       <segment>
-        <source>Votre formateur a retiré ce poste de la séance : votre réponse n’a pas été enregistrée.</source>
-        <target>Your trainer removed this device from the session: your answer was not recorded.</target>
+        <source>Poste retiré : votre réponse n’a pas été enregistrée.</source>
+        <target>Device removed: your answer was not saved.</target>
       </segment>
     </unit>
     <unit id="coursCodeInvalide">
@@ -5601,8 +5541,8 @@
         <note category="meaning">cours.codeInvalide</note>
       </notes>
       <segment>
-        <source>Le code de séance compte quatre chiffres : recopiez-le sans autre caractère.</source>
-        <target>The session code has four digits: type it without any other character.</target>
+        <source>Le code compte quatre chiffres.</source>
+        <target>The code has four digits.</target>
       </segment>
     </unit>
     <unit id="coursIdentiteRefusee">
@@ -5611,8 +5551,8 @@
         <note category="meaning">cours.identiteRefusee</note>
       </notes>
       <segment>
-        <source>Vérifiez votre prénom, votre nom et votre adresse e-mail, puis réessayez.</source>
-        <target>Check your first name, last name and email address, then try again.</target>
+        <source>Vérifiez prénom, nom et adresse e-mail.</source>
+        <target>Check your first name, last name and email.</target>
       </segment>
     </unit>
     <unit id="coursRattachementEchec">
@@ -5621,8 +5561,8 @@
         <note category="meaning">cours.rattachementEchec</note>
       </notes>
       <segment>
-        <source>Le rattachement à la séance a échoué. Prévenez votre formateur.</source>
-        <target>Joining the session failed. Tell your trainer.</target>
+        <source>Connexion impossible : prévenez votre formateur.</source>
+        <target>Could not connect: tell your trainer.</target>
       </segment>
     </unit>
     <unit id="coursAttenteDemarrage">
@@ -5631,8 +5571,8 @@
         <note category="meaning">cours.attenteDemarrage</note>
       </notes>
       <segment>
-        <source> La séance n’a pas encore démarré : le premier écran s’affichera dès que votre formateur la lancera. </source>
-        <target> The session has not started yet: the first screen will appear as soon as your trainer starts it. </target>
+        <source>La séance va bientôt commencer.</source>
+        <target>The session is about to start.</target>
       </segment>
     </unit>
     <unit id="presentateurQuestionTitre">
@@ -5681,8 +5621,8 @@
         <note category="meaning">presentateur.fluxReconnexion</note>
       </notes>
       <segment>
-        <source>Suivi de la séance interrompu : reconnexion en cours. Les résultats et la scène peuvent être en retard.</source>
-        <target>Session tracking interrupted: reconnecting. Results and the stage view may lag behind.</target>
+        <source>Reconnexion en cours…</source>
+        <target>Reconnecting…</target>
       </segment>
     </unit>
     <unit id="presentateurFluxRefusSession">
@@ -5691,8 +5631,8 @@
         <note category="meaning">presentateur.fluxRefusSession</note>
       </notes>
       <segment>
-        <source>Le serveur refuse le suivi de la séance (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>) : rechargez le pupitre, reconnectez-vous si la connexion est demandée ; la séance reprendra.</source>
-        <target>The server refuses session tracking (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>): reload the console and sign in again if asked; the session will resume.</target>
+        <source>Session expirée : rechargez le pupitre.</source>
+        <target>Session expired: reload the console.</target>
       </segment>
     </unit>
     <unit id="presentateurFluxRefusSaturation">
@@ -5701,8 +5641,8 @@
         <note category="meaning">presentateur.fluxRefusSaturation</note>
       </notes>
       <segment>
-        <source>Trop de connexions au suivi de cette séance (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>) : fermez les onglets en trop ; nouvel essai automatique.</source>
-        <target>Too many connections to this session's tracking (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>): close extra tabs; retrying automatically.</target>
+        <source>Trop d’onglets ouverts sur cette séance : fermez-en.</source>
+        <target>Too many tabs open on this session: close some.</target>
       </segment>
     </unit>
     <unit id="presentateurFluxRefus">
@@ -5711,8 +5651,8 @@
         <note category="meaning">presentateur.fluxRefus</note>
       </notes>
       <segment>
-        <source>Le serveur refuse le suivi de la séance (statut <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>) : nouvel essai automatique.</source>
-        <target>The server refuses session tracking (status <ph id="0" equiv="INTERPOLATION" disp="{{ refus.statut }}"/>): retrying automatically.</target>
+        <source>Reconnexion en cours…</source>
+        <target>Reconnecting…</target>
       </segment>
     </unit>
     <unit id="presentateurFluxConnexion">
@@ -5771,8 +5711,8 @@
         <note category="meaning">synthese.questionsLegende</note>
       </notes>
       <segment>
-        <source> Bonnes réponses, total et « je ne sais pas » pour chaque question de la séance </source>
-        <target> Correct answers, total and &quot;I don't know&quot; for each question of the session </target>
+        <source>Les autres questions</source>
+        <target>The other questions</target>
       </segment>
     </unit>
     <unit id="sessionRetryMessage">
@@ -5847,10 +5787,6 @@
       <notes><note category="meaning">presentateur.questionsTitre</note></notes>
       <segment><source> Lecture de la classe </source><target> Class readout </target></segment>
     </unit>
-    <unit id="syntheseKicker">
-      <notes><note category="meaning">synthese.kicker</note></notes>
-      <segment><source>Après la séance</source><target>After the session</target></segment>
-    </unit>
     <unit id="coursRattachement">
       <notes>
         <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:183,187</note>
@@ -5893,8 +5829,8 @@
         <note category="location">src/app/features/cours/presentateur/panneau/cours-panneau-pedagogique.component.ts:131,135</note>
       </notes>
       <segment>
-        <source> Les notes et réponses de la séance n’ont pas pu être relues : l’affichage peut être en retard. </source>
-        <target> The session notes and answers could not be reloaded: the display may be out of date. </target>
+        <source>Affichage en retard.</source>
+        <target>Display is behind.</target>
       </segment>
     </unit>
     <unit id="presentateurStatParticipation">
@@ -6039,8 +5975,8 @@
         <note category="location">src/app/features/cours/presentateur/bilan/cours-resultats-projetes.component.ts:155,157</note>
       </notes>
       <segment>
-        <source> Les réponses libres n’ont pas pu être relues : elles le seront au prochain résultat. </source>
-        <target> The free answers could not be reloaded: they will be with the next result. </target>
+        <source>Réponses libres en retard.</source>
+        <target>Free answers are behind.</target>
       </segment>
     </unit>
     <unit id="resultatsProjetesVide">
@@ -6376,6 +6312,90 @@
         <target>Write a company’s sales rules with and, or, not, if… then, negate them with De Morgan’s laws, say “for all” or “there exists” and find the counterexample that is enough, then check a rule in a spreadsheet. To follow in a guided session, with the code your teacher gives you.</target>
       </segment>
     </unit>
+    <unit id="formations-list.b1-06.title">
+      <segment>
+        <source>B1-06 — Suites arithmétiques et géométriques</source>
+        <target>B1-06 — Arithmetic and geometric sequences</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-06.description">
+      <segment>
+        <source>Prévoir une grandeur qui gagne chaque année le même montant ou le même pourcentage, reconnaître la suite arithmétique ou géométrique, calculer un terme sans passer par tous les autres, puis additionner les termes pour connaître le total versé. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Forecast a quantity that gains the same amount or the same percentage every year, tell an arithmetic sequence from a geometric one, compute a term without going through all the others, then add the terms to find the total paid. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-07.title">
+      <segment>
+        <source>B1-07 — Seuils, cumuls et algorithmes</source>
+        <target>B1-07 — Thresholds, running totals and algorithms</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-07.description">
+      <segment>
+        <source>Trouver quand une salle sera trop petite ou quand un budget sera dépensé, cumuler des montants jusqu’à un seuil, puis lire et compléter la boucle « Tant que » qui fait la recherche à votre place. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Find when a room will be too small or when a budget will be spent, add up amounts until a threshold is reached, then read and complete the “while” loop that does the search for you. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-08.title">
+      <segment>
+        <source>B1-08 — Placer de l’argent</source>
+        <target>B1-08 — Investing money</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-08.description">
+      <segment>
+        <source>Calculer ce que vaudra un placement à intérêts composés, retrouver la somme à placer aujourd’hui pour en disposer plus tard, chiffrer une épargne faite de versements réguliers, puis comparer deux propositions. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Compute what an investment with compound interest will be worth, find the amount to invest today to have it later, value savings made of regular payments, then compare two offers. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-09.title">
+      <segment>
+        <source>B1-09 — Emprunter</source>
+        <target>B1-09 — Borrowing</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-09.description">
+      <segment>
+        <source>Lire l’offre d’une banque, calculer une annuité constante, séparer les intérêts de la part qui réduit la dette dans un tableau d’amortissement, puis chiffrer ce que le crédit coûte en tout, selon le nombre d’années. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Read a bank’s offer, compute a constant annual payment, separate the interest from the part that reduces the debt in a repayment schedule, then work out what the loan costs in all, depending on the number of years. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-10.title">
+      <segment>
+        <source>B1-10 — Fixer un prix</source>
+        <target>B1-10 — Setting a price</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-10.description">
+      <segment>
+        <source>Relier le prix d’une place au nombre de clients par une fonction affine, trouver le sommet de la courbe de recette, puis choisir le prix qui donne le plus grand bénéfice, et comprendre pourquoi ce n’est pas le même. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Link the price of a seat to the number of customers with a linear function, find the top of the revenue curve, then choose the price that gives the highest profit, and understand why it is not the same. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-11.title">
+      <segment>
+        <source>B1-11 — Suivre une croissance</source>
+        <target>B1-11 — Tracking growth</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-11.description">
+      <segment>
+        <source>Mesurer à quelle vitesse une activité grandit avec la dérivée, modéliser un décollage par une fonction exponentielle, puis trouver avec le logarithme le moment où un objectif sera atteint. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Measure how fast an activity grows with the derivative, model a take-off with an exponential function, then use the logarithm to find when a target will be reached. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-12.title">
+      <segment>
+        <source>B1-12 — Épreuve blanche</source>
+        <target>B1-12 — Mock exam</target>
+      </segment>
+    </unit>
+    <unit id="formations-list.b1-12.description">
+      <segment>
+        <source>S’entraîner sur un vrai sujet de BTS Comptabilité et gestion, seul et en silence comme le jour de l’examen, puis lire la correction de chaque question, la leçon de chaque erreur et son plan de révision. À suivre en séance accompagnée, avec le code donné par votre formateur.</source>
+        <target>Practise on a real past paper of the French BTS in accounting and management, alone and in silence as on exam day, then read the correction of each question, the lesson behind each mistake and your revision plan. To follow in a guided session, with the code your teacher gives you.</target>
+      </segment>
+    </unit>
     <unit id="formations-list.b2-08.title">
       <segment>
         <source>B2-08 — Dérivées composées et fonctions économiques</source>
@@ -6450,8 +6470,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:31,34</note>
       </notes>
       <segment>
-        <source> Aperçu : aucune séance n’est ouverte. Cette réflexion reste sur cet écran, elle n’est ni envoyée ni conservée. </source>
-        <target> Preview: no session is open. This reflection stays on this screen; it is neither sent nor kept. </target>
+        <source>Aperçu : rien n’est envoyé.</source>
+        <target>Preview: nothing is sent.</target>
       </segment>
     </unit>
     <unit id="slideReflectionEnvoi">
@@ -6468,8 +6488,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:61,64</note>
       </notes>
       <segment>
-        <source>En attente de réseau : la réflexion est gardée sur cet appareil et partira au retour de la connexion.</source>
-        <target>Waiting for the network: your reflection is kept on this device and will be sent once the connection is back.</target>
+        <source>Hors ligne : réflexion gardée.</source>
+        <target>Offline: reflection kept.</target>
       </segment>
     </unit>
     <unit id="slideReflectionAttenteLimite">
@@ -6477,8 +6497,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:68,71</note>
       </notes>
       <segment>
-        <source>Le serveur limite les envois : la réflexion est gardée sur cet appareil et repartira d’elle-même.</source>
-        <target>The server is limiting submissions: your reflection is kept on this device and will be sent again on its own.</target>
+        <source>Réflexion gardée, envoi en attente.</source>
+        <target>Reflection kept, waiting to be sent.</target>
       </segment>
     </unit>
     <unit id="slideReflectionEcranNonServi">
@@ -6486,8 +6506,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:67,70</note>
       </notes>
       <segment>
-        <source>Cet écran n’est pas encore ouvert : la réflexion est gardée sur cet appareil et repartira dès que le formateur y arrivera.</source>
-        <target>This screen is not open yet: the reflection is kept on this device and will be sent as soon as the trainer reaches it.</target>
+        <source>Réflexion gardée, envoi en attente.</source>
+        <target>Reflection kept, waiting to be sent.</target>
       </segment>
     </unit>
     <unit id="slideReflectionSeanceNonDemarree">
@@ -6495,8 +6515,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:71,74</note>
       </notes>
       <segment>
-        <source>La séance n’a pas encore démarré : cette réflexion n’a pas été enregistrée.</source>
-        <target>The session has not started yet: this reflection was not saved.</target>
+        <source>Non enregistrée : la séance n’a pas encore démarré.</source>
+        <target>Not saved: the session has not started yet.</target>
       </segment>
     </unit>
     <unit id="slideReflectionSeanceTerminee">
@@ -6504,8 +6524,8 @@
         <note category="location">src/app/shared/slides/interactions/slide-reflection/slide-reflection.component.html:72,75</note>
       </notes>
       <segment>
-        <source>La séance est terminée : cette réflexion n’a pas été enregistrée.</source>
-        <target>The session has ended: this reflection was not saved.</target>
+        <source>Non enregistrée : la séance est terminée.</source>
+        <target>Not saved: the session is over.</target>
       </segment>
     </unit>
     <unit id="slideReflectionModifier">
@@ -6812,14 +6832,214 @@
       </segment>
     </unit>
 
-    <unit id="coursEcranIndisponible">
+    <unit id="coursRuntimeEcranSourceFerme">
       <notes>
-        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:84</note>
-        <note category="meaning">cours.ecranIndisponible</note>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:168</note>
+        <note category="meaning">cours.correctionFermee</note>
       </notes>
       <segment>
-        <source>L’écran n’est pas encore disponible pour cette séance.</source>
-        <target>This screen is not available yet for this session.</target>
+        <source>Cette correction s’ouvrira quand votre formateur la montrera.</source>
+        <target>This solution will open when your instructor shows it.</target>
+      </segment>
+    </unit>
+    <unit id="coursRevenirALaQuestion">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:468,470</note>
+        <note category="meaning">cours.revenirALaQuestion</note>
+      </notes>
+      <segment>
+        <source> Revenir à la question </source>
+        <target> Back to the question </target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeVerdictJusteAuSecond">
+      <notes>
+        <note category="location">src/cours/runtime/core/texte/i18n.ts:214</note>
+      </notes>
+      <segment>
+        <source>Juste au second essai</source>
+        <target>Correct on the second try</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeReessayer">
+      <notes>
+        <note category="location">src/cours/runtime/core/texte/i18n.ts:215</note>
+      </notes>
+      <segment>
+        <source>Réessayer</source>
+        <target>Try again</target>
+      </segment>
+    </unit>
+    <unit id="coursDocumentOuvrir">
+      <notes>
+        <note category="location">src/app/shared/slides/session/cours-presentation.component.ts:138,140</note>
+      </notes>
+      <segment>
+        <source>Voir le document</source>
+        <target>See the document</target>
+      </segment>
+    </unit>
+    <unit id="coursDocumentFermer">
+      <notes>
+        <note category="location">src/app/shared/slides/session/cours-presentation.component.ts:136,137</note>
+      </notes>
+      <segment>
+        <source>Revenir à la question</source>
+        <target>Back to the question</target>
+      </segment>
+    </unit>
+    <unit id="coursPartie">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:811</note>
+      </notes>
+      <segment>
+        <source>Partie <ph id="0" equiv="rang"/> sur <ph id="1" equiv="total"/></source>
+        <target>Part <ph id="0" equiv="rang"/> of <ph id="1" equiv="total"/></target>
+      </segment>
+    </unit>
+    <unit id="coursTempsRestant">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:808</note>
+      </notes>
+      <segment>
+        <source>environ <ph id="0" equiv="minutes"/> min</source>
+        <target>about <ph id="0" equiv="minutes"/> min</target>
+      </segment>
+    </unit>
+    <unit id="coursTempsRestantCourt">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:807</note>
+      </notes>
+      <segment>
+        <source>moins de 5 min</source>
+        <target>less than 5 min</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanEfface">
+      <notes>
+        <note category="location">src/app/core/ports/formations.port.ts:283</note>
+      </notes>
+      <segment>
+        <source>Cette séance est terminée et effacée.</source>
+        <target>This session is over and has been erased.</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanIndisponible">
+      <notes>
+        <note category="location">src/app/core/ports/formations.port.ts:284</note>
+      </notes>
+      <segment>
+        <source>Votre bilan n’a pas pu être chargé.</source>
+        <target>Your summary could not be loaded.</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanChargement">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:53,56</note>
+      </notes>
+      <segment>
+        <source> Chargement de votre bilan… </source>
+        <target>Loading your summary…</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanTitre">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:58,59</note>
+      </notes>
+      <segment>
+        <source>Mon bilan</source>
+        <target>My summary</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanAvertissement">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:60,62</note>
+      </notes>
+      <segment>
+        <source> Téléchargez-le maintenant : il disparaît quand vous quittez cette page. </source>
+        <target>Download it now: it disappears when you leave this page.</target>
+      </segment>
+    </unit>
+    <unit id="coursBilanTelecharger">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:70,72</note>
+      </notes>
+      <segment>
+        <source> Télécharger mon bilan </source>
+        <target>Download my summary</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanReponse">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:85</note>
+      </notes>
+      <segment>
+        <source>Réponse :</source>
+        <target>Answer:</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanCalcul">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:88</note>
+      </notes>
+      <segment>
+        <source>Explication :</source>
+        <target>Explanation:</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanLecon">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:91</note>
+      </notes>
+      <segment>
+        <source>Leçon à relire :</source>
+        <target>Lesson to review:</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanARevoir">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:181</note>
+      </notes>
+      <segment>
+        <source>À revoir</source>
+        <target>To review</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanAVenir">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:186</note>
+      </notes>
+      <segment>
+        <source>Correction à venir</source>
+        <target>Correction to come</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanAcquis">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:191</note>
+      </notes>
+      <segment>
+        <source>Acquis</source>
+        <target>Mastered</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeBilanSansReponse">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/bilan-de-seance.component.ts:196</note>
+      </notes>
+      <segment>
+        <source>Sans réponse</source>
+        <target>No answer</target>
+      </segment>
+    </unit>
+    <unit id="coursRuntimeEcranFerme">
+      <notes>
+        <note category="location">src/app/features/cours/etudiant/cours-etudiant.component.ts:168</note>
+        <note category="meaning">cours.ecranFerme</note>
+      </notes>
+      <segment>
+        <source>Cet écran s’ouvrira quand votre formateur le montrera.</source>
+        <target>This screen will open when your instructor shows it.</target>
       </segment>
     </unit>
     <unit id="coursEcranChargementEchec">
@@ -6838,8 +7058,8 @@
         <note category="meaning">cours.ecranLimite</note>
       </notes>
       <segment>
-        <source>L’écran n’a pas encore pu être chargé : le serveur limite les demandes, il s’affichera de lui-même.</source>
-        <target>The screen could not be loaded yet: the server is limiting requests, it will appear on its own.</target>
+        <source>L’écran arrive…</source>
+        <target>The screen is on its way…</target>
       </segment>
     </unit>
     <unit id="coursKickerPreparation">
@@ -6898,8 +7118,8 @@
         <note category="meaning">cours.entreeIntro</note>
       </notes>
       <segment>
-        <source> Votre formateur vous a donné un code. Entrez-le pour afficher le bon écran au bon moment, répondre aux activités et suivre la séance avec le groupe. </source>
-        <target> Your trainer has given you a code. Enter it to see the right screen at the right time, answer the activities and follow the session with the group. </target>
+        <source>Entrez le code donné par votre formateur.</source>
+        <target>Enter the code your trainer gave you.</target>
       </segment>
     </unit>
     <unit id="coursEntreeEtapeCode">
@@ -6948,8 +7168,8 @@
         <note category="meaning">cours.emailIndice</note>
       </notes>
       <segment>
-        <source>Utilisée uniquement pour retrouver votre participation</source>
-        <target>Only used to find your participation again</target>
+        <source>Pour retrouver votre place</source>
+        <target>To get your seat back</target>
       </segment>
     </unit>
     <unit id="coursEntreeConfidentialite">
@@ -6958,8 +7178,8 @@
         <note category="meaning">cours.entreeConfidentialite</note>
       </notes>
       <segment>
-        <source> Pas de compte à créer. Ces informations restent liées à cette séance. </source>
-        <target> No account to create. This information stays tied to this session. </target>
+        <source>Sans compte. Ces informations ne servent qu’à cette séance.</source>
+        <target>No account. This information is only used for this session.</target>
       </segment>
     </unit>
     <unit id="coursEntreeConnexionFormateur">
@@ -7612,8 +7832,8 @@
     </unit>
     <unit id="coursRuntimeHorsLigne">
       <segment>
-        <source>Hors ligne — vos réponses seront envoyées à la reconnexion</source>
-        <target>Offline — your answers will be sent when you reconnect</target>
+        <source>Hors ligne : réponses gardées</source>
+        <target>Offline: answers kept</target>
       </segment>
     </unit>
     <unit id="coursRuntimePulsePerdu">
@@ -7636,8 +7856,8 @@
     </unit>
     <unit id="coursRuntimePulseAnonymat">
       <segment>
-        <source>Réponses anonymes : personne ne voit qui a répondu quoi</source>
-        <target>Anonymous answers: nobody sees who answered what</target>
+        <source>Réponses anonymes</source>
+        <target>Anonymous answers</target>
       </segment>
     </unit>
     <unit id="coursRuntimePulseVotreEtat">
@@ -7816,14 +8036,14 @@
     </unit>
     <unit id="coursRuntimeWorkedConsigne">
       <segment>
-        <source>Répondez à la question de chaque étape, puis validez : la correction sera projetée après l’exercice.</source>
-        <target>Answer the question at each step, then submit: the answer key will be projected after the exercise.</target>
+        <source>Répondez à chaque étape, puis validez.</source>
+        <target>Answer each step, then confirm.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeWorkedConsignePapier">
       <segment>
-        <source>Répondez à la question de chaque étape sur votre copie : la correction viendra après l’exercice.</source>
-        <target>Answer the question at each step on your paper: the answer key will follow the exercise.</target>
+        <source>Répondez à chaque étape sur votre copie.</source>
+        <target>Answer each step on your sheet.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeWorkedCorrection">
@@ -7972,14 +8192,8 @@
     </unit>
     <unit id="coursRuntimeTableBuildConsigne">
       <segment>
-        <source>Remplissez les cellules à saisir ligne par ligne ; les autres colonnes se calculent seules.</source>
-        <target>Fill in the input cells row by row; the other columns are calculated automatically.</target>
-      </segment>
-    </unit>
-    <unit id="coursRuntimeTableBuildConsigneSaisie">
-      <segment>
-        <source>Remplissez les cellules à saisir ligne par ligne.</source>
-        <target>Fill in the input cells row by row.</target>
+        <source>Remplissez les cellules à saisir.</source>
+        <target>Fill in the input cells.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeTableBuildEcheance">
@@ -8050,8 +8264,8 @@
     </unit>
     <unit id="coursRuntimeSheetConsigne">
       <segment>
-        <source>Écrivez vos formules : commencez par « = », citez les cellules par leur nom, séparez les arguments par un point-virgule</source>
-        <target>Write your formulas: start with “=”, refer to cells by name, separate arguments with a semicolon</target>
+        <source>Commencez par « = » ; séparez les arguments par « ; »</source>
+        <target>Start with “=”; separate arguments with “;”</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetCoin">
@@ -8074,8 +8288,8 @@
     </unit>
     <unit id="coursRuntimeSheetRecopieImpossible">
       <segment>
-        <source>Aucune cellule sous celle-ci : la recopie n’a rien où aller</source>
-        <target>No cell below this one: there is nowhere to fill down</target>
+        <source>Aucune cellule dessous</source>
+        <target>No cell below</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopierDroite">
@@ -8086,26 +8300,26 @@
     </unit>
     <unit id="coursRuntimeSheetRecopieImpossibleDroite">
       <segment>
-        <source>Aucune cellule à droite de celle-ci : la recopie n’a rien où aller</source>
-        <target>No cell to the right of this one: there is nowhere to fill</target>
+        <source>Aucune cellule à droite</source>
+        <target>No cell to the right</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleImposee">
       <segment>
-        <source>La cellule voisine est imposée : la recopie s’arrête ici</source>
-        <target>The next cell is fixed: the fill stops here</target>
+        <source>Cellule voisine imposée : recopie arrêtée</source>
+        <target>Next cell is given: fill stopped</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleJuste">
       <segment>
-        <source>La cellule voisine est déjà juste : la recopie s’arrête ici</source>
-        <target>The next cell is already correct: the fill stops here</target>
+        <source>Cellule voisine déjà juste : recopie arrêtée</source>
+        <target>Next cell already right: fill stopped</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieCibleNonNotee">
       <segment>
-        <source>La cellule voisine n’est pas à reprendre : la recopie s’arrête ici</source>
-        <target>The next cell is not open for correction: the fill stops here</target>
+        <source>Cellule voisine non demandée : recopie arrêtée</source>
+        <target>Next cell not asked: fill stopped</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSheetRecopieSource">
@@ -8146,14 +8360,14 @@
     </unit>
     <unit id="coursRuntimeCardsortConsigne">
       <segment>
-        <source>Glissez chaque carte dans sa catégorie. Au clavier : choisissez la carte, puis la catégorie, puis « Déplacer la carte ».</source>
-        <target>Drag each card into its category. With the keyboard: choose the card, then the category, then “Move the card”.</target>
+        <source>Glissez chaque carte dans sa catégorie, ou choisissez la carte, puis la catégorie.</source>
+        <target>Drag each card to its category, or pick the card, then the category.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortConsignePapier">
       <segment>
-        <source>Pour chaque carte, cochez la catégorie qui lui correspond ; justifiez sur votre copie les cas qui vous font hésiter.</source>
-        <target>For each card, tick the matching category; justify on your answer sheet the cases you hesitate over.</target>
+        <source>Cochez la catégorie de chaque carte.</source>
+        <target>Tick the category of each card.</target>
       </segment>
     </unit>
     <unit id="coursRuntimeCardsortPioche">
@@ -8230,8 +8444,8 @@
     </unit>
     <unit id="coursRuntimeEscapeConsigne">
       <segment>
-        <source>Résolvez une énigme pour ouvrir la suivante : chaque réponse juste livre un fragment du code</source>
-        <target>Solve a puzzle to open the next one: each correct answer gives a piece of the code</target>
+        <source>Chaque réponse juste ouvre l’énigme suivante</source>
+        <target>Each right answer opens the next puzzle</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeConsignePapier">
@@ -8260,8 +8474,8 @@
     </unit>
     <unit id="coursRuntimeEscapeEchu">
       <segment>
-        <source>Le temps annoncé est écoulé : rien ne se ferme, prenez le temps qu’il faut</source>
-        <target>The planned time is up: nothing closes, take the time you need</target>
+        <source>Temps écoulé, vous pouvez continuer</source>
+        <target>Time is up, you can go on</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeVide">
@@ -8320,8 +8534,8 @@
     </unit>
     <unit id="coursRuntimeEscapeAChercher">
       <segment>
-        <source>Ce n’est pas encore cela : relisez l’énoncé et proposez autre chose</source>
-        <target>Not yet: reread the statement and try something else</target>
+        <source>Pas encore : relisez l’énoncé</source>
+        <target>Not yet: read the question again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeIndice">
@@ -8410,8 +8624,8 @@
     </unit>
     <unit id="coursRuntimeSpacedErreur">
       <segment>
-        <source>Les questions à revoir ne sont pas arrivées : réessayez dans un instant, rien n’est perdu</source>
-        <target>The review questions did not arrive: try again in a moment, nothing is lost</target>
+        <source>Questions non reçues : réessayez</source>
+        <target>Questions not received: try again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeSpacedTermine">
@@ -8494,14 +8708,14 @@
     </unit>
     <unit id="coursRuntimeEscapeTentativesEpuisees">
       <segment>
-        <source>Tentatives épuisées : l’énigme suivante s’ouvre, sans fragment</source>
-        <target>No attempts left: the next puzzle opens, without a code piece</target>
+        <source>Tentatives épuisées : énigme suivante, sans fragment</source>
+        <target>No attempts left: next puzzle, no fragment</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEscapeTentativesEpuiseesDerniere">
       <segment>
-        <source>Tentatives épuisées : cette dernière énigme ne livre pas son fragment</source>
-        <target>No attempts left: this last puzzle does not give its code piece</target>
+        <source>Tentatives épuisées, sans fragment</source>
+        <target>No attempts left, no fragment</target>
       </segment>
     </unit>
     <unit id="coursRuntimeChallengeAttenteRevelation">
@@ -8596,20 +8810,20 @@
     </unit>
     <unit id="coursRuntimeTentativesReseau">
       <segment>
-        <source>Tentative non envoyée : vérifiez la connexion et proposez-la de nouveau</source>
-        <target>Attempt not sent: check the connection and submit it again</target>
+        <source>Tentative non envoyée : proposez-la de nouveau</source>
+        <target>Attempt not sent: submit it again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeEvaluationReseau">
       <segment>
-        <source>Calcul non reçu : vérifiez la connexion et réglez de nouveau la machine</source>
-        <target>Calculation not received: check the connection and set the machine again</target>
+        <source>Calcul non reçu : réglez de nouveau la machine</source>
+        <target>Result not received: set the machine again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeFeuilleReseau">
       <segment>
-        <source>Calcul non reçu : vérifiez la connexion et validez de nouveau la cellule</source>
-        <target>Calculation not received: check the connection and confirm the cell again</target>
+        <source>Calcul non reçu : validez de nouveau la cellule</source>
+        <target>Result not received: confirm the cell again</target>
       </segment>
     </unit>
     <unit id="coursRuntimeStorySourceVisuel">
@@ -8661,15 +8875,6 @@
       <segment>
         <source> Écran précédent </source>
         <target> Previous screen </target>
-      </segment>
-    </unit>
-    <unit id="coursRepriseIndisponible">
-      <notes>
-        <note category="meaning">cours.repriseIndisponible</note>
-      </notes>
-      <segment>
-        <source> Vos réponses déjà envoyées n’ont pas pu être relues : elles restent enregistrées et réapparaîtront au prochain chargement. </source>
-        <target> Your previously sent answers could not be reloaded: they remain saved and will reappear on the next load. </target>
       </segment>
     </unit>
     <unit id="panneauActivitePhaseQuestion1">
@@ -8986,8 +9191,8 @@
     </unit>
     <unit id="presentateurMaitriseEchec">
       <segment>
-        <source> La carte de maîtrise n’a pas pu être lue : elle sera relue au prochain résultat. </source>
-        <target> The mastery map could not be loaded: it will be reloaded with the next result. </target>
+        <source>Carte de maîtrise en retard.</source>
+        <target>Mastery map is behind.</target>
       </segment>
     </unit>
     <unit id="presentateurNotationBareme">
@@ -9076,8 +9281,8 @@
     </unit>
     <unit id="livretAnnonceFiches">
       <segment>
-        <source> <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ feuillesEtudiant().length }}"/> fiches · chacune commence sur une nouvelle page, sauf la question qui ouvre une notion quand sa page ne porte aucun exemple guidé et qu’elle n’en reprend aucune réponse ; les plus longues en occupent plusieurs </source>
-        <target> <ph id="0" equiv="INTERPOLATION" type="var" disp="{{ feuillesEtudiant().length }}"/> worksheets · each starts on a new page, except a question opening a topic when its page holds no worked example and it repeats none of that page’s answers; the longer ones span several </target>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ feuillesEtudiant().length }}"/> fiches</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ feuillesEtudiant().length }}"/> sheets</target>
       </segment>
     </unit>
     <unit id="livretVueAria">
@@ -18475,6 +18680,72 @@ All the tests should pass.</target>
       <segment>
         <source> Posez votre hypothèse, puis lisez la réponse : chaque résultat s’ouvre sous votre réponse. Rien n’est noté. </source>
         <target>State your hypothesis, then read the answer: each result opens under your answer. Nothing is marked.</target>
+      </segment>
+    </unit>
+    <unit id="syntheseMailEnvoye">
+      <segment>
+        <source>Effacée à partir de <ph id="0" equiv="INTERPOLATION" disp="{{ heureDEffacement() }}"/>. Le détail est dans votre mail.</source>
+        <target>Deleted from <ph id="0" equiv="INTERPOLATION" disp="{{ heureDEffacement() }}"/>. The details are in your email.</target>
+      </segment>
+    </unit>
+    <unit id="syntheseMailEnCours">
+      <segment>
+        <source>Envoi du mail en cours.</source>
+        <target>Sending the email.</target>
+      </segment>
+    </unit>
+    <unit id="syntheseMailNonParti">
+      <segment>
+        <source>Mail non parti : rien ne s’efface.</source>
+        <target>Email not sent: nothing is deleted.</target>
+      </segment>
+    </unit>
+    <unit id="syntheseManqueesTitre">
+      <segment>
+        <source>À reprendre</source>
+        <target>To go over again</target>
+      </segment>
+    </unit>
+    <unit id="syntheseErreurFrequente">
+      <segment>
+        <source>Erreur fréquente :</source>
+        <target>Common mistake:</target>
+      </segment>
+    </unit>
+    <unit id="syntheseARevoir">
+      <segment>
+        <source>À revoir :</source>
+        <target>To review:</target>
+      </segment>
+    </unit>
+    <unit id="syntheseAucuneManquee">
+      <segment>
+        <source>Aucune question manquée</source>
+        <target>No missed question</target>
+      </segment>
+    </unit>
+    <unit id="syntheseDetail">
+      <segment>
+        <source>Tout le détail</source>
+        <target>Full details</target>
+      </segment>
+    </unit>
+    <unit id="syntheseSEstTrompe">
+      <segment>
+        <source>étudiant s’y est trompé</source>
+        <target>student got it wrong</target>
+      </segment>
+    </unit>
+    <unit id="syntheseEffacee">
+      <segment>
+        <source>Cette séance est terminée et effacée.</source>
+        <target>This session is over and deleted.</target>
+      </segment>
+    </unit>
+    <unit id="presentateurRetourAuSite">
+      <segment>
+        <source>Retour au site</source>
+        <target>Back to the site</target>
       </segment>
     </unit>
   </file>

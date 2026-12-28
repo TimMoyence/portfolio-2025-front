@@ -5,6 +5,17 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   suivant: () => $localize`:@@coursRuntimeSuivant:Suivant`,
   precedent: () => $localize`:@@coursRuntimePrecedent:Précédent`,
   'je-ne-sais-pas': () => $localize`:@@coursRuntimeJeNeSaisPas:Je ne sais pas`,
+  'ecran-ferme': () =>
+    $localize`:@@coursRuntimeEcranFerme:Cet écran s’ouvrira quand votre formateur le montrera.`,
+  'ecran-source-ferme': () =>
+    $localize`:@@coursRuntimeEcranSourceFerme:Cette correction s’ouvrira quand votre formateur la montrera.`,
+  'bilan-a-revoir': () => $localize`:@@coursRuntimeBilanARevoir:À revoir`,
+  'bilan-a-venir': () => $localize`:@@coursRuntimeBilanAVenir:Correction à venir`,
+  'bilan-acquis': () => $localize`:@@coursRuntimeBilanAcquis:Acquis`,
+  'bilan-sans-reponse': () => $localize`:@@coursRuntimeBilanSansReponse:Sans réponse`,
+  'bilan-reponse': () => $localize`:@@coursRuntimeBilanReponse:Réponse\u00a0:`,
+  'bilan-calcul': () => $localize`:@@coursRuntimeBilanCalcul:Explication\u00a0:`,
+  'bilan-lecon': () => $localize`:@@coursRuntimeBilanLecon:Leçon à relire\u00a0:`,
   'reponse-enregistree': () => $localize`:@@coursRuntimeReponseEnregistree:Réponse enregistrée`,
   'a-revoir': () => $localize`:@@coursRuntimeARevoir:Pas encore — regardons pourquoi`,
   confirme: () => $localize`:@@coursRuntimeConfirme:C’est juste`,
@@ -17,13 +28,11 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'rappel-termine': () =>
     $localize`:@@coursRuntimeRappelTermine:Choisissez maintenant la proposition qui correspond`,
   chargement: () => $localize`:@@coursRuntimeChargement:Chargement…`,
-  'hors-ligne': () =>
-    $localize`:@@coursRuntimeHorsLigne:Hors ligne — vos réponses seront envoyées à la reconnexion`,
+  'hors-ligne': () => $localize`:@@coursRuntimeHorsLigne:Hors ligne\u00a0: réponses gardées`,
   'pulse-perdu': () => $localize`:@@coursRuntimePulsePerdu:Perdu`,
   'pulse-ca-va': () => $localize`:@@coursRuntimePulseCaVa:Ça va`,
   'pulse-clair': () => $localize`:@@coursRuntimePulseClair:C’est clair`,
-  'pulse-anonymat': () =>
-    $localize`:@@coursRuntimePulseAnonymat:Réponses anonymes\u00a0: personne ne voit qui a répondu quoi`,
+  'pulse-anonymat': () => $localize`:@@coursRuntimePulseAnonymat:Réponses anonymes`,
   'pulse-votre-etat': () => $localize`:@@coursRuntimePulseVotreEtat:Votre état actuel\u00a0:`,
   'pulse-total': () => $localize`:@@coursRuntimePulseTotal:Réponses reçues\u00a0:`,
   'challenge-tentative-vide': () =>
@@ -67,9 +76,9 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'concept4-divise-par': () => $localize`:@@coursRuntimeConcept4DivisePar:divisé par`,
   'concept4-etape': () => $localize`:@@coursRuntimeConcept4Etape:Étape`,
   'worked-consigne': () =>
-    $localize`:@@coursRuntimeWorkedConsigne:Répondez à la question de chaque étape, puis validez\u00a0: la correction sera projetée après l’exercice.`,
+    $localize`:@@coursRuntimeWorkedConsigne:Répondez à chaque étape, puis validez.`,
   'worked-consigne-papier': () =>
-    $localize`:@@coursRuntimeWorkedConsignePapier:Répondez à la question de chaque étape sur votre copie\u00a0: la correction viendra après l’exercice.`,
+    $localize`:@@coursRuntimeWorkedConsignePapier:Répondez à chaque étape sur votre copie.`,
   'worked-correction': () => $localize`:@@coursRuntimeWorkedCorrection:Correction`,
   'worked-modifier': () => $localize`:@@coursRuntimeWorkedModifier:Modifier mes étapes`,
   'bonne-reponse': () => $localize`:@@coursRuntimeBonneReponse:Bonne réponse\u00a0:`,
@@ -96,9 +105,7 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'plot-rapport-a': () => $localize`:@@coursRuntimePlotRapportA:rapportée à celle de`,
   'plot-evolution-reelle': () => $localize`:@@coursRuntimePlotEvolutionReelle:évolution réelle`,
   'table-build-consigne': () =>
-    $localize`:@@coursRuntimeTableBuildConsigne:Remplissez les cellules à saisir ligne par ligne\u00a0; les autres colonnes se calculent seules.`,
-  'table-build-consigne-saisie': () =>
-    $localize`:@@coursRuntimeTableBuildConsigneSaisie:Remplissez les cellules à saisir ligne par ligne.`,
+    $localize`:@@coursRuntimeTableBuildConsigne:Remplissez les cellules à saisir.`,
   'table-build-echeance': () => $localize`:@@coursRuntimeTableBuildEcheance:Révision`,
   'table-build-a-saisir': () => $localize`:@@coursRuntimeTableBuildASaisir:à saisir`,
   'table-build-deduite': () => $localize`:@@coursRuntimeTableBuildDeduite:déduite`,
@@ -115,22 +122,22 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'table-build-vide': () =>
     $localize`:@@coursRuntimeTableBuildVide:Aucune ligne à bâtir\u00a0: le plan ne porte aucune échéance`,
   'sheet-consigne': () =>
-    $localize`:@@coursRuntimeSheetConsigne:Écrivez vos formules\u00a0: commencez par «\u00a0=\u00a0», citez les cellules par leur nom, séparez les arguments par un point-virgule`,
+    $localize`:@@coursRuntimeSheetConsigne:Commencez par «\u00a0=\u00a0»\u00a0; séparez les arguments par «\u00a0;\u00a0»`,
   'sheet-coin': () => $localize`:@@coursRuntimeSheetCoin:Cellule`,
   'sheet-cellule': () => $localize`:@@coursRuntimeSheetCellule:Cellule`,
   'sheet-recopier': () => $localize`:@@coursRuntimeSheetRecopier:Recopier vers le bas`,
   'sheet-recopier-droite': () =>
     $localize`:@@coursRuntimeSheetRecopierDroite:Recopier vers la droite`,
   'sheet-recopie-impossible': () =>
-    $localize`:@@coursRuntimeSheetRecopieImpossible:Aucune cellule sous celle-ci\u00a0: la recopie n’a rien où aller`,
+    $localize`:@@coursRuntimeSheetRecopieImpossible:Aucune cellule dessous`,
   'sheet-recopie-impossible-droite': () =>
-    $localize`:@@coursRuntimeSheetRecopieImpossibleDroite:Aucune cellule à droite de celle-ci\u00a0: la recopie n’a rien où aller`,
+    $localize`:@@coursRuntimeSheetRecopieImpossibleDroite:Aucune cellule à droite`,
   'sheet-recopie-cible-imposee': () =>
-    $localize`:@@coursRuntimeSheetRecopieCibleImposee:La cellule voisine est imposée\u00a0: la recopie s’arrête ici`,
+    $localize`:@@coursRuntimeSheetRecopieCibleImposee:Cellule voisine imposée\u00a0: recopie arrêtée`,
   'sheet-recopie-cible-juste': () =>
-    $localize`:@@coursRuntimeSheetRecopieCibleJuste:La cellule voisine est déjà juste\u00a0: la recopie s’arrête ici`,
+    $localize`:@@coursRuntimeSheetRecopieCibleJuste:Cellule voisine déjà juste\u00a0: recopie arrêtée`,
   'sheet-recopie-cible-non-notee': () =>
-    $localize`:@@coursRuntimeSheetRecopieCibleNonNotee:La cellule voisine n’est pas à reprendre\u00a0: la recopie s’arrête ici`,
+    $localize`:@@coursRuntimeSheetRecopieCibleNonNotee:Cellule voisine non demandée\u00a0: recopie arrêtée`,
   'sheet-recopie-source': () =>
     $localize`:@@coursRuntimeSheetRecopieSource:Choisissez une cellule qui contient votre formule`,
   'sheet-cellule-fautive': () =>
@@ -142,9 +149,9 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'sheet-vide': () =>
     $localize`:@@coursRuntimeSheetVide:Aucune cellule à remplir\u00a0: le plan ne porte aucune ligne`,
   'cardsort-consigne': () =>
-    $localize`:@@coursRuntimeCardsortConsigne:Glissez chaque carte dans sa catégorie. Au clavier\u00a0: choisissez la carte, puis la catégorie, puis «\u00a0Déplacer la carte\u00a0».`,
+    $localize`:@@coursRuntimeCardsortConsigne:Glissez chaque carte dans sa catégorie, ou choisissez la carte, puis la catégorie.`,
   'cardsort-consigne-papier': () =>
-    $localize`:@@coursRuntimeCardsortConsignePapier:Pour chaque carte, cochez la catégorie qui lui correspond\u00a0; justifiez sur votre copie les cas qui vous font hésiter.`,
+    $localize`:@@coursRuntimeCardsortConsignePapier:Cochez la catégorie de chaque carte.`,
   'cardsort-pioche': () => $localize`:@@coursRuntimeCardsortPioche:Cartes à trier`,
   'cardsort-destination': () =>
     $localize`:@@coursRuntimeCardsortDestination:Catégorie de destination`,
@@ -163,15 +170,14 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'cardsort-vide': () =>
     $localize`:@@coursRuntimeCardsortVide:Aucune carte à trier\u00a0: le plan ne porte aucune carte`,
   'escape-consigne': () =>
-    $localize`:@@coursRuntimeEscapeConsigne:Résolvez une énigme pour ouvrir la suivante\u00a0: chaque réponse juste livre un fragment du code`,
+    $localize`:@@coursRuntimeEscapeConsigne:Chaque réponse juste ouvre l’énigme suivante`,
   'escape-consigne-papier': () =>
     $localize`:@@coursRuntimeEscapeConsignePapier:Répondez à chaque question sur votre copie, en rédigeant vos calculs`,
   'escape-progression': () => $localize`:@@coursRuntimeEscapeProgression:Énigmes résolues\u00a0:`,
   'escape-minuteur': () =>
     $localize`:@@coursRuntimeEscapeMinuteur:Temps passé sur cette énigme\u00a0:`,
   'escape-minuteur-annonce': () => $localize`:@@coursRuntimeEscapeMinuteurAnnonce:annoncées`,
-  'escape-echu': () =>
-    $localize`:@@coursRuntimeEscapeEchu:Le temps annoncé est écoulé\u00a0: rien ne se ferme, prenez le temps qu’il faut`,
+  'escape-echu': () => $localize`:@@coursRuntimeEscapeEchu:Temps écoulé, vous pouvez continuer`,
   'escape-vide': () => $localize`:@@coursRuntimeEscapeVide:Aucune énigme dans ce parcours`,
   'escape-etat-resolue': () => $localize`:@@coursRuntimeEscapeEtatResolue:Résolue`,
   'escape-etat-ouverte': () => $localize`:@@coursRuntimeEscapeEtatOuverte:Ouverte`,
@@ -184,7 +190,7 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'escape-reponse-vide': () =>
     $localize`:@@coursRuntimeEscapeReponseVide:Écrivez une réponse avant de la proposer`,
   'escape-a-chercher': () =>
-    $localize`:@@coursRuntimeEscapeAChercher:Ce n’est pas encore cela\u00a0: relisez l’énoncé et proposez autre chose`,
+    $localize`:@@coursRuntimeEscapeAChercher:Pas encore\u00a0: relisez l’énoncé`,
   'escape-indice': () => $localize`:@@coursRuntimeEscapeIndice:Demander un indice`,
   'escape-indice-attente': () =>
     $localize`:@@coursRuntimeEscapeIndiceAttente:L’indice s’ouvre dans`,
@@ -205,11 +211,14 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'spaced-boite': () => $localize`:@@coursRuntimeSpacedBoite:Boîte`,
   'spaced-vide': () => $localize`:@@coursRuntimeSpacedVide:Rien à revoir pour l’instant`,
   'spaced-erreur': () =>
-    $localize`:@@coursRuntimeSpacedErreur:Les questions à revoir ne sont pas arrivées\u00a0: réessayez dans un instant, rien n’est perdu`,
+    $localize`:@@coursRuntimeSpacedErreur:Questions non reçues\u00a0: réessayez`,
   'spaced-termine': () =>
     $localize`:@@coursRuntimeSpacedTermine:Révision terminée\u00a0: vos réponses sont parties`,
   'spaced-diagnostics': () => $localize`:@@coursRuntimeSpacedDiagnostics:Confusions visées\u00a0:`,
   'verdict-juste': () => $localize`:@@coursRuntimeVerdictJuste:Juste`,
+  'verdict-juste-au-second': () =>
+    $localize`:@@coursRuntimeVerdictJusteAuSecond:Juste au second essai`,
+  reessayer: () => $localize`:@@coursRuntimeReessayer:Réessayer`,
   'verdict-a-revoir': () => $localize`:@@coursRuntimeVerdictARevoir:À revoir`,
   'verdict-score': () => $localize`:@@coursRuntimeVerdictScore:Score\u00a0:`,
   'verdict-ne-sait-pas': () =>
@@ -226,9 +235,9 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'escape-tentatives-restantes': () =>
     $localize`:@@coursRuntimeEscapeTentativesRestantes:Tentatives restantes\u00a0:`,
   'escape-tentatives-epuisees': () =>
-    $localize`:@@coursRuntimeEscapeTentativesEpuisees:Tentatives épuisées\u00a0: l’énigme suivante s’ouvre, sans fragment`,
+    $localize`:@@coursRuntimeEscapeTentativesEpuisees:Tentatives épuisées\u00a0: énigme suivante, sans fragment`,
   'escape-tentatives-epuisees-derniere': () =>
-    $localize`:@@coursRuntimeEscapeTentativesEpuiseesDerniere:Tentatives épuisées\u00a0: cette dernière énigme ne livre pas son fragment`,
+    $localize`:@@coursRuntimeEscapeTentativesEpuiseesDerniere:Tentatives épuisées, sans fragment`,
   'challenge-attente-revelation': () =>
     $localize`:@@coursRuntimeChallengeAttenteRevelation:Les pistes fausses seront signalées à la révélation`,
   'reponses-closes': () =>
@@ -254,11 +263,11 @@ const LIBELLES: Readonly<Record<string, () => string>> = {
   'brouillon-restaure': () => $localize`:@@coursRuntimeBrouillonRestaure:Brouillon restauré`,
   'plot-voir-donnees': () => $localize`:@@coursRuntimePlotVoirDonnees:Voir les données`,
   'tentatives-reseau': () =>
-    $localize`:@@coursRuntimeTentativesReseau:Tentative non envoyée\u00a0: vérifiez la connexion et proposez-la de nouveau`,
+    $localize`:@@coursRuntimeTentativesReseau:Tentative non envoyée\u00a0: proposez-la de nouveau`,
   'evaluation-reseau': () =>
-    $localize`:@@coursRuntimeEvaluationReseau:Calcul non reçu\u00a0: vérifiez la connexion et réglez de nouveau la machine`,
+    $localize`:@@coursRuntimeEvaluationReseau:Calcul non reçu\u00a0: réglez de nouveau la machine`,
   'feuille-reseau': () =>
-    $localize`:@@coursRuntimeFeuilleReseau:Calcul non reçu\u00a0: vérifiez la connexion et validez de nouveau la cellule`,
+    $localize`:@@coursRuntimeFeuilleReseau:Calcul non reçu\u00a0: validez de nouveau la cellule`,
   'story-source-visuel': () => $localize`:@@coursRuntimeStorySourceVisuel:Source du visuel`,
   'story-source-media': () => $localize`:@@coursRuntimeStorySourceMedia:Source du média`,
   'duree-minutes': () => $localize`:@@coursRuntimeDureeMinutes:min`,

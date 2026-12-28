@@ -1,4 +1,4 @@
-import type { VerrouInterOnglets } from '../../../app/core/services/verrou-inter-onglets';
+import type { VerrouInterOnglets } from '../../../../app/core/services/verrou-inter-onglets';
 
 export function createVerrouEnMemoire(): VerrouInterOnglets {
   let tenu: Promise<unknown> = Promise.resolve();
