@@ -17,20 +17,6 @@
       ]
     },
     {
-      "id": "M2",
-      "ecran": "A1-07",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Le bâton au plus près des cailloux · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "baton-ficelles.webp",
-          "octets": 139508,
-          "sha256": "5e24abcdbc0ee979c18a47c2a1d315a91dd2bc62c46ae813db9a3106e15ab44e"
-        }
-      ]
-    },
-    {
       "id": "M3",
       "ecran": "A2-02",
       "licence": "CC BY-SA 4.0",

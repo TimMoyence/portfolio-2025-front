@@ -101,20 +101,6 @@
       ]
     },
     {
-      "id": "M9",
-      "ecran": "A2-04",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "La recette des puissances · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "exposant-qui-saute.webp",
-          "octets": 263644,
-          "sha256": "6b0f523bf326c2347c3b91cb50dadb8e4ce9be4587f221fc1823255671e63d29"
-        }
-      ]
-    },
-    {
       "id": "M10",
       "ecran": "A2-09",
       "licence": "CC BY-SA 4.0",

@@ -31,20 +31,6 @@
       ]
     },
     {
-      "id": "M3",
-      "ecran": "A2-02",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Ranger, puis couper · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "file-rubans.webp",
-          "octets": 146928,
-          "sha256": "d8d0c5131bd1a92a5b28b800c1bb0fc7247d2f639c848692c35abf002ebf19fb"
-        }
-      ]
-    },
-    {
       "id": "M4",
       "ecran": "A2-03",
       "licence": "CC BY-SA 4.0",

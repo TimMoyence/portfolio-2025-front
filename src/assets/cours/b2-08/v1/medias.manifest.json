@@ -29,20 +29,6 @@
           "sha256": "e9978f2dc76cd34ceb02e6feeddcfd94d5f2bd941615bdc60efce368ef122c02"
         }
       ]
-    },
-    {
-      "id": "M8",
-      "ecran": "A4-04",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Le nombre secret · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "nombre-secret.webp",
-          "octets": 366516,
-          "sha256": "fe13c96236956146d777315eb6bbbd235fef61ff697228383f2a42e8bacbe75d"
-        }
-      ]
     }
   ]
 }
