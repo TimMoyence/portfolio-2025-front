@@ -31,20 +31,6 @@
       ]
     },
     {
-      "id": "M3",
-      "ecran": "A2-02",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "+ 10 %, + 20 % : pas + 30 % · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "loyer-successives.webp",
-          "octets": 180906,
-          "sha256": "429749659fc98fda41950fe8c793d3d0be30f455049ebc4ecfb1da609e208258"
-        }
-      ]
-    },
-    {
       "id": "M4",
       "ecran": "A2-03",
       "licence": "CC BY-SA 4.0",

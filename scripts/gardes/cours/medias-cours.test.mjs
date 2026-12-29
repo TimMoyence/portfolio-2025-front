@@ -87,3 +87,15 @@ test('chaque média qu un cours sert existe, catalogué avec son poids et son em
 
   assert.deepEqual(ecarts, [], POURQUOI);
 });
+
+test('chaque média catalogué est servi par un cours', () => {
+  const servis = new Set(mediasServis().map(({ chemin }) => chemin));
+
+  assert.deepEqual(
+    mediasCatalogues()
+      .map(({ chemin }) => chemin)
+      .filter((chemin) => !servis.has(chemin)),
+    [],
+    'un média que plus aucun cours ne sert se retire de src/assets et de son catalogue.',
+  );
+});

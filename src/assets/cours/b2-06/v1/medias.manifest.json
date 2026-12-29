@@ -17,20 +17,6 @@
       ]
     },
     {
-      "id": "M2",
-      "ecran": "A1-08",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Lire a et k avant de calculer · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "lire-a-et-k.webp",
-          "octets": 177410,
-          "sha256": "f034d03540d63fb16ae293de1947166bafb2ee6e69faaf0f2ec395e3c175ede8"
-        }
-      ]
-    },
-    {
       "id": "M3",
       "ecran": "A2-02",
       "licence": "CC BY-SA 4.0",
@@ -69,48 +55,6 @@
           "fichier": "seuil-exposant-devant.webp",
           "octets": 166894,
           "sha256": "5251cdaab9b4a80a9826f6d24f296c1f119c0f8dfe92b63047c7a0405a354cfd"
-        }
-      ]
-    },
-    {
-      "id": "M6",
-      "ecran": "A2-03",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "q < 1 : le sens change · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "le-sens-change.webp",
-          "octets": 181210,
-          "sha256": "0a2fd965198a82349734d9270fc21dc657150f7b75cfb03101c1f7a556dd6f25"
-        }
-      ]
-    },
-    {
-      "id": "M7",
-      "ecran": "A3-03",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Ajouter ou multiplier ? · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "ajouter-ou-multiplier.webp",
-          "octets": 216356,
-          "sha256": "32e674a20ad0209d34b0a98ab58bf5a82b627b810be2da856a035d8cbef18535"
-        }
-      ]
-    },
-    {
-      "id": "M8",
-      "ecran": "A3-04",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "La courbe devient une droite · Asili Design, 2026 · CC BY-SA 4.0",
-      "origine": "production propre du cours",
-      "fichiers": [
-        {
-          "fichier": "la-courbe-devient-une-droite.webp",
-          "octets": 205964,
-          "sha256": "d8f53dd75fa913cbddbe8ea61b5e1a88f8a42c6510c597e87977faac9f347327"
         }
       ]
     }
