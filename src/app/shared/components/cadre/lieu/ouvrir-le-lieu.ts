@@ -53,14 +53,6 @@ const PROJETS_EN_SCENE: readonly ProjetEnScene[] = [
   },
 ];
 
-const EN_QUATRE_TIERS = new Set([
-  'morning-brief',
-  'schema-atlas',
-  'slide-shot',
-  'outillage-claude',
-  'fourmizzz-suite',
-]);
-
 const TEXTES: TextesDeLaScene = {
   titre: {
     large:
@@ -80,11 +72,11 @@ const podiumDe = (lieu: string): PodiumEnScene | null => {
   if (PROJETS_EN_SCENE.some(({ cle }) => cle === lieu)) return null;
   const realisation = REALISATIONS.find(({ slug }) => slug === lieu);
   if (!realisation) return null;
-  const { image } = realisation;
+  const { image, largeurDeLaCapture, hauteurDeLaCapture } = realisation;
   return {
     cle: lieu,
     sources: [`${image.slice(0, image.lastIndexOf('/'))}/${LARGEUR_D_APERCU}.webp`, image],
-    ratio: EN_QUATRE_TIERS.has(lieu) ? 4 / 3 : 1.6,
+    ratio: largeurDeLaCapture / hauteurDeLaCapture,
   };
 };
 

@@ -46,7 +46,14 @@ test.describe('une page introuvable répond un vrai 404', () => {
     });
   }
 
-  for (const chemin of ['/fr/contact%2findex.html', '/fr/index.csr.html']) {
+  for (const chemin of [
+    '/fr/contact%2findex.html',
+    '/fr/index.csr.html',
+    '/fr/assets/..%2findex.csr.html',
+    '/fr/assets/..%2fcontact%2findex.html',
+    '/fr/index.csr.html%2f.',
+    '/fr/contact%2findex.html%2f.',
+  ]) {
     test(`${chemin}, fichier du build, n est pas servi comme un document`, async () => {
       expect(await reponseBrute(chemin)).toEqual({ statut: 404, location: undefined });
     });

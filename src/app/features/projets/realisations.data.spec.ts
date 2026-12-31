@@ -25,6 +25,7 @@ const realisation: Realisation = {
   recit: { defi: 'Défi', construit: 'Construit', resultat: 'Résultat' },
   image: '/assets/images/projects/apps/atelier-test/627.webp',
   largeurDeLaCapture: 627,
+  hauteurDeLaCapture: 392,
   imageAlt: 'Capture',
 };
 

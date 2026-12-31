@@ -1,92 +1,63 @@
 @use '../../styles-shared/composants/forms' as forms;
-@use '../../styles-shared/mise-en-page/mono';
-@use '../../styles-shared/composants/survol';
-@use '../../styles-shared/composants/badges';
+@use '../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../styles-shared/mise-en-page/lecture';
 
 :host {
   display: block;
 }
 
-.pf-hero {
-  padding-top: clamp(130px, 16vh, 190px);
-  padding-bottom: clamp(36px, 6vh, 64px);
-}
-
 .pf-top {
   display: flex;
-  align-items: center;
-  gap: 22px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 20px clamp(20px, 3vw, 44px);
 }
 
 .pf-avatar {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
   display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 2.25rem;
   flex: none;
-  box-shadow: var(--shadow-soft);
+  width: clamp(4.5rem, 9vw, 8rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--border-survol);
+  border-radius: 50%;
+  color: var(--text-strong);
+  font: clamp(2.25rem, 4.6vw, 4rem) / 1 var(--font-display);
 }
 
 .pf-id {
-  flex: 1;
+  min-width: 0;
 }
 
-.pf-top h1 {
-  font-size: clamp(2rem, 4vw, 3.125rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.pf-top .pf-mail {
-  font-size: 0.9375rem;
-  color: var(--ink-mute);
-  margin-top: 4px;
-}
-
-.pf-badge {
-  @include mono.police;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  @include badges.pastille-opaque(var(--teal-deep));
-  padding: 6px 12px;
-}
-
-.pf-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  margin-top: clamp(36px, 5vh, 56px);
+.pf-mail {
+  margin-top: 10px;
+  font-size: var(--corps);
+  overflow-wrap: anywhere;
 }
 
 .pf-card {
-  background: rgba(246, 249, 252, 0.6);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 28px;
+  @include lecture.colonnes($entre-les-lignes: 24px);
+  align-items: start;
+  padding-block: clamp(28px, 5vh, 56px);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  + .pf-card {
+    border-top: 1px solid var(--border);
+  }
 }
 
-.pf-card.full {
-  grid-column: 1 / -1;
+.ch-sub,
+.k,
+.muted,
+.pf-note {
+  color: var(--text-mute);
 }
 
-.pf-card-title {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  line-height: 1.1;
-  margin-bottom: 4px;
-}
-
-.pf-card .ch-sub {
-  font-size: 0.84375rem;
-  color: var(--ink-mute);
-  margin-bottom: 22px;
+.ch-sub {
+  margin-top: 8px;
 }
 
 .pf-line {
@@ -94,38 +65,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
+  padding-block: 12px;
 
-.pf-line:first-of-type {
-  border-top: 0;
-}
-
-.pf-line .k {
-  font-size: 0.8125rem;
-  color: var(--ink-mute);
-}
-
-.pf-line .v {
-  font-weight: 600;
-  color: var(--ink);
-  font-size: 0.9375rem;
-}
-
-.muted {
-  color: var(--ink-mute);
-  font-weight: 400;
-}
-
-.edit {
-  @include forms.text-button(0.8125rem);
-}
-
-.edit {
-  @include survol.survol {
-    text-decoration: underline;
+  + .pf-line {
+    border-top: 1px solid var(--border);
   }
+}
+
+.v {
+  color: var(--text-strong);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.edit {
+  flex: none;
+  @include forms.text-button;
 }
 
 .edit.danger {
@@ -136,38 +91,49 @@
 .pf-form {
   display: grid;
   gap: 18px;
+  max-width: 32rem;
 }
 
-.pf-field label {
-  @include forms.field-label;
+.pf-field {
+  > label,
+  legend {
+    @include forms.field-label;
+  }
+
+  > input {
+    @include forms.field-input;
+  }
 }
 
-.pf-field input {
-  @include forms.field-input;
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2.75rem;
+  margin-right: 24px;
+
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--accent);
+  }
 }
 
-.pf-field input:focus {
-  @include forms.field-input-focus;
-}
-
-.pf-field input.invalid {
-  border-color: var(--danger);
-}
-
-.pf-note {
-  font-size: 0.8125rem;
-  color: var(--ink-mute);
+.pf-form .btn {
+  justify-self: start;
 }
 
 .pf-actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
-.pf-msg {
-  font-size: 0.84375rem;
+.pf-msg,
+.pf-note {
+  min-width: 0;
   margin-top: 4px;
+  overflow-wrap: anywhere;
 }
 
 .pf-msg.ok {
@@ -178,8 +144,8 @@
   color: var(--danger);
 }
 
-@media (max-width: 760px) {
-  .pf-grid {
-    grid-template-columns: 1fr;
+@include bp.tablet {
+  .pf-card {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

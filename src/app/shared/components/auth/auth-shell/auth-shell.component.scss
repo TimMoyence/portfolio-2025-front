@@ -1,5 +1,53 @@
-@use '../../../../features/auth/auth-shared';
+@use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
 
 :host {
   display: block;
+}
+
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: calc(100svh - var(--sous-le-menu));
+}
+
+.auth-aside {
+  position: sticky;
+  top: var(--bas-de-l-entete);
+  align-self: start;
+  padding: clamp(20px, 7vh, 84px) var(--marge);
+}
+
+.auth-main {
+  padding: clamp(36px, 7vh, 84px) var(--marge);
+}
+
+.auth-card {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+@include bp.tablet {
+  .auth-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-aside {
+    position: static;
+    padding-block: 0 28px;
+  }
+
+  .auth-main {
+    padding-block: 28px 56px;
+  }
+}
+
+@media print {
+  .auth-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-aside {
+    display: none;
+  }
 }

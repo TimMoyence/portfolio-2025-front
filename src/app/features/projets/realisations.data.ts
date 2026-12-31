@@ -28,6 +28,7 @@ interface EntreeDeRealisation {
   readonly recit: RecitDeRealisation;
   readonly mesures?: MesuresDeRealisation;
   readonly largeurDeLaCapture: number;
+  readonly hauteurDeLaCapture: number;
   readonly dossierDeLaCapture?: string;
   readonly imageAlt: string;
   readonly depot?: string;
@@ -120,6 +121,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationAtlanticbikeResultatRecit:Le nouveau site est en ligne\u00a0: la réservation s'y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.`,
     },
     largeurDeLaCapture: 2304,
+    hauteurDeLaCapture: 1440,
     dossierDeLaCapture: 'atlanticbike-en-ligne',
     mesures: { performance: 95, accessibilite: 100 },
     site: 'https://www.atlanticbike.fr',
@@ -139,6 +141,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationMariaResultatRecit:Le site est en ligne\u00a0: chaque visiteur voit d'un coup d'œil le métier qui le concerne et la prochaine étape.`,
     },
     largeurDeLaCapture: 2304,
+    hauteurDeLaCapture: 1440,
     dossierDeLaCapture: 'maria-naumenko-en-ligne',
     mesures: { performance: 95, accessibilite: 96 },
     site: 'https://marianaumenko.com',
@@ -158,6 +161,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationMusaiumResultatRecit:L’app est sur l’App Store depuis avril 2026, gratuite\u00a0: le visiteur passe de la photo à une explication qui lui parle, et repart avec le carnet de sa visite.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     site: 'https://musaium.com',
     appStore: 'https://apps.apple.com/app/id6761004268',
     imageAlt: $localize`:@@realisationMusaiumImageAlt:Capture de l'app mobile Musaium\u00a0: accueil, conversation sur une œuvre et carte des musées`,
@@ -176,6 +180,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationChaisResultatRecit:L'outil est en production\u00a0: chaque mouvement se retrouve lot par lot.`,
     },
     largeurDeLaCapture: 1000,
+    hauteurDeLaCapture: 625,
     dossierDeLaCapture: 'gestion-de-chais-assemblage',
     imageAlt: $localize`:@@realisationChaisImageAlt:Capture d’un écran redessiné de la gestion de chais\u00a0: quatre fûts et un assemblage de 500 litres, données fictives`,
   },
@@ -193,6 +198,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationIfsResultatRecit:Le parcours est en production\u00a0: vérifications, relances et récapitulatif partent sans intervention.`,
     },
     largeurDeLaCapture: 1000,
+    hauteurDeLaCapture: 625,
     dossierDeLaCapture: 'ifs-academy-parcours',
     imageAlt: $localize`:@@realisationIfsImageAlt:Capture d’un écran redessiné d’IFS Academy\u00a0: les étapes d’arrivée d’une élève, données fictives`,
   },
@@ -209,6 +215,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationZenfirstResultatRecit:L'outil montre d'où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.`,
     },
     largeurDeLaCapture: 1000,
+    hauteurDeLaCapture: 625,
     dossierDeLaCapture: 'zenfirst-renta-decision',
     imageAlt: $localize`:@@realisationZenfirstImageAlt:Capture d’un écran redessiné de ZenFirst Renta\u00a0: tarif conseillé, tarif pratiqué et 250\u00a0€ d’écart, données fictives`,
   },
@@ -226,6 +233,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationMorningResultatRecit:La veille arrive prête à lire, sans tri à la main.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     imageAlt: $localize`:@@realisationMorningImageAlt:Capture d'une édition de Morning-Brief`,
   },
   {
@@ -241,6 +249,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationPortailResultatRecit:Le portail réunit chaque dossier au même endroit et laisse à l'expert ce qui demande son jugement.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 750,
     dossierDeLaCapture: 'portail-eg-cadre',
     imageAlt: $localize`:@@realisationPortailImageAlt:Capture du portail d'un cabinet comptable`,
   },
@@ -257,6 +266,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationSchemaResultatRecit:Le cœur du rendu est écrit et vérifié par ses tests\u00a0; le produit qui l'entoure est en construction.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     imageAlt: $localize`:@@realisationSchemaImageAlt:Capture de Schema-Atlas`,
   },
   {
@@ -272,6 +282,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationSlideResultatRecit:Un support entier devient une série d'images prêtes à l'emploi, et le code est ouvert à tous.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     imageAlt: $localize`:@@realisationSlideImageAlt:Capture de Slide-Shot`,
     depot: 'https://github.com/TimMoyence/slide-shot',
   },
@@ -288,6 +299,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationOutillageResultatRecit:C'est la méthode qui a construit ce site\u00a0: chaque livraison annoncée s'accompagne de sa preuve.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     imageAlt: $localize`:@@realisationOutillageImageAlt:Capture d'Outillage-Claude`,
     depot: 'https://github.com/TimMoyence/outillage-claude',
   },
@@ -304,6 +316,7 @@ const ENTREES: readonly EntreeDeRealisation[] = [
       resultat: $localize`:@@realisationFourmizzzResultatRecit:Le moteur de calcul est vérifié au chiffre près sur de vrais rapports\u00a0: l'alliance décide sur des chiffres justes.`,
     },
     largeurDeLaCapture: 1200,
+    hauteurDeLaCapture: 900,
     imageAlt: $localize`:@@realisationFourmizzzImageAlt:Capture de Fourmizzz-Suite`,
   },
 ];

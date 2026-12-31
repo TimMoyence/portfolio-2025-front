@@ -11,21 +11,25 @@ const mediane = (durees: readonly number[]): number =>
 export class Finesse {
   private durees: number[] = [];
   private total = 0;
+  private pause = false;
 
   constructor(public valeur: number) {}
 
   oublier(): void {
     this.durees = [];
     this.total = 0;
+    this.pause = false;
   }
 
   baisseApres(duree: number): boolean {
-    if (duree > PAUSE) {
+    if (duree > PAUSE && !this.pause) {
       this.oublier();
+      this.pause = true;
       return false;
     }
-    this.durees.push(duree);
-    this.total += duree;
+    const vecue = Math.min(duree, PAUSE);
+    this.durees.push(vecue);
+    this.total += vecue;
     if (this.durees.length < IMAGES_AU_MOINS || this.total < DUREE_A_MESURER) return false;
     const habituelle = mediane(this.durees);
     this.oublier();

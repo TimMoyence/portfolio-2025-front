@@ -96,10 +96,6 @@ p {
     line-height: 1.6;
     resize: vertical;
 
-    &:focus-visible {
-      @include forms.field-input-focus;
-    }
-
     &:read-only {
       color: var(--text-mute);
     }

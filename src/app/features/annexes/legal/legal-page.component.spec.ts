@@ -16,7 +16,7 @@ const SOMMAIRE: readonly LegalTocItem[] = [
   standalone: true,
   imports: [LegalPageComponent],
   template: `
-    <app-legal-page kicker="Vos données" texte="conditions" [toc]="toc">
+    <app-legal-page texte="conditions" [toc]="toc">
       <ng-container title>Politique de <em>confidentialité</em>.</ng-container>
       <section id="principe">
         <h2>1. Notre principe</h2>
@@ -54,13 +54,12 @@ describe('LegalPageComponent', () => {
     page.remove();
   });
 
-  it('rend le hero : kicker, titre projete en <h1> et date de mise a jour', () => {
-    expect(page.querySelector('.lg-hero .kicker')?.textContent).toBe('Vos données');
-    const titre = page.querySelector('.lg-hero h1') as HTMLElement;
+  it('rend la tete de nuit : titre projete en <h1> et date de mise a jour', () => {
+    const titre = page.querySelector('.tete-de-nuit h1') as HTMLElement;
     expect(titre.textContent?.trim()).toBe('Politique de confidentialité.');
     expect(getComputedStyle(titre.querySelector('em') as HTMLElement).fontStyle).toBe('italic');
-    expect(page.querySelector('.lg-hero .updated')?.textContent).toBe(
-      'Dernière mise à jour\u00a0: 19 décembre 2026',
+    expect(page.querySelector('.tete-de-nuit .updated')?.textContent).toBe(
+      'Dernière mise à jour\u00a0: 31 décembre 2026',
     );
   });
 

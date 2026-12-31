@@ -78,6 +78,8 @@ export class HomeComponent {
       lien: `/${cheminDeLaFiche(realisation.slug)}`,
       image: realisation.image,
       srcset: variantesDeLaCapture(realisation),
+      largeur: realisation.largeurDeLaCapture,
+      hauteur: realisation.hauteurDeLaCapture,
       imageAlt: realisation.imageAlt,
     }),
   );

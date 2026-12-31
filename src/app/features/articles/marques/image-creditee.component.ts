@@ -33,8 +33,9 @@ export interface ImageCreditee {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: auto 1200 / 630;
-      border-radius: 8px;
+      aspect-ratio: 1200 / 630;
+      object-fit: contain;
+      object-position: left;
     }
 
     figcaption {

@@ -1,4 +1,4 @@
-import { largeursServies } from '../../../testing/fixtures/largeurs-servies';
+import { largeursServies, tailleServie } from '../../../testing/fixtures/largeurs-servies';
 import { REALISATIONS, variantesDeLaCapture } from './realisations.data';
 
 describe('VIT2-09 · chaque réalisation montre une capture réelle, servie à sa largeur', () => {
@@ -13,6 +13,10 @@ describe('VIT2-09 · chaque réalisation montre une capture réelle, servie à s
       ];
 
       expect(await largeursServies(attendues)).toEqual(attendues);
+      expect(await tailleServie(realisation.image)).toEqual([
+        realisation.largeurDeLaCapture,
+        realisation.hauteurDeLaCapture,
+      ]);
       expect(realisation.imageAlt).toMatch(/^Capture /);
     });
   }

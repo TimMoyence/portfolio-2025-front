@@ -7,7 +7,7 @@ import { BLANC_FROID } from './blanc-froid';
 import { NUIT, basDuMenu, defilerA, fondA, fondsAuBordGauche } from './nuit';
 import { SESSION, SLUG, installerLePupitre, ouvrirLePupitre } from './pupitre';
 
-const PAGES_DE_LECTURE = ['/formations/prompt-grand-public', '/privacy', '/terms', '/login'];
+const PAGES_DE_LECTURE = ['/formations/prompt-grand-public'];
 
 const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
   await ouvrir(page, chemin);
@@ -77,10 +77,10 @@ test.describe('NTE-2 · la lecture sur une feuille claire', () => {
       });
     }
 
-    test('NTE-2 · /terms défilée de 30 px puis de 600 px : le menu reste clair sur nuit', async ({
+    test('NTE-2 · une formation défilée de 30 px puis de 600 px : le menu reste clair sur nuit', async ({
       page,
     }) => {
-      await ouvrirEtParcourir(page, '/terms');
+      await ouvrirEtParcourir(page, '/formations/prompt-grand-public');
       for (const y of [30, 600]) {
         await defilerA(page, y);
         const fond = await page

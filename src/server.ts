@@ -186,7 +186,7 @@ const servirLeDossier = (dossier: string) => {
     redirect: false,
   });
   return (req: Request, res: Response, next: NextFunction): void =>
-    demandeUnDocument(req.path) ? next() : statique(req, res, next);
+    demandeUnDocument(req.baseUrl + req.path) ? next() : statique(req, res, next);
 };
 
 for (const locale of LOCALES_DU_SITE) {

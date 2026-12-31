@@ -17,6 +17,24 @@ describe('FIN-2 · la scène allège son image dès que l appareil peine', () =>
     });
   }
 
+  it('FIN-3 · toutes les images au-delà d une seconde : allégée au plus en huit secondes', () => {
+    expect(jouer(1300, 8)).toBe(0.5);
+  });
+
+  it('FIN-3 · des images longues mêlées à de moins longues : allégée aussi', () => {
+    const finesse = new Finesse(1.75);
+    for (const duree of [1307, 1110, 283, 1059, 1217, 626]) finesse.baisseApres(duree);
+
+    expect(finesse.valeur).toBe(0.5);
+  });
+
+  it('FIN-3 · des retours répétés sur l onglet ne coûtent aucune netteté', () => {
+    const finesse = new Finesse(1.75);
+    for (let i = 0; i < 1200; i += 1) finesse.baisseApres(i % 60 === 0 ? 10_000 : 16.7);
+
+    expect(finesse.valeur).toBe(1.75);
+  });
+
   it('FIN-2 · 40 images par seconde : jamais plus grossière que 0,8', () => {
     expect(jouer(25, 20)).toBeCloseTo(0.8, 5);
   });

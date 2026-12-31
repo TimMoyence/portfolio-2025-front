@@ -38,18 +38,6 @@
       </segment>
     </unit>
 
-    <unit id="authSignupLead">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:55,58</note>
-        <note category="description">Signup panel description</note>
-        <note category="meaning">auth.signup.lead</note>
-      </notes>
-      <segment>
-        <source>Un compte, tout l&apos;écosystème Asili.</source>
-        <target>One account, the whole Asili ecosystem.</target>
-      </segment>
-    </unit>
-
     <unit id="authFieldOptional">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:92,95</note>
@@ -189,18 +177,6 @@
       <segment>
         <source>Se connecter</source>
         <target>Log in</target>
-      </segment>
-    </unit>
-
-    <unit id="authLoginLead">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:147,150</note>
-        <note category="description">Login panel description</note>
-        <note category="meaning">auth.login.lead</note>
-      </notes>
-      <segment>
-        <source> Votre espace de croissance commence </source>
-        <target> Your growth space starts here </target>
       </segment>
     </unit>
 
@@ -1200,12 +1176,6 @@
         <target> Skip to main content </target>
       </segment>
     </unit>
-      <unit id="termsHeroLabel">
-      <segment>
-        <source>Mentions légales</source>
-        <target>Legal notice</target>
-      </segment>
-    </unit>
     <unit id="termsHeroTitle">
       <segment>
         <source>Conditions générales &amp; <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">mentions légales</pc>.</source>
@@ -1216,12 +1186,6 @@
       <segment>
         <source>3. Services &amp; formations</source>
         <target>3. Services &amp; training</target>
-      </segment>
-    </unit>
-    <unit id="privacyHeroLabel">
-      <segment>
-        <source>Vos données</source>
-        <target>Your data</target>
       </segment>
     </unit>
     <unit id="privacyHeroTitle">
@@ -2613,15 +2577,6 @@
         <target>No account yet?</target>
       </segment>
     </unit>
-    <unit id="authAsideLoginKicker">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:25,26</note>
-      </notes>
-      <segment>
-        <source>Bon retour</source>
-        <target>Welcome back</target>
-      </segment>
-    </unit>
     <unit id="authAsideLoginSub">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:30,33</note>
@@ -2638,15 +2593,6 @@
       <segment>
         <source> Reprenez là où vous <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">vous étiez arrêté</pc>. </source>
         <target> Pick up right where you <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">left off</pc>. </target>
-      </segment>
-    </unit>
-    <unit id="authAsideQuote">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:35,37</note>
-      </notes>
-      <segment>
-        <source>« Clarifier avant de construire »</source>
-        <target>"Clarify before building"</target>
       </segment>
     </unit>
     <unit id="cookieBannerRegion">
@@ -2685,15 +2631,6 @@
         <target> Got it </target>
       </segment>
     </unit>
-    <unit id="authAsideRegisterKicker">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:16,17</note>
-      </notes>
-      <segment>
-        <source>Bienvenue</source>
-        <target>Welcome</target>
-      </segment>
-    </unit>
     <unit id="authAsideRegisterSub">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:21,24</note>
@@ -2710,15 +2647,6 @@
       <segment>
         <source> Un compte, <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">tout l&apos;écosystème</pc> Asili. </source>
         <target> One account, <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the whole Asili ecosystem</pc>. </target>
-      </segment>
-    </unit>
-    <unit id="authForgotAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Sécurité</source>
-        <target>Security</target>
       </segment>
     </unit>
     <unit id="authForgotAsideSub">
@@ -2748,15 +2676,6 @@
         <target>Email <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sent</pc></target>
       </segment>
     </unit>
-    <unit id="authForgotSub">
-      <notes>
-        <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:53,56</note>
-      </notes>
-      <segment>
-        <source> Entrez votre email, on vous envoie un lien de réinitialisation. </source>
-        <target> Enter your email, we&apos;ll send you a reset link. </target>
-      </segment>
-    </unit>
     <unit id="authForgotTitle">
       <notes>
         <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:51,52</note>
@@ -2773,15 +2692,6 @@
       <segment>
         <source>ou par email</source>
         <target>or by email</target>
-      </segment>
-    </unit>
-    <unit id="authResetAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:13,14</note>
-      </notes>
-      <segment>
-        <source>Sécurité</source>
-        <target>Security</target>
       </segment>
     </unit>
     <unit id="authResetAsideSub">
@@ -2829,15 +2739,6 @@
         <target>Log in</target>
       </segment>
     </unit>
-    <unit id="authResetSub">
-      <notes>
-        <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:50,53</note>
-      </notes>
-      <segment>
-        <source> Choisissez-en un solide. Il protège vos accès. </source>
-        <target> Choose a strong one. It protects your access. </target>
-      </segment>
-    </unit>
     <unit id="authResetTitle">
       <notes>
         <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:48,49</note>
@@ -2845,15 +2746,6 @@
       <segment>
         <source>Nouveau <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">mot de passe</pc></source>
         <target>New <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">password</pc></target>
-      </segment>
-    </unit>
-    <unit id="authVerifyAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/verification/verify-email.component.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Vérification</source>
-        <target>Verification</target>
       </segment>
     </unit>
     <unit id="authVerifyAsideSub">
@@ -3369,15 +3261,6 @@
         <target>3. Data use</target>
       </segment>
     </unit>
-    <unit id="profileBadge">
-      <notes>
-        <note category="location">src/app/features/profile/profile.component.html:19,22</note>
-      </notes>
-      <segment>
-        <source>Espace personnel</source>
-        <target>Personal space</target>
-      </segment>
-    </unit>
     <unit id="profileChangePasswordSub">
       <notes>
         <note category="location">src/app/features/profile/profile.component.html:316,319</note>
@@ -3735,15 +3618,6 @@
       <segment>
         <source>Éditeur du site</source>
         <target>Site publisher</target>
-      </segment>
-    </unit>
-    <unit id="legalTocHeading">
-      <notes>
-        <note category="location">src/app/features/annexes/legal/legal-page.component.html:12,14</note>
-      </notes>
-      <segment>
-        <source>Sommaire</source>
-        <target>Contents</target>
       </segment>
     </unit>
     <unit id="legalMetaLastUpdated">
@@ -17107,6 +16981,12 @@ All the tests should pass.</target>
       <segment>
         <source> Des idées qui servent <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">le terrain</pc>. </source>
         <target>Ideas that serve <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the field</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="termsProprieteScene">
+      <segment>
+        <source> Le moteur et les passants du quai sont sous licence MIT : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;/assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">licences de la scène 3D</pc>. </source>
+        <target>The engine and the passers-by on the quay are under the MIT licence: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;/assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">3D scene licences</pc>.</target>
       </segment>
     </unit>
   </file>

@@ -51,8 +51,8 @@
             [srcset]="variantes(realisation)"
             [src]="realisation.image"
             [alt]="realisation.imageAlt"
-            width="1600"
-            height="1000"
+            [width]="realisation.largeurDeLaCapture"
+            [height]="realisation.hauteurDeLaCapture"
             loading="lazy"
             decoding="async"
           />

@@ -1,5 +1,4 @@
 @use '../../../styles-shared/composants/lists';
-@use '../../../styles-shared/composants/survol';
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../styles-shared/mise-en-page/lecture';
 
@@ -24,21 +23,7 @@
 }
 
 .sommaire {
-  position: sticky;
-  top: calc(var(--bas-de-l-entete) + 24px);
-
-  ol {
-    @include lists.list-reset;
-  }
-
-  a {
-    line-height: 1.3;
-    @include lecture.lien-filete;
-
-    @include survol.survol {
-      @include lecture.souligne;
-    }
-  }
+  @include lecture.sommaire;
 }
 
 .sommaire__titre {

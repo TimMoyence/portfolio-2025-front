@@ -38,6 +38,7 @@ export const routes: Routes = [
       import('./features/auth/connexion/auth.component').then((m) => m.AuthComponent),
     data: {
       seoKey: 'login',
+      fond: 'nuit',
     },
   },
   {
@@ -46,6 +47,7 @@ export const routes: Routes = [
       import('./features/auth/connexion/auth.component').then((m) => m.AuthComponent),
     data: {
       seoKey: 'register',
+      fond: 'nuit',
     },
   },
   {
@@ -56,6 +58,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'forgot-password',
+      fond: 'nuit',
     },
   },
   {
@@ -66,6 +69,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'reset-password',
+      fond: 'nuit',
     },
   },
   {
@@ -76,17 +80,18 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'verify-email',
+      fond: 'nuit',
     },
   },
   {
     path: 'newsletter/confirm',
     loadComponent: pageDuLienDeLaNewsletter,
-    data: { seoKey: 'newsletter-confirm', lien: 'confirmation' },
+    data: { seoKey: 'newsletter-confirm', lien: 'confirmation', fond: 'nuit' },
   },
   {
     path: 'newsletter/unsubscribe',
     loadComponent: pageDuLienDeLaNewsletter,
-    data: { seoKey: 'newsletter-unsubscribe', lien: 'desabonnement' },
+    data: { seoKey: 'newsletter-unsubscribe', lien: 'desabonnement', fond: 'nuit' },
   },
   {
     path: 'profil',
@@ -95,6 +100,7 @@ export const routes: Routes = [
       import('./features/profile/profile.component').then((m) => m.ProfileComponent),
     data: {
       seoKey: 'profile',
+      fond: 'nuit',
     },
   },
   {
@@ -183,6 +189,7 @@ export const routes: Routes = [
       import('./features/annexes/terms/terms.component').then((m) => m.TermsComponent),
     data: {
       seoKey: 'terms',
+      fond: 'nuit',
     },
   },
   {
@@ -191,6 +198,7 @@ export const routes: Routes = [
       import('./features/annexes/privacy/privacy.component').then((m) => m.PrivacyComponent),
     data: {
       seoKey: 'privacy',
+      fond: 'nuit',
     },
   },
   {

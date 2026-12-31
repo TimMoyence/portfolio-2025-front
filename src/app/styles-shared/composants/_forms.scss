@@ -1,57 +1,44 @@
-@use '../mise-en-page/mono';
+@use '../mise-en-page/lecture';
+@use './survol';
 
 @mixin field-label {
   display: block;
-  @include mono.police;
-  font-size: 0.71875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
   margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-strong);
 }
 
-@mixin field-input($padding: 13px 15px) {
+@mixin field-input($padding: 11px 13px) {
   width: 100%;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--line-champ);
-  border-radius: var(--r);
+  min-height: 2.75rem;
   padding: $padding;
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
+  border: 1px solid var(--line-champ);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-strong);
+  font: 1rem/1.4 var(--font-sans);
+
+  &:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+  }
+
+  &.invalid {
+    border-color: var(--danger);
+  }
 }
 
-@mixin field-input-focus {
-  outline: none;
-  border-color: var(--teal-deep);
-  box-shadow: 0 0 0 4px rgba(var(--teal-rgb), 0.14);
-}
-
-@mixin text-button($font-size: 0.875rem) {
-  font-size: $font-size;
-  color: var(--teal-deep);
-  font-weight: 600;
-  cursor: pointer;
-  background: none;
-  border: 0;
+@mixin text-button {
+  @include lecture.souligne;
+  min-height: 2.75rem;
   padding: 0;
-  font-family: var(--font-sans);
-}
+  border: 0;
+  background: none;
+  color: var(--text-strong);
+  font: 500 1rem/2.75rem var(--font-sans);
+  cursor: pointer;
 
-@mixin icon-tile($size, $radius, $background: var(--embrun)) {
-  width: $size;
-  height: $size;
-  border-radius: $radius;
-  background: $background;
-  color: var(--teal-deep);
-  display: grid;
-  place-items: center;
-}
-
-@mixin success-check($size: 76px, $margin-bottom: 24px) {
-  @include icon-tile($size, 50%, rgba(var(--teal-rgb), 0.16));
-  margin: 0 auto $margin-bottom;
+  @include survol.survol {
+    text-decoration-thickness: 2px;
+  }
 }

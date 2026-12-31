@@ -149,3 +149,9 @@
     gap: 0 1.75rem;
   }
 }
+
+@media print {
+  .asili-nav {
+    position: absolute;
+  }
+}

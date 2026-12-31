@@ -138,6 +138,19 @@
     padding-block: clamp(40px, 6vh, 72px);
   }
 }
+.tete-de-nuit {
+  --maxw: 160rem;
+  --gutter: var(--marge);
+  padding-block: clamp(12px, 6vh, 72px) clamp(36px, 8vh, 88px);
+
+  h1 {
+    overflow-wrap: break-word;
+  }
+
+  em {
+    font-style: italic;
+  }
+}
 .papier {
   position: relative;
   display: block;

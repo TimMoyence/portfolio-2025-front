@@ -27,7 +27,21 @@ const decode = (path: string): string => {
   }
 };
 
-export const demandeUnDocument = (path: string): boolean => /\.html$/i.test(decode(path));
+const resoudre = (path: string): string => {
+  const segments: string[] = [];
+  for (const segment of path.split('/')) {
+    if (segment === '..') segments.pop();
+    else if (segment !== '' && segment !== '.') segments.push(segment);
+  }
+  return `/${segments.join('/')}${path.endsWith('/') ? '/' : ''}`;
+};
+
+const RESSOURCE = /^\/(?:(?:fr|en)\/)?assets\//;
+
+export const demandeUnDocument = (path: string): boolean => {
+  const servi = resoudre(decode(path));
+  return !RESSOURCE.test(servi) && /\.html$/i.test(servi);
+};
 
 export const LONGUEUR_MAX_D_UNE_URL = 2048;
 

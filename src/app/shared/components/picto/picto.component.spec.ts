@@ -39,22 +39,10 @@ describe('PictoComponent', () => {
     expect(chemin?.getAttribute('stroke-width')).toBe('2');
   });
 
-  const formes: readonly [NomDePicto, readonly string[]][] = [
-    ['enveloppe', ['rect', 'path']],
-    ['courrier', ['path', 'rect']],
-    ['cadenas', ['rect', 'path']],
-    ['alerte', ['circle', 'path']],
-  ];
+  it('trace le menu dans l espace de noms SVG', () => {
+    const svg = rendre('menu');
 
-  for (const [nom, elements] of formes) {
-    it(`dessine le picto ${nom} dans l ordre de ses traces`, () => {
-      const svg = rendre(nom);
-      const traces = Array.from(svg.children).map((enfant) => enfant.localName);
-
-      expect(traces).toEqual([...elements]);
-      expect(Array.from(svg.children).every((enfant) => enfant.namespaceURI === svg.namespaceURI))
-        .withContext('les traces vivent dans l espace de noms SVG')
-        .toBeTrue();
-    });
-  }
+    expect(Array.from(svg.children).map((enfant) => enfant.localName)).toEqual(['path']);
+    expect(svg.children[0].namespaceURI).toBe(svg.namespaceURI);
+  });
 });
