@@ -42,7 +42,7 @@ export class ProjetsComponent {
     { texte: '.' },
   ];
 
-  protected readonly heroKicker = $localize`:@@projetsHeroKicker:Réalisations`;
+  protected readonly heroKicker = $localize`:@@projetsHeroKicker:Travaux`;
 
   protected readonly heroLead = $localize`:@@projetsHeroLead:Chaque projet part d'un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.`;
 

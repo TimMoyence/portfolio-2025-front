@@ -288,7 +288,7 @@
 
     <unit id="homeProjectsHeadLink">
       <segment>
-        <source>Voir toutes les réalisations</source>
+        <source>Voir tous les travaux</source>
         <target>See all work</target>
       </segment>
     </unit>
@@ -1148,30 +1148,6 @@
       </segment>
     </unit>
 
-    <unit id="footerColumnWork">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:56</note>
-        <note category="description">Footer column heading</note>
-        <note category="meaning">footer.column.work</note>
-      </notes>
-      <segment>
-        <source>Travailler</source>
-        <target>Work with me</target>
-      </segment>
-    </unit>
-
-    <unit id="footerColumnMore">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:94</note>
-        <note category="description">Footer column heading</note>
-        <note category="meaning">footer.column.more</note>
-      </notes>
-      <segment>
-        <source>En savoir plus</source>
-        <target>Learn more</target>
-      </segment>
-    </unit>
-
     <unit id="footerCopyrightAsili">
       <notes>
         <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:45</note>
@@ -1191,18 +1167,6 @@
       <segment>
         <source>Sites web &amp; apps mobiles</source>
         <target>Websites &amp; mobile apps</target>
-      </segment>
-    </unit>
-
-    <unit id="footerNavLinkedin">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:113</note>
-        <note category="description">Footer nav link</note>
-        <note category="meaning">footer.nav.linkedin</note>
-      </notes>
-      <segment>
-        <source>LinkedIn</source>
-        <target>LinkedIn</target>
       </segment>
     </unit>
 
@@ -1239,54 +1203,6 @@
       <segment>
         <source>Navigation principale</source>
         <target>Main navigation</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuOpen">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:34</note>
-        <note category="description">Burger button label</note>
-        <note category="meaning">navbar.menu.open</note>
-      </notes>
-      <segment>
-        <source>Ouvrir le menu principal</source>
-        <target>Open the main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuClose">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:35</note>
-        <note category="description">Burger button label</note>
-        <note category="meaning">navbar.menu.close</note>
-      </notes>
-      <segment>
-        <source>Fermer le menu principal</source>
-        <target>Close the main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuHeading">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:36</note>
-        <note category="description">Mobile nav heading</note>
-        <note category="meaning">navbar.menu.heading</note>
-      </notes>
-      <segment>
-        <source>Menu principal</source>
-        <target>Main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuCloseIcon">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:37</note>
-        <note category="description">Icon label</note>
-        <note category="meaning">navbar.menu.icon.close</note>
-      </notes>
-      <segment>
-        <source>Fermer le menu</source>
-        <target>Close menu</target>
       </segment>
     </unit>
 
@@ -1782,12 +1698,6 @@
         <target>Verification failed: the link is invalid or has expired.</target>
       </segment>
     </unit>
-    <unit id="navFormationsLabel">
-      <segment>
-        <source>Formation</source>
-        <target>Training</target>
-      </segment>
-    </unit>
     <unit id="contactFormSubjectAccess">
       <segment>
         <source>Demande d&apos;accès application</source>
@@ -1876,7 +1786,7 @@
         <note category="location">src/app/features/offer/offer.component.ts:260</note>
       </notes>
       <segment>
-        <source>Voir les réalisations</source>
+        <source>Voir les travaux</source>
         <target>See the work</target>
       </segment>
     </unit>
@@ -2276,8 +2186,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:234</note>
       </notes>
       <segment>
-        <source>Voir mes réalisations</source>
-        <target>View my work</target>
+        <source>Voir mes travaux</source>
+        <target>See my work</target>
       </segment>
     </unit>
     <unit id="presentationMilestone1Year">
@@ -2578,7 +2488,7 @@
         <note category="location">src/app/features/projets/projets.component.ts:51</note>
       </notes>
       <segment>
-        <source>Réalisations</source>
+        <source>Travaux</source>
         <target>Work</target>
       </segment>
     </unit>
@@ -4075,7 +3985,7 @@
       </segment>
     </unit>
     <unit id="notFoundCtaProjects">
-      <segment><source> Voir mes réalisations </source><target> View my work </target></segment>
+      <segment><source> Voir mes travaux </source><target>See my work</target></segment>
     </unit>
     <unit id="coursPrenom">
       <notes>
@@ -6808,28 +6718,6 @@
         <target>View the site in French</target>
       </segment>
     </unit>
-    <unit id="navUserMenuLabel">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:207,208</note>
-        <note category="description">User dropdown label</note>
-        <note category="meaning">navbar.user.label</note>
-      </notes>
-      <segment>
-        <source>Menu utilisateur</source>
-        <target>User menu</target>
-      </segment>
-    </unit>
-    <unit id="navAuthLabel">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:261,262</note>
-        <note category="description">Auth button label</note>
-        <note category="meaning">navbar.auth.label</note>
-      </notes>
-      <segment>
-        <source>Espace utilisateur</source>
-        <target>User area</target>
-      </segment>
-    </unit>
     <unit id="articleDetailLoading">
       <notes>
         <note category="location">src/app/features/articles/article-detail.component.html:3,5</note>
@@ -9384,12 +9272,6 @@
       }" subFlows="17252123965533843"/> </target>
       </segment>
     </unit>
-    <unit id="navCtaParlerDeMonSite">
-      <segment>
-        <source>Parler de mon site</source>
-        <target>Talk about my website</target>
-      </segment>
-    </unit>
     <unit id="formationsCompteesUne">
       <segment>
         <source>1 formation</source>
@@ -9686,7 +9568,7 @@
     </unit>
     <unit id="realisationFicheRetour">
       <segment>
-        <source>Toutes les réalisations</source>
+        <source>Tous les travaux</source>
         <target>All work</target>
       </segment>
     </unit>
@@ -9728,7 +9610,7 @@
     </unit>
     <unit id="homeHeroVoirMesRealisations">
       <segment>
-        <source>Voir mes réalisations</source>
+        <source>Voir mes travaux</source>
         <target>See my work</target>
       </segment>
     </unit>
@@ -9794,8 +9676,8 @@
     </unit>
     <unit id="homeGuideLien">
       <segment>
-        <source>À propos de mon parcours</source>
-        <target>About my background</target>
+        <source>Qui est Tim ?</source>
+        <target>Who is Tim?</target>
       </segment>
     </unit>
     <unit id="homePlanKicker">
@@ -9908,8 +9790,8 @@
     </unit>
     <unit id="offreTitre">
       <segment>
-        <source>Créer mon site</source>
-        <target>Build my website</target>
+        <source>Créer un site</source>
+        <target>Build a website</target>
       </segment>
     </unit>
     <unit id="offreFormulesTitre">
@@ -17402,6 +17284,72 @@ All the tests should pass.</target>
       <segment>
         <source>Retour au site</source>
         <target>Back to the site</target>
+      </segment>
+    </unit>
+    <unit id="footerPlanDuSite">
+      <segment>
+        <source>Plan du site</source>
+        <target>Site map</target>
+      </segment>
+    </unit>
+    <unit id="lieuTitreLarge">
+      <segment>
+        <source>Le reflet exact|de votre métier.</source>
+        <target>The true reflection|of your craft.</target>
+      </segment>
+    </unit>
+    <unit id="lieuTitreEtroit">
+      <segment>
+        <source>Le reflet|exact de|votre métier.</source>
+        <target>The true|reflection of|your craft.</target>
+      </segment>
+    </unit>
+    <unit id="lieuNomDExemple">
+      <segment>
+        <source>Votre nom</source>
+        <target>Your name</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneUne">
+      <segment>
+        <source>La première</source>
+        <target>The first</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneUneTexte">
+      <segment>
+        <source>« Mets de côté les factures qui te paraissent anormales. »</source>
+        <target>“Set aside the invoices that look unusual to you.”</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneDeux">
+      <segment>
+        <source>La seconde</source>
+        <target>The second</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneDeuxTexte">
+      <segment>
+        <source>« Mets de côté une facture de plus de 500 euros ou sans numéro de commande. »</source>
+        <target>“Set aside any invoice over 500 euros or without an order number.”</target>
+      </segment>
+    </unit>
+    <unit id="navMenuFermer">
+      <segment>
+        <source>Fermer</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="navMenuOuvrir">
+      <segment>
+        <source>Menu</source>
+        <target>Menu</target>
+      </segment>
+    </unit>
+    <unit id="navConnexion">
+      <segment>
+        <source>Connexion</source>
+        <target>Log in</target>
       </segment>
     </unit>
   </file>

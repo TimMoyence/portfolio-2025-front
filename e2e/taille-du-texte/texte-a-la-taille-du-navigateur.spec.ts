@@ -6,7 +6,7 @@ import {
 } from '../../contrat/zod.gen';
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { ouvrir, ouvrirLeTiroirDeplie } from '../vitrine/ouvrir';
+import { ouvrir, ouvrirLeTiroir } from '../vitrine/ouvrir';
 import { PAGES_A_HEROS, tailleDe } from './pages-a-heros';
 
 const ARTICLE = buildRecitDuMatin();
@@ -106,7 +106,7 @@ test.describe('REM-1 · chaque texte suit la taille du navigateur', () => {
 
   test('REM-1 · le tiroir du téléphone suit la taille du navigateur', async ({ page }) => {
     await ouvrirEn(page, TELEPHONE);
-    await ouvrirLeTiroirDeplie(page);
+    await ouvrirLeTiroir(page);
 
     expect((await textesQuiNeSuiventPas(page)).fautifs).toEqual([]);
   });

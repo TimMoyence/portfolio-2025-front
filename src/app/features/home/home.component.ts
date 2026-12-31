@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/
 import { RouterLink } from '@angular/router';
 import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
 import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
-import { faqDuSite } from '../../shared/offre/prix-et-delai';
+import { faqDuSite, prixPlancher } from '../../shared/offre/prix-et-delai';
 import {
   AsiliCtaBandComponent,
   type AsiliCta,
@@ -54,7 +54,7 @@ export class HomeComponent {
   protected readonly planKicker = $localize`:@@homePlanKicker:Le plan`;
 
   protected readonly projectsKicker = $localize`:@@homeProjectsKicker:Preuve de savoir-faire`;
-  protected readonly projectsHeadLink = $localize`:@@homeProjectsHeadLink:Voir toutes les réalisations`;
+  protected readonly projectsHeadLink = $localize`:@@homeProjectsHeadLink:Voir tous les travaux`;
 
   protected readonly projects: readonly AsiliProject[] =
     vitrineDeLAccueil().map(carteDeRealisation);
@@ -63,7 +63,9 @@ export class HomeComponent {
 
   protected readonly faqKicker = $localize`:@@homeFaqKicker:Questions fréquentes`;
   protected readonly faqTitre = $localize`:@@homeFaqTitre:Vos questions, avant de vous lancer.`;
-  protected readonly faq = faqDuSite(inject(LOCALE_ID));
+  private readonly locale = inject(LOCALE_ID);
+  protected readonly prix = prixPlancher(this.locale);
+  protected readonly faq = faqDuSite(this.locale);
 
   protected readonly appel: AsiliCta = {
     kicker: $localize`:@@homeAppelKicker:Votre site, maintenant`,

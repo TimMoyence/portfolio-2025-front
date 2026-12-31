@@ -28,6 +28,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
     data: {
       seoKey: 'home',
+      lieu: 'accueil',
       fond: 'nuit',
     },
   },
@@ -111,6 +112,7 @@ export const routes: Routes = [
       import('./features/presentation/presentation.component').then((m) => m.PresentationComponent),
     data: {
       seoKey: 'presentation',
+      lieu: 'tim',
       fond: 'nuit',
     },
   },
@@ -120,6 +122,7 @@ export const routes: Routes = [
       import('./features/projets/projets.component').then((m) => m.ProjetsComponent),
     data: {
       seoKey: 'projets',
+      lieu: 'travaux',
       fond: 'nuit',
     },
   },
@@ -128,6 +131,7 @@ export const routes: Routes = [
     loadComponent: pageDUneRealisation,
     data: {
       seoKey: cleSeoDeLaRealisation(slug),
+      lieu: slug,
       fond: 'nuit',
       slug,
     },
@@ -140,6 +144,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'articles',
+      lieu: 'journal',
     },
   },
   {
@@ -154,6 +159,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/offer/offer.component').then((m) => m.OfferComponent),
     data: {
       seoKey: 'offer',
+      lieu: 'creer',
       fond: 'nuit',
     },
   },
@@ -163,6 +169,7 @@ export const routes: Routes = [
       import('./features/contact/contact.component').then((m) => m.ContactComponent),
     data: {
       seoKey: 'contact',
+      lieu: 'contact',
       fond: 'nuit',
     },
   },
@@ -188,6 +195,7 @@ export const routes: Routes = [
       import('./features/growth-audit/growth-audit.component').then((m) => m.GrowthAuditComponent),
     data: {
       seoKey: 'growth-audit',
+      lieu: 'diagnostic',
       fond: 'nuit',
     },
   },
@@ -199,6 +207,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'formations',
+      lieu: 'apprendre',
     },
   },
   ...(['digitale', 'cours'] as const).map((famille) => ({
@@ -207,7 +216,7 @@ export const routes: Routes = [
       import('./features/formations/catalogue/formations-list.component').then(
         (m) => m.FormationsListComponent,
       ),
-    data: { seoKey: `formations-${famille}`, famille },
+    data: { seoKey: `formations-${famille}`, lieu: 'apprendre', famille },
   })),
   ...COURS_EN_SEANCE.map((slug) => ({
     path: cheminDuCoursEnSeance(slug),

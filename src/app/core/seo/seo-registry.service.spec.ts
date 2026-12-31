@@ -166,7 +166,7 @@ describe('SeoRegistryService', () => {
       expect(filDeLaFiche('en', ficheSous('/articles', url))).toEqual(
         etapes([
           ['Home', 'https://asilidesign.fr/en/'],
-          ['Articles', 'https://asilidesign.fr/en/articles'],
+          ['Journal', 'https://asilidesign.fr/en/articles'],
           ['Morning brief', url],
         ]),
       );

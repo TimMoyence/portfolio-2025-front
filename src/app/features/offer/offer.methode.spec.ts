@@ -7,7 +7,7 @@ describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', (
   const page = pageMontee(OfferComponent);
 
   it('VIT2-05 · NTE-3 · la tête dit la promesse sans image', () => {
-    expect(texte(page.racine.querySelector('app-asili-hero h1'))).toBe('Créer mon site');
+    expect(texte(page.racine.querySelector('app-asili-hero h1'))).toBe('Créer un site');
     expect(page.racine.querySelector('app-asili-hero img')).toBeNull();
   });
 

@@ -13,6 +13,9 @@
     text-rendering: optimizeLegibility;
     background: var(--bg);
   }
+  html:has(.asili-nav.ouvert) {
+    overflow: hidden;
+  }
   body {
     margin: 0;
     accent-color: var(--teal-deep);

@@ -151,7 +151,7 @@ export class PresentationComponent {
 
   protected readonly timelineKicker = $localize`:@@presentationTimelineKicker:Le parcours`;
 
-  protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes réalisations`;
+  protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes travaux`;
 
   protected readonly milestones: readonly PresentationMilestone[] = [
     {

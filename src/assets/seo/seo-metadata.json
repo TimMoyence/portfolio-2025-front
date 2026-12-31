@@ -88,15 +88,7 @@
         "@id": "https://asilidesign.fr/#person"
       }
     },
-    "navigation": [
-      "/offer",
-      "/projets",
-      "/articles",
-      "/formations/digitale",
-      "/formations/cours",
-      "/presentation",
-      "/contact"
-    ],
+    "navigation": ["/projets", "/offer", "/formations", "/articles", "/presentation", "/contact"],
     "person": {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -156,7 +148,7 @@
       "index": true,
       "changefreq": "weekly",
       "priority": 1,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Asili Design — Création de sites web & apps mobiles à Bordeaux",
@@ -218,7 +210,8 @@
             "mainEntity": {
               "@id": "https://asilidesign.fr/#person"
             }
-          }
+          },
+          "nom": "Tim"
         },
         "en": {
           "title": "About — Tim Moyence Portfolio",
@@ -232,7 +225,8 @@
             "mainEntity": {
               "@id": "https://asilidesign.fr/#person"
             }
-          }
+          },
+          "nom": "Tim"
         }
       }
     },
@@ -242,12 +236,12 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
-          "title": "Réalisations — Sites web, apps & outils sur mesure",
-          "description": "Réalisations de Tim Moyence (Asili Design) : plateformes métier, automatisations IA et produits web. Des projets à regarder de près.",
-          "ogTitle": "Réalisations d'Asili Design",
+          "title": "Travaux — Sites web, apps & outils sur mesure",
+          "description": "Travaux de Tim Moyence (Asili Design) : plateformes métier, automatisations IA et produits web. Des projets à regarder de près.",
+          "ogTitle": "Travaux d'Asili Design",
           "ogDescription": "Plateformes métier, automatisations IA et produits web — chaque projet part d'un besoin réel et finit par un outil qui tient dans le temps."
         },
         "en": {
@@ -480,7 +474,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Créer mon site — Sites web à Bordeaux",
@@ -519,7 +513,8 @@
                 }
               ]
             }
-          }
+          },
+          "nom": "Créer un site"
         },
         "en": {
           "title": "Build my website — Websites in Bordeaux",
@@ -558,7 +553,8 @@
                 }
               ]
             }
-          }
+          },
+          "nom": "Build a website"
         }
       }
     },
@@ -574,13 +570,15 @@
           "title": "Articles — Morning-Brief | Asili Design",
           "description": "Une veille IA sourcée et actionnable : comprendre les évolutions, relier les signaux aux usages et décider quoi tester concrètement.",
           "ogTitle": "Articles Morning-Brief",
-          "ogDescription": "Une veille sourcée transformée en décisions et en pistes concrètes."
+          "ogDescription": "Une veille sourcée transformée en décisions et en pistes concrètes.",
+          "nom": "Journal"
         },
         "en": {
           "title": "Articles — Morning-Brief | Asili Design",
           "description": "Sourced and actionable AI intelligence: understand the shifts, connect signals to uses and decide what to test next.",
           "ogTitle": "Morning-Brief Articles",
-          "ogDescription": "Sourced intelligence turned into practical decisions."
+          "ogDescription": "Sourced intelligence turned into practical decisions.",
+          "nom": "Journal"
         }
       }
     },
@@ -590,7 +588,7 @@
       "index": true,
       "changefreq": "yearly",
       "priority": 0.6,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Contact — Échanges et devis",
@@ -831,7 +829,7 @@
       "index": true,
       "changefreq": "yearly",
       "priority": 0.2,
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Politique de confidentialité — Moyence",
@@ -853,7 +851,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Diagnostic gratuit de votre site — relu sous 24 h",
@@ -915,11 +913,11 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.7,
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Formations gratuites — Tim Moyence",
-          "nom": "Formations",
+          "nom": "Apprendre",
           "description": "Des formations gratuites pour le grand public, les décideurs et les développeurs, et les cours interactifs du BTS CG, à suivre en séance.",
           "ogTitle": "Formations gratuites — Tim Moyence",
           "ogDescription": "Formations gratuites rangées par public, et cours interactifs du BTS CG.",
@@ -1045,7 +1043,7 @@
         },
         "en": {
           "title": "Free Courses — Tim Moyence",
-          "nom": "Courses",
+          "nom": "Learn",
           "description": "Free courses for everyone, decision makers and developers, and the interactive BTS CG courses taught in live sessions.",
           "ogTitle": "Free Courses — Tim Moyence",
           "ogDescription": "Free courses sorted by audience, and interactive BTS CG courses.",
@@ -2537,7 +2535,7 @@
       "index": true,
       "changefreq": "monthly",
       "priority": 0.8,
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-31",
       "locales": {
         "fr": {
           "title": "Votre site est-il trouvé ? Lire ses chiffres Google",

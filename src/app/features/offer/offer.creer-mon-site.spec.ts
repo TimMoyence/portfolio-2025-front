@@ -32,11 +32,11 @@ describe('REC-08 · Créer mon site dit le prix, le délai et ce qui est inclus'
 
   const formules = () => Array.from(page.racine.querySelectorAll('.formule'));
 
-  it('REC-08 · la page a un seul titre : « Créer mon site »', () => {
+  it('REC-08 · la page a un seul titre : « Créer un site »', () => {
     const titres = page.racine.querySelectorAll('h1');
 
     expect(titres.length).toBe(1);
-    expect(texte(titres[0])).toBe('Créer mon site');
+    expect(texte(titres[0])).toBe('Créer un site');
   });
 
   it('REC-08 · trois formules : Site vitrine, Site + réservation, App mobile', () => {

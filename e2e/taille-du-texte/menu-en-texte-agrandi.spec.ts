@@ -15,31 +15,27 @@ const ouvrirEn = async (page: Page, largeur: number): Promise<void> => {
 const menuDe = (page: Page) =>
   page.evaluate(() => {
     const boites = [...document.querySelectorAll('.asili-nav__inner .asili-nav__links > *')]
-      .filter((element) => element.getClientRects().length > 0)
+      .filter((element) => element.checkVisibility({ visibilityProperty: true }))
       .map((element) => element.getBoundingClientRect());
     return {
       rangees: new Set(boites.map(({ top, height }) => Math.round(top + height / 2))).size,
       dansLEcran: boites.every(({ right }) => right <= innerWidth),
       tiroir: document.querySelector('.asili-burger')?.getClientRects().length === 1,
-      resserre:
-        document.querySelector('.asili-nav__inner .asili-logo__metier')?.getClientRects().length ===
-        0,
     };
   });
 
-const MENU_LARGE = { rangees: 1, dansLEcran: true, tiroir: false, resserre: false };
-const MENU_RESSERRE = { ...MENU_LARGE, resserre: true };
-const MENU_EN_TIROIR = { rangees: 0, dansLEcran: true, tiroir: true, resserre: false };
+const MENU_LARGE = { rangees: 1, dansLEcran: true, tiroir: false };
+const MENU_EN_TIROIR = { rangees: 0, dansLEcran: true, tiroir: true };
 
 const CAS = [
   { taille: 16, largeur: 1023, attendu: MENU_EN_TIROIR },
-  { taille: 16, largeur: 1024, attendu: MENU_RESSERRE },
-  { taille: 16, largeur: 1279, attendu: MENU_RESSERRE },
+  { taille: 16, largeur: 1024, attendu: MENU_LARGE },
+  { taille: 16, largeur: 1279, attendu: MENU_LARGE },
   { taille: 16, largeur: 1280, attendu: MENU_LARGE },
   { taille: 20, largeur: 1024, attendu: MENU_EN_TIROIR },
   { taille: 20, largeur: 1200, attendu: MENU_EN_TIROIR },
-  { taille: 20, largeur: 1280, attendu: MENU_RESSERRE },
-  { taille: 20, largeur: 1440, attendu: MENU_RESSERRE },
+  { taille: 20, largeur: 1280, attendu: MENU_LARGE },
+  { taille: 20, largeur: 1440, attendu: MENU_LARGE },
   { taille: 20, largeur: 1600, attendu: MENU_LARGE },
 ] as const;
 
@@ -74,14 +70,14 @@ test.describe('REM-2 · le menu reste dans l écran', () => {
       const tiroirs = await enTexteDe(20, async (page) => {
         await ouvrirEn(page, largeur);
         await ouvrirLeTiroir(page);
-        return page.locator('.asili-drawer').count();
+        return page.locator('.asili-nav.ouvert').count();
       });
 
       expect(tiroirs).toBe(1);
     });
   }
 
-  test('REM-2 · navigateur à 20 px, tiroir ouvert puis fenêtre élargie : le tiroir se ferme et la page défile', async ({
+  test('REM-2 · navigateur à 20 px, tiroir ouvert puis fenêtre élargie : le menu revient sur une ligne', async ({
     enTexteDe,
   }) => {
     await enTexteDe(20, async (page) => {
@@ -90,8 +86,8 @@ test.describe('REM-2 · le menu reste dans l écran', () => {
 
       await page.setViewportSize({ width: 1300, height: HAUTEUR });
 
-      await expect(page.locator('.asili-drawer')).toHaveCount(0);
-      expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+      await expect(page.locator('.asili-nav.ouvert')).toHaveCount(0);
+      expect(await menuDe(page)).toEqual(MENU_LARGE);
     });
   });
 });

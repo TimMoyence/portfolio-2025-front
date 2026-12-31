@@ -2,25 +2,15 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { alphaDe, poserSur, rapportDeContraste } from '../../src/testing/rendu/contraste';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { test } from '../taille-du-texte/navigateur-regle';
-import { attendreAngular, ouvrir, ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
-import { BLANC_FROID } from './blanc-froid';
-import {
-  NUIT,
-  basDuMenu,
-  defilerA,
-  ouvrirLeMenuFormation,
-  revenirAlAccueil,
-  servirLaSession,
-} from './nuit';
+import { attendreAngular, ouvrir, ouvrirLeTiroir, sansContenu } from '../vitrine/ouvrir';
+import { NUIT, basDuMenu, defilerA } from './nuit';
 
 const LIENS = '.asili-nav__links a.asili-nav__link';
 const BURGER = '.asili-nav button.asili-burger';
 const TEXTES_DU_MENU = [
   LIENS,
-  '.asili-nav__links .asili-nav__trigger',
   '.asili-nav .asili-logo__name',
   '.asili-nav .asili-lang__switch',
-  '.asili-nav .asili-avatar--login',
 ] as const;
 
 const menu = (page: Page) => page.locator('nav.asili-nav');
@@ -55,7 +45,6 @@ const fondDuMenu = (page: Page): Promise<string> =>
     return `rgba(${r}, ${g}, ${b}, ${a / 255})`;
   });
 
-const FONCE_SUR_CLAIR = { fond: BLANC_FROID, faibles: [] };
 const CLAIR_SUR_LA_NUIT = { fond: NUIT, faibles: [] };
 
 const lirePanneau = async (panneau: Locator) => ({
@@ -65,8 +54,8 @@ const lirePanneau = async (panneau: Locator) => ({
 
 const lireLeTiroirOuvertSurLaNuit = async (page: Page) => {
   await exigerLisibleSur(page, NUIT, ['.asili-nav .asili-logo__name', BURGER]);
-  await ouvrirLeTiroirDeplie(page);
-  return lirePanneau(page.locator('.asili-drawer'));
+  await ouvrirLeTiroir(page);
+  return lirePanneau(page.locator('.asili-nav__links'));
 };
 
 const textesFaibles = (page: Page): Promise<readonly string[]> =>
@@ -76,9 +65,8 @@ const exigerTransparent = (page: Page) =>
   expect.poll(async () => alphaDe(await fondDuMenu(page))).toBe(0);
 
 const exigerUnFondProcheDe = async (page: Page, couleur: string): Promise<void> => {
-  await expect.poll(async () => alphaDe(await fondDuMenu(page))).toBeGreaterThan(0.8);
+  await expect.poll(async () => alphaDe(await fondDuMenu(page))).toBe(1);
   const fond = await fondDuMenu(page);
-  expect(alphaDe(fond)).toBeLessThan(1);
   expect(rapportDeContraste(poserSur(fond, couleur), couleur)).toBeLessThan(1.05);
 };
 
@@ -197,40 +185,14 @@ test.describe('TET-2 · le menu est clair sur la nuit, à toute hauteur et sur t
     await ouvrirEnHaut(page, '/offer');
     await exigerLisibleSur(page, NUIT, [`${LIENS}.active`]);
 
-    for (const selecteur of [LIENS, '.asili-nav__links .asili-nav__trigger']) {
-      await page.locator(selecteur).last().hover();
-      expect(await textesFaibles(page), selecteur).toEqual([]);
-    }
+    await page.locator(LIENS).last().hover();
+    expect(await textesFaibles(page)).toEqual([]);
     await page.mouse.move(640, 600);
     await page.keyboard.press('Tab');
     for (let rang = 0; rang < 9; rang++) {
       await page.keyboard.press('Tab');
       expect(await textesFaibles(page), `focus ${rang}`).toEqual([]);
     }
-  });
-
-  test('TET-2 · menu Formation ouvert sur la nuit : le panneau reste foncé sur clair', async ({
-    page,
-  }) => {
-    await ouvrirEnHaut(page, '/');
-    const panneau = await ouvrirLeMenuFormation(page);
-
-    await exigerLisibleSur(page, NUIT);
-    expect(await lirePanneau(panneau)).toEqual(FONCE_SUR_CLAIR);
-  });
-
-  test('TET-2 · menu du compte ouvert sur la nuit : le panneau reste foncé sur clair', async ({
-    page,
-  }) => {
-    await servirLaSession(page, true);
-    await ouvrir(page, '/profil');
-    await revenirAlAccueil(page);
-    await page.locator('.asili-nav__links button.asili-avatar').click();
-    const panneau = page.locator('.asili-dropdown--user');
-    await expect(panneau).toBeVisible();
-
-    await exigerLisibleSur(page, NUIT, [LIENS]);
-    expect(await lirePanneau(panneau)).toEqual(FONCE_SUR_CLAIR);
   });
 
   test('TET-2 · / à 375 px : marque, bouton du tiroir et tiroir clairs sur la nuit', async ({

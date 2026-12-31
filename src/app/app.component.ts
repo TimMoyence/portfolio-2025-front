@@ -7,6 +7,7 @@ import { filter, map } from 'rxjs';
 import { AdresseAVerifierComponent } from './shared/components/auth/adresse-a-verifier/adresse-a-verifier.component';
 import { FooterComponent } from './shared/components/cadre/footer/footer.component';
 import { CookieBannerComponent } from './shared/components/cadre/cookie-banner/cookie-banner.component';
+import { LieuComponent } from './shared/components/cadre/lieu/lieu.component';
 import { NavbarComponent } from './shared/components/cadre/navbar/navbar.component';
 import { SeoManagerComponent } from './shared/components/seo-manager.component';
 import { SessionRetryComponent } from './shared/components/auth/session-retry/session-retry.component';
@@ -33,6 +34,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
   imports: [
     CommonModule,
     RouterOutlet,
+    LieuComponent,
     NavbarComponent,
     SeoManagerComponent,
     FooterComponent,
@@ -43,6 +45,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
   ],
   template: `
     <app-seo-manager></app-seo-manager>
+    <app-lieu [lieu]="lieu()" />
     @if (coquille()) {
       <app-skip-link></app-skip-link>
     }
@@ -96,6 +99,11 @@ export class AppComponent {
   protected readonly coquille = toSignal(this.pagesOuvertes.pipe(map(porteLaCoquille)), {
     initialValue: true,
   });
+
+  protected readonly lieu = toSignal(
+    this.pagesOuvertes.pipe(map((donnees) => (donnees['lieu'] as string | undefined) ?? null)),
+    { initialValue: null },
+  );
 
   protected garderLeBoutonSousLaSouris(appui: MouseEvent): void {
     if (!matchMedia('(hover: hover)').matches) return;

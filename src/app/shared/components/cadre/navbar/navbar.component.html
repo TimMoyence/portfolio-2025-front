@@ -1,309 +1,81 @@
 <nav
   class="asili-nav"
-  [class.scrolled]="scrolled"
-  role="navigation"
+  [class.scrolled]="scrolled()"
+  [class.ouvert]="menuOuvert()"
   aria-label="Navigation principale"
   i18n-aria-label="navbar.landmark|Main navigation landmark@@navLandmark"
+  (focusout)="fermerSiLeFocusSort($event)"
 >
   <div class="asili-nav__inner">
-    <a app-marque routerLink="/" i18n="@@NavbarCompanyTitle">Asili Design</a>
-
-    <div class="asili-nav__links">
-      <ng-container *ngTemplateOutlet="navContent; context: { isMobile: false }"> </ng-container>
-    </div>
+    <a
+      class="asili-logo"
+      routerLink="/"
+      aria-label="Asili Design Sites web & apps mobiles, accueil"
+      i18n-aria-label="@@navLogoHomeAriaLabel"
+      (click)="fermer()"
+      ><span class="asili-logo__name" i18n="@@NavbarCompanyTitle">Asili Design</span></a
+    >
 
     <button
-      [attr.aria-expanded]="mobileMenuOpen"
-      (click)="openMobileMenu()"
-      #burgerButton
+      #bouton
       type="button"
       class="asili-burger"
-      aria-haspopup="dialog"
-      aria-controls="mobile-nav"
-      [attr.aria-label]="mobileMenuOpen ? closeMenuLabel : openMenuLabel"
+      aria-controls="menu-du-site"
+      [attr.aria-expanded]="menuOuvert()"
+      (click)="basculer()"
     >
-      @if (mobileMenuOpen) {
-        <app-svg-icon [ariaLabel]="closeMenuIconLabel" name="close" [size]="1.4"></app-svg-icon>
+      @if (menuOuvert()) {
+        <ng-container i18n="Bouton du menu sur téléphone@@navMenuFermer">Fermer</ng-container>
       } @else {
-        <svg appPicto="menu" [taille]="22" aria-hidden="true"></svg>
+        <ng-container i18n="Bouton du menu sur téléphone@@navMenuOuvrir">Menu</ng-container>
       }
     </button>
-  </div>
-</nav>
 
-@if (mobileMenuOpen) {
-  <div
-    id="mobile-nav"
-    class="asili-drawer-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="mobile-nav-label"
-  >
-    <button
-      type="button"
-      class="asili-drawer__backdrop"
-      [attr.aria-label]="closeMenuLabel"
-      (click)="closeMobileMenu()"
-    ></button>
+    <div id="menu-du-site" class="asili-nav__links">
+      <ul class="asili-nav__pages" data-menu>
+        @for (lien of liens; track lien.href) {
+          <li>
+            <a
+              class="asili-nav__link"
+              [routerLink]="lien.href"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="fermer()"
+              >{{ lien.label }}</a
+            >
+          </li>
+        }
+      </ul>
 
-    <div #mobileMenuPanel class="asili-drawer">
-      <div class="asili-drawer__top">
-        <a app-marque routerLink="/" (click)="closeMobileMenu()" i18n="@@NavbarCompanyTitle"
-          >Asili Design</a
+      <div class="asili-nav__side">
+        <a
+          class="asili-nav__link asili-lang__switch"
+          [href]="adresseDansLAutreLangue()"
+          [attr.hreflang]="autreLangue"
+          [attr.aria-label]="nomDeLAutreLangue"
+          >{{ autreLangue.toUpperCase() }}</a
         >
-        <button
-          type="button"
-          class="asili-burger"
-          [attr.aria-label]="closeMenuLabel"
-          (click)="closeMobileMenu()"
-        >
-          <app-svg-icon [ariaLabel]="closeMenuIconLabel" name="close" [size]="1.4"></app-svg-icon>
-        </button>
-      </div>
-      <h2 id="mobile-nav-label" class="sr-only">{{ mobileNavHeading }}</h2>
-      <div class="asili-drawer__body">
-        <ng-container *ngTemplateOutlet="navContent; context: { isMobile: true }"></ng-container>
-      </div>
-    </div>
-  </div>
-}
-
-<ng-template #navContent let-isMobile="isMobile">
-  @for (item of navLinks; track item.href) {
-    <ng-container *ngTemplateOutlet="navLink; context: { $implicit: item, isMobile }" />
-  }
-
-  @if (!isMobile) {
-    <div
-      class="asili-nav__item asili-nav__item--formation"
-      (mouseenter)="openDropdown(formationsDropdown)"
-      (mouseleave)="closeDropdown(formationsDropdown)"
-      (focusout)="closeDropdownWhenFocusLeaves(formationsDropdown, $event)"
-    >
-      <button
-        #formationTrigger
-        type="button"
-        (click)="cliquerFormation(formationsDropdown, $event)"
-        [attr.aria-expanded]="formationsDropdown.isOpen"
-        aria-haspopup="true"
-        class="asili-nav__link asili-nav__trigger"
-        [class.active]="formationsDropdown.isOpen"
-      >
-        <span>{{ formationsDropdown.label }}</span>
-        <ng-container
-          *ngTemplateOutlet="navChevron; context: { open: formationsDropdown.isOpen, size: 11 }"
-        ></ng-container>
-      </button>
-      <ng-container
-        *ngTemplateOutlet="dropdownMenu; context: { $implicit: formationsDropdown }"
-      ></ng-container>
-    </div>
-  }
-
-  @if (isMobile) {
-    <ng-container
-      *ngTemplateOutlet="drawerGroup; context: { $implicit: formationsDropdown }"
-    ></ng-container>
-  }
-
-  <ng-container *ngTemplateOutlet="navLink; context: { $implicit: aPropos, isMobile }" />
-
-  <div class="asili-nav__side" [class.is-mobile]="isMobile">
-    <a
-      class="btn btn-teal asili-nav__cta"
-      [routerLink]="cheminDuContact"
-      [queryParams]="{ besoin: 'creer' }"
-      (click)="isMobile && closeMobileMenu()"
-      i18n="@@navCtaParlerDeMonSite"
-      >Parler de mon site</a
-    >
-
-    <div class="asili-lang">
-      <span class="asili-lang__current" aria-hidden="true">{{
-        getAlternateLocaleLabel() === 'EN' ? 'FR' : 'EN'
-      }}</span>
-      <a
-        [href]="getAlternateLocaleUrl()"
-        class="asili-lang__switch"
-        aria-label="Voir le site en anglais"
-        i18n-aria-label="@@navSwitchLocaleAriaLabel"
-      >
-        {{ getAlternateLocaleLabel() }}
-      </a>
-    </div>
-
-    @if (authState.isLoggedIn()) {
-      @if (!isMobile) {
-        <div class="asili-nav__item" (mouseleave)="closeUserDropdown()">
-          <button
-            type="button"
-            (click)="toggleUserDropdown()"
-            [attr.aria-expanded]="userDropdownOpen"
-            aria-haspopup="true"
-            class="asili-avatar"
-            aria-label="Menu utilisateur"
-            i18n-aria-label="navbar.user.label|User dropdown label@@navUserMenuLabel"
-          >
-            @if (userInitials()) {
-              <span class="asili-avatar__initials">{{ userInitials() }}</span>
-            } @else {
-              <app-svg-icon name="person" [size]="1.2"></app-svg-icon>
-            }
-          </button>
-          @if (userDropdownOpen) {
-            <div class="asili-dropdown asili-dropdown--user open">
-              @if (authState.user(); as u) {
-                <div class="asili-user-head">
-                  <ng-container *ngTemplateOutlet="smallAvatar" />
-                  <div class="asili-user-head__meta">
-                    <p class="asili-user-head__name">{{ u.firstName }} {{ u.lastName }}</p>
-                    <p class="asili-user-head__email">{{ u.email }}</p>
-                  </div>
-                </div>
-              }
-              <ng-container
-                *ngTemplateOutlet="accountActions; context: { mobile: false }"
-              ></ng-container>
-            </div>
-          }
-        </div>
-      }
-      @if (isMobile) {
-        <div class="asili-drawer__account">
-          @if (authState.user(); as u) {
-            <div class="asili-drawer__account-head">
-              <ng-container *ngTemplateOutlet="smallAvatar" />
-              <p class="asili-user-head__name">{{ u.firstName }} {{ u.lastName }}</p>
-            </div>
-          }
-          <ng-container
-            *ngTemplateOutlet="accountActions; context: { mobile: true }"
-          ></ng-container>
-        </div>
-      }
-    } @else {
-      <a
-        class="asili-avatar asili-avatar--login"
-        routerLink="/login"
-        (click)="isMobile && closeMobileMenu()"
-        aria-label="Espace utilisateur"
-        i18n-aria-label="navbar.auth.label|Auth button label@@navAuthLabel"
-      >
-        <app-svg-icon name="person" [size]="1.2"></app-svg-icon>
-      </a>
-    }
-  </div>
-</ng-template>
-
-<ng-template #navLink let-item let-isMobile="isMobile">
-  <div class="asili-nav__item" [class.is-mobile]="isMobile">
-    <a
-      [routerLink]="item.href"
-      routerLinkActive="active"
-      #rla="routerLinkActive"
-      [attr.aria-current]="rla.isActive ? 'page' : null"
-      class="asili-nav__link"
-      [class.is-mobile]="isMobile"
-      (click)="isMobile && closeMobileMenu()"
-    >
-      {{ item.label }}
-    </a>
-  </div>
-</ng-template>
-
-<ng-template #smallAvatar>
-  @if (userInitials()) {
-    <span class="asili-avatar asili-avatar--sm">
-      <span class="asili-avatar__initials">{{ userInitials() }}</span>
-    </span>
-  }
-</ng-template>
-
-<ng-template #navChevron let-open="open" let-size="size">
-  <svg
-    class="asili-nav__chevron"
-    [class.open]="open"
-    [attr.width]="size"
-    [attr.height]="size"
-    viewBox="0 0 12 12"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path
-      d="M3 4.5 6 7.5 9 4.5"
-      stroke="currentColor"
-      stroke-width="1.4"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </svg>
-</ng-template>
-
-<ng-template #dropdownMenu let-dropdown>
-  <div class="asili-dropdown" [class.open]="dropdown.isOpen" role="menu">
-    @for (item of dropdown.items; track item.lien) {
-      <a
-        [routerLink]="item.lien"
-        (click)="closeDropdown(dropdown)"
-        class="asili-drop-item"
-        role="menuitem"
-      >
-        <span class="asili-drop-item__ic">
-          <app-svg-icon name="sparkles" [size]="1.25"></app-svg-icon>
-        </span>
-        <span class="asili-drop-item__body">
-          <span class="asili-drop-item__title">{{ item.titre }}</span>
-          <span class="asili-drop-item__desc">{{ item.detail }}</span>
-        </span>
-      </a>
-    }
-  </div>
-</ng-template>
-
-<ng-template #drawerGroup let-dropdown>
-  <div class="asili-nav__item asili-nav__item--formation is-mobile asili-drawer__group">
-    <button
-      type="button"
-      (click)="toggleDropdown(dropdown)"
-      [attr.aria-expanded]="dropdown.isOpen"
-      class="asili-nav__link asili-nav__trigger is-mobile"
-    >
-      <span>{{ dropdown.label }}</span>
-      <ng-container
-        *ngTemplateOutlet="navChevron; context: { open: dropdown.isOpen, size: 13 }"
-      ></ng-container>
-    </button>
-    @if (dropdown.isOpen) {
-      <div class="asili-drawer__sublist">
-        @for (item of dropdown.items; track item.lien) {
+        @if (authState.isLoggedIn()) {
           <a
-            [routerLink]="item.lien"
-            (click)="closeMobileMenu(); closeDropdown(dropdown)"
-            class="asili-drawer__sublink"
+            class="asili-nav__link"
+            routerLink="/profil"
+            (click)="fermer()"
+            i18n="@@navProfileLabel"
+            >Profil</a
           >
-            {{ item.titre }}
-          </a>
+          <button type="button" class="asili-nav__link" (click)="logout()" i18n="@@navLogoutLabel">
+            Déconnexion
+          </button>
+        } @else {
+          <a
+            class="asili-nav__link"
+            routerLink="/login"
+            (click)="fermer()"
+            i18n="Lien du menu vers la connexion@@navConnexion"
+            >Connexion</a
+          >
         }
       </div>
-    }
+    </div>
   </div>
-</ng-template>
-
-<ng-template #accountActions let-mobile="mobile">
-  <a
-    routerLink="/profil"
-    (click)="mobile ? closeMobileMenu() : closeUserDropdown()"
-    class="asili-drop-item asili-drop-item--simple"
-  >
-    <app-svg-icon name="person" [size]="1.05"></app-svg-icon>
-    <span i18n="@@navProfileLabel">Profil</span>
-  </a>
-  <button
-    type="button"
-    (click)="logout()"
-    class="asili-drop-item asili-drop-item--simple asili-drop-item--danger"
-  >
-    <app-svg-icon name="close" [size]="1.05"></app-svg-icon>
-    <span i18n="@@navLogoutLabel">Déconnexion</span>
-  </button>
-</ng-template>
+</nav>

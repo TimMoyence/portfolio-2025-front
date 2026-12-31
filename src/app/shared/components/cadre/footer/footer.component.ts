@@ -4,11 +4,11 @@ import { RouterModule } from '@angular/router';
 import { NOM_DU_SITE } from '../../../../core/seo/pages/nom-du-site';
 import { JOINDRE_PAR_ECRIT_OU_TELEPHONE } from '../../../data/contact-methods';
 import { COORDONNEES_DU_SITE, profilSur } from '../../../data/coordonnees';
-import type { FooterColumn, FooterLink, SocialLink } from '../../../models/footer.model';
+import type { FooterLink, SocialLink } from '../../../models/footer.model';
 import { NewsletterFormComponent } from '../../sections/newsletter-form/newsletter-form.component';
 import { SvgIconComponent } from '../../svg-icon.component';
 import { MarqueComponent } from '../marque/marque.component';
-import { nomCourtServi } from '../../../../core/seo/site-servi';
+import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../../../core/seo/site-servi';
 
 const lienDePage = (href: string): FooterLink => ({ label: nomCourtServi(href), href });
 
@@ -31,30 +31,7 @@ export class FooterComponent {
 
   readonly copyright = $localize`:footer.copyright.asili|Footer copyright line@@footerCopyrightAsili:© 2026 ${NOM_DU_SITE}:marque: — Sites web & apps mobiles · Bordeaux`;
 
-  readonly navColumns: FooterColumn[] = [
-    {
-      heading: $localize`:footer.column.work|Footer column heading@@footerColumnWork:Travailler`,
-      links: [
-        lienDePage('/offer'),
-        lienDePage('/formations'),
-        lienDePage('/projets'),
-        lienDePage('/articles'),
-        lienDePage('/growth-audit'),
-        lienDePage('/contact'),
-      ],
-    },
-    {
-      heading: $localize`:footer.column.more|Footer column heading@@footerColumnMore:En savoir plus`,
-      links: [
-        lienDePage('/presentation'),
-        {
-          label: $localize`:footer.nav.linkedin|Footer nav link@@footerNavLinkedin:LinkedIn`,
-          href: profilSur(COORDONNEES_DU_SITE, 'linkedin.com'),
-          external: true,
-        },
-      ],
-    },
-  ];
+  readonly navLinks: FooterLink[] = [...CHEMINS_DE_LA_NAVIGATION, '/growth-audit'].map(lienDePage);
 
   readonly socialLinks: SocialLink[] = [
     {

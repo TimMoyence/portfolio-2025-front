@@ -4,16 +4,9 @@ import { rapportDeContraste } from '../../src/testing/rendu/contraste';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
 import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../vitrine/sondes-de-style';
-import { attendreAngular, ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
+import { attendreAngular, ouvrirLeTiroir, sansContenu } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
-import {
-  NUIT,
-  defilerA,
-  fondsAuBordGauche,
-  ouvrirLeMenuFormation,
-  revenirAlAccueil,
-  servirLaSession,
-} from './nuit';
+import { NUIT, defilerA, fondsAuBordGauche, revenirAlAccueil, servirLaSession } from './nuit';
 
 const PAGES_DE_NUIT = [
   '/',
@@ -166,17 +159,6 @@ test.describe("NTE-1 · la nuit jusqu'au pied de page", () => {
     }
   });
 
-  test('NTE-1 · sous la tête, menu Formation ouvert : le panneau reste foncé sur clair', async ({
-    page,
-  }) => {
-    await ouvrirDansLaNuit(page, '/');
-    await defilerA(page, 2000);
-    const panneau = await ouvrirLeMenuFormation(page);
-
-    expect(await fondsAuBordGauche(page, 700)).toEqual([NUIT]);
-    await exigerFonceSurClair(panneau);
-  });
-
   test('NTE-1 · sur un téléphone, sous la tête, tiroir ouvert : clair sur la nuit', async ({
     page,
   }) => {
@@ -184,13 +166,13 @@ test.describe("NTE-1 · la nuit jusqu'au pied de page", () => {
     await ouvrirDansLaNuit(page, '/');
     await defilerA(page, 2000);
     expect(await fondsAuBordGauche(page, 800)).toEqual([NUIT]);
-    await ouvrirLeTiroirDeplie(page);
+    await ouvrirLeTiroir(page);
 
-    await expect(page.locator('.asili-drawer')).toHaveCSS('background-color', NUIT);
-    expect(await page.locator('.asili-drawer').evaluate(contrastesInsuffisants)).toEqual([]);
+    await expect(page.locator('.asili-nav__links')).toHaveCSS('background-color', NUIT);
+    expect(await page.locator('.asili-nav__links').evaluate(contrastesInsuffisants)).toEqual([]);
   });
 
-  test('NTE-1 · / imprimé, session ouverte : les initiales du compte ne sont pas blanches', async ({
+  test('NTE-1 · / imprimé, session ouverte : le menu du compte n est pas blanc', async ({
     page,
   }) => {
     await servirLaSession(page, true);
@@ -200,7 +182,7 @@ test.describe("NTE-1 · la nuit jusqu'au pied de page", () => {
     await exigerDeLEncre(page);
 
     await revenirAlAccueil(page);
-    await expect(page.locator('.asili-nav .asili-avatar')).toBeVisible();
+    await expect(page.locator('.asili-nav a[href="/profil"]')).toBeVisible();
     await exigerDeLEncre(page);
   });
 

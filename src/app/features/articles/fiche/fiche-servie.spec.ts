@@ -78,7 +78,7 @@ describe('ART-JSONLD-2 · SEO-3 · SEO-6 · la fiche servie porte les blocs du s
 
     const etapes = [
       ['Accueil', 'https://asilidesign.fr/fr/'],
-      ['Articles', 'https://asilidesign.fr/fr/articles'],
+      ['Journal', 'https://asilidesign.fr/fr/articles'],
       [titre, FICHE],
     ];
 

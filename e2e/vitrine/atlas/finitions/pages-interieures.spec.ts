@@ -14,18 +14,14 @@ const hauteurDuMenu = (page: Page): Promise<number> =>
 sansAnimationNiContenu();
 
 for (const taille of [TELEPHONE, ETROIT]) {
-  test(`INT-4 · ${taille.width} px : le menu se réduit quand la page défile, puis revient`, async ({
-    page,
-  }) => {
+  test(`INT-4 · ${taille.width} px : le menu reste bas, son bouton se touche`, async ({ page }) => {
     await ouvrirALaTaille(page, '/offer', taille);
-    const enHaut = await hauteurDuMenu(page);
     await page.evaluate(() => scrollTo(0, 600));
 
-    await expect.poll(() => hauteurDuMenu(page)).toBeLessThanOrEqual(64);
+    await expect(page.locator('nav.asili-nav')).toHaveClass(/scrolled/);
+    expect(await hauteurDuMenu(page)).toBeLessThanOrEqual(64);
     const bouton = (await page.locator('.asili-burger').boundingBox())!;
     expect(Math.min(bouton.width, bouton.height)).toBeGreaterThanOrEqual(44);
-    await page.evaluate(() => scrollTo(0, 0));
-    await expect.poll(() => hauteurDuMenu(page)).toBe(enHaut);
   });
 }
 

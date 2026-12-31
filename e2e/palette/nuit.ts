@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, type Route } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { zAuthResponseDto } from '../../contrat/zod.gen';
 import { buildAuthSession, buildAuthUser } from '../../src/testing/factories/auth.factory';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
@@ -56,11 +56,3 @@ export const fondsAuBordGauche = async (page: Page, jusqua: number): Promise<rea
     ),
   ),
 ];
-
-export const ouvrirLeMenuFormation = async (page: Page): Promise<Locator> => {
-  await page.locator('.asili-nav__links .asili-nav__trigger').focus();
-  await page.keyboard.press('Enter');
-  const panneau = page.locator('.asili-nav__links .asili-dropdown');
-  await expect(panneau).toHaveCSS('opacity', '1');
-  return panneau;
-};

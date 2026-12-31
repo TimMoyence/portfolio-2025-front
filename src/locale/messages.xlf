@@ -385,7 +385,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundCtaProjects" datatype="html">
-        <source> Voir mes réalisations </source>
+        <source> Voir mes travaux </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
           <context context-type="linenumber">15,18</context>
@@ -13299,7 +13299,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroVoirMesRealisations" datatype="html">
-        <source>Voir mes réalisations</source>
+        <source>Voir mes travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
           <context context-type="linenumber">12,15</context>
@@ -13309,84 +13309,84 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Le problème</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">18,19</context>
+          <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProblemeTitre" datatype="html">
         <source> Un site qui ne dit rien ne vous rapporte rien. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme1" datatype="html">
         <source>Il ne dit pas ce que vous faites.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">23,24</context>
+          <context context-type="linenumber">24,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme2" datatype="html">
         <source>On ne le trouve pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">24,25</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeProbleme3" datatype="html">
         <source>Il ne fait pas appeler.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">25,28</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideKicker" datatype="html">
         <source>Votre guide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">33,34</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTitre" datatype="html">
         <source> Je suis Tim, et j’explique sans jargon. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">35,37</context>
+          <context context-type="linenumber">36,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideTexte" datatype="html">
         <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du premier coup. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">38,41</context>
+          <context context-type="linenumber">39,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeGuideLien" datatype="html">
-        <source>À propos de mon parcours</source>
+        <source>Qui est Tim ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeRealisationsTitre" datatype="html">
         <source> Des réalisations, pas des promesses. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">60,62</context>
+          <context context-type="linenumber">61,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationKicker" datatype="html">
         <source>Formation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeFormationTitre" datatype="html">
         <source> Après la mise en ligne, je vous rends autonome. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">71,73</context>
+          <context context-type="linenumber">72,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeHeroTitreDebut" datatype="html">
@@ -13434,7 +13434,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="homeProjectsHeadLink" datatype="html">
-        <source>Voir toutes les réalisations</source>
+        <source>Voir tous les travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
           <context context-type="linenumber">57</context>
@@ -13458,21 +13458,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Votre site, maintenant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAppelTitre" datatype="html">
         <source>Parlons de votre site.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAppelTexte" datatype="html">
         <source>Dites-moi en quelques lignes ce que vous faites et qui vous voulez toucher. Je vous réponds avec une proposition claire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFormulesTitre" datatype="html">
@@ -13518,7 +13518,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="offreTitre" datatype="html">
-        <source>Créer mon site</source>
+        <source>Créer un site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
           <context context-type="linenumber">44</context>
@@ -13665,7 +13665,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="offerCtaSecondary" datatype="html">
-        <source>Voir les réalisations</source>
+        <source>Voir les travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/offer/offer.component.ts</context>
           <context context-type="linenumber">110</context>
@@ -14022,7 +14022,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationTimelineHeadLink" datatype="html">
-        <source>Voir mes réalisations</source>
+        <source>Voir mes travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">154</context>
@@ -14582,7 +14582,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">profile.changePassword.success</note>
       </trans-unit>
       <trans-unit id="realisationFicheRetour" datatype="html">
-        <source>Toutes les réalisations</source>
+        <source>Tous les travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -14851,7 +14851,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">Titre des réalisations, en accent</note>
       </trans-unit>
       <trans-unit id="projetsHeroKicker" datatype="html">
-        <source>Réalisations</source>
+        <source>Travaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/projets.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -15612,12 +15612,16 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">16,20</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="footerPlanDuSite" datatype="html">
+        <source>Plan du site</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">52,55</context>
+          <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.html</context>
+          <context context-type="linenumber">35,36</context>
         </context-group>
+        <note priority="1" from="description">Nom de la liste de liens du pied de page</note>
       </trans-unit>
       <trans-unit id="footerBrandBaseline" datatype="html">
         <source>« Asili » — la racine, l&apos;essentiel : des sites et des apps qui disent votre métier, et qu&apos;on trouve.</source>
@@ -15637,38 +15641,11 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">Footer copyright line</note>
         <note priority="1" from="meaning">footer.copyright.asili</note>
       </trans-unit>
-      <trans-unit id="footerColumnWork" datatype="html">
-        <source>Travailler</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-        <note priority="1" from="description">Footer column heading</note>
-        <note priority="1" from="meaning">footer.column.work</note>
-      </trans-unit>
-      <trans-unit id="footerColumnMore" datatype="html">
-        <source>En savoir plus</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
-          <context context-type="linenumber">47</context>
-        </context-group>
-        <note priority="1" from="description">Footer column heading</note>
-        <note priority="1" from="meaning">footer.column.more</note>
-      </trans-unit>
-      <trans-unit id="footerNavLinkedin" datatype="html">
-        <source>LinkedIn</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
-          <context context-type="linenumber">51</context>
-        </context-group>
-        <note priority="1" from="description">Footer nav link</note>
-        <note priority="1" from="meaning">footer.nav.linkedin</note>
-      </trans-unit>
       <trans-unit id="footerSocialFacebook" datatype="html">
         <source>Facebook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">38</context>
         </context-group>
         <note priority="1" from="description">Footer social link</note>
         <note priority="1" from="meaning">footer.social.facebook</note>
@@ -15677,10 +15654,64 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>LinkedIn</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">43</context>
         </context-group>
         <note priority="1" from="description">Footer social link</note>
         <note priority="1" from="meaning">footer.social.linkedin</note>
+      </trans-unit>
+      <trans-unit id="lieuTitreLarge" datatype="html">
+        <source>Le reflet exact|de votre métier.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <note priority="1" from="description">Titre écrit sur l&apos;eau en écran large, une barre entre deux lignes</note>
+      </trans-unit>
+      <trans-unit id="lieuTitreEtroit" datatype="html">
+        <source>Le reflet|exact de|votre métier.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+        <note priority="1" from="description">Titre écrit sur l&apos;eau au téléphone, une barre entre deux lignes</note>
+      </trans-unit>
+      <trans-unit id="lieuNomDExemple" datatype="html">
+        <source>Votre nom</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <note priority="1" from="description">Nom d&apos;exemple écrit sur l&apos;eau</note>
+      </trans-unit>
+      <trans-unit id="lieuConsigneUne" datatype="html">
+        <source>La première</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+        <note priority="1" from="description">Première des deux consignes comparées</note>
+      </trans-unit>
+      <trans-unit id="lieuConsigneUneTexte" datatype="html">
+        <source>« Mets de côté les factures qui te paraissent anormales. »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lieuConsigneDeux" datatype="html">
+        <source>La seconde</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+        <note priority="1" from="description">Seconde des deux consignes comparées</note>
+      </trans-unit>
+      <trans-unit id="lieuConsigneDeuxTexte" datatype="html">
+        <source>« Mets de côté une facture de plus de 500 euros ou sans numéro de commande. »</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="navLogoAlt" datatype="html">
         <source>Logo Asili Design</source>
@@ -15702,6 +15733,10 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
           <context context-type="sourcefile">src/app/shared/components/cadre/marque/marque.component.ts</context>
           <context context-type="linenumber">30</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="navLandmark" datatype="html">
         <source>Navigation principale</source>
@@ -15712,96 +15747,50 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">Main navigation landmark</note>
         <note priority="1" from="meaning">navbar.landmark</note>
       </trans-unit>
-      <trans-unit id="navCtaParlerDeMonSite" datatype="html">
-        <source>Parler de mon site</source>
+      <trans-unit id="navMenuFermer" datatype="html">
+        <source>Fermer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">118,121</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
+        <note priority="1" from="description">Bouton du menu sur téléphone</note>
       </trans-unit>
-      <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
-        <source>Voir le site en anglais</source>
+      <trans-unit id="navMenuOuvrir" datatype="html">
+        <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">128,129</context>
+          <context context-type="linenumber">30,34</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="navUserMenuLabel" datatype="html">
-        <source>Menu utilisateur</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">144,145</context>
-        </context-group>
-        <note priority="1" from="description">User dropdown label</note>
-        <note priority="1" from="meaning">navbar.user.label</note>
-      </trans-unit>
-      <trans-unit id="navAuthLabel" datatype="html">
-        <source>Espace utilisateur</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">189,190</context>
-        </context-group>
-        <note priority="1" from="description">Auth button label</note>
-        <note priority="1" from="meaning">navbar.auth.label</note>
+        <note priority="1" from="description">Bouton du menu sur téléphone</note>
       </trans-unit>
       <trans-unit id="navProfileLabel" datatype="html">
         <source>Profil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">299,302</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogoutLabel" datatype="html">
-        <source>Déconnexion</source>
+        <source> Déconnexion </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
-          <context context-type="linenumber">307,309</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="navFormationsLabel" datatype="html">
-        <source>Formation</source>
+      <trans-unit id="navConnexion" datatype="html">
+        <source>Connexion</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.html</context>
+          <context context-type="linenumber">75,80</context>
         </context-group>
-        <note priority="1" from="description">Formations dropdown label</note>
-        <note priority="1" from="meaning">navbar.formations.label</note>
+        <note priority="1" from="description">Lien du menu vers la connexion</note>
       </trans-unit>
-      <trans-unit id="navMenuOpen" datatype="html">
-        <source>Ouvrir le menu principal</source>
+      <trans-unit id="navSwitchLocaleAriaLabel" datatype="html">
+        <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">46</context>
         </context-group>
-        <note priority="1" from="description">Burger button label</note>
-        <note priority="1" from="meaning">navbar.menu.open</note>
-      </trans-unit>
-      <trans-unit id="navMenuClose" datatype="html">
-        <source>Fermer le menu principal</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">67</context>
-        </context-group>
-        <note priority="1" from="description">Burger button label</note>
-        <note priority="1" from="meaning">navbar.menu.close</note>
-      </trans-unit>
-      <trans-unit id="navMenuHeading" datatype="html">
-        <source>Menu principal</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">68</context>
-        </context-group>
-        <note priority="1" from="description">Mobile nav heading</note>
-        <note priority="1" from="meaning">navbar.menu.heading</note>
-      </trans-unit>
-      <trans-unit id="navMenuCloseIcon" datatype="html">
-        <source>Fermer le menu</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">69</context>
-        </context-group>
-        <note priority="1" from="description">Icon label</note>
-        <note priority="1" from="meaning">navbar.menu.icon.close</note>
       </trans-unit>
       <trans-unit id="authErrorRequired" datatype="html">
         <source>Ce champ est obligatoire.</source>

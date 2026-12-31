@@ -1,70 +1,34 @@
-import { METADONNEES_DU_SITE } from '../../../../core/seo/site-servi';
-import { texteDe as texte } from '../../../../../testing/texte/textes-dom';
 import { TestBed } from '@angular/core/testing';
-import { jsonLdDeLaPage } from '../../../../core/seo/json-ld';
 import { navbarMontee } from '../../../../../testing/page/navbar-montee';
+import { texteDe as texte } from '../../../../../testing/texte/textes-dom';
+import { jsonLdDeLaPage } from '../../../../core/seo/json-ld';
+import { METADONNEES_DU_SITE } from '../../../../core/seo/site-servi';
 import { FooterComponent } from '../footer/footer.component';
 
-const MENU = [
-  'Créer mon site',
-  'Réalisations',
-  'Articles',
-  'Formation',
-  'À propos',
-  'Parler de mon site',
-];
-
-const entrees = (zone: Element): string[] =>
-  [...zone.querySelectorAll('.asili-nav__link, .asili-nav__cta')].map(texte);
+const MENU = ['Travaux', 'Créer un site', 'Apprendre', 'Journal', 'Tim', 'Contact'];
 
 const liens = (zone: Element): [string, string][] =>
-  [...zone.querySelectorAll('a[href]')]
-    .filter((lien) => texte(lien) !== '')
-    .map((lien) => [
-      lien.getAttribute('href') ?? '',
-      texte(lien.querySelector('.asili-drop-item__title') ?? lien),
-    ]);
+  [...zone.querySelectorAll('a[href]')].map((lien) => [
+    lien.getAttribute('href') ?? '',
+    texte(lien),
+  ]);
 
-describe('REC-02 · le menu raconte site, réalisations, formation, à propos, et chaque route porte un seul libellé', () => {
+describe('REC-02 · le menu tient en six liens, et chaque route porte un seul libellé', () => {
   const navbar = navbarMontee();
 
-  const ordinateur = (): Element => navbar.racine.querySelector('.asili-nav__links') as Element;
+  const menu = (): Element => navbar.racine.querySelector('[data-menu]') as Element;
 
-  const tiroir = (): Element => {
-    navbar.composant.openMobileMenu();
-    navbar.fixture.detectChanges();
-    return navbar.racine.querySelector('#mobile-nav .asili-drawer__body') as Element;
-  };
-
-  it('VIT2-04 · le menu ordinateur suit le récit, Articles après Réalisations, bouton en dernier', () => {
-    expect(entrees(ordinateur())).toEqual(MENU);
+  it('REC-02 · les six pages, travaux d abord et contact en dernier', () => {
+    expect(liens(menu()).map(([, libelle]) => libelle)).toEqual(MENU);
   });
 
-  it('REC-02 · le tiroir mobile suit le même ordre', () => {
-    expect(entrees(tiroir())).toEqual(MENU);
+  it('REC-02 · tout ce qui navigue est un lien, connexion comprise ; seule l ouverture est un bouton', () => {
+    expect([...navbar.racine.querySelectorAll('button')].map(texte)).toEqual(['Menu']);
+    expect(texte(navbar.racine.querySelector('a[href="/login"]'))).toBe('Connexion');
   });
 
-  it('REC-02 · « Parler de mon site » ouvre le contact sur le besoin de création', () => {
-    for (const zone of [ordinateur(), tiroir()]) {
-      expect(liens(zone)).toContain(['/contact?besoin=creer', 'Parler de mon site']);
-    }
-  });
-
-  it('REC-02 · tout ce qui navigue est un lien, connexion comprise ; seule la bascule Formation est un bouton', () => {
-    const zone = ordinateur();
-
-    expect([...zone.querySelectorAll('button')].map(texte)).toEqual(['Formation']);
-    expect(zone.querySelector('a[href="/login"][aria-label="Espace utilisateur"]')).not.toBeNull();
-  });
-
-  it('VIT2-04 · Contact sans besoin et le diagnostic restent hors du menu', () => {
-    for (const zone of [ordinateur(), tiroir()]) {
-      const adresses = liens(zone).map(([adresse]) => adresse);
-
-      expect(adresses.filter((adresse) => ['/contact', '/growth-audit'].includes(adresse))).toEqual(
-        [],
-      );
-    }
+  it('REC-02 · le diagnostic reste hors du menu', () => {
+    expect(liens(menu()).map(([adresse]) => adresse)).not.toContain('/growth-audit');
   });
 
   it('REC-02 · menu, pied et navigation du référencement donnent un seul libellé par route', () => {
@@ -79,7 +43,7 @@ describe('REC-02 · le menu raconte site, réalisations, formation, à propos, e
     );
     const libelles = new Map<string, Set<string>>();
     for (const [adresse, libelle] of [
-      ...liens(ordinateur()),
+      ...liens(menu()),
       ...[
         ...(pied.nativeElement as HTMLElement).querySelectorAll('nav, .asili-footer__legal'),
       ].flatMap(liens),
@@ -89,9 +53,9 @@ describe('REC-02 · le menu raconte site, réalisations, formation, à propos, e
     }
     const lu = (adresse: string): string[] => [...(libelles.get(adresse) ?? [])];
 
-    expect(lu('/offer')).toEqual(['Créer mon site']);
-    expect(lu('/projets')).toEqual(['Réalisations']);
-    expect(lu('/presentation')).toEqual(['À propos']);
+    expect(lu('/offer')).toEqual(['Créer un site']);
+    expect(lu('/projets')).toEqual(['Travaux']);
+    expect(lu('/presentation')).toEqual(['Tim']);
     expect(lu('/growth-audit')).toEqual(['Diagnostic gratuit']);
     expect([...libelles].filter(([, noms]) => noms.size > 1).map(([adresse]) => adresse)).toEqual(
       [],

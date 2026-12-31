@@ -36,7 +36,7 @@
 @property --bas-de-l-entete {
   syntax: '<length>';
   inherits: true;
-  initial-value: 97px;
+  initial-value: 72px;
 }
 
 :root {
@@ -92,7 +92,7 @@
   --s-6: 84px;
   --maxw: 1280px;
   --gutter: clamp(20px, 5vw, 72px);
-  --bas-de-l-entete: calc(4rem + 33px);
+  --bas-de-l-entete: 4.5rem;
   --sous-le-menu: 7rem;
 
   --r-sm: 8px;
@@ -111,23 +111,17 @@
 }
 
 @media (max-width: 63.98rem) {
-  :root:has(.asili-nav.scrolled) {
-    --bas-de-l-entete: calc(2.75rem + 17px);
+  :root {
+    --bas-de-l-entete: 4rem;
   }
 }
 
 @media screen {
   .theme-night,
-  .asili-drawer,
   [data-fond='nuit'],
   [data-fond='nuit'] body,
   [data-fond='feuille'] :is(.asili-nav, .asili-footer, .sous-le-menu) {
     @include nuit;
-  }
-
-  .asili-dropdown {
-    color-scheme: light;
-    @include jour;
   }
 }
 

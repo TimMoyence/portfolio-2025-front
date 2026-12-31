@@ -2,6 +2,15 @@ import { expect, test, type Page } from '@playwright/test';
 import { sansContenu } from '../ouvrir';
 import { baseAnglaise, exigerLaPorteSsr } from '../../porte-ssr';
 
+const PAGES_DU_MENU = [
+  ['/en/projets', 'Work'],
+  ['/en/offer', 'Build a website'],
+  ['/en/formations', 'Learn'],
+  ['/en/articles', 'Journal'],
+  ['/en/presentation', 'Tim'],
+  ['/en/contact', 'Contact'],
+];
+
 const ouvrirEnAnglais = async (page: Page, chemin: string): Promise<void> => {
   exigerLaPorteSsr({ anglaise: true });
   await sansContenu(page);
@@ -16,7 +25,7 @@ const liens = (page: Page, zone: string): Promise<[string, string][]> =>
     .evaluateAll((elements) =>
       elements.map((lien): [string, string] => [
         lien.getAttribute('href') ?? '',
-        (lien.querySelector('.asili-drop-item__title') ?? lien).textContent?.trim() ?? '',
+        lien.textContent?.trim() ?? '',
       ]),
     );
 
@@ -42,16 +51,7 @@ test.describe('SEO-5 · un nom court ne s écrit qu une fois, et /en/ le sert en
   test('SEO-5 · le menu /en/ nomme chaque page par son nom court anglais', async ({ page }) => {
     await ouvrirEnAnglais(page, '/');
 
-    expect(
-      await liens(page, '.asili-nav__links a.asili-nav__link, .asili-nav__links a.asili-drop-item'),
-    ).toEqual([
-      ['/en/offer', 'Build my website'],
-      ['/en/projets', 'Work'],
-      ['/en/articles', 'Articles'],
-      ['/en/formations/digitale', 'Digital training'],
-      ['/en/formations/cours', 'Classroom courses'],
-      ['/en/presentation', 'About'],
-    ]);
+    expect(await liens(page, '[data-menu] a')).toEqual([...PAGES_DU_MENU]);
   });
 
   test('SEO-5 · le pied de page /en/ nomme ses pages par leur nom court anglais', async ({
@@ -60,13 +60,8 @@ test.describe('SEO-5 · un nom court ne s écrit qu une fois, et /en/ le sert en
     await ouvrirEnAnglais(page, '/');
 
     expect(await liens(page, 'footer nav a[href^="/en/"], footer .asili-footer__legal a')).toEqual([
-      ['/en/offer', 'Build my website'],
-      ['/en/formations', 'Courses'],
-      ['/en/projets', 'Work'],
-      ['/en/articles', 'Articles'],
+      ...PAGES_DU_MENU,
       ['/en/growth-audit', 'Free diagnosis'],
-      ['/en/contact', 'Contact'],
-      ['/en/presentation', 'About'],
       ['/en/terms', 'Terms of use'],
       ['/en/privacy', 'Privacy policy'],
     ]);

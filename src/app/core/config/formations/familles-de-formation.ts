@@ -1,4 +1,4 @@
-import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../seo/site-servi';
+import { nomCourtServi } from '../../seo/site-servi';
 import { cheminDuCoursEnSeance, COURS_EN_SEANCE } from '../cours-en-seance';
 import { cheminDeLaFormation, FORMATIONS_EN_LIGNE } from './formations-en-ligne';
 
@@ -9,7 +9,7 @@ export const LIENS_DE_LA_FAMILLE: Readonly<Record<FamilleDeFormation, readonly s
   cours: COURS_EN_SEANCE.map((slug) => `/${cheminDuCoursEnSeance(slug)}`),
 };
 
-export function formationsComptees(nombre: number): string {
+function formationsComptees(nombre: number): string {
   return nombre === 1
     ? $localize`:Une seule formation@@formationsCompteesUne:1 formation`
     : $localize`:Plusieurs formations@@formationsCompteesPlusieurs:${nombre}:nombre: formations`;
@@ -30,16 +30,9 @@ const DETAIL_DE_LA_FAMILLE: Readonly<Record<FamilleDeFormation, string>> = {
   cours: $localize`:Détail de la formation cours@@navFormationCoursDetail:BTS CG, en séance · ${coursComptes(LIENS_DE_LA_FAMILLE.cours.length)}:cours:`,
 };
 
-const PREFIXE_DES_FORMATIONS = '/formations/';
-
-const estUneFamille = (valeur: string): valeur is FamilleDeFormation =>
-  Object.hasOwn(DETAIL_DE_LA_FAMILLE, valeur);
-
-export const ENTREES_DE_FORMATION: readonly EntreeDeFormation[] = CHEMINS_DE_LA_NAVIGATION.flatMap(
-  (lien) => {
-    const famille = lien.slice(PREFIXE_DES_FORMATIONS.length);
-    return lien.startsWith(PREFIXE_DES_FORMATIONS) && estUneFamille(famille)
-      ? [{ titre: nomCourtServi(lien), detail: DETAIL_DE_LA_FAMILLE[famille], lien }]
-      : [];
-  },
-);
+export const ENTREES_DE_FORMATION: readonly EntreeDeFormation[] = (
+  ['digitale', 'cours'] as const
+).map((famille) => {
+  const lien = `/formations/${famille}`;
+  return { titre: nomCourtServi(lien), detail: DETAIL_DE_LA_FAMILLE[famille], lien };
+});

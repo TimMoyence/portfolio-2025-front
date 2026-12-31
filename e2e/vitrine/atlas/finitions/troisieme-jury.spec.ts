@@ -140,20 +140,4 @@ test.describe('JUR-3 · des mots simples et des titres soignés', () => {
 
     expect(droites).toEqual([]);
   });
-
-  test('JUR-3 · « Newsletter » a le style des autres titres du pied de page', async ({ page }) => {
-    await ouvrirLaPage(page, '/');
-    const styleDe = (selecteur: string) =>
-      page
-        .locator(selecteur)
-        .first()
-        .evaluate((element) => {
-          const { fontFamily, fontSize, textTransform, fontWeight } = getComputedStyle(element);
-          return { fontFamily, fontSize, textTransform, fontWeight };
-        });
-
-    expect(await styleDe('footer app-newsletter-form h2')).toEqual(
-      await styleDe('.asili-footer__heading'),
-    );
-  });
 });

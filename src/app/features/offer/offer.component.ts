@@ -41,7 +41,7 @@ export class OfferComponent {
   private readonly locale = inject(LOCALE_ID);
 
   protected readonly titre: readonly MorceauDeTitre[] = [
-    { texte: $localize`:@@offreTitre:Créer mon site` },
+    { texte: $localize`:@@offreTitre:Créer un site` },
   ];
 
   protected readonly heroKicker = $localize`:@@offreKicker:Votre site, de A à Z`;
@@ -107,7 +107,7 @@ export class OfferComponent {
           variante: 'principale',
         },
         {
-          libelle: $localize`:@@offerCtaSecondary:Voir les réalisations`,
+          libelle: $localize`:@@offerCtaSecondary:Voir les travaux`,
           lien: '/projets',
           variante: 'secondaire',
         },

@@ -98,23 +98,6 @@ test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran',
         ).toEqual([]);
       });
     }
-
-    test(`REM-4 · navigateur à ${taille} px : le métier sous le logo s affiche dès qu il tient`, async ({
-      enTexteDe,
-    }) => {
-      const affiches = await enTexteDe(taille, async (page) => {
-        await sansContenu(page);
-        await ouvrir(page, '/');
-        const lus = [];
-        for (const largeur of [320, 360, 640]) {
-          await page.setViewportSize({ width: largeur, height: 800 });
-          lus.push(await page.locator('.asili-nav__inner .asili-logo__metier').isVisible());
-        }
-        return lus;
-      });
-
-      expect(affiches).toEqual([false, taille === 16, true]);
-    });
   }
 
   test('REM-4 · au réglage normal, le bouton de l’hypothèse reste sur une ligne à 320 px', async ({

@@ -7,7 +7,7 @@ import {
   ORDINATEUR,
   TELEPHONE,
   ouvrirALaTaille,
-  ouvrirLeTiroirDeplie,
+  ouvrirLeTiroir,
   sansAnimationNiContenu,
 } from '../../ouvrir';
 
@@ -55,8 +55,8 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
 for (const chemin of ['/', '/terms']) {
   test(`FIN-2 · le menu du téléphone s ouvre sur la nuit depuis ${chemin}`, async ({ page }) => {
     await ouvrirALaTaille(page, chemin, TELEPHONE);
-    await ouvrirLeTiroirDeplie(page);
-    const tiroir = page.locator('.asili-drawer');
+    await ouvrirLeTiroir(page);
+    const tiroir = page.locator('.asili-nav__links');
 
     await expect(tiroir).toHaveCSS('background-color', NUIT);
     expect(await tiroir.evaluate(contrastesInsuffisants)).toEqual([]);

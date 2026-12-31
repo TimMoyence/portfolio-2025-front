@@ -36,7 +36,7 @@ test('COU-1 · l accueil montre trois réalisations, et mène aux autres', async
 
   await expect(page.locator('.projects-section .proj h3')).toHaveText(TROIS_PROJETS);
   await expect(
-    page.locator('.projects-section').getByRole('link', { name: /Voir toutes les réalisations/ }),
+    page.locator('.projects-section').getByRole('link', { name: /Voir tous les travaux/ }),
   ).toHaveAttribute('href', '/projets');
 });
 

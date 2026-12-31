@@ -10,7 +10,7 @@ import { setupTestBed } from '../../../testing/setup-test-bed';
 import { ContactComponent } from './contact.component';
 
 const BESOINS = [
-  'Créer mon site',
+  'Créer un site',
   'Refaire mon site',
   'Une app mobile',
   'Un outil sur mesure',
@@ -93,7 +93,7 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
   it('REC-12 · seule la première valeur de ?besoin= compte', async () => {
     await ouvrir('/contact?besoin=creer&besoin=app-mobile');
 
-    expect(besoinAffiche()).toBe('Créer mon site');
+    expect(besoinAffiche()).toBe('Créer un site');
   });
 
   it('REC-12 · le lien d accès l emporte sur ?besoin= et préremplit le message', async () => {
@@ -110,7 +110,7 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
 
     await ouvrir('/contact?besoin=creer');
 
-    expect(besoinAffiche()).toBe('Créer mon site');
+    expect(besoinAffiche()).toBe('Créer un site');
     expect(composant.contactForm.message).toBe('Mon salon a besoin d un site.');
   });
 
@@ -169,7 +169,7 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
     composant.handleContactSubmit(formulaireSoumis());
     const envoi = port.contact.calls.mostRecent().args[0];
 
-    expect(envoi.subject).toBe('Créer mon site');
+    expect(envoi.subject).toBe('Créer un site');
     expect(envoi.role).toBe('Artisan');
     expect(zContactRequestDto.strict().safeParse(envoi).success).toBeTrue();
   });

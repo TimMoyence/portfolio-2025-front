@@ -17,7 +17,7 @@ describe('REC-05 · le héros promet un site qu on trouve', () => {
       );
     });
 
-    it('REC-05 · deux liens : parler de mon site, voir mes réalisations', () => {
+    it('REC-05 · deux liens : parler de mon site, voir mes travaux', () => {
       const liens = [...heros().querySelectorAll('.hero-cta a')].map((lien) => [
         texte(lien),
         lien.getAttribute('href'),
@@ -25,7 +25,7 @@ describe('REC-05 · le héros promet un site qu on trouve', () => {
 
       expect(liens).toEqual([
         ['Parler de mon site →', '/contact?besoin=creer'],
-        ['Voir mes réalisations', '/projets'],
+        ['Voir mes travaux', '/projets'],
       ]);
     });
 

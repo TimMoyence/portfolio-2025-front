@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
-import { ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
+import { ouvrirLeTiroir, sansContenu } from '../vitrine/ouvrir';
 
 const LANGUES = [
   { langue: 'fr', url: (chemin: string) => chemin },
@@ -122,16 +122,14 @@ for (const { langue, url } of LANGUES) {
     });
   }
 
-  test(`VIT2-04 · à 360 × 640, le tiroir ouvert avec Formation dépliée ne déborde pas (${langue})`, async ({
-    page,
-  }) => {
+  test(`VIT2-04 · à 360 × 640, le menu ouvert ne déborde pas (${langue})`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await ouvrir(page, langue, url('/'));
-    await ouvrirLeTiroirDeplie(page);
+    await ouvrirLeTiroir(page);
 
     expect(
       await page
-        .locator('.asili-drawer')
+        .locator('.asili-nav__links')
         .evaluate((tiroir) => tiroir.scrollWidth - tiroir.clientWidth),
     ).toBe(0);
   });
