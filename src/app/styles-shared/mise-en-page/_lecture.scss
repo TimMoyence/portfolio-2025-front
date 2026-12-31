@@ -58,6 +58,13 @@
   text-wrap: balance;
 }
 
+@mixin titre-sur-l-eau {
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 0 1.2em rgb(4 7 12 / 0.55);
+}
+
 @mixin titre-etroit($tablette, $telephone, $etroit) {
   font-size: $tablette;
 

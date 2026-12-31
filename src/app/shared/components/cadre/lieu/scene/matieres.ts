@@ -10,7 +10,7 @@ import {
   type ShaderMaterialParameters,
   type Texture,
   Vector2,
-  type Vector3,
+  Vector3,
 } from 'three';
 
 ColorManagement.enabled = false;
@@ -110,11 +110,31 @@ export const uni = (teinte: string, eclat = 0): ShaderMaterial =>
     { teinte: { value: c(teinte) }, eclat: { value: eclat } },
   );
 
-export const tram = (): ShaderMaterial =>
-  matiere(`void main(){float s=vL.z,y=vL.y;vec3 n=normalize(vN);vec3 col=vec3(.74,.77,.79)*(mil*.55+hor*.35+max(-n.x,0.)*.08);
-float mod_=abs(fract(s/6.4+.5)-.5)*6.4;float baie=step(1.15,y)*step(y,2.75)*step(.28,mod_)*step(abs(n.y),.5);float mont=smoothstep(.03,.06,abs(fract(s/1.6)-.5)*1.6);
-vec3 d=vec3(1.12,.98,.74)*(.72+.28*step(1.9,y))*(1.-.6*step(.62,hs(vec2(floor(s*1.7),2.)))*step(y,2.15)*step(1.2,y));col=mix(col,d*mix(.6,1.,allume),baie*mont);
-col=mix(col,vec3(.05,.06,.08),step(y,.5)+step(mod_,.1));col=mix(col,vec3(1.3,1.2,1.),step(.9,n.z)*step(abs(abs(vL.x)-.85),.2)*step(abs(y-.85),.12));gl_FragColor=vec4(loin(col,vD),1.);}`);
+export const tram = (longueur: number, voitures: number, soufflet: number): ShaderMaterial =>
+  matiere(
+    `uniform vec3 plan;void main(){float y=vL.y,x=vL.x,bout=plan.x*.5-abs(vL.z);vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(vP-cameraPosition);
+float pas=plan.x/plan.y,s=mod(vL.z+plan.x*.5,pas)-pas*.5,joint=pas*.5-abs(s);float aux=step(joint,plan.z*.5)*step(2.8,bout);
+float w=fwidth(y)+.004,wz=fwidth(vL.z)+.006;vec3 ciel=mix(hor*.9,mil*.85,smoothstep(0.,.55,reflect(v,n).y));
+vec3 am=mix(hor*.36+mil*.3,haut*.9+mil*.75,n.y*.5+.5);vec3 caisse=vec3(.72,.77,.82)*(am+hor*max(dot(n,normalize(vec3(-.55,.18,-.8))),0.)*.45);
+caisse+=vec3(1.2,.78,.42)*.13*allume*max(-n.x,0.)*exp(-y*.35);caisse=mix(caisse,ciel,.1+.35*pow(1.-abs(dot(v,n)),4.));
+float porte=smoothstep(.72+wz,.72,abs(abs(s)-1.9))*step(3.2,bout);float bas=mix(1.16,.42,porte);
+float cote=smoothstep(bas-w,bas+w,y)*smoothstep(2.86+w,2.86-w,y)*step(2.5,bout);float nez=step(bout,2.5)*smoothstep(1.32-w,1.32+w,y)*smoothstep(3.06+w,3.06-w,y);
+float montant=smoothstep(.03+wz,.03,abs(abs(abs(s)-1.9)-.72))+smoothstep(.018+wz,.018,abs(abs(s)-1.9))*porte;montant=max(montant,smoothstep(.02+wz,.02,abs(s))*step(3.2,bout));
+float cel=floor((vL.z+plan.x*.5)/.8),as=hs(vec2(cel,3.7));float dossier=step(abs(fract((vL.z+plan.x*.5)/.8)-.5),.24)*step(y,1.62)*(1.-porte);
+float tete=smoothstep(.13,.1,length(vec2((fract((vL.z+plan.x*.5)/.8)-.5)*.8,y-1.78)))*step(.52,as)*(1.-porte);
+vec3 dedans=mix(vec3(.62,.5,.36),vec3(1.18,1.02,.78),smoothstep(1.2,2.75,y));dedans=mix(dedans,vec3(1.5,1.36,1.12),smoothstep(2.6,2.66,y)*smoothstep(2.76,2.72,y));
+dedans=mix(dedans,vec3(.1,.16,.2),dossier*.85);dedans=mix(dedans,vec3(.09,.07,.07),tete*.9);dedans*=vec3(1.08,.9,.66)*mix(.45,1.,allume);
+float fr=.08+.92*pow(1.-clamp(abs(dot(v,n)),0.,1.),4.);vec3 verre=mix(dedans,ciel,clamp(fr+.06,0.,.8));float cadre=1.-smoothstep(bas+.05,bas+.05+w,y)*smoothstep(2.74+w,2.74,y);verre=mix(verre,vec3(.03,.035,.045)+ciel*.12,clamp(max(montant,cadre),0.,1.));
+vec3 pare=mix(vec3(.05,.06,.075)+vec3(.35,.26,.15)*allume*smoothstep(2.,1.4,y)*.35,ciel,.2+fr*.6);
+vec2 led=vec2(x*17.,y*17.);float girouette=step(abs(x),.46)*step(2.72,y)*step(y,2.96);pare=mix(pare,vec3(.02),girouette*.8);
+pare+=vec3(1.4,.82,.22)*girouette*step(.42,hs(floor(led)))*smoothstep(.45,.25,length(fract(led)-.5))*step(2.77,y)*step(y,2.92);
+vec3 col=mix(caisse,verre,cote);col=mix(col,pare,nez);
+col=mix(col,vec3(.05,.055,.065)*(1.+ciel),smoothstep(.44+w,.44,y));col=mix(col,vec3(.47,.075,.12)*(am+.35),smoothstep(.05+w,.05,abs(y-.98))*step(2.4,bout)*(1.-porte));
+col=mix(col,vec3(.05)*(.6+.5*sin(vL.z*70.)),aux);
+float phare=smoothstep(.15,.1,length(vec2((abs(x)-.5)*.62,y-.86)))*step(bout,1.9);vec3 feu=vL.z>0.?vec3(1.7,1.55,1.25):vec3(1.3,.08,.05);col=mix(col,feu,phare);
+gl_FragColor=vec4(loin(col,vD),1.);}`,
+    { plan: { value: new Vector3(longueur, voitures, soufflet) } },
+  );
 
 export const cielMat = (): ShaderMaterial =>
   new ShaderMaterial({

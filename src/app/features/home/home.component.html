@@ -14,7 +14,7 @@
 </section>
 
 @for (projet of phares; track projet.lien) {
-  <section #vue class="vue projet" [class.a-droite]="$odd" [attr.data-chapitre]="projet.cle">
+  <section #vue class="vue projet" [class.ecran-a-droite]="$even" [attr.data-chapitre]="projet.cle">
     <div class="fixe">
       <img
         class="secours"

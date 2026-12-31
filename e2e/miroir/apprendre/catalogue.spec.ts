@@ -105,6 +105,7 @@ test.describe('APP-1 · Apprendre réunit les formations et les cours', () => {
     await ouvrir(page, '/formations');
     const liens = sections(page).nth(3).locator('.formation a');
 
+    await expect(liens).toHaveCount(ANNEES[0].liens.length);
     expect((await liens.allTextContents()).map(lisible)).toEqual(
       ANNEES[0].liens.map(() => 'Rejoindre avec un code'),
     );

@@ -9,6 +9,7 @@ import {
 } from './stations';
 
 const HAUTEUR_DES_YEUX = 1.42;
+const BAS_DU_TITRE = { auLoin: 0.554, parMetre: 2, air: 0.012 };
 
 export interface Pose {
   readonly x: number;
@@ -22,6 +23,7 @@ export interface Cadre {
   readonly etroit: boolean;
   readonly tangente: number;
   readonly proportion: number;
+  readonly introduction: number;
 }
 
 type Etape = Pick<Pose, 'x' | 'z'>;
@@ -41,22 +43,29 @@ export const lisse = (part: number): number => {
   return p * p * p * (p * (p * 6 - 15) + 10);
 };
 
+const ELAN = 0.45;
+
+const enMarche = (part: number): number => ELAN * part + (1 - ELAN) * lisse(part);
+
 const recul = (largeur: number, { tangente, proportion }: Cadre): number =>
   largeur / (tangente * proportion);
 
 const etapeDuProjet = (projet: ProjetDresse, cadre: Cadre): Etape => {
-  if (!cadre.etroit) return { x: 0, z: projet.z + Math.max(recul(6.15, cadre), 8.6) };
+  if (!cadre.etroit) return { x: 0, z: projet.z + Math.max(recul(6.9, cadre), 9.6) };
   if (projet.trio) return { x: projet.x, z: projet.z + recul(2.6, cadre) + 0.4 };
   return projet.telephone
     ? { x: projet.telephone.plan.position.x, z: projet.z + recul(1.55, cadre) + 1.5 }
     : { x: projet.x, z: projet.z + recul(3, cadre) };
 };
 
+const reculDuTitre = ({ introduction }: Cadre): number =>
+  BAS_DU_TITRE.parMetre / Math.max(0.05, 1 - introduction - BAS_DU_TITRE.air - BAS_DU_TITRE.auLoin);
+
 export const etapesDuRecit = (stations: Stations, cadre: Cadre): readonly Etape[] => {
   const reculer = (etroit: number, large: number, minimum: number): number =>
     cadre.etroit ? recul(etroit, cadre) : Math.max(recul(large, cadre), minimum);
   return [
-    { x: 0, z: reculer(5.5, 6.5, 10.5) },
+    { x: 0, z: reculer(5.5, 7.9, Math.max(12.5, reculDuTitre(cadre))) },
     ...stations.projets.map((projet) => etapeDuProjet(projet, cadre)),
     { x: 0, z: PROFONDEUR_DU_DUEL + reculer(2.8, 6.1, 8.8) + (cadre.etroit ? 0.5 : 0) },
     { x: 0, z: PROFONDEUR_DU_NOM + reculer(5.4, 7.2, 11) },
@@ -94,8 +103,8 @@ const poseDuRecit = (
   const depart = etapes[chapitre];
   const arrivee = etapes[Math.min(chapitre + 1, etapes.length - 1)];
   const saut = passage > 0.5 ? 1 : 0;
-  const part = calme ? saut : lisse(passage);
-  const z = depart.z - lecture * (etroit ? 0.5 : 0.9);
+  const part = calme ? saut : enMarche(passage);
+  const z = depart.z - lecture * (etroit ? 0.75 : 0.95);
   const cloche = Math.sin(part * Math.PI);
   return {
     x: etroit ? xDuRecit(depart, arrivee, part, passage) : 0,

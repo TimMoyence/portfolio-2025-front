@@ -57,6 +57,12 @@
   initial-value: 72px;
 }
 
+@property --au-dessus-du-bandeau {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 76px;
+}
+
 :root {
   --papier: #eceff0;
   --papier-ombre: #e0e4e6;
@@ -145,6 +151,18 @@
     --bas-de-l-entete: 4rem;
     --au-dessus-du-bandeau: 6.5rem;
     --sous-le-menu: 5.5rem;
+  }
+}
+
+@media (max-width: 22.4rem) {
+  :root {
+    --au-dessus-du-bandeau: 8.75rem;
+  }
+}
+
+@media (max-width: 17.5rem) {
+  :root {
+    --au-dessus-du-bandeau: 11.75rem;
   }
 }
 

@@ -114,6 +114,18 @@
     font-size: 1rem;
   }
 }
+@media (max-width: 17.5rem) {
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  code,
+  pre,
+  input,
+  textarea {
+    hyphens: none;
+  }
+}
 
 .wrap {
   @include mise-en-page.conteneur;

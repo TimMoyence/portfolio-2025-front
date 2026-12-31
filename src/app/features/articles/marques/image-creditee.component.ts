@@ -32,10 +32,9 @@ export interface ImageCreditee {
     img {
       display: block;
       width: 100%;
-      max-height: var(--hauteur-au-plus, none);
-      aspect-ratio: var(--format, auto);
+      height: auto;
+      aspect-ratio: auto 1200 / 630;
       border-radius: 8px;
-      object-fit: cover;
     }
 
     figcaption {

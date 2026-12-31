@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { rapportDeContraste } from '../../../src/testing/rendu/contraste';
 import { ouvrir, sansContenu } from '../../vitrine/ouvrir';
+import { exigerDesContoursVisibles } from '../contour-au-clavier';
 
 test.describe('LEC-1 · au clavier, l’élément visé se voit sur le papier', () => {
   for (const chemin of ['/formations', '/articles', '/offer', '/projets']) {
@@ -22,10 +22,7 @@ test.describe('LEC-1 · au clavier, l’élément visé se voit sur le papier', 
       );
 
       expect(contours.length).toBeGreaterThan(0);
-      for (const { outlineColor, outlineStyle, fond } of contours) {
-        expect(outlineStyle).toBe('solid');
-        expect(rapportDeContraste(outlineColor, fond)).toBeGreaterThanOrEqual(3);
-      }
+      exigerDesContoursVisibles(contours);
     });
   }
 });

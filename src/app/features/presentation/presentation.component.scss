@@ -59,7 +59,7 @@
 }
 
 .tl-year {
-  font: 400 clamp(3.75rem, 10vw, 10.5rem) / 0.86 var(--font-display);
+  font: 400 clamp(min(3.75rem, 25vw), 10vw, 10.5rem) / 0.86 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--text-strong);
   white-space: nowrap;

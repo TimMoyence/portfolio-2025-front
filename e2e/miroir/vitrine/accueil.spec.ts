@@ -36,6 +36,7 @@ test.describe('ACC-1 · l’accueil se parcourt comme un récit', () => {
     await ouvrirAvecLeJournal(page, '/', HIER);
     const titres = page.locator('main :is(h1, h2)');
     await expect(titres).toHaveCount(CHAPITRES.length);
+    await expect(titres.nth(-2)).toHaveText('Un agent tient trente heures');
 
     const lus = await textesDe(titres);
     for (const [rang, attendu] of CHAPITRES.entries()) {

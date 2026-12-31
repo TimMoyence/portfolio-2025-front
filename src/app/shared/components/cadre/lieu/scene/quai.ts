@@ -20,9 +20,12 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { haloMat, oiseauMat, pierre, tram, uni, vitre } from './matieres';
+import { formeDuTram, LONGUEUR_DU_TRAM, SOUFFLET, VOITURES } from './tram';
 
 export const QUAI = 13;
 const FACADE = 25;
+const VOIE = 20;
+const ECARTEMENT = 0.72;
 const L = 4.2;
 
 type Point = readonly [x: number, y: number, z: number];
@@ -131,6 +134,17 @@ const travee = (): readonly BufferGeometry[] => {
   return [pi, to, fe, vi].map((g) => mergeGeometries(g));
 };
 
+const joueDeToit = (x: number): BufferGeometry[] => {
+  const pied: Point = [x, 14.8, -7];
+  const contour: readonly Point[] = [
+    [x, 14.8, -0.2],
+    [x, 15.4, -0.5],
+    [x, 19.4, -2.6],
+    [x, 20.4, -7],
+  ];
+  return contour.slice(1).map((point, i) => tri([pied, contour[i], point]));
+};
+
 const lampadaire = (): readonly [fut: BufferGeometry, verre: BufferGeometry] => {
   const profil = [
     [0.3, 0],
@@ -217,6 +231,15 @@ export const batirLeQuai = (petit: boolean): Quai => {
       ),
     ),
   );
+  monde.add(
+    rangee(
+      mergeGeometries([...joueDeToit(-1.5 * L), ...joueDeToit(1.5 * L)]),
+      ardoise,
+      pavillons.map((z) =>
+        new Matrix4().compose(new Vector3(FACADE - 1.3, 0, z), q, new Vector3(1, 1.07, 1)),
+      ),
+    ),
+  );
   const chem = mergeGeometries([
     boite(1.6, 3, 0.8, 2.1, 20.4, -3.4),
     boite(1.8, 0.2, 1, 2.1, 21.9, -3.4),
@@ -253,8 +276,23 @@ export const batirLeQuai = (petit: boolean): Quai => {
   );
   bord.position.set(QUAI + 0.1, 0.065, -100);
   monde.add(bord);
-  const rame = new Mesh(new BoxGeometry(2.4, 3.1, 32, 1, 1, 1).translate(0, 1.75, 0), tram());
-  rame.position.set(20, 0, -150);
+  const acier = pierre('#a9adb3', { lumiere: 0, joints: 0 });
+  for (const cote of [-1, 1]) {
+    const rail = new Mesh(new BoxGeometry(0.09, 0.03, 240), acier);
+    rail.position.set(VOIE + cote * ECARTEMENT, 0.015, -100);
+    monde.add(rail);
+  }
+  const { caisse, toiture } = formeDuTram();
+  const rame = new Group();
+  const lueurs = new Mesh(new PlaneGeometry(3.6, 2.2), halo);
+  lueurs.position.set(0, 0.95, LONGUEUR_DU_TRAM / 2 + 0.1);
+  lueurs.renderOrder = 5;
+  rame.add(
+    new Mesh(caisse, tram(LONGUEUR_DU_TRAM, VOITURES, SOUFFLET)),
+    new Mesh(toiture, uni('#8b9097')),
+    lueurs,
+  );
+  rame.position.set(VOIE, 0, -150);
   monde.add(rame);
 
   const aile = new BufferGeometry();
@@ -282,7 +320,7 @@ export const batirLeQuai = (petit: boolean): Quai => {
   return {
     monde,
     vivre: (t, z) => {
-      rame.position.z = ((t * 6 + 30) % 330) - 250;
+      rame.position.z = ((t * 6 + 165) % 330) - 250;
       const a = t * 0.11;
       graines.forEach(([gx, gy, gz], i) => {
         const b = a + gx * 0.55 + Math.sin(t * 0.3 + gy * 9) * 0.06;

@@ -5,10 +5,8 @@
     aria-label="Cookies"
     i18n-aria-label="@@cookieBannerRegion"
   >
-    <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:py-4">
-      <p
-        class="min-w-0 flex-[1_1_9rem] text-[0.8125rem] leading-tight md:text-base text-scheme-text"
-      >
+    <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
+      <p class="min-w-0 flex-[1_1_9rem] text-[0.8125rem] leading-tight md:text-sm text-scheme-text">
         <span i18n="@@cookieBannerInformation"
           >Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement&nbsp;:
           aucun cookie de mesure d’audience ni de publicité.</span
@@ -23,7 +21,7 @@
       </p>
       <button
         type="button"
-        class="shrink-0 rounded-button bg-scheme-accent px-4 py-2 text-sm font-semibold text-scheme-on-accent motion-safe:hover:transition-colors hover:bg-scheme-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-scheme-accent focus-visible:ring-offset-2"
+        class="min-h-11 shrink-0 rounded-button border border-current px-4 text-sm font-semibold text-scheme-text hover:underline"
         data-testid="bandeau-cookies-compris"
         (click)="compris()"
         i18n="@@cookieBannerCompris"

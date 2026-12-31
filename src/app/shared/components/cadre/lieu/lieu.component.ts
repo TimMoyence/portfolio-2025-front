@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { prefereMouvementReduit } from '../../../../../cours/runtime/core/ecran/mouvement';
-import { peutMontrerLaTroisD } from './carte-graphique';
+import { peutMontrerLaTroisD, TEXTE_A_L_ETROIT } from './carte-graphique';
 import type { LieuOuvert } from './ouvrir-le-lieu';
 import { RecitDuLieu } from './recit-du-lieu';
 
@@ -78,11 +78,23 @@ export class LieuComponent {
   private ferme = false;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
+    const destruction = inject(DestroyRef);
+    destruction.onDestroy(() => {
       this.fermer();
       this.etat.set(null);
     });
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+
+    const etroit = matchMedia(TEXTE_A_L_ETROIT);
+    let largeur = innerWidth;
+    const surveiller = (): void => {
+      const enSaisie = document.activeElement?.matches('input, textarea') ?? false;
+      const clavierOuvert = enSaisie && innerWidth === largeur;
+      largeur = innerWidth;
+      if (etroit.matches && !clavierOuvert && this.toileDressee()) this.passerAPlat();
+    };
+    addEventListener('resize', surveiller);
+    destruction.onDestroy(() => removeEventListener('resize', surveiller));
 
     effect(() => {
       const lieu = this.lieu();

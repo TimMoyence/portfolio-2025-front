@@ -3,7 +3,12 @@ import { REALISATIONS } from '../../../../../features/projets/realisations.data'
 import { type Cadre, etapesDuRecit, lisse, poseDe } from './camera';
 import type { ProjetDresse, Stations } from './stations';
 
-const LARGE: Cadre = { etroit: false, tangente: Math.tan(Math.PI / 10), proportion: 1.6 };
+const LARGE: Cadre = {
+  etroit: false,
+  tangente: Math.tan(Math.PI / 10),
+  proportion: 1.6,
+  introduction: 0.25,
+};
 const ETROIT: Cadre = { ...LARGE, etroit: true, proportion: 0.46 };
 
 const PROJETS: readonly ProjetDresse[] = [

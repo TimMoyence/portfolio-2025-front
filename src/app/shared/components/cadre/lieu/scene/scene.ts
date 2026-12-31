@@ -19,15 +19,15 @@ import {
 } from './contrat-de-la-scene';
 import { Decor } from './decor';
 import { u } from './matieres';
+import { Finesse } from '../finesse';
 import { amenerLesPassants, type Passants } from './passants';
 import { batirLeQuai } from './quai';
 import { APPRENDRE, PAS, PROFONDEUR_DU_NOM, type Station, Stations } from './stations';
 
-const PIXELS_AU_PLUS = 2_600_000;
-const FINESSE_AU_MOINS = 0.8;
-const IMAGE_TROP_LENTE = 19.5;
-const IMAGES_A_MESURER = 70;
+const PIXELS_AU_PLUS = 4_000_000;
 const ENTRE_DEUX_GOUTTES = 85;
+const INTRODUCTION_EN_REM = 9.2;
+const RESERVE = '--au-dessus-du-bandeau';
 
 const finesseDeDepart = (petit: boolean): number =>
   Math.min(
@@ -52,18 +52,16 @@ class SceneEnMarche implements SceneDuLieu {
   private passants: Passants | null = null;
   private pose: Pose | null = null;
   private page: string | null = null;
-  private cadre: Cadre = { etroit: false, tangente: 1, proportion: 1 };
+  private cadre: Cadre = { etroit: false, tangente: 1, proportion: 1, introduction: 0 };
   private etapes: ReturnType<typeof etapesDuRecit> = [];
   private nom = '';
   private consigne: number | null = null;
-  private finesse = finesseDeDepart(this.petit);
+  private readonly finesse = new Finesse(finesseDeDepart(this.petit));
   private aRedessiner = true;
   private aMesurer = false;
   private stable = false;
   private derniereImage = 0;
   private derniereGoutte = 0;
-  private dureeMoyenne = 0;
-  private imagesMesurees = 0;
 
   constructor(private readonly reglages: ReglagesDeLaScene) {
     this.rendu = new WebGLRenderer({
@@ -160,14 +158,18 @@ class SceneEnMarche implements SceneDuLieu {
       camera.updateProjectionMatrix();
     }
     this.aMesurer = false;
-    this.rendu.setPixelRatio(this.finesse);
+    this.rendu.setPixelRatio(this.finesse.valeur);
     this.rendu.setSize(largeur, hauteur, false);
     this.decor.mesurer();
 
     const etroit = proportion < 0.85;
     const bascule = premiere || etroit !== this.cadre.etroit;
     const tangente = Math.tan((this.camera.fov * Math.PI) / 360);
-    this.cadre = { etroit, tangente, proportion };
+    const racine = getComputedStyle(document.documentElement);
+    const reserve = Number.parseFloat(racine.getPropertyValue(RESERVE)) || 0;
+    const introduction =
+      (INTRODUCTION_EN_REM * Number.parseFloat(racine.fontSize) + reserve) / hauteur;
+    this.cadre = { etroit, tangente, proportion, introduction };
     if (bascule) {
       this.stations.ecrire('titre', textes.titre[etroit ? 'etroit' : 'large'], 10, 0);
       this.ecrireLeNom(this.nom);
@@ -199,14 +201,14 @@ class SceneEnMarche implements SceneDuLieu {
     this.derniereImage = instant;
     if (document.hidden) return;
     if (this.reglages.masquee()) {
-      this.imagesMesurees = 0;
+      this.finesse.oublier();
       return;
     }
     const { calme } = this.reglages;
     if (calme && !this.aRedessiner) return;
     this.aRedessiner = false;
     if (this.aMesurer) this.mesurer();
-    this.menagerLaMachine(duree);
+    if (this.stable && this.finesse.baisseApres(duree)) this.mesurer();
     this.animer(calme ? 0 : Math.min(0.05, duree / 1000));
   }
 
@@ -222,17 +224,6 @@ class SceneEnMarche implements SceneDuLieu {
       }
     }
     this.decor.dessiner(this.camera, this.sousLEau);
-  }
-
-  private menagerLaMachine(duree: number): void {
-    if (!this.stable || duree > 200) return;
-    this.dureeMoyenne = this.imagesMesurees ? this.dureeMoyenne * 0.96 + duree * 0.04 : duree;
-    this.imagesMesurees += 1;
-    const lente = this.imagesMesurees > IMAGES_A_MESURER && this.dureeMoyenne > IMAGE_TROP_LENTE;
-    if (!lente || this.finesse <= FINESSE_AU_MOINS) return;
-    this.finesse = Math.max(FINESSE_AU_MOINS, this.finesse * 0.85);
-    this.imagesMesurees = 0;
-    this.mesurer();
   }
 
   private placer(secondes: number): Pose {
@@ -292,12 +283,12 @@ class SceneEnMarche implements SceneDuLieu {
 
   private lever(station: Station, vue: PointDeVue, pose: Pose, secondes: number): void {
     const { plan, hauteur, largeur, repere, fond } = station;
-    const { calme } = this.reglages;
     const enPage = estUnePage(vue);
     const voulue = this.hauteurVoulue(station, vue, pose);
     const avant = station.levee;
-    const vitesse = typeof repere === 'number' && !enPage && !station.coulee ? 9 : 2.1;
-    station.levee = calme ? voulue : MathUtils.damp(avant, voulue, vitesse, secondes);
+    const suivie = typeof repere === 'number' && !enPage && !station.coulee;
+    const vitesse = suivie ? 9 : 3.4;
+    station.levee = this.tendre(avant, voulue, vitesse, secondes);
     plan.visible = station.levee > 0.002;
     plan.position.y = hauteur / 2 + fond - (1 - station.levee) * (hauteur + 0.2);
 
@@ -324,17 +315,18 @@ class SceneEnMarche implements SceneDuLieu {
     if (distance < 0.45) this.stations.charger(station, 2);
   }
 
+  private tendre(de: number, vers: number, vitesse: number, secondes: number): number {
+    return this.reglages.calme ? vers : MathUtils.damp(de, vers, vitesse, secondes);
+  }
+
   private poserLesFeuilles(secondes: number): void {
-    const { calme } = this.reglages;
     const choisie = this.consigne !== null;
-    const tendre = (de: number, vers: number, vitesse: number): number =>
-      calme ? vers : MathUtils.damp(de, vers, vitesse, secondes);
     this.stations.feuilles.forEach(({ plan }, rang) => {
       const bonne = rang === 1;
       const { elu } = plan.material.uniforms;
-      elu.value = tendre(elu.value as number, choisie && bonne ? 1 : 0, 2.5);
+      elu.value = this.tendre(elu.value as number, choisie && bonne ? 1 : 0, 2.5, secondes);
       if (bonne && !this.cadre.etroit) {
-        plan.position.x = tendre(plan.position.x, choisie ? 2.6 : 3.95, 2);
+        plan.position.x = this.tendre(plan.position.x, choisie ? 2.6 : 3.95, 2, secondes);
       }
     });
   }

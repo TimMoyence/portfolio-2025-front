@@ -4,10 +4,8 @@
 
 h2 {
   margin-bottom: 20px;
-  font-size: clamp(2.875rem, 5.4vw, 5.625rem);
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-  color: #fff;
+  font-size: clamp(2.5rem, 3.7vw, 4.25rem);
+  @include lecture.titre-sur-l-eau;
 
   @include bp.tablet {
     margin-bottom: 10px;
@@ -26,6 +24,7 @@ ol {
 @media print {
   h2 {
     color: inherit;
+    text-shadow: none;
   }
 }
 
