@@ -1,3 +1,4 @@
+@use '../../../styles-shared/mise-en-page/lecture';
 @use '../../../styles-shared/composants/lists';
 @use './legal-hero';
 @use '../../../styles-shared/mise-en-page/mono';
@@ -68,11 +69,7 @@
 }
 .lg-body ::ng-deep section {
   margin-bottom: clamp(40px, 6vh, 70px);
-  scroll-margin-top: var(--bas-de-l-entete);
-
-  &:focus {
-    outline: none;
-  }
+  @include lecture.cible-d-ancre;
 }
 .lg-body ::ng-deep h2 {
   font-family: var(--font-display);

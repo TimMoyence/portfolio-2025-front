@@ -1,23 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
-import { zPublishedArticleResponseDto } from '../../contrat/zod.gen';
-import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
-import { intercepterApi, ouvrirUneSession, servirJson, servirSansContenu } from '../fixtures';
+import { intercepterApi, ouvrirUneSession, servirSansContenu } from '../fixtures';
 import { parcourir } from '../vitrine/sondes-de-style';
 import { ouvrir } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
 import { NUIT, basDuMenu, defilerA, fondA, fondsAuBordGauche } from './nuit';
 import { SESSION, SLUG, installerLePupitre, ouvrirLePupitre } from './pupitre';
 
-const ARTICLE = buildRecitDuMatin({ slug: 'recit-sur-la-feuille' });
-
-const PAGES_DE_LECTURE = [
-  `/articles/${ARTICLE.slug}`,
-  '/formations/prompt-grand-public',
-  '/privacy',
-  '/terms',
-  '/login',
-];
+const PAGES_DE_LECTURE = ['/formations/prompt-grand-public', '/privacy', '/terms', '/login'];
 
 const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
   await ouvrir(page, chemin);
@@ -49,11 +39,7 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.describe('NTE-2 · la lecture sur une feuille claire', () => {
   test.describe('pages de lecture', () => {
     test.beforeEach(async ({ page }) => {
-      await intercepterApi(page, (route, chemin) => {
-        if (chemin.endsWith(`/articles/${ARTICLE.slug}`))
-          return servirJson(route, zPublishedArticleResponseDto, ARTICLE);
-        return servirSansContenu(route);
-      });
+      await intercepterApi(page, servirSansContenu);
     });
 
     for (const chemin of PAGES_DE_LECTURE) {

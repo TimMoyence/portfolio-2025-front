@@ -6609,17 +6609,8 @@
         <note category="location">src/app/features/articles/article-detail.component.html:17,19</note>
       </notes>
       <segment>
-        <source>← Tous les articles</source>
-        <target>← All articles</target>
-      </segment>
-    </unit>
-    <unit id="articleDetailReadingTime">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.html:24,25</note>
-      </notes>
-      <segment>
-        <source><ph id="0" equiv="INTERPOLATION" disp="{{ article.reading_time_minutes }}"/> min</source>
-        <target><ph id="0" equiv="INTERPOLATION" disp="{{ article.reading_time_minutes }}"/> min</target>
+        <source>Tous les articles</source>
+        <target>All articles</target>
       </segment>
     </unit>
     <unit id="articleDetailSources">
@@ -6659,40 +6650,13 @@
         <target>Let’s talk about what this intelligence can change in your business.</target>
       </segment>
     </unit>
-    <unit id="articlesListMarque">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:11,12</note>
-      </notes>
-      <segment>
-        <source>Morning Brief</source>
-        <target>Morning Brief</target>
-      </segment>
-    </unit>
     <unit id="articlesListDevise">
       <notes>
         <note category="location">src/app/features/articles/articles-list.component.html:16,20</note>
       </notes>
       <segment>
-        <source> La veille IA de la nuit, triée, sourcée et expliquée chaque matin. </source>
-        <target> Last night’s AI news, sorted, sourced and explained every morning. </target>
-      </segment>
-    </unit>
-    <unit id="articlesListALaUne">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:31,32</note>
-      </notes>
-      <segment>
-        <source>À la une</source>
-        <target>Top story</target>
-      </segment>
-    </unit>
-    <unit id="articlesListLireLEdition">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:44,45</note>
-      </notes>
-      <segment>
-        <source>Lire l’édition</source>
-        <target>Read the edition</target>
+        <source>Lire, comprendre, décider : la veille IA de la nuit, triée, sourcée et expliquée chaque matin.</source>
+        <target>Read, understand, decide: overnight AI news, sorted, sourced and explained every morning.</target>
       </segment>
     </unit>
     <unit id="articlesListArchives">
@@ -6702,15 +6666,6 @@
       <segment>
         <source> Les éditions précédentes </source>
         <target> Past editions </target>
-      </segment>
-    </unit>
-    <unit id="articleDetailMarque">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.html:20,21</note>
-      </notes>
-      <segment>
-        <source>Morning Brief</source>
-        <target>Morning Brief</target>
       </segment>
     </unit>
     <unit id="articleDetailSommaire">
@@ -6747,15 +6702,6 @@
       <segment>
         <source>Une édition du Morning Brief : la veille IA de la nuit, triée, sourcée et expliquée.</source>
         <target>A Morning Brief edition: the overnight AI watch, sorted, sourced and explained.</target>
-      </segment>
-    </unit>
-    <unit id="articlesListSectionTitle">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:12,16</note>
-      </notes>
-      <segment>
-        <source>Lire, comprendre, décider.</source>
-        <target>Read, understand, decide.</target>
       </segment>
     </unit>
     <unit id="articlesListLoading">
@@ -9029,8 +8975,8 @@
     </unit>
     <unit id="formations.titre">
       <segment>
-        <source>Formations</source>
-        <target>Courses</target>
+        <source>Apprendre</source>
+        <target>Learn</target>
       </segment>
     </unit>
     <unit id="formations.recherche">
@@ -9681,18 +9627,6 @@
       <segment>
         <source>de près</source>
         <target>a closer look</target>
-      </segment>
-    </unit>
-    <unit id="articlesListHeroTitreDebut">
-      <segment>
-        <source>Des idées qui servent</source>
-        <target>Ideas that serve</target>
-      </segment>
-    </unit>
-    <unit id="articlesListHeroTitreAccent">
-      <segment>
-        <source>le terrain</source>
-        <target>the field</target>
       </segment>
     </unit>
     <unit id="offreApercuTitre">
@@ -17161,6 +17095,18 @@ All the tests should pass.</target>
       <segment>
         <source>Vous recevez :</source>
         <target>You receive:</target>
+      </segment>
+    </unit>
+    <unit id="articlesListTitre">
+      <segment>
+        <source>Journal</source>
+        <target>Journal</target>
+      </segment>
+    </unit>
+    <unit id="articlesListIdees">
+      <segment>
+        <source> Des idées qui servent <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">le terrain</pc>. </source>
+        <target>Ideas that serve <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the field</pc>.</target>
       </segment>
     </unit>
   </file>

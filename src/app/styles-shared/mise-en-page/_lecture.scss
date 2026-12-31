@@ -29,6 +29,28 @@
   }
 }
 
+@mixin cible-d-ancre {
+  scroll-margin-top: var(--bas-de-l-entete);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@mixin lien-filete {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-strong);
+}
+
+@mixin souligne {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
 @mixin grand-titre {
   font-size: clamp(2.875rem, 7.6vw, 8.25rem);
   line-height: 0.94;

@@ -60,13 +60,10 @@
   @for (section of sections(); track section.id) {
     <section class="parcours" [attr.aria-labelledby]="'parcours-' + section.id">
       <div class="wrap">
-        <h2 class="parcours__titre" [id]="'parcours-' + section.id">
+        <h2 class="parcours__titre h-xl" [id]="'parcours-' + section.id">
           {{ section.titre }} <span class="nombre">{{ section.cartes.length }}</span>
         </h2>
-        <div
-          class="formation-grid"
-          [class.formation-grid--cours]="section.cartes[0].variant === 'live'"
-        >
+        <div class="formation-grid">
           @for (formation of section.cartes; track formation.link) {
             @if (formation.slug; as slug) {
               @let action = actionDe(slug);
@@ -74,19 +71,17 @@
                 <h3>{{ formation.title }}</h3>
                 <p>{{ formation.description }}</p>
                 <p class="f-ligne">
-                  <span>{{ formation.duree }}</span>
+                  @let duree = formation.duree.split(' ');
+                  <span class="duree"
+                    >{{ duree[0] }} <small>{{ duree[1] }}</small></span
+                  >
                   @if (formation.prerequis) {
-                    &ngsp;<span>{{ formation.prerequis }}</span>
+                    &ngsp;<span class="prerequis">{{ formation.prerequis }}</span>
                   }
                 </p>
-                <a
-                  class="btn"
-                  [class.btn-teal]="action.fragment"
-                  [class.btn-ghost]="!action.fragment"
-                  [routerLink]="formation.link"
-                  [fragment]="action.fragment"
-                  >{{ action.libelle }}</a
-                >
+                <a class="lien action" [routerLink]="formation.link" [fragment]="action.fragment">{{
+                  action.libelle
+                }}</a>
               </article>
             } @else {
               <article class="formation formation--live">
@@ -98,7 +93,7 @@
                     <p>{{ formation.description }}</p>
                   </details>
                 }
-                <a [routerLink]="formation.link" i18n="@@formations-list.rejoindre"
+                <a class="lien" [routerLink]="formation.link" i18n="@@formations-list.rejoindre"
                   >Rejoindre avec un code</a
                 >
               </article>
@@ -115,7 +110,7 @@
         </p>
         <button
           type="button"
-          class="catalogue-vide__action"
+          class="lien catalogue-vide__action"
           i18n="@@formations.tout-afficher"
           (click)="toutAfficher()"
         >

@@ -34,7 +34,7 @@ export interface ImageCreditee {
       width: 100%;
       max-height: var(--hauteur-au-plus, none);
       aspect-ratio: var(--format, auto);
-      border-radius: var(--r-lg);
+      border-radius: 8px;
       object-fit: cover;
     }
 

@@ -1,17 +1,7 @@
-<app-asili-hero courte [titre]="titre" [lead]="heroLead" />
+<app-asili-hero courte [titre]="titre" [lead]="devise" />
 
 <div class="papier">
-  <section class="journal wrap" aria-labelledby="articles-heading">
-    <header class="manchette">
-      <p class="manchette__marque" i18n="@@articlesListMarque">Morning Brief</p>
-      <h2 id="articles-heading" class="manchette__titre" i18n="@@articlesListSectionTitle">
-        Lire, comprendre, décider.
-      </h2>
-      <p class="manchette__devise" i18n="@@articlesListDevise">
-        La veille IA de la nuit, triée, sourcée et expliquée chaque matin.
-      </p>
-    </header>
-
+  <div class="wrap section-pad">
     @if (isLoading) {
       <p class="state" aria-live="polite" i18n="@@articlesListLoading">Chargement des articles…</p>
     } @else if (hasError) {
@@ -21,85 +11,84 @@
     } @else {
       @if (une; as une) {
         <article class="une" data-testid="une" aria-labelledby="une-titre">
-          <div class="une__texte">
-            <p class="une__surtitre">
-              <span class="une__etiquette" i18n="@@articlesListALaUne">À la une</span>
-              <time [attr.datetime]="une.article.published_at">{{
-                une.article.published_at | jourDuSite
-              }}</time>
-            </p>
+          <div>
+            <time [attr.datetime]="une.article.published_at">{{
+              une.article.published_at | jourDuSite
+            }}</time>
             <h2 id="une-titre" class="une__titre">
               <a [routerLink]="['/articles', une.article.slug]">{{ une.titre }}</a>
             </h2>
             <p class="une__chapeau">{{ une.article.excerpt }}</p>
-            <a class="link-arrow une__lire" [routerLink]="['/articles', une.article.slug]">
-              <ng-container i18n="@@articlesListLireLEdition">Lire l’édition</ng-container>
-              <span aria-hidden="true">→</span>
-            </a>
           </div>
           @if (une.image; as image) {
             <app-image-creditee class="une__image" [image]="image" />
           }
         </article>
-
-        @if (precedentes.length) {
-          <section class="archives" aria-labelledby="archives-titre">
-            <h2 id="archives-titre" class="archives__titre" i18n="@@articlesListArchives">
-              Les éditions précédentes
-            </h2>
-            <ol class="archives__liste">
-              @for (edition of precedentes; track edition.article.article_id) {
-                <li class="precedente" data-testid="edition-precedente">
-                  <time class="precedente__date" [attr.datetime]="edition.article.published_at">{{
-                    edition.article.published_at | dateDuSite
-                  }}</time>
-                  <h3 class="precedente__titre">
-                    <a [routerLink]="['/articles', edition.article.slug]">{{ edition.titre }}</a>
-                  </h3>
-                  <p class="precedente__resume">{{ edition.article.excerpt }}</p>
-                </li>
-              }
-            </ol>
-          </section>
-        }
-
-        @if (nextCursor) {
-          <div class="load-more">
-            @if (hasLoadMoreError) {
-              <p
-                class="state"
-                role="status"
-                data-testid="articles-load-more-error"
-                i18n="@@articlesListLoadMoreError"
-              >
-                Les éditions précédentes n’ont pas pu être chargées. Réessayez dans un instant.
-              </p>
-            }
-            <button
-              type="button"
-              class="btn btn-ghost"
-              data-testid="articles-load-more"
-              [disabled]="isLoadingMore"
-              [attr.aria-busy]="isLoadingMore"
-              (click)="loadMore()"
-            >
-              @if (isLoadingMore) {
-                <ng-container i18n="@@articlesListLoadingMore">Chargement…</ng-container>
-              } @else {
-                <ng-container i18n="@@articlesListLoadMore">Éditions précédentes</ng-container>
-              }
-            </button>
-          </div>
-        }
       } @else {
         <p class="state" i18n="@@articlesListEmpty">La première édition arrive bientôt.</p>
       }
     }
-  </section>
-
-  <div class="wrap">
-    <app-newsletter-form />
   </div>
+
+  @if (precedentes.length || nextCursor) {
+    <section class="wrap section-pad" aria-labelledby="archives-titre">
+      <h2 id="archives-titre" class="archives__titre h-lg" i18n="@@articlesListArchives">
+        Les éditions précédentes
+      </h2>
+      <ol class="archives__liste">
+        @for (edition of precedentes; track edition.article.article_id) {
+          <li class="precedente" data-testid="edition-precedente">
+            <a [routerLink]="['/articles', edition.article.slug]">
+              <time class="precedente__date" [attr.datetime]="edition.article.published_at">{{
+                edition.article.published_at | dateDuSite
+              }}</time>
+              <h3 class="precedente__titre">{{ edition.titre }}</h3>
+              <p class="precedente__resume">{{ edition.article.excerpt }}</p>
+            </a>
+          </li>
+        }
+      </ol>
+
+      @if (nextCursor) {
+        <div class="load-more">
+          @if (hasLoadMoreError) {
+            <p
+              class="state"
+              role="status"
+              data-testid="articles-load-more-error"
+              i18n="@@articlesListLoadMoreError"
+            >
+              Les éditions précédentes n’ont pas pu être chargées. Réessayez dans un instant.
+            </p>
+          }
+          <button
+            type="button"
+            class="lien"
+            data-testid="articles-load-more"
+            [disabled]="isLoadingMore"
+            [attr.aria-busy]="isLoadingMore"
+            (click)="loadMore()"
+          >
+            @if (isLoadingMore) {
+              <ng-container i18n="@@articlesListLoadingMore">Chargement…</ng-container>
+            } @else {
+              <ng-container i18n="@@articlesListLoadMore">Éditions précédentes</ng-container>
+            }
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="abonnement wrap section-pad" aria-labelledby="articles-heading">
+    <div>
+      <h2 id="articles-heading" class="h-lg" i18n="@@articlesListIdees">
+        Des idées qui servent <em>le terrain</em>.
+      </h2>
+      <p>{{ heroLead }}</p>
+    </div>
+    <app-newsletter-form />
+  </section>
 
   <app-articles-cta [title]="ctaTitle" [lead]="ctaLead" />
 </div>

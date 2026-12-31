@@ -139,19 +139,19 @@ describe('ArticlesListComponent — la une du journal', () => {
     published_at: '2026-11-10T05:15:00.000Z',
   });
 
-  it('n a qu un h1, celui du hero ; la manchette nomme le journal en h2', () => {
+  it('n a qu un h1, celui du hero ; ce que sert le journal se titre en h2', () => {
     const page = rendre([buildRecitDuMatin(), veille]);
 
     expect(page.querySelectorAll('h1').length).toBe(1);
     expect(page.querySelector('app-asili-hero h1')).not.toBeNull();
-    const manchette = page.querySelector('#articles-heading');
-    expect(manchette?.tagName).toBe('H2');
+    const promesse = page.querySelector('#articles-heading');
+    expect(promesse?.tagName).toBe('H2');
     expect(
-      page.querySelector('[aria-labelledby="articles-heading"]')?.contains(manchette),
+      page.querySelector('[aria-labelledby="articles-heading"]')?.contains(promesse),
     ).toBeTrue();
   });
 
-  it('range les éditions précédentes en colonnes, titrées et liées', () => {
+  it('range les éditions précédentes en lignes, titrées et liées', () => {
     const page = rendre([buildRecitDuMatin(), veille]);
 
     const precedentes = Array.from(page.querySelectorAll('[data-testid="edition-precedente"]'));

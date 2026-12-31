@@ -84,7 +84,7 @@ const TETES: Readonly<
   Record<FamilleDeFormation | 'toutes', { readonly titre: string; readonly phrase: string }>
 > = {
   toutes: {
-    titre: $localize`:@@formations.titre:Formations`,
+    titre: $localize`:@@formations.titre:Apprendre`,
     phrase: $localize`:@@formations.phrase:Des formations gratuites, rangées par public, et les cours interactifs du BTS CG, à suivre en séance.`,
   },
   digitale: {

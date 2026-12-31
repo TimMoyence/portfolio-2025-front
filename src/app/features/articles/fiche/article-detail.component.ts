@@ -30,6 +30,7 @@ import { SeoRegistryService } from '../../../core/seo/seo-registry.service';
 import { SeoService } from '../../../core/seo/seo.service';
 import { HTTP_RESPONSE_STATUS } from '../../../core/ssr/http-response-status';
 import { JourDuSitePipe } from '../../../shared/pipes/date-du-site.pipe';
+import { AsiliHeroComponent, type MorceauDeTitre } from '../../../shared/sections';
 import { ArticlesCtaComponent } from '../articles-cta.component';
 import { ImageCrediteeComponent } from '../marques/image-creditee.component';
 import { NewsletterFormComponent } from '../../../shared/components/sections/newsletter-form/newsletter-form.component';
@@ -53,6 +54,7 @@ import { renderArticleMarkdown } from '../edition/markdown-article.utils';
     CommonModule,
     RouterLink,
     ArticlesCtaComponent,
+    AsiliHeroComponent,
     ImageCrediteeComponent,
     JourDuSitePipe,
     NewsletterFormComponent,
@@ -64,6 +66,13 @@ import { renderArticleMarkdown } from '../edition/markdown-article.utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ArticleDetailComponent {
+  protected readonly journal: readonly MorceauDeTitre[] = [
+    { texte: $localize`:@@articlesListTitre:Journal` },
+  ];
+  protected readonly chargement = $localize`:@@articleDetailLoading:Chargement de l’article…`;
+  protected readonly absence: readonly MorceauDeTitre[] = [
+    { texte: $localize`:@@articleDetailNotFound:Article introuvable` },
+  ];
   protected readonly ctaTitle = $localize`:@@articleDetailCtaTitle:La bonne technologie commence par le bon problème.`;
   protected readonly ctaLead = $localize`:@@articleDetailCtaLead:Parlons de ce que cette veille peut changer concrètement dans votre activité.`;
   protected article: PublishedArticle | null = null;
@@ -232,9 +241,8 @@ export class ArticleDetailComponent {
     this.isLoading = false;
     this.hasError = true;
     this.responseStatus?.set(statut);
-    const introuvable = $localize`:@@articleDetailNotFound:Article introuvable`;
     this.seo.updateSeoMetadata({
-      title: `${introuvable} — ${NOM_DU_SITE}`,
+      title: `${this.absence[0].texte} — ${NOM_DU_SITE}`,
       description: $localize`:@@articleDetailAbsenceDescription:Cette édition du Morning Brief est introuvable ou momentanément indisponible.`,
       index: false,
       ogUrl: urlLocalisee(this.config.baseUrl, this.locale, `/articles/${slug}`),

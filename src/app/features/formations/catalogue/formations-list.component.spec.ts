@@ -47,11 +47,11 @@ describe('FormationsListComponent', () => {
     const racine = (): HTMLElement => fixture.nativeElement as HTMLElement;
     const champ = (): HTMLInputElement | null => racine().querySelector('input[type="search"]');
 
-    it('CAT-01 · ouvre la page sur le seul titre « Formations » et une phrase qui décrit le catalogue seul', () => {
+    it('CAT-01 · ouvre la page sur le seul titre « Apprendre » et une phrase qui décrit le catalogue seul', () => {
       const titres = Array.from(racine().querySelectorAll('h1'));
       const phrase = titres[0]?.parentElement?.querySelector('p')?.textContent ?? '';
 
-      expect(titres.map((titre) => titre.textContent?.trim())).toEqual(['Formations']);
+      expect(titres.map((titre) => titre.textContent?.trim())).toEqual(['Apprendre']);
       expect(phrase).toContain('BTS CG');
       expect(phrase).toContain('gratuites');
       expect(phrase).not.toMatch(/accès libre|management|email|inscription/i);

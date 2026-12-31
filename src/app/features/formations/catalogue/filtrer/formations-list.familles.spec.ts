@@ -79,7 +79,7 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
     it('REC-04 · reste le catalogue complet', () => {
       const racine = racineDe(page());
 
-      expect(titreDe(racine)).toBe('Formations');
+      expect(titreDe(racine)).toBe('Apprendre');
       expect(liensAffiches(racine).length).toBe(FORMATIONS.length);
     });
   });

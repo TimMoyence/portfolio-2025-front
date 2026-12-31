@@ -1,37 +1,37 @@
-<div class="feuille">
-  @if (isLoading) {
-    <div class="article-state" aria-live="polite" i18n="@@articleDetailLoading">
-      Chargement de l’article…
-    </div>
-  } @else if (hasError || !article) {
-    <div class="article-state" role="alert">
-      <h1 i18n="@@articleDetailNotFound">Article introuvable</h1>
-      <a class="link-arrow" routerLink="/articles"
-        ><ng-container i18n="@@articleDetailBackToList">Retour aux articles</ng-container>
-        <span aria-hidden="true">→</span></a
+@if (isLoading) {
+  <div aria-live="polite">
+    <app-asili-hero courte [titre]="journal" [lead]="chargement" />
+  </div>
+} @else if (hasError || !article) {
+  <div role="alert">
+    <app-asili-hero courte [titre]="absence">
+      <a cta class="lien" routerLink="/articles" i18n="@@articleDetailBackToList"
+        >Retour aux articles</a
       >
-    </div>
-  } @else if (parties.length) {
-    <div class="edition">
-      <header class="edition__entete wrap">
-        <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
-          >← Tous les articles</a
-        >
-        <p class="edition__manchette">
-          <span class="edition__marque" i18n="@@articleDetailMarque">Morning Brief</span>
-          <time [attr.datetime]="article.published_at">{{
-            article.published_at | jourDuSite
-          }}</time>
-        </p>
-        <h1 id="article-title" class="edition__titre">{{ article.title }}</h1>
+    </app-asili-hero>
+  </div>
+} @else {
+  <app-asili-hero
+    courte
+    [titre]="[{ texte: article.title }]"
+    [lead]="parties.length ? null : article.excerpt"
+  >
+    <ng-container cta>
+      <p class="parution">
+        <time [attr.datetime]="article.published_at">{{ article.published_at | jourDuSite }}</time>
         @if (article.reading_time_minutes) {
-          <p class="edition__lecture" i18n="@@articleDetailMinutesDeLecture">
-            {{ article.reading_time_minutes }} min de lecture
-          </p>
+          <span i18n="@@articleDetailMinutesDeLecture"
+            >{{ article.reading_time_minutes }} min de lecture</span
+          >
         }
-      </header>
+      </p>
+      <a class="lien" routerLink="/articles" i18n="@@articleDetailAllArticles">Tous les articles</a>
+    </ng-container>
+  </app-asili-hero>
 
-      <div class="edition__corps wrap">
+  <div class="papier">
+    @if (parties.length) {
+      <div class="edition wrap section-pad">
         <nav
           class="sommaire"
           [class.sommaire--ouvert]="sommaireOuvert()"
@@ -73,7 +73,7 @@
 
           @for (partie of parties; track partie.ancre) {
             <section class="recit__partie" [id]="partie.ancre">
-              <h2 class="partie__kicker">{{ partie.titre }}</h2>
+              <h2 class="partie__titre h-lg">{{ partie.titre }}</h2>
               @switch (partie.kind) {
                 @case ('sujet') {
                   @if (blocs.sujet; as sujet) {
@@ -235,40 +235,22 @@
           }
         </article>
       </div>
-    </div>
 
-    <ng-template #rappel let-feuilleton>
-      <p class="recit__feuilleton">
-        <ng-container i18n="@@recitOnVousEnParlait"
-          >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }}&nbsp;:</ng-container
-        >
-        {{ feuilleton.rappel }}
-      </p>
-    </ng-template>
-  } @else {
-    <div class="article-detail">
-      <header class="article-detail__header wrap">
-        <a class="link-arrow" routerLink="/articles" i18n="@@articleDetailAllArticles"
-          >← Tous les articles</a
-        >
-        <div class="article-detail__meta">
-          <time [attr.datetime]="article.published_at">{{
-            article.published_at | jourDuSite
-          }}</time>
-          @if (article.reading_time_minutes) {
-            <span i18n="@@articleDetailReadingTime">{{ article.reading_time_minutes }} min</span>
-          }
-        </div>
-        <h1 id="article-title">{{ article.title }}</h1>
-        <p class="article-detail__excerpt">{{ article.excerpt }}</p>
-      </header>
-
-      <article class="article-detail__content wrap">
+      <ng-template #rappel let-feuilleton>
+        <p class="recit__feuilleton">
+          <ng-container i18n="@@recitOnVousEnParlait"
+            >On vous en parlait le {{ feuilleton.date | jourDuSite: 'court' }}&nbsp;:</ng-container
+          >
+          {{ feuilleton.rappel }}
+        </p>
+      </ng-template>
+    } @else {
+      <article class="wrap section-pad">
         <div class="article-markdown" [innerHTML]="renderedContent"></div>
 
         @if (article.sources.length) {
           <section class="article-sources" aria-labelledby="article-sources-title">
-            <h2 id="article-sources-title" i18n="@@articleDetailSources">Sources</h2>
+            <h2 id="article-sources-title" class="h-lg" i18n="@@articleDetailSources">Sources</h2>
             <ul>
               @for (source of article.sources; track source.url) {
                 <li>
@@ -279,14 +261,16 @@
           </section>
         }
       </article>
-    </div>
-  }
+    }
+  </div>
+}
 
-  <div class="wrap">
+<div class="papier">
+  <div class="wrap section-pad">
     <app-newsletter-form />
   </div>
-</div>
 
-@if (article && !isLoading && !hasError) {
-  <app-articles-cta [title]="ctaTitle" [lead]="ctaLead" />
-}
+  @if (article) {
+    <app-articles-cta [title]="ctaTitle" [lead]="ctaLead" />
+  }
+</div>

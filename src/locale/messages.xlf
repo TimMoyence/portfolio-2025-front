@@ -1112,305 +1112,257 @@
           <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="articleDetailLoading" datatype="html">
-        <source> Chargement de l’article… </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">4,6</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articleDetailNotFound" datatype="html">
-        <source>Article introuvable</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">8,9</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">235</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="articleDetailBackToList" datatype="html">
         <source>Retour aux articles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">10,11</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articleDetailAllArticles" datatype="html">
-        <source>← Tous les articles</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">18,20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">252,254</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articleDetailMarque" datatype="html">
-        <source>Morning Brief</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">21,22</context>
+          <context context-type="linenumber">9,12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailMinutesDeLecture" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ article.reading_time_minutes }}"/> min de lecture </source>
+        <source><x id="INTERPOLATION" equiv-text="{{ article.reading_time_minutes }}"/> min de lecture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articleDetailAllArticles" datatype="html">
+        <source>Tous les articles</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
+          <context context-type="linenumber">27,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailSommaire" datatype="html">
         <source>Sommaire</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">39,41</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">49,50</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitBonjour" datatype="html">
         <source>Bonjour.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitPourquoi" datatype="html">
         <source> Pourquoi on en parle ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">91,92</context>
+          <context context-type="linenumber">90,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitContexte" datatype="html">
         <source>Contexte :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">95,96</context>
+          <context context-type="linenumber">94,95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitFaits" datatype="html">
         <source>Dans les faits :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">98,99</context>
+          <context context-type="linenumber">97,98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitEtMaintenant" datatype="html">
         <source> Et maintenant ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">120,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitEnBref" datatype="html">
         <source>En bref :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitEssayer" datatype="html">
         <source>Essayer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">176</context>
+          <context context-type="linenumber">175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitTraduitDe" datatype="html">
         <source>Traduit de <x id="INTERPOLATION" equiv-text="{{ citation.traduite_de }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">209,210</context>
+          <context context-type="linenumber">208,209</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recitOnVousEnParlait" datatype="html">
         <source>On vous en parlait le <x id="INTERPOLATION" equiv-text="{{ feuilleton.date | jourDuSite: &apos;court&apos; }}"/> :</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">243</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articleDetailReadingTime" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ article.reading_time_minutes }}"/> min</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">259,260</context>
+          <context context-type="linenumber">241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailSources" datatype="html">
         <source>Sources</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.html</context>
-          <context context-type="linenumber">271,273</context>
+          <context context-type="linenumber">252,254</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articlesListTitre" datatype="html">
+        <source>Journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articleDetailLoading" datatype="html">
+        <source>Chargement de l’article…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articleDetailNotFound" datatype="html">
+        <source>Article introuvable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailCtaTitle" datatype="html">
         <source>La bonne technologie commence par le bon problème.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailCtaLead" datatype="html">
         <source>Parlons de ce que cette veille peut changer concrètement dans votre activité.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailSommaireParties" datatype="html">
         <source><x id="nombre" equiv-text="this.parties.length"/> parties</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailTitreProvisoire" datatype="html">
         <source>Édition du Morning Brief</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailDescriptionProvisoire" datatype="html">
         <source>Une édition du Morning Brief : la veille IA de la nuit, triée, sourcée et expliquée.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">188</context>
+          <context context-type="linenumber">197</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articleDetailAbsenceDescription" datatype="html">
         <source>Cette édition du Morning Brief est introuvable ou momentanément indisponible.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/fiche/article-detail.component.ts</context>
-          <context context-type="linenumber">238</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListMarque" datatype="html">
-        <source>Morning Brief</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">6,7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListSectionTitle" datatype="html">
-        <source> Lire, comprendre, décider. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">8,10</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListDevise" datatype="html">
-        <source> La veille IA de la nuit, triée, sourcée et expliquée chaque matin. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">11,14</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListLoading" datatype="html">
         <source>Chargement des articles…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">16,18</context>
+          <context context-type="linenumber">6,8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListError" datatype="html">
         <source> Les articles seront disponibles dans un instant. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">19,21</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListALaUne" datatype="html">
-        <source>À la une</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">26,27</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListLireLEdition" datatype="html">
-        <source>Lire l’édition</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">36,37</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListArchives" datatype="html">
-        <source> Les éditions précédentes </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">48,50</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListLoadMoreError" datatype="html">
-        <source> Les éditions précédentes n’ont pas pu être chargées. Réessayez dans un instant. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">75,77</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListLoadingMore" datatype="html">
-        <source>Chargement…</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">87,88</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="articlesListLoadMore" datatype="html">
-        <source>Éditions précédentes</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">9,11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListEmpty" datatype="html">
         <source>La première édition arrive bientôt.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
-          <context context-type="linenumber">95,99</context>
+          <context context-type="linenumber">28,33</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="articlesListHeroTitreDebut" datatype="html">
-        <source>Des idées qui servent</source>
+      <trans-unit id="articlesListArchives" datatype="html">
+        <source> Les éditions précédentes </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
+          <context context-type="linenumber">36,38</context>
         </context-group>
-        <note priority="1" from="description">Titre des articles, première ligne</note>
       </trans-unit>
-      <trans-unit id="articlesListHeroTitreAccent" datatype="html">
-        <source>le terrain</source>
+      <trans-unit id="articlesListLoadMoreError" datatype="html">
+        <source> Les éditions précédentes n’ont pas pu être chargées. Réessayez dans un instant. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
+          <context context-type="linenumber">61,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articlesListLoadingMore" datatype="html">
+        <source>Chargement…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articlesListLoadMore" datatype="html">
+        <source>Éditions précédentes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
+          <context context-type="linenumber">75,77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articlesListIdees" datatype="html">
+        <source> Des idées qui servent <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>le terrain<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.html</context>
+          <context context-type="linenumber">86,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="articlesListDevise" datatype="html">
+        <source>Lire, comprendre, décider : la veille IA de la nuit, triée, sourcée et expliquée chaque matin.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">45</context>
         </context-group>
-        <note priority="1" from="description">Titre des articles, en accent</note>
       </trans-unit>
       <trans-unit id="articlesListHeroLead" datatype="html">
         <source>Une veille sourcée, transformée en décisions et en pistes concrètes pour les équipes qui veulent utiliser l’IA sans perdre le fil.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListCtaTitle" datatype="html">
         <source>On peut transformer une veille en outil utile.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="articlesListCtaLead" datatype="html">
         <source>Parlons de votre contexte, de vos usages et de ce qui mérite vraiment d’être automatisé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/articles/liste/articles-list.component.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="newsletterConfirmationTitre" datatype="html">
@@ -4483,28 +4435,28 @@
         <source>Le programme</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">97,98</context>
+          <context context-type="linenumber">92,93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.rejoindre" datatype="html">
         <source>Rejoindre avec un code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">102,104</context>
+          <context context-type="linenumber">97,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.aucune" datatype="html">
         <source> Aucune formation ne correspond à « <x id="INTERPOLATION" equiv-text="{{ texteCite() }}"/> » </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">114,115</context>
+          <context context-type="linenumber">109,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations.tout-afficher" datatype="html">
         <source> Tout afficher </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.html</context>
-          <context context-type="linenumber">122,124</context>
+          <context context-type="linenumber">117,119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="formations-list.commencer" datatype="html">
@@ -4533,7 +4485,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="formations.titre" datatype="html">
-        <source>Formations</source>
+        <source>Apprendre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/formations/catalogue/formations-list.component.ts</context>
           <context context-type="linenumber">87</context>
@@ -13334,35 +13286,35 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Réserver son vélo au bord du lac, à toute heure.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homePhareMaria" datatype="html">
         <source>Deux métiers, trois langues, une seule personne.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homePhareChais" datatype="html">
         <source>Chaque mouvement d’eau-de-vie, suivi lot par lot.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homePhareMusaium" datatype="html">
         <source>On photographie une œuvre. L’app en parle avec vous.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeTitre" datatype="html">
         <source>Le reflet exact de votre métier.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">71</context>
         </context-group>
         <note priority="1" from="description">Titre de l’accueil</note>
       </trans-unit>
@@ -13370,14 +13322,14 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Vos questions, avant de vous lancer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lieuNomDExemple" datatype="html">
         <source>Votre nom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">95</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
@@ -13410,42 +13362,42 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>J’enseigne aussi. Essayez.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">24,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeExerciceQuestion" datatype="html">
         <source> Une IA trie vos factures. Laquelle de ces deux règles pourrez-vous contrôler d’un coup d’œil ? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeExerciceExplication" datatype="html">
         <source>Écrivez une règle que vous pourriez appliquer vous-même, sans demander à l’IA ce qu’elle a compris.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">38,40</context>
+          <context context-type="linenumber">46,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeExerciceEgalite" datatype="html">
         <source>Autant l’une que l’autre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeExerciceJuste" datatype="html">
         <source>Oui, la seconde.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeExerciceReponse" datatype="html">
         <source>La seconde.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/recit/exercice.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="offreFormulesTitre" datatype="html">

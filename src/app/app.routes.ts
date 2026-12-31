@@ -154,6 +154,9 @@ export const routes: Routes = [
       import('./features/articles/fiche/article-detail.component').then(
         (m) => m.ArticleDetailComponent,
       ),
+    data: {
+      fond: 'nuit',
+    },
   },
   {
     path: 'offer',

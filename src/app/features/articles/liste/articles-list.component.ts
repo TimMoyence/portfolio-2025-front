@@ -40,17 +40,9 @@ function editionDuJournal(article: PublishedArticle): EditionDuJournal {
 })
 export class ArticlesListComponent {
   protected readonly titre: readonly MorceauDeTitre[] = [
-    {
-      texte: $localize`:Titre des articles, première ligne@@articlesListHeroTitreDebut:Des idées qui servent`,
-    },
-    {
-      texte: $localize`:Titre des articles, en accent@@articlesListHeroTitreAccent:le terrain`,
-      accent: true,
-      aLaLigne: true,
-    },
-    { texte: '.' },
+    { texte: $localize`:@@articlesListTitre:Journal` },
   ];
-
+  protected readonly devise = $localize`:@@articlesListDevise:Lire, comprendre, décider\u00a0: la veille IA de la nuit, triée, sourcée et expliquée chaque matin.`;
   protected readonly heroLead = $localize`:@@articlesListHeroLead:Une veille sourcée, transformée en décisions et en pistes concrètes pour les équipes qui veulent utiliser l’IA sans perdre le fil.`;
   protected readonly ctaTitle = $localize`:@@articlesListCtaTitle:On peut transformer une veille en outil utile.`;
   protected readonly ctaLead = $localize`:@@articlesListCtaLead:Parlons de votre contexte, de vos usages et de ce qui mérite vraiment d’être automatisé.`;

@@ -116,6 +116,10 @@ p {
     display: none;
   }
 
+  .hero-texte {
+    animation: none;
+  }
+
   .hero-texte,
   h1 {
     color: var(--text-strong);
