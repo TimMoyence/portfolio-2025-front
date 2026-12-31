@@ -13,7 +13,7 @@ import { SeoManagerComponent } from './shared/components/seo-manager.component';
 import { SessionRetryComponent } from './shared/components/auth/session-retry/session-retry.component';
 import { SkipLinkComponent } from './shared/components/skip-link.component';
 
-type FondDePage = 'nuit' | 'feuille' | 'jour';
+type FondDePage = 'nuit' | 'jour';
 
 function donneesDeLaPage(racine: ActivatedRouteSnapshot): Data {
   let route = racine;
@@ -26,7 +26,7 @@ function donneesDeLaPage(racine: ActivatedRouteSnapshot): Data {
 const porteLaCoquille = (donnees: Data): boolean => donnees['coquille'] !== false;
 
 const fondDeLaPage = (donnees: Data): FondDePage =>
-  porteLaCoquille(donnees) ? ((donnees['fond'] as FondDePage | undefined) ?? 'feuille') : 'jour';
+  (donnees['fond'] as FondDePage | undefined) ?? 'jour';
 
 @Component({
   selector: 'app-root',

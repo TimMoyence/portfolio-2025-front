@@ -1,26 +1,22 @@
 @use '../../../../../styles-shared/composants/lists';
+@use '../../../../../styles-shared/composants/segments';
 @use '../../lecture';
 
 .hypothese,
 .refaire {
-  @include lecture.carte;
-  @include lecture.vitre;
   display: grid;
   gap: var(--s-3);
   min-width: 0;
 }
 
 .refaire {
-  margin-top: var(--s-3);
+  @include lecture.filet;
+  margin-top: var(--s-4);
 }
 
 .hypothese,
 .refaire {
-  @include lecture.deux-colonnes {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--s-4);
-    align-items: start;
-  }
+  @include lecture.cote-a-cote;
 }
 
 .hypothese__cas,
@@ -57,12 +53,11 @@
   min-width: 0;
 
   section {
-    @include lecture.lisere;
-    padding: 0.75rem 1rem;
+    @include lecture.filet;
   }
 
   section:last-child {
-    border-left-color: var(--teal-deep);
+    border-top-color: var(--text-strong);
   }
 
   h3 {
@@ -94,6 +89,13 @@ p {
   @include lecture.paragraphe;
 }
 
+@include lecture.deux-colonnes {
+  .hypothese .hypothese__cas > p {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    line-height: 1.45;
+  }
+}
+
 .hypothese__echange {
   @include lists.list-reset;
   display: grid;
@@ -103,14 +105,13 @@ p {
     @include lecture.paragraphe;
     justify-self: start;
     max-width: 90%;
-    padding: 0.6rem 0.9rem;
-    border-radius: var(--r);
-    background: var(--bg);
+    padding-block: 0.6rem;
   }
 
   li[data-de='lecteur'] {
     justify-self: end;
-    background: var(--embrun);
+    padding-inline: 0.9rem;
+    background: var(--surface);
   }
 
   b {
@@ -127,7 +128,6 @@ p {
 
   pre {
     @include lecture.piece;
-    background: var(--bg);
   }
 }
 
@@ -155,7 +155,7 @@ p {
   }
 
   input {
-    accent-color: var(--teal-deep);
+    accent-color: var(--text-strong);
   }
 }
 
@@ -205,16 +205,11 @@ p {
 .hypothese__resultat {
   display: grid;
   gap: var(--s-2);
-  padding-left: var(--s-3);
-  border-left: 3px solid var(--gold-deep);
-
-  &[data-issue='confirme'] {
-    border-left-color: var(--teal-deep);
-  }
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--text-strong);
 
   @media (max-width: 44.99rem) {
     gap: 0.4rem;
-    padding-left: 0.75rem;
 
     p {
       font-size: 1rem;
@@ -237,10 +232,11 @@ p {
 
 .hypothese__issue,
 .refaire__verdict {
+  @include lecture.titre-lu;
   color: var(--text-strong);
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
 }
 
 .hypothese__effet strong {
@@ -287,6 +283,6 @@ p {
   gap: var(--s-2);
 
   [aria-pressed='true'] {
-    @include lecture.choisi;
+    @include segments.choisi;
   }
 }

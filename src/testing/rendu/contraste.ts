@@ -41,9 +41,6 @@ export function rapportDeContraste(avant: string, arriere: string): number {
   return (claire + 0.05) / (sombre + 0.05);
 }
 
-export const couleursDe = (texte: string): readonly string[] =>
-  texte.match(/rgba?\([^)]+\)/g) ?? [];
-
 export const alphaDe = (couleur: string): number => canauxDe(couleur)[3];
 
 export function poserSur(dessus: string, dessous: string): string {

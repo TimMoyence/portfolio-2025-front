@@ -1,5 +1,6 @@
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
 @use '../../../styles-shared/composants/cartes';
+@use '../../../styles-shared/composants/segments';
 @use '../../../styles-shared/composants/survol';
 
 :host {
@@ -53,9 +54,7 @@
   cursor: pointer;
 
   &[aria-pressed='true'] {
-    border-color: var(--text-strong);
-    background: var(--accent);
-    color: var(--on-accent);
+    @include segments.choisi;
 
     .nombre {
       color: inherit;

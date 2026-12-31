@@ -1,345 +1,361 @@
 @for (lecture of [lecture()]; track lecture.slug + lecture.passe) {
   @let contenu = lecture.contenu;
-  <article class="formation wrap">
-    <header class="formation__entete" [class.formation__entete--reduite]="courante() > 1">
-      <a class="link-arrow" routerLink="/formations">
-        <span aria-hidden="true">←</span>
-        <ng-container i18n="@@formation.retour">Toutes les formations</ng-container>
-      </a>
-      <h1 class="h-xl">{{ contenu.titre }}</h1>
-      <p class="lead" [hidden]="courante() > 1">{{ contenu.accroche }}</p>
-      <p class="formation__signature" [hidden]="courante() > 1">
-        <a routerLink="/presentation">Tim Moyence</a> · {{ duree() }} ·
-        <ng-container i18n="@@formation.relue">relu le</ng-container>
-        <time [attr.datetime]="relueLe()"> {{ relueLe() | dateDuSite }}</time>
-      </p>
+  <article class="formation">
+    <header
+      class="formation__entete tete-de-nuit"
+      [class.formation__entete--reduite]="courante() > 1"
+    >
+      <div class="wrap">
+        <a class="link-arrow" routerLink="/formations">
+          <span aria-hidden="true">←</span>
+          <ng-container i18n="@@formation.retour">Toutes les formations</ng-container>
+        </a>
+        <h1 class="h-xl">{{ contenu.titre }}</h1>
+        <p class="lead" [hidden]="courante() > 1">{{ contenu.accroche }}</p>
+        <p class="formation__signature" [hidden]="courante() > 1">
+          <a routerLink="/presentation">Tim Moyence</a> · {{ duree() }} ·
+          <ng-container i18n="@@formation.relue">relu le</ng-container>
+          <time [attr.datetime]="relueLe()"> {{ relueLe() | dateDuSite }}</time>
+        </p>
+      </div>
     </header>
 
-    <app-repere [etapes]="etapes()" [courante]="courante()" [minutes]="minutes()" />
+    <div class="papier">
+      <div class="wrap formation__corps">
+        <app-repere [etapes]="etapes()" [courante]="courante()" [minutes]="minutes()" />
 
-    <section class="partie" [appEtape]="1" [affichee]="affichee()">
-      <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.promesse">
-        À la fin, vous saurez
-      </h2>
-      <div class="partie__texte">
-        @if (progres().etape > 1) {
-          <div class="depart__actions">
-            <a
-              class="btn btn-teal"
-              [routerLink]="[]"
-              [fragment]="fragment(progres().etape)"
-              queryParamsHandling="preserve"
-            >
-              @if (progres().etape === etapes().length) {
-                <ng-container i18n="@@reprise.bilan">Revoir mon bilan</ng-container>
-              } @else {
-                <ng-container i18n="@@reprise.etape"
-                  >Reprendre à l’étape {{ progres().etape }}</ng-container
+        <section class="partie" [appEtape]="1" [affichee]="affichee()">
+          <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.promesse">
+            À la fin, vous saurez
+          </h2>
+          <div class="partie__texte">
+            @if (progres().etape > 1) {
+              <div class="depart__actions">
+                <a
+                  class="btn btn-teal"
+                  [routerLink]="[]"
+                  [fragment]="fragment(progres().etape)"
+                  queryParamsHandling="preserve"
                 >
+                  @if (progres().etape === etapes().length) {
+                    <ng-container i18n="@@reprise.bilan">Revoir mon bilan</ng-container>
+                  } @else {
+                    <ng-container i18n="@@reprise.etape"
+                      >Reprendre à l’étape {{ progres().etape }}</ng-container
+                    >
+                  }
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  (click)="effacer()"
+                  i18n="@@reprise.recommencer"
+                >
+                  Recommencer
+                </button>
+              </div>
+            }
+            <ul class="formation__liste">
+              @for (promesse of contenu.promesses; track promesse) {
+                <li>{{ promesse }}</li>
               }
-            </a>
+            </ul>
+            @if (contenu.cas) {
+              <p i18n="@@hypotheses.consigne.reponse">
+                Posez votre hypothèse, puis lisez la réponse&nbsp;: chaque résultat s’ouvre sous
+                votre réponse. Rien n’est noté.
+              </p>
+            } @else {
+              <p i18n="@@hypotheses.consigne">
+                Posez votre hypothèse, puis lisez la mesure&nbsp;: chaque résultat s’ouvre sous
+                votre réponse. Rien n’est noté.
+              </p>
+            }
+            <p class="depart__note" i18n="@@hypothese.promesse">
+              Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans
+              savoir de qui il s’agit, si une réponse est juste avant et après.
+            </p>
+            @if (progres().etape === 1) {
+              <div class="depart__actions">
+                <a
+                  class="btn btn-teal"
+                  [routerLink]="[]"
+                  [fragment]="fragment(2)"
+                  queryParamsHandling="preserve"
+                  i18n="@@etapes.commencer"
+                  >Commencer</a
+                >
+              </div>
+            }
+          </div>
+        </section>
+
+        <app-hypotheses
+          [hypotheses]="contenu.hypotheses"
+          [affichee]="affichee()"
+          [revue]="revue()"
+          [passages]="progres().passages"
+          [decisions]="progres().decisions"
+          (passagesChange)="garder({ passages: $event })"
+          (decisionsChange)="garder({ decisions: $event })"
+          (refait)="compter($event)"
+        />
+
+        <section class="partie" [appEtape]="numeroDe('atelier')" [affichee]="affichee()">
+          <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.atelier">
+            À vous de jouer
+          </h2>
+          <app-atelier
+            [slug]="slug()"
+            [etats]="progres().criteres.atelier"
+            (fini)="noter('atelier', $event)"
+          />
+          @if (refaireOuvert()) {
+            <h3 class="partie__nom" i18n="@@formation.partie.refaire">À vous de refaire</h3>
+            <app-atelier
+              [slug]="slugDuRefaire()"
+              [etats]="progres().criteres.refaire"
+              (fini)="noter('refaire', $event)"
+            />
+          }
+        </section>
+
+        @if (contenu.cas; as cas) {
+          <section class="partie cas" [appEtape]="numeroDe('cas')" [affichee]="affichee()">
+            <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.cas">Le cas réel</h2>
+            <div class="partie__texte">
+              <h3>{{ cas.titre }}</h3>
+              <time class="cas__date" [attr.datetime]="cas.date">{{ cas.date | dateDuSite }}</time>
+              @for (paragraphe of cas.avant; track paragraphe) {
+                <p>{{ paragraphe }}</p>
+              }
+              <figure class="cas__piece">
+                <figcaption>{{ cas.piece.titre }}</figcaption>
+                <pre tabindex="0"><code>{{ cas.piece.texte }}</code></pre>
+              </figure>
+              @for (paragraphe of cas.apres; track paragraphe) {
+                <p>{{ paragraphe }}</p>
+              }
+              @if (cas.lien; as lien) {
+                @if (lien.adresse.startsWith('/')) {
+                  <a class="link-arrow" [routerLink]="lien.adresse">{{ lien.libelle }}</a>
+                } @else {
+                  <a
+                    class="link-arrow"
+                    [href]="lien.adresse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ lien.libelle }}</a
+                  >
+                }
+              }
+            </div>
+          </section>
+        }
+
+        @if (contenu.explication; as explication) {
+          <section class="partie" [appEtape]="numeroDe('comprendre')" [affichee]="affichee()">
+            <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.explication">
+              Pourquoi ça marche
+            </h2>
+            <div class="partie__texte">
+              @for (passage of explication; track passage.titre) {
+                <h3>{{ passage.titre }}</h3>
+                @for (paragraphe of passage.paragraphes; track paragraphe) {
+                  <p>{{ paragraphe }}</p>
+                }
+                @if (passage.points; as points) {
+                  <ul class="formation__liste">
+                    @for (point of points; track point) {
+                      <li>{{ point }}</li>
+                    }
+                  </ul>
+                }
+                @if (passage.tableau; as tableau) {
+                  <table class="mesures">
+                    <caption>
+                      {{
+                        tableau.legende
+                      }}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ tableau.sujet }}</th>
+                        @for (entete of tableau.noms; track entete) {
+                          <th scope="col">{{ entete }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (ligne of tableau.lignes; track ligne.intitule) {
+                        <tr>
+                          <th scope="row">{{ ligne.intitule }}</th>
+                          @for (note of ligne.notes; track $index) {
+                            <td>{{ note | noteDuSite }}</td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                }
+                @if (passage.saisie) {
+                  <app-vos-chiffres />
+                }
+              }
+            </div>
+          </section>
+        }
+
+        <section class="bilan" [appEtape]="numeroDe('bilan')" [affichee]="affichee()">
+          <h2 class="bilan__nom" tabindex="-1" i18n="@@formation.partie.bilan">Bilan</h2>
+          <app-bilan [lecture]="lecture" [progres]="progres()" (revoir)="revue.set($event)" />
+
+          <section class="partie">
+            <h3 class="partie__nom" i18n="@@formation.partie.methode">La méthode à copier</h3>
+            <div class="partie__texte">
+              <p>{{ contenu.methode.mode }}</p>
+              <pre class="methode" tabindex="0"><code>{{ contenu.methode.aCopier }}</code></pre>
+              <button type="button" class="btn btn-ghost" (click)="copier(contenu.methode.aCopier)">
+                <span aria-live="polite">{{ libelleDeCopie(contenu.methode.aCopier) }}</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="partie">
+            <h3 class="partie__nom" i18n="@@formation.partie.limites">
+              Ce que cette méthode ne fait pas
+            </h3>
+            <div class="partie__texte">
+              <details class="repli">
+                <summary i18n="@@formation.limites.voir">Voir les limites</summary>
+                <ul class="formation__liste">
+                  @for (limite of contenu.limites; track limite) {
+                    <li>{{ limite }}</li>
+                  }
+                </ul>
+              </details>
+            </div>
+          </section>
+
+          <section class="partie">
+            <h3 class="partie__nom" i18n="@@formation.partie.sources">Sources</h3>
+            <div class="partie__texte">
+              <details class="repli sources">
+                <summary>
+                  @if (contenu.cas) {
+                    <ng-container i18n="@@formation.sources.voirLesSources"
+                      >Voir les sources</ng-container
+                    >
+                  } @else {
+                    <ng-container i18n="@@formation.sources.voir"
+                      >Voir les études citées&nbsp;: leurs titres donnent des réponses</ng-container
+                    >
+                  }
+                </summary>
+                <ul class="formation__liste">
+                  @for (source of sources(); track source.lien) {
+                    <li class="source">
+                      <a
+                        [href]="source.lien"
+                        [attr.lang]="contenu.cas ? null : 'en'"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ source.titre }}</a
+                      >,
+                      @if (source.nature === 'publie') {
+                        <ng-container i18n="@@formation.source.publiee">publié le</ng-container>
+                      } @else {
+                        <ng-container i18n="@@formation.source.consultee">consulté le</ng-container>
+                      }
+                      <time [attr.datetime]="source.date"> {{ source.date | dateDuSite }}</time>
+                    </li>
+                  }
+                </ul>
+              </details>
+            </div>
+          </section>
+
+          <section class="suivante">
+            <h3 class="suivante__nom" i18n="@@bilan.suite">Et après</h3>
+            <div class="partie__texte">
+              @if (suivante(); as suivante) {
+                <p i18n="@@bilan.suivante">La formation suivante pour le même public&nbsp;:</p>
+                <a class="link-arrow" [routerLink]="suivante.lien">{{ suivante.titre }}</a>
+              } @else {
+                <p i18n="@@bilan.derniere">
+                  C’est la dernière formation pour ce public. Il en existe pour d’autres&nbsp;:
+                </p>
+                <ul class="formation__liste">
+                  @for (autre of autresPublics(); track autre.id) {
+                    <li>
+                      <a
+                        class="link-arrow"
+                        routerLink="/formations/digitale"
+                        [queryParams]="{ public: autre.id }"
+                        >{{ autre.nom }}</a
+                      >
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </section>
+
+          <div class="effacer">
+            <p i18n="@@reprise.garde">
+              Ce navigateur garde votre progression pour que vous puissiez la reprendre, jamais le
+              texte de vos ateliers.
+            </p>
             <button
               type="button"
               class="btn btn-ghost"
               (click)="effacer()"
-              i18n="@@reprise.recommencer"
+              i18n="@@reprise.effacer"
             >
-              Recommencer
+              Tout effacer
             </button>
           </div>
-        }
-        <ul class="formation__liste">
-          @for (promesse of contenu.promesses; track promesse) {
-            <li>{{ promesse }}</li>
-          }
-        </ul>
-        @if (contenu.cas) {
-          <p i18n="@@hypotheses.consigne.reponse">
-            Posez votre hypothèse, puis lisez la réponse&nbsp;: chaque résultat s’ouvre sous votre
-            réponse. Rien n’est noté.
-          </p>
-        } @else {
-          <p i18n="@@hypotheses.consigne">
-            Posez votre hypothèse, puis lisez la mesure&nbsp;: chaque résultat s’ouvre sous votre
-            réponse. Rien n’est noté.
-          </p>
-        }
-        <p class="depart__note" i18n="@@hypothese.promesse">
-          Vos réponses aux hypothèses restent dans ce navigateur. Le site compte seulement, sans
-          savoir de qui il s’agit, si une réponse est juste avant et après.
-        </p>
-        @if (progres().etape === 1) {
-          <div class="depart__actions">
-            <a
-              class="btn btn-teal"
-              [routerLink]="[]"
-              [fragment]="fragment(2)"
-              queryParamsHandling="preserve"
-              i18n="@@etapes.commencer"
-              >Commencer</a
-            >
-          </div>
-        }
-      </div>
-    </section>
 
-    <app-hypotheses
-      [hypotheses]="contenu.hypotheses"
-      [affichee]="affichee()"
-      [revue]="revue()"
-      [passages]="progres().passages"
-      [decisions]="progres().decisions"
-      (passagesChange)="garder({ passages: $event })"
-      (decisionsChange)="garder({ decisions: $event })"
-      (refait)="compter($event)"
-    />
-
-    <section class="partie" [appEtape]="numeroDe('atelier')" [affichee]="affichee()">
-      <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.atelier">À vous de jouer</h2>
-      <app-atelier
-        [slug]="slug()"
-        [etats]="progres().criteres.atelier"
-        (fini)="noter('atelier', $event)"
-      />
-      @if (refaireOuvert()) {
-        <h3 class="partie__nom" i18n="@@formation.partie.refaire">À vous de refaire</h3>
-        <app-atelier
-          [slug]="slugDuRefaire()"
-          [etats]="progres().criteres.refaire"
-          (fini)="noter('refaire', $event)"
-        />
-      }
-    </section>
-
-    @if (contenu.cas; as cas) {
-      <section class="partie cas" [appEtape]="numeroDe('cas')" [affichee]="affichee()">
-        <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.cas">Le cas réel</h2>
-        <div class="partie__texte">
-          <h3>{{ cas.titre }}</h3>
-          <time class="cas__date" [attr.datetime]="cas.date">{{ cas.date | dateDuSite }}</time>
-          @for (paragraphe of cas.avant; track paragraphe) {
-            <p>{{ paragraphe }}</p>
-          }
-          <figure class="cas__piece">
-            <figcaption>{{ cas.piece.titre }}</figcaption>
-            <pre tabindex="0"><code>{{ cas.piece.texte }}</code></pre>
-          </figure>
-          @for (paragraphe of cas.apres; track paragraphe) {
-            <p>{{ paragraphe }}</p>
-          }
-          @if (cas.lien; as lien) {
-            @if (lien.adresse.startsWith('/')) {
-              <a class="link-arrow" [routerLink]="lien.adresse">{{ lien.libelle }}</a>
-            } @else {
-              <a
-                class="link-arrow"
-                [href]="lien.adresse"
-                target="_blank"
-                rel="noopener noreferrer"
-                >{{ lien.libelle }}</a
-              >
-            }
-          }
-        </div>
-      </section>
-    }
-
-    @if (contenu.explication; as explication) {
-      <section class="partie" [appEtape]="numeroDe('comprendre')" [affichee]="affichee()">
-        <h2 class="partie__nom" tabindex="-1" i18n="@@formation.partie.explication">
-          Pourquoi ça marche
-        </h2>
-        <div class="partie__texte">
-          @for (passage of explication; track passage.titre) {
-            <h3>{{ passage.titre }}</h3>
-            @for (paragraphe of passage.paragraphes; track paragraphe) {
-              <p>{{ paragraphe }}</p>
-            }
-            @if (passage.points; as points) {
-              <ul class="formation__liste">
-                @for (point of points; track point) {
-                  <li>{{ point }}</li>
-                }
-              </ul>
-            }
-            @if (passage.tableau; as tableau) {
-              <table class="mesures">
-                <caption>
-                  {{
-                    tableau.legende
-                  }}
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{{ tableau.sujet }}</th>
-                    @for (entete of tableau.noms; track entete) {
-                      <th scope="col">{{ entete }}</th>
-                    }
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (ligne of tableau.lignes; track ligne.intitule) {
-                    <tr>
-                      <th scope="row">{{ ligne.intitule }}</th>
-                      @for (note of ligne.notes; track $index) {
-                        <td>{{ note | noteDuSite }}</td>
-                      }
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            }
-            @if (passage.saisie) {
-              <app-vos-chiffres />
-            }
-          }
-        </div>
-      </section>
-    }
-
-    <section class="bilan" [appEtape]="numeroDe('bilan')" [affichee]="affichee()">
-      <h2 class="bilan__nom" tabindex="-1" i18n="@@formation.partie.bilan">Bilan</h2>
-      <app-bilan [lecture]="lecture" [progres]="progres()" (revoir)="revue.set($event)" />
-
-      <section class="partie">
-        <h3 class="partie__nom" i18n="@@formation.partie.methode">La méthode à copier</h3>
-        <div class="partie__texte">
-          <p>{{ contenu.methode.mode }}</p>
-          <pre class="methode" tabindex="0"><code>{{ contenu.methode.aCopier }}</code></pre>
-          <button type="button" class="btn btn-ghost" (click)="copier(contenu.methode.aCopier)">
-            <span aria-live="polite">{{ libelleDeCopie(contenu.methode.aCopier) }}</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="partie">
-        <h3 class="partie__nom" i18n="@@formation.partie.limites">
-          Ce que cette méthode ne fait pas
-        </h3>
-        <div class="partie__texte">
-          <details class="repli">
-            <summary i18n="@@formation.limites.voir">Voir les limites</summary>
-            <ul class="formation__liste">
-              @for (limite of contenu.limites; track limite) {
-                <li>{{ limite }}</li>
-              }
-            </ul>
-          </details>
-        </div>
-      </section>
-
-      <section class="partie">
-        <h3 class="partie__nom" i18n="@@formation.partie.sources">Sources</h3>
-        <div class="partie__texte">
-          <details class="repli sources">
-            <summary>
-              @if (contenu.cas) {
-                <ng-container i18n="@@formation.sources.voirLesSources"
-                  >Voir les sources</ng-container
-                >
-              } @else {
-                <ng-container i18n="@@formation.sources.voir"
-                  >Voir les études citées&nbsp;: leurs titres donnent des réponses</ng-container
-                >
-              }
-            </summary>
-            <ul class="formation__liste">
-              @for (source of sources(); track source.lien) {
-                <li class="source">
-                  <a
-                    [href]="source.lien"
-                    [attr.lang]="contenu.cas ? null : 'en'"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{ source.titre }}</a
-                  >,
-                  @if (source.nature === 'publie') {
-                    <ng-container i18n="@@formation.source.publiee">publié le</ng-container>
-                  } @else {
-                    <ng-container i18n="@@formation.source.consultee">consulté le</ng-container>
-                  }
-                  <time [attr.datetime]="source.date"> {{ source.date | dateDuSite }}</time>
-                </li>
-              }
-            </ul>
-          </details>
-        </div>
-      </section>
-
-      <section class="suivante">
-        <h3 class="suivante__nom" i18n="@@bilan.suite">Et après</h3>
-        <div class="partie__texte">
-          @if (suivante(); as suivante) {
-            <p i18n="@@bilan.suivante">La formation suivante pour le même public&nbsp;:</p>
-            <a class="link-arrow" [routerLink]="suivante.lien">{{ suivante.titre }}</a>
-          } @else {
-            <p i18n="@@bilan.derniere">
-              C’est la dernière formation pour ce public. Il en existe pour d’autres&nbsp;:
+          <footer class="formation__fin">
+            <p i18n="@@formation.fin">
+              Je construis ces outils et je forme les équipes qui s’en servent. Si vous avez une
+              tâche précise en tête, décrivez-la-moi.
             </p>
-            <ul class="formation__liste">
-              @for (autre of autresPublics(); track autre.id) {
-                <li>
-                  <a
-                    class="link-arrow"
-                    routerLink="/formations/digitale"
-                    [queryParams]="{ public: autre.id }"
-                    >{{ autre.nom }}</a
-                  >
-                </li>
-              }
-            </ul>
-          }
-        </div>
-      </section>
+            <a class="btn btn-teal" routerLink="/contact" i18n="@@formation.contact"
+              >Me décrire votre tâche</a
+            >
+          </footer>
+        </section>
 
-      <div class="effacer">
-        <p i18n="@@reprise.garde">
-          Ce navigateur garde votre progression pour que vous puissiez la reprendre, jamais le texte
-          de vos ateliers.
-        </p>
-        <button type="button" class="btn btn-ghost" (click)="effacer()" i18n="@@reprise.effacer">
-          Tout effacer
-        </button>
-      </div>
-
-      <footer class="formation__fin">
-        <p i18n="@@formation.fin">
-          Je construis ces outils et je forme les équipes qui s’en servent. Si vous avez une tâche
-          précise en tête, décrivez-la-moi.
-        </p>
-        <a class="btn btn-teal" routerLink="/contact" i18n="@@formation.contact"
-          >Me décrire votre tâche</a
-        >
-      </footer>
-    </section>
-
-    @if (affichee() !== null && courante() > 1) {
-      <nav class="etapes" aria-label="Changer d’étape" i18n-aria-label="@@etapes.navigation">
-        <a
-          class="btn btn-ghost"
-          [routerLink]="[]"
-          [fragment]="fragment(courante() - 1)"
-          queryParamsHandling="preserve"
-          i18n="@@etapes.precedent"
-          >Précédent</a
-        >
-        @if (courante() < etapes().length) {
-          <a
-            class="btn"
-            [class.btn-teal]="faite()"
-            [class.btn-ghost]="!faite()"
-            [routerLink]="[]"
-            [fragment]="fragment(courante() + 1)"
-            queryParamsHandling="preserve"
-          >
-            @if (faite()) {
-              <ng-container i18n="@@etapes.continuer">Continuer</ng-container>
-            } @else {
-              <ng-container i18n="@@etapes.passer">Passer</ng-container>
+        @if (affichee() !== null && courante() > 1) {
+          <nav class="etapes" aria-label="Changer d’étape" i18n-aria-label="@@etapes.navigation">
+            <a
+              class="btn btn-ghost"
+              [routerLink]="[]"
+              [fragment]="fragment(courante() - 1)"
+              queryParamsHandling="preserve"
+              i18n="@@etapes.precedent"
+              >Précédent</a
+            >
+            @if (courante() < etapes().length) {
+              <a
+                class="btn"
+                [class.btn-teal]="faite()"
+                [class.btn-ghost]="!faite()"
+                [routerLink]="[]"
+                [fragment]="fragment(courante() + 1)"
+                queryParamsHandling="preserve"
+              >
+                @if (faite()) {
+                  <ng-container i18n="@@etapes.continuer">Continuer</ng-container>
+                } @else {
+                  <ng-container i18n="@@etapes.passer">Passer</ng-container>
+                }
+              </a>
             }
-          </a>
+          </nav>
         }
-      </nav>
-    }
+      </div>
+    </div>
   </article>
 }

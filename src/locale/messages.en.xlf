@@ -16985,8 +16985,8 @@ All the tests should pass.</target>
     </unit>
     <unit id="termsProprieteScene">
       <segment>
-        <source> Le moteur et les passants du quai sont sous licence MIT : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;/assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">licences de la scène 3D</pc>. </source>
-        <target>The engine and the passers-by on the quay are under the MIT licence: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;/assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">3D scene licences</pc>.</target>
+        <source> Le moteur et les passants du quai sont sous licence MIT : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">licences de la scène 3D</pc>. </source>
+        <target>The engine and the passers-by on the quay are under the MIT licence: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">3D scene licences</pc>.</target>
       </segment>
     </unit>
   </file>

@@ -2,7 +2,7 @@
 @use '../lecture';
 
 .chiffres {
-  @include lecture.carte;
+  @include lecture.filet;
   display: grid;
   gap: var(--s-3);
   margin-top: var(--s-4);

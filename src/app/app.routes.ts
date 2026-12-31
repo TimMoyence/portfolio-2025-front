@@ -110,6 +110,7 @@ export const routes: Routes = [
       import('./features/formations/progres/progres.component').then((m) => m.ProgresComponent),
     data: {
       seoKey: 'formations-progres',
+      fond: 'nuit',
     },
   },
   {
@@ -248,6 +249,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: `formations-${slug}`,
+      fond: 'nuit',
       slug,
     },
   })),
@@ -307,7 +309,6 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-synthese',
-      fond: 'jour',
     },
   },
   {

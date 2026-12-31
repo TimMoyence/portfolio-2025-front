@@ -16,15 +16,10 @@ const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
 
 const titre = (page: Page) => page.locator('main h1, main h2').first();
 
-const fondDuTitre = (page: Page): Promise<string> =>
-  page.locator('main').evaluate((main) => {
-    const fondOpaque = (e: Element | null): string => {
-      if (e === null) return 'aucun fond';
-      const fond = getComputedStyle(e).backgroundColor;
-      return fond.startsWith('rgb(') ? fond : fondOpaque(e.parentElement);
-    };
-    return fondOpaque(main.querySelector('h1') ?? main.querySelector('h2'));
-  });
+const PAPIER = 'rgb(236, 239, 240)';
+
+const hautDuPapier = (page: Page): Promise<number> =>
+  page.locator('main .papier').evaluate((papier) => papier.getBoundingClientRect().top);
 
 const auBas = (page: Page): Promise<void> =>
   page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
@@ -36,39 +31,39 @@ const inchangee = async (page: Page): Promise<void> => {
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-test.describe('NTE-2 · la lecture sur une feuille claire', () => {
+test.describe('NTE-2 · la lecture sur papier clair', () => {
   test.describe('pages de lecture', () => {
     test.beforeEach(async ({ page }) => {
       await intercepterApi(page, servirSansContenu);
     });
 
     for (const chemin of PAGES_DE_LECTURE) {
-      test(`NTE-2 · ${chemin} à 1440 px : feuille claire, nuit de part et d'autre`, async ({
+      test(`NTE-2 · ${chemin} à 1440 px : titre sur la nuit, papier sur toute la largeur`, async ({
         page,
       }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await ouvrirEtParcourir(page, chemin);
-        const milieu = (await basDuMenu(page)) + 200;
+        const lecture = (await hautDuPapier(page)) + 60;
 
         await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
-        expect(await fondDuTitre(page)).toBe(BLANC_FROID);
-        expect([await fondA(page, 3, milieu), await fondA(page, 1425, milieu)]).toEqual([
-          NUIT,
-          NUIT,
+        expect(await fondA(page, 3, (await basDuMenu(page)) + 40)).toBe(NUIT);
+        expect([await fondA(page, 3, lecture), await fondA(page, 1425, lecture)]).toEqual([
+          PAPIER,
+          PAPIER,
         ]);
         expect(await page.locator('app-root').evaluate(contrastesInsuffisants)).toEqual([]);
       });
 
-      test(`NTE-2 · ${chemin} à 390 px : feuille sur toute la largeur, nuit sous le menu et au pied`, async ({
+      test(`NTE-2 · ${chemin} à 390 px : papier sur toute la largeur, nuit sous le menu et au pied`, async ({
         page,
       }) => {
         await page.setViewportSize({ width: 390, height: 844 });
         await ouvrirEtParcourir(page, chemin);
-        const milieu = (await basDuMenu(page)) + 200;
+        const lecture = (await hautDuPapier(page)) + 60;
 
-        expect([await fondA(page, 1, milieu), await fondA(page, 388, milieu)]).toEqual([
-          BLANC_FROID,
-          BLANC_FROID,
+        expect([await fondA(page, 1, lecture), await fondA(page, 388, lecture)]).toEqual([
+          PAPIER,
+          PAPIER,
         ]);
         expect(await fondA(page, 195, 5)).toBe(NUIT);
         await auBas(page);
@@ -77,17 +72,18 @@ test.describe('NTE-2 · la lecture sur une feuille claire', () => {
       });
     }
 
-    test('NTE-2 · une formation défilée de 30 px puis de 600 px : le menu reste clair sur nuit', async ({
+    test('NTE-2 · une formation défilée de 30 px puis de 900 px : le menu se lit sur la nuit puis sur le papier', async ({
       page,
     }) => {
       await ouvrirEtParcourir(page, '/formations/prompt-grand-public');
-      for (const y of [30, 600]) {
+      const menu = page.locator('nav.asili-nav');
+      for (const [y, surPapier] of [
+        [30, 0],
+        [900, 1],
+      ]) {
         await defilerA(page, y);
-        const fond = await page
-          .locator('nav.asili-nav')
-          .evaluate((menu) => getComputedStyle(menu).backgroundColor);
-        expect(fond, `${y} px`).not.toBe('rgba(0, 0, 0, 0)');
-        expect(await page.locator('nav.asili-nav').evaluate(contrastesInsuffisants)).toEqual([]);
+        await expect(page.locator('nav.asili-nav.sur-papier')).toHaveCount(surPapier);
+        expect(await menu.evaluate(contrastesInsuffisants), `${y} px`).toEqual([]);
       }
       await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
     });

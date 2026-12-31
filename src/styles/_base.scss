@@ -165,25 +165,6 @@
   display: flow-root;
   padding-top: var(--sous-le-menu);
 }
-[data-fond='feuille'] {
-  .feuille,
-  main > router-outlet + :not(:has(.feuille)) {
-    display: flow-root;
-    max-width: calc(var(--maxw) + 5rem);
-    margin: 0 auto var(--s-5);
-    background: var(--bg);
-    border-radius: var(--r-lg);
-    overflow: clip;
-  }
-}
-.feuille {
-  padding-bottom: var(--s-4);
-}
-@media screen {
-  [data-fond='feuille'] {
-    background: var(--night);
-  }
-}
 @media print {
   *,
   *::before,

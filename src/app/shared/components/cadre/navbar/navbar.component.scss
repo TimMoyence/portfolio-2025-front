@@ -15,13 +15,11 @@
   --gutter: var(--marge);
 }
 
-.asili-nav.sur-pied,
-:host-context([data-fond='feuille']) .asili-nav:not(.ouvert) {
+.asili-nav.sur-pied {
   background: var(--bg);
 }
 
-.asili-nav.sur-papier,
-:host-context([data-fond='feuille']) .asili-nav.sur-papier {
+.asili-nav.sur-papier {
   background: var(--papier);
   color: var(--encre);
 }

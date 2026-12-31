@@ -26,6 +26,13 @@ import { hypotheseARefaire, issueDeLHypothese } from './issue-d-une-hypothese';
       </section>
     }
   `,
+  styles: `
+    section[id] + section[id] {
+      margin-top: var(--s-5);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border);
+    }
+  `,
 })
 export class HypothesesComponent {
   readonly hypotheses = input.required<readonly Hypothese[]>();

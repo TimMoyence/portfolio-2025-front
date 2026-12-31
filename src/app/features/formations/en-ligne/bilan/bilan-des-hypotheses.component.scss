@@ -1,11 +1,8 @@
 .hypotheses__bilan {
   max-width: 44rem;
   margin-top: var(--s-3);
-  padding: var(--s-3);
-  border-radius: var(--r);
-  background: var(--embrun);
   color: var(--text-strong);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
 }

@@ -96,7 +96,6 @@
 
   --gold: #e6aa46;
   --gold-soft: #f4d18a;
-  --gold-deep: #b8822c;
 
   --night: #070c16;
   --night-2: #0e141b;
@@ -167,8 +166,7 @@
 @media screen {
   .theme-night,
   [data-fond='nuit'],
-  [data-fond='nuit'] body,
-  [data-fond='feuille'] :is(.asili-nav, .asili-footer, .sous-le-menu) {
+  [data-fond='nuit'] body {
     @include nuit;
   }
 }
@@ -181,7 +179,7 @@
     --papier: #ffffff;
   }
 
-  :root:is([data-fond='nuit'], [data-fond='feuille']),
+  :root[data-fond='nuit'],
   .papier {
     --accent: transparent;
     --accent-appuye: transparent;

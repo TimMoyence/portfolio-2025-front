@@ -5,11 +5,7 @@
 :host {
   @include lecture.manipulation;
 
-  @include lecture.deux-colonnes {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--s-5);
-    align-items: start;
-  }
+  @include lecture.cote-a-cote;
 }
 
 .atelier__enonce,
@@ -41,16 +37,13 @@ p {
       top: calc(var(--bas-de-l-entete) + 2.7rem);
       z-index: 1;
       padding-block: var(--s-2);
-      border-bottom: 1px solid var(--border);
       background: var(--bg);
     }
   }
 }
 
 .atelier__depart {
-  padding: var(--s-3);
-  border-left: 3px solid var(--gold-deep);
-  background: var(--surface);
+  @include lecture.filet;
 
   blockquote {
     @include lecture.paragraphe;
@@ -64,13 +57,12 @@ p {
   gap: var(--s-3);
 
   li {
-    @include lecture.carte;
+    @include lecture.filet;
   }
 
   pre {
     @include lecture.piece;
     margin-top: var(--s-2);
-    background: var(--bg);
   }
 }
 
@@ -92,7 +84,6 @@ p {
 
   textarea {
     @include forms.field-input;
-    @include lecture.vitre;
     line-height: 1.6;
     resize: vertical;
 
@@ -121,7 +112,6 @@ p {
 }
 
 .avis {
-  @include lecture.vitre;
   display: grid;
   gap: var(--s-3);
 
@@ -133,20 +123,14 @@ p {
 }
 
 .avis__ecarte {
-  padding: var(--s-2) var(--s-3);
-  border-left: 3px solid var(--gold-deep);
+  @include lecture.filet;
 }
 
 .avis__critere {
-  padding: var(--s-3);
-  @include lecture.lisere;
-
-  &[data-etat='reussi'] {
-    border-left-color: var(--teal-deep);
-  }
+  @include lecture.filet;
 
   &[data-etat='a_revoir'] {
-    border-left-color: var(--gold-deep);
+    border-top-color: var(--text-strong);
   }
 
   strong {
@@ -164,9 +148,7 @@ p {
 }
 
 .atelier__corrige {
-  padding: var(--s-3);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
+  @include lecture.filet;
 
   summary {
     @include lecture.repli;
