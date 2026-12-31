@@ -47,6 +47,8 @@ export class NavbarComponent {
 
   protected readonly dessous = signal<'papier' | 'pied' | null>(null);
 
+  protected readonly surDuTexte = signal(false);
+
   protected readonly menuOuvert = signal(false);
 
   protected readonly adresseDansLAutreLangue = signal('#');
@@ -79,9 +81,24 @@ export class NavbarComponent {
       });
   }
 
+  private unTextePasseSousLeMenu(bas: number): boolean {
+    return [...this.document.querySelectorAll('.hero-texte, .sous-le-menu section')].some(
+      (texte) => {
+        const { top, bottom } = texte.getBoundingClientRect();
+        if (top >= bas || bottom <= 0) return false;
+        const style = getComputedStyle(texte);
+        return (
+          style.animationName === 'none' || style.getPropertyValue('--fondu-sous-le-menu') !== '1'
+        );
+      },
+    );
+  }
+
   protected situerLeMenu(): void {
     if (!this.dansLeNavigateur) return;
-    const milieu = this.basDuMenu() / 2;
+    const bas = this.basDuMenu();
+    const milieu = bas / 2;
+    this.surDuTexte.set(this.unTextePasseSousLeMenu(bas));
     const passe = [...this.document.querySelectorAll('.papier, .asili-footer')].find((bloc) => {
       const { top, bottom } = bloc.getBoundingClientRect();
       return top <= milieu && bottom > milieu;

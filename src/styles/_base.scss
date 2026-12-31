@@ -175,6 +175,7 @@
 .sous-le-menu:not(:has(section)) ~ :is(app-home, * app-asili-hero),
 .sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);
+  --fondu-sous-le-menu: 1;
 }
 .display {
   font-size: clamp(3rem, min(5vw, 9.5svh), 5rem);

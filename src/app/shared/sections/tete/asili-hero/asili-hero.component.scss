@@ -23,6 +23,11 @@
   padding-bottom: clamp(28px, 6vh, 64px);
 }
 
+.hero--sobre {
+  min-height: 0;
+  padding-top: calc(var(--bas-de-l-entete) + clamp(28px, 9vh, 96px));
+}
+
 .hero-texte {
   width: 100%;
   color: #fff;
@@ -56,7 +61,7 @@ br + .accent {
 }
 
 p {
-  max-width: 34em;
+  max-width: min(34em, 36vw);
   margin-top: 16px;
   font-size: var(--corps);
 }
@@ -74,10 +79,35 @@ p {
 
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      mask: linear-gradient(
+          transparent calc(var(--fondu-sous-le-menu, 0) * (var(--bas-de-l-entete) - 0.25rem)),
+          #000 calc(var(--fondu-sous-le-menu, 0) * (var(--bas-de-l-entete) + 1.5rem))
+        )
+        no-repeat;
+      animation-name: s-degager;
+    }
+
     .hero-texte {
-      animation: s-effacer linear both;
+      animation-name: s-effacer;
+    }
+
+    .hero,
+    .hero-texte {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll();
       animation-range: 0 60svh;
+    }
+
+    @keyframes s-degager {
+      from {
+        mask-position: 0 0;
+      }
+
+      to {
+        mask-position: 0 calc(var(--fondu-sous-le-menu, 0) * 60svh);
+      }
     }
 
     @keyframes s-effacer {
@@ -93,6 +123,10 @@ p {
 }
 
 @include bp.tablet {
+  p {
+    max-width: 34em;
+  }
+
   h1 {
     @include lecture.titre-etroit(5rem, 3.625rem, 3.125rem);
   }
@@ -110,6 +144,7 @@ p {
 @media print {
   .hero {
     min-height: 0;
+    mask: none;
   }
 
   .hero::before {

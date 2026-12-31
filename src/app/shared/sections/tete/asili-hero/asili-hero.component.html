@@ -1,4 +1,9 @@
-<header class="hero" [class.hero--courte]="courte()" [class.hero--longue]="longue()">
+<header
+  class="hero"
+  [class.hero--courte]="courte()"
+  [class.hero--sobre]="sobre()"
+  [class.hero--longue]="longue()"
+>
   <div class="hero-texte">
     <h1 tabindex="-1">
       @for (morceau of titre(); track $index; let premier = $first) {

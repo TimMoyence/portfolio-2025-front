@@ -2,6 +2,7 @@
   class="asili-nav"
   [class.sur-papier]="dessous() === 'papier' && !menuOuvert()"
   [class.sur-pied]="dessous() === 'pied'"
+  [class.sur-du-texte]="surDuTexte()"
   [class.ouvert]="menuOuvert()"
   aria-label="Navigation principale"
   i18n-aria-label="navbar.landmark|Main navigation landmark@@navLandmark"

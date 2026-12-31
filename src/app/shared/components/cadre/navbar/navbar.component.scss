@@ -10,13 +10,14 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
+  background: var(--bg);
   color: var(--text-strong);
   --maxw: 160rem;
   --gutter: var(--marge);
 }
 
-.asili-nav.sur-pied {
-  background: var(--bg);
+:host(.sur-l-eau) .asili-nav:not(.sur-pied, .sur-papier, .sur-du-texte, .ouvert) {
+  background: none;
 }
 
 .asili-nav.sur-papier {

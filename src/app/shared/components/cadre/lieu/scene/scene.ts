@@ -10,7 +10,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { type Cadre, etapesDuRecit, lisse, type Pose, poseDe } from './camera';
+import { type Cadre, etapesDuRecit, leveeDeLImage, lisse, type Pose, poseDe } from './camera';
 import {
   estUnePage,
   type PointDeVue,
@@ -54,6 +54,7 @@ class SceneEnMarche implements SceneDuLieu {
   private page: string | null = null;
   private cadre: Cadre = { etroit: false, tangente: 1, proportion: 1, introduction: 0 };
   private etapes: ReturnType<typeof etapesDuRecit> = [];
+  private levee = 0;
   private nom = '';
   private consigne: number | null = null;
   private readonly finesse = new Finesse(finesseDeDepart(this.petit));
@@ -232,8 +233,19 @@ class SceneEnMarche implements SceneDuLieu {
     for (const station of this.stations.toutes) this.lever(station, vue, pose, secondes);
     this.poserLesFeuilles(secondes);
     this.orienter(pose, secondes);
+    this.releverLImage(vue, secondes);
     this.decor.suivre(pose, this.camera, this.cadre.etroit, estUnePage(vue));
     return pose;
+  }
+
+  private releverLImage(vue: PointDeVue, secondes: number): void {
+    const avant = this.levee;
+    const levee = this.tendre(avant, leveeDeLImage(vue, this.cadre), 3.2, secondes);
+    this.levee = levee < 0.0001 ? 0 : levee;
+    if (this.levee === avant) return;
+    const { proportion } = this.cadre;
+    this.camera.setViewOffset(proportion, 1, 0, this.levee, proportion, 1);
+    this.sousLEau.setViewOffset(proportion, 1, 0, -this.levee, proportion, 1);
   }
 
   private approcher(vue: PointDeVue, secondes: number): Pose {

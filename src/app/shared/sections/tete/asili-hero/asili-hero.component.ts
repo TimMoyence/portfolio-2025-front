@@ -28,6 +28,8 @@ export class AsiliHeroComponent {
 
   readonly courte = input(false, { transform: booleanAttribute });
 
+  readonly sobre = input(false, { transform: booleanAttribute });
+
   protected readonly longue = computed(
     () =>
       this.titre()

@@ -17,16 +17,15 @@ li {
 }
 
 a {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.6fr) minmax(0, 1fr);
   gap: 4px 40px;
   align-items: center;
   padding-block: clamp(14px, 2.2vh, 26px);
 }
 
 h3 {
-  font-size: clamp(2.375rem, 5vw, 5.25rem);
+  font-size: clamp(2.375rem, 4.4vw, 4.75rem);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -48,44 +47,19 @@ img {
 
 @media (min-width: 861px) {
   img {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    z-index: 1;
-    width: min(29vw, 27.5rem);
-    opacity: 0;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  a {
-    @include survol.survol-ou-focus {
-      img {
-        opacity: 1;
-      }
-    }
+    grid-area: 1 / 2;
+    width: 100%;
   }
 
   @include survol.en-mouvement {
-    h3,
-    img {
-      transition:
-        opacity 0.45s var(--ease),
-        transform 0.45s var(--ease);
-    }
-
-    img {
-      transform: translateY(-44%) scale(0.96);
+    h3 {
+      transition: transform 0.45s var(--ease);
     }
 
     a {
       @include survol.survol-ou-focus {
         h3 {
-          transform: translateX(28px);
-        }
-
-        img {
-          transform: translateY(-50%);
+          transform: translateX(16px);
         }
       }
     }

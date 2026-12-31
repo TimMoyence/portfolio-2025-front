@@ -1,10 +1,10 @@
 @if (isLoading) {
   <div aria-live="polite">
-    <app-asili-hero courte [titre]="journal" [lead]="chargement" />
+    <app-asili-hero sobre [titre]="journal" [lead]="chargement" />
   </div>
 } @else if (hasError || !article) {
   <div role="alert">
-    <app-asili-hero courte [titre]="absence">
+    <app-asili-hero sobre [titre]="absence">
       <a cta class="lien" routerLink="/articles" i18n="@@articleDetailBackToList"
         >Retour aux articles</a
       >
@@ -12,7 +12,7 @@
   </div>
 } @else {
   <app-asili-hero
-    courte
+    sobre
     [titre]="[{ texte: article.title }]"
     [lead]="parties.length ? null : article.excerpt"
   >

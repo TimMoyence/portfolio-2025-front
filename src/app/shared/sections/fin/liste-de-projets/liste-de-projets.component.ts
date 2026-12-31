@@ -28,7 +28,7 @@ export interface ProjetDeLaListe {
               alt=""
               [srcset]="projet.srcset"
               [src]="projet.image"
-              sizes="(max-width: 860px) 90vw, min(29vw, 440px)"
+              sizes="(max-width: 860px) 90vw, 19vw"
               width="1600"
               height="1000"
               loading="lazy"

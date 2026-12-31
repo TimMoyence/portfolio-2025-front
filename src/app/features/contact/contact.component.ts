@@ -78,6 +78,8 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
 export class ContactComponent {
   isContactLoading: boolean = false;
   isContactSubmitted: boolean = false;
+  private readonly champsAVerifier = $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`;
+
   contactErrorMessage?: string;
   contactSuccessMessage?: string;
   private readonly langue = injecterLocaleDeLaPage();
@@ -235,6 +237,12 @@ export class ContactComponent {
     return !!controle?.invalid && (!!controle.touched || this.isContactSubmitted);
   }
 
+  protected leverLeRefus(form: NgForm): void {
+    if (form.valid && this.contactErrorMessage === this.champsAVerifier) {
+      this.contactErrorMessage = undefined;
+    }
+  }
+
   handleContactSubmit(form: NgForm): void {
     if (this.isContactLoading || confirmationIntacte(this.contactSuccessMessage, form)) {
       return;
@@ -244,7 +252,7 @@ export class ContactComponent {
     this.contactSuccessMessage = undefined;
 
     if (!form.valid || !this.contactForm.terms) {
-      this.contactErrorMessage = $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`;
+      this.contactErrorMessage = this.champsAVerifier;
       this.cdr.detectChanges();
       this.hote.nativeElement.querySelector<HTMLElement>('form [aria-invalid="true"]')?.focus();
       return;

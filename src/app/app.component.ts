@@ -1,5 +1,5 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import type { ActivatedRouteSnapshot, Data } from '@angular/router';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -8,6 +8,7 @@ import { AdresseAVerifierComponent } from './shared/components/auth/adresse-a-ve
 import { FooterComponent } from './shared/components/cadre/footer/footer.component';
 import { CookieBannerComponent } from './shared/components/cadre/cookie-banner/cookie-banner.component';
 import { LieuComponent } from './shared/components/cadre/lieu/lieu.component';
+import { RecitDuLieu } from './shared/components/cadre/lieu/recit-du-lieu';
 import { NavbarComponent } from './shared/components/cadre/navbar/navbar.component';
 import { SeoManagerComponent } from './shared/components/seo-manager.component';
 import { SessionRetryComponent } from './shared/components/auth/session-retry/session-retry.component';
@@ -51,7 +52,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
     }
     <div [class.min-h-screen]="coquille()" [class.text-scheme-text]="coquille()">
       @if (coquille()) {
-        <app-navbar></app-navbar>
+        <app-navbar [class.sur-l-eau]="surLEau()"></app-navbar>
       }
       <main id="main-content" role="main" tabindex="-1">
         <div [class.sous-le-menu]="coquille()">
@@ -104,6 +105,10 @@ export class AppComponent {
     this.pagesOuvertes.pipe(map((donnees) => (donnees['lieu'] as string | undefined) ?? null)),
     { initialValue: null },
   );
+
+  private readonly scene = inject(RecitDuLieu).etat;
+
+  protected readonly surLEau = computed(() => this.lieu() !== null && this.scene() === 'prete');
 
   protected garderLeBoutonSousLaSouris(appui: MouseEvent): void {
     if (!matchMedia('(hover: hover)').matches) return;

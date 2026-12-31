@@ -38,6 +38,11 @@ const VUES: Readonly<Record<NomDeVue, Pose>> = {
   diagnostic: { x: 2, y: 1.8, z: -104, tour: -0.45, lueur: 2 },
 };
 
+const LEVEE_AU_TELEPHONE = 0.15;
+
+export const leveeDeLImage = (vue: PointDeVue, { etroit }: Cadre): number =>
+  etroit && estUnePage(vue) && !(vue.page in VUES) ? LEVEE_AU_TELEPHONE : 0;
+
 export const lisse = (part: number): number => {
   const p = Math.min(1, Math.max(0, part));
   return p * p * p * (p * (p * 6 - 15) + 10);
