@@ -34,16 +34,16 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__animation:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 0.25rem;
 }
 
 :where(.fp-root) .fp-concept4__animation {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-3);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   cursor: pointer;
   font: inherit;
@@ -51,7 +51,7 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__animation:hover {
-  background: var(--fp-teal-ink);
+  background: var(--fp-ink-soft);
 }
 
 :where(.fp-root) .fp-concept4__prereglages {
@@ -63,10 +63,10 @@ export const concept4 = `
 :where(.fp-root) .fp-concept4__prereglage {
   min-height: 2.75rem;
   padding: var(--fp-s-2) var(--fp-s-3);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
   background: var(--fp-surface);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -74,12 +74,12 @@ export const concept4 = `
 
 :where(.fp-root) .fp-concept4__prereglage:hover,
 :where(.fp-root) .fp-concept4__prereglage[aria-pressed='true'] {
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-concept4__prereglage:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 0.25rem;
 }
 
@@ -90,7 +90,7 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__valeur {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
   font-weight: 600;
@@ -99,7 +99,7 @@ export const concept4 = `
 :where(.fp-root) .fp-concept4__curseur {
   width: 100%;
   min-height: 2.75rem;
-  accent-color: var(--fp-teal-deep);
+  accent-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-concept4__faces {
@@ -117,7 +117,7 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__intitule {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
@@ -138,7 +138,7 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__terme[data-actif='true'] {
-  background: var(--fp-gold);
+  background: var(--fp-gold-deep);
   color: var(--fp-ink);
   font-weight: 700;
 }
@@ -162,7 +162,7 @@ export const concept4 = `
 }
 
 :where(.fp-root) .fp-concept4__resultat {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-weight: 700;
 }
 
@@ -176,7 +176,7 @@ export const concept4 = `
 
 :where(.fp-root) .fp-concept4__trace {
   fill: none;
-  stroke: var(--fp-teal-deep);
+  stroke: var(--fp-ink);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }

@@ -8,10 +8,29 @@ export interface ToileMesuree {
 
 export const PART_LISIBLE = 1 / 40;
 
-export function mesurerLaToile(
+const toilePosee = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const IMAGES_EGALES_DE_SUITE = 10;
+    const etat = (): string => {
+      const contenu = document.querySelector<HTMLElement>("[data-testid='cours-contenu']");
+      const echelle = contenu === null ? '' : getComputedStyle(contenu).transform;
+      return `${echelle} ${contenu?.offsetHeight} ${document.fonts.status}`;
+    };
+    let precedent = '';
+    let egales = 0;
+    while (egales < IMAGES_EGALES_DE_SUITE) {
+      await new Promise(requestAnimationFrame);
+      const courant = etat();
+      egales = courant === precedent && courant.endsWith('loaded') ? egales + 1 : 0;
+      precedent = courant;
+    }
+  });
+
+export async function mesurerLaToile(
   page: Page,
   { defilementAdmis = false } = {},
 ): Promise<ToileMesuree> {
+  await toilePosee(page);
   return page.evaluate((defilementAdmis) => {
     const toile = document.querySelector("[data-testid='cours-toile']");
     const contenu = document.querySelector("[data-testid='cours-contenu']");

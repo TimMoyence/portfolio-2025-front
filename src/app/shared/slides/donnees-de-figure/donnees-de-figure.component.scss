@@ -5,15 +5,15 @@ app-donnees-de-figure {
 }
 
 .donnees-de-figure {
-  border-top: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  color: var(--slide-text-muted);
+  border-top: 1px solid var(--border);
+  color: var(--ink-mute);
   font-size: figure.$texte-minimal;
 
   summary {
     width: fit-content;
     padding: 0.55rem 0;
     cursor: pointer;
-    color: var(--ink, #0a1220);
+    color: var(--ink);
     font-weight: 700;
   }
 
@@ -36,7 +36,7 @@ app-donnees-de-figure {
   }
 
   th {
-    color: var(--ink, #0a1220);
+    color: var(--ink);
     font-weight: 700;
   }
 }

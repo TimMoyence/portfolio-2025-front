@@ -72,6 +72,19 @@ describe('SlideSortReviewComponent', () => {
     expect(carte(element, 'inflation')?.classList).not.toContain('slide-sort-review__carte--juste');
   });
 
+  it('R3 · écrit « bien placée » de la couleur de sa bordure, jamais de celle de l erreur', () => {
+    const element = monter(['inflation'], ['ca-2025']);
+    const couleurs = ['ca-2025', 'inflation'].map((id) => {
+      const cadre = carte(element, id);
+      const signal = cadre?.querySelector('.slide-sort-review__signal');
+      if (!cadre || !signal) throw new Error(`signal absent : ${id}`);
+      return [getComputedStyle(signal).color, getComputedStyle(cadre).borderTopColor];
+    });
+
+    expect(couleurs[0][0]).toBe(couleurs[0][1]);
+    expect(couleurs[0][0]).not.toBe(couleurs[1][0]);
+  });
+
   it('L4 · ne signale aucune erreur sans retour de l etudiant', () => {
     const element = monter();
 

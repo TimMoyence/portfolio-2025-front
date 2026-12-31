@@ -16,15 +16,13 @@ const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
 
 const titre = (page: Page) => page.locator('main h1, main h2').first();
 
-const PAPIER = 'rgb(236, 239, 240)';
-
 const hautDuPapier = (page: Page): Promise<number> =>
   page.locator('main .papier').evaluate((papier) => papier.getBoundingClientRect().top);
 
 const auBas = (page: Page): Promise<void> =>
   page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
 
-const inchangee = async (page: Page): Promise<void> => {
+const surPapier = async (page: Page): Promise<void> => {
   await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
   expect(await fondsAuBordGauche(page, 700)).not.toContain(NUIT);
 };
@@ -48,8 +46,8 @@ test.describe('NTE-2 · la lecture sur papier clair', () => {
         await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
         expect(await fondA(page, 3, (await basDuMenu(page)) + 40)).toBe(NUIT);
         expect([await fondA(page, 3, lecture), await fondA(page, 1425, lecture)]).toEqual([
-          PAPIER,
-          PAPIER,
+          BLANC_FROID,
+          BLANC_FROID,
         ]);
         expect(await page.locator('app-root').evaluate(contrastesInsuffisants)).toEqual([]);
       });
@@ -62,8 +60,8 @@ test.describe('NTE-2 · la lecture sur papier clair', () => {
         const lecture = (await hautDuPapier(page)) + 60;
 
         expect([await fondA(page, 1, lecture), await fondA(page, 388, lecture)]).toEqual([
-          PAPIER,
-          PAPIER,
+          BLANC_FROID,
+          BLANC_FROID,
         ]);
         expect(await fondA(page, 195, 5)).toBe(NUIT);
         await auBas(page);
@@ -89,8 +87,8 @@ test.describe('NTE-2 · la lecture sur papier clair', () => {
     });
   });
 
-  test.describe('cours inchangés', () => {
-    test('NTE-2 · /formations/b1-01-proportions-pourcentages mène à la salle, restée claire', async ({
+  test.describe('cours sur papier', () => {
+    test('NTE-2 · /formations/b1-01-proportions-pourcentages mène à la salle : titre sur la nuit, champs sur papier', async ({
       page,
     }) => {
       await ouvrirUneSession(page);
@@ -98,7 +96,12 @@ test.describe('NTE-2 · la lecture sur papier clair', () => {
       await expect(page).toHaveURL(/\/cours\/rejoindre\?cours=b1-01-proportions-pourcentages$/);
       await expect(titre(page)).toBeVisible();
 
-      await inchangee(page);
+      await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
+      const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+      expect([await fondA(page, 3, height / 2), await fondA(page, width - 3, height / 2)]).toEqual([
+        NUIT,
+        BLANC_FROID,
+      ]);
     });
 
     test('NTE-2 · le pupitre et la synthèse : fond clair, menu foncé, pied de page clair', async ({
@@ -106,14 +109,14 @@ test.describe('NTE-2 · la lecture sur papier clair', () => {
     }) => {
       await installerLePupitre(page);
       await ouvrirLePupitre(page);
-      await inchangee(page);
+      await surPapier(page);
 
       await page.goto(`/cours/seance/${SESSION}/synthese`);
       await expect(titre(page)).toBeVisible();
-      await inchangee(page);
+      await surPapier(page);
       await expect(page.locator('.asili-nav .asili-logo__name').first()).toHaveCSS(
         'color',
-        'rgb(10, 18, 32)',
+        'rgb(16, 21, 26)',
       );
       await auBas(page);
       expect(await fondsAuBordGauche(page, 700)).toEqual([BLANC_FROID]);

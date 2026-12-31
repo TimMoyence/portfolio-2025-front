@@ -50,13 +50,12 @@
     @include survol.en-mouvement {
       transition:
         background 0.3s var(--ease),
-        box-shadow 0.4s var(--ease),
         color 0.3s var(--ease);
     }
   }
   .btn {
     @include survol.survol {
-      box-shadow: var(--shadow-lift);
+      background: color-mix(in srgb, var(--btn-bg) 86%, var(--btn-fg));
     }
   }
   .btn .arrow {
@@ -85,15 +84,8 @@
       background: var(--surface);
     }
   }
-  .btn-glow {
-    --btn-bg: var(--glow);
-    --btn-fg: #04122e;
-    @include survol.survol {
-      box-shadow: var(--shadow-glow);
-    }
-  }
   .btn:focus-visible {
-    outline: 2px solid var(--glow);
+    outline: 2px solid var(--contour-focus);
     outline-offset: 3px;
   }
 

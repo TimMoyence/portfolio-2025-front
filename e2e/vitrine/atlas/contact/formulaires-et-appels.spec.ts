@@ -3,8 +3,6 @@ import { rapportDeContraste } from '../../../../src/testing/rendu/contraste';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ORDINATEUR, ouvrirALaTaille, sansAnimationNiContenu, TELEPHONE } from '../../ouvrir';
 
-const NUIT_DES_CARTES = 'rgb(14, 20, 27)';
-
 const boite = async (cible: Locator) => (await cible.boundingBox())!;
 
 const ecartsAuxLibelles = (page: Page): Promise<number[]> =>
@@ -128,9 +126,12 @@ test('FOR-3 · au clavier : le contour du choix se voit à 3:1 au moins', async 
   const groupe = page.locator('main form fieldset > div');
   await expect(groupe.getByRole('checkbox')).toBeFocused();
   await expect(groupe).toHaveCSS('outline-style', 'solid');
-  const contour = await groupe.evaluate((element) => getComputedStyle(element).outlineColor);
+  const [contour, fond] = await groupe.evaluate((element) => [
+    getComputedStyle(element).outlineColor,
+    getComputedStyle(element.closest('.papier') as Element).backgroundColor,
+  ]);
 
-  expect(rapportDeContraste(contour, NUIT_DES_CARTES)).toBeGreaterThanOrEqual(3);
+  expect(rapportDeContraste(contour, fond)).toBeGreaterThanOrEqual(3);
 });
 
 for (const anglaise of [false, true]) {

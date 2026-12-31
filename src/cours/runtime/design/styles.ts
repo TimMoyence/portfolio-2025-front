@@ -2,24 +2,20 @@ import { ID_JE_NE_SAIS_PAS } from '../blocks/rendu/projection';
 
 export const tokens = `
 :where(.fp-root) {
-  --fp-givre: #f6f9fc;
-  --fp-brume: #eef3f8;
-  --fp-embrun: #e1e9f1;
-  --fp-line: #d5dfe8;
+  --fp-givre: #eceff0;
+  --fp-brume: #e0e4e6;
+  --fp-embrun: #d3d9dc;
+  --fp-line: #b7bcc0;
 
-  --fp-ink: #0a1220;
-  --fp-ink-soft: #344152;
-  --fp-ink-mute: #566476;
+  --fp-ink: #10151a;
+  --fp-ink-soft: #2c343b;
+  --fp-ink-mute: #505a62;
 
-  --fp-teal: #4fb3a2;
-  --fp-teal-deep: #277465;
-  --fp-teal-ink: #1c5a50;
-  --fp-gold: #e6aa46;
   --fp-gold-deep: #b8822c;
   --fp-gold-ink: #8a5f14;
 
-  --fp-confirme: var(--fp-teal-ink);
-  --fp-confirme-fond: #eaf6f3;
+  --fp-confirme: var(--fp-juste);
+  --fp-confirme-fond: var(--fp-juste-fond);
   --fp-a-revoir: var(--fp-gold-ink);
   --fp-a-revoir-fond: #fdf0cc;
   --fp-en-cours: var(--fp-ink-soft);
@@ -28,8 +24,8 @@ export const tokens = `
   --fp-en-attente-fond: var(--fp-givre);
   --fp-erreur: #a4402b;
   --fp-erreur-fond: #fbeae5;
-  --fp-juste: #2e7d4f;
-  --fp-juste-fond: #e7f4ec;
+  --fp-juste: #1f6a40;
+  --fp-juste-fond: #dcebe2;
 
   --fp-font-display: 'Instrument Serif', 'Indices Serif', Georgia, 'Times New Roman', serif;
   --fp-font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Indices Serif', sans-serif;
@@ -41,12 +37,10 @@ export const tokens = `
   --fp-s-3: calc(1.25rem * var(--fp-densite));
   --fp-s-4: calc(2rem * var(--fp-densite));
 
-  --fp-r-sm: 0.5rem;
-  --fp-r: 0.75rem;
-  --fp-r-lg: 1.25rem;
+  --fp-r-sm: 0.25rem;
+  --fp-r: 0.375rem;
   --fp-r-pill: 999px;
 
-  --fp-shadow-card: 0 0.25rem 0.875rem rgba(16, 32, 56, 0.06), 0 1.375rem 3.125rem rgba(16, 32, 56, 0.09);
   --fp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --fp-echelle: var(--fp-echelle-imposee, 1.125);
@@ -56,14 +50,14 @@ export const tokens = `
   --fp-hauteur-de-toile: var(--fp-hauteur-de-toile-imposee, 100cqh);
 
   --fp-fond: var(--fp-givre);
-  --fp-surface: #ffffff;
+  --fp-surface: var(--fp-givre);
   --fp-texte: var(--fp-ink-soft);
   --fp-texte-fort: var(--fp-ink);
   --fp-bordure: var(--fp-line);
-  --fp-line-champ: #6f7e90;
+  --fp-line-champ: #5f6b74;
 
   --fp-piste: var(--fp-embrun);
-  --fp-remplissage: var(--fp-teal-deep);
+  --fp-remplissage: var(--fp-ink);
 
   --defileur-fond: var(--fp-surface);
 }
@@ -167,10 +161,9 @@ export const base = `
 :where(.fp-root) .fp-carte {
   position: relative;
   background: var(--fp-surface);
-  border: 1px solid var(--fp-bordure);
-  border-radius: var(--fp-r-lg);
-  box-shadow: var(--fp-shadow-card);
-  padding: var(--fp-marge-carte);
+  border: 0;
+  border-top: 1px solid var(--fp-ink);
+  padding-block: var(--fp-marge-carte);
 }
 
 :where(.fp-root) .fp-scene {
@@ -402,15 +395,11 @@ export const impression = `
     --fp-a-revoir-fond: #ffffff;
   }
 
-  :where(.fp-root) .fp-carte {
-    box-shadow: none;
-  }
-
   :where(.fp-root) textarea {
     block-size: auto !important;
   }
 
-  :where(.fp-root) :is(.fp-story__video, .fp-pro__metier) {
+  :where(.fp-root) :is(.fp-story__video, .fp-story__visuel, .fp-pro__metier) {
     --fp-ink: #ffffff;
     --fp-gold-ink: #ffffff;
     --fp-givre: var(--fp-ink-soft);
@@ -427,9 +416,9 @@ export const impression = `
 
 export const correction = `
 :where(.fp-root) [data-option][aria-pressed='true'] {
-  border-color: var(--fp-teal-deep);
-  box-shadow: inset 0 0 0 1px var(--fp-teal-deep);
-  background: var(--fp-confirme-fond);
+  border-color: var(--fp-ink);
+  box-shadow: inset 0 0 0 1px var(--fp-ink);
+  background: var(--fp-brume);
   color: var(--fp-texte-fort);
   font-weight: 600;
 }

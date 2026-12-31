@@ -14,10 +14,10 @@ export const worked = `
 
 :where(.fp-root) .fp-worked__consigne {
   padding: var(--fp-s-2) var(--fp-s-3);
-  border-left: var(--fp-s-1) solid var(--fp-teal-deep);
+  border-left: var(--fp-s-1) solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-worked__etapes {
@@ -53,7 +53,7 @@ export const worked = `
 }
 
 :where(.fp-root) .fp-worked__invite {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-style: italic;
 }
 
@@ -71,7 +71,7 @@ export const worked = `
 }
 
 :where(.fp-root) .fp-worked__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -93,9 +93,9 @@ export const worked = `
 :where(.fp-root) .fp-worked__valider {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;

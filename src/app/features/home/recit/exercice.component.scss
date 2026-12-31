@@ -47,7 +47,7 @@ button {
 
   @include survol.survol {
     background: #fff;
-    color: var(--encre);
+    color: var(--ink);
   }
 
   @include survol.en-mouvement {

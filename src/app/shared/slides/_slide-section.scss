@@ -40,7 +40,7 @@
 @mixin sous-titre($largeur, $marge, $taille, $interligne) {
   max-width: $largeur;
   margin: $marge;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   font-size: $taille;
   line-height: $interligne;
   text-align: center;

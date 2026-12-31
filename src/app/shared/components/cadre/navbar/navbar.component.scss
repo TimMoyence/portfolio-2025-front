@@ -20,8 +20,9 @@
 }
 
 .asili-nav.sur-papier {
-  background: var(--papier);
-  color: var(--encre);
+  --contour-focus: var(--ink);
+  background: var(--givre);
+  color: var(--ink);
 }
 
 .asili-nav__inner {
@@ -123,10 +124,8 @@
   }
 
   .asili-nav.ouvert {
+    --contour-focus: #fff;
     background: var(--night);
-  }
-
-  .asili-nav.ouvert {
     color: #fff;
   }
 

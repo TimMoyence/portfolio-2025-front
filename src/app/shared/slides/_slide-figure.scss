@@ -6,13 +6,13 @@ $texte-minimal: 0.875rem;
 
 @mixin teintes-de-serie {
   .tone-teal {
-    --bar: #277465;
+    --bar: var(--eau);
   }
   .tone-gold {
-    --bar: #8a5e00;
+    --bar: #7a5300;
   }
   .tone-ink {
-    --bar: #0a1220;
+    --bar: var(--ink);
   }
 }
 
@@ -21,7 +21,7 @@ $texte-minimal: 0.875rem;
   flex: none;
   width: 0.8rem;
   height: 0.8rem;
-  background-color: var(--bar, #277465);
+  background-color: var(--bar);
 
   &[data-marqueur='rond'] {
     border-radius: 50%;
@@ -44,14 +44,14 @@ $texte-minimal: 0.875rem;
 
 @mixin intertitre {
   margin: 0;
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   font-size: clamp(1.1rem, 1.9cqi, 1.45rem);
   line-height: 1.2;
 }
 
 @mixin texte-de-bloc {
   margin: 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: clamp(0.95rem, 1.35cqi, 1.1rem);
   line-height: 1.5;
 }
@@ -85,7 +85,7 @@ $texte-minimal: 0.875rem;
 @mixin titre($largeur) {
   max-width: $largeur;
   margin: 0;
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(2rem, 4.6cqi, 4.2rem);
   font-weight: 400;
@@ -96,7 +96,7 @@ $texte-minimal: 0.875rem;
 @mixin sous-titre {
   max-width: 60ch;
   margin: 0.8rem 0 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: clamp(1rem, 1.4cqi, 1.15rem);
   line-height: 1.45;
 }
@@ -104,7 +104,7 @@ $texte-minimal: 0.875rem;
 @mixin description {
   max-width: 72ch;
   margin: 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   line-height: 1.5;
 }
 
@@ -115,7 +115,7 @@ $texte-minimal: 0.875rem;
 
 @mixin graduation {
   position: absolute;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   @include mono.police;
   font-size: $texte-minimal;
   line-height: 1;
@@ -138,7 +138,7 @@ $texte-minimal: 0.875rem;
   gap: 0.5rem 1.4rem;
   margin: 0;
   padding: 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: $texte-minimal;
   list-style: none;
 
@@ -152,16 +152,16 @@ $texte-minimal: 0.875rem;
 @mixin losange {
   width: 0.65rem;
   height: 0.65rem;
-  border: 2px solid var(--ink, #0a1220);
+  border: 2px solid var(--ink);
   transform: rotate(45deg);
 }
 
 @mixin unite {
   flex: 0 0 auto;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border: 1px solid var(--border);
   border-radius: var(--r-pill, 999px);
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   @include mono.police;
   font-size: $texte-minimal;
 }
@@ -169,14 +169,14 @@ $texte-minimal: 0.875rem;
 @mixin lecture($marge) {
   margin: $marge;
   padding-left: 1rem;
-  border-left: 3px solid var(--accent, #4fb3a2);
-  color: var(--ink-soft, #344152);
+  border-left: 3px solid var(--accent);
+  color: var(--ink-soft);
   line-height: 1.5;
 
   strong {
     display: block;
     margin-bottom: 0.2rem;
-    color: var(--teal-deep);
+    color: var(--ink);
     font-size: $texte-minimal;
     letter-spacing: 0.06em;
     text-transform: uppercase;

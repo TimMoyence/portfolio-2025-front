@@ -1,10 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { sansContenu } from '../vitrine/ouvrir';
 
-const ombreUneFoisPosee = async (bouton: Element): Promise<string> => {
+const fondUneFoisPose = async (bouton: Element): Promise<string> => {
   await new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(suite)));
   await Promise.all(bouton.getAnimations().map(({ finished }) => finished));
-  return getComputedStyle(bouton).boxShadow;
+  return getComputedStyle(bouton).backgroundColor;
 };
 
 const poserLaSouris = async (page: Page, bouton: Locator): Promise<void> => {
@@ -22,11 +22,12 @@ test('FOR-8 · un bouton éteint ne réagit pas au survol, un bouton allumé si'
   const bouton = page.getByRole('button', { name: 'Faire corriger ma réponse' });
 
   await expect(bouton).toBeDisabled();
+  const auRepos = await bouton.evaluate(fondUneFoisPose);
   await poserLaSouris(page, bouton);
-  expect(await bouton.evaluate(ombreUneFoisPosee)).toBe('none');
+  expect(await bouton.evaluate(fondUneFoisPose)).toBe(auRepos);
 
   await page.locator('#atelier-reponse').fill('une réponse assez longue '.repeat(3));
   await expect(bouton).toBeEnabled();
   await poserLaSouris(page, bouton);
-  expect(await bouton.evaluate(ombreUneFoisPosee)).not.toBe('none');
+  expect(await bouton.evaluate(fondUneFoisPose)).not.toBe(auRepos);
 });

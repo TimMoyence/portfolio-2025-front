@@ -46,7 +46,7 @@
               {{ formLabels.contactMethodLabel }}
             </legend>
             <div
-              class="relative mt-2 grid grid-cols-2 rounded-full border border-scheme-champ text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[color:var(--glow)]"
+              class="relative mt-2 grid grid-cols-2 rounded-full border border-scheme-champ text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[color:var(--contour-focus)]"
             >
               @for (methode of methodesDeContact; track methode.id) {
                 @let choisie = auditFormState.contactMethod === methode.id;

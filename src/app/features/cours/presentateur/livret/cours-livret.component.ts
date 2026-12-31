@@ -57,7 +57,7 @@ type VueDuLivret = 'sujet' | 'corrige';
           >
             <button
               type="button"
-              class="btn"
+              class="btn btn-ghost"
               data-testid="livret-vue-sujet"
               [attr.aria-pressed]="vue() === 'sujet'"
               (click)="vue.set('sujet')"
@@ -67,7 +67,7 @@ type VueDuLivret = 'sujet' | 'corrige';
             </button>
             <button
               type="button"
-              class="btn"
+              class="btn btn-ghost"
               data-testid="livret-vue-corrige"
               [attr.aria-pressed]="vue() === 'corrige'"
               (click)="vue.set('corrige')"

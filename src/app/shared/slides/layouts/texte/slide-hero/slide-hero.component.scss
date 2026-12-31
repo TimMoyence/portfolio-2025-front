@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--slide-hero-bg, linear-gradient(135deg, #1c5a50, var(--accent, #4fb3a2)));
+  background: var(--night);
 
   @media print {
     min-height: 0;

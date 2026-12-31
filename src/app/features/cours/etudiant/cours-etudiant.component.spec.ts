@@ -483,7 +483,7 @@ describe('CoursEtudiantComponent', () => {
     ).toEqual([]);
   });
 
-  it('FIN-6 · le code de séance se saisit en chiffres mono, gras et grands, sur un fond sarcelle', () => {
+  it('FIN-6 · le code de séance se saisit en chiffres mono, gras et grands, sur le papier', () => {
     const champ = lire(monter(), 'etudiant-entree')?.querySelector('#etudiant-code');
     if (!champ) throw new Error('entrée sans champ de code');
     const style = getComputedStyle(champ);
@@ -491,25 +491,25 @@ describe('CoursEtudiantComponent', () => {
     expect([style.fontFamily.split(',')[0], style.fontWeight, style.fontSize]).toEqual([
       '"Geist Mono"',
       '700',
-      '21.6px',
+      '28px',
     ]);
-    expect(style.backgroundColor).toBe('rgba(39, 116, 101, 0.06)');
+    expect(style.backgroundColor).toBe('rgb(236, 239, 240)');
   });
 
-  it('MET-01 · les étapes de l entrée de séance portent le rond plein de Socle & Élan, en 30 px', () => {
+  it('MET-01 · les étapes de l entrée de séance portent un numéro à chiffres alignés, sans pastille', () => {
     const fixture = monter();
-    const rond = lire(fixture, 'etudiant-entree')?.querySelector('.student-entry__steps li > span');
-    if (!(rond instanceof HTMLElement)) throw new Error('étape sans rond');
-    const style = getComputedStyle(rond);
-    const { width, height } = rond.getBoundingClientRect();
+    const numero = lire(fixture, 'etudiant-entree')?.querySelector(
+      '.student-entry__steps li > span',
+    );
+    if (!(numero instanceof HTMLElement)) throw new Error('étape sans numéro');
+    const style = getComputedStyle(numero);
 
     expect([
-      width,
-      height,
-      style.borderRadius,
+      numero.textContent?.trim(),
+      style.fontVariantNumeric,
       style.backgroundColor,
-      `${style.borderTopWidth} ${style.borderTopStyle} ${style.borderTopColor}`,
-    ]).toEqual([30, 30, '50%', 'rgb(246, 249, 252)', '1px solid rgb(213, 223, 232)']);
+      style.borderTopWidth,
+    ]).toEqual(['01', 'tabular-nums', 'rgba(0, 0, 0, 0)', '0px']);
   });
 
   it('F03 · propose au formateur de se connecter puis de revenir au pupitre du cours vise', async () => {

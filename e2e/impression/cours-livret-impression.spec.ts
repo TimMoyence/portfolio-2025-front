@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import type { PresentationServie } from '../../contrat';
 import { libellesColles } from '../../src/testing/texte/libelles-colles';
 import { valeursSurUneForme } from '../../src/testing/rendu/valeurs-sur-les-formes';
+import { BLANC_FROID } from '../palette/blanc-froid';
 import {
   hauteurDePageA,
   hauteursDesEcrans,
@@ -22,12 +23,10 @@ import {
 
 const FENETRE_ETROITE = { width: 700, height: 600 } as const;
 
-const BLANC_FROID = 'rgb(246, 249, 252)';
-
 const TEINTES_DE_PAPIER = [
   BLANC_FROID,
-  'rgb(238, 243, 248)',
-  'rgb(225, 233, 241)',
+  'rgb(224, 228, 230)',
+  'rgb(211, 217, 220)',
   'rgb(253, 240, 204)',
   'rgb(255, 250, 242)',
   'rgb(251, 243, 230)',

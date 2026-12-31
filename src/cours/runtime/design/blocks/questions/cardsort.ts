@@ -12,10 +12,10 @@ export const cardsort = `
 
 :where(.fp-root) .fp-cardsort__consigne {
   padding: var(--fp-s-2) var(--fp-s-3);
-  border-left: var(--fp-s-1) solid var(--fp-teal-deep);
+  border-left: var(--fp-s-1) solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-cardsort__zones {
@@ -56,7 +56,7 @@ export const cardsort = `
   gap: var(--fp-s-2);
   align-items: baseline;
   justify-content: space-between;
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
@@ -86,13 +86,15 @@ export const cardsort = `
   display: block;
   width: 100%;
   padding: var(--fp-s-2) var(--fp-s-3);
+  border: 1px solid var(--fp-line-champ);
+  border-radius: var(--fp-r-sm);
   text-align: left;
   cursor: grab;
 }
 
 :where(.fp-root) .fp-cardsort__carte[aria-pressed='true'] {
-  border-color: var(--fp-teal-deep);
-  box-shadow: 0 0 0 2px var(--fp-teal-deep);
+  border-color: var(--fp-ink);
+  box-shadow: 0 0 0 2px var(--fp-ink);
 }
 
 :where(.fp-root) .fp-cardsort__carte[data-etat='confirme'] {
@@ -104,7 +106,7 @@ export const cardsort = `
 }
 
 :where(.fp-root) .fp-cardsort__carte:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -144,10 +146,10 @@ export const cardsort = `
 
 :where(.fp-root) .fp-cardsort__deplacer {
   padding: var(--fp-s-1) var(--fp-s-3);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
   background: var(--fp-surface);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-weight: 600;
   cursor: pointer;
 }
@@ -155,9 +157,9 @@ export const cardsort = `
 :where(.fp-root) .fp-cardsort__valider {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;
@@ -203,7 +205,7 @@ export const cardsort = `
 :where(.fp-root) .fp-cardsort__confusion {
   display: block;
   margin-top: var(--fp-s-1);
-  color: var(--fp-a-revoir);
+  color: var(--fp-texte-fort);
   font-size: calc(0.9rem * var(--fp-echelle));
 }
 

@@ -96,6 +96,15 @@ export function modulesDeLaTroisD(page: Page): () => Promise<readonly string[]> 
   return async () => (await Promise.all(lectures)).filter((adresse) => adresse !== null);
 }
 
+export async function exigerSansTroisD(
+  page: Page,
+  modules: () => Promise<readonly string[]>,
+): Promise<void> {
+  await laisserPasser(page, 2500);
+
+  expect(await modules()).toEqual([]);
+}
+
 export async function verifierLaLecture(cible: Locator): Promise<void> {
   await cible.scrollIntoViewIfNeeded();
   await expect(cible).toBeVisible();

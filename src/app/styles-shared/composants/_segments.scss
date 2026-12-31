@@ -1,7 +1,6 @@
 @mixin segment-actif {
   background: var(--givre);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
 }
 
 @mixin choisi {

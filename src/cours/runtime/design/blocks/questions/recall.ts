@@ -33,7 +33,7 @@ export const recall = `
 }
 
 :where(.fp-root) .fp-recall__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -64,11 +64,11 @@ export const recall = `
 }
 
 :where(.fp-root) .fp-recall__option:hover {
-  border-color: var(--fp-teal-deep);
+  border-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-recall__option:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 

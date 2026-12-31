@@ -10,7 +10,7 @@
   grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 0.4rem 0.5rem;
   padding: 0.5rem 0;
-  border-block: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border-block: 1px solid var(--border);
 }
 
 .barres-empilees__colonne {
@@ -30,7 +30,7 @@
   gap: 0.4rem;
   width: 100%;
   height: clamp(13rem, #{toile.part-de-hauteur(0.4)}, 22rem);
-  border-bottom: 2px solid var(--ink-soft, #344152);
+  border-bottom: 2px solid var(--ink-soft);
 }
 
 .barres-empilees__pile {
@@ -53,7 +53,7 @@
   }
 
   &:not(:first-child) {
-    border-top: 2px solid var(--givre, #f6f9fc);
+    border-top: 2px solid var(--givre);
   }
 
   &[data-motif='carre'] {
@@ -76,7 +76,7 @@
 .barres-empilees__total,
 .barres-empilees__libelle,
 .barres-empilees__valeurs {
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   @include figure.police;
   font-size: clamp(figure.$texte-minimal, 1.2cqi, 1rem);
   line-height: 1.2;

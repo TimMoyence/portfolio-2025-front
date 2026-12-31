@@ -5,12 +5,13 @@
   --text: var(--ink-soft);
   --text-strong: var(--ink);
   --text-mute: var(--ink-mute);
-  --accent: var(--teal-deep);
-  --accent-text: var(--teal-deep);
-  --accent-appuye: var(--ink);
+  --accent: var(--ink);
+  --accent-text: var(--ink);
+  --accent-appuye: var(--ink-soft);
   --on-accent: var(--givre);
   --border: var(--line);
-  --border-survol: var(--embrun-fonce);
+  --border-survol: rgba(var(--ink-rgb), 0.5);
+  --contour-focus: var(--ink);
   --success: #3f6e22;
   --danger: #a4402b;
 }
@@ -29,6 +30,7 @@
   --on-accent: var(--givre);
   --border: var(--glass-line);
   --border-survol: rgba(255, 255, 255, 0.3);
+  --contour-focus: #5b8cff;
   --success: #a5d98a;
   --danger: #ff9f8a;
 }
@@ -36,17 +38,6 @@
 @mixin papier {
   @include jour;
   color-scheme: light;
-  --bg: var(--papier);
-  --surface: var(--papier-ombre);
-  --text: var(--encre-douce);
-  --text-strong: var(--encre);
-  --text-mute: var(--encre-pale);
-  --accent: var(--encre);
-  --accent-text: var(--encre);
-  --accent-appuye: var(--encre-douce);
-  --on-accent: var(--papier);
-  --border: rgb(16 21 26 / 0.24);
-  --border-survol: rgb(16 21 26 / 0.5);
   --maxw: 160rem;
   --gutter: var(--marge);
 }
@@ -64,38 +55,23 @@
 }
 
 :root {
-  --papier: #eceff0;
-  --papier-ombre: #e0e4e6;
-  --encre: #10151a;
-  --encre-douce: #2c343b;
-  --encre-pale: #505a62;
   --marge: clamp(20px, 4vw, 64px);
   --corps: clamp(1.0625rem, 1.35vw, 1.25rem);
 
-  --givre: #f6f9fc;
-  --brume: #eef3f8;
-  --embrun: #e1e9f1;
-  --embrun-fonce: #cfdae5;
-  --line: #d5dfe8;
-  --line-champ: #6f7e90;
+  --givre: #eceff0;
+  --brume: #e0e4e6;
+  --embrun: #d3d9dc;
+  --line: rgba(var(--ink-rgb), 0.24);
+  --line-champ: #5f6b74;
 
-  --ink: #0a1220;
-  --ink-rgb: 10, 18, 32;
-  --ink-soft: #344152;
-  --ink-mute: #566476;
+  --ink: #10151a;
+  --ink-rgb: 16, 21, 26;
+  --ink-soft: #2c343b;
+  --ink-mute: #505a62;
+  --eau: #2a5f74;
 
-  --teal: #4fb3a2;
-  --teal-rgb: 39, 116, 101;
   --teal-deep: #277465;
   --teal-ink: #1c5a50;
-
-  --slide-card-soft: #f6fbfa;
-  --slide-text-muted: #4d5764;
-
-  --glow: #5b8cff;
-
-  --gold: #e6aa46;
-  --gold-soft: #f4d18a;
 
   --night: #070c16;
   --night-2: #0e141b;
@@ -129,10 +105,7 @@
   --r: 12px;
   --r-lg: 20px;
   --r-pill: 999px;
-  --shadow-soft: 0 2px 8px rgba(16, 32, 56, 0.05), 0 12px 28px rgba(16, 32, 56, 0.06);
   --shadow-card: 0 4px 14px rgba(16, 32, 56, 0.06), 0 22px 50px rgba(16, 32, 56, 0.09);
-  --shadow-lift: 0 10px 26px rgba(16, 32, 56, 0.1), 0 36px 80px rgba(16, 32, 56, 0.14);
-  --shadow-glow: 0 0 0 1px rgba(91, 140, 255, 0.2), 0 18px 60px rgba(91, 140, 255, 0.18);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -176,7 +149,6 @@
     --givre: #ffffff;
     --brume: #ffffff;
     --embrun: #ffffff;
-    --papier: #ffffff;
   }
 
   :root[data-fond='nuit'],

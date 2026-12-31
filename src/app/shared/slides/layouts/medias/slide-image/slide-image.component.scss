@@ -9,7 +9,7 @@
   align-items: center;
   gap: 2rem;
   padding: 2rem;
-  color: var(--text, #0a1220);
+  color: var(--text, var(--ink));
 
   @include toile.large-ou-imprimee(768px) {
     grid-template-columns: 1fr 1fr;
@@ -25,8 +25,7 @@
   img {
     width: 100%;
     height: auto;
-    border-radius: 1rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    border-radius: var(--r-sm);
   }
 }
 
@@ -41,7 +40,7 @@
   @include slide.sous-titre-projete(slide-image) {
     font-size: clamp(1.05rem, 1.4cqi, 1.25rem);
     font-weight: 600;
-    color: var(--teal-deep);
+    color: var(--ink);
     margin: 0 0 1.5rem;
   }
 }
@@ -78,7 +77,7 @@
       width: 0.5rem;
       height: 0.5rem;
       border-radius: 50%;
-      background: var(--accent, #4fb3a2);
+      background: var(--accent);
       opacity: 0.85;
     }
   }

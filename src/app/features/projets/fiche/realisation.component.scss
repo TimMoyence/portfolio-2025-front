@@ -93,8 +93,8 @@
   gap: 24px;
   margin-top: clamp(44px, 7vh, 84px);
   padding: clamp(48px, 9vh, 110px) var(--marge);
-  background: var(--encre);
-  color: var(--papier);
+  background: var(--ink);
+  color: var(--givre);
 
   @include survol.survol-ou-focus {
     .suivante__titre {
@@ -103,7 +103,7 @@
   }
 
   &:focus-visible {
-    outline-color: var(--papier);
+    outline-color: var(--givre);
     outline-offset: -6px;
   }
 }

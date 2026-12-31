@@ -187,9 +187,9 @@ function resultatsProjetes(
       gap: 1rem;
       box-sizing: border-box;
       padding: 1.5rem 2rem;
-      border-radius: 1rem;
-      background: var(--brume, #eef3f8);
-      box-shadow: 0 0.75rem 2rem rgba(10, 18, 32, 0.2);
+      border-radius: var(--r-sm);
+      background: var(--brume);
+      border: 1px solid var(--ink);
       overflow: hidden;
     }
 
@@ -230,9 +230,9 @@ function resultatsProjetes(
       align-content: start;
       gap: 0.5rem;
       padding: 1rem 1.25rem;
-      border: 1px solid var(--line, #d5dfe8);
+      border: 1px solid var(--line);
       border-radius: 0.75rem;
-      background: var(--givre, #f6f9fc);
+      background: var(--givre);
     }
 
     .resultats-projetes__enonce {
@@ -275,20 +275,20 @@ function resultatsProjetes(
       display: block;
       block-size: 0.6rem;
       border-radius: 999px;
-      background: rgba(10, 18, 32, 0.08);
+      background: rgba(var(--ink-rgb), 0.08);
       overflow: hidden;
     }
 
     .resultats-projetes__jauge span {
       display: block;
       block-size: 100%;
-      background: var(--teal, #4fb3a2);
+      background: var(--ink);
     }
 
     .resultats-projetes__libres li {
       padding: 0.4rem 0.6rem;
       border-radius: 0.5rem;
-      background: rgba(255, 255, 255, 0.6);
+      background: var(--givre);
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 3;

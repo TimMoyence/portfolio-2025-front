@@ -19,7 +19,7 @@
 
 .slide-chart__eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--teal-deep);
+  color: var(--ink);
   @include figure.police;
   font-size: figure.$texte-minimal;
   font-weight: 700;
@@ -30,7 +30,7 @@
 h2 {
   max-width: 22ch;
   margin: 0;
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(2.25rem, 5cqi, 4.7rem);
   font-weight: 400;
@@ -41,7 +41,7 @@ h2 {
 .slide-chart__context {
   max-width: 58ch;
   margin: 1rem 0 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: clamp(1rem, 1.4cqi, 1.15rem);
   line-height: 1.5;
 }
@@ -53,12 +53,12 @@ h2 {
 .slide-chart__description {
   margin: 0;
   max-width: 72ch;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   line-height: 1.5;
 }
 
 .slide-chart__defileur {
-  --defileur-fond: var(--givre, #f6f9fc);
+  --defileur-fond: var(--givre);
   container-type: normal;
 }
 
@@ -71,7 +71,7 @@ h2 {
   grid-template-columns: var(--axe) minmax(0, 1fr) var(--marge-droite);
   grid-template-rows: var(--plot-h) auto;
   padding: 2.5rem 0 0.5rem;
-  border-block: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border-block: 1px solid var(--border);
 }
 
 .slide-chart__plot.is-line {
@@ -84,7 +84,7 @@ h2 {
 
 .slide-chart__axis,
 .slide-chart__labels {
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   @include figure.police;
   font-size: figure.$texte-minimal;
 }
@@ -117,7 +117,7 @@ h2 {
 
 .slide-chart__axis-title {
   bottom: calc(100% + 1rem);
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   font-weight: 800;
 }
 
@@ -148,7 +148,7 @@ h2 {
 .slide-chart__base {
   bottom: 0;
   height: 2px;
-  background-color: var(--ink-soft, #344152);
+  background-color: var(--ink-soft);
   transform: translateY(50%);
 }
 
@@ -180,7 +180,7 @@ h2 {
   left: 0;
   height: var(--hauteur);
   border-radius: 0.35rem 0.35rem 0 0;
-  background-color: var(--bar, #277465);
+  background-color: var(--bar);
   opacity: 0;
   transform: scaleY(0.06);
   transform-origin: bottom;
@@ -197,7 +197,7 @@ h2 {
 .slide-chart__value,
 .slide-chart__point-value {
   position: absolute;
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   font-family: var(--font-sans, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -281,7 +281,7 @@ h2 {
   left: var(--x);
   width: 0.95rem;
   height: 0.95rem;
-  box-shadow: 0 0 0 2px var(--givre, #f6f9fc);
+  outline: 2px solid var(--givre);
   transform: var(--place);
 }
 
@@ -305,7 +305,7 @@ h2 {
 
 .slide-chart__line {
   fill: none;
-  stroke: var(--bar, #277465);
+  stroke: var(--bar);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -322,8 +322,8 @@ h2 {
   position: absolute;
   bottom: var(--y);
   left: calc(var(--x) + var(--ecart-du-nom));
-  background-color: var(--givre, #f6f9fc);
-  color: var(--ink, #0a1220);
+  background-color: var(--givre);
+  color: var(--ink);
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: clamp(figure.$texte-minimal, 1.2cqi, 0.95rem);
   font-weight: 700;
@@ -350,7 +350,7 @@ h2 {
 
 .slide-chart__takeaway {
   margin: 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: clamp(1rem, 1.4cqi, 1.2rem);
   font-weight: 650;
   line-height: 1.45;
@@ -376,7 +376,7 @@ h2 {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   font-size: figure.$texte-minimal;
 }
 

@@ -20,7 +20,7 @@ export const story = `
   overflow: hidden;
   border: 1px solid var(--fp-line);
   border-radius: var(--fp-r);
-  background: linear-gradient(135deg, var(--fp-teal-deep), var(--fp-ink));
+  background: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-story__visuel img {
@@ -70,8 +70,6 @@ export const story = `
   padding: clamp(1rem, 2cqi, 1.5rem);
   background: var(--fp-ink);
   color: var(--fp-givre);
-  border-radius: var(--fp-r-lg);
-  box-shadow: var(--fp-shadow-card);
 }
 
 :where(.fp-root) .fp-story__video video {
@@ -162,11 +160,11 @@ export const pro = `
 :where(.fp-root) .fp-pro__geste {
   display: grid;
   gap: var(--fp-s-1);
-  border-left-color: var(--fp-teal-deep);
+  border-left-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-pro__intitule {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
@@ -214,7 +212,7 @@ export const pro = `
 }
 
 :where(.fp-root) .fp-pro__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -229,8 +227,8 @@ export const pro = `
   padding: var(--fp-s-2) var(--fp-s-4);
   font-weight: 600;
   color: var(--fp-givre);
-  background: var(--fp-teal-deep);
-  border: 1px solid var(--fp-teal-deep);
+  background: var(--fp-ink);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
   cursor: pointer;
 }

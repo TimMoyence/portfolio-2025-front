@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { SLUGS_DES_REALISATIONS } from '../../../src/testing/fixtures/slugs-des-realisations';
 import { API_BASE } from '../../fixtures';
 import { attendreAngular, sansContenu } from '../../vitrine/ouvrir';
-import { attendreLaScene, laisserPasser, modulesDeLaTroisD, observerLaScene } from './scene';
+import { attendreLaScene, exigerSansTroisD, modulesDeLaTroisD, observerLaScene } from './scene';
 
 const VITRINE = [
   '/',
@@ -51,9 +51,8 @@ test.describe('LIEU-4 · la 3D ne se charge que dans la vitrine, depuis le site'
       await page.goto(chemin);
       await attendreAngular(page);
       await page.waitForLoadState('networkidle');
-      await laisserPasser(page, 2500);
 
-      expect(await modules()).toEqual([]);
+      await exigerSansTroisD(page, modules);
       await expect(page.locator('canvas')).toHaveCount(0);
     });
   }

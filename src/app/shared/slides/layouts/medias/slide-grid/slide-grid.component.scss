@@ -31,19 +31,18 @@
   position: relative;
   min-height: 10.5rem;
   padding: 1.75rem;
-  border-radius: 1rem;
-  background: #fff;
-  border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  box-shadow: var(--shadow-soft, 0 4px 12px rgba(0, 0, 0, 0.06));
+  border-radius: var(--r-sm);
+  background: var(--givre);
+  border: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: box-shadow 0.2s;
+  transition: border-color 0.2s ease;
 
   @include survol.survol-ou-focus {
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    border-color: var(--ink);
   }
 
   h3 {
@@ -53,7 +52,7 @@
   p {
     margin: 0;
     font-size: 0.95rem;
-    color: var(--slide-text-muted);
+    color: var(--ink-mute);
   }
 }
 
@@ -67,13 +66,6 @@
   font: inherit;
   cursor: pointer;
   perspective: 1000px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-
-  @include survol.survol-ou-focus {
-    border-color: var(--accent, #4fb3a2);
-  }
 }
 
 .slide-grid__grid:has(.slide-grid__card--flip) .slide-grid__card:not(.slide-grid__card--flip) {
@@ -120,7 +112,7 @@
   }
 
   span {
-    color: var(--slide-text-muted);
+    color: var(--ink-mute);
     line-height: 1.5;
   }
 }
@@ -142,9 +134,9 @@
   margin: -1.5rem auto 2rem;
   min-height: 44px;
   padding: 0.6rem 1.1rem;
-  border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -241,7 +233,6 @@
 
   .slide-grid__card {
     min-height: 0;
-    box-shadow: none;
     break-inside: avoid;
   }
 

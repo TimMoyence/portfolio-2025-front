@@ -39,7 +39,7 @@ h2 {
   display: grid;
   gap: clamp(1rem, toile.part-de-hauteur(0.03), 1.8rem);
   padding: 1.6rem 0 0.4rem;
-  border-block: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border-block: 1px solid var(--border);
 }
 
 .slide-boxplot__row {
@@ -49,7 +49,7 @@ h2 {
 }
 
 .slide-boxplot__label {
-  color: var(--ink, #0a1220);
+  color: var(--ink);
   @include figure.police;
   @include figure.libelle;
 }
@@ -60,13 +60,13 @@ h2 {
 }
 
 .tone-teal {
-  --teinte: #277465;
+  --teinte: var(--eau);
 }
 .tone-gold {
-  --teinte: #8a5e00;
+  --teinte: #7a5300;
 }
 .tone-ink {
-  --teinte: #344152;
+  --teinte: var(--ink-soft);
 }
 
 .slide-boxplot__whisker,
@@ -104,7 +104,7 @@ h2 {
   inset-block: 0;
   border: 2px solid var(--teinte);
   border-radius: 0.3rem;
-  background-color: color-mix(in srgb, var(--teinte) 36%, #f6f9fc);
+  background-color: color-mix(in srgb, var(--teinte) 36%, var(--givre));
   box-sizing: border-box;
 }
 
@@ -118,15 +118,15 @@ h2 {
 .slide-boxplot__median {
   inset-block: -0.2rem;
   width: 0.28rem;
-  background-color: var(--ink, #0a1220);
+  background-color: var(--ink);
 }
 
 .slide-boxplot__mean {
   top: 50%;
   width: 0.8rem;
   height: 0.8rem;
-  border: 2px solid var(--ink, #0a1220);
-  background-color: var(--givre, #f6f9fc);
+  border: 2px solid var(--ink);
+  background-color: var(--givre);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -134,7 +134,7 @@ h2 {
   position: relative;
   height: 1.4rem;
   margin-left: var(--libelle);
-  border-top: 2px solid var(--ink-soft, #344152);
+  border-top: 2px solid var(--ink-soft);
 }
 
 .slide-boxplot__tick {
@@ -157,13 +157,13 @@ h2 {
 .slide-boxplot__legend-box {
   width: 1.2rem;
   height: 0.8rem;
-  border: 2px solid #277465;
+  border: 2px solid var(--eau);
 }
 
 .slide-boxplot__legend-median {
   width: 0.25rem;
   height: 1rem;
-  background-color: var(--ink, #0a1220);
+  background-color: var(--ink);
 }
 
 .slide-boxplot__legend-mean {
@@ -173,7 +173,7 @@ h2 {
 .slide-boxplot__legend-whisker {
   width: 1.2rem;
   height: 2px;
-  background-color: #277465;
+  background-color: var(--eau);
 }
 
 .slide-boxplot__data {

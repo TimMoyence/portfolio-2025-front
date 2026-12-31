@@ -22,7 +22,7 @@
 .slide-comparison__note {
   max-width: 62ch;
   margin: -1.5rem auto 2rem;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   font-size: 1.05rem;
   line-height: 1.5;
   text-align: center;
@@ -30,7 +30,7 @@
 
 .slide-comparison__note {
   margin: 1.5rem auto 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-weight: 600;
 }
 
@@ -65,9 +65,9 @@
 
 .slide-comparison__column {
   padding: 2rem;
-  border-radius: 1rem;
-  background: #fff;
-  border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
+  border-radius: var(--r-sm);
+  background: var(--givre);
+  border: 1px solid var(--border);
   border-top: 4px solid transparent;
 
   h3 {
@@ -92,27 +92,25 @@
   }
 
   &.tone-success {
-    border-top-color: #0f7b65;
+    border-top-color: #1f6a40;
     h3 {
-      color: #0f7b65;
+      color: #1f6a40;
     }
   }
-  &.tone-info {
-    border-top-color: var(--teal);
+  &.tone-info,
+  &.tone-warning {
+    border-top-color: var(--ink);
     h3 {
-      color: var(--teal-deep);
+      color: var(--ink);
     }
   }
   &.tone-warning {
-    border-top-color: var(--teal-deep);
-    h3 {
-      color: var(--teal-deep);
-    }
+    border-top-color: #7a5300;
   }
   &.tone-neutral {
-    border-top-color: #9ca3af;
+    border-top-color: var(--line-champ);
     h3 {
-      color: var(--slide-text-muted);
+      color: var(--ink-mute);
     }
   }
 }

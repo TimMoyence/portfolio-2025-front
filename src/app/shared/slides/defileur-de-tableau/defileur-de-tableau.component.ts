@@ -16,10 +16,7 @@ import { defileurDeTableau } from '../../../../cours/runtime/design/defileur';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   template: '<ng-content />',
-  styles: [
-    defileurDeTableau,
-    'app-defileur-de-tableau { --defileur-fond: var(--slide-card-soft); }',
-  ],
+  styles: [defileurDeTableau, 'app-defileur-de-tableau { --defileur-fond: var(--brume); }'],
   host: { class: 'defileur-de-tableau' },
 })
 export class DefileurDeTableauComponent {

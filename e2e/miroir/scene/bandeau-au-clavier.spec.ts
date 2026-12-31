@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { ouvrir, sansContenu } from '../../vitrine/ouvrir';
-import { exigerDesContoursVisibles } from '../contour-au-clavier';
+import { contoursSur, exigerDesContoursVisibles } from '../contour-au-clavier';
 
 test.describe('BAC-3 · au clavier, l’élément visé se voit sur le bandeau cookies', () => {
   for (const chemin of ['/', '/formations/automatiser-avec-ia']) {
@@ -11,14 +11,7 @@ test.describe('BAC-3 · au clavier, l’élément visé se voit sur le bandeau c
       await expect(bandeau).toBeVisible();
       await page.keyboard.press('Tab');
 
-      const contours = await bandeau.locator('a, button').evaluateAll((elements) =>
-        elements.map((element) => {
-          (element as HTMLElement).focus({ preventScroll: true });
-          const { outlineColor, outlineStyle } = getComputedStyle(element);
-          const bande = element.closest('.cookie-banner') as Element;
-          return { outlineColor, outlineStyle, fond: getComputedStyle(bande).backgroundColor };
-        }),
-      );
+      const contours = await contoursSur(bandeau.locator('a, button'), '.cookie-banner');
 
       expect(contours).toHaveLength(2);
       exigerDesContoursVisibles(contours);

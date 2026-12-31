@@ -95,7 +95,7 @@
     color: var(--givre);
   }
   :focus-visible {
-    outline: 2px solid var(--glow);
+    outline: 2px solid var(--contour-focus);
     outline-offset: 3px;
   }
   @media print {
@@ -127,6 +127,10 @@
   }
 }
 
+[data-fond='jour'] body {
+  background: none;
+}
+
 .wrap {
   @include mise-en-page.conteneur;
 }
@@ -156,10 +160,6 @@
   display: block;
   background: var(--bg);
   color: var(--text);
-
-  :focus-visible {
-    outline-color: var(--text-strong);
-  }
 }
 .sous-le-menu {
   display: flow-root;

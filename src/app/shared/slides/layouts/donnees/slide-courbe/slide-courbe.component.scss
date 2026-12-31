@@ -62,7 +62,7 @@ h2 {
 }
 
 .slide-courbe__rang {
-  @include figure.surtitre(var(--gold-dark, #8a5e00));
+  @include figure.surtitre(#7a5300);
 }
 
 h3 {
@@ -79,10 +79,10 @@ h3 {
 
   button {
     padding: 0.45rem 1rem;
-    border: 2px solid var(--ink, #0a1220);
+    border: 2px solid var(--ink);
     border-radius: 999px;
     background: transparent;
-    color: var(--ink, #0a1220);
+    color: var(--ink);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -93,7 +93,7 @@ h3 {
     }
 
     &:focus-visible {
-      outline: 3px solid #277465;
+      outline: 3px solid var(--eau);
       outline-offset: 2px;
     }
   }
