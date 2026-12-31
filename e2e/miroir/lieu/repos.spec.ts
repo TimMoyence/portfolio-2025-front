@@ -1,22 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { ORDINATEUR, sansContenu } from '../../vitrine/ouvrir';
-import {
-  attendreLaScene,
-  attendreUnNouveauDessin,
-  dessins,
-  laisserPasser,
-  observerLaScene,
-} from './scene';
+import { ORDINATEUR } from '../../vitrine/ouvrir';
+import { attendreUnNouveauDessin, dessins, laisserPasser, ouvrirSurLaScene } from './scene';
 
 test.describe('LIEU-10 · hors de la vitrine, la scène se repose et revient à la bonne taille', () => {
-  test.slow();
   test.use({ viewport: ORDINATEUR });
+  test.slow();
 
   test.beforeEach(async ({ page }) => {
-    await sansContenu(page);
-    await observerLaScene(page);
-    await page.goto('/projets');
-    await attendreLaScene(page);
+    await ouvrirSurLaScene(page, '/projets');
     await page.locator('.asili-nav a[href$="/login"]').click();
     await expect(page.locator('canvas:visible')).toHaveCount(0);
   });

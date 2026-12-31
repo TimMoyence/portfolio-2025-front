@@ -33,6 +33,24 @@
   --danger: #ff9f8a;
 }
 
+@mixin papier {
+  @include jour;
+  color-scheme: light;
+  --bg: var(--papier);
+  --surface: var(--papier-ombre);
+  --text: var(--encre-douce);
+  --text-strong: var(--encre);
+  --text-mute: var(--encre-pale);
+  --accent: var(--encre);
+  --accent-text: var(--encre);
+  --accent-appuye: var(--encre-douce);
+  --on-accent: var(--papier);
+  --border: rgb(16 21 26 / 0.24);
+  --border-survol: rgb(16 21 26 / 0.5);
+  --maxw: 160rem;
+  --gutter: var(--marge);
+}
+
 @property --bas-de-l-entete {
   syntax: '<length>';
   inherits: true;
@@ -40,6 +58,14 @@
 }
 
 :root {
+  --papier: #eceff0;
+  --papier-ombre: #e0e4e6;
+  --encre: #10151a;
+  --encre-douce: #2c343b;
+  --encre-pale: #505a62;
+  --marge: clamp(20px, 4vw, 64px);
+  --corps: clamp(1.0625rem, 1.35vw, 1.25rem);
+
   --givre: #f6f9fc;
   --brume: #eef3f8;
   --embrun: #e1e9f1;
@@ -93,6 +119,7 @@
   --maxw: 1280px;
   --gutter: clamp(20px, 5vw, 72px);
   --bas-de-l-entete: 4.5rem;
+  --au-dessus-du-bandeau: max(4.75rem, 6vh);
   --sous-le-menu: 7rem;
 
   --r-sm: 8px;
@@ -110,9 +137,15 @@
   @include jour;
 }
 
+.papier {
+  @include papier;
+}
+
 @media (max-width: 63.98rem) {
   :root {
     --bas-de-l-entete: 4rem;
+    --au-dessus-du-bandeau: 6.5rem;
+    --sous-le-menu: 5.5rem;
   }
 }
 
@@ -131,9 +164,11 @@
     --brume: #ffffff;
     --embrun: #ffffff;
     --menthe: var(--teal-deep);
+    --papier: #ffffff;
   }
 
-  :root:is([data-fond='nuit'], [data-fond='feuille']) {
+  :root:is([data-fond='nuit'], [data-fond='feuille']),
+  .papier {
     --accent: transparent;
     --accent-appuye: transparent;
     --on-accent: var(--ink);

@@ -43,33 +43,14 @@ function verifierLesZones(zones: readonly Zone[], base: string): void {
   }
 }
 
-async function verifierLeReseau(page: Page): Promise<void> {
-  const reseau = page.locator('canvas.asili-field');
-  await expect(reseau).toHaveCount(1);
-  expect(await reseau.evaluate((toile) => getComputedStyle(toile).display)).not.toBe('none');
-}
-
-test.describe('FON-1 · le réseau flouté derrière la lecture', () => {
+test.describe('FON-1 · les zones de lecture en verre', () => {
   test.use({ viewport: { width: 1512, height: 900 } });
 
   for (const { slug } of FORMATIONS_EN_LIGNE) {
-    test(`${slug} → zones de lecture en dégradé translucide et flou, réseau affiché`, async ({
-      page,
-    }) => {
+    test(`${slug} → zones de lecture en dégradé translucide et flou`, async ({ page }) => {
       await ouvrirLaFormation(page, slug);
 
       verifierLesZones(await zonesDe(page), await baseDe(page));
-      await verifierLeReseau(page);
     });
   }
-
-  test.describe('mouvement réduit', () => {
-    test.use({ contextOptions: { reducedMotion: 'reduce' } });
-
-    test('automatiser-avec-ia → réseau toujours affiché', async ({ page }) => {
-      await ouvrirLaFormation(page, 'automatiser-avec-ia');
-
-      await verifierLeReseau(page);
-    });
-  });
 });

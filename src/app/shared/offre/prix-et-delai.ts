@@ -17,12 +17,17 @@ export function prixPlancher(locale: string, offre: OffreDeSite = OFFRE_DE_SITE)
     currency: 'EUR',
     maximumFractionDigits: 0,
   }).format(offre.prixPlancherHt);
-  return $localize`:Prix plancher d'un site@@offrePrixPlancher:à partir de ${montant}:montant: HT`;
+  return $localize`:Prix plancher d'un site@@offrePrixPlancher:à partir de ${montant}:montant:\u00a0HT`;
 }
 
 export function delaiDeMiseEnLigne(offre: OffreDeSite = OFFRE_DE_SITE): string {
   const { semainesMin: min, semainesMax: max } = offre;
   return $localize`:Délai de mise en ligne d'un site@@offreDelaiDeMiseEnLigne:en ligne en ${min}:min: à ${max}:max: semaines`;
+}
+
+export function prixEtDelai(locale: string, offre: OffreDeSite = OFFRE_DE_SITE): string {
+  const phrase = $localize`:Prix puis délai d'un site@@offrePrixEtDelai:${prixPlancher(locale, offre)}:prix:, ${delaiDeMiseEnLigne(offre)}:delai:.`;
+  return phrase.charAt(0).toLocaleUpperCase(locale) + phrase.slice(1);
 }
 
 export function faqDuSite(locale: string, offre: OffreDeSite = OFFRE_DE_SITE): QuestionDeFaq[] {

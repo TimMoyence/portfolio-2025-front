@@ -1,125 +1,127 @@
-<section class="catalogue-tete">
-  <div class="wrap">
-    <h1>{{ tete().titre }}</h1>
-    <p class="lead">{{ tete().phrase }}</p>
-    <label
-      class="catalogue-tete__libelle"
-      for="recherche-de-formation"
-      i18n="@@formations.recherche"
-      >Rechercher une formation</label
-    >
-    <input
-      #champ
-      id="recherche-de-formation"
-      class="catalogue-tete__champ"
-      type="search"
-      autocomplete="off"
-      (input)="chercher($event)"
-    />
-    @if (avecPuces()) {
-      <div
-        class="catalogue-tete__puces"
-        role="group"
-        aria-label="Parcours"
-        i18n-aria-label="@@formations.parcours"
+<app-asili-hero courte [titre]="[{ texte: tete().titre }]" [lead]="tete().phrase" />
+
+<div class="papier">
+  <section class="catalogue-tete">
+    <div class="wrap">
+      <label
+        class="catalogue-tete__libelle"
+        for="recherche-de-formation"
+        i18n="@@formations.recherche"
+        >Rechercher une formation</label
       >
-        <button
-          type="button"
-          class="puce"
-          [attr.aria-pressed]="choisi() === null"
-          [disabled]="total() === 0"
-          (click)="choisir(null)"
+      <input
+        #champ
+        id="recherche-de-formation"
+        class="catalogue-tete__champ"
+        type="search"
+        autocomplete="off"
+        (input)="chercher($event)"
+      />
+      @if (avecPuces()) {
+        <div
+          class="catalogue-tete__puces"
+          role="group"
+          aria-label="Parcours"
+          i18n-aria-label="@@formations.parcours"
         >
-          <ng-container i18n="@@formations.toutes">Toutes</ng-container>
-          <span class="nombre">{{ total() }}</span>
-        </button>
-        @for (puce of parcours(); track puce.id) {
           <button
             type="button"
             class="puce"
-            [attr.aria-pressed]="choisi() === puce.id"
-            [disabled]="puce.cartes.length === 0"
-            (click)="choisir(puce.id)"
+            [attr.aria-pressed]="choisi() === null"
+            [disabled]="total() === 0"
+            (click)="choisir(null)"
           >
-            {{ puce.titre }} <span class="nombre">{{ puce.cartes.length }}</span>
+            <ng-container i18n="@@formations.toutes">Toutes</ng-container>
+            <span class="nombre">{{ total() }}</span>
           </button>
-        }
-      </div>
-    }
-    <p class="catalogue-tete__statut" role="status" i18n="@@formations.nombre">
-      {affichees(), plural,
-        =0 {Aucune formation}
-        =1 {1 formation}
-        other {{{ affichees() }} formations}
-      }
-    </p>
-  </div>
-</section>
-
-@for (section of sections(); track section.id) {
-  <section class="parcours" [attr.aria-labelledby]="'parcours-' + section.id">
-    <div class="wrap">
-      <h2 class="parcours__titre" [id]="'parcours-' + section.id">
-        {{ section.titre }} <span class="nombre">{{ section.cartes.length }}</span>
-      </h2>
-      <div
-        class="formation-grid"
-        [class.formation-grid--cours]="section.cartes[0].variant === 'live'"
-      >
-        @for (formation of section.cartes; track formation.link) {
-          @if (formation.slug; as slug) {
-            @let action = actionDe(slug);
-            <article class="formation">
-              <h3>{{ formation.title }}</h3>
-              <p>{{ formation.description }}</p>
-              <p class="f-ligne">
-                <span>{{ formation.duree }}</span>
-                @if (formation.prerequis) {
-                  &ngsp;<span>{{ formation.prerequis }}</span>
-                }
-              </p>
-              <a
-                class="btn"
-                [class.btn-teal]="action.fragment"
-                [class.btn-ghost]="!action.fragment"
-                [routerLink]="formation.link"
-                [fragment]="action.fragment"
-                >{{ action.libelle }}</a
-              >
-            </article>
-          } @else {
-            <article class="formation formation--live">
-              <h3>{{ formation.title }}</h3>
-              <p class="f-ligne">{{ formation.duree }}</p>
-              @for (cherche of [texteCite()]; track cherche) {
-                <details [open]="cherche !== ''">
-                  <summary i18n="@@formations-list.programme">Le programme</summary>
-                  <p>{{ formation.description }}</p>
-                </details>
-              }
-              <a [routerLink]="formation.link" i18n="@@formations-list.rejoindre"
-                >Rejoindre avec un code</a
-              >
-            </article>
+          @for (puce of parcours(); track puce.id) {
+            <button
+              type="button"
+              class="puce"
+              [attr.aria-pressed]="choisi() === puce.id"
+              [disabled]="puce.cartes.length === 0"
+              (click)="choisir(puce.id)"
+            >
+              {{ puce.titre }} <span class="nombre">{{ puce.cartes.length }}</span>
+            </button>
           }
+        </div>
+      }
+      <p class="catalogue-tete__statut" role="status" i18n="@@formations.nombre">
+        {affichees(), plural,
+          =0 {Aucune formation}
+          =1 {1 formation}
+          other {{{ affichees() }} formations}
         }
-      </div>
-    </div>
-  </section>
-} @empty {
-  <section class="catalogue-vide">
-    <div class="wrap">
-      <p class="lead" i18n="@@formations.aucune">
-        Aucune formation ne correspond à «&nbsp;{{ texteCite() }}&nbsp;»
       </p>
-      <button
-        type="button"
-        class="catalogue-vide__action"
-        i18n="@@formations.tout-afficher"
-        (click)="toutAfficher()"
-      >
-        Tout afficher
-      </button>
     </div>
   </section>
-}
+
+  @for (section of sections(); track section.id) {
+    <section class="parcours" [attr.aria-labelledby]="'parcours-' + section.id">
+      <div class="wrap">
+        <h2 class="parcours__titre" [id]="'parcours-' + section.id">
+          {{ section.titre }} <span class="nombre">{{ section.cartes.length }}</span>
+        </h2>
+        <div
+          class="formation-grid"
+          [class.formation-grid--cours]="section.cartes[0].variant === 'live'"
+        >
+          @for (formation of section.cartes; track formation.link) {
+            @if (formation.slug; as slug) {
+              @let action = actionDe(slug);
+              <article class="formation">
+                <h3>{{ formation.title }}</h3>
+                <p>{{ formation.description }}</p>
+                <p class="f-ligne">
+                  <span>{{ formation.duree }}</span>
+                  @if (formation.prerequis) {
+                    &ngsp;<span>{{ formation.prerequis }}</span>
+                  }
+                </p>
+                <a
+                  class="btn"
+                  [class.btn-teal]="action.fragment"
+                  [class.btn-ghost]="!action.fragment"
+                  [routerLink]="formation.link"
+                  [fragment]="action.fragment"
+                  >{{ action.libelle }}</a
+                >
+              </article>
+            } @else {
+              <article class="formation formation--live">
+                <h3>{{ formation.title }}</h3>
+                <p class="f-ligne">{{ formation.duree }}</p>
+                @for (cherche of [texteCite()]; track cherche) {
+                  <details [open]="cherche !== ''">
+                    <summary i18n="@@formations-list.programme">Le programme</summary>
+                    <p>{{ formation.description }}</p>
+                  </details>
+                }
+                <a [routerLink]="formation.link" i18n="@@formations-list.rejoindre"
+                  >Rejoindre avec un code</a
+                >
+              </article>
+            }
+          }
+        </div>
+      </div>
+    </section>
+  } @empty {
+    <section class="catalogue-vide">
+      <div class="wrap">
+        <p class="lead" i18n="@@formations.aucune">
+          Aucune formation ne correspond à «&nbsp;{{ texteCite() }}&nbsp;»
+        </p>
+        <button
+          type="button"
+          class="catalogue-vide__action"
+          i18n="@@formations.tout-afficher"
+          (click)="toutAfficher()"
+        >
+          Tout afficher
+        </button>
+      </div>
+    </section>
+  }
+</div>

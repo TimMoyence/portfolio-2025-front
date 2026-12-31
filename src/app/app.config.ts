@@ -12,7 +12,6 @@ import {
   withComponentInputBinding,
   withInMemoryScrolling,
   withNavigationErrorHandler,
-  withViewTransitions,
 } from '@angular/router';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
@@ -34,7 +33,6 @@ import { AUDIT_REQUEST_PORT } from './core/ports/audit-request.port';
 import { CONTACT_PORT } from './core/ports/contact.port';
 import { FORMATIONS_PORT } from './core/ports/formations.port';
 import { NEWSLETTER_PORT } from './core/ports/newsletter.port';
-import { transitionDeVignette } from './features/projets/fiche/transition-de-vignette';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -45,10 +43,6 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
-      }),
-      withViewTransitions({
-        skipInitialTransition: true,
-        onViewTransitionCreated: transitionDeVignette,
       }),
     ),
     { provide: UrlSerializer, useClass: AdressesTolerantes },

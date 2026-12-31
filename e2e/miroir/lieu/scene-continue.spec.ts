@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { attendreAngular, ORDINATEUR, sansContenu } from '../../vitrine/ouvrir';
-import { attendreLaScene, attendreUnNouveauDessin, observerLaScene, SCENE_PRETE } from './scene';
+import { attendreAngular, ORDINATEUR } from '../../vitrine/ouvrir';
+import { attendreUnNouveauDessin, ouvrirSurLaScene, SCENE_PRETE } from './scene';
 
 const suivre = async (page: Page, chemin: string): Promise<void> => {
   await page.locator(`a[href$="${chemin}"]:visible`).first().click();
@@ -20,10 +20,7 @@ test.describe('LIEU-1 · une seule scène derrière toute la vitrine', () => {
   test.use({ viewport: ORDINATEUR });
 
   test.beforeEach(async ({ page }) => {
-    await sansContenu(page);
-    await observerLaScene(page);
-    await page.goto('/');
-    await attendreLaScene(page);
+    await ouvrirSurLaScene(page, '/');
     await marquerLaToile(page);
   });
 

@@ -16,20 +16,11 @@ describe('ProjetsComponent', () => {
     expect(headings[0]?.textContent).toContain('de près');
   });
 
-  it('should compose the Asili sections (hero, projects-grid, méthode, bande CTA)', () => {
-    for (const section of [
-      'app-asili-hero',
-      'app-asili-projects-grid',
-      'app-asili-method',
-      'app-asili-cta-band',
-    ]) {
-      expect(page.racine.querySelector(section)).withContext(section).not.toBeNull();
-    }
-  });
-
-  it('should illustrate every realisation, leaving no striped placeholder', () => {
+  it('chaque réalisation montre sa capture', () => {
     expect(REALISATIONS.filter(({ image }) => !image).map(({ titre }) => titre)).toEqual([]);
-    expect(page.racine.querySelectorAll('app-asili-projects-grid .placeholder').length).toBe(0);
+    expect(page.racine.querySelectorAll('app-liste-de-projets img').length).toBe(
+      REALISATIONS.length,
+    );
   });
 
   it('raconte le défi, ce qui a été construit et le résultat de chaque réalisation', () => {
@@ -38,24 +29,5 @@ describe('ProjetsComponent', () => {
         Object.values(recit).some((valeur) => valeur.trim().length === 0),
       ).map(({ titre }) => titre),
     ).toEqual([]);
-  });
-
-  it('VIT2-07 · toutes les vignettes ont le même cadre, et les outils n en ont pas', () => {
-    const captures = [...page.racine.querySelectorAll<HTMLImageElement>('.proj-shot img')];
-    const cadres = new Set(
-      captures.map(
-        (capture) => `${capture.getAttribute('width')} × ${capture.getAttribute('height')}`,
-      ),
-    );
-
-    expect(page.racine.querySelectorAll('.proj').length).toBe(REALISATIONS.length);
-    expect(captures.length).toBe(REALISATIONS.filter(({ famille }) => famille !== 'outils').length);
-    expect([...cadres]).toEqual(['800 × 500']);
-  });
-
-  it('should render the four-step method banner (le fil rouge)', () => {
-    const steps = page.racine.querySelectorAll('app-asili-method .method-steps .step');
-    expect(steps.length).toBe(4);
-    expect(page.composant['methodSteps'].length).toBe(4);
   });
 });

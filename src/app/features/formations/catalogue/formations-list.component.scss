@@ -10,16 +10,11 @@
 }
 
 .catalogue-tete {
-  @include heads.tete-courte;
-
-  .lead {
-    margin-top: var(--s-3);
-  }
+  padding-block: clamp(44px, 7vh, 84px) var(--s-5);
 }
 
 .catalogue-tete__libelle {
   @include forms.field-label;
-  margin-top: var(--s-4);
 }
 
 .catalogue-tete__champ {

@@ -10,6 +10,8 @@
 }
 
 .asili-footer {
+  --maxw: 160rem;
+  --gutter: var(--marge);
   background: var(--bg);
   padding-block: var(--s-5) var(--s-3);
   color: var(--text-mute);
@@ -100,6 +102,7 @@
   min-height: 2.75rem;
   font: 1rem/1.4 var(--font-sans);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .asili-footer__newsletter {

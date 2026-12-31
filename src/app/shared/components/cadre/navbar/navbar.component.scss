@@ -11,11 +11,19 @@
   inset: 0 0 auto;
   z-index: 100;
   color: var(--text-strong);
+  --maxw: 160rem;
+  --gutter: var(--marge);
 }
 
-.asili-nav.scrolled:not(.ouvert),
+.asili-nav.sur-pied,
 :host-context([data-fond='feuille']) .asili-nav:not(.ouvert) {
   background: var(--bg);
+}
+
+.asili-nav.sur-papier,
+:host-context([data-fond='feuille']) .asili-nav.sur-papier {
+  background: var(--papier);
+  color: var(--encre);
 }
 
 .asili-nav__inner {
@@ -37,7 +45,7 @@
 
 .asili-logo__name {
   font: 1.6875rem/1 var(--font-display);
-  color: var(--text-strong);
+  color: inherit;
 }
 
 .asili-burger,
@@ -120,8 +128,7 @@
     background: var(--night);
   }
 
-  .asili-nav.ouvert,
-  .ouvert .asili-logo__name {
+  .asili-nav.ouvert {
     color: #fff;
   }
 

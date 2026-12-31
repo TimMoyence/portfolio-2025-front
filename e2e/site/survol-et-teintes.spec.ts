@@ -131,11 +131,11 @@ test.describe('REC-16 · la navigation se lit à 4,5:1 dans chacun de ses états
     await intercepterApi(page, servir);
   });
 
-  test('REC-16 · la navbar défilée au-dessus de la bande d appel', async ({ page }) => {
+  test('REC-16 · la navbar défilée au-dessus du papier', async ({ page }) => {
     await page.goto('/');
     await parcourir(page);
     await page
-      .locator('.cta')
+      .locator('.papier')
       .first()
       .evaluate((bande) => {
         window.scrollTo(0, bande.getBoundingClientRect().top + window.scrollY - 10);

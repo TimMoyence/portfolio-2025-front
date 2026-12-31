@@ -1,76 +1,73 @@
 @if (realisation(); as realisation) {
-  <article class="fiche">
-    <header class="fiche-tete wrap">
-      <a class="link-arrow fiche-retour" routerLink="/projets">
-        <span aria-hidden="true">←</span>
-        <ng-container i18n="@@realisationFicheRetour">Tous les travaux</ng-container>
-      </a>
-      <p class="kicker">{{ famille()?.titre }}</p>
-      <h1 #titre class="h-xl" tabindex="-1">{{ realisation.titre }}</h1>
-      <p class="lead">{{ realisation.description }}</p>
-      <ul class="fiche-etiquettes">
-        @for (etiquette of realisation.etiquettes; track etiquette.libelle) {
-          <li class="tag" [class.tag-prod]="etiquette.genre === 'resultat'">
-            {{ etiquette.libelle }}
-          </li>
-        }
-      </ul>
-      @if (realisation.site; as site) {
-        <div class="fiche-liens">
+  <article>
+    <app-asili-hero [titre]="[{ texte: realisation.titre }]" [lead]="realisation.description">
+      <ng-container cta>
+        <a class="lien" routerLink="/projets" i18n="@@realisationFicheRetour">Tous les travaux</a>
+        @if (realisation.site; as site) {
           <a
-            class="btn btn-ghost"
+            class="lien"
             [href]="site"
             target="_blank"
             rel="noopener noreferrer"
             i18n="@@realisationFicheSite"
             >Voir le site en ligne</a
           >
-          @if (realisation.appStore; as appStore) {
-            <a
-              class="btn btn-ghost"
-              [href]="appStore"
-              target="_blank"
-              rel="noopener noreferrer"
-              i18n="@@realisationFicheAppStore"
-              >Voir sur l’App Store</a
-            >
+        }
+        @if (realisation.appStore; as appStore) {
+          <a
+            class="lien"
+            [href]="appStore"
+            target="_blank"
+            rel="noopener noreferrer"
+            i18n="@@realisationFicheAppStore"
+            >Voir sur l’App Store</a
+          >
+        }
+      </ng-container>
+    </app-asili-hero>
+
+    <div class="papier">
+      <div class="wrap recit section-pad">
+        <ul class="etiquettes">
+          <li>{{ famille()?.titre }}</li>
+          @for (etiquette of realisation.etiquettes; track etiquette.libelle) {
+            <li>{{ etiquette.libelle }}</li>
           }
-        </div>
+        </ul>
+        <section>
+          <h2 i18n="@@realisationFicheDefi">Le défi</h2>
+          <p>{{ realisation.recit.defi }}</p>
+        </section>
+        <section>
+          <h2 i18n="@@realisationFicheConstruit">Ce que j’ai construit</h2>
+          <p>{{ realisation.recit.construit }}</p>
+        </section>
+      </div>
+
+      @if (enGrand(realisation)) {
+        <figure class="visuel wrap section-pad">
+          <img
+            sizes="min(92vw, 1152px)"
+            [srcset]="variantes(realisation)"
+            [src]="realisation.image"
+            [alt]="realisation.imageAlt"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       }
-    </header>
 
-    @if (enGrand(realisation)) {
-      <figure class="fiche-visuel wrap">
-        <img
-          sizes="(max-width: 1280px) 90vw, 1152px"
-          [srcset]="variantes(realisation)"
-          [src]="realisation.image"
-          [alt]="realisation.imageAlt"
-          [style.view-transition-name]="vignette(realisation.slug)"
-          width="1600"
-          height="1000"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </figure>
-    }
+      <app-vues-du-projet [slug]="realisation.slug" />
 
-    <app-vues-du-projet [slug]="realisation.slug" />
-
-    <div class="fiche-recit wrap">
-      <section class="fiche-partie">
-        <h2 i18n="@@realisationFicheDefi">Le défi</h2>
-        <p>{{ realisation.recit.defi }}</p>
-      </section>
-      <section class="fiche-partie">
-        <h2 i18n="@@realisationFicheConstruit">Ce que j’ai construit</h2>
-        <p>{{ realisation.recit.construit }}</p>
-      </section>
-      <section class="fiche-partie">
-        <h2 i18n="@@realisationFicheResultat">Aujourd’hui</h2>
-        <p>{{ realisation.recit.resultat }}</p>
+      <div class="wrap recit section-pad">
+        <section>
+          <h2 i18n="@@realisationFicheResultat">Aujourd’hui</h2>
+          <p>{{ realisation.recit.resultat }}</p>
+        </section>
         @if (realisation.mesures; as mesures) {
-          <figure class="fiche-mesures">
+          <figure class="mesures">
             <dl>
               <div>
                 <dt i18n="@@realisationFichePerformance">Vitesse sur mobile</dt>
@@ -87,40 +84,33 @@
             </figcaption>
           </figure>
         }
-      </section>
-    </div>
+        <div class="suite-du-recit">
+          <a
+            class="lien"
+            routerLink="/contact"
+            [queryParams]="{ besoin: famille()?.besoin }"
+            i18n="@@realisationFicheAppel"
+            >Un projet comparable&nbsp;? Parlons de votre site</a
+          >
+          @if (realisation.depot; as depot) {
+            <a
+              class="lien"
+              [href]="depot"
+              target="_blank"
+              rel="noopener noreferrer"
+              i18n="@@realisationFicheDepot"
+              >Voir le code</a
+            >
+          }
+        </div>
+      </div>
 
-    <footer class="fiche-fin wrap">
-      <a
-        class="btn btn-teal fiche-appel"
-        routerLink="/contact"
-        [queryParams]="{ besoin: famille()?.besoin }"
-        i18n="@@realisationFicheAppel"
-        >Un projet comparable&nbsp;? Parlons de votre site</a
-      >
-      @if (realisation.depot; as depot) {
-        <a
-          class="link-arrow fiche-depot"
-          [href]="depot"
-          target="_blank"
-          rel="noopener noreferrer"
-          i18n="@@realisationFicheDepot"
-          >Voir le code</a
-        >
+      @if (suivante(); as suivante) {
+        <a class="suivante" [routerLink]="suivante.lien" [state]="{ deFicheEnFiche: true }">
+          <span i18n="@@realisationFicheSuivante">Projet suivant</span>&ngsp;
+          <span class="suivante__titre">{{ suivante.titre }}</span>
+        </a>
       }
-    </footer>
-
-    @if (suivante(); as suivante) {
-      <a
-        class="fiche-suivante wrap"
-        [routerLink]="suivante.lien"
-        [state]="{ deFicheEnFiche: true }"
-      >
-        <span class="fiche-suivante__texte">
-          <span class="kicker" i18n="@@realisationFicheSuivante">Projet suivant</span>&ngsp;
-          <span class="fiche-suivante__titre">{{ suivante.titre }}</span>
-        </span>
-      </a>
-    }
+    </div>
   </article>
 }

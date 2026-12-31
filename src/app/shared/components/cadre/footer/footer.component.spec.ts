@@ -1,3 +1,4 @@
+import { PAGES_DU_MENU } from '../../../../../testing/fixtures/pages-du-menu';
 import { pageMontee } from '../../../../../testing/page/montage-page';
 import { FooterComponent } from './footer.component';
 
@@ -21,15 +22,7 @@ describe('FooterComponent', () => {
       (lien) => [lien.textContent?.trim(), lien.getAttribute('href')],
     );
 
-    expect(liens).toEqual([
-      ['Travaux', '/projets'],
-      ['Créer un site', '/offer'],
-      ['Apprendre', '/formations'],
-      ['Journal', '/articles'],
-      ['Tim', '/presentation'],
-      ['Contact', '/contact'],
-      ['Diagnostic gratuit', '/growth-audit'],
-    ]);
+    expect(liens).toEqual([...PAGES_DU_MENU, ['Diagnostic gratuit', '/growth-audit']]);
   });
 
   it('should render a social link entry for each configured link', () => {

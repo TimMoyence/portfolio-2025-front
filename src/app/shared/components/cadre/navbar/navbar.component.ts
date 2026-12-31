@@ -1,4 +1,4 @@
-import { isPlatformBrowser, ViewportScroller } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser, ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -45,7 +45,7 @@ export class NavbarComponent {
 
   protected readonly nomDeLAutreLangue = $localize`:@@navSwitchLocaleAriaLabel:Voir le site en anglais`;
 
-  protected readonly scrolled = signal(false);
+  protected readonly dessous = signal<'papier' | 'pied' | null>(null);
 
   protected readonly menuOuvert = signal(false);
 
@@ -54,6 +54,8 @@ export class NavbarComponent {
   private readonly bouton = viewChild.required<ElementRef<HTMLButtonElement>>('bouton');
 
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  private readonly document = inject(DOCUMENT);
 
   private readonly dansLeNavigateur = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -78,7 +80,14 @@ export class NavbarComponent {
   }
 
   protected situerLeMenu(): void {
-    if (this.dansLeNavigateur) this.scrolled.set(window.scrollY > 50);
+    if (!this.dansLeNavigateur) return;
+    const milieu = this.basDuMenu() / 2;
+    const passe = [...this.document.querySelectorAll('.papier, .asili-footer')].find((bloc) => {
+      const { top, bottom } = bloc.getBoundingClientRect();
+      return top <= milieu && bottom > milieu;
+    });
+    if (!passe) this.dessous.set(null);
+    else this.dessous.set(passe.classList.contains('papier') ? 'papier' : 'pied');
   }
 
   protected suivreLaFenetre(): void {

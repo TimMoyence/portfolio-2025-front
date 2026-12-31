@@ -6,7 +6,6 @@ import {
 } from '../../../testing/dom/catalogue/catalogue-des-formations';
 import { montagePage } from '../../../testing/page/montage-page';
 import { COURS_EN_SEANCE } from '../../core/config/cours-en-seance';
-import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
 import { METADONNEES_DU_SITE } from '../../core/seo/site-servi';
 import { FormationsListComponent } from './catalogue/formations-list.component';
 import { CONTENUS } from './en-ligne/contenus/contenus';
@@ -118,12 +117,6 @@ describe('CAT-1 · PUB-1 · les formations gratuites ouvrent le catalogue, rang�
       expect(textes.filter((texte) => /cas réels|real cases/i.test(texte ?? ''))).toEqual([]);
     });
   }
-
-  it('CAT-1 · PUB-1 · la navigation compte huit formations', () => {
-    const digitale = ENTREES_DE_FORMATION.find(({ lien }) => lien === '/formations/digitale');
-
-    expect(digitale?.detail).toContain('8 formations');
-  });
 
   it('CAT-1 · le plan du site ne cite ni IA solopreneurs ni toolkit', () => {
     const plan = buildSitemapXml(METADONNEES_DU_SITE, 'https://asilidesign.fr');

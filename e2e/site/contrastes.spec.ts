@@ -45,14 +45,3 @@ test('le bouton du bandeau cookies tient 4,5:1 au survol', async ({ page }) => {
   await sansContrasteInsuffisant(bandeau);
   await expect(bandeau.getByTestId('bandeau-cookies-compris')).toBeVisible();
 });
-
-test('le texte de la section sombre du site tient 4,5:1', async ({ page }) => {
-  await intercepterApi(page, (route) => servirSansContenu(route));
-  await page.goto('/presentation');
-  const sombre = page.locator('.theme-night').first();
-  await sombre.scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.fonts.ready);
-
-  await sansContrasteInsuffisant(sombre);
-  await expect(sombre).toHaveCount(1);
-});

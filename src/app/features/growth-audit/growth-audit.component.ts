@@ -36,7 +36,6 @@ import { AsiliFaqComponent, AsiliHeroComponent, type MorceauDeTitre } from '../.
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
-import { nomCourtServi } from '../../core/seo/site-servi';
 import { COORDONNEES_DU_SITE } from '../../shared/data/coordonnees';
 import { readCheckboxChecked } from '../../shared/utils/dom-event.utils';
 import { zAuditRequestRequestDto } from '../../../../contrat/zod.gen';
@@ -118,8 +117,6 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   auditRecentCompletedUrls: string[] = [];
   auditSectionBadges: AuditSectionBadge[] = [];
 
-  protected readonly heroKicker = $localize`:Kicker du diagnostic@@diagnosticKicker:${nomCourtServi('/growth-audit')}:nom: · IA et relecture humaine, sous 24 h`;
-
   protected readonly heroTitre: readonly MorceauDeTitre[] = [
     {
       texte: $localize`:audit.hero.title@@auditHeroTitle:Diagnostic gratuit\u00a0: ce qui freine votre site, et quoi corriger d’abord`,
@@ -150,7 +147,6 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   ];
 
   readonly faqTitle = $localize`:audit.faq.title@@auditFaqTitle:Questions fréquentes sur le diagnostic gratuit`;
-  readonly faqKicker = $localize`:@@auditFaqKicker:Questions fréquentes`;
   readonly faqItems: readonly QuestionDeFaq[] = [
     {
       question: $localize`:audit.faq.q1@@auditFaqQ1:Comment se déroule le diagnostic gratuit en 24 heures\u00a0?`,

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { ORDINATEUR, TELEPHONE, ouvrirALaTaille, sansAnimationNiContenu } from '../../ouvrir';
 
 const motsParLigne = (page: Page): Promise<readonly number[]> =>
-  page.locator('h1.hero-title').evaluate((titre) => {
+  page.locator('.hero h1').evaluate((titre) => {
     const lignes = new Map<number, number>();
     const textes = document.createTreeWalker(titre, NodeFilter.SHOW_TEXT);
     while (textes.nextNode()) {
@@ -26,7 +26,7 @@ const motsParLigne = (page: Page): Promise<readonly number[]> =>
 sansAnimationNiContenu();
 
 const placeDuTexte = (page: Page) =>
-  page.locator('.fiche-partie p').evaluateAll((textes) =>
+  page.locator('.recit section p').evaluateAll((textes) =>
     textes.map((texte) => {
       const { top, width } = texte.getBoundingClientRect();
       return { top: Math.round(top), width, taille: parseFloat(getComputedStyle(texte).fontSize) };
@@ -63,32 +63,13 @@ test.describe('FIG-3 · la tête d À propos est composée', () => {
       expect(Math.min(...(await motsParLigne(page)))).toBeGreaterThanOrEqual(2);
     });
   }
-
-  test('FIG-3 · les réponses du tableau partent d une même colonne, près de leur question', async ({
-    page,
-  }) => {
-    await ouvrirALaTaille(page, '/presentation', ORDINATEUR);
-    const departs = await page.locator('.hero-meta-rows .v').evaluateAll((valeurs) =>
-      valeurs.map((valeur) => {
-        const etendue = document.createRange();
-        etendue.selectNodeContents(valeur);
-        return Math.round(etendue.getBoundingClientRect().left);
-      }),
-    );
-    const question = await page.locator('.hero-meta-rows .k').first().boundingBox();
-
-    expect(departs.length).toBeGreaterThan(3);
-    expect(new Set(departs).size).toBe(1);
-    expect(departs[0] - question!.x).toBeLessThan(240);
-  });
 });
 
 test('FIG-5 · sur un écran de 3840 px, le portrait reste à la taille de son fichier', async ({
   page,
 }) => {
   await ouvrirALaTaille(page, '/', { width: 3840, height: 2160 });
-  const portrait = (await page.locator('.guide app-portrait').boundingBox())!;
+  const portrait = (await page.locator('main app-portrait').boundingBox())!;
 
-  expect(Math.round(portrait.x + portrait.width)).toBe(3840);
   expect(portrait.width).toBeLessThanOrEqual(1000);
 });

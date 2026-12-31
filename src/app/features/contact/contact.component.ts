@@ -19,6 +19,8 @@ import { zContactRequestDto } from '../../../../contrat/zod.gen';
 import type { ContactPort } from '../../core/ports/contact.port';
 import { CONTACT_PORT } from '../../core/ports/contact.port';
 import { BESOINS, type BesoinDeContact } from '../../shared/offre/besoins';
+import { NomDuVisiteur } from '../../shared/offre/nom-du-visiteur';
+import type { QuestionDeFaq } from '../../shared/offre/prix-et-delai';
 import { confirmationIntacte, handleFormSubmit } from '../../shared/utils/form-submit.utils';
 import type { Bornes } from '../../shared/utils/saisie/regles-de-saisie';
 import { bornesDu } from '../../shared/utils/saisie/regles-de-saisie';
@@ -26,7 +28,7 @@ import { telephoneFacultatif } from '../../shared/utils/telephone.utils';
 import { SvgIconComponent } from '../../shared/components/svg-icon.component';
 import { CONTACT_METHODS } from '../../shared/data/contact-methods';
 import { FieldErrorsComponent } from '../../shared/components/field-errors/field-errors.component';
-import { AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
+import { AsiliFaqComponent, AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import type { FormatDeContact } from '../../shared/directives/format-de-contact.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
@@ -63,6 +65,7 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
     RouterModule,
     FormsModule,
     AsiliHeroComponent,
+    AsiliFaqComponent,
     SvgIconComponent,
     FieldErrorsComponent,
     BornesDeSaisieDirective,
@@ -83,8 +86,6 @@ export class ContactComponent {
   private readonly hote: ElementRef<HTMLElement> = inject(ElementRef);
   private debutDeSaisie = instantMonotone();
 
-  protected readonly heroKicker = $localize`:contact.hero.label@@contactHeroLabel:Contact`;
-
   protected readonly heroTitre: readonly MorceauDeTitre[] = [
     { texte: $localize`:contact.hero.title@@contactHeroTitle:Parlons de votre site` },
   ];
@@ -104,6 +105,27 @@ export class ContactComponent {
 
   protected readonly moyensDeContact = CONTACT_METHODS;
 
+  protected readonly faqTitre = $localize`:@@contactFaqHeading:Questions fréquentes avant de me contacter`;
+
+  protected readonly faq: readonly QuestionDeFaq[] = [
+    {
+      question: $localize`:@@contactFaq1Q:Sous quel délai ai-je une réponse\u00a0?`,
+      reponse: $localize`:@@contactFaq1A:Je réponds sous 48 h ouvrées, du lundi au vendredi. Les demandes reçues le week-end sont traitées le lundi matin. Pour le diagnostic gratuit, la première analyse arrive en quelques minutes et ma relecture sous 24 h.`,
+    },
+    {
+      question: $localize`:@@contactFaq2Q:Quels types de projets acceptez-vous\u00a0?`,
+      reponse: $localize`:@@contactFaq2A:Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, cabinets, formateurs et PME en priorité.`,
+    },
+    {
+      question: $localize`:@@contactFaq3Q:Intervenez-vous en présentiel à Bordeaux\u00a0?`,
+      reponse: $localize`:@@contactFaq3A:Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage. Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en France, sur devis.`,
+    },
+    {
+      question: $localize`:@@contactFaq4Q:Comment se déroule un premier contact\u00a0?`,
+      reponse: $localize`:@@contactFaq4A:Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d'appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.`,
+    },
+  ];
+
   private readonly defaultContactFormState: ContactFormState = {
     website: '',
     email: '',
@@ -119,7 +141,10 @@ export class ContactComponent {
     termsMethod: 'contact_form_checkbox',
   };
 
-  contactForm: ContactFormState = { ...this.defaultContactFormState };
+  contactForm: ContactFormState = {
+    ...this.defaultContactFormState,
+    ...inject(NomDuVisiteur).reprendre(),
+  };
 
   constructor() {
     inject(ActivatedRoute)

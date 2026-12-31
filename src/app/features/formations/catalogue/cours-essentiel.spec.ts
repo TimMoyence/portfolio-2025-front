@@ -74,7 +74,9 @@ for (const [famille, attendu] of [
       const racine = racineDe(page());
 
       expect(texteDe(racine).match(/gratuit/giu) ?? []).toHaveSize(attendu);
-      expect(texteDe(racine.querySelector('.lead')).match(/gratuit/giu) ?? []).toHaveSize(attendu);
+      expect(
+        texteDe(racine.querySelector('app-asili-hero p')).match(/gratuit/giu) ?? [],
+      ).toHaveSize(attendu);
     });
   });
 }

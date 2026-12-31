@@ -1,41 +1,18 @@
-<section class="hero theme-night" [class.hero--courte]="courte()">
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="wrap hero-grid">
-      <div class="hero-texte">
-        @if (kicker(); as texte) {
-          <span class="kicker">{{ texte }}</span>
+<header class="hero" [class.hero--courte]="courte()" [class.hero--longue]="longue()">
+  <div class="hero-texte">
+    <h1 tabindex="-1">
+      @for (morceau of titre(); track $index; let premier = $first) {
+        @if (morceau.aLaLigne && !premier) {
+          <br />
         }
-
-        <h1 class="display hero-title">
-          @for (morceau of titre(); track $index; let premier = $first) {
-            @if (morceau.aLaLigne && !premier) {
-              <br />
-            }
-            <span [class.accent]="morceau.accent">{{ morceau.texte }}</span>
-          }
-        </h1>
-
-        <div class="hero-sub">
-          @if (lead(); as texte) {
-            <p class="lead">{{ texte }}</p>
-          }
-          @if (metaRows().length > 0) {
-            <div class="hero-meta-rows">
-              @for (row of metaRows(); track row.key) {
-                <div class="row">
-                  <span class="k">{{ row.key }}</span>
-                  <span class="v">{{ row.value }}</span>
-                </div>
-              }
-            </div>
-          }
-        </div>
-
-        <div class="hero-cta">
-          <ng-content select="[cta]" />
-        </div>
-      </div>
+        <span [class.accent]="morceau.accent">{{ morceau.texte }}</span>
+      }
+    </h1>
+    @if (lead(); as texte) {
+      <p>{{ texte }}</p>
+    }
+    <div class="hero-cta">
+      <ng-content select="[cta]" />
     </div>
   </div>
-</section>
+</header>

@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { nomCourtServi } from '../../core/seo/site-servi';
-import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
 import { phasesDeLaMethode } from '../../shared/offre/socle-et-elan';
 import {
-  AsiliAiMethodComponent,
-  type AsiliAiMethodStep,
   type AsiliClosing,
   AsiliClosingComponent,
   AsiliHeroComponent,
-  type AsiliHeroMetaRow,
   type MorceauDeTitre,
-  AsiliSectionTeteComponent,
   PortraitComponent,
 } from '../../shared/sections';
 
@@ -31,22 +26,12 @@ interface PresentationMilestone {
 @Component({
   selector: 'app-presentation',
   standalone: true,
-  imports: [
-    RouterLink,
-    FiletDeSectionDirective,
-    AsiliHeroComponent,
-    AsiliAiMethodComponent,
-    AsiliSectionTeteComponent,
-    AsiliClosingComponent,
-    PortraitComponent,
-  ],
+  imports: [RouterLink, AsiliHeroComponent, AsiliClosingComponent, PortraitComponent],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PresentationComponent {
-  protected readonly heroKicker = $localize`:@@presentationHeroKicker:Le fondateur`;
-
   protected readonly titre: readonly MorceauDeTitre[] = [
     { texte: $localize`:@@presentationHeroTitreDebut:Votre site, pensé avec vous, ` },
     {
@@ -58,34 +43,32 @@ export class PresentationComponent {
 
   protected readonly heroLead = $localize`:@@presentationHeroLead:Je m’appelle Tim Moyence. Je crée des sites, des applications et des outils à Bordeaux, après six ans comme manager chez Decathlon. Artisans, commerces, petites entreprises\u00a0: vous m’expliquez votre métier, je le traduis en un outil simple, solide et fait pour durer.`;
 
-  protected readonly heroMeta: readonly AsiliHeroMetaRow[] = [
+  protected readonly reperes = [
     {
-      key: $localize`:@@presentationHeroMeta1Key:Basé à`,
-      value: $localize`:@@presentationHeroMeta1Value:Bordeaux · France`,
+      nom: $localize`:@@presentationHeroMeta1Key:Basé à`,
+      valeur: $localize`:@@presentationHeroMeta1Value:Bordeaux · France`,
     },
     {
-      key: $localize`:@@presentationHeroMeta2Key:Métier`,
-      value: $localize`:@@presentationHeroMeta2Value:Sites web · apps mobiles · outils sur mesure`,
+      nom: $localize`:@@presentationHeroMeta2Key:Métier`,
+      valeur: $localize`:@@presentationHeroMeta2Value:Sites web · apps mobiles · outils sur mesure`,
     },
     {
-      key: $localize`:@@presentationHeroMeta3Key:Méthode`,
-      value: phasesDeLaMethode()
+      nom: $localize`:@@presentationHeroMeta3Key:Méthode`,
+      valeur: phasesDeLaMethode()
         .map(({ titre }) => titre)
         .join(' · '),
     },
     {
-      key: $localize`:@@presentationHeroMeta4Key:Aussi`,
-      value: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac & EPSI`,
+      nom: $localize`:@@presentationHeroMeta4Key:Aussi`,
+      valeur: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac & EPSI`,
     },
     {
-      key: $localize`:@@presentationHeroMeta5Key:Disponibilité`,
-      value: $localize`:@@presentationHeroMeta5Value:Nouveaux projets · 2026`,
+      nom: $localize`:@@presentationHeroMeta5Key:Disponibilité`,
+      valeur: $localize`:@@presentationHeroMeta5Value:Nouveaux projets · 2026`,
     },
   ];
 
   protected readonly introSignature = $localize`:@@presentationIntroSignature:— Tim Moyence, Asili Design`;
-
-  protected readonly skillsKicker = $localize`:@@presentationSkillsKicker:Compétences & approche`;
 
   protected readonly skills: readonly PresentationSkill[] = [
     {
@@ -118,38 +101,30 @@ export class PresentationComponent {
     },
   ];
 
-  protected readonly aiMethodKicker = $localize`:@@presentationAiMethodKicker:Ma manière de travailler avec l'IA`;
-
   protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:J’utilise l’IA comme une petite équipe d’assistants\u00a0: l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.`;
 
-  protected readonly aiMethodSteps: readonly AsiliAiMethodStep[] = [
+  protected readonly aiMethodSteps = [
     {
-      num: '01',
-      title: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
-      desc: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
+      titre: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
+      phrase: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
     },
     {
-      num: '02',
-      title: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
-      desc: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
+      titre: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
+      phrase: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
     },
     {
-      num: '03',
-      title: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
-      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
+      titre: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
+      phrase: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
     },
     {
-      num: '04',
-      title: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
-      desc: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
+      titre: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
+      phrase: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
     },
   ];
 
   protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L’IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
   protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
-
-  protected readonly timelineKicker = $localize`:@@presentationTimelineKicker:Le parcours`;
 
   protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes travaux`;
 
@@ -195,7 +170,6 @@ export class PresentationComponent {
 
   protected readonly closing: AsiliClosing = {
     faq: {
-      kicker: $localize`:@@presentationFaqKicker:Questions fréquentes`,
       title: $localize`:@@presentationFaqTitle:Ce qu’on me demande souvent.`,
       items: [
         {
@@ -217,18 +191,15 @@ export class PresentationComponent {
       ],
     },
     cta: {
-      kicker: $localize`:@@presentationCtaKicker:On en parle\u00a0?`,
       title: $localize`:@@presentationCtaTitle:Votre projet mérite d’être clarifié avant d’être construit.`,
       actions: [
         {
           libelle: $localize`:@@presentationCtaPrimary:Démarrer la conversation`,
           lien: '/contact',
-          variante: 'principale',
         },
         {
           libelle: nomCourtServi('/offer'),
           lien: '/offer',
-          variante: 'secondaire',
         },
       ],
     },

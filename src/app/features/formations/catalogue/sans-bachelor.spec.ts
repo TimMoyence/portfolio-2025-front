@@ -5,7 +5,6 @@ import {
 } from '../../../../testing/dom/catalogue/catalogue-des-formations';
 import { catalogueRoute } from '../../../../testing/dom/catalogue/catalogue-route';
 import { resolveRedirect } from '../../../../server/rendu/redirects';
-import { ENTREES_DE_FORMATION } from '../../../core/config/formations/familles-de-formation';
 import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
 import { BESOINS } from '../../../shared/offre/besoins';
 import { FORMATIONS } from './formations-list.data';
@@ -54,12 +53,6 @@ describe('B3F-1 · plus de Bachelor au catalogue', () => {
       resolveRedirect('/fr/formations/b2-08-derivees-composees-fonctions-economiques'),
     ).toBeNull();
     expect(resolveRedirect('/fr/formations/cours')).toBeNull();
-  });
-
-  it('menu → « BTS CG, en séance · 21 cours »', () => {
-    expect(ENTREES_DE_FORMATION.find(({ lien }) => lien === '/formations/cours')?.detail).toBe(
-      'BTS CG, en séance · 21 cours',
-    );
   });
 
   it('contact → « Un cours BTS »', () => {

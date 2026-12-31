@@ -24,10 +24,14 @@ describe('NavbarComponent', () => {
   const bouton = (): HTMLButtonElement =>
     navbar.racine.querySelector('button.asili-burger') as HTMLButtonElement;
 
-  const defilerA = (hauteur: number): void => {
-    spyOnProperty(window, 'scrollY', 'get').and.returnValue(hauteur);
+  const glisserSousLeMenu = (classe: string, haut: number): void => {
+    const bloc = document.createElement('div');
+    bloc.className = classe;
+    bloc.style.cssText = `position:fixed;top:${haut}px;left:0;width:10px;height:200px`;
+    document.body.append(bloc);
     window.dispatchEvent(new Event('scroll'));
     navbar.fixture.detectChanges();
+    bloc.remove();
   };
 
   const ouvrirLeMenu = (): void => {
@@ -35,17 +39,19 @@ describe('NavbarComponent', () => {
     navbar.fixture.detectChanges();
   };
 
-  it('se pose sur un fond dès que la page a défilé de plus de 50 px', () => {
-    defilerA(100);
+  for (const [classe, haut, attendue] of [
+    ['papier', 0, 'sur-papier'],
+    ['asili-footer', 0, 'sur-pied'],
+    ['papier', 400, null],
+  ] as const) {
+    it(`un bloc « ${classe} » à ${haut} px donne au menu : ${attendue ?? 'aucun fond'}`, () => {
+      glisserSousLeMenu(classe, haut);
 
-    expect(barre().classList).toContain('scrolled');
-  });
-
-  it('reste transparente en haut de page', () => {
-    defilerA(10);
-
-    expect(barre().classList).not.toContain('scrolled');
-  });
+      expect([...barre().classList].filter((nom) => nom.startsWith('sur-'))).toEqual(
+        attendue ? [attendue] : [],
+      );
+    });
+  }
 
   it('mène à la même page en anglais', () => {
     const lien = navbar.racine.querySelector('.asili-lang__switch');
@@ -140,11 +146,9 @@ describe('NavbarComponent', () => {
     it('deconnecte localement meme si la revocation serveur echoue', () => {
       authPort.logout.and.returnValue(throwError(() => new Error('API injoignable')));
 
-      const navigation = seDeconnecter();
-
+      expect(seDeconnecter()).toHaveBeenCalledWith(['/']);
       expect(authPort.logout).toHaveBeenCalledWith();
       expect(TestBed.inject(AuthStateService).isLoggedIn()).toBeFalse();
-      expect(navigation).toHaveBeenCalledWith(['/']);
     });
   });
 });

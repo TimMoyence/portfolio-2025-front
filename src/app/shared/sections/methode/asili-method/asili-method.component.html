@@ -1,31 +1,22 @@
-<section class="method section-pad" [class.method--bref]="enBref()">
+<section class="section-pad">
   <div class="wrap">
-    <div class="method-head">
-      <div>
-        <app-asili-kicker [texte]="kicker()" />
-        <ng-content select="[heading]" />
-      </div>
-    </div>
-
-    <div class="method-steps" [style.--etapes]="steps().length">
-      @for (step of steps(); track step.num; let i = $index) {
-        <div class="step">
-          <div class="num">{{ step.num }}</div>
-          @if (step.index) {
-            <span class="ix">{{ step.index }}</span>
-          }
-          @if (step.duree) {
-            <span class="duree">{{ step.duree }}</span>
+    <ng-content select="[heading]" />
+    <ol [style.--etapes]="steps().length">
+      @for (step of steps(); track step.title) {
+        <li>
+          @if (step.duree; as duree) {
+            <span class="duree">{{ duree }}</span>
           }
           <h3>{{ step.title }}</h3>
-          @if (step.desc) {
-            <p>{{ step.desc }}</p>
+          <p>{{ step.desc }}</p>
+          @if (step.livrable; as livrable) {
+            <p class="livrable">
+              <ng-container i18n="@@methodeVousRecevez">Vous recevez&nbsp;:</ng-container>
+              {{ livrable }}
+            </p>
           }
-          @if (step.livrable) {
-            <p class="livrable">{{ step.livrable }}</p>
-          }
-        </div>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </section>

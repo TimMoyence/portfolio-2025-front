@@ -1,6 +1,6 @@
-<app-asili-hero [titre]="titre" [kicker]="heroKicker" [lead]="heroLead"> </app-asili-hero>
+<app-asili-hero courte [titre]="titre" [lead]="heroLead" />
 
-<div class="feuille">
+<div class="papier">
   <section class="journal wrap" aria-labelledby="articles-heading">
     <header class="manchette">
       <p class="manchette__marque" i18n="@@articlesListMarque">Morning Brief</p>
@@ -100,6 +100,6 @@
   <div class="wrap">
     <app-newsletter-form />
   </div>
-</div>
 
-<app-articles-cta [kicker]="ctaKicker" [title]="ctaTitle" [lead]="ctaLead" />
+  <app-articles-cta [title]="ctaTitle" [lead]="ctaLead" />
+</div>

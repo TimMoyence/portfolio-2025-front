@@ -6,9 +6,9 @@ import {
   computed,
   inject,
   input,
-  viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AsiliHeroComponent } from '../../../shared/sections';
 import {
   cheminDeLaFiche,
   familleDeLaRealisation,
@@ -16,14 +16,13 @@ import {
   realisationSuivante,
   tientEnGrand,
   variantesDeLaCapture,
-  vignetteDeLaRealisation,
 } from '../realisations.data';
 import { VuesDuProjetComponent } from './vues/vues-du-projet.component';
 
 @Component({
   selector: 'app-realisation',
   standalone: true,
-  imports: [RouterLink, VuesDuProjetComponent],
+  imports: [RouterLink, AsiliHeroComponent, VuesDuProjetComponent],
   templateUrl: './realisation.component.html',
   styleUrl: './realisation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,13 +44,11 @@ export class RealisationComponent {
     return { titre, lien: `/${cheminDeLaFiche(slug)}` };
   });
 
-  protected readonly vignette = vignetteDeLaRealisation;
   protected readonly variantes = variantesDeLaCapture;
   protected readonly enGrand = tientEnGrand;
 
-  private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
-
   constructor() {
+    const hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const router = inject(Router);
     const navigation = router.getCurrentNavigation();
     const deFicheEnFiche =
@@ -60,7 +57,7 @@ export class RealisationComponent {
       navigation.extras.state?.['deFicheEnFiche'] === true;
     if (!deFicheEnFiche) return;
     afterNextRender(() => {
-      this.titre()?.nativeElement.focus({ preventScroll: true });
+      hote.querySelector('h1')?.focus({ preventScroll: true });
     });
   }
 }

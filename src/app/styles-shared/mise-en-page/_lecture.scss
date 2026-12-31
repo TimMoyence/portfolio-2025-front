@@ -1,0 +1,58 @@
+@mixin colonnes($seconde: 1.15fr, $entre-les-lignes: 0) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, $seconde);
+  gap: $entre-les-lignes clamp(32px, 7vw, 130px);
+}
+
+@mixin duo {
+  @include colonnes($entre-les-lignes: clamp(32px, 7vw, 130px));
+  align-items: end;
+
+  p {
+    max-width: 34em;
+    font-size: var(--corps);
+  }
+}
+
+@mixin rangee {
+  @include colonnes($entre-les-lignes: 8px);
+  align-items: baseline;
+  padding-block: clamp(20px, 3.4vh, 40px);
+  border-top: 1px solid;
+
+  p {
+    max-width: 38em;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 2.9vw, 2.875rem);
+  }
+}
+
+@mixin grand-titre {
+  font-size: clamp(2.875rem, 7.6vw, 8.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@mixin titre-etroit($tablette, $telephone, $etroit) {
+  font-size: $tablette;
+
+  @media (max-width: 30rem) {
+    font-size: $telephone;
+  }
+
+  @media (max-width: 22.5rem) {
+    font-size: $etroit;
+  }
+}
+
+@mixin voile($hauteur, $force) {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: $hauteur;
+  background: linear-gradient(transparent, rgb(4 7 12 / $force) 72%);
+  content: '';
+}

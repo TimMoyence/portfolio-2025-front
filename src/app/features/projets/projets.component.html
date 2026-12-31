@@ -1,4 +1,4 @@
-<app-asili-hero [titre]="titre" [kicker]="heroKicker" [lead]="heroLead">
+<app-asili-hero [titre]="titre" [lead]="heroLead">
   <nav
     cta
     class="sommaire"
@@ -6,32 +6,34 @@
     aria-label="Familles de réalisations"
   >
     @for (famille of familles; track famille.id) {
-      <a [routerLink]="[]" [fragment]="famille.ancre">
-        {{ famille.titre }} <span class="sommaire__nombre">{{ famille.cartes.length }}</span>
-      </a>
+      <a class="lien" [routerLink]="[]" [fragment]="famille.ancre">{{ famille.titre }}</a>
     }
   </nav>
 </app-asili-hero>
 
-@for (famille of familles; track famille.id; let premiere = $first) {
-  <app-asili-projects-grid
-    [id]="famille.ancre"
-    tabindex="-1"
-    [enListe]="famille.enListe"
-    [enLignes]="famille.enLignes"
-    [enTeteDePage]="premiere"
-    [projects]="famille.cartes"
-    [heading]="famille.titre"
-    [kicker]="famille.precision ?? null"
-  />
-}
-
-<app-asili-method [steps]="methodSteps" [kicker]="methodKicker">
-  <h2 heading class="h-lg method-head__title">
-    <ng-container i18n="@@projetsMethodHeading"
-      >Chaque projet suit la même logique&nbsp;: <em>clarté d’abord</em>.</ng-container
+<div class="papier">
+  @for (famille of familles; track famille.id) {
+    <section
+      class="section-pad"
+      tabindex="-1"
+      [id]="famille.ancre"
+      [attr.aria-labelledby]="famille.ancre + '-titre'"
     >
-  </h2>
-</app-asili-method>
+      <div class="wrap">
+        <h2 class="h-lg" [id]="famille.ancre + '-titre'">{{ famille.titre }}</h2>
+        @if (famille.precision; as precision) {
+          <p class="precision">{{ precision }}</p>
+        }
+        <app-liste-de-projets [projets]="famille.projets" />
+      </div>
+    </section>
+  }
 
-<app-asili-cta-band [contenu]="{ kicker: ctaKicker, title: ctaTitle, actions: ctaActions }" />
+  <app-asili-method [steps]="methodSteps">
+    <h2 heading class="h-lg" i18n="@@projetsMethodHeading">
+      Chaque projet suit la même logique&nbsp;: <em>clarté d’abord</em>.
+    </h2>
+  </app-asili-method>
+
+  <app-asili-cta-band [contenu]="appel" />
+</div>

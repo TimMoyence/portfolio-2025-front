@@ -5,13 +5,10 @@ import { AsiliCtaBandComponent, type AsiliCtaAction } from '../../shared/section
   selector: 'app-articles-cta',
   standalone: true,
   imports: [AsiliCtaBandComponent],
-  template: `
-    <app-asili-cta-band [contenu]="{ kicker: kicker(), title: title(), lead: lead(), actions }" />
-  `,
+  template: ` <app-asili-cta-band [contenu]="{ title: title(), lead: lead(), actions }" /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ArticlesCtaComponent {
-  readonly kicker = input.required<string>();
   readonly title = input.required<string>();
   readonly lead = input.required<string>();
 
@@ -19,7 +16,6 @@ export class ArticlesCtaComponent {
     {
       libelle: $localize`:@@articlesCtaStart:Démarrer la conversation`,
       lien: '/contact',
-      variante: 'principale',
     },
   ];
 }

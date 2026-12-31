@@ -1,0 +1,104 @@
+@use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../../../styles-shared/composants/survol';
+
+:host {
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid;
+  list-style: none;
+}
+
+li {
+  border-bottom: 1px solid;
+}
+
+a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 4px 40px;
+  align-items: center;
+  padding-block: clamp(14px, 2.2vh, 26px);
+}
+
+h3 {
+  font-size: clamp(2.375rem, 5vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.etiquettes {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--text-mute);
+}
+
+img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+}
+
+@media (min-width: 861px) {
+  img {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 1;
+    width: min(29vw, 27.5rem);
+    opacity: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  a {
+    @include survol.survol-ou-focus {
+      img {
+        opacity: 1;
+      }
+    }
+  }
+
+  @include survol.en-mouvement {
+    h3,
+    img {
+      transition:
+        opacity 0.45s var(--ease),
+        transform 0.45s var(--ease);
+    }
+
+    img {
+      transform: translateY(-44%) scale(0.96);
+    }
+
+    a {
+      @include survol.survol-ou-focus {
+        h3 {
+          transform: translateX(28px);
+        }
+
+        img {
+          transform: translateY(-50%);
+        }
+      }
+    }
+  }
+}
+
+@include bp.tablet {
+  a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  img {
+    width: 100%;
+    margin-top: 14px;
+  }
+}

@@ -1,9 +1,9 @@
-<app-asili-hero courte [titre]="heroTitre" [kicker]="heroKicker" [lead]="heroLead">
+<app-asili-hero courte [titre]="heroTitre" [lead]="heroLead">
   <ul cta class="flex flex-col gap-x-8 gap-y-1 md:flex-row">
     @for (moyen of moyensDeContact; track moyen.href) {
       <li>
         <a
-          class="inline-flex min-h-11 items-center gap-3 hover:underline"
+          class="inline-flex min-h-11 items-center gap-3 [overflow-wrap:anywhere] hover:underline"
           [href]="moyen.href"
           [attr.aria-label]="moyen.label + ': ' + moyen.value"
         >
@@ -15,297 +15,232 @@
   </ul>
 </app-asili-hero>
 
-<section class="pb-10 md:pb-12 lg:pb-16">
-  <div class="wrap">
-    <form
-      class="grid gap-4 [&_[aria-invalid]]:scroll-mt-0 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-flow-row-dense md:grid-cols-2 md:p-8"
-      #contactFormRef="ngForm"
-      (ngSubmit)="handleContactSubmit(contactFormRef)"
-    >
-      <input appHoneypot name="website" [(ngModel)]="contactForm.website" />
+<div class="papier">
+  <section class="section-pad">
+    <div class="wrap">
+      <form
+        class="grid gap-4 [&_[aria-invalid]]:scroll-mt-0 md:grid-flow-row-dense md:grid-cols-2 md:gap-x-16"
+        #contactFormRef="ngForm"
+        (ngSubmit)="handleContactSubmit(contactFormRef)"
+      >
+        <input appHoneypot name="website" [(ngModel)]="contactForm.website" />
 
-      <div class="grid w-full gap-2 md:col-span-2">
-        <label for="besoin" class="font-medium text-scheme-text" i18n="@@contactFormBesoin">
-          Votre besoin
-        </label>
+        <div class="grid w-full gap-2 md:col-span-2">
+          <label for="besoin" class="font-medium text-scheme-text" i18n="@@contactFormBesoin">
+            Votre besoin
+          </label>
 
-        <div
-          class="rounded-form border border-scheme-champ w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-de-liste.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
-          [class.border-scheme-danger]="enErreur(besoinCtrl)"
-        >
-          <select
-            id="besoin"
-            name="besoin"
-            required
-            [(ngModel)]="contactForm.besoin"
-            #besoinCtrl="ngModel"
-            [attr.aria-invalid]="enErreur(besoinCtrl) || null"
-            [attr.aria-describedby]="enErreur(besoinCtrl) ? 'besoin-erreur' : null"
-            class="relative z-10 w-full appearance-none bg-transparent px-3 py-2 pr-12 font-medium focus:outline-none"
-            [ngClass]="contactForm.besoin ? 'text-scheme-text' : 'text-scheme-text-muted'"
+          <div
+            class="rounded-form border border-scheme-champ w-full font-medium flex items-center focus:border-scheme-accent focus:outline-none transition-colors appearance-none bg-[url('/assets/icons/chevron-de-liste.svg')] bg-no-repeat bg-[right_1rem_center] bg-[length:1rem_1rem]"
+            [class.border-scheme-danger]="enErreur(besoinCtrl)"
           >
-            <option value="" disabled i18n="@@contactFormBesoinPlaceholder">
-              Choisissez votre besoin
-            </option>
+            <select
+              id="besoin"
+              name="besoin"
+              required
+              [(ngModel)]="contactForm.besoin"
+              #besoinCtrl="ngModel"
+              [attr.aria-invalid]="enErreur(besoinCtrl) || null"
+              [attr.aria-describedby]="enErreur(besoinCtrl) ? 'besoin-erreur' : null"
+              class="relative z-10 w-full appearance-none bg-transparent px-3 py-2 pr-12 font-medium focus:outline-none"
+              [ngClass]="contactForm.besoin ? 'text-scheme-text' : 'text-scheme-text-muted'"
+            >
+              <option value="" disabled i18n="@@contactFormBesoinPlaceholder">
+                Choisissez votre besoin
+              </option>
 
-            @for (besoin of besoins; track besoin.id) {
-              <option [value]="besoin.id">{{ besoin.libelle }}</option>
-            }
-          </select>
+              @for (besoin of besoins; track besoin.id) {
+                <option [value]="besoin.id">{{ besoin.libelle }}</option>
+              }
+            </select>
+          </div>
+
+          @if (enErreur(besoinCtrl)) {
+            <p
+              appFieldErrors
+              role="alert"
+              id="besoin-erreur"
+              class="mt-1 text-sm md:text-base text-scheme-danger"
+              [errors]="besoinCtrl.errors"
+            ></p>
+          }
         </div>
 
-        @if (enErreur(besoinCtrl)) {
-          <p
-            appFieldErrors
-            role="alert"
-            id="besoin-erreur"
-            class="mt-1 text-sm md:text-base text-scheme-danger"
-            [errors]="besoinCtrl.errors"
-          ></p>
-        }
-      </div>
-
-      <fieldset class="flex w-full flex-wrap gap-2 pb-2 md:col-span-2">
-        <legend class="mb-2 font-medium text-scheme-text" i18n="@@contactFormActivite">
-          Votre activité
-        </legend>
-        @let activite = contactFormRef.controls['role'];
-        @for (role of activites; track role) {
-          <label
-            for="{{ role }}"
-            class="relative inline-flex min-h-11 items-center rounded-full border border-scheme-champ px-4 text-sm font-medium transition-colors hover:bg-scheme-surface-hover has-[:checked]:border-scheme-accent has-[:checked]:bg-scheme-accent md:px-5"
-          >
-            <input
-              [(ngModel)]="contactForm.role"
-              type="radio"
-              name="role"
-              required
-              [value]="role"
-              id="{{ role }}"
-              [attr.aria-invalid]="enErreur(activite) || null"
-              [attr.aria-describedby]="enErreur(activite) ? 'role-erreur' : null"
-              class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full"
-            />
-            @if (contactForm.role === role) {
-              <span aria-hidden="true" class="absolute left-1 text-xs md:left-1.5">✓</span>
-            }
-            <p class="text-scheme-text">{{ role }}</p>
-          </label>
-        }
-        @if (enErreur(activite)) {
-          <p
-            appFieldErrors
-            role="alert"
-            id="role-erreur"
-            class="mt-1 w-full text-sm md:text-base text-scheme-danger"
-            [errors]="activite.errors"
-          ></p>
-        }
-      </fieldset>
-
-      <div class="grid grid-cols-1 content-start gap-4 lg:grid-cols-2">
-        @for (field of contactFields; track field.key) {
-          <div class="grid content-start gap-2">
+        <fieldset class="flex w-full flex-wrap gap-2 pb-2 md:col-span-2">
+          <legend class="mb-2 font-medium text-scheme-text" i18n="@@contactFormActivite">
+            Votre activité
+          </legend>
+          @let activite = contactFormRef.controls['role'];
+          @for (role of activites; track role) {
             <label
-              [for]="field.key"
-              class="font-medium"
-              [ngClass]="enErreur(control) ? 'text-scheme-danger' : 'text-scheme-text'"
+              for="{{ role }}"
+              class="group relative inline-flex min-h-11 items-center rounded-full border border-scheme-champ px-4 text-sm font-medium text-scheme-text hover:bg-scheme-surface-hover has-[:checked]:border-scheme-accent has-[:checked]:bg-scheme-accent has-[:checked]:text-scheme-on-accent md:px-5"
             >
-              {{ field.label }}
-              @if (!field.required) {
-                <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
+              <input
+                [(ngModel)]="contactForm.role"
+                type="radio"
+                name="role"
+                required
+                [value]="role"
+                id="{{ role }}"
+                [attr.aria-invalid]="enErreur(activite) || null"
+                [attr.aria-describedby]="enErreur(activite) ? 'role-erreur' : null"
+                class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full"
+              />
+              @if (contactForm.role === role) {
+                <span aria-hidden="true" class="absolute left-1 text-xs md:left-1.5">✓</span>
               }
+              <p class="text-scheme-text group-has-[:checked]:text-scheme-on-accent">{{ role }}</p>
             </label>
-
-            <input
-              [type]="field.type"
-              [id]="field.key"
-              [name]="field.key"
-              [attr.autocomplete]="field.autocomplete"
-              [(ngModel)]="contactForm[field.key]"
-              [required]="field.required"
-              [appBornesDeSaisie]="field.bornes ?? null"
-              [appFormatDeContact]="field.format ?? null"
-              class="block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
-              #control="ngModel"
-              [attr.aria-invalid]="enErreur(control) || null"
-              [attr.aria-describedby]="enErreur(control) ? field.key + '-erreur' : null"
-              [class.border-scheme-danger]="enErreur(control)"
-            />
-
-            @if (enErreur(control)) {
-              <p
-                appFieldErrors
-                role="alert"
-                [id]="field.key + '-erreur'"
-                class="mt-1 text-sm md:text-base text-scheme-danger"
-                [errors]="control.errors"
-                [phone]="field.format === 'telephone'"
-              ></p>
-            }
-          </div>
-        }
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <label
-          for="message"
-          class="font-medium"
-          [ngClass]="enErreur(messageCtrl) ? 'text-scheme-danger' : 'text-scheme-text'"
-          i18n="@@contactFormMessageLabel"
-        >
-          Votre projet
-        </label>
-
-        <textarea
-          id="message"
-          name="message"
-          required
-          [appBornesDeSaisie]="bornesDuMessage"
-          [(ngModel)]="contactForm.message"
-          class="block w-full min-h-[11.25rem] grow rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
-          #messageCtrl="ngModel"
-          [attr.aria-invalid]="enErreur(messageCtrl) || null"
-          [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"
-          [class.border-scheme-danger]="enErreur(messageCtrl)"
-        ></textarea>
-
-        @if (enErreur(messageCtrl)) {
-          <p
-            appFieldErrors
-            role="alert"
-            id="message-erreur"
-            class="mt-1 text-sm md:text-base text-scheme-danger"
-            [errors]="messageCtrl.errors"
-          ></p>
-        }
-      </div>
-
-      <div class="grid content-start gap-1">
-        <label class="flex items-center space-x-2 text-sm md:text-base">
-          <input
-            type="checkbox"
-            name="terms"
-            required
-            [(ngModel)]="contactForm.terms"
-            #termsCtrl="ngModel"
-            [attr.aria-invalid]="enErreur(termsCtrl) || null"
-            [attr.aria-describedby]="enErreur(termsCtrl) ? 'terms-erreur' : null"
-          />
-          <span class="text-scheme-text" i18n="@@contactFormTerms"
-            >J'accepte les
-            <a routerLink="/terms" target="_blank" class="underline">conditions</a></span
-          >
-        </label>
-        @if (enErreur(termsCtrl)) {
-          <p
-            appFieldErrors
-            role="alert"
-            id="terms-erreur"
-            class="mt-1 text-sm md:text-base text-scheme-danger"
-            [errors]="termsCtrl.errors"
-          ></p>
-        }
-      </div>
-
-      <div class="grid content-start gap-4">
-        <button
-          type="submit"
-          class="inline-flex items-center justify-center gap-3 md:justify-self-start md:px-16 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
-          [disabled]="isContactLoading"
-          [attr.aria-busy]="isContactLoading"
-        >
-          @if (!isContactLoading) {
-            <span i18n="@@contactFormSubmit">Envoyer</span>
-          } @else {
-            <span i18n="@@contactFormLoading">Envoi en cours...</span>
           }
-        </button>
+          @if (enErreur(activite)) {
+            <p
+              appFieldErrors
+              role="alert"
+              id="role-erreur"
+              class="mt-1 w-full text-sm md:text-base text-scheme-danger"
+              [errors]="activite.errors"
+            ></p>
+          }
+        </fieldset>
 
-        @if (contactErrorMessage) {
-          <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>
-            {{ contactErrorMessage }}
+        <div class="grid grid-cols-1 content-start gap-4 lg:grid-cols-2">
+          @for (field of contactFields; track field.key) {
+            <div class="grid content-start gap-2">
+              <label
+                [for]="field.key"
+                class="font-medium"
+                [ngClass]="enErreur(control) ? 'text-scheme-danger' : 'text-scheme-text'"
+              >
+                {{ field.label }}
+                @if (!field.required) {
+                  <span i18n="auth.field.optional@@authFieldOptional">(facultatif)</span>
+                }
+              </label>
+
+              <input
+                [type]="field.type"
+                [id]="field.key"
+                [name]="field.key"
+                [attr.autocomplete]="field.autocomplete"
+                [(ngModel)]="contactForm[field.key]"
+                [required]="field.required"
+                [appBornesDeSaisie]="field.bornes ?? null"
+                [appFormatDeContact]="field.format ?? null"
+                class="block w-full rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+                #control="ngModel"
+                [attr.aria-invalid]="enErreur(control) || null"
+                [attr.aria-describedby]="enErreur(control) ? field.key + '-erreur' : null"
+                [class.border-scheme-danger]="enErreur(control)"
+              />
+
+              @if (enErreur(control)) {
+                <p
+                  appFieldErrors
+                  role="alert"
+                  [id]="field.key + '-erreur'"
+                  class="mt-1 text-sm md:text-base text-scheme-danger"
+                  [errors]="control.errors"
+                  [phone]="field.format === 'telephone'"
+                ></p>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label
+            for="message"
+            class="font-medium"
+            [ngClass]="enErreur(messageCtrl) ? 'text-scheme-danger' : 'text-scheme-text'"
+            i18n="@@contactFormMessageLabel"
+          >
+            Votre projet
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            required
+            [appBornesDeSaisie]="bornesDuMessage"
+            [(ngModel)]="contactForm.message"
+            class="block w-full min-h-[11.25rem] grow rounded-form border border-scheme-champ px-3 py-2 focus:border-scheme-accent focus:outline-none"
+            #messageCtrl="ngModel"
+            [attr.aria-invalid]="enErreur(messageCtrl) || null"
+            [attr.aria-describedby]="enErreur(messageCtrl) ? 'message-erreur' : null"
+            [class.border-scheme-danger]="enErreur(messageCtrl)"
+          ></textarea>
+
+          @if (enErreur(messageCtrl)) {
+            <p
+              appFieldErrors
+              role="alert"
+              id="message-erreur"
+              class="mt-1 text-sm md:text-base text-scheme-danger"
+              [errors]="messageCtrl.errors"
+            ></p>
+          }
+        </div>
+
+        <div class="grid content-start gap-1">
+          <label class="flex items-center space-x-2 text-sm md:text-base">
+            <input
+              type="checkbox"
+              name="terms"
+              required
+              [(ngModel)]="contactForm.terms"
+              #termsCtrl="ngModel"
+              [attr.aria-invalid]="enErreur(termsCtrl) || null"
+              [attr.aria-describedby]="enErreur(termsCtrl) ? 'terms-erreur' : null"
+            />
+            <span class="text-scheme-text" i18n="@@contactFormTerms"
+              >J'accepte les
+              <a routerLink="/terms" target="_blank" class="underline">conditions</a></span
+            >
+          </label>
+          @if (enErreur(termsCtrl)) {
+            <p
+              appFieldErrors
+              role="alert"
+              id="terms-erreur"
+              class="mt-1 text-sm md:text-base text-scheme-danger"
+              [errors]="termsCtrl.errors"
+            ></p>
+          }
+        </div>
+
+        <div class="grid content-start gap-4">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-3 md:justify-self-start md:px-16 rounded-button border border-scheme-border bg-scheme-accent px-6 py-3 text-scheme-on-accent transition-all duration-200 ease-in-out disabled:cursor-not-allowed disabled:opacity-60 hover:bg-scheme-accent-hover"
+            [disabled]="isContactLoading"
+            [attr.aria-busy]="isContactLoading"
+          >
+            @if (!isContactLoading) {
+              <span i18n="@@contactFormSubmit">Envoyer</span>
+            } @else {
+              <span i18n="@@contactFormLoading">Envoi en cours...</span>
+            }
+          </button>
+
+          @if (contactErrorMessage) {
+            <p class="text-sm text-scheme-danger" role="alert" appDansLaVue>
+              {{ contactErrorMessage }}
+            </p>
+          }
+          @if (contactSuccessMessage) {
+            <p class="text-sm text-scheme-success" role="status" appDansLaVue>
+              {{ contactSuccessMessage }}
+            </p>
+          }
+
+          <p class="text-sm md:text-base text-scheme-text-muted" i18n="@@contactFormResponseTime">
+            Réponse sous 48 h ouvrées.
           </p>
-        }
-        @if (contactSuccessMessage) {
-          <p class="text-sm text-scheme-success" role="status" appDansLaVue>
-            {{ contactSuccessMessage }}
-          </p>
-        }
-
-        <p class="text-sm md:text-base text-scheme-text-muted" i18n="@@contactFormResponseTime">
-          Réponse sous 48 h ouvrées.
-        </p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section
-  class="py-10 md:py-12 lg:py-16 border-t border-scheme-border"
-  aria-labelledby="contact-faq-heading"
->
-  <div class="wrap">
-    <h2
-      id="contact-faq-heading"
-      class="mb-6 font-heading heading-h2 text-h3"
-      i18n="@@contactFaqHeading"
-    >
-      Questions fréquentes avant de me contacter
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div>
-        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq1Q">
-          Sous quel délai ai-je une réponse&nbsp;?
-        </h3>
-        <p
-          class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
-          i18n="@@contactFaq1A"
-        >
-          Je réponds sous 48 h ouvrées, du lundi au vendredi. Les demandes reçues le week-end sont
-          traitées le lundi matin. Pour le diagnostic gratuit, la première analyse arrive en
-          quelques minutes et ma relecture sous 24 h.
-        </p>
-      </div>
-      <div>
-        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq2Q">
-          Quels types de projets acceptez-vous&nbsp;?
-        </h3>
-        <p
-          class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
-          i18n="@@contactFaq2A"
-        >
-          Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne
-          suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces,
-          cabinets, formateurs et PME en priorité.
-        </p>
-      </div>
-      <div>
-        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq3Q">
-          Intervenez-vous en présentiel à Bordeaux&nbsp;?
-        </h3>
-        <p
-          class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
-          i18n="@@contactFaq3A"
-        >
-          Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage.
-          Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en
-          France, sur devis.
-        </p>
-      </div>
-      <div>
-        <h3 class="mb-2 text-[1.3125rem]" i18n="@@contactFaq4Q">
-          Comment se déroule un premier contact&nbsp;?
-        </h3>
-        <p
-          class="text-sm md:text-base text-scheme-text-muted leading-relaxed"
-          i18n="@@contactFaq4A"
-        >
-          Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec
-          soit un devis direct (petit projet), soit une proposition d'appel découverte de 30 minutes
-          gratuit pour cadrer le besoin et vous envoyer une estimation précise.
-        </p>
-      </div>
+        </div>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+
+  <app-asili-faq [title]="faqTitre" [items]="faq" />
+</div>

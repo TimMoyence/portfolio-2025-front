@@ -6,18 +6,13 @@ import { OfferComponent } from './offer.component';
 describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', () => {
   const page = pageMontee(OfferComponent);
 
-  it('VIT2-05 · NTE-3 · la tête dit la promesse sans image', () => {
-    expect(texte(page.racine.querySelector('app-asili-hero h1'))).toBe('Créer un site');
-    expect(page.racine.querySelector('app-asili-hero img')).toBeNull();
-  });
-
   it('VIT2-05 · la méthode déroule ses cinq phases, chacune avec sa durée, sa phrase et son livrable', () => {
     const methode = page.racine.querySelector('app-asili-method') as Element;
-    const phases = [...methode.querySelectorAll('.step')].map((phase) => [
+    const phases = [...methode.querySelectorAll('li')].map((phase) => [
       texte(phase.querySelector('h3')),
       texte(phase.querySelector('.duree')),
       texte(phase.querySelector('p:not(.livrable)')),
-      texte(phase.querySelector('.livrable')),
+      texte(phase.querySelector('.livrable')).replace(/^Vous recevez\s:\s/, ''),
     ]);
 
     expect(texte(methode.querySelector('h2'))).toContain('Socle & Élan');
@@ -32,7 +27,7 @@ describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', (
   });
 
   it('VIT2-05 · l aperçu montre les sites web réalisés, chacun menant à sa fiche', () => {
-    const cartes = [...page.racine.querySelectorAll('.apercu .proj')].map((carte) => [
+    const cartes = [...page.racine.querySelectorAll('app-liste-de-projets li')].map((carte) => [
       texte(carte.querySelector('h3')),
       carte.querySelector('a')?.getAttribute('href'),
     ]);
@@ -44,7 +39,7 @@ describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', (
   });
 
   it('VIT2-05 · Inclus détaille chaque engagement en une phrase', () => {
-    const inclus = page.racine.querySelector('.inclus') as Element;
+    const inclus = page.racine.querySelector('[data-testid="inclus"]') as Element;
     const points = [...inclus.querySelectorAll('li')].map((point) => [
       texte(point.querySelector('h3')),
       texte(point.querySelector('p')),

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { sansContenu } from '../../vitrine/ouvrir';
 
 interface TemoinDeLaScene {
   dessins: number;
@@ -109,4 +110,11 @@ export async function verifierLaLecture(cible: Locator): Promise<void> {
       }),
     )
     .toBe(1);
+}
+
+export async function ouvrirSurLaScene(page: Page, chemin: string): Promise<void> {
+  await sansContenu(page);
+  await observerLaScene(page);
+  await page.goto(chemin);
+  await attendreLaScene(page);
 }

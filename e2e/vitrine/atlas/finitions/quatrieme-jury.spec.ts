@@ -11,33 +11,13 @@ import {
 
 sansAnimationNiContenu();
 
-test.describe('JQ-4 · le parcours est une frise reliée', () => {
-  test('JQ-4 · sur ordinateur : quatre étoiles reliées, de la plus ancienne à la plus récente, sur toute la largeur', async ({
+test.describe('JQ-4 · le parcours se lit dans l ordre', () => {
+  test('JQ-4 · au téléphone : quatre jalons, du plus ancien au plus récent, sans débordement', async ({
     page,
   }) => {
-    await ouvrirALaTaille(page, '/presentation', ORDINATEUR);
-    const jalons = await page.locator('.timeline .tl-item').evaluateAll((etapes) =>
-      etapes.map((etape) => {
-        const { left, top } = etape.getBoundingClientRect();
-        return {
-          left,
-          top,
-          annee: etape.querySelector('.tl-year')!.textContent!.trim().slice(0, 4),
-        };
-      }),
-    );
-
-    expect(jalons.map(({ annee }) => annee)).toEqual(['2017', '2023', '2025', '2026']);
-    expect(new Set(jalons.map(({ top }) => Math.round(top))).size).toBe(4);
-    expect(jalons[3].top).toBe(Math.min(...jalons.map(({ top }) => top)));
-    expect(jalons[3].left).toBeGreaterThan(ORDINATEUR.width * 0.6);
-    await expect(page.locator('.timeline-traits')).toBeVisible();
-  });
-
-  test('JQ-4 · au téléphone : une colonne, sans trait ni débordement', async ({ page }) => {
     await ouvrirALaTaille(page, '/presentation', TELEPHONE);
 
-    await expect(page.locator('.timeline-traits')).toBeHidden();
+    await expect(page.locator('.tl-year')).toHaveText([/2017/, /2023/, /2025/, /2026/]);
     expect(await debordement(page)).toBeLessThanOrEqual(0);
   });
 });

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ORDINATEUR, sansContenu } from '../../vitrine/ouvrir';
-import { attendreLaScene, observerLaScene } from './scene';
+import { ORDINATEUR } from '../../vitrine/ouvrir';
+import { ouvrirSurLaScene } from './scene';
 
 declare global {
   interface Window {
@@ -33,10 +33,7 @@ test.describe('LIEU-11 · la fenêtre change de taille sans que la scène cligno
   test.use({ viewport: ORDINATEUR });
 
   test('LIEU-11 · trois largeurs de suite : jamais une image vide', async ({ page }) => {
-    await sansContenu(page);
-    await observerLaScene(page);
-    await page.goto('/projets');
-    await attendreLaScene(page);
+    await ouvrirSurLaScene(page, '/projets');
     await releverLesImages(page);
 
     for (const [rang, width] of [980, 960, 940].entries()) {

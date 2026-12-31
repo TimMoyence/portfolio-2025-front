@@ -2,6 +2,7 @@ import type { Page, Route } from '@playwright/test';
 import type { z } from 'zod';
 import type { DonneesFpRecall } from '../contrat/types.gen';
 import {
+  zAuthResponseDto,
   zEtatParticipantResponseDto as etatParticipantServi,
   zJoinSessionResponseDto as rattachementServi,
   zSujetResponseDto as sujetServi,
@@ -373,3 +374,10 @@ export async function ouvrirEcranEtudiantB2(
   await page.goto('/cours/rejoindre');
   await remplirLaJonction(page, code);
 }
+
+export const ouvrirUneSession = (page: Page): Promise<void> =>
+  intercepterApi(page, (route, chemin) =>
+    chemin.endsWith('/auth/refresh')
+      ? servirJson(route, zAuthResponseDto, MOCK_SESSION)
+      : servirSansContenu(route),
+  );

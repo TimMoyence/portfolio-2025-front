@@ -1,0 +1,63 @@
+@use '../../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../../styles-shared/composants/survol';
+@use '../../../styles-shared/mise-en-page/lecture';
+
+h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.875rem, 5.4vw, 5.625rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: #fff;
+
+  @include bp.tablet {
+    margin-bottom: 10px;
+    @include lecture.titre-etroit(3.5rem, 2.5625rem, 2.375rem);
+  }
+}
+
+ol {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media print {
+  h2 {
+    color: inherit;
+  }
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font: 500 1.0625rem/1.2 var(--font-sans);
+  cursor: pointer;
+
+  @include survol.survol {
+    background: #fff;
+    color: var(--encre);
+  }
+
+  @include survol.en-mouvement {
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+}
+
+[role='status'] p {
+  margin: 16px 0 4px;
+}

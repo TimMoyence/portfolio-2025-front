@@ -8,7 +8,6 @@
     box-sizing: border-box;
   }
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     background: var(--bg);
@@ -115,42 +114,23 @@
     font-size: 1rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
 
 .wrap {
   @include mise-en-page.conteneur;
 }
 .section-pad {
   position: relative;
-  padding-block: clamp(80px, 12vh, 160px);
+  padding-block: clamp(44px, 7vh, 84px);
+
   @include bp.mobile {
-    padding-block: 48px;
+    padding-block: clamp(40px, 6vh, 72px);
   }
 }
-.section-pad::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline: calc(max(0px, (100% - var(--maxw)) / 2) + var(--gutter));
-  height: 1px;
-  background: var(--filet, var(--border));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.2s var(--ease);
-  pointer-events: none;
-}
-.section-pad.filet-trace::before {
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .section-pad::before {
-    transform: none;
-    transition: none;
-  }
+.papier {
+  position: relative;
+  display: block;
+  background: var(--bg);
+  color: var(--text);
 }
 .sous-le-menu {
   display: flow-root;
@@ -182,6 +162,7 @@
     transition: none !important;
   }
 }
+.sous-le-menu:not(:has(section)) ~ :is(app-home, * app-asili-hero),
 .sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);
 }
@@ -191,12 +172,18 @@
   letter-spacing: -0.025em;
 }
 .h-xl {
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 1;
+  font-size: clamp(2.875rem, 6.4vw, 6.75rem);
+  line-height: 0.94;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .h-lg {
-  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.875rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.papier .h-xl {
+  margin-bottom: clamp(36px, 7vh, 80px);
 }
 .lead {
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);

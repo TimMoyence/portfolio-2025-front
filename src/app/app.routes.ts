@@ -145,6 +145,7 @@ export const routes: Routes = [
     data: {
       seoKey: 'articles',
       lieu: 'journal',
+      fond: 'nuit',
     },
   },
   {
@@ -208,6 +209,7 @@ export const routes: Routes = [
     data: {
       seoKey: 'formations',
       lieu: 'apprendre',
+      fond: 'nuit',
     },
   },
   ...(['digitale', 'cours'] as const).map((famille) => ({
@@ -216,7 +218,7 @@ export const routes: Routes = [
       import('./features/formations/catalogue/formations-list.component').then(
         (m) => m.FormationsListComponent,
       ),
-    data: { seoKey: `formations-${famille}`, lieu: 'apprendre', famille },
+    data: { seoKey: `formations-${famille}`, lieu: 'apprendre', fond: 'nuit', famille },
   })),
   ...COURS_EN_SEANCE.map((slug) => ({
     path: cheminDuCoursEnSeance(slug),

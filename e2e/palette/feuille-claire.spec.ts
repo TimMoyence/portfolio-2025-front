@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { zAuthResponseDto, zPublishedArticleResponseDto } from '../../contrat/zod.gen';
+import { zPublishedArticleResponseDto } from '../../contrat/zod.gen';
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
-import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
+import { intercepterApi, ouvrirUneSession, servirJson, servirSansContenu } from '../fixtures';
 import { parcourir } from '../vitrine/sondes-de-style';
 import { ouvrir } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
@@ -13,8 +13,6 @@ const ARTICLE = buildRecitDuMatin({ slug: 'recit-sur-la-feuille' });
 
 const PAGES_DE_LECTURE = [
   `/articles/${ARTICLE.slug}`,
-  '/formations',
-  '/formations/cours',
   '/formations/prompt-grand-public',
   '/privacy',
   '/terms',
@@ -107,34 +105,13 @@ test.describe('NTE-2 · la lecture sur une feuille claire', () => {
       }
       await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
     });
-
-    test('NTE-2 · /articles : la tête reste dans la nuit, le journal est sur la feuille', async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await ouvrirEtParcourir(page, '/articles');
-
-      await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
-      await expect(page.locator('.hero')).toHaveCSS('background-color', NUIT);
-      expect((await page.locator('.hero').boundingBox())?.width).toBeGreaterThan(1400);
-      const journal = page.locator('#articles-heading');
-      await journal.scrollIntoViewIfNeeded();
-      const boite = await journal.boundingBox();
-      const y = (boite?.y ?? 0) + (boite?.height ?? 0) / 2;
-      expect([await fondA(page, 3, y), await fondA(page, 720, y)]).toEqual([NUIT, BLANC_FROID]);
-      expect(await page.locator('main').evaluate(contrastesInsuffisants)).toEqual([]);
-    });
   });
 
   test.describe('cours inchangés', () => {
     test('NTE-2 · /formations/b1-01-proportions-pourcentages mène à la salle, restée claire', async ({
       page,
     }) => {
-      await intercepterApi(page, (route, chemin) =>
-        chemin.endsWith('/auth/refresh')
-          ? servirJson(route, zAuthResponseDto, MOCK_SESSION)
-          : servirSansContenu(route),
-      );
+      await ouvrirUneSession(page);
       await page.goto('/formations/b1-01-proportions-pourcentages');
       await expect(page).toHaveURL(/\/cours\/rejoindre\?cours=b1-01-proportions-pourcentages$/);
       await expect(titre(page)).toBeVisible();

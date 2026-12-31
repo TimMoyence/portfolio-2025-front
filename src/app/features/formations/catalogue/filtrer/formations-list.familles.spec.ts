@@ -95,6 +95,7 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
         expect(route?.data).toEqual({
           seoKey: `formations-${famille}`,
           lieu: 'apprendre',
+          fond: 'nuit',
           famille,
         });
         expect(route?.loadComponent).toBeDefined();

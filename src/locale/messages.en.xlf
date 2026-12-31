@@ -276,16 +276,6 @@
       </segment>
     </unit>
 
-    <unit id="homeProjectsKicker">
-      <notes>
-        <note category="location">src/app/features/home/home.component.ts:214</note>
-      </notes>
-      <segment>
-        <source>Preuve de savoir-faire</source>
-        <target>Proof of know-how</target>
-      </segment>
-    </unit>
-
     <unit id="homeProjectsHeadLink">
       <segment>
         <source>Voir tous les travaux</source>
@@ -556,13 +546,6 @@
       <segment>
         <source> Réponse sous 48 h ouvrées. </source>
         <target> Reply within 48 working hours. </target>
-      </segment>
-    </unit>
-
-    <unit id="contactHeroLabel">
-      <segment>
-        <source>Contact</source>
-        <target>Contact</target>
       </segment>
     </unit>
 
@@ -1736,15 +1719,6 @@
     </unit>
     <unit id="slideReflectionSaveFailed"><segment><source>Non enregistrée : réessayez.</source><target>Not saved: try again.</target></segment></unit>
 
-    <unit id="offerFaqKicker">
-      <notes>
-        <note category="location">src/app/features/offer/offer.component.ts:223</note>
-      </notes>
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
-      </segment>
-    </unit>
     <unit id="offerFaqTitle">
       <notes>
         <note category="location">src/app/features/offer/offer.component.ts:226</note>
@@ -1854,15 +1828,6 @@
         <target> A few milestones,<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/>told simply. </target>
       </segment>
     </unit>
-    <unit id="presentationHeroKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:94</note>
-      </notes>
-      <segment>
-        <source>Le fondateur</source>
-        <target>The founder</target>
-      </segment>
-    </unit>
     <unit id="presentationHeroLead">
       <notes>
         <note category="location">src/app/features/presentation/presentation.component.ts:106</note>
@@ -1951,15 +1916,6 @@
       <segment>
         <source>— Tim Moyence, Asili Design</source>
         <target>— Tim Moyence, Asili Design</target>
-      </segment>
-    </unit>
-    <unit id="presentationSkillsKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:143</note>
-      </notes>
-      <segment>
-        <source>Compétences &amp; approche</source>
-        <target>Skills &amp; approach</target>
       </segment>
     </unit>
     <unit id="presentationSkill1Title">
@@ -2073,15 +2029,6 @@
         <target>Search visibility</target>
       </segment>
     </unit>
-    <unit id="presentationAiMethodKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:189</note>
-      </notes>
-      <segment>
-        <source>Ma manière de travailler avec l&apos;IA</source>
-        <target>How I work with AI</target>
-      </segment>
-    </unit>
     <unit id="presentationAiMethodLead">
       <segment>
         <source>J’utilise l’IA comme une petite équipe d’assistants : l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.</source>
@@ -2170,15 +2117,6 @@
       <segment>
         <source>La règle d&apos;or — la même que dans mes formations</source>
         <target>The golden rule — the same one as in my training courses</target>
-      </segment>
-    </unit>
-    <unit id="presentationTimelineKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:231</note>
-      </notes>
-      <segment>
-        <source>Le parcours</source>
-        <target>The journey</target>
       </segment>
     </unit>
     <unit id="presentationTimelineHeadLink">
@@ -2355,15 +2293,6 @@
         <target>On the ground</target>
       </segment>
     </unit>
-    <unit id="presentationFaqKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:281</note>
-      </notes>
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
-      </segment>
-    </unit>
     <unit id="presentationFaqTitle">
       <notes>
         <note category="location">src/app/features/presentation/presentation.component.ts:284</note>
@@ -2445,15 +2374,6 @@
         <target>With a conversation. Describe your situation via the contact page; I get back to you with an honest take and a scoping proposal — not a generic quote.</target>
       </segment>
     </unit>
-    <unit id="presentationCtaKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:309</note>
-      </notes>
-      <segment>
-        <source>On en parle ?</source>
-        <target>Shall we talk?</target>
-      </segment>
-    </unit>
     <unit id="presentationCtaTitle">
       <notes>
         <note category="location">src/app/features/presentation/presentation.component.ts:312</note>
@@ -2483,16 +2403,6 @@
       </segment>
     </unit>
 
-    <unit id="projetsHeroKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:51</note>
-      </notes>
-      <segment>
-        <source>Travaux</source>
-        <target>Work</target>
-      </segment>
-    </unit>
-
     <unit id="projetsSommaire">
       <segment>
         <source>Familles de réalisations</source>
@@ -2506,26 +2416,6 @@
       <segment>
         <source>Chaque projet part d&apos;un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.</source>
         <target>Every project starts from a real need and ends with a tool that lasts. Here is web, business and AI work built on real-world situations.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsMethodKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:186</note>
-      </notes>
-      <segment>
-        <source>Le fil rouge</source>
-        <target>The common thread</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsMethodStep1Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:196</note>
-      </notes>
-      <segment>
-        <source>— Clarifier</source>
-        <target>— Clarify</target>
       </segment>
     </unit>
 
@@ -2549,16 +2439,6 @@
       </segment>
     </unit>
 
-    <unit id="projetsMethodStep2Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:202</note>
-      </notes>
-      <segment>
-        <source>— Construire</source>
-        <target>— Build</target>
-      </segment>
-    </unit>
-
     <unit id="projetsMethodStep2Title">
       <notes>
         <note category="location">src/app/features/projets/projets.component.ts:203</note>
@@ -2576,16 +2456,6 @@
       <segment>
         <source>Des outils robustes, dimensionnés juste.</source>
         <target>Robust tools, sized just right.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsMethodStep3Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:208</note>
-      </notes>
-      <segment>
-        <source>— Tester</source>
-        <target>— Test</target>
       </segment>
     </unit>
 
@@ -2609,16 +2479,6 @@
       </segment>
     </unit>
 
-    <unit id="projetsMethodStep4Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:214</note>
-      </notes>
-      <segment>
-        <source>— Évoluer</source>
-        <target>— Evolve</target>
-      </segment>
-    </unit>
-
     <unit id="projetsMethodStep4Title">
       <notes>
         <note category="location">src/app/features/projets/projets.component.ts:215</note>
@@ -2636,16 +2496,6 @@
       <segment>
         <source>L&apos;outil grandit avec vous.</source>
         <target>The tool grows with you.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsCtaKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:223</note>
-      </notes>
-      <segment>
-        <source>Un projet en tête ?</source>
-        <target>Got a project in mind?</target>
       </segment>
     </unit>
 
@@ -6791,15 +6641,6 @@
         <target>Start a conversation</target>
       </segment>
     </unit>
-    <unit id="articleDetailCtaKicker">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.ts:27</note>
-      </notes>
-      <segment>
-        <source>Un sujet à clarifier ?</source>
-        <target>A topic to clarify?</target>
-      </segment>
-    </unit>
     <unit id="articleDetailCtaTitle">
       <notes>
         <note category="location">src/app/features/articles/article-detail.component.ts:28</note>
@@ -6971,15 +6812,6 @@
         <target>Earlier editions</target>
       </segment>
     </unit>
-    <unit id="articlesListHeroKicker">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.ts:24</note>
-      </notes>
-      <segment>
-        <source>Articles · Morning-Brief</source>
-        <target>Articles · Morning-Brief</target>
-      </segment>
-    </unit>
     <unit id="articlesListHeroLead">
       <notes>
         <note category="location">src/app/features/articles/articles-list.component.ts:25</note>
@@ -6987,15 +6819,6 @@
       <segment>
         <source>Une veille sourcée, transformée en décisions et en pistes concrètes pour les équipes qui veulent utiliser l’IA sans perdre le fil.</source>
         <target>Sourced intelligence, turned into practical decisions for teams that want to use AI without losing the thread.</target>
-      </segment>
-    </unit>
-    <unit id="articlesListCtaKicker">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.ts:26</note>
-      </notes>
-      <segment>
-        <source>Une question concrète ?</source>
-        <target>A concrete question?</target>
       </segment>
     </unit>
     <unit id="articlesListCtaTitle">
@@ -9272,36 +9095,6 @@
       }" subFlows="17252123965533843"/> </target>
       </segment>
     </unit>
-    <unit id="formationsCompteesUne">
-      <segment>
-        <source>1 formation</source>
-        <target>1 course</target>
-      </segment>
-    </unit>
-    <unit id="formationsCompteesPlusieurs">
-      <segment>
-        <source><ph id="0" equiv="nombre" disp="nombre"/> formations</source>
-        <target><ph id="0" equiv="nombre" disp="nombre"/> courses</target>
-      </segment>
-    </unit>
-    <unit id="coursComptes">
-      <segment>
-        <source><ph id="0" equiv="nombre" disp="nombre"/> cours</source>
-        <target><ph id="0" equiv="nombre" disp="nombre"/> lessons</target>
-      </segment>
-    </unit>
-    <unit id="navFormationDigitaleDetail">
-      <segment>
-        <source>IA &amp; web pour les pros · <ph id="0" equiv="formations" disp="formationsComptees(LIENS_DE_LA_FAMILLE.digitale.length)"/></source>
-        <target>AI &amp; web for professionals · <ph id="0" equiv="formations" disp="formationsComptees(LIENS_DE_LA_FAMILLE.digitale.length)"/></target>
-      </segment>
-    </unit>
-    <unit id="navFormationCoursDetail">
-      <segment>
-        <source>BTS CG, en séance · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></source>
-        <target>BTS CG, in class · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></target>
-      </segment>
-    </unit>
     <unit id="formations.digitale.titre">
       <segment>
         <source>Formation digitale</source>
@@ -9608,30 +9401,6 @@
         <target>Talk about my website</target>
       </segment>
     </unit>
-    <unit id="homeHeroVoirMesRealisations">
-      <segment>
-        <source>Voir mes travaux</source>
-        <target>See my work</target>
-      </segment>
-    </unit>
-    <unit id="homeHeroKicker">
-      <segment>
-        <source>Création de sites web · Bordeaux</source>
-        <target>Website creation · Bordeaux</target>
-      </segment>
-    </unit>
-    <unit id="homeHeroAccroche">
-      <segment>
-        <source>Je crée des sites pour artisans, commerces, cabinets et formateurs : clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
-        <target>Websites for craftspeople, shops, practices and trainers: clear, easy to find, on Google and in AI answers, ahead of your competitors. You talk about your trade, I take care of the rest.</target>
-      </segment>
-    </unit>
-    <unit id="homeProblemeKicker">
-      <segment>
-        <source>Le problème</source>
-        <target>The problem</target>
-      </segment>
-    </unit>
     <unit id="homeProblemeTitre">
       <segment>
         <source> Un site qui ne dit rien ne vous rapporte rien. </source>
@@ -9656,64 +9425,10 @@
         <target>It doesn’t make the phone ring.</target>
       </segment>
     </unit>
-    <unit id="homeGuideKicker">
-      <segment>
-        <source>Votre guide</source>
-        <target>Your guide</target>
-      </segment>
-    </unit>
-    <unit id="homeGuideTitre">
-      <segment>
-        <source> Je suis Tim, et j’explique sans jargon. </source>
-        <target> I’m Tim, and I explain without jargon. </target>
-      </segment>
-    </unit>
-    <unit id="homeGuideTexte">
-      <segment>
-        <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du premier coup. </source>
-        <target> Six years as a manager at Decathlon, then a trainer at Ipac and EPSI. I teach, so I explain without jargon. I turn your trade into a website your customers understand at first glance. </target>
-      </segment>
-    </unit>
-    <unit id="homeGuideLien">
-      <segment>
-        <source>Qui est Tim ?</source>
-        <target>Who is Tim?</target>
-      </segment>
-    </unit>
-    <unit id="homePlanKicker">
-      <segment>
-        <source>Le plan</source>
-        <target>The plan</target>
-      </segment>
-    </unit>
     <unit id="homePlanTitre">
       <segment>
         <source> Socle &amp; Élan : votre site en ligne, puis plus fort. </source>
         <target>Socle &amp; Élan: your website live, then stronger.</target>
-      </segment>
-    </unit>
-    <unit id="homeRealisationsTitre">
-      <segment>
-        <source> Des réalisations, pas des promesses. </source>
-        <target> Real work, not promises. </target>
-      </segment>
-    </unit>
-    <unit id="homeFormationKicker">
-      <segment>
-        <source>Formation</source>
-        <target>Training</target>
-      </segment>
-    </unit>
-    <unit id="homeFormationTitre">
-      <segment>
-        <source> Après la mise en ligne, je vous rends autonome. </source>
-        <target> After launch, I make you independent. </target>
-      </segment>
-    </unit>
-    <unit id="homeFaqKicker">
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
       </segment>
     </unit>
     <unit id="homeFaqTitre">
@@ -9722,27 +9437,9 @@
         <target>Your questions, before you start.</target>
       </segment>
     </unit>
-    <unit id="homeAppelKicker">
-      <segment>
-        <source>Votre site, maintenant</source>
-        <target>Your website, now</target>
-      </segment>
-    </unit>
-    <unit id="homeAppelTitre">
-      <segment>
-        <source>Parlons de votre site.</source>
-        <target>Let’s talk about your website.</target>
-      </segment>
-    </unit>
-    <unit id="homeAppelTexte">
-      <segment>
-        <source>Dites-moi en quelques lignes ce que vous faites et qui vous voulez toucher. Je vous réponds avec une proposition claire.</source>
-        <target>Tell me in a few lines what you do and who you want to reach. I’ll reply with a clear proposal.</target>
-      </segment>
-    </unit>
     <unit id="offrePrixPlancher">
       <segment>
-        <source>à partir de <ph id="0" equiv="montant" disp="montant"/> HT</source>
+        <source>à partir de <ph id="0" equiv="montant" disp="montant"/> HT</source>
         <target>from <ph id="0" equiv="montant" disp="montant"/> excl. VAT</target>
       </segment>
     </unit>
@@ -9824,12 +9521,6 @@
         <target>Already have a website? I look at what holds back your visits and calls, and tell you what to fix first.</target>
       </segment>
     </unit>
-    <unit id="offreKicker">
-      <segment>
-        <source>Votre site, de A à Z</source>
-        <target>Your website, from A to Z</target>
-      </segment>
-    </unit>
     <unit id="offreAccroche">
       <segment>
         <source>Un site qui dit ce que vous faites, qu’on trouve sur Google et dans les réponses des IA, et qui fait appeler. Je l’écris avec vous, je le construis, puis je vous apprends à le faire vivre.</source>
@@ -9890,22 +9581,10 @@
         <target>Yes. I keep what works, rebuild the rest, and your visitors keep their bearings. The free diagnosis is a good place to start.</target>
       </segment>
     </unit>
-    <unit id="offreAppelKicker">
-      <segment>
-        <source>Prêt à vous lancer ?</source>
-        <target>Ready to start?</target>
-      </segment>
-    </unit>
     <unit id="offreAppelTitre">
       <segment>
         <source>Décrivez votre métier. Je vous réponds avec une proposition claire.</source>
         <target>Describe your trade. I’ll reply with a clear proposal.</target>
-      </segment>
-    </unit>
-    <unit id="diagnosticKicker">
-      <segment>
-        <source><ph id="0" equiv="nom" disp="nomCourtServi(&apos;/growth-audit&apos;)"/> · IA et relecture humaine, sous 24 h</source>
-        <target><ph id="0" equiv="nom" disp="nomCourtServi(&apos;/growth-audit&apos;)"/> · AI and human review, within 24 h</target>
       </segment>
     </unit>
     <unit id="contactFormBesoin">
@@ -9986,18 +9665,6 @@
         <target>A BTS course</target>
       </segment>
     </unit>
-    <unit id="homeHeroTitreDebut">
-      <segment>
-        <source>Votre métier mérite mieux qu’une page </source>
-        <target>Your trade deserves better than a page </target>
-      </segment>
-    </unit>
-    <unit id="homeHeroTitreAccent">
-      <segment>
-        <source>qu’on ne trouve pas</source>
-        <target>nobody can find</target>
-      </segment>
-    </unit>
     <unit id="projetsHeroTitreDebut">
       <segment>
         <source>Des projets</source>
@@ -10032,18 +9699,6 @@
       <segment>
         <source> Des sites déjà en ligne. </source>
         <target> Websites already live. </target>
-      </segment>
-    </unit>
-    <unit id="offreMethodeKicker">
-      <segment>
-        <source>La méthode</source>
-        <target>The method</target>
-      </segment>
-    </unit>
-    <unit id="offreApercuKicker">
-      <segment>
-        <source>Déjà en ligne</source>
-        <target>Already live</target>
       </segment>
     </unit>
     <unit id="presentationHeroTitreDebut">
@@ -10464,12 +10119,6 @@
       <segment>
         <source>Un mois après, vos vraies visites disent quoi améliorer en premier, et je le fais.</source>
         <target>A month later, your real visits show what to improve first, and I do it.</target>
-      </segment>
-    </unit>
-    <unit id="auditFaqKicker">
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
       </segment>
     </unit>
     <unit id="privacyCollecteAteliers">
@@ -17350,6 +16999,168 @@ All the tests should pass.</target>
       <segment>
         <source>Connexion</source>
         <target>Log in</target>
+      </segment>
+    </unit>
+    <unit id="homeOuverture">
+      <segment>
+        <source> Tim Moyence conçoit et développe des sites et des applications, à Bordeaux. Artisans, commerces, cabinets et formateurs : vous parlez de votre métier, je m’occupe du reste. </source>
+        <target>Tim Moyence designs and builds websites and apps in Bordeaux. Craftspeople, shops, practices and trainers: you talk about your trade, I take care of the rest.</target>
+      </segment>
+    </unit>
+    <unit id="homeDecouvrirLeProjet">
+      <segment>
+        <source>Découvrir le projet</source>
+        <target>Explore the project</target>
+      </segment>
+    </unit>
+    <unit id="homeSuiteTitre">
+      <segment>
+        <source>Et sous la surface</source>
+        <target>And beneath the surface</target>
+      </segment>
+    </unit>
+    <unit id="homePrixTexte">
+      <segment>
+        <source> Vous voyez votre site sur un lien privé avant la fin de la première semaine. </source>
+        <target>You see your site on a private link before the end of the first week.</target>
+      </segment>
+    </unit>
+    <unit id="homePrixLien">
+      <segment>
+        <source>Créer un site, étape par étape</source>
+        <target>Build a website, step by step</target>
+      </segment>
+    </unit>
+    <unit id="homeTimTitre">
+      <segment>
+        <source> J’écoute d’abord. Ensuite je dessine, j’écris et je développe. </source>
+        <target>I listen first. Then I design, write and build.</target>
+      </segment>
+    </unit>
+    <unit id="homeTimTexte">
+      <segment>
+        <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. Vous parlez à celui qui construit, du premier échange à la mise en ligne, et j’explique sans jargon. </source>
+        <target>Six years as a manager at Decathlon, then a trainer at Ipac and EPSI. You talk to the person who builds, from the first conversation to launch, and I explain things without jargon.</target>
+      </segment>
+    </unit>
+    <unit id="homeTimLien">
+      <segment>
+        <source>Le parcours de Tim</source>
+        <target>Tim’s background</target>
+      </segment>
+    </unit>
+    <unit id="homeNomTitre">
+      <segment>
+        <source>La prochaine place est libre.</source>
+        <target>The next spot is open.</target>
+      </segment>
+    </unit>
+    <unit id="homeNomConsigne">
+      <segment>
+        <source>Écrivez votre nom sur l’eau.</source>
+        <target>Write your name on the water.</target>
+      </segment>
+    </unit>
+    <unit id="homeNomLien">
+      <segment>
+        <source>Parler de mon projet</source>
+        <target>Talk about my project</target>
+      </segment>
+    </unit>
+    <unit id="homePhareAtlanticbike">
+      <segment>
+        <source>Réserver son vélo au bord du lac, à toute heure.</source>
+        <target>Book a bike by the lake, at any hour.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareMaria">
+      <segment>
+        <source>Deux métiers, trois langues, une seule personne.</source>
+        <target>Two professions, three languages, one person.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareChais">
+      <segment>
+        <source>Chaque mouvement d’eau-de-vie, suivi lot par lot.</source>
+        <target>Every movement of eau-de-vie, tracked batch by batch.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareMusaium">
+      <segment>
+        <source>On photographie une œuvre. L’app en parle avec vous.</source>
+        <target>You photograph an artwork. The app talks about it with you.</target>
+      </segment>
+    </unit>
+    <unit id="homeTitre">
+      <segment>
+        <source>Le reflet exact de votre métier.</source>
+        <target>The true reflection of your craft.</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalDate">
+      <segment>
+        <source>Dans le journal, le</source>
+        <target>In the journal, on</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalTitre">
+      <segment>
+        <source> La veille IA de la nuit, triée chaque matin. </source>
+        <target>Overnight AI news, sorted every morning.</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalLien">
+      <segment>
+        <source>Lire le journal</source>
+        <target>Read the journal</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceTitre">
+      <segment>
+        <source>J’enseigne aussi. Essayez.</source>
+        <target>I teach too. Try it.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceQuestion">
+      <segment>
+        <source> Une IA trie vos factures. Laquelle de ces deux règles pourrez-vous contrôler d’un coup d’œil ? </source>
+        <target>An AI sorts your invoices. Which of these two rules could you check at a glance?</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceExplication">
+      <segment>
+        <source>Écrivez une règle que vous pourriez appliquer vous-même, sans demander à l’IA ce qu’elle a compris.</source>
+        <target>Write a rule you could apply yourself, without asking the AI what it understood.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceEgalite">
+      <segment>
+        <source>Autant l’une que l’autre</source>
+        <target>Both equally</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceJuste">
+      <segment>
+        <source>Oui, la seconde.</source>
+        <target>Yes, the second one.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceReponse">
+      <segment>
+        <source>La seconde.</source>
+        <target>The second one.</target>
+      </segment>
+    </unit>
+    <unit id="offrePrixEtDelai">
+      <segment>
+        <source><ph id="0" equiv="prix" disp="prixPlancher(locale, offre)"/>, <ph id="1" equiv="delai" disp="delaiDeMiseEnLigne(offre)"/>.</source>
+        <target><ph id="0" equiv="prix" disp="prixPlancher(locale, offre)"/>, <ph id="1" equiv="delai" disp="delaiDeMiseEnLigne(offre)"/>.</target>
+      </segment>
+    </unit>
+    <unit id="methodeVousRecevez">
+      <segment>
+        <source>Vous recevez :</source>
+        <target>You receive:</target>
       </segment>
     </unit>
   </file>

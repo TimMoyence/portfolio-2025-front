@@ -1,16 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { zAuthResponseDto } from '../../../contrat/zod.gen';
-import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../../fixtures';
+import { PAGES_DU_MENU } from '../../../src/testing/fixtures/pages-du-menu';
+import { ouvrirUneSession } from '../../fixtures';
 import { attendreAngular, ORDINATEUR, ouvrir, sansContenu, TELEPHONE } from '../../vitrine/ouvrir';
-
-const ENTREES = [
-  ['Travaux', '/projets'],
-  ['Créer un site', '/offer'],
-  ['Apprendre', '/formations'],
-  ['Journal', '/articles'],
-  ['Tim', '/presentation'],
-  ['Contact', '/contact'],
-];
 
 const menu = (page: Page): Locator =>
   page.getByRole('navigation', { name: 'Navigation principale' });
@@ -24,13 +15,6 @@ const nomsEtAdresses = (liens: Locator): Promise<string[][]> =>
 
 const bouton = (page: Page): Locator => menu(page).getByRole('button', { name: /^(Menu|Fermer)$/ });
 
-const connecter = (page: Page): Promise<void> =>
-  intercepterApi(page, (route, chemin) =>
-    chemin.endsWith('/auth/refresh')
-      ? servirJson(route, zAuthResponseDto, MOCK_SESSION)
-      : servirSansContenu(route),
-  );
-
 test.describe('LIEU-5 · sur ordinateur', () => {
   test.use({ viewport: ORDINATEUR });
 
@@ -38,7 +22,7 @@ test.describe('LIEU-5 · sur ordinateur', () => {
     await sansContenu(page);
     await ouvrir(page, '/');
 
-    expect(await nomsEtAdresses(entrees(page))).toEqual(ENTREES);
+    expect(await nomsEtAdresses(entrees(page))).toEqual(PAGES_DU_MENU);
     for (const entree of await entrees(page).all()) await expect(entree).toBeVisible();
     await expect(bouton(page)).toBeHidden();
   });
@@ -55,7 +39,7 @@ test.describe('LIEU-5 · sur ordinateur', () => {
       await ouvrir(page, chemin);
       await attendreAngular(page);
 
-      await expect(entrees(page)).toHaveCount(ENTREES.length);
+      await expect(entrees(page)).toHaveCount(PAGES_DU_MENU.length);
       await expect(menu(page).locator('[data-menu] a[aria-current]')).toHaveText([...attendu]);
     });
   }
@@ -82,7 +66,7 @@ test.describe('LIEU-5 · sur ordinateur', () => {
   });
 
   test('LIEU-5 · un membre atteint son profil et sa déconnexion', async ({ page }) => {
-    await connecter(page);
+    await ouvrirUneSession(page);
     await ouvrir(page, '/profil');
 
     await expect(menu(page).getByRole('link', { name: 'Profil' })).toHaveAttribute(
@@ -119,7 +103,7 @@ test.describe('LIEU-5 · sur ordinateur', () => {
     await sansContenu(page);
     await ouvrir(page, '/projets/musaium');
     await attendreAngular(page);
-    const noms = new Map(ENTREES.map(([nom, adresse]) => [adresse, nom]));
+    const noms = new Map(PAGES_DU_MENU.map(([nom, adresse]) => [adresse, nom]));
 
     const duPied = (await nomsEtAdresses(page.locator('footer a'))).filter(([, adresse]) =>
       noms.has(adresse),
@@ -152,14 +136,14 @@ test.describe('LIEU-5 · sur téléphone', () => {
     await sansContenu(page);
     await ouvrirLeMenu(page);
 
-    expect(await nomsEtAdresses(entrees(page))).toEqual(ENTREES);
+    expect(await nomsEtAdresses(entrees(page))).toEqual(PAGES_DU_MENU);
     for (const entree of await entrees(page).all()) await expect(entree).toBeInViewport();
     await expect(menu(page).getByText('EN', { exact: true })).toBeInViewport();
     await expect(menu(page).locator('a[href="/login"]')).toBeInViewport();
   });
 
   test('LIEU-5 · un membre y trouve son profil et sa déconnexion', async ({ page }) => {
-    await connecter(page);
+    await ouvrirUneSession(page);
     await ouvrirLeMenu(page, '/profil');
 
     await expect(menu(page).getByRole('link', { name: 'Profil' })).toBeInViewport();

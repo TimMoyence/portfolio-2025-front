@@ -16,6 +16,7 @@ import {
 import { prefereMouvementReduit } from '../../../../../cours/runtime/core/ecran/mouvement';
 import { peutMontrerLaTroisD } from './carte-graphique';
 import type { LieuOuvert } from './ouvrir-le-lieu';
+import { RecitDuLieu } from './recit-du-lieu';
 
 @Component({
   selector: 'app-lieu',
@@ -62,7 +63,9 @@ import type { LieuOuvert } from './ouvrir-le-lieu';
 export class LieuComponent {
   readonly lieu = input.required<string | null>();
 
-  protected readonly etat = signal<'prete' | 'plate' | null>(null);
+  private readonly recit = inject(RecitDuLieu);
+
+  protected readonly etat = this.recit.etat;
 
   protected readonly toileDressee = signal(false);
 
@@ -75,7 +78,10 @@ export class LieuComponent {
   private ferme = false;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.fermer());
+    inject(DestroyRef).onDestroy(() => {
+      this.fermer();
+      this.etat.set(null);
+    });
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
     effect(() => {
@@ -106,7 +112,7 @@ export class LieuComponent {
       const { ouvrirLeLieu } = await import('./ouvrir-le-lieu');
       const depart = this.lieu() ?? 'accueil';
       const ouvert = await this.zone.runOutsideAngular(() =>
-        ouvrirLeLieu(toile, prefereMouvementReduit(), depart),
+        ouvrirLeLieu(toile, prefereMouvementReduit(), depart, () => this.recit.enCours),
       );
       if (this.ferme) {
         ouvert.arreter();
@@ -114,6 +120,7 @@ export class LieuComponent {
       }
       this.ouvert = ouvert;
       ouvert.allerA(this.lieu());
+      this.recit.scene.set(ouvert.scene);
       this.etat.set('prete');
     } catch {
       this.passerAPlat();
@@ -124,5 +131,6 @@ export class LieuComponent {
     this.ferme = true;
     this.ouvert?.arreter();
     this.ouvert = null;
+    this.recit.scene.set(null);
   }
 }

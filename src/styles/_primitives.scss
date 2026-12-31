@@ -4,6 +4,23 @@
 @use '../app/styles-shared/composants/badges';
 
 @layer components {
+  .lien {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+
+    @include survol.survol-ou-focus {
+      text-decoration-thickness: 2px;
+    }
+  }
+
   .btn {
     --btn-bg: var(--text-strong);
     --btn-fg: var(--bg);

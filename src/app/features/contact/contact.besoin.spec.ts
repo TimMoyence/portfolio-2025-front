@@ -51,12 +51,10 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
 
   const besoinAffiche = (): string => texte(selectDuBesoin().selectedOptions[0]);
 
-  it('REC-12 · l en-tête dit « Contact » puis « Parlons de votre site »', async () => {
+  it('REC-12 · l en-tête dit « Parlons de votre site »', async () => {
     await ouvrir('/contact');
-    const titre = racine().querySelector('h1');
 
-    expect(texte(titre)).toBe('Parlons de votre site');
-    expect(texte(titre?.previousElementSibling)).toBe('Contact');
+    expect(texte(racine().querySelector('h1'))).toBe('Parlons de votre site');
   });
 
   it('REC-12 · sans paramètre, six besoins dans l ordre, aucun choisi, sans demande d accès', async () => {

@@ -16,7 +16,7 @@ export const servirLaSession = (page: Page, emailVerified: boolean): Promise<voi
 
 export const revenirAlAccueil = async (page: Page): Promise<void> => {
   await page.locator('.asili-nav a.asili-logo').click();
-  await page.locator('.hero h1').waitFor();
+  await page.locator('app-home h1').waitFor();
 };
 
 export const basDuMenu = (page: Page): Promise<number> =>

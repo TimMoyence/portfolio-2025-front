@@ -16,7 +16,7 @@ test.describe('PRE-3 · une fiche ne montre jamais une image agrandie', () => {
       test(`PRE-3 · ${slug} : au moins un pixel d image par pixel d écran`, async ({ page }) => {
         await ouvrir(page, `/projets/${slug}`);
         const mesures = await page
-          .locator('.fiche-visuel img')
+          .locator('.visuel img')
           .evaluate(async (visuel: HTMLImageElement) => {
             const fichier = new Image();
             fichier.src = visuel.currentSrc || visuel.src;
@@ -38,9 +38,13 @@ test.describe('PRE-3 · une fiche ne montre jamais une image agrandie', () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await ouvrir(page, '/projets/atlanticbike');
-    const servie = await page
-      .locator('.fiche-visuel img')
-      .evaluate((visuel: HTMLImageElement) => visuel.currentSrc);
+    const visuel = page.locator('.visuel img');
+    await visuel.scrollIntoViewIfNeeded();
+
+    const servie = await visuel.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.currentSrc;
+    });
 
     expect(servie).toMatch(/\/(360|400)\.webp$/);
   });
@@ -49,8 +53,8 @@ test.describe('PRE-3 · une fiche ne montre jamais une image agrandie', () => {
     test(`PRE-3 · ${slug} : pas de grande photo, le récit est là`, async ({ page }) => {
       await ouvrir(page, `/projets/${slug}`);
 
-      await expect(page.locator('.fiche-partie')).toHaveCount(3);
-      await expect(page.locator('.fiche-visuel')).toHaveCount(0);
+      await expect(page.locator('.recit section')).toHaveCount(3);
+      await expect(page.locator('.visuel')).toHaveCount(0);
     });
   }
 });

@@ -1,7 +1,7 @@
 import { descriptionServie, nomCourtServi } from '../../core/seo/site-servi';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import type { BesoinDeContact } from '../../shared/offre/besoins';
-import type { AsiliProject } from '../../shared/sections';
+import type { ProjetDeLaListe } from '../../shared/sections';
 
 export type FamilleDeRealisation = 'sites' | 'apps' | 'sur-mesure' | 'outils';
 
@@ -315,8 +315,6 @@ export const REALISATIONS: readonly Realisation[] = ENTREES.map((entree) => ({
   image: `${adresseDeLaCapture(entree)}/${entree.largeurDeLaCapture}.webp`,
 }));
 
-export const vignetteDeLaRealisation = (slug: string): string => `realisation-${slug}`;
-
 export function realisationDuSlug(slug: string | undefined): Realisation | undefined {
   return REALISATIONS.find((realisation) => realisation.slug === slug);
 }
@@ -330,27 +328,17 @@ export function familleDeLaRealisation({ famille }: Realisation): FamilleDeReali
   return FAMILLES_DE_REALISATIONS.find(({ id }) => id === famille) ?? FAMILLES_DE_REALISATIONS[0];
 }
 
-const PROJETS_PHARES: readonly string[] = ['atlanticbike', 'maria-naumenko', 'musaium'];
-
-export function vitrineDeLAccueil(): readonly Realisation[] {
-  return PROJETS_PHARES.flatMap((slug) => realisationDuSlug(slug) ?? []);
-}
+export const realisationsDesSlugs = (slugs: readonly string[]): readonly Realisation[] =>
+  slugs.flatMap((slug) => realisationDuSlug(slug) ?? []);
 
 export const variantesDeLaCapture = (capture: CaptureDeRealisation): string =>
   variantesDeLargeur(adresseDeLaCapture(capture), capture.largeurDeLaCapture);
 
-export function carteDeRealisation(realisation: Realisation): AsiliProject {
-  return {
-    title: realisation.titre,
-    desc: realisation.description,
-    tags: realisation.etiquettes.map(({ libelle, genre }) => ({
-      label: libelle,
-      prod: genre === 'resultat',
-    })),
-    image: realisation.image,
-    srcset: variantesDeLaCapture(realisation),
-    imageAlt: realisation.imageAlt,
-    href: `/${cheminDeLaFiche(realisation.slug)}`,
-    vignette: vignetteDeLaRealisation(realisation.slug),
-  };
-}
+export const projetDeLaListe = (realisation: Realisation): ProjetDeLaListe => ({
+  titre: realisation.titre,
+  description: realisation.description,
+  etiquettes: realisation.etiquettes.map(({ libelle }) => libelle),
+  image: realisation.image,
+  srcset: variantesDeLaCapture(realisation),
+  lien: `/${cheminDeLaFiche(realisation.slug)}`,
+});

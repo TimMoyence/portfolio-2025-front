@@ -7,7 +7,6 @@ export interface VueDuProjet {
 }
 
 interface InterieurDuProjet {
-  readonly teinte: string;
   readonly vues: readonly VueDuProjet[];
 }
 
@@ -31,7 +30,6 @@ const telephone = (dossier: string, description: string, legende: string): VueDu
 
 export const INTERIEURS: Readonly<Partial<Record<string, InterieurDuProjet>>> = {
   atlanticbike: {
-    teinte: '#2f7a55',
     vues: [
       ecran(
         'sites/atlanticbike-vues/flotte',
@@ -51,7 +49,6 @@ export const INTERIEURS: Readonly<Partial<Record<string, InterieurDuProjet>>> = 
     ],
   },
   'maria-naumenko': {
-    teinte: '#7c6cf0',
     vues: [
       ecran(
         'sites/maria-naumenko-vues/coaching',
@@ -71,7 +68,6 @@ export const INTERIEURS: Readonly<Partial<Record<string, InterieurDuProjet>>> = 
     ],
   },
   'gestion-de-chais': {
-    teinte: '#a8641f',
     vues: [
       ecran(
         'sur-mesure/gestion-de-chais-vues/assemblage',
@@ -81,7 +77,6 @@ export const INTERIEURS: Readonly<Partial<Record<string, InterieurDuProjet>>> = 
     ],
   },
   musaium: {
-    teinte: '#2f5fe0',
     vues: [
       telephone(
         'apps/musaium-vues/photographier',

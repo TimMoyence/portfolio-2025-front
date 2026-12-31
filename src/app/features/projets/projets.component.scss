@@ -1,40 +1,26 @@
-@use '../../styles-shared/mise-en-page/heads' as heads;
-@use '../../styles-shared/composants/survol';
-
 :host {
   display: block;
 }
 
-app-asili-projects-grid:focus {
+section {
+  scroll-margin-top: 1.75rem;
+}
+
+section:focus {
   outline: none;
 }
 
 .sommaire {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding-inline: 16px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-strong);
-
-    @include survol.survol {
-      border-color: var(--border-survol);
-    }
-  }
+  gap: 0 32px;
 }
 
-.sommaire__nombre {
-  color: var(--menthe);
+.precision {
+  margin-top: 8px;
+  color: var(--text-mute);
 }
 
-.method-head__title {
-  max-width: heads.largeur-de-titre(20);
+app-liste-de-projets {
+  margin-top: clamp(20px, 3vh, 36px);
 }

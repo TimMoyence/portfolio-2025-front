@@ -49,15 +49,18 @@ for (const ecran of ECRANS) {
     test.use({ viewport: ecran.viewport, deviceScaleFactor: ecran.deviceScaleFactor });
 
     for (const { titre, chemin, attendue, etat, mesurees } of [
-      ...['/', '/projets'].map((chemin) => ({
+      ...[
+        { chemin: '/', visuels: '.secours, app-liste-de-projets img' },
+        { chemin: '/projets', visuels: 'app-liste-de-projets img' },
+      ].map(({ chemin, visuels }) => ({
         titre: `REC-15 · ${chemin} en ${ecran.nom} : aucune vignette au-delà du gaspillage toléré par Lighthouse`,
         chemin,
-        attendue: '.proj-shot img',
+        attendue: visuels,
         etat: 'attached' as const,
-        mesurees: '.proj-shot img',
+        mesurees: visuels,
       })),
       ...[
-        { chemin: '/', visuels: '.guide app-portrait img' },
+        { chemin: '/', visuels: 'main app-portrait img' },
         { chemin: '/presentation', visuels: 'app-portrait img' },
       ].map(({ chemin, visuels }) => ({
         titre: `VIT2-10 · ${chemin} en ${ecran.nom} : le logo et le portrait restent sous le gaspillage toléré par Lighthouse`,

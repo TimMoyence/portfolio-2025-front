@@ -1,4 +1,3 @@
-import { APP_BASE_HREF } from '@angular/common';
 import type { Provider, Type } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { monterSurPlateforme, type PlateformeDeRendu } from '../environnement/plateforme';
@@ -43,20 +42,5 @@ export function decrireRenduServeur<T>(
     const hote = fixture.nativeElement as HTMLElement;
     expect(hote.children.length).withContext('le rendu serveur est vide').toBeGreaterThan(0);
     verifier(hote);
-  });
-}
-
-export function decrireLiensDansLaLangueDeLaPage<T>(
-  monter: MonteurDeSection<T>,
-  entrees: EntreesDeSection,
-  selecteur: string,
-  attendus: readonly string[],
-): void {
-  it('garde la langue de la page sur un lien interne, et laisse un lien externe tel quel', () => {
-    const fixture = monter('browser', entrees, [{ provide: APP_BASE_HREF, useValue: '/en/' }]);
-    fixture.detectChanges();
-
-    const liens = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll(selecteur));
-    expect(liens.map((lien) => lien.getAttribute('href'))).toEqual([...attendus]);
   });
 }

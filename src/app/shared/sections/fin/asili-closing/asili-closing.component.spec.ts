@@ -5,14 +5,12 @@ import { AsiliClosingComponent, type AsiliClosing } from './asili-closing.compon
 
 const CLOTURE: AsiliClosing = {
   faq: {
-    kicker: 'Questions fréquentes',
     title: 'Avant de se lancer.',
     items: [{ question: 'Pourquoi pas de grille de prix ?', reponse: 'Chaque besoin est cadré.' }],
   },
   cta: {
-    kicker: 'Prêt à clarifier\u00a0?',
     title: 'Décrivez votre besoin.',
-    actions: [{ libelle: 'Démarrer', lien: '/contact', variante: 'principale' }],
+    actions: [{ libelle: 'Démarrer', lien: '/contact' }],
   },
 };
 
@@ -40,12 +38,11 @@ describe('AsiliClosingComponent', () => {
   it('rend la FAQ fournie avec ses questions', () => {
     const faq = page.querySelector('app-asili-faq') as HTMLElement;
     expect(faq.textContent).toContain('Avant de se lancer.');
-    expect(faq.querySelectorAll('details.faq-item').length).toBe(1);
+    expect(faq.querySelectorAll('details').length).toBe(1);
   });
 
-  it('rend le bandeau CTA fourni avec son kicker et ses actions', () => {
+  it('rend le bandeau CTA fourni avec son titre et ses actions', () => {
     const cta = page.querySelector('app-asili-cta-band') as HTMLElement;
-    expect(cta.querySelector('.cta-kicker')?.textContent).toBe('Prêt à clarifier\u00a0?');
     expect(cta.querySelector('h2.cta-title')?.textContent).toBe('Décrivez votre besoin.');
     expect(cta.querySelector('.cta-actions a')?.getAttribute('href')).toBe('/contact');
   });

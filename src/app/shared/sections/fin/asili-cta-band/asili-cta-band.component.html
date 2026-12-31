@@ -1,28 +1,14 @@
-@let cta = contenu();
-<section class="cta theme-night">
-  <div class="wrap cta-inner">
-    <ng-content select="[kicker]">
-      @if (cta.kicker; as k) {
-        <span class="kicker cta-kicker">{{ k }}</span>
-      }
-    </ng-content>
-    <h2 class="cta-title">{{ cta.title }}</h2>
-    <ng-content select="[lead]">
-      @if (cta.lead; as l) {
-        <p class="cta-lead">{{ l }}</p>
-      }
-    </ng-content>
+@let appel = contenu();
+<section class="cta section-pad">
+  <div class="wrap">
+    <h2 class="h-xl cta-title">{{ appel.title }}</h2>
+    @if (appel.lead; as accroche) {
+      <p class="cta-lead">{{ accroche }}</p>
+    }
     <div class="cta-actions">
-      @for (action of cta.actions ?? []; track action.lien) {
-        @if (action.variante === 'principale') {
-          <a class="btn btn-teal" [routerLink]="action.lien">
-            {{ action.libelle }} <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        } @else {
-          <a class="btn btn-ghost" [routerLink]="action.lien">{{ action.libelle }}</a>
-        }
+      @for (action of appel.actions; track action.lien) {
+        <a class="lien" [routerLink]="action.lien">{{ action.libelle }}</a>
       }
-      <ng-content select="[cta]" />
     </div>
   </div>
 </section>

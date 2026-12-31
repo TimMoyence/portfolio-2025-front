@@ -4,14 +4,12 @@ import { RouterLink } from '@angular/router';
 export interface AsiliCtaAction {
   readonly libelle: string;
   readonly lien: string;
-  readonly variante: 'principale' | 'secondaire';
 }
 
 export interface AsiliCta {
-  readonly kicker?: string;
   readonly title: string;
   readonly lead?: string;
-  readonly actions?: readonly AsiliCtaAction[];
+  readonly actions: readonly AsiliCtaAction[];
 }
 
 @Component({

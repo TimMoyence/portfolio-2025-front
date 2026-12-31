@@ -25,6 +25,13 @@ const verifierLeRepli = async (page: Page): Promise<void> => {
   await verifierLAccueil(page);
 };
 
+const modulesChargesAuRepli = async (page: Page): Promise<readonly string[]> => {
+  const modules = modulesDeLaTroisD(page);
+  await page.goto('/');
+  await verifierLeRepli(page);
+  return modules();
+};
+
 test.describe('LIEU-2 · sans la scène, toute la page se lit', () => {
   test.slow();
   test.use({ viewport: ORDINATEUR });
@@ -53,11 +60,7 @@ test.describe('LIEU-2 · sans la scène, toute la page se lit', () => {
   test('LIEU-2 · carte graphique logicielle : la page se lit, sans charger la 3D', async ({
     page,
   }) => {
-    const modules = modulesDeLaTroisD(page);
-    await page.goto('/');
-
-    await verifierLeRepli(page);
-    expect(await modules()).toEqual([]);
+    expect(await modulesChargesAuRepli(page)).toEqual([]);
   });
 
   test('LIEU-2 · module 3D en échec : la page se lit', async ({ page }) => {
@@ -93,11 +96,8 @@ test.describe('LIEU-2 · sans la scène, toute la page se lit', () => {
     await page.addInitScript(() =>
       Object.defineProperty(navigator, 'connection', { value: { saveData: true } }),
     );
-    const modules = modulesDeLaTroisD(page);
-    await page.goto('/');
 
-    await verifierLeRepli(page);
-    expect(await modules()).toEqual([]);
+    expect(await modulesChargesAuRepli(page)).toEqual([]);
   });
 
   test('LIEU-2 · sans JavaScript : les mêmes textes se lisent', async ({ browser }) => {

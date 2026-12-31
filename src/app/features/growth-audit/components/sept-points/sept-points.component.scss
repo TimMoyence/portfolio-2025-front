@@ -1,5 +1,3 @@
-@use '../../../../styles-shared/mise-en-page/mono';
-
 :host {
   display: block;
 }
@@ -22,7 +20,7 @@ p {
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.875rem);
 }
 
 .sept-points p {
@@ -49,9 +47,8 @@ li {
 }
 
 li::before {
-  @include mono.police;
-  color: var(--menthe);
-  font-size: 0.9375rem;
+  color: var(--text-mute);
+  font-size: 1rem;
   content: counter(point);
 }
 

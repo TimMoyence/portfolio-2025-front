@@ -2,12 +2,10 @@ import { expect, test, type Locator } from '@playwright/test';
 import { sansAnimationNiContenu, sansContenu } from '../ouvrir';
 
 const SURVOLS = [
-  { chemin: '/', selecteur: 'main .btn' },
-  { chemin: '/', selecteur: '.step' },
-  { chemin: '/projets', selecteur: '.step' },
-  { chemin: '/projets', selecteur: '.proj' },
-  { chemin: '/offer', selecteur: '.diagnostic' },
-  { chemin: '/presentation', selecteur: '.ai-step' },
+  { chemin: '/', selecteur: 'main .choix button' },
+  { chemin: '/', selecteur: 'app-liste-de-projets a' },
+  { chemin: '/projets', selecteur: 'app-liste-de-projets a' },
+  { chemin: '/projets/musaium', selecteur: '.suivante' },
   { chemin: '/formations', selecteur: '.formation' },
 ];
 
@@ -28,11 +26,10 @@ const mouvement = (cible: Locator): Promise<Mouvement> =>
   });
 
 const CARTES = [
-  { chemin: '/', selecteur: '.step' },
-  { chemin: '/', selecteur: '.proj' },
-  { chemin: '/offer', selecteur: '.step' },
-  { chemin: '/offer', selecteur: '.apercu .proj' },
-  { chemin: '/projets', selecteur: '.proj' },
+  { chemin: '/', selecteur: 'app-liste-de-projets .texte' },
+  { chemin: '/offer', selecteur: 'app-asili-method li' },
+  { chemin: '/offer', selecteur: 'app-liste-de-projets .texte' },
+  { chemin: '/projets', selecteur: 'app-liste-de-projets .texte' },
 ];
 
 const hautsAuRepos = async (cible: Locator): Promise<number[]> => {

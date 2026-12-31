@@ -84,9 +84,9 @@ for (const slug of ['atlanticbike', 'maria-naumenko', 'musaium']) {
 
 test('FIC-3 · musaium : en ligne, et l App Store à un geste', async ({ page }) => {
   await ouvrirALaTaille(page, '/projets/musaium', TELEPHONE);
-  const lien = page.locator('.fiche-tete').getByRole('link', { name: 'Voir sur l’App Store' });
+  const lien = page.locator('.hero').getByRole('link', { name: 'Voir sur l’App Store' });
 
-  await expect(page.locator('.fiche-etiquettes')).toContainText('En ligne');
+  await expect(page.locator('.etiquettes')).toContainText('En ligne');
   await expect(
     lien.and(page.locator('[target="_blank"][rel="noopener noreferrer"]')),
   ).toHaveAttribute('href', APP_STORE);
@@ -103,7 +103,7 @@ for (const [taille, coteACote] of [
   }) => {
     await ouvrirALaTaille(page, '/projets/musaium', taille);
     const [site, boutique] = await page
-      .locator('.fiche-tete a.btn')
+      .locator('.hero a.lien[target]')
       .evaluateAll((liens) => liens.map((lien) => lien.getBoundingClientRect().top));
 
     expect(site === boutique).toBe(coteACote);
@@ -114,39 +114,31 @@ for (const [taille, coteACote] of [
 test('FIC-3 · atlanticbike n est pas une app : aucun lien vers l App Store', async ({ page }) => {
   await ouvrirALaTaille(page, '/projets/atlanticbike', TELEPHONE);
 
-  await expect(page.locator('.fiche-tete h1')).toBeVisible();
+  await expect(page.locator('.hero h1')).toBeVisible();
   await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0);
 });
 
-test('FIC-4 · gestion de chais : trois étiquettes, chacune sur une ligne', async ({ page }) => {
+test('FIC-4 · gestion de chais : la famille et trois étiquettes, chacune sur une ligne', async ({
+  page,
+}) => {
   await ouvrirALaTaille(page, '/projets/gestion-de-chais', { width: 320, height: 700 });
   const hauteurs = await page
-    .locator('.fiche-etiquettes li')
+    .locator('.etiquettes li')
     .evaluateAll((etiquettes) => etiquettes.map((etiquette) => etiquette.clientHeight));
 
-  expect(hauteurs).toHaveLength(3);
+  expect(hauteurs).toHaveLength(4);
   expect(new Set(hauteurs).size).toBe(1);
 });
 
-for (const [nom, dossier] of [
-  ['Gestion de chais', 'gestion-de-chais-assemblage'],
-  ['IFS Academy', 'ifs-academy-parcours'],
-  ['ZenFirst Renta', 'zenfirst-renta-decision'],
-]) {
-  test(`FIC-5 · ${nom} : la vignette montre un détail lisible, annoncé fictif`, async ({
-    page,
-  }) => {
-    await ouvrirALaTaille(page, '/projets', ORDINATEUR);
-    const image = page.locator('article.proj').filter({ hasText: nom }).locator('img');
-    await image.scrollIntoViewIfNeeded();
+for (const slug of ['gestion-de-chais', 'ifs-academy', 'zenfirst-renta']) {
+  test(`FIC-5 · ${slug} : toute capture redessinée se dit fictive`, async ({ page }) => {
+    await ouvrirALaTaille(page, `/projets/${slug}`, ORDINATEUR);
+    const annonces = await page
+      .locator('.papier figure:has(img)')
+      .evaluateAll((figures) =>
+        figures.map((figure) => `${figure.querySelector('img')?.alt} ${figure.textContent ?? ''}`),
+      );
 
-    await expect(image).toHaveAttribute('alt', /^Capture .*données fictives$/);
-    await expect(image).toHaveAttribute(
-      'src',
-      `/assets/images/projects/sur-mesure/${dossier}/1000.webp`,
-    );
-    await expect
-      .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
-      .toBeGreaterThan(0);
+    expect(annonces.filter((annonce) => !annonce.includes('données fictives'))).toEqual([]);
   });
 }

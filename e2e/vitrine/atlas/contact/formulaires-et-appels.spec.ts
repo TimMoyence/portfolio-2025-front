@@ -150,12 +150,10 @@ for (const anglaise of [false, true]) {
         height,
       });
       const champ = await boite(page.locator('#websiteName'));
-      const titre = await boite(page.locator('h1'));
 
       expect(champ.y + champ.height).toBeLessThanOrEqual(
         (await boite(page.locator('.cookie-banner'))).y,
       );
-      expect(champ.x).toBeGreaterThanOrEqual(titre.x + titre.width);
     });
   }
 }
@@ -208,7 +206,7 @@ for (const [rendu, media] of [
   });
 }
 
-test('FOR-3 · le titre à côté du formulaire se sélectionne à la souris', async ({ page }) => {
+test('FOR-3 · le titre au-dessus du formulaire se sélectionne à la souris', async ({ page }) => {
   await ouvrirALaTaille(page, '/growth-audit', ORDINATEUR);
   const { x, y } = await boite(page.locator('h1'));
   await page.mouse.dblclick(x + 40, y + 40);
@@ -248,17 +246,16 @@ test.describe('FOR-2 · les conditions se lisent avant d être acceptées', () =
   });
 });
 
-test('FOR-4 · au téléphone, un bouton de contact au milieu de l accueil', async ({ page }) => {
+test('FOR-4 · au téléphone, un lien de contact au milieu de l accueil', async ({ page }) => {
   await ouvrirALaTaille(page, '/', TELEPHONE);
-  const appels = page.locator('main a.btn-teal[href$="/contact?besoin=creer"]');
+  const appels = page.locator('main a[href$="/contact?besoin=creer"]');
   await expect(appels).toHaveCount(3);
-  const plan = await boite(page.locator('app-socle-et-elan'));
-  const projets = await boite(page.locator('.projects-section'));
+  const papier = await boite(page.locator('.papier'));
   const { y, height } = await boite(appels.nth(1));
 
   expect(height).toBeGreaterThanOrEqual(44);
-  expect(y).toBeGreaterThan(plan.y + plan.height / 2);
-  expect(y + height).toBeLessThan(projets.y + 1);
+  expect(y).toBeGreaterThan(papier.y);
+  expect(y + height).toBeLessThan(papier.y + papier.height);
 });
 
 for (const taille of [ORDINATEUR, TELEPHONE]) {
@@ -266,14 +263,14 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
     page,
   }) => {
     await ouvrirALaTaille(page, '/projets', taille);
-    const carte = page.locator('.proj').first();
+    const carte = page.locator('app-liste-de-projets li').first();
     const titre = carte.locator('h3');
     const tailleDe = (cible: Locator) =>
       cible.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
 
     expect(await tailleDe(titre)).toBeGreaterThanOrEqual(28);
-    expect(await tailleDe(carte.locator('.proj-body p'))).toBeGreaterThanOrEqual(16);
-    expect((await boite(titre)).y).toBeLessThan((await boite(carte.locator('.tag').first())).y);
+    expect(await tailleDe(carte.locator('.texte p').first())).toBeGreaterThanOrEqual(16);
+    expect((await boite(titre)).y).toBeLessThan((await boite(carte.locator('.etiquettes'))).y);
   });
 
   test(`FOR-6 · ${taille.width} px : aucun texte sous 12 px`, async ({ page }) => {
@@ -284,13 +281,3 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
     }
   });
 }
-
-test('FOR-6 · le texte secondaire de la nuit garde 70 % de blanc au moins', async ({ page }) => {
-  await ouvrirALaTaille(page, '/projets', ORDINATEUR);
-  const couleur = await page
-    .locator('.proj-body p')
-    .first()
-    .evaluate((element) => getComputedStyle(element).color);
-
-  expect(parseFloat(couleur.split(',')[3] ?? '1')).toBeGreaterThanOrEqual(0.7);
-});

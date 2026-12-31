@@ -1,103 +1,76 @@
 import { texteDe as texte } from '../../../testing/texte/textes-dom';
 import { LOCALE_ID, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { pageMontee } from '../../../testing/page/montage-page';
-import { ENTREES_DE_FORMATION } from '../../core/config/formations/familles-de-formation';
+import { faqRendue } from '../../../testing/page/faq-rendue';
+import { cliquerSansQuitterLaPage, pageMontee } from '../../../testing/page/montage-page';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
+import { NomDuVisiteur } from '../../shared/offre/nom-du-visiteur';
 import { faqDuSite } from '../../shared/offre/prix-et-delai';
 import { PresentationComponent } from '../presentation/presentation.component';
 import { HomeComponent } from './home.component';
 
-describe('REC-06 · l accueil raconte l histoire du client dans l ordre', () => {
+describe('l accueil', () => {
   const page = pageMontee(HomeComponent);
-  const section = (classe: string): Element =>
-    page.racine.querySelector(`section.${classe}`) as Element;
 
-  it('REC-06 · problème, guide, plan, réalisations, formation, FAQ, appel final', () => {
-    expect([...page.racine.querySelectorAll('h2')].map(texte)).toEqual([
-      'Un site qui ne dit rien ne vous rapporte rien.',
-      'Je suis Tim, et j’explique sans jargon.',
-      'Socle & Élan\u00a0: votre site en ligne, puis plus fort.',
-      'Des réalisations, pas des promesses.',
-      'Après la mise en ligne, je vous rends autonome.',
-      'Vos questions, avant de vous lancer.',
-      'Parlons de votre site.',
+  it('a un seul h1 : le reflet exact de votre métier', () => {
+    expect([...page.racine.querySelectorAll('h1')].map(texte)).toEqual([
+      'Le reflet exact de votre métier.',
     ]);
   });
 
+  it('REC-05 · l ouverture et le nom sur l eau mènent au contact avec le besoin « creer »', () => {
+    for (const chapitre of ['ouverture', 'nom']) {
+      expect(
+        page.racine.querySelector(`[data-chapitre="${chapitre}"] a.lien`)?.getAttribute('href'),
+      )
+        .withContext(chapitre)
+        .toBe('/contact?besoin=creer');
+    }
+  });
+
   it('REC-06 · le problème : un site muet, introuvable, qui ne fait pas appeler', () => {
-    expect([...section('probleme').querySelectorAll('li')].map(texte)).toEqual([
+    expect([...page.racine.querySelectorAll('.probleme li')].map(texte)).toEqual([
       'Il ne dit pas ce que vous faites.',
       'On ne le trouve pas.',
       'Il ne fait pas appeler.',
     ]);
   });
 
-  it('REC-06 · le guide : manager chez Decathlon, formateur Ipac & EPSI, sans jargon', () => {
-    const guide = texte(section('guide'));
+  it('REC-06 · Tim : manager chez Decathlon, formateur Ipac & EPSI, sans jargon', () => {
+    const tim = texte(page.racine.querySelector('[aria-labelledby="tim-titre"]'));
 
-    expect(guide).toContain('Six ans manager chez Decathlon');
-    expect(guide).toContain('formateur à l’Ipac et à l’EPSI');
-    expect(guide).toContain('J’enseigne, donc j’explique sans jargon.');
-  });
-
-  it('VIT2-10 · Le plan déroule les cinq phases de Socle & Élan, chacune avec sa seule durée, sous un titre qui nomme la méthode', () => {
-    const plan = page.racine.querySelector('app-asili-method') as Element;
-    const etapes = [...plan.querySelectorAll('.step')].map((etape) => [
-      texte(etape.querySelector('h3')),
-      texte(etape.querySelector('.duree')),
-      etape.querySelectorAll('p').length,
-    ]);
-
-    expect(texte(plan.querySelector('h2'))).toBe(
-      'Socle & Élan\u00a0: votre site en ligne, puis plus fort.',
-    );
-    expect(texte(plan.querySelector('h2'))).not.toMatch(/trois|quatre|three|four/i);
-    expect(etapes).toEqual([
-      ['Cadrer', 'jours 1-2', 0],
-      ['Écrire', 'semaine 1', 0],
-      ['Construire', 'semaines 2 à 3', 0],
-      ['Lancer', 'semaines 3 à 4', 0],
-      ['Élan', '30 jours après', 0],
-    ]);
-  });
-
-  it('REC-06 · la formation mène aux deux entrées du menu, mêmes libellés et mêmes nombres', () => {
-    const entrees = [...section('formation').querySelectorAll('a.formation-entree')].map((lien) => [
-      texte(lien.querySelector('h3')),
-      texte(lien.querySelector('p')),
-      lien.getAttribute('href'),
-    ]);
-
-    expect(entrees).toEqual(
-      ENTREES_DE_FORMATION.map(({ titre, detail, lien }) => [titre, detail, lien]),
-    );
+    expect(tim).toContain('Six ans manager chez Decathlon');
+    expect(tim).toContain('formateur à l’Ipac et à l’EPSI');
+    expect(tim).toContain('sans jargon');
   });
 
   it('REC-06 · la FAQ des objections lit la liste unique du prix, du délai et de l après', () => {
-    const faq = [...page.racine.querySelectorAll('app-asili-faq .faq-item')].map((item) => [
-      texte(item.querySelector('.faq-q')),
-      texte(item.querySelector('.faq-a')),
-    ]);
+    const attendues = faqDuSite(TestBed.inject(LOCALE_ID));
+    const questions = faqRendue(page.racine, attendues.length).querySelectorAll('details');
 
-    expect(faq).toEqual(
-      faqDuSite(TestBed.inject(LOCALE_ID)).map(({ question, reponse }) => [question, reponse]),
+    expect(
+      [...questions].map((item) => [
+        texte(item.querySelector('summary')),
+        texte(item.querySelector('p')),
+      ]),
+    ).toEqual(attendues.map(({ question, reponse }) => [question, reponse]));
+  });
+
+  it('un nom écrit sur l eau suit le visiteur jusqu au contact', () => {
+    const champ = page.racine.querySelector('#nom-sur-l-eau') as HTMLInputElement;
+    champ.value = 'Atelier Lune';
+    cliquerSansQuitterLaPage(
+      page.racine.querySelector('[data-chapitre="nom"] a.lien') as HTMLElement,
     );
-  });
 
-  it('REC-06 · l appel final mène au contact avec le besoin « creer »', () => {
-    const appel = page.racine.querySelector('app-asili-cta-band a.btn-teal');
-
-    expect(appel?.getAttribute('href')).toBe('/contact?besoin=creer');
-  });
-
-  it('REC-06 · plus de piliers « à parts égales »', () => {
-    expect(page.racine.querySelector('app-asili-pillars')).toBeNull();
-    expect(texte(page.racine)).not.toContain('à parts égales');
+    expect(TestBed.inject(NomDuVisiteur).reprendre()).toEqual({
+      firstName: 'Atelier',
+      lastName: 'Lune',
+    });
   });
 });
 
-describe('VIT2-10 · « Votre guide » montre le portrait d À propos, servi à sa largeur', () => {
+describe('VIT2-10 · l accueil montre le portrait de la page Tim, servi à sa largeur', () => {
   const portraitDe = (image: Element | null) =>
     ['src', 'srcset', 'width', 'height', 'alt'].map((attribut) => image?.getAttribute(attribut));
   const PORTRAIT = [
@@ -114,15 +87,15 @@ describe('VIT2-10 · « Votre guide » montre le portrait d À propos, servi à 
     chargement: readonly [string, string];
   }[] = [
     {
-      titre: 'VIT2-10 · l accueil le montre dans « Votre guide », chargé à l approche',
+      titre: 'VIT2-10 · l accueil le charge à l approche',
       composant: HomeComponent,
-      selecteur: 'section.guide img',
+      selecteur: 'app-portrait img',
       chargement: ['loading', 'lazy'],
     },
     {
-      titre: 'VIT2-10 · À propos montre le même, en priorité',
+      titre: 'VIT2-10 · la page Tim le montre en priorité',
       composant: PresentationComponent,
-      selecteur: '.portrait img',
+      selecteur: 'app-portrait img',
       chargement: ['fetchpriority', 'high'],
     },
   ];

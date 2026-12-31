@@ -1,8 +1,11 @@
 import { REALISATIONS } from '../../../../features/projets/realisations.data';
+import { DUEL_DE_CONSIGNES } from './duel-de-consignes';
+import type { RecitEnCours } from './recit-du-lieu';
 import type {
   PodiumEnScene,
   PointDeVue,
   ProjetEnScene,
+  SceneDuLieu,
   Sources,
   TextesDeLaScene,
 } from './scene/contrat-de-la-scene';
@@ -70,16 +73,7 @@ const TEXTES: TextesDeLaScene = {
       ),
   },
   nom: $localize`:Nom d'exemple écrit sur l'eau@@lieuNomDExemple:Votre nom`,
-  duel: [
-    {
-      rang: $localize`:Première des deux consignes comparées@@lieuConsigneUne:La première`,
-      consigne: $localize`:@@lieuConsigneUneTexte:«\u00a0Mets de côté les factures qui te paraissent anormales.\u00a0»`,
-    },
-    {
-      rang: $localize`:Seconde des deux consignes comparées@@lieuConsigneDeux:La seconde`,
-      consigne: $localize`:@@lieuConsigneDeuxTexte:«\u00a0Mets de côté une facture de plus de 500\u00a0euros ou sans numéro de commande.\u00a0»`,
-    },
-  ],
+  duel: DUEL_DE_CONSIGNES,
 };
 
 const podiumDe = (lieu: string): PodiumEnScene | null => {
@@ -94,10 +88,8 @@ const podiumDe = (lieu: string): PodiumEnScene | null => {
   };
 };
 
-const pointDeVueDe = (lieu: string): PointDeVue => {
-  if (lieu === 'accueil') {
-    return { chapitre: 0, passage: 0, lecture: Math.min(1, scrollY / innerHeight) };
-  }
+const pointDeVueDe = (lieu: string, recit: RecitEnCours | null): PointDeVue => {
+  if (lieu === 'accueil') return recit?.vue() ?? { chapitre: 0, passage: 0, lecture: 0 };
   const rang = REALISATIONS.findIndex(({ slug }) => slug === lieu);
   return { page: lieu, lueur: Math.max(0, rang) % AMBIANCES_DES_FICHES };
 };
@@ -112,6 +104,7 @@ const policesDeLaScene = (): Promise<unknown> =>
   ]);
 
 export interface LieuOuvert {
+  readonly scene: SceneDuLieu;
   readonly allerA: (lieu: string | null) => void;
   readonly arreter: () => void;
 }
@@ -120,6 +113,7 @@ export async function ouvrirLeLieu(
   toile: HTMLCanvasElement,
   calme: boolean,
   depart: string,
+  recit: () => RecitEnCours | null,
 ): Promise<LieuOuvert> {
   let affiche: string | null = depart;
   let dernier = depart;
@@ -129,8 +123,8 @@ export async function ouvrirLeLieu(
     projets: PROJETS_EN_SCENE,
     textes: TEXTES,
     calme,
-    pointDeVue: () => pointDeVueDe(dernier),
-    masquee: () => affiche === null || scrollY >= innerHeight,
+    pointDeVue: () => pointDeVueDe(dernier, recit()),
+    masquee: () => affiche === null || (recit()?.masque() ?? scrollY >= innerHeight),
   });
   const reveiller = (): void => scene.reveiller();
   addEventListener('scroll', reveiller, { passive: true });
@@ -145,6 +139,7 @@ export async function ouvrirLeLieu(
   };
   allerA(depart);
   return {
+    scene,
     allerA,
     arreter: () => {
       removeEventListener('scroll', reveiller);

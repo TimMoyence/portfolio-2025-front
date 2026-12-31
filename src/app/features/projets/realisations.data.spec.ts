@@ -1,16 +1,16 @@
 import { METADONNEES_DU_SITE } from '../../core/seo/site-servi';
 import {
-  carteDeRealisation,
   cheminDeLaFiche,
   cleSeoDeLaRealisation,
   familleDeLaRealisation,
+  projetDeLaListe,
   REALISATIONS,
   type Realisation,
   realisationDuSlug,
+  realisationsDesSlugs,
   realisationSuivante,
   tientEnGrand,
   variantesDeLaCapture,
-  vignetteDeLaRealisation,
 } from './realisations.data';
 
 const realisation: Realisation = {
@@ -28,23 +28,27 @@ const realisation: Realisation = {
   imageAlt: 'Capture',
 };
 
-describe('carteDeRealisation', () => {
-  it('mène à sa fiche et nomme sa capture', () => {
-    expect(carteDeRealisation(realisation)).toEqual({
-      title: 'Atelier test',
-      desc: 'Une description',
-      tags: [
-        { label: 'Artisanat', prod: false },
-        { label: 'Réservation en ligne', prod: true },
-      ],
+describe('projetDeLaListe', () => {
+  it('mène à sa fiche et nomme ses étiquettes', () => {
+    expect(projetDeLaListe(realisation)).toEqual({
+      titre: 'Atelier test',
+      description: 'Une description',
+      etiquettes: ['Artisanat', 'Réservation en ligne'],
       image: '/assets/images/projects/apps/atelier-test/627.webp',
       srcset: [360, 400, 480, 560, 627]
         .map((largeur) => `/assets/images/projects/apps/atelier-test/${largeur}.webp ${largeur}w`)
         .join(', '),
-      imageAlt: 'Capture',
-      href: '/projets/atelier-test',
-      vignette: 'realisation-atelier-test',
+      lien: '/projets/atelier-test',
     });
+  });
+});
+
+describe('realisationsDesSlugs', () => {
+  it('suit l ordre demandé, pas celui de la liste', () => {
+    expect(realisationsDesSlugs(['musaium', 'atlanticbike']).map(({ slug }) => slug)).toEqual([
+      'musaium',
+      'atlanticbike',
+    ]);
   });
 });
 
@@ -97,12 +101,11 @@ describe('variantesDeLaCapture', () => {
 });
 
 describe('les repères d une réalisation', () => {
-  it('dérivent du slug : chemin, clé de référencement et nom de transition', () => {
-    expect([
-      cheminDeLaFiche('musaium'),
-      cleSeoDeLaRealisation('musaium'),
-      vignetteDeLaRealisation('musaium'),
-    ]).toEqual(['projets/musaium', 'projet-musaium', 'realisation-musaium']);
+  it('dérivent du slug : chemin et clé de référencement', () => {
+    expect([cheminDeLaFiche('musaium'), cleSeoDeLaRealisation('musaium')]).toEqual([
+      'projets/musaium',
+      'projet-musaium',
+    ]);
   });
 
   it('retrouvent une réalisation par son slug exact, jamais par une autre casse', () => {

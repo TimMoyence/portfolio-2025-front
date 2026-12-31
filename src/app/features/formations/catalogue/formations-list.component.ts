@@ -15,6 +15,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
+import { AsiliHeroComponent } from '../../../shared/sections';
 import { readInputValue } from '../../../shared/utils/dom-event.utils';
 import { reprendreLaSaisieDejaPresente } from '../../../shared/utils/saisie/reprise-de-la-saisie';
 import {
@@ -99,7 +100,7 @@ const TETES: Readonly<
 @Component({
   selector: 'app-formations-list',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AsiliHeroComponent],
   templateUrl: './formations-list.component.html',
   styleUrl: './formations-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

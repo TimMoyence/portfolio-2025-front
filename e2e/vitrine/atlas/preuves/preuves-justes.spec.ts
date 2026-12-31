@@ -75,7 +75,7 @@ test.describe('PRV-5 · rien n est promis qui ne soit montré', () => {
       test(`PRV-5 · ${slug}, ${langue} : la fiche dit ce qui est livré`, async ({ page }) => {
         exigerLaPorteSsr({ anglaise: langue === 'en' });
         await ouvrir(page, `${langue === 'en' ? baseAnglaise : baseSsr}/${langue}/projets/${slug}`);
-        const partie = page.locator('.fiche-partie').last();
+        const partie = page.locator('.recit section').last();
 
         await expect(partie.getByRole('heading')).toHaveText(intertitre);
         await expect(partie.locator('p')).toHaveText(phrase);

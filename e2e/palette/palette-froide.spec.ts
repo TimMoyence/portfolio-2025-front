@@ -6,7 +6,7 @@ import { teintesChaudes } from '../../src/testing/rendu/teintes-chaudes';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
 import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../vitrine/sondes-de-style';
 import { ouvrirLeTiroir } from '../vitrine/ouvrir';
-import { BLANC_FROID, teintesDeLaPage } from './blanc-froid';
+import { teintesDeLaPage } from './blanc-froid';
 import { NUIT } from './nuit';
 
 const ARTICLE = buildRecitDuMatin({ slug: 'recit-en-blanc-froid' });
@@ -98,12 +98,6 @@ test.describe('PAL-1 · le site est sur la nuit ou le blanc froid, sans beige ni
 
     expect(chaudes).toEqual(SONDES.map(({ chaude }) => chaude));
     await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
-  });
-
-  test('PAL-1 · le texte posé sur l accent est blanc froid', async ({ page }) => {
-    await ouvrirEtParcourir(page, '/');
-
-    await expect(page.locator('main .btn-teal').first()).toHaveCSS('color', BLANC_FROID);
   });
 
   test('PAL-1 · bandeau de cookies affiché', async ({ page }) => {
