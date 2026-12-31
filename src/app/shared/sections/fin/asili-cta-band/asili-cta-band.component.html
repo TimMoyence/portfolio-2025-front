@@ -1,6 +1,5 @@
 @let cta = contenu();
 <section class="cta theme-night">
-  <app-couche-de-nuit />
   <div class="wrap cta-inner">
     <ng-content select="[kicker]">
       @if (cta.kicker; as k) {
@@ -26,5 +25,4 @@
       <ng-content select="[cta]" />
     </div>
   </div>
-  <app-toits-de-bordeaux />
 </section>

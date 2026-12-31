@@ -4,7 +4,7 @@ import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/format
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { teintesChaudes } from '../../src/testing/rendu/teintes-chaudes';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../sondes-de-style';
+import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../vitrine/sondes-de-style';
 import { ouvrirLeTiroirDeplie } from '../vitrine/ouvrir';
 import { BLANC_FROID, teintesDeLaPage } from './blanc-froid';
 import { NUIT, ouvrirLeMenuFormation } from './nuit';

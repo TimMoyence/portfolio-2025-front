@@ -3,7 +3,7 @@ import { zContactResponseDto } from '../../contrat/zod.gen';
 import { rapportDeContraste } from '../../src/testing/rendu/contraste';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirJson, servirSansContenu } from '../fixtures';
-import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../sondes-de-style';
+import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../vitrine/sondes-de-style';
 import { attendreAngular, ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
 import {

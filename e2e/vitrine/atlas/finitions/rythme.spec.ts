@@ -8,7 +8,14 @@ import {
   ouvrirALaTaille,
   sansAnimationNiContenu,
 } from '../../ouvrir';
-import { attendreEncore, titreDeLaFiche } from '../vol/vol';
+
+const titreDeLaFiche = (page: Page, nom: string) =>
+  page.getByRole('heading', { level: 1, name: nom, exact: true });
+
+const attendreEncore = async (page: Page, millisecondes: number): Promise<void> => {
+  const fin = await page.evaluate((duree) => performance.now() + duree, millisecondes);
+  await page.waitForFunction((instant) => performance.now() > instant, fin);
+};
 
 const PAGES_DE_VENTE = ['/', '/offer', '/projets', '/presentation'];
 
@@ -42,7 +49,7 @@ const plusGrandIntertitre = (page: Page): Promise<number> =>
       Math.max(...titres.map((titre) => parseFloat(getComputedStyle(titre).fontSize))),
     );
 
-const suivante = (page: Page) => page.getByRole('link', { name: /^Constellation suivante/ });
+const suivante = (page: Page) => page.getByRole('link', { name: /^Projet suivant/ });
 
 const exigerSansFocus = async (page: Page, nom: string): Promise<void> => {
   await expect(titreDeLaFiche(page, nom)).toBeVisible();
@@ -103,7 +110,7 @@ for (const [chemin, etapes] of [
   });
 }
 
-test('RYT-4 · de fiche en fiche, la constellation suivante fait le tour des réalisations', async ({
+test('RYT-4 · de fiche en fiche, le projet suivant fait le tour des réalisations', async ({
   page,
 }) => {
   await ouvrirALaTaille(page, `/projets/${SLUGS_DES_REALISATIONS[0]}`, ORDINATEUR);
@@ -125,7 +132,6 @@ test('RYT-4 · au clavier, la fiche suivante s ouvre en haut, son titre annoncé
   page,
 }) => {
   await ouvrirALaTaille(page, '/projets/musaium', TELEPHONE);
-  await expect(suivante(page).locator('svg path').first()).toBeAttached();
   await suivante(page).focus();
   await page.keyboard.press('Enter');
 
@@ -138,15 +144,15 @@ test('RYT-4 · fiche suivante rechargée, ou retrouvée par l historique : focus
   page,
 }) => {
   await ouvrirALaTaille(page, '/projets/maria-naumenko', ORDINATEUR);
-  for (const nom of ['asilidesign.fr', 'Musaium']) {
+  for (const nom of ['Musaium', 'Gestion de chais']) {
     await suivante(page).click();
     await expect(titreDeLaFiche(page, nom)).toBeFocused();
   }
 
   await page.goBack();
-  await exigerSansFocus(page, 'asilidesign.fr');
+  await exigerSansFocus(page, 'Musaium');
   await page.goForward();
-  await exigerSansFocus(page, 'Musaium');
+  await exigerSansFocus(page, 'Gestion de chais');
   await page.reload();
-  await exigerSansFocus(page, 'Musaium');
+  await exigerSansFocus(page, 'Gestion de chais');
 });

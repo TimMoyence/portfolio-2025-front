@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { poserLHypothese } from '../formations/repondre-aux-hypotheses';
-import { creer, fenetre, ouvrirLaFenetre } from '../vitrine/atlas/visiteur/visiteur';
+
 import { debordement, ouvrir, sansContenu } from '../vitrine/ouvrir';
 import { test } from './navigateur-regle';
 
@@ -72,27 +72,6 @@ for (const [taille, largeur] of [
     });
 
     expect(debords.filter(([, debord]) => Number(debord) > 0)).toEqual([]);
-  });
-}
-
-for (const [taille, largeur] of [
-  [20, 320],
-  [24, 360],
-  [24, 390],
-] as const) {
-  test(`JUR-1 · navigateur à ${taille} px, écran de ${largeur} px : une constellation placée garde ses boutons à l écran`, async ({
-    enTexteDe,
-  }) => {
-    const { coupes, debord } = await enTexteDe(taille, async (page) => {
-      await page.setViewportSize({ width: largeur, height: 800 });
-      await ouvrirLaFenetre(page);
-      await creer(page, [3, 7, 12, 21], 'Le Voilier');
-      await fenetre(page).getByRole('button', { name: 'La placer dans le ciel' }).click();
-      await expect(page.getByRole('button', { name: 'Partager Le Voilier' })).toBeVisible();
-      return { ...(await boutonsCoupes(page)), debord: await debordement(page) };
-    });
-
-    expect({ coupes, debord: Math.max(0, debord) }).toEqual({ coupes: [], debord: 0 });
   });
 }
 

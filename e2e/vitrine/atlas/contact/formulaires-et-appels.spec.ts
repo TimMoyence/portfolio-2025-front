@@ -2,7 +2,6 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { rapportDeContraste } from '../../../../src/testing/rendu/contraste';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ORDINATEUR, ouvrirALaTaille, sansAnimationNiContenu, TELEPHONE } from '../../ouvrir';
-import { boutonDuSon } from '../son/son';
 
 const NUIT_DES_CARTES = 'rgb(14, 20, 27)';
 
@@ -28,13 +27,6 @@ const exigerLesLibellesAuDessus = async (page: Page, nombre: number): Promise<vo
   expect(Math.min(...ecarts)).toBeGreaterThanOrEqual(0);
   expect(Math.max(...ecarts)).toBeLessThanOrEqual(12);
 };
-
-const premierMotDeLaLegende = (page: Page): Promise<number> =>
-  page.locator('.atlas__legende').evaluate((legende) => {
-    const etendue = document.createRange();
-    etendue.selectNodeContents(legende);
-    return Math.min(...[...etendue.getClientRects()].map(({ left }) => left));
-  });
 
 const petitsTextes = (page: Page): Promise<string[]> =>
   page.locator('main').evaluate((main) => {
@@ -267,32 +259,6 @@ test('FOR-4 · au téléphone, un bouton de contact au milieu de l accueil', asy
   expect(height).toBeGreaterThanOrEqual(44);
   expect(y).toBeGreaterThan(plan.y + plan.height / 2);
   expect(y + height).toBeLessThan(projets.y + 1);
-});
-
-for (const width of [1440, 1024]) {
-  test(`FOR-5 · ${width} px : le bouton du son dit ce qu il fait`, async ({ page }) => {
-    await ouvrirALaTaille(page, '/', { width, height: 800 });
-    const bouton = boutonDuSon(page);
-    await expect(bouton.getByText('Activer le son')).toBeVisible();
-    const son = await boite(bouton);
-    const surtitre = await boite(page.locator('.hero .kicker'));
-
-    expect(son.x).toBeGreaterThanOrEqual(surtitre.x + surtitre.width);
-    expect(son.x + son.width).toBeLessThanOrEqual(width);
-    expect(await premierMotDeLaLegende(page)).toBeGreaterThanOrEqual(son.x + son.width + 12);
-    await bouton.click();
-    await expect(bouton.getByText('Couper le son')).toBeVisible();
-  });
-}
-
-test('FOR-5 · en anglais à 1024 px, le bouton ne touche pas la légende du ciel', async ({
-  page,
-}) => {
-  exigerLaPorteSsr({ anglaise: true });
-  await ouvrirALaTaille(page, `${baseAnglaise}/en`, { width: 1024, height: 768 });
-  const son = await boite(boutonDuSon(page, /sound/i));
-
-  expect(await premierMotDeLaLegende(page)).toBeGreaterThanOrEqual(son.x + son.width + 12);
 });
 
 for (const taille of [ORDINATEUR, TELEPHONE]) {

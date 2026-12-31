@@ -11,6 +11,7 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withNavigationErrorHandler,
   withViewTransitions,
 } from '@angular/router';
 import { environment } from '../environments/environment';
@@ -23,6 +24,7 @@ import { NewsletterHttpAdapter } from './core/adapters/newsletter-http.adapter';
 import { FormationsHttpAdapter } from './core/adapters/formations/formations-http.adapter';
 import { configurationDeLApplication } from './core/config/configuration-de-l-application';
 import { AdressesTolerantes } from './core/utils/adresses-tolerantes';
+import { rouvrirApresUnEchec } from './core/utils/rouvrir-apres-un-echec';
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
 import { adresseDuVisiteurInterceptor } from './core/http/interceptors/adresse-du-visiteur.interceptor';
 import { requestIdInterceptor } from './core/http/interceptors/request-id.interceptor';
@@ -39,6 +41,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
+      withNavigationErrorHandler((echec) => void rouvrirApresUnEchec(echec)),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',

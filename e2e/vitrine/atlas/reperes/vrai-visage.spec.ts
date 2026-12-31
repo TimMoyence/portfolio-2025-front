@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ouvrirEtParcourir } from '../../../sondes-de-style';
+import { ouvrirEtParcourir } from '../../sondes-de-style';
 import { PAGES_A_HEROS } from '../../../taille-du-texte/pages-a-heros';
 import { sansAnimationNiContenu } from '../../ouvrir';
 

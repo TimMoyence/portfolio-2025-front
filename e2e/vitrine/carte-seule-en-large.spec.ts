@@ -112,7 +112,7 @@ test.describe('PROJ-01 · une famille d une seule réalisation s étend sur tout
   });
 
   for (const chemin of ['/offer']) {
-    test(`PROJ-01 · ${chemin} à 1440 px : toutes les cartes au tiers, aucune en large`, async ({
+    test(`PROJ-01 · ${chemin} à 1440 px : les deux sites se partagent la rangée à parts égales`, async ({
       page,
     }) => {
       await sansContenu(page);
@@ -124,11 +124,11 @@ test.describe('PROJ-01 · une famille d une seule réalisation s étend sur tout
       const largeurs = await cartes.evaluateAll((elements) =>
         elements.map((carte) => {
           const grille = carte.closest('.proj-grid')?.getBoundingClientRect().width ?? 0;
-          return Math.round(carte.getBoundingClientRect().width - (grille - 44) / 3);
+          return Math.round(carte.getBoundingClientRect().width - (grille - 22) / 2);
         }),
       );
 
-      expect(largeurs.length).toBeGreaterThan(0);
+      expect(largeurs).toHaveLength(2);
       expect(largeurs.filter((ecart) => ecart !== 0)).toEqual([]);
     });
   }

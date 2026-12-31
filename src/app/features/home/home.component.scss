@@ -1,91 +1,10 @@
 @use '../../styles-shared/mise-en-page/heads' as heads;
 @use '../../styles-shared/mise-en-page/mono';
 @use '../../styles-shared/mise-en-page/breakpoints' as bp;
-@use '../../styles-shared/mise-en-page/mise-en-page';
 @use '../../styles-shared/composants/cartes';
 @use '../../styles-shared/composants/survol';
 
 $deux-colonnes: 1024px;
-
-.arrivee {
-  --eclat-du-fond: 0.55;
-
-  &:has([data-lumiere='aube']) {
-    --ciel-en-haut: #14224a;
-    --ciel-en-bas: #6a3f58;
-  }
-
-  &:has([data-lumiere='jour']) {
-    --ciel-en-haut: #16305c;
-    --ciel-en-bas: #23507f;
-    --voie-lactee: 0;
-    --eclat-du-fond: 0.3;
-  }
-
-  &:has([data-lumiere='crepuscule']) {
-    --ciel-en-haut: #1b1b46;
-    --ciel-en-bas: #7a402f;
-  }
-
-  @media screen {
-    &:has([data-lumiere]:not([data-lumiere='nuit'])) {
-      --fond-de-la-tete: transparent;
-      position: relative;
-
-      &::before {
-        position: absolute;
-        inset: calc(-1 * var(--sous-le-menu)) 0 0;
-        z-index: -1;
-        background: linear-gradient(var(--ciel-en-haut), var(--ciel-en-bas) 72%, var(--night));
-        content: '';
-
-        @include survol.en-mouvement {
-          animation: lever-la-lumiere 1.2s var(--ease);
-        }
-      }
-    }
-  }
-}
-
-@keyframes lever-la-lumiere {
-  from {
-    opacity: 0;
-  }
-}
-
-.ciel {
-  @include mise-en-page.conteneur;
-  display: block;
-  padding-block: 0 var(--s-5);
-}
-
-@media (max-width: #{$deux-colonnes - 0.02px}) {
-  .arrivee .btn-ghost {
-    display: none;
-  }
-}
-
-@media (min-width: $deux-colonnes) {
-  .arrivee {
-    position: relative;
-    display: grid;
-    --part-du-texte: 48%;
-  }
-
-  .arrivee > * {
-    grid-area: 1 / 1;
-  }
-
-  .ciel {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    max-width: none;
-    padding: 1rem 0 var(--s-4);
-    align-self: start;
-    pointer-events: none;
-  }
-}
 
 .probleme-grille,
 .guide-grille {

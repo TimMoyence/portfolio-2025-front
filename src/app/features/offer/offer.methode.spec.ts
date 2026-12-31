@@ -40,7 +40,6 @@ describe('VIT2-05 · Créer mon site projette le visiteur dans Socle & Élan', (
     expect(cartes).toEqual([
       ['AtlanticBike', '/projets/atlanticbike'],
       ['Maria Naumenko', '/projets/maria-naumenko'],
-      ['asilidesign.fr', '/projets/asilidesign'],
     ]);
   });
 

@@ -9,7 +9,6 @@ export const ECRANS_DE_LIGHTHOUSE = [
 export const ORDINATEUR = { width: 1440, height: 900 };
 export const TELEPHONE = { width: 390, height: 844 };
 export const ETROIT = { width: 320, height: 700 };
-export const TAILLES = [ORDINATEUR, TELEPHONE, ETROIT];
 
 export const sansContenu = (page: Page): Promise<void> =>
   intercepterApi(page, (route) => servirSansContenu(route));
@@ -71,31 +70,3 @@ export async function ouvrirALaTaille(
 
 export const debordement = (page: Page): Promise<number> =>
   page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-
-export const pixelALEcran = async (
-  page: Page,
-  { x, y }: { x: number; y: number },
-): Promise<number[]> => {
-  const capture = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
-  return page.evaluate(
-    async (source) => {
-      const vignette = new Image();
-      vignette.src = source;
-      await vignette.decode();
-      const toile = document.createElement('canvas');
-      toile.width = 1;
-      toile.height = 1;
-      const contexte = toile.getContext('2d');
-      contexte?.drawImage(vignette, 0, 0);
-      return [...(contexte?.getImageData(0, 0, 1, 1).data.slice(0, 3) ?? [])];
-    },
-    `data:image/png;base64,${capture.toString('base64')}`,
-  );
-};
-
-export const cielAuBord = async (page: Page, y: number): Promise<readonly number[]> => {
-  const lus: (readonly number[])[] = [];
-  const { width } = page.viewportSize()!;
-  for (const x of [2, 10, 18, width - 18, width - 2]) lus.push(await pixelALEcran(page, { x, y }));
-  return lus.sort((un, autre) => un[0] + un[1] + un[2] - autre[0] - autre[1] - autre[2])[2];
-};

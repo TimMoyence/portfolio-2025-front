@@ -3,7 +3,7 @@ import { zAuthResponseDto, zPublishedArticleResponseDto } from '../../contrat/zo
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { parcourir } from '../sondes-de-style';
+import { parcourir } from '../vitrine/sondes-de-style';
 import { ouvrir } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
 import { NUIT, basDuMenu, defilerA, fondA, fondsAuBordGauche } from './nuit';

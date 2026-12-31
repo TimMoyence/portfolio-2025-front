@@ -1,6 +1,4 @@
 import { descriptionServie, nomCourtServi } from '../../core/seo/site-servi';
-import type { ProjetDuCiel } from '../../shared/components/atlas/atlas.component';
-import type { NomDeConstellation } from '../../shared/components/atlas/constellations';
 import { variantesDeLargeur } from '../../shared/images/variantes-de-largeur';
 import type { BesoinDeContact } from '../../shared/offre/besoins';
 import type { AsiliProject } from '../../shared/sections';
@@ -26,7 +24,6 @@ export interface MesuresDeRealisation {
 interface EntreeDeRealisation {
   readonly slug: string;
   readonly famille: FamilleDeRealisation;
-  readonly constellation: NomDeConstellation;
   readonly etiquettes: readonly Etiquette[];
   readonly recit: RecitDeRealisation;
   readonly mesures?: MesuresDeRealisation;
@@ -113,7 +110,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'atlanticbike',
     famille: 'sites',
-    constellation: 'Cocher',
     etiquettes: [
       secteur($localize`:@@realisationAtlanticbikeSecteur:Location de vélos`),
       ETIQUETTE_EN_LIGNE,
@@ -132,7 +128,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'maria-naumenko',
     famille: 'sites',
-    constellation: 'Gémeaux',
     etiquettes: [
       secteur($localize`:@@realisationMariaSecteur:Formation & coaching`),
       ETIQUETTE_EN_LIGNE,
@@ -150,27 +145,8 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     imageAlt: $localize`:@@realisationMariaImageAlt:Capture du site de Maria Naumenko`,
   },
   {
-    slug: 'asilidesign',
-    famille: 'sites',
-    constellation: 'Orion',
-    etiquettes: [
-      secteur($localize`:@@realisationAsiliSecteur:Studio web`),
-      ETIQUETTE_EN_LIGNE,
-      resultat($localize`:@@realisationAsiliResultat:Site bilingue`),
-    ],
-    recit: {
-      defi: $localize`:@@realisationAsiliDefi:Mon site parlait de technologies plutôt que de ce qu'un artisan ou un commerçant gagne à être trouvé.`,
-      construit: $localize`:@@realisationAsiliConstruit:Un récit centré sur une promesse claire, des réalisations rangées par famille, des formations séparées des cours, et des pages prérendues en français et en anglais pour s'afficher vite.`,
-      resultat: $localize`:@@realisationAsiliResultatRecit:Le site est en ligne et sert de démonstration\u00a0: ce que je promets, il le fait.`,
-    },
-    largeurDeLaCapture: 1200,
-    dossierDeLaCapture: 'asilidesign-atlas',
-    imageAlt: $localize`:@@realisationAsiliImageAlt:Capture du site asilidesign.fr`,
-  },
-  {
     slug: 'musaium',
     famille: 'apps',
-    constellation: 'Lyre',
     etiquettes: [
       secteur($localize`:@@realisationMusaiumSecteur:Culture & musées`),
       ETIQUETTE_EN_LIGNE,
@@ -189,7 +165,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'gestion-de-chais',
     famille: 'sur-mesure',
-    constellation: 'Bouvier',
     etiquettes: [
       secteur($localize`:@@realisationChaisSecteur:Viticulture`),
       ETIQUETTE_EN_PRODUCTION,
@@ -207,7 +182,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'ifs-academy',
     famille: 'sur-mesure',
-    constellation: 'Dauphin',
     etiquettes: [
       secteur($localize`:@@realisationIfsSecteur:Formation en ligne`),
       ETIQUETTE_EN_PRODUCTION,
@@ -225,7 +199,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'zenfirst-renta',
     famille: 'sur-mesure',
-    constellation: 'Taureau',
     etiquettes: [
       secteur($localize`:@@realisationZenfirstSecteur:Expertise comptable`),
       resultat($localize`:@@realisationZenfirstResultat:Calcul de rentabilité vérifiable`),
@@ -242,7 +215,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'morning-brief',
     famille: 'sur-mesure',
-    constellation: 'Aigle',
     etiquettes: [
       secteur($localize`:@@realisationMorningSecteur:Veille & médias`),
       ETIQUETTE_EN_PRODUCTION,
@@ -259,7 +231,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'portail-eg',
     famille: 'sur-mesure',
-    constellation: 'Grande Ourse',
     etiquettes: [
       secteur($localize`:@@realisationPortailSecteur:Expertise comptable`),
       resultat($localize`:@@realisationPortailResultat:Chaque dossier client au même endroit`),
@@ -276,7 +247,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'schema-atlas',
     famille: 'outils',
-    constellation: 'Cygne',
     etiquettes: [
       secteur($localize`:@@realisationSchemaSecteur:Outil de développement`),
       resultat($localize`:@@realisationSchemaResultat:Deux niveaux de lecture`),
@@ -292,7 +262,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'slide-shot',
     famille: 'outils',
-    constellation: 'Couronne boréale',
     etiquettes: [
       secteur($localize`:@@realisationSlideSecteur:Outil libre`),
       resultat($localize`:@@realisationSlideResultat:Tout reste sur votre machine`),
@@ -309,7 +278,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'outillage-claude',
     famille: 'outils',
-    constellation: 'Persée',
     etiquettes: [
       secteur($localize`:@@realisationOutillageSecteur:Outil libre`),
       resultat($localize`:@@realisationOutillageResultat:Chaque livraison prouvée`),
@@ -326,7 +294,6 @@ const ENTREES: readonly EntreeDeRealisation[] = [
   {
     slug: 'fourmizzz-suite',
     famille: 'outils',
-    constellation: 'Lion',
     etiquettes: [
       secteur($localize`:@@realisationFourmizzzSecteur:Jeu en ligne`),
       resultat($localize`:@@realisationFourmizzzResultat:Calculs vérifiés sur de vrais rapports`),
@@ -368,21 +335,6 @@ const PROJETS_PHARES: readonly string[] = ['atlanticbike', 'maria-naumenko', 'mu
 export function vitrineDeLAccueil(): readonly Realisation[] {
   return PROJETS_PHARES.flatMap((slug) => realisationDuSlug(slug) ?? []);
 }
-
-const tailleDansLeCiel = ({ slug, famille }: Realisation): ProjetDuCiel['taille'] => {
-  if (PROJETS_PHARES.includes(slug)) return 'grande';
-  return famille === 'outils' ? 'petite' : 'moyenne';
-};
-
-export const projetDuCiel = (realisation: Realisation): ProjetDuCiel => ({
-  slug: realisation.slug,
-  titre: realisation.titre,
-  lien: `/${cheminDeLaFiche(realisation.slug)}`,
-  constellation: realisation.constellation,
-  taille: tailleDansLeCiel(realisation),
-  metier: realisation.etiquettes.find(({ genre }) => genre === 'secteur')?.libelle ?? '',
-  vignette: `${adresseDeLaCapture(realisation)}/360.webp`,
-});
 
 export const variantesDeLaCapture = (capture: CaptureDeRealisation): string =>
   variantesDeLargeur(adresseDeLaCapture(capture), capture.largeurDeLaCapture);

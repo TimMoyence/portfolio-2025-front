@@ -30,7 +30,7 @@ Dont la page anglaise sur l’automatisation\u00a0: 2\u00a0098 impressions, 0 cl
     ],
     lien: {
       libelle: $localize`:@@trouve.cas.lien:Voir comment ce site est construit`,
-      adresse: '/projets/asilidesign',
+      adresse: '/projets/outillage-claude',
     },
   },
   explication: [

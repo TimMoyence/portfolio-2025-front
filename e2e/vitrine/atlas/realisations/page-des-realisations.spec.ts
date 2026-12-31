@@ -1,7 +1,13 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ouvrirALaTaille, sansAnimationNiContenu } from '../../ouvrir';
-import { FAMILLES } from '../accueil/atlas';
+
+const FAMILLES = [
+  ['Sites web', 2],
+  ['Apps mobiles', 1],
+  ['Sur-mesure', 5],
+  ['Outils', 4],
+];
 
 const ouvrirEn = (page: Page, width: number, height: number, chemin = '/projets') =>
   ouvrirALaTaille(page, chemin, { width, height });

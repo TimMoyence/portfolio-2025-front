@@ -295,24 +295,6 @@
       }
     },
     {
-      "id": "projet-asilidesign",
-      "path": "/projets/asilidesign",
-      "index": true,
-      "changefreq": "yearly",
-      "priority": 0.6,
-      "lastmod": "2026-11-23",
-      "locales": {
-        "fr": {
-          "title": "asilidesign.fr — Asili Design",
-          "description": "Mon propre site : une vitrine bilingue qui raconte la création de sites, les réalisations et les formations, rapide sur mobile comme sur ordinateur."
-        },
-        "en": {
-          "title": "asilidesign.fr — Asili Design",
-          "description": "My own website: a bilingual showcase about website creation, past work and training, fast on mobile and desktop."
-        }
-      }
-    },
-    {
       "id": "projet-musaium",
       "path": "/projets/musaium",
       "index": true,

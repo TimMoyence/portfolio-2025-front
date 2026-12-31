@@ -1,5 +1,5 @@
 @if (realisation(); as realisation) {
-  <article class="fiche" [attr.data-constellation]="realisation.constellation">
+  <article class="fiche">
     <header class="fiche-tete wrap">
       <a class="link-arrow fiche-retour" routerLink="/projets">
         <span aria-hidden="true">←</span>
@@ -56,24 +56,6 @@
     }
 
     <app-vues-du-projet [slug]="realisation.slug" />
-
-    @switch (realisation.slug) {
-      @case ('musaium') {
-        <app-musaium-demo />
-      }
-      @case ('gestion-de-chais') {
-        <app-chais-demo />
-      }
-      @case ('maria-naumenko') {
-        <app-maria-demo />
-      }
-      @case ('atlanticbike') {
-        <app-atlanticbike-demo />
-      }
-      @case ('zenfirst-renta') {
-        <app-zenfirst-demo />
-      }
-    }
 
     <div class="fiche-recit wrap">
       <section class="fiche-partie">
@@ -135,16 +117,9 @@
         [state]="{ deFicheEnFiche: true }"
       >
         <span class="fiche-suivante__texte">
-          <span class="kicker" i18n="@@realisationFicheSuivante">Constellation suivante</span>&ngsp;
-          <span class="fiche-suivante__titre">{{ suivante.titre }}</span
-          >&ngsp;
-          <span class="fiche-suivante__nom">{{ suivante.nom }}</span>
+          <span class="kicker" i18n="@@realisationFicheSuivante">Projet suivant</span>&ngsp;
+          <span class="fiche-suivante__titre">{{ suivante.titre }}</span>
         </span>
-        <svg viewBox="0 0 132 84" aria-hidden="true">
-          <path class="traits" [attr.d]="suivante.dessin.traits" />
-          <path class="etoiles" [attr.d]="suivante.dessin.etoiles" />
-          <path class="etoiles principale" [attr.d]="suivante.dessin.principale" />
-        </svg>
       </a>
     }
   </article>

@@ -13,7 +13,6 @@ import {
   cleSeoDeLaRealisation,
   REALISATIONS,
 } from './features/projets/realisations.data';
-import { apresLeVol } from './shared/components/atlas/vol';
 
 const pageDuLienDeLaNewsletter = () =>
   import('./features/articles/newsletter/lien-de-la-newsletter.component').then(
@@ -126,7 +125,6 @@ export const routes: Routes = [
   },
   ...REALISATIONS.map(({ slug }) => ({
     path: cheminDeLaFiche(slug),
-    canActivate: [apresLeVol(pageDUneRealisation)],
     loadComponent: pageDUneRealisation,
     data: {
       seoKey: cleSeoDeLaRealisation(slug),

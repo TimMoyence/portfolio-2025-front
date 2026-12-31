@@ -28,27 +28,6 @@
   margin-bottom: clamp(16px, 4vh, 40px);
 }
 
-@media screen and (min-width: 1024px) {
-  .fiche-tete {
-    align-content: start;
-    min-height: calc(min(60svh, 44vw) - var(--au-dessus));
-  }
-
-  .fiche-tete .lead {
-    max-width: 48%;
-  }
-}
-
-@media screen and (max-width: 1023.98px) {
-  .fiche {
-    --au-dessus: 4px;
-  }
-
-  .fiche-retour {
-    margin-bottom: max(16px, calc(45svh - var(--au-dessus) - 2.375rem));
-  }
-}
-
 .fiche-tete h1:focus {
   outline: none;
 }
@@ -146,9 +125,6 @@
 
 .fiche-suivante {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  gap: var(--s-4);
-  align-items: center;
   margin-top: clamp(56px, 12vh, 140px);
   color: var(--text-strong);
 }
@@ -167,45 +143,10 @@
   overflow-wrap: anywhere;
 }
 
-.fiche-suivante__nom {
-  color: var(--text-mute);
-}
-
-.fiche-suivante svg {
-  width: 100%;
-  overflow: visible;
-}
-
-.fiche-suivante path {
-  fill: none;
-  stroke: var(--text-strong);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.fiche-suivante .traits {
-  stroke: var(--menthe);
-  stroke-width: 1;
-  opacity: 0.6;
-}
-
-.fiche-suivante .etoiles {
-  stroke-width: 6;
-}
-
-.fiche-suivante .principale {
-  stroke-width: 11;
-}
-
 .fiche-suivante {
   @include survol.survol-ou-focus {
     .fiche-suivante__titre {
       color: var(--menthe);
-    }
-
-    .traits {
-      opacity: 1;
     }
   }
 }
@@ -215,12 +156,7 @@
 }
 
 @include bp.tablet {
-  .fiche-partie,
-  .fiche-suivante {
+  .fiche-partie {
     grid-template-columns: 1fr;
-  }
-
-  .fiche-suivante svg {
-    max-width: 15rem;
   }
 }

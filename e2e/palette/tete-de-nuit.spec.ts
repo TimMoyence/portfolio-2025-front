@@ -2,10 +2,9 @@ import { expect, type Page } from '@playwright/test';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirRefus, servirSansContenu } from '../fixtures';
 import { baseSsr, exigerLaPorteSsr } from '../porte-ssr';
-import { FICHES_DES_PROJETS } from '../sondes-de-style';
+import { FICHES_DES_PROJETS } from '../vitrine/sondes-de-style';
 import { test } from '../taille-du-texte/navigateur-regle';
 import { PAGES_A_HEROS } from '../taille-du-texte/pages-a-heros';
-import { JUILLET } from '../vitrine/atlas/accueil/atlas';
 import { ouvrir, sansContenu } from '../vitrine/ouvrir';
 import { NUIT, basDuMenu, fondsAuBordGauche, revenirAlAccueil, servirLaSession } from './nuit';
 
@@ -59,7 +58,7 @@ const POSE_SUR_LA_NUIT = { sousLeMenu: true, avantLaTete: true, fonds: [NUIT] };
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(JUILLET)));
+test.beforeEach(({ page }) => page.clock.setFixedTime('2027-07-15T21:00:00Z'));
 
 test.describe('TET-1 · les pages de vente s ouvrent sur la nuit', () => {
   for (const chemin of PAGES_A_HEROS) {

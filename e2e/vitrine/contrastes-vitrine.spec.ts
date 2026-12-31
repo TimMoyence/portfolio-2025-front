@@ -2,7 +2,7 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 import { zContactResponseDto } from '../../contrat/zod.gen';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirJson, servirRefus, servirSansContenu } from '../fixtures';
-import { FICHES_DES_PROJETS, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import { FICHES_DES_PROJETS, parcourir, survolsHorsHover, violationsAxe } from './sondes-de-style';
 import { ouvrir as ouvrirLaPage, sansContenu } from './ouvrir';
 
 const PAGES_VITRINE = [

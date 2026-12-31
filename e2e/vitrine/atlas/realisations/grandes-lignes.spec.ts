@@ -40,14 +40,17 @@ test('COU-1 · l accueil montre trois réalisations, et mène aux autres', async
   ).toHaveAttribute('href', '/projets');
 });
 
-for (const chemin of ['/', '/projets']) {
-  test(`COU-2 · ${chemin} sur ordinateur : trois grandes lignes, l image change de côté`, async ({
+for (const [chemin, cotes] of [
+  ['/', ['gauche', 'droite', 'gauche']],
+  ['/projets', ['gauche', 'droite']],
+] as const) {
+  test(`COU-2 · ${chemin} sur ordinateur : de grandes lignes, l image change de côté`, async ({
     page,
   }) => {
     await ouvrirALaTaille(page, chemin, ORDINATEUR);
     const lues = await lignes(page);
 
-    expect(lues.map(({ cote }) => cote)).toEqual(['gauche', 'droite', 'gauche']);
+    expect(lues.map(({ cote }) => cote)).toEqual(cotes);
     expect(Math.min(...lues.map(({ image }) => image))).toBeGreaterThanOrEqual(640);
   });
 
@@ -56,7 +59,7 @@ for (const chemin of ['/', '/projets']) {
   }) => {
     for (const width of [320, 390]) {
       await ouvrirALaTaille(page, chemin, { width, height: 844 });
-      expect((await lignes(page)).map(({ cote }) => cote)).toEqual(['dessus', 'dessus', 'dessus']);
+      expect((await lignes(page)).map(({ cote }) => cote)).toEqual(cotes.map(() => 'dessus'));
       expect(await debordement(page)).toBeLessThanOrEqual(0);
     }
   });

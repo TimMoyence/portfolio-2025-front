@@ -17,19 +17,6 @@
 
 <section class="pb-10 md:pb-12 lg:pb-16">
   <div class="wrap">
-    <app-etoile-par-reponse
-      [envoiPossible]="contactFormRef.form.valid"
-      [reponses]="[
-        repondu(contactFormRef, 'besoin'),
-        repondu(contactFormRef, 'role'),
-        repondu(contactFormRef, 'firstName'),
-        repondu(contactFormRef, 'lastName'),
-        repondu(contactFormRef, 'email'),
-        repondu(contactFormRef, 'message'),
-        repondu(contactFormRef, 'terms'),
-      ]"
-    />
-
     <form
       class="grid gap-4 [&_[aria-invalid]]:scroll-mt-0 rounded-2xl border border-scheme-border bg-scheme-background p-4 md:grid-flow-row-dense md:grid-cols-2 md:p-8"
       #contactFormRef="ngForm"

@@ -10,7 +10,12 @@ import {
   servirJson,
   servirSansContenu,
 } from '../fixtures';
-import { ouvrirEtParcourir, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import {
+  ouvrirEtParcourir,
+  parcourir,
+  survolsHorsHover,
+  violationsAxe,
+} from '../vitrine/sondes-de-style';
 import { surChaqueEtape } from '../formations/etapes/ouvrir-l-etape';
 import { attendreAngular } from '../vitrine/ouvrir';
 

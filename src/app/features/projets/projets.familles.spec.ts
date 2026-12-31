@@ -13,7 +13,7 @@ import {
 const titresDe = (zone: Element): string[] => [...zone.querySelectorAll('h3')].map(texte);
 
 const FAMILLES = [
-  ['Sites web', ['AtlanticBike', 'Maria Naumenko', 'asilidesign.fr']],
+  ['Sites web', ['AtlanticBike', 'Maria Naumenko']],
   ['Apps mobiles', ['Musaium']],
   [
     'Sur-mesure',
