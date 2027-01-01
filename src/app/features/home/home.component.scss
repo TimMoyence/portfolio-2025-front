@@ -46,10 +46,6 @@
 
 .lecon .fixe::before {
   height: 100%;
-
-  @media (min-width: 861px) {
-    @include lecture.voile(100%, 0.92);
-  }
 }
 
 .titre {
@@ -69,7 +65,7 @@
     opacity: 0;
   }
 
-  .vue:not(.lecon) .fixe::before {
+  .vue .fixe::before {
     content: none;
   }
 
@@ -108,6 +104,10 @@
 
 .projet .dit::before {
   @include lecture.halo(-80% -65% -45%);
+}
+
+.lecon .dit::before {
+  @include lecture.halo(-60% -65%);
 }
 
 .nom .dit::before {
@@ -226,7 +226,7 @@
 }
 
 @media print {
-  :is(.projet, .nom) .dit::before {
+  :is(.projet, .lecon, .nom) .dit::before {
     display: none;
   }
 
