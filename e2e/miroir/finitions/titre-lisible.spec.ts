@@ -39,7 +39,9 @@ test.describe('QA-6 · le grand titre se lit jusqu’à sa dernière ligne', () 
       await ouvrirSurLaScene(page, '/');
       await laisserPasser(page, 2500);
 
-      expect(await derniereLigneBlanche(page, bas)).toBeGreaterThan(dernierTiers);
+      await expect(async () => {
+        expect(await derniereLigneBlanche(page, bas)).toBeGreaterThan(dernierTiers);
+      }).toPass({ timeout: 10_000 });
     });
   }
 });

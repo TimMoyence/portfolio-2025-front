@@ -136,12 +136,13 @@ test.describe('au doigt', () => {
     await ouvrirLaRonde(page, 'atlanticbike');
     const { y, height } = (await lienVers(page, 'maria-naumenko').locator('.cadre').boundingBox())!;
     const doigt = await page.context().newCDPSession(page);
-    await doigt.send('Input.synthesizeScrollGesture', {
-      x: 300,
-      y: Math.round(y + height / 2),
-      xDistance: -200,
-      gestureSourceType: 'touch',
-    });
+    const poser = (type: 'touchStart' | 'touchMove', x: number) =>
+      doigt.send('Input.dispatchTouchEvent', { type, touchPoints: [{ x, y: y + height / 2 }] });
+    await poser('touchStart', 300);
+    for (let x = 290; x >= 100; x -= 10) await poser('touchMove', x);
+    await laisserPasser(page, 300);
+    await poser('touchMove', 100);
+    await doigt.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 
     await expect.poll(() => slugAuMilieu(page)).toBe('musaium');
     await expect(lienVers(page, 'musaium').locator('.nom')).toBeVisible();

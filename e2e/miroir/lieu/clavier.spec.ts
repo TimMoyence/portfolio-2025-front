@@ -26,6 +26,17 @@ const cible = (page: Page) =>
     };
   });
 
+const avecOptionEnfoncee = (page: Page) =>
+  page.addInitScript(() => {
+    for (const type of ['keydown', 'keyup']) {
+      addEventListener(
+        type,
+        (frappe) => Object.defineProperty(frappe, 'altKey', { get: () => true }),
+        { capture: true },
+      );
+    }
+  });
+
 test.describe('ACC-5 · au clavier, chaque arrêt du récit se voit', () => {
   test.slow();
 
@@ -34,12 +45,15 @@ test.describe('ACC-5 · au clavier, chaque arrêt du récit se voit', () => {
     await page.getByTestId('bandeau-cookies-compris').click();
   };
 
-  for (const { fenetre, touche } of [
-    { fenetre: ORDINATEUR, touche: 'Tab' },
-    { fenetre: TELEPHONE, touche: 'Tab' },
-    { fenetre: ORDINATEUR, touche: 'Alt+Tab' },
+  for (const { fenetre, touche, option } of [
+    { fenetre: ORDINATEUR, touche: 'Tab', option: false },
+    { fenetre: TELEPHONE, touche: 'Tab', option: false },
+    { fenetre: ORDINATEUR, touche: 'Tab', option: true },
   ]) {
-    test(`ACC-5 · avec ${touche}, à ${fenetre.width} px`, async ({ page }) => {
+    test(`ACC-5 · avec ${option ? 'Option+' : ''}${touche}, à ${fenetre.width} px`, async ({
+      page,
+    }) => {
+      if (option) await avecOptionEnfoncee(page);
       await page.setViewportSize(fenetre);
       await ouvrirLeRecit(page);
       await page
