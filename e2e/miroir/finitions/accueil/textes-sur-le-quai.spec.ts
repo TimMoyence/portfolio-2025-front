@@ -36,10 +36,11 @@ const menuTropPale = async (page: Page): Promise<readonly string[]> => {
         hauteur: height * 0.5,
       })),
   );
-  await page.addStyleTag({
+  const encre = await page.addStyleTag({
     content: '.asili-nav * { color: transparent !important; text-decoration: none !important; }',
   });
   const fonds = await pixels(page, zones);
+  await encre.evaluate((style) => (style as HTMLStyleElement).remove());
   return fonds.filter((fond) => rapportDeContraste('rgb(255, 255, 255)', fond) < 4.5);
 };
 
@@ -76,6 +77,7 @@ for (const taille of [ORDINATEUR, PORTABLE, TELEPHONE]) {
       await avancer(page, 20, 250);
 
       expect(await textesTropPales(page)).toEqual([]);
+      expect(await menuTropPale(page)).toEqual([]);
     }
   });
 }

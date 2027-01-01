@@ -226,6 +226,10 @@
 }
 
 @media print {
+  :is(.projet, .nom) .dit::before {
+    display: none;
+  }
+
   :host,
   .dit h2,
   .nom .dit input {
