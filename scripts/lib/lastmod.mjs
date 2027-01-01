@@ -2,11 +2,32 @@ export const SOURCES_DES_PAGES = {
   '/': ['src/app/features/home', 'src/app/app.component.ts'],
   '/presentation': ['src/app/features/presentation'],
   '/projets': ['src/app/features/projets'],
+  ...Object.fromEntries(
+    [
+      'atlanticbike',
+      'maria-naumenko',
+      'musaium',
+      'gestion-de-chais',
+      'ifs-academy',
+      'zenfirst-renta',
+      'morning-brief',
+      'portail-eg',
+      'schema-atlas',
+      'slide-shot',
+      'outillage-claude',
+      'fourmizzz-suite',
+    ].map((slug) => [
+      `/projets/${slug}`,
+      ['src/app/features/projets/fiche', 'src/app/features/projets/realisations.data.ts'],
+    ]),
+  ),
+  '/articles': ['src/app/features/articles'],
   '/contact': ['src/app/features/contact'],
   '/offer': ['src/app/features/offer'],
   '/growth-audit': ['src/app/features/growth-audit'],
   '/formations': ['src/app/features/formations'],
   '/formations/digitale': ['src/app/features/formations/catalogue'],
+  '/formations/cours': ['src/app/features/formations/catalogue'],
   ...Object.fromEntries(
     ['automatiser-avec-ia', 'audit-seo-diy', 'prouver-son-code-avec-une-ia'].map((slug) => [
       `/formations/${slug}`,

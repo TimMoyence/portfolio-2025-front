@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { SOURCES_DES_PAGES, datePortee, revsIgnorees } from './lastmod.mjs';
@@ -30,6 +30,17 @@ test('DAT-1 · chaque page date d’une source qui existe', () => {
 
   assert.ok(Object.keys(SOURCES_DES_PAGES).length > 10);
   assert.deepEqual(absentes, []);
+});
+
+test('DAT-2 · chaque page du sitemap a une source, donc une date qui avance avec elle', () => {
+  const { pages } = JSON.parse(readFileSync('src/assets/seo/seo-metadata.json', 'utf8'));
+  const publiques = pages.filter(({ index }) => index !== false).map(({ path }) => path);
+
+  assert.ok(publiques.length > 20);
+  assert.deepEqual(
+    publiques.filter((path) => !(path in SOURCES_DES_PAGES)),
+    [],
+  );
 });
 
 test('LMD-01 · un commit listé n’avance pas le lastmod : la page prend la date du dernier commit non listé', () => {
