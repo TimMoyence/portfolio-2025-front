@@ -9,8 +9,6 @@ import { LEGAL_PAGE_IMPORTS, type LegalTocItem } from '../legal/legal-page.compo
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TermsComponent {
-  readonly kicker = $localize`:terms.hero.kicker@@termsHeroLabel:Mentions légales`;
-
   readonly toc: readonly LegalTocItem[] = [
     {
       anchor: 'editeur',

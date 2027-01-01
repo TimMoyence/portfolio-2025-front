@@ -13,7 +13,6 @@ import {
   cleSeoDeLaRealisation,
   REALISATIONS,
 } from './features/projets/realisations.data';
-import { apresLeVol } from './shared/components/atlas/vol';
 
 const pageDuLienDeLaNewsletter = () =>
   import('./features/articles/newsletter/lien-de-la-newsletter.component').then(
@@ -29,6 +28,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
     data: {
       seoKey: 'home',
+      lieu: 'accueil',
       fond: 'nuit',
     },
   },
@@ -38,6 +38,7 @@ export const routes: Routes = [
       import('./features/auth/connexion/auth.component').then((m) => m.AuthComponent),
     data: {
       seoKey: 'login',
+      fond: 'nuit',
     },
   },
   {
@@ -46,6 +47,7 @@ export const routes: Routes = [
       import('./features/auth/connexion/auth.component').then((m) => m.AuthComponent),
     data: {
       seoKey: 'register',
+      fond: 'nuit',
     },
   },
   {
@@ -56,6 +58,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'forgot-password',
+      fond: 'nuit',
     },
   },
   {
@@ -66,6 +69,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'reset-password',
+      fond: 'nuit',
     },
   },
   {
@@ -76,17 +80,18 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'verify-email',
+      fond: 'nuit',
     },
   },
   {
     path: 'newsletter/confirm',
     loadComponent: pageDuLienDeLaNewsletter,
-    data: { seoKey: 'newsletter-confirm', lien: 'confirmation' },
+    data: { seoKey: 'newsletter-confirm', lien: 'confirmation', fond: 'nuit' },
   },
   {
     path: 'newsletter/unsubscribe',
     loadComponent: pageDuLienDeLaNewsletter,
-    data: { seoKey: 'newsletter-unsubscribe', lien: 'desabonnement' },
+    data: { seoKey: 'newsletter-unsubscribe', lien: 'desabonnement', fond: 'nuit' },
   },
   {
     path: 'profil',
@@ -95,6 +100,7 @@ export const routes: Routes = [
       import('./features/profile/profile.component').then((m) => m.ProfileComponent),
     data: {
       seoKey: 'profile',
+      fond: 'nuit',
     },
   },
   {
@@ -104,6 +110,7 @@ export const routes: Routes = [
       import('./features/formations/progres/progres.component').then((m) => m.ProgresComponent),
     data: {
       seoKey: 'formations-progres',
+      fond: 'nuit',
     },
   },
   {
@@ -112,6 +119,7 @@ export const routes: Routes = [
       import('./features/presentation/presentation.component').then((m) => m.PresentationComponent),
     data: {
       seoKey: 'presentation',
+      lieu: 'tim',
       fond: 'nuit',
     },
   },
@@ -121,15 +129,16 @@ export const routes: Routes = [
       import('./features/projets/projets.component').then((m) => m.ProjetsComponent),
     data: {
       seoKey: 'projets',
+      lieu: 'travaux',
       fond: 'nuit',
     },
   },
   ...REALISATIONS.map(({ slug }) => ({
     path: cheminDeLaFiche(slug),
-    canActivate: [apresLeVol(pageDUneRealisation)],
     loadComponent: pageDUneRealisation,
     data: {
       seoKey: cleSeoDeLaRealisation(slug),
+      lieu: slug,
       fond: 'nuit',
       slug,
     },
@@ -142,6 +151,8 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'articles',
+      lieu: 'journal',
+      fond: 'nuit',
     },
   },
   {
@@ -150,12 +161,16 @@ export const routes: Routes = [
       import('./features/articles/fiche/article-detail.component').then(
         (m) => m.ArticleDetailComponent,
       ),
+    data: {
+      fond: 'nuit',
+    },
   },
   {
     path: 'offer',
     loadComponent: () => import('./features/offer/offer.component').then((m) => m.OfferComponent),
     data: {
       seoKey: 'offer',
+      lieu: 'creer',
       fond: 'nuit',
     },
   },
@@ -165,6 +180,7 @@ export const routes: Routes = [
       import('./features/contact/contact.component').then((m) => m.ContactComponent),
     data: {
       seoKey: 'contact',
+      lieu: 'contact',
       fond: 'nuit',
     },
   },
@@ -174,6 +190,7 @@ export const routes: Routes = [
       import('./features/annexes/terms/terms.component').then((m) => m.TermsComponent),
     data: {
       seoKey: 'terms',
+      fond: 'nuit',
     },
   },
   {
@@ -182,6 +199,7 @@ export const routes: Routes = [
       import('./features/annexes/privacy/privacy.component').then((m) => m.PrivacyComponent),
     data: {
       seoKey: 'privacy',
+      fond: 'nuit',
     },
   },
   {
@@ -190,6 +208,7 @@ export const routes: Routes = [
       import('./features/growth-audit/growth-audit.component').then((m) => m.GrowthAuditComponent),
     data: {
       seoKey: 'growth-audit',
+      lieu: 'diagnostic',
       fond: 'nuit',
     },
   },
@@ -201,6 +220,8 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'formations',
+      lieu: 'apprendre',
+      fond: 'nuit',
     },
   },
   ...(['digitale', 'cours'] as const).map((famille) => ({
@@ -209,7 +230,7 @@ export const routes: Routes = [
       import('./features/formations/catalogue/formations-list.component').then(
         (m) => m.FormationsListComponent,
       ),
-    data: { seoKey: `formations-${famille}`, famille },
+    data: { seoKey: `formations-${famille}`, lieu: 'apprendre', fond: 'nuit', famille },
   })),
   ...COURS_EN_SEANCE.map((slug) => ({
     path: cheminDuCoursEnSeance(slug),
@@ -228,6 +249,7 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: `formations-${slug}`,
+      fond: 'nuit',
       slug,
     },
   })),
@@ -287,7 +309,6 @@ export const routes: Routes = [
       ),
     data: {
       seoKey: 'cours-synthese',
-      fond: 'jour',
     },
   },
   {

@@ -8,10 +8,10 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__consigne {
   padding: var(--fp-s-2) var(--fp-s-3);
-  border-left: var(--fp-s-1) solid var(--fp-teal-deep);
+  border-left: var(--fp-s-1) solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-sheet__barre {
@@ -27,7 +27,7 @@ export const sheet = `
   border: 1px solid var(--fp-bordure);
   border-radius: var(--fp-r-sm);
   background: var(--fp-embrun);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
   font-weight: 700;
@@ -54,7 +54,7 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__intitule {
   padding-bottom: var(--fp-s-2);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
@@ -177,7 +177,7 @@ export const sheet = `
 }
 
 :where(.fp-root) .fp-sheet__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: -2px;
 }
 
@@ -207,19 +207,19 @@ export const sheet = `
 
 :where(.fp-root) .fp-sheet__recopier {
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
   background: transparent;
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-weight: 600;
   cursor: pointer;
 }
 
 :where(.fp-root) .fp-sheet__valider {
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;

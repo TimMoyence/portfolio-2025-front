@@ -16,11 +16,11 @@ export const vote = `
 }
 
 :where(.fp-root) .fp-vote__option:hover {
-  border-color: var(--fp-teal);
+  border-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-vote__option:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -118,7 +118,7 @@ export const vote = `
 
 :where(.fp-root) .fp-vote__decompte:last-of-type {
   position: absolute;
-  inset: auto var(--fp-marge-carte) 0 auto;
+  inset: auto 0 0 auto;
   line-height: var(--fp-marge-carte);
 }
 `;

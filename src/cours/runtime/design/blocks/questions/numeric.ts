@@ -38,7 +38,7 @@ export const numeric = `
 }
 
 :where(.fp-root) .fp-numeric__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
@@ -58,9 +58,9 @@ export const numeric = `
 :where(.fp-root) .fp-numeric__valider {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-size: var(--fp-corps);
   font-weight: 600;
@@ -69,11 +69,11 @@ export const numeric = `
 }
 
 :where(.fp-root) .fp-numeric__valider:hover {
-  background: var(--fp-teal-ink);
+  background: var(--fp-ink-soft);
 }
 
 :where(.fp-root) .fp-numeric__valider:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 

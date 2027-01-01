@@ -50,8 +50,7 @@ export function phasesDeLaMethode(offre: OffreDeSite = OFFRE_DE_SITE): PhaseDeLa
 }
 
 export const etapesDeLaMethode = (): AsiliMethodStep[] =>
-  phasesDeLaMethode().map(({ titre, phrase, livrable, duree }, rang) => ({
-    num: String(rang + 1).padStart(2, '0'),
+  phasesDeLaMethode().map(({ titre, phrase, livrable, duree }) => ({
     title: titre,
     desc: phrase,
     livrable,

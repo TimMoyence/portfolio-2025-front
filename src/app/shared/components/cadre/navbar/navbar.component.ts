@@ -1,306 +1,148 @@
-import { CommonModule, isPlatformBrowser, ViewportScroller } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser, ViewportScroller } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
-  computed,
   DestroyRef,
-  effect,
   ElementRef,
-  HostListener,
-  Inject,
+  inject,
+  Injector,
   LOCALE_ID,
   PLATFORM_ID,
-  ViewChild,
-  Injector,
-  afterNextRender,
-  inject,
+  signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { LOCALES_DU_SITE, langueDuSite } from '../../../../core/config/locales';
 import { cheminEnLocale } from '../../../../core/seo/pages/chemins';
-import { BreakpointService } from '../../../../core/services/breakpoint.service';
-import { AuthStateService } from '../../../../core/services/auth-state.service';
-import type { DropdownSection, NavLink } from '../../../models/navbar.model';
-import { A11yDialogService } from '../../../services/a11y-dialog.service';
-import { initialeDe } from '../../../utils/initiale.utils';
-import { SvgIconComponent } from '../../svg-icon.component';
-import { PictoComponent } from '../../picto/picto.component';
-import { MarqueComponent } from '../marque/marque.component';
-import { ENTREES_DE_FORMATION } from '../../../../core/config/formations/familles-de-formation';
 import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../../../core/seo/site-servi';
-import { ecranASurvol } from '../../../../../cours/runtime/core/ecran/mouvement';
+import { AuthStateService } from '../../../../core/services/auth-state.service';
 
-const HORS_FORMATIONS = CHEMINS_DE_LA_NAVIGATION.filter(
-  (chemin) => !ENTREES_DE_FORMATION.some(({ lien }) => lien === chemin),
-);
-
-const lienDuMenu = (href: string): NavLink => ({ label: nomCourtServi(href), href });
+const PASSE_SOUS_LE_MENU = '.hero-texte, .sous-le-menu section, .ronde .file, .ronde .commandes';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule, SvgIconComponent, MarqueComponent, PictoComponent],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss'],
+  styleUrl: './navbar.component.scss',
+  host: {
+    '(window:scroll)': 'situerLeMenu()',
+    '(window:resize)': 'suivreLaFenetre()',
+    '(document:keydown.escape)': 'refermer()',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {
-  readonly navLinks: NavLink[] = HORS_FORMATIONS.slice(0, -2).map(lienDuMenu);
+  protected readonly liens = CHEMINS_DE_LA_NAVIGATION.map((href) => ({
+    href,
+    label: nomCourtServi(href),
+  }));
 
-  readonly aPropos: NavLink = lienDuMenu(HORS_FORMATIONS.at(-2) ?? '');
+  protected readonly authState = inject(AuthStateService);
 
-  readonly cheminDuContact = HORS_FORMATIONS.at(-1) ?? '';
+  protected readonly autreLangue = langueDuSite(inject(LOCALE_ID)) === 'fr' ? 'en' : 'fr';
 
-  readonly formationsDropdown: DropdownSection = {
-    label: $localize`:navbar.formations.label|Formations dropdown label@@navFormationsLabel:Formation`,
-    isOpen: false,
-    items: ENTREES_DE_FORMATION,
-  };
+  protected readonly nomDeLAutreLangue = $localize`:@@navSwitchLocaleAriaLabel:Voir le site en anglais`;
 
-  @ViewChild('formationTrigger', { static: false })
-  formationTrigger?: ElementRef<HTMLButtonElement>;
+  protected readonly dessous = signal<'papier' | 'pied' | null>(null);
 
-  readonly openMenuLabel = $localize`:navbar.menu.open|Burger button label@@navMenuOpen:Ouvrir le menu principal`;
-  readonly closeMenuLabel = $localize`:navbar.menu.close|Burger button label@@navMenuClose:Fermer le menu principal`;
-  readonly mobileNavHeading = $localize`:navbar.menu.heading|Mobile nav heading@@navMenuHeading:Menu principal`;
-  readonly closeMenuIconLabel = $localize`:navbar.menu.icon.close|Icon label@@navMenuCloseIcon:Fermer le menu`;
-  readonly currentLocale = inject(LOCALE_ID);
-  readonly authState = inject(AuthStateService);
-  private readonly breakpointService = inject(BreakpointService);
+  protected readonly surDuTexte = signal(false);
+
+  protected readonly menuOuvert = signal(false);
+
+  protected readonly adresseDansLAutreLangue = signal('#');
+
+  private readonly bouton = viewChild.required<ElementRef<HTMLButtonElement>>('bouton');
+
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly injector = inject(Injector);
 
-  readonly userInitials = computed(() => {
-    const user = this.authState.user();
-    return `${initialeDe(user?.firstName)}${initialeDe(user?.lastName)}`;
-  });
+  private readonly document = inject(DOCUMENT);
 
-  readonly avatarColor = computed(() => {
-    const user = this.authState.user();
-    if (!user) return '#6b7280';
-    const name = `${user.firstName ?? ''}${user.lastName ?? ''}`;
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const hue = Math.abs(hash) % 360;
-    return `hsl(${hue}, 55%, 45%)`;
-  });
+  private readonly dansLeNavigateur = isPlatformBrowser(inject(PLATFORM_ID));
 
-  scrolled = false;
-  mobileMenuOpen = false;
-  userDropdownOpen = false;
-
-  get isMobile(): boolean {
-    return this.breakpointService.isTabletOrBelow();
+  constructor() {
+    if (!this.dansLeNavigateur) return;
+    const injector = inject(Injector);
+    const defilement = inject(ViewportScroller);
+    defilement.setOffset(() => [0, this.basDuMenu()]);
+    inject(DestroyRef).onDestroy(() => defilement.setOffset([0, 0]));
+    this.suivreLaPage();
+    afterNextRender(() => this.situerLeMenu());
+    inject(Router)
+      .events.pipe(
+        filter((evenement) => evenement instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        this.suivreLaPage();
+        this.fermer();
+        afterNextRender(() => this.situerLeMenu(), { injector });
+      });
   }
 
-  @ViewChild('mobileMenuPanel', { static: false })
-  mobileMenuPanel?: ElementRef<HTMLElement>;
-
-  @ViewChild('burgerButton', { static: false })
-  burgerButton?: ElementRef<HTMLButtonElement>;
-
-  constructor(
-    private a11yDialog: A11yDialogService,
-    private readonly cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) private readonly platformId: object,
-  ) {
-    effect(() => {
-      const mobile = this.isMobile;
-      if (!mobile && this.mobileMenuOpen) {
-        this.mobileMenuOpen = false;
-        if (isPlatformBrowser(this.platformId)) {
-          document.body.style.overflow = '';
-        }
-        this.cdr.markForCheck();
-      }
+  private unTextePasseSousLeMenu(bas: number): boolean {
+    return [...this.document.querySelectorAll(PASSE_SOUS_LE_MENU)].some((texte) => {
+      const { top, bottom } = texte.getBoundingClientRect();
+      if (top >= bas || bottom <= 0) return false;
+      const style = getComputedStyle(texte);
+      return (
+        style.animationName === 'none' || style.getPropertyValue('--fondu-sous-le-menu') !== '1'
+      );
     });
+  }
 
-    effect(() => {
-      this.authState.isLoggedIn();
-      this.authState.user();
-      this.cdr.markForCheck();
+  protected situerLeMenu(): void {
+    if (!this.dansLeNavigateur) return;
+    const bas = this.basDuMenu();
+    const milieu = bas / 2;
+    this.surDuTexte.set(this.unTextePasseSousLeMenu(bas));
+    const passe = [...this.document.querySelectorAll('.papier, .asili-footer')].find((bloc) => {
+      const { top, bottom } = bloc.getBoundingClientRect();
+      return top <= milieu && bottom > milieu;
     });
-    if (isPlatformBrowser(this.platformId)) {
-      const defilement = inject(ViewportScroller);
-      defilement.setOffset(() => [0, this.basDuMenu()]);
-      inject(DestroyRef).onDestroy(() => defilement.setOffset([0, 0]));
-      afterNextRender(() => this.situerLeMenu());
-      inject(Router)
-        .events.pipe(
-          filter((evenement) => evenement instanceof NavigationEnd),
-          takeUntilDestroyed(),
-        )
-        .subscribe(() => afterNextRender(() => this.situerLeMenu(), { injector: this.injector }));
-    }
+    if (!passe) this.dessous.set(null);
+    else this.dessous.set(passe.classList.contains('papier') ? 'papier' : 'pied');
   }
 
-  private basDuMenu(): number {
-    return this.hote.querySelector('nav')?.getBoundingClientRect().bottom ?? 0;
+  protected suivreLaFenetre(): void {
+    this.situerLeMenu();
+    if (this.bouton().nativeElement.offsetParent === null) this.fermer();
   }
 
-  getAlternateLocaleUrl(): string {
-    if (!isPlatformBrowser(this.platformId)) return '#';
-    const targetLocale = langueDuSite(this.currentLocale) === 'fr' ? 'en' : 'fr';
-    return cheminEnLocale(window.location.pathname, targetLocale, LOCALES_DU_SITE);
+  protected basculer(): void {
+    if (this.menuOuvert()) this.refermer();
+    else this.menuOuvert.set(true);
   }
 
-  getAlternateLocaleLabel(): string {
-    return langueDuSite(this.currentLocale) === 'fr' ? 'EN' : 'FR';
+  protected fermer(): void {
+    this.menuOuvert.set(false);
   }
 
-  @HostListener('window:scroll', [])
-  @HostListener('window:resize', [])
-  situerLeMenu(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    const scrolled = window.scrollY > 50;
-    if (this.scrolled !== scrolled) {
-      this.scrolled = scrolled;
-      this.cdr.markForCheck();
-    }
+  protected refermer(): void {
+    if (!this.menuOuvert()) return;
+    this.fermer();
+    this.bouton().nativeElement.focus();
   }
 
-  logout(): void {
-    this.closeUserDropdown();
-    this.closeMobileMenu();
+  protected fermerSiLeFocusSort({ relatedTarget }: FocusEvent): void {
+    if (relatedTarget instanceof Node && !this.hote.contains(relatedTarget)) this.fermer();
+  }
+
+  protected logout(): void {
+    this.fermer();
     this.authState.logoutEtAccueil();
   }
 
-  toggleUserDropdown(): void {
-    this.userDropdownOpen = !this.userDropdownOpen;
-    this.cdr.markForCheck();
+  private suivreLaPage(): void {
+    this.adresseDansLAutreLangue.set(
+      cheminEnLocale(window.location.pathname, this.autreLangue, LOCALES_DU_SITE),
+    );
   }
 
-  closeUserDropdown(): void {
-    if (this.userDropdownOpen) {
-      this.userDropdownOpen = false;
-      this.cdr.markForCheck();
-    }
-  }
-
-  toggleDropdown(dropdown: DropdownSection): void {
-    dropdown.isOpen = !dropdown.isOpen;
-    this.cdr.markForCheck();
-  }
-
-  cliquerFormation(dropdown: DropdownSection, clic: MouseEvent): void {
-    if (clic.detail > 0 && ecranASurvol()) {
-      this.setDropdownOpen(dropdown, true);
-      return;
-    }
-    this.toggleDropdown(dropdown);
-  }
-
-  openDropdown(dropdown: DropdownSection): void {
-    if (ecranASurvol()) {
-      this.setDropdownOpen(dropdown, true);
-    }
-  }
-
-  closeDropdownWhenFocusLeaves(dropdown: DropdownSection, event: FocusEvent): void {
-    const menu = event.currentTarget as HTMLElement;
-    if (!menu.contains(event.relatedTarget as Node | null)) {
-      this.closeDropdown(dropdown);
-    }
-  }
-
-  @HostListener('document:click', ['$event'])
-  closeDropdownOnOutsideClick(event: MouseEvent): void {
-    if (!(event.target as Element | null)?.closest('.asili-nav__item--formation')) {
-      this.closeDropdown(this.formationsDropdown);
-    }
-  }
-
-  closeDropdown(dropdown: DropdownSection): void {
-    this.setDropdownOpen(dropdown, false);
-  }
-
-  private setDropdownOpen(dropdown: DropdownSection, isOpen: boolean): void {
-    if (dropdown.isOpen !== isOpen) {
-      dropdown.isOpen = isOpen;
-      this.cdr.markForCheck();
-    }
-  }
-
-  @HostListener('document:keydown', ['$event'])
-  handleGlobalKeydown(event: KeyboardEvent): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    if (this.openMobileMenuOnSpace(event)) return;
-    if (this.closeTopmostOverlayOnEscape(event)) return;
-    this.trapFocusInMobileMenu(event);
-  }
-
-  private openMobileMenuOnSpace(event: KeyboardEvent): boolean {
-    const burger = this.burgerButton?.nativeElement;
-    const isSpace = event.key === ' ' || event.key === 'Spacebar' || event.code === 'Space';
-    if (!burger || !isSpace || document.activeElement !== burger) {
-      return false;
-    }
-    event.preventDefault();
-    event.stopPropagation();
-    this.openMobileMenu();
-    return true;
-  }
-
-  private closeTopmostOverlayOnEscape(event: KeyboardEvent): boolean {
-    if (event.key !== 'Escape') {
-      return false;
-    }
-    if (this.userDropdownOpen) {
-      event.preventDefault();
-      this.closeUserDropdown();
-      return true;
-    }
-    const openDropdown = [this.formationsDropdown].find((dropdown) => dropdown.isOpen);
-    if (openDropdown) {
-      event.preventDefault();
-      this.closeDropdown(openDropdown);
-      if (!this.mobileMenuOpen) {
-        this.formationTrigger?.nativeElement.focus();
-      }
-      return true;
-    }
-    if (this.mobileMenuOpen) {
-      event.preventDefault();
-      this.closeMobileMenu();
-      return true;
-    }
-    return false;
-  }
-
-  private trapFocusInMobileMenu(event: KeyboardEvent): void {
-    if (this.mobileMenuOpen && event.key === 'Tab') {
-      this.a11yDialog.trapFocus(event, this.mobileMenuPanel?.nativeElement ?? null);
-    }
-  }
-
-  openMobileMenu(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    if (this.mobileMenuOpen) return this.closeMobileMenu();
-
-    this.mobileMenuOpen = true;
-    this.cdr.markForCheck();
-    document.body.style.overflow = 'hidden';
-
-    this.a11yDialog.saveFocus();
-
-    requestAnimationFrame(() => {
-      const panel = this.mobileMenuPanel?.nativeElement ?? null;
-      this.a11yDialog.focusFirstDescendant(panel);
-    });
-  }
-
-  closeMobileMenu(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    this.mobileMenuOpen = false;
-    this.cdr.markForCheck();
-    document.body.style.overflow = '';
-
-    this.a11yDialog.restoreFocus();
+  private basDuMenu(): number {
+    return this.hote.querySelector('.asili-nav__inner')?.getBoundingClientRect().bottom ?? 0;
   }
 }

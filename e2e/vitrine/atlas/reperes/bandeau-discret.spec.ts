@@ -44,7 +44,7 @@ for (const { langue, adresse, bouton, promesse } of VERSIONS) {
 
     for (const telephone of TELEPHONES) {
       await page.setViewportSize(telephone);
-      const appel = await boite(page.locator('.hero-cta').getByRole('link', { name: bouton }));
+      const appel = await boite(page.locator('.ouverture').getByRole('link', { name: bouton }));
       const { x, y, width } = await boite(bandeau);
 
       expect(appel.y + appel.height, `${telephone.width} px`).toBeLessThanOrEqual(y);

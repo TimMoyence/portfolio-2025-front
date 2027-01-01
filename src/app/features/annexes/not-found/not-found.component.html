@@ -1,26 +1,14 @@
 <section class="egaree wrap">
-  <span class="kicker" i18n="@@notFoundLabel">Erreur 404</span>
-  <svg class="nf-code" viewBox="0 0 300 134" role="img" aria-label="404">
-    <path pathLength="1" d="M62 10L37 47L12 84L62 84L86 84M62 10L62 124" />
-    <path pathLength="1" d="M150 8L177 27L186 66L176 106L150 126L124 106L114 66L123 27Z" />
-    <path pathLength="1" d="M264 10L239 47L214 84L264 84L288 84M264 10L264 124" />
-    @for (etoile of etoiles; track $index) {
-      <circle [attr.cx]="etoile[0]" [attr.cy]="etoile[1]" [attr.r]="etoile[2]" />
-    }
-  </svg>
+  <span i18n="@@notFoundLabel">Erreur 404</span>
   <h1 class="h-xl" i18n="@@notFoundTitle" data-testid="not-found-title">
-    Cette étoile n’est pas <em>sur la carte</em>.
+    Cette page n’est pas <em>à quai</em>.
   </h1>
   <p class="lead" i18n="@@notFoundDescription">
-    La page que vous cherchez a peut-être été déplacée, ou n'a jamais existé. Mais les projets
+    La page que vous cherchez a peut-être été déplacée, ou n’a jamais existé. Mais les projets
     utiles, eux, continuent.
   </p>
   <div class="suites">
-    <a class="btn btn-teal" routerLink="/" i18n="@@notFoundCta">
-      Retour à l'accueil <span class="arrow">→</span>
-    </a>
-    <a class="btn btn-ghost" routerLink="/projets" i18n="@@notFoundCtaProjects">
-      Voir mes réalisations
-    </a>
+    <a class="lien" routerLink="/" i18n="@@notFoundCta">Retour à l’accueil</a>
+    <a class="lien" routerLink="/projets" i18n="@@notFoundCtaProjects"> Voir mes travaux </a>
   </div>
 </section>

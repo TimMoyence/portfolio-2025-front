@@ -8,10 +8,12 @@
     box-sizing: border-box;
   }
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     background: var(--bg);
+  }
+  html:has(.asili-nav.ouvert) {
+    overflow: hidden;
   }
   body {
     margin: 0;
@@ -93,7 +95,7 @@
     color: var(--givre);
   }
   :focus-visible {
-    outline: 2px solid var(--glow);
+    outline: 2px solid var(--contour-focus);
     outline-offset: 3px;
   }
   @media print {
@@ -112,10 +114,21 @@
     font-size: 1rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (max-width: 17.5rem) {
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
+  code,
+  pre,
+  input,
+  textarea {
+    hyphens: none;
+  }
+}
+
+[data-fond='jour'] body {
+  background: none;
 }
 
 .wrap {
@@ -123,54 +136,34 @@
 }
 .section-pad {
   position: relative;
-  padding-block: clamp(80px, 12vh, 160px);
+  padding-block: clamp(44px, 7vh, 84px);
+
   @include bp.mobile {
-    padding-block: 48px;
+    padding-block: clamp(40px, 6vh, 72px);
   }
 }
-.section-pad::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline: calc(max(0px, (100% - var(--maxw)) / 2) + var(--gutter));
-  height: 1px;
-  background: var(--filet, var(--border));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.2s var(--ease);
-  pointer-events: none;
-}
-.section-pad.filet-trace::before {
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .section-pad::before {
-    transform: none;
-    transition: none;
+.tete-de-nuit {
+  --maxw: 160rem;
+  --gutter: var(--marge);
+  padding-block: clamp(12px, 6vh, 72px) clamp(36px, 8vh, 88px);
+
+  h1 {
+    overflow-wrap: break-word;
   }
+
+  em {
+    font-style: italic;
+  }
+}
+.papier {
+  position: relative;
+  display: block;
+  background: var(--bg);
+  color: var(--text);
 }
 .sous-le-menu {
   display: flow-root;
   padding-top: var(--sous-le-menu);
-}
-[data-fond='feuille'] {
-  .feuille,
-  main > router-outlet + :not(:has(.feuille)) {
-    display: flow-root;
-    max-width: calc(var(--maxw) + 5rem);
-    margin: 0 auto var(--s-5);
-    background: var(--bg);
-    border-radius: var(--r-lg);
-    overflow: clip;
-  }
-}
-.feuille {
-  padding-bottom: var(--s-4);
-}
-@media screen {
-  [data-fond='feuille'] {
-    background: var(--night);
-  }
 }
 @media print {
   *,
@@ -179,8 +172,10 @@
     transition: none !important;
   }
 }
+.sous-le-menu:not(:has(section)) ~ :is(app-home, * app-asili-hero),
 .sous-le-menu:not(:has(section)) ~ * app-asili-hero {
   --haut-de-la-tete: var(--sous-le-menu);
+  --fondu-sous-le-menu: 1;
 }
 .display {
   font-size: clamp(3rem, min(5vw, 9.5svh), 5rem);
@@ -188,12 +183,18 @@
   letter-spacing: -0.025em;
 }
 .h-xl {
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 1;
+  font-size: clamp(2.875rem, 6.4vw, 6.75rem);
+  line-height: 0.94;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .h-lg {
-  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.875rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.papier .h-xl {
+  margin-bottom: clamp(36px, 7vh, 80px);
 }
 .lead {
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
@@ -221,23 +222,4 @@
 .sec-head h2,
 h2[heading] {
   margin-top: 16px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  main {
-    transition: opacity 0.5s var(--ease);
-  }
-  [data-vol='aller'] main {
-    opacity: 0;
-    transition-duration: 0.7s;
-  }
-  [data-vol='retour'] main {
-    animation: apparaitre 0.9s var(--ease);
-  }
-}
-
-@keyframes apparaitre {
-  from {
-    opacity: 0;
-  }
 }

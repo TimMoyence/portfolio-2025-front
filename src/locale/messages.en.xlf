@@ -2,21 +2,6 @@
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="fr">
   <file id="ngi18n" original="ng.template">
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <unit id="authTabSignup">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:26,29</note>
@@ -24,7 +9,7 @@
         <note category="meaning">auth.tabs.signup</note>
       </notes>
       <segment>
-        <source>S&apos;inscrire</source>
+        <source>S’inscrire</source>
         <target>Sign up</target>
       </segment>
     </unit>
@@ -50,18 +35,6 @@
       <segment>
         <source>Créer un <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">compte</pc></source>
         <target>Create an <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">account</pc></target>
-      </segment>
-    </unit>
-
-    <unit id="authSignupLead">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:55,58</note>
-        <note category="description">Signup panel description</note>
-        <note category="meaning">auth.signup.lead</note>
-      </notes>
-      <segment>
-        <source>Un compte, tout l&apos;écosystème Asili.</source>
-        <target>One account, the whole Asili ecosystem.</target>
       </segment>
     </unit>
 
@@ -159,7 +132,6 @@
       </segment>
     </unit>
 
-
     <unit id="authSignupSubmit">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:116,119</note>
@@ -183,7 +155,6 @@
         <target>Creating account...</target>
       </segment>
     </unit>
-
 
     <unit id="authSignupGoogle">
       <notes>
@@ -209,19 +180,6 @@
       </segment>
     </unit>
 
-    <unit id="authLoginLead">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:147,150</note>
-        <note category="description">Login panel description</note>
-        <note category="meaning">auth.login.lead</note>
-      </notes>
-      <segment>
-        <source> Votre espace de croissance commence </source>
-        <target> Your growth space starts here </target>
-      </segment>
-    </unit>
-
-
     <unit id="authLoginSubmit">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:194,196</note>
@@ -246,7 +204,6 @@
       </segment>
     </unit>
 
-
     <unit id="authLoginGoogle">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:210,213</note>
@@ -266,7 +223,7 @@
         <note category="meaning">auth.google.notConfigured</note>
       </notes>
       <segment>
-        <source>L'authentification Google n'est pas configurée.</source>
+        <source>L’authentification Google n’est pas configurée.</source>
         <target>Google authentication is not configured.</target>
       </segment>
     </unit>
@@ -290,118 +247,17 @@
         <note category="meaning">auth.google.error</note>
       </notes>
       <segment>
-        <source>Échec de l'authentification Google.</source>
+        <source>Échec de l’authentification Google.</source>
         <target>Google authentication failed.</target>
-      </segment>
-    </unit>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <unit id="homeProjectsKicker">
-      <notes>
-        <note category="location">src/app/features/home/home.component.ts:214</note>
-      </notes>
-      <segment>
-        <source>Preuve de savoir-faire</source>
-        <target>Proof of know-how</target>
       </segment>
     </unit>
 
     <unit id="homeProjectsHeadLink">
       <segment>
-        <source>Voir toutes les réalisations</source>
+        <source>Voir tous les travaux</source>
         <target>See all work</target>
       </segment>
     </unit>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <unit id="authSignupFieldFirstName">
       <notes>
@@ -535,7 +391,6 @@
       </segment>
     </unit>
 
-
     <unit id="authGenericError">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.ts:232</note>
@@ -547,7 +402,6 @@
         <target>An error occurred. Please try again.</target>
       </segment>
     </unit>
-
 
     <unit id="contactFaqHeading">
       <notes>
@@ -622,13 +476,10 @@
 
     <unit id="contactFaq4A">
       <segment>
-        <source> Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d&apos;appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise. </source>
+        <source> Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d’appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise. </source>
         <target> You fill in this form with your need. I reply within 48 working hours with either a direct quote (small project) or a free 30-minute discovery call to scope the need and send you a precise estimate. </target>
       </segment>
     </unit>
-
-
-
 
     <unit id="contactFormMessageLabel">
       <segment>
@@ -642,11 +493,10 @@
         <note category="location">src/app/features/contact/contact.component.html:124,126</note>
       </notes>
       <segment>
-        <source>J&apos;accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;" dispEnd="&lt;/a&gt;">conditions</pc></source>
+        <source>J’accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;" dispEnd="&lt;/a&gt;">conditions</pc></source>
         <target>I accept the <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;" dispEnd="&lt;/a&gt;">terms and conditions</pc></target>
       </segment>
     </unit>
-
 
     <unit id="contactFormSubmit">
       <notes>
@@ -675,13 +525,6 @@
       </segment>
     </unit>
 
-    <unit id="contactHeroLabel">
-      <segment>
-        <source>Contact</source>
-        <target>Contact</target>
-      </segment>
-    </unit>
-
     <unit id="contactHeroTitle">
       <segment>
         <source>Parlons de votre site</source>
@@ -696,15 +539,6 @@
       </segment>
     </unit>
 
-
-
-
-
-
-
-
-
-
     <unit id="contactFormRoleOther">
       <notes>
         <note category="location">src/app/features/contact/contact.component.ts:55</note>
@@ -715,9 +549,6 @@
         <target>Other</target>
       </segment>
     </unit>
-
-
-
 
     <unit id="contactFormFieldFirstName">
       <notes>
@@ -797,9 +628,6 @@
       </segment>
     </unit>
 
-
-
-
     <unit id="auditHeroTitle">
       <segment>
         <source>Diagnostic gratuit : ce qui freine votre site, et quoi corriger d’abord</source>
@@ -825,7 +653,6 @@
   </segment>
 </unit>
 
-
     <unit id="auditStepTwoTitle">
       <segment>
         <source>2. Première analyse automatique</source>
@@ -833,14 +660,12 @@
       </segment>
     </unit>
 
-
     <unit id="auditStepThreeTitle">
       <segment>
         <source>3. Diagnostic relu par moi sous 24 h</source>
         <target>3. Diagnosis reviewed by me within 24 h</target>
       </segment>
     </unit>
-
 
 <unit id="auditHighlightsPdf">
   <notes>
@@ -884,7 +709,6 @@
         <target>Frequently asked questions about the free diagnosis</target>
       </segment>
     </unit>
-
 
     <unit id="auditFaqQ1">
       <segment>
@@ -1176,14 +1000,14 @@
     <note category="description">audit.form.error</note>
   </notes>
   <segment>
-    <source>Impossible d&apos;envoyer la demande. Réessayez dans un instant.</source>
-    <target>Couldn&apos;t send your request. Please try again in a moment.</target>
+    <source>Impossible d’envoyer la demande. Réessayez dans un instant.</source>
+    <target>Couldn’t send your request. Please try again in a moment.</target>
   </segment>
 </unit>
 
     <unit id="auditFormRgpdLabel">
       <segment>
-        <source>J&apos;accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir &lt;a href=&quot;/fr/privacy&quot; class=&quot;underline&quot;&gt;politique de confidentialité&lt;/a&gt;).</source>
+        <source>J’accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir &lt;a href=&quot;/fr/privacy&quot; class=&quot;underline&quot;&gt;politique de confidentialité&lt;/a&gt;).</source>
         <target>I agree that my contact details may be used to process my diagnosis request (see &lt;a href="/en/privacy" class="underline"&gt;privacy policy&lt;/a&gt;).</target>
       </segment>
     </unit>
@@ -1194,48 +1018,6 @@
         <target>Your consent is required to start the diagnosis.</target>
       </segment>
     </unit>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <unit id="notFoundLabel">
       <notes>
@@ -1252,8 +1034,8 @@
         <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
-        <source> Cette étoile n’est pas <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sur la carte</pc>. </source>
-        <target> This star is not <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">on the map</pc>. </target>
+        <source> Cette page n’est pas <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">à quai</pc>. </source>
+        <target>This page isn’t <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">at the quay</pc>.</target>
       </segment>
     </unit>
 
@@ -1262,8 +1044,8 @@
         <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
-        <source> La page que vous cherchez a peut-être été déplacée, ou n&apos;a jamais existé. Mais les projets utiles, eux, continuent. </source>
-        <target> The page you&apos;re looking for may have moved, or never existed. But the useful projects carry on. </target>
+        <source> La page que vous cherchez a peut-être été déplacée, ou n’a jamais existé. Mais les projets utiles, eux, continuent. </source>
+        <target> The page you’re looking for may have moved, or never existed. But the useful projects carry on. </target>
       </segment>
     </unit>
 
@@ -1272,158 +1054,10 @@
         <note category="location">src/app/features/annexes/not-found/not-found.component.html:1</note>
       </notes>
       <segment>
-        <source> Retour à l&apos;accueil <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;arrow&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></source>
-        <target> Back to home <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;arrow&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></target>
+        <source>Retour à l’accueil</source>
+        <target>Back to home</target>
       </segment>
     </unit>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <unit id="contactMethodEmailLabel">
       <notes>
@@ -1437,7 +1071,6 @@
       </segment>
     </unit>
 
-
     <unit id="contactMethodPhoneLabel">
       <notes>
         <note category="location">src/app/shared/data/contact-methods.ts:12</note>
@@ -1449,7 +1082,6 @@
         <target>Phone</target>
       </segment>
     </unit>
-
 
     <unit id="contactMethodOfficeLabel">
       <notes>
@@ -1463,8 +1095,6 @@
       </segment>
     </unit>
 
-
-
     <unit id="footerBrandBaseline">
       <notes>
         <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:34</note>
@@ -1472,33 +1102,8 @@
         <note category="meaning">footer.brand.baseline</note>
       </notes>
       <segment>
-        <source>« Asili » — la racine, l&apos;essentiel : des sites et des apps qui disent votre métier, et qu&apos;on trouve.</source>
+        <source>« Asili » — la racine, l’essentiel : des sites et des apps qui disent votre métier, et qu’on trouve.</source>
         <target>“Asili” — the root, the essential: websites and apps that tell what you do, and that people find.</target>
-      </segment>
-    </unit>
-
-    <unit id="footerColumnWork">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:56</note>
-        <note category="description">Footer column heading</note>
-        <note category="meaning">footer.column.work</note>
-      </notes>
-      <segment>
-        <source>Travailler</source>
-        <target>Work with me</target>
-      </segment>
-    </unit>
-
-
-    <unit id="footerColumnMore">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:94</note>
-        <note category="description">Footer column heading</note>
-        <note category="meaning">footer.column.more</note>
-      </notes>
-      <segment>
-        <source>En savoir plus</source>
-        <target>Learn more</target>
       </segment>
     </unit>
 
@@ -1509,8 +1114,8 @@
         <note category="meaning">footer.copyright.asili</note>
       </notes>
       <segment>
-        <source>© 2026 <ph id="0" equiv="marque" disp="NOM_DU_SITE"/> — Sites web &amp; apps mobiles · Bordeaux</source>
-        <target>© 2026 <ph id="0" equiv="marque" disp="NOM_DU_SITE"/> — Websites &amp; mobile apps · Bordeaux</target>
+        <source>© <ph id="0" equiv="marque" disp="NOM_DU_SITE"/> — Sites web &amp; apps mobiles · Bordeaux</source>
+        <target>© <ph id="0" equiv="marque" disp="NOM_DU_SITE"/> — Websites &amp; mobile apps · Bordeaux</target>
       </segment>
     </unit>
 
@@ -1524,29 +1129,6 @@
       </segment>
     </unit>
 
-
-
-
-
-
-    <unit id="footerNavLinkedin">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:113</note>
-        <note category="description">Footer nav link</note>
-        <note category="meaning">footer.nav.linkedin</note>
-      </notes>
-      <segment>
-        <source>LinkedIn</source>
-        <target>LinkedIn</target>
-      </segment>
-    </unit>
-
-
-
-
-
-
-
     <unit id="footerSocialFacebook">
       <notes>
         <note category="location">src/app/shared/components/cadre/footer/footer.component.ts:64</note>
@@ -1558,7 +1140,6 @@
         <target>Facebook</target>
       </segment>
     </unit>
-
 
     <unit id="footerSocialLinkedin">
       <notes>
@@ -1572,9 +1153,6 @@
       </segment>
     </unit>
 
-
-
-
     <unit id="navLandmark">
       <notes>
         <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:5,6</note>
@@ -1587,64 +1165,6 @@
       </segment>
     </unit>
 
-
-
-
-
-
-
-
-
-    <unit id="navMenuOpen">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:34</note>
-        <note category="description">Burger button label</note>
-        <note category="meaning">navbar.menu.open</note>
-      </notes>
-      <segment>
-        <source>Ouvrir le menu principal</source>
-        <target>Open the main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuClose">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:35</note>
-        <note category="description">Burger button label</note>
-        <note category="meaning">navbar.menu.close</note>
-      </notes>
-      <segment>
-        <source>Fermer le menu principal</source>
-        <target>Close the main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuHeading">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:36</note>
-        <note category="description">Mobile nav heading</note>
-        <note category="meaning">navbar.menu.heading</note>
-      </notes>
-      <segment>
-        <source>Menu principal</source>
-        <target>Main menu</target>
-      </segment>
-    </unit>
-
-    <unit id="navMenuCloseIcon">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.ts:37</note>
-        <note category="description">Icon label</note>
-        <note category="meaning">navbar.menu.icon.close</note>
-      </notes>
-      <segment>
-        <source>Fermer le menu</source>
-        <target>Close menu</target>
-      </segment>
-    </unit>
-
-
-
     <unit id="skipLinkLabel">
       <notes>
         <note category="location">src/app/shared/components/skip-link.component.ts:19,25</note>
@@ -1654,12 +1174,6 @@
       <segment>
         <source> Passer au contenu principal </source>
         <target> Skip to main content </target>
-      </segment>
-    </unit>
-      <unit id="termsHeroLabel">
-      <segment>
-        <source>Mentions légales</source>
-        <target>Legal notice</target>
       </segment>
     </unit>
     <unit id="termsHeroTitle">
@@ -1672,12 +1186,6 @@
       <segment>
         <source>3. Services &amp; formations</source>
         <target>3. Services &amp; training</target>
-      </segment>
-    </unit>
-    <unit id="privacyHeroLabel">
-      <segment>
-        <source>Vos données</source>
-        <target>Your data</target>
       </segment>
     </unit>
     <unit id="privacyHeroTitle">
@@ -1844,7 +1352,7 @@
     </unit>
     <unit id="authForgotErrorGeneric">
       <segment>
-        <source>Impossible d&apos;envoyer le lien pour le moment.</source>
+        <source>Impossible d’envoyer le lien pour le moment.</source>
         <target>Unable to send the reset link right now.</target>
       </segment>
     </unit>
@@ -2137,34 +1645,28 @@
         <target>Verification failed: the link is invalid or has expired.</target>
       </segment>
     </unit>
-    <unit id="navFormationsLabel">
-      <segment>
-        <source>Formation</source>
-        <target>Training</target>
-      </segment>
-    </unit>
     <unit id="contactFormSubjectAccess">
       <segment>
-        <source>Demande d&apos;accès application</source>
+        <source>Demande d’accès application</source>
         <target>App access request</target>
       </segment>
     </unit>
     <unit id="contactAccessAppGeneric">
       <segment>
-        <source>l&apos;application <ph id="0" equiv="app" disp="normalizedApp"/></source>
+        <source>l’application <ph id="0" equiv="app" disp="normalizedApp"/></source>
         <target>the <ph id="0" equiv="app" disp="normalizedApp"/> app</target>
       </segment>
     </unit>
     <unit id="contactAccessAppTeacher">
       <segment>
-        <source>l&apos;espace formateur</source>
+        <source>l’espace formateur</source>
         <target>the teacher space</target>
       </segment>
     </unit>
     <unit id="contactAccessMessage">
       <segment>
-        <source>Bonjour Tim, je souhaite un accès à <ph id="0" equiv="appLabel" disp="appLabel"/> . Pouvez-vous m&apos;expliquer les modalités ? Merci.</source>
-        <target>Hi Tim, I&apos;d like to get access to <ph id="0" equiv="appLabel" disp="appLabel"/> . Could you explain how it works? Thanks.</target>
+        <source>Bonjour Tim, je souhaite un accès à <ph id="0" equiv="appLabel" disp="appLabel"/> . Pouvez-vous m’expliquer les modalités ? Merci.</source>
+        <target>Hi Tim, I’d like to get access to <ph id="0" equiv="appLabel" disp="appLabel"/> . Could you explain how it works? Thanks.</target>
       </segment>
     </unit>
     <unit id="slideReflectionSave">
@@ -2181,15 +1683,6 @@
     </unit>
     <unit id="slideReflectionSaveFailed"><segment><source>Non enregistrée : réessayez.</source><target>Not saved: try again.</target></segment></unit>
 
-    <unit id="offerFaqKicker">
-      <notes>
-        <note category="location">src/app/features/offer/offer.component.ts:223</note>
-      </notes>
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
-      </segment>
-    </unit>
     <unit id="offerFaqTitle">
       <notes>
         <note category="location">src/app/features/offer/offer.component.ts:226</note>
@@ -2214,7 +1707,7 @@
       </notes>
       <segment>
         <source>Basé à Bordeaux, je travaille avec des clients partout en France, à distance comme en présentiel selon les besoins. La proximité humaine ne dépend pas de la géographie.</source>
-        <target>Based in Bordeaux, I work with clients all over France, remotely or on site as needed. Human closeness doesn't depend on geography.</target>
+        <target>Based in Bordeaux, I work with clients all over France, remotely or on site as needed. Human closeness doesn’t depend on geography.</target>
       </segment>
     </unit>
     <unit id="offerCtaPrimary">
@@ -2231,7 +1724,7 @@
         <note category="location">src/app/features/offer/offer.component.ts:260</note>
       </notes>
       <segment>
-        <source>Voir les réalisations</source>
+        <source>Voir les travaux</source>
         <target>See the work</target>
       </segment>
     </unit>
@@ -2240,7 +1733,7 @@
         <note category="location">src/app/features/presentation/presentation.component.html:39,46</note>
       </notes>
       <segment>
-        <source> J&apos;ai d&apos;abord managé des équipes pendant six ans chez Decathlon. Le terrain, les gens, les priorités. Puis je me suis reconverti au code — en gardant cette obsession : <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong
+        <source> J’ai d’abord managé des équipes pendant six ans chez Decathlon. Le terrain, les gens, les priorités. Puis je me suis reconverti au code — en gardant cette obsession : <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong
           &gt;" dispEnd="&lt;/strong
         &gt;">comprendre le besoin réel avant de produire quoi que ce soit.</pc></source>
         <target> I first managed teams for six years at Decathlon. The field, the people, the priorities. Then I retrained into code — keeping this obsession: <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong
@@ -2250,7 +1743,7 @@
     </unit>
     <unit id="presentationIntroP2">
       <segment>
-        <source> Aujourd&apos;hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L&apos;IA m&apos;aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
+        <source> Aujourd’hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L’IA m’aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
         <target> Today I build websites and apps that real customers use every day, with the same standards: a test before every change, nothing goes live without review. AI helps me move faster, every day — never in place of judgement. </target>
       </segment>
     </unit>
@@ -2259,8 +1752,8 @@
         <note category="location">src/app/features/presentation/presentation.component.html:53,56</note>
       </notes>
       <segment>
-        <source> Je crois aux outils qui <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">durent</pc>, aux interfaces qu&apos;on comprend sans manuel, et à une relation humaine qui ne s&apos;arrête pas à la livraison. Mon passé de manager n&apos;a pas disparu : il guide chaque cadrage. </source>
-        <target> I believe in tools that <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">last</pc>, in interfaces you grasp without a manual, and in a human relationship that doesn't stop at delivery. My past as a manager hasn't vanished: it guides every scoping. </target>
+        <source> Je crois aux outils qui <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">durent</pc>, aux interfaces qu’on comprend sans manuel, et à une relation humaine qui ne s’arrête pas à la livraison. Mon passé de manager n’a pas disparu : il guide chaque cadrage. </source>
+        <target> I believe in tools that <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">last</pc>, in interfaces you grasp without a manual, and in a human relationship that doesn’t stop at delivery. My past as a manager hasn’t vanished: it guides every scoping. </target>
       </segment>
     </unit>
     <unit id="presentationSkillsHeading">
@@ -2277,7 +1770,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:142</note>
       </notes>
       <segment>
-        <source>Tim Moyence, fondateur d&apos;Asili Design</source>
+        <source>Tim Moyence, fondateur d’Asili Design</source>
         <target>Tim Moyence, founder of Asili Design</target>
       </segment>
     </unit>
@@ -2297,15 +1790,6 @@
       <segment>
         <source> Quelques jalons,<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/>racontés simplement. </source>
         <target> A few milestones,<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/>told simply. </target>
-      </segment>
-    </unit>
-    <unit id="presentationHeroKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:94</note>
-      </notes>
-      <segment>
-        <source>Le fondateur</source>
-        <target>The founder</target>
       </segment>
     </unit>
     <unit id="presentationHeroLead">
@@ -2367,8 +1851,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:124</note>
       </notes>
       <segment>
-        <source>Formateur · Ipac &amp; EPSI</source>
-        <target>Trainer · Ipac &amp; EPSI</target>
+        <source>Formateur · Ipac, 2024–2026</source>
+        <target>Trainer · Ipac, 2024–2026</target>
       </segment>
     </unit>
     <unit id="presentationHeroMeta5Key">
@@ -2385,8 +1869,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:128</note>
       </notes>
       <segment>
-        <source>Nouveaux projets · 2026</source>
-        <target>New projects · 2026</target>
+        <source>Ouvert aux nouveaux projets</source>
+        <target>Open to new projects</target>
       </segment>
     </unit>
     <unit id="presentationIntroSignature">
@@ -2396,15 +1880,6 @@
       <segment>
         <source>— Tim Moyence, Asili Design</source>
         <target>— Tim Moyence, Asili Design</target>
-      </segment>
-    </unit>
-    <unit id="presentationSkillsKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:143</note>
-      </notes>
-      <segment>
-        <source>Compétences &amp; approche</source>
-        <target>Skills &amp; approach</target>
       </segment>
     </unit>
     <unit id="presentationSkill1Title">
@@ -2457,7 +1932,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:165</note>
       </notes>
       <segment>
-        <source>L&apos;IA comme levier, pas comme gadget. J&apos;intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.</source>
+        <source>L’IA comme levier, pas comme gadget. J’intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.</source>
         <target>AI as a lever, not a gadget. I integrate automations and assistants that save real time — under human control, always.</target>
       </segment>
     </unit>
@@ -2516,15 +1991,6 @@
       <segment>
         <source>Référencement</source>
         <target>Search visibility</target>
-      </segment>
-    </unit>
-    <unit id="presentationAiMethodKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:189</note>
-      </notes>
-      <segment>
-        <source>Ma manière de travailler avec l&apos;IA</source>
-        <target>How I work with AI</target>
       </segment>
     </unit>
     <unit id="presentationAiMethodLead">
@@ -2613,17 +2079,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:226</note>
       </notes>
       <segment>
-        <source>La règle d&apos;or — la même que dans mes formations</source>
+        <source>La règle d’or — la même que dans mes formations</source>
         <target>The golden rule — the same one as in my training courses</target>
-      </segment>
-    </unit>
-    <unit id="presentationTimelineKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:231</note>
-      </notes>
-      <segment>
-        <source>Le parcours</source>
-        <target>The journey</target>
       </segment>
     </unit>
     <unit id="presentationTimelineHeadLink">
@@ -2631,182 +2088,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:234</note>
       </notes>
       <segment>
-        <source>Voir mes réalisations</source>
-        <target>View my work</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:239</note>
-      </notes>
-      <segment>
-        <source>2026 →</source>
-        <target>2026 →</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:240</note>
-      </notes>
-      <segment>
-        <source>Asili Design &amp; projets actifs</source>
-        <target>Asili Design &amp; active projects</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Desc">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:241</note>
-      </notes>
-      <segment>
-        <source>Le studio sous sa forme actuelle, plus un chantier très actif : &lt;strong&gt;Musaium / InnovMind&lt;/strong&gt; (médiation culturelle IA pour musées).</source>
-        <target>The studio in its current form, plus one very active build: &lt;strong&gt;Musaium / InnovMind&lt;/strong&gt; (AI cultural mediation for museums).</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Tag2">
-      <segment>
-        <source>Musées</source>
-        <target>Museums</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Tag3">
-      <segment>
-        <source>IA</source>
-        <target>AI</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:249</note>
-      </notes>
-      <segment>
-        <source>2025</source>
-        <target>2025</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:250</note>
-      </notes>
-      <segment>
-        <source>Une base commune à plusieurs outils</source>
-        <target>One shared base for several tools</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Desc">
-      <segment>
-        <source>Un même socle fait tourner plusieurs outils en ligne : le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.</source>
-        <target>One shared base runs several online tools: the free diagnosis and the training courses, with personal accounts, respect for your data and free resources.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Tag1">
-      <segment>
-        <source>Plusieurs outils</source>
-        <target>Several tools</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Tag2">
-      <segment>
-        <source>En ligne</source>
-        <target>Online</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:258</note>
-      </notes>
-      <segment>
-        <source>2023</source>
-        <target>2023</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:259</note>
-      </notes>
-      <segment>
-        <source>Reconversion au code</source>
-        <target>Retraining into code</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Desc">
-      <segment>
-        <source>Du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.</source>
-        <target>From management to development, with high standards from day one: a test before every change, automated releases. Also a trainer at Ipac and EPSI.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag1">
-      <segment>
-        <source>Exigence</source>
-        <target>High standards</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag2">
-      <segment>
-        <source>Tests</source>
-        <target>Tests</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag3">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:264</note>
-      </notes>
-      <segment>
-        <source>Formateur</source>
-        <target>Trainer</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:268</note>
-      </notes>
-      <segment>
-        <source>2017–23</source>
-        <target>2017–23</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:269</note>
-      </notes>
-      <segment>
-        <source>Manager chez Decathlon</source>
-        <target>Manager at Decathlon</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Desc">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:270</note>
-      </notes>
-      <segment>
-        <source>Six ans sur le terrain : animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.</source>
-        <target>Six years on the ground: leading a team, setting priorities, deciding. The raw material of how I frame a project today.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Tag1">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:272</note>
-      </notes>
-      <segment>
-        <source>Équipe</source>
-        <target>Team</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Tag2">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:273</note>
-      </notes>
-      <segment>
-        <source>Terrain</source>
-        <target>On the ground</target>
-      </segment>
-    </unit>
-    <unit id="presentationFaqKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:281</note>
-      </notes>
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
+        <source>Voir mes travaux</source>
+        <target>See my work</target>
       </segment>
     </unit>
     <unit id="presentationFaqTitle">
@@ -2815,7 +2098,7 @@
       </notes>
       <segment>
         <source>Ce qu’on me demande souvent.</source>
-        <target>What I'm often asked.</target>
+        <target>What I’m often asked.</target>
       </segment>
     </unit>
     <unit id="presentationFaq1Q">
@@ -2832,8 +2115,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:290</note>
       </notes>
       <segment>
-        <source>Absolument — c&apos;est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n&apos;avez pas besoin de comprendre le code pour piloter un bon projet.</source>
-        <target>Absolutely — it's even my favourite ground. I translate the technical into clear decisions, without jargon. You don't need to understand the code to steer a good project.</target>
+        <source>Absolument — c’est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n’avez pas besoin de comprendre le code pour piloter un bon projet.</source>
+        <target>Absolutely — it’s even my favourite ground. I translate the technical into clear decisions, without jargon. You don’t need to understand the code to steer a good project.</target>
       </segment>
     </unit>
     <unit id="presentationFaq2Q">
@@ -2850,7 +2133,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:294</note>
       </notes>
       <segment>
-        <source>Des interventions ciblées aux projets structurants, en passant par l&apos;accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.</source>
+        <source>Des interventions ciblées aux projets structurants, en passant par l’accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.</source>
         <target>From targeted interventions to structuring projects, by way of long-term support. The scope is defined around your real need, not a fixed catalogue.</target>
       </segment>
     </unit>
@@ -2859,7 +2142,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:297</note>
       </notes>
       <segment>
-        <source>L&apos;IA est-elle obligatoire dans vos projets ?</source>
+        <source>L’IA est-elle obligatoire dans vos projets ?</source>
         <target>Is AI mandatory in your projects?</target>
       </segment>
     </unit>
@@ -2868,7 +2151,7 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:298</note>
       </notes>
       <segment>
-        <source>Jamais. L&apos;IA est un levier parmi d&apos;autres. Si elle apporte une valeur mesurable, on l&apos;intègre proprement. Sinon, on s&apos;en passe — la sobriété est une qualité.</source>
+        <source>Jamais. L’IA est un levier parmi d’autres. Si elle apporte une valeur mesurable, on l’intègre proprement. Sinon, on s’en passe — la sobriété est une qualité.</source>
         <target>Never. AI is one lever among others. If it brings measurable value, we integrate it cleanly. Otherwise, we do without — restraint is a quality.</target>
       </segment>
     </unit>
@@ -2890,22 +2173,13 @@
         <target>With a conversation. Describe your situation via the contact page; I get back to you with an honest take and a scoping proposal — not a generic quote.</target>
       </segment>
     </unit>
-    <unit id="presentationCtaKicker">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:309</note>
-      </notes>
-      <segment>
-        <source>On en parle ?</source>
-        <target>Shall we talk?</target>
-      </segment>
-    </unit>
     <unit id="presentationCtaTitle">
       <notes>
         <note category="location">src/app/features/presentation/presentation.component.ts:312</note>
       </notes>
       <segment>
         <source>Votre projet mérite d’être clarifié avant d’être construit.</source>
-        <target>Your project deserves to be clarified before it's built.</target>
+        <target>Your project deserves to be clarified before it’s built.</target>
       </segment>
     </unit>
     <unit id="presentationCtaPrimary">
@@ -2918,91 +2192,6 @@
       </segment>
     </unit>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <unit id="projetsMethodHeading">
       <notes>
         <note category="location">src/app/features/projets/projets.component.html:27,30</note>
@@ -3010,16 +2199,6 @@
       <segment>
         <source>Chaque projet suit la même logique : <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">clarté d’abord</pc>.</source>
         <target>Every project follows the same logic: <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">clarity first</pc>.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsHeroKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:51</note>
-      </notes>
-      <segment>
-        <source>Réalisations</source>
-        <target>Work</target>
       </segment>
     </unit>
 
@@ -3034,86 +2213,8 @@
         <note category="location">src/app/features/projets/projets.component.ts:54</note>
       </notes>
       <segment>
-        <source>Chaque projet part d&apos;un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.</source>
+        <source>Chaque projet part d’un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.</source>
         <target>Every project starts from a real need and ends with a tool that lasts. Here is web, business and AI work built on real-world situations.</target>
-      </segment>
-    </unit>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <unit id="projetsMethodKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:186</note>
-      </notes>
-      <segment>
-        <source>Le fil rouge</source>
-        <target>The common thread</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsMethodStep1Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:196</note>
-      </notes>
-      <segment>
-        <source>— Clarifier</source>
-        <target>— Clarify</target>
       </segment>
     </unit>
 
@@ -3137,16 +2238,6 @@
       </segment>
     </unit>
 
-    <unit id="projetsMethodStep2Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:202</note>
-      </notes>
-      <segment>
-        <source>— Construire</source>
-        <target>— Build</target>
-      </segment>
-    </unit>
-
     <unit id="projetsMethodStep2Title">
       <notes>
         <note category="location">src/app/features/projets/projets.component.ts:203</note>
@@ -3167,16 +2258,6 @@
       </segment>
     </unit>
 
-    <unit id="projetsMethodStep3Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:208</note>
-      </notes>
-      <segment>
-        <source>— Tester</source>
-        <target>— Test</target>
-      </segment>
-    </unit>
-
     <unit id="projetsMethodStep3Title">
       <notes>
         <note category="location">src/app/features/projets/projets.component.ts:209</note>
@@ -3192,18 +2273,8 @@
         <note category="location">src/app/features/projets/projets.component.ts:210</note>
       </notes>
       <segment>
-        <source>Confronter à l&apos;usage, mesurer, ajuster.</source>
+        <source>Confronter à l’usage, mesurer, ajuster.</source>
         <target>Confront real usage, measure, adjust.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsMethodStep4Index">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:214</note>
-      </notes>
-      <segment>
-        <source>— Évoluer</source>
-        <target>— Evolve</target>
       </segment>
     </unit>
 
@@ -3222,18 +2293,8 @@
         <note category="location">src/app/features/projets/projets.component.ts:216</note>
       </notes>
       <segment>
-        <source>L&apos;outil grandit avec vous.</source>
+        <source>L’outil grandit avec vous.</source>
         <target>The tool grows with you.</target>
-      </segment>
-    </unit>
-
-    <unit id="projetsCtaKicker">
-      <notes>
-        <note category="location">src/app/features/projets/projets.component.ts:223</note>
-      </notes>
-      <segment>
-        <source>Un projet en tête ?</source>
-        <target>Got a project in mind?</target>
       </segment>
     </unit>
 
@@ -3243,7 +2304,7 @@
       </notes>
       <segment>
         <source>Racontez-moi votre situation. On verra ce qui mérite d’être construit.</source>
-        <target>Tell me about your situation. We'll see what's worth building.</target>
+        <target>Tell me about your situation. We’ll see what’s worth building.</target>
       </segment>
     </unit>
 
@@ -3311,7 +2372,7 @@
         <note category="location">src/app/features/auth/connexion/auth.component.html:399,402</note>
       </notes>
       <segment>
-        <source> J&apos;accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">conditions</pc> &amp; la <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/privacy&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">confidentialité</pc></source>
+        <source> J’accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">conditions</pc> &amp; la <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/privacy&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">confidentialité</pc></source>
         <target> I accept the <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/terms&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">terms</pc> &amp; the <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a routerLink=&quot;/privacy&quot; class=&quot;auth-link&quot;&gt;" dispEnd="&lt;/a&gt;">privacy policy</pc></target>
       </segment>
     </unit>
@@ -3351,15 +2412,6 @@
         <target>No account yet?</target>
       </segment>
     </unit>
-    <unit id="authAsideLoginKicker">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:25,26</note>
-      </notes>
-      <segment>
-        <source>Bon retour</source>
-        <target>Welcome back</target>
-      </segment>
-    </unit>
     <unit id="authAsideLoginSub">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:30,33</note>
@@ -3376,15 +2428,6 @@
       <segment>
         <source> Reprenez là où vous <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">vous étiez arrêté</pc>. </source>
         <target> Pick up right where you <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">left off</pc>. </target>
-      </segment>
-    </unit>
-    <unit id="authAsideQuote">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:35,37</note>
-      </notes>
-      <segment>
-        <source>« Clarifier avant de construire »</source>
-        <target>"Clarify before building"</target>
       </segment>
     </unit>
     <unit id="cookieBannerRegion">
@@ -3423,15 +2466,6 @@
         <target> Got it </target>
       </segment>
     </unit>
-    <unit id="authAsideRegisterKicker">
-      <notes>
-        <note category="location">src/app/features/auth/connexion/auth.component.html:16,17</note>
-      </notes>
-      <segment>
-        <source>Bienvenue</source>
-        <target>Welcome</target>
-      </segment>
-    </unit>
     <unit id="authAsideRegisterSub">
       <notes>
         <note category="location">src/app/features/auth/connexion/auth.component.html:21,24</note>
@@ -3446,17 +2480,8 @@
         <note category="location">src/app/features/auth/connexion/auth.component.html:18,20</note>
       </notes>
       <segment>
-        <source> Un compte, <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">tout l&apos;écosystème</pc> Asili. </source>
+        <source> Un compte, <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">tout l’écosystème</pc> Asili. </source>
         <target> One account, <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the whole Asili ecosystem</pc>. </target>
-      </segment>
-    </unit>
-    <unit id="authForgotAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Sécurité</source>
-        <target>Security</target>
       </segment>
     </unit>
     <unit id="authForgotAsideSub">
@@ -3465,7 +2490,7 @@
       </notes>
       <segment>
         <source> Entrez votre email : on vous envoie un lien sécurisé pour reprendre la main. </source>
-        <target> Enter your email: we&apos;ll send you a secure link to take back control. </target>
+        <target> Enter your email: we’ll send you a secure link to take back control. </target>
       </segment>
     </unit>
     <unit id="authForgotAsideTitle">
@@ -3486,15 +2511,6 @@
         <target>Email <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">sent</pc></target>
       </segment>
     </unit>
-    <unit id="authForgotSub">
-      <notes>
-        <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:53,56</note>
-      </notes>
-      <segment>
-        <source> Entrez votre email, on vous envoie un lien de réinitialisation. </source>
-        <target> Enter your email, we&apos;ll send you a reset link. </target>
-      </segment>
-    </unit>
     <unit id="authForgotTitle">
       <notes>
         <note category="location">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.html:51,52</note>
@@ -3513,15 +2529,6 @@
         <target>or by email</target>
       </segment>
     </unit>
-    <unit id="authResetAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:13,14</note>
-      </notes>
-      <segment>
-        <source>Sécurité</source>
-        <target>Security</target>
-      </segment>
-    </unit>
     <unit id="authResetAsideSub">
       <notes>
         <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:18,21</note>
@@ -3537,7 +2544,7 @@
       </notes>
       <segment>
         <source> Un mot de passe <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">solide</pc>, et c’est reparti. </source>
-        <target> A <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">strong</pc> password, and you&apos;re back on track. </target>
+        <target> A <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">strong</pc> password, and you’re back on track. </target>
       </segment>
     </unit>
     <unit id="authResetConfirmHint">
@@ -3567,15 +2574,6 @@
         <target>Log in</target>
       </segment>
     </unit>
-    <unit id="authResetSub">
-      <notes>
-        <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:50,53</note>
-      </notes>
-      <segment>
-        <source> Choisissez-en un solide. Il protège vos accès. </source>
-        <target> Choose a strong one. It protects your access. </target>
-      </segment>
-    </unit>
     <unit id="authResetTitle">
       <notes>
         <note category="location">src/app/features/auth/reinitialisation/reset-password.component.html:48,49</note>
@@ -3585,22 +2583,13 @@
         <target>New <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">password</pc></target>
       </segment>
     </unit>
-    <unit id="authVerifyAsideKicker">
-      <notes>
-        <note category="location">src/app/features/auth/verification/verify-email.component.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Vérification</source>
-        <target>Verification</target>
-      </segment>
-    </unit>
     <unit id="authVerifyAsideSub">
       <notes>
         <note category="location">src/app/features/auth/verification/verify-email.component.html:19,22</note>
       </notes>
       <segment>
         <source> On confirme votre adresse email : votre espace personnel vous attend juste après. </source>
-        <target> We&apos;re confirming your email address: your personal space is waiting right after. </target>
+        <target> We’re confirming your email address: your personal space is waiting right after. </target>
       </segment>
     </unit>
     <unit id="authVerifyAsideTitle">
@@ -3650,7 +2639,7 @@
     </unit>
     <unit id="privacyBaseBody">
       <segment>
-        <source> Le traitement repose, selon les cas, sur l&apos;exécution d&apos;un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
+        <source> Le traitement repose, selon les cas, sur l’exécution d’un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
         <target>Processing relies, depending on the case, on performance of a contract (your purchase), your consent (newsletter), or our legitimate interest (marking course workshops, security and proper operation of the site).</target>
       </segment>
     </unit>
@@ -3695,7 +2684,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:31,34</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données techniques de la demande</pc> : l&apos;adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d&apos;audit. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données techniques de la demande</pc> : l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d’audit. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Technical request data</pc>: the IP address, the browser (user-agent) and the referring page (referer), recorded with each contact message and each audit request. </target>
       </segment>
     </unit>
@@ -3704,7 +2693,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:36,39</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données de sécurité</pc> : à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l&apos;adresse IP, le navigateur (user-agent) et une empreinte non réversible de l&apos;email saisi, inscrits au journal du serveur ; l&apos;adresse IP et le navigateur d&apos;une requête jugée suspecte. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données de sécurité</pc> : à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l’adresse IP, le navigateur (user-agent) et une empreinte non réversible de l’email saisi, inscrits au journal du serveur ; l’adresse IP et le navigateur d’une requête jugée suspecte. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Security data</pc>: for each sign-in or security event on your account, successful or not, the IP address, the browser (user-agent) and a non-reversible fingerprint of the email entered, written to the server log; the IP address and browser of a request flagged as suspicious. </target>
       </segment>
     </unit>
@@ -3713,7 +2702,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:40,43</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Journal d&apos;accès</pc> : pour chaque requête adressée au serveur, l&apos;adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Journal d’accès</pc> : pour chaque requête adressée au serveur, l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Access log</pc>: for each request sent to the server, the IP address, the browser (user-agent) and the referring page (referer), written to the server log. </target>
       </segment>
     </unit>
@@ -3722,13 +2711,13 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:46,52</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données des séances de cours</pc> : le prénom, le nom et l&apos;adresse email saisis pour rejoindre une séance ; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d&apos;énigme, vos scores et votre progression par notion ; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Données des séances de cours</pc> : le prénom, le nom et l’adresse email saisis pour rejoindre une séance ; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d’énigme, vos scores et votre progression par notion ; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Class session data</pc>: the first name, last name and email address entered to join a session; your answers to questions, with how long they took, and to polls, your work, your puzzle attempts, your scores and your progress per concept; the record of incidents during the session (tab hidden, window left, copy attempt, paste attempt, context menu opened, shortcut blocked, developer tools suspected, page left or reloaded, answer too fast), with their time and context, which the trainer sees in the session summary. </target>
       </segment>
     </unit>
     <unit id="privacyCollecteItem3">
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Mesure d&apos;audience</pc> : aucune pour l&apos;instant, le site ne collecte aucune statistique de navigation. Seule exception : les formations comptent, par jour et par question, les cas refaits et les réponses justes avant et après, sans savoir de qui il s’agit. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Mesure d’audience</pc> : aucune pour l’instant, le site ne collecte aucune statistique de navigation. Seule exception : les formations comptent, par jour et par question, les cas refaits et les réponses justes avant et après, sans savoir de qui il s’agit. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Audience measurement</pc>: none for now, the site collects no browsing statistics. One exception: the courses count, per day and per question, the cases redone and the right answers before and after, without knowing who is behind them.</target>
       </segment>
     </unit>
@@ -3755,7 +2744,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:109,114</note>
       </notes>
       <segment>
-        <source> L&apos;adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d&apos;audit sont effacés 6 mois après ; les sauvegardes de la base, gardées 6 mois au plus, peuvent les contenir jusque-là. Les journaux du serveur tournent et n&apos;en gardent que les dernières requêtes. </source>
+        <source> L’adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d’audit sont effacés 6 mois après ; les sauvegardes de la base, gardées 6 mois au plus, peuvent les contenir jusque-là. Les journaux du serveur tournent et n’en gardent que les dernières requêtes. </source>
         <target> The IP address, browser and referring page recorded with a contact message or an audit request are erased after 6 months; database backups, kept for 6 months at most, may contain them until then. Server logs rotate and keep only the latest requests. </target>
       </segment>
     </unit>
@@ -3800,7 +2789,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:141,145</note>
       </notes>
       <segment>
-        <source> Ce site n&apos;utilise que des cookies et un stockage local strictement nécessaires à son fonctionnement. Aucun ne mesure votre audience ni ne sert à la publicité : ils ne demandent donc pas votre consentement. </source>
+        <source> Ce site n’utilise que des cookies et un stockage local strictement nécessaires à son fonctionnement. Aucun ne mesure votre audience ni ne sert à la publicité : ils ne demandent donc pas votre consentement. </source>
         <target> This site only uses cookies and local storage that are strictly necessary for it to work. None of them measures your visits or serves advertising, so they do not require your consent. </target>
       </segment>
     </unit>
@@ -3809,7 +2798,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:147,150</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Session du compte</pc> : un cookie sécurisé, illisible par les scripts, garde votre connexion à l&apos;espace formateur pendant 30 jours au plus. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Session du compte</pc> : un cookie sécurisé, illisible par les scripts, garde votre connexion à l’espace formateur pendant 30 jours au plus. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Account session</pc>: a secure cookie, unreadable by scripts, keeps you signed in to the trainer area for 30 days at most. </target>
       </segment>
     </unit>
@@ -3818,7 +2807,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:151,154</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Séance de cours</pc> : le poste garde votre identité de séance (prénom, nom, e-mail et secret qui vous rend votre place), vos brouillons et les réponses en attente de réseau jusqu&apos;à la fin de la séance ; si vous quittez la page avant, votre identité s&apos;efface au plus tard 12 heures après votre dernière action. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Séance de cours</pc> : le poste garde votre identité de séance (prénom, nom, e-mail et secret qui vous rend votre place), vos brouillons et les réponses en attente de réseau jusqu’à la fin de la séance ; si vous quittez la page avant, votre identité s’efface au plus tard 12 heures après votre dernière action. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Class session</pc>: the device keeps your session identity (first name, last name, email and the secret that gives you back your seat), your drafts and the answers waiting for the network until the session ends; if you leave the page earlier, your identity is erased at the latest 12 hours after your last action. </target>
       </segment>
     </unit>
@@ -3827,7 +2816,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:155,158</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Bandeau d&apos;information</pc> : le poste retient que vous l&apos;avez lu, jusqu&apos;à la prochaine mise à jour de cette politique. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Bandeau d’information</pc> : le poste retient que vous l’avez lu, jusqu’à la prochaine mise à jour de cette politique. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Information banner</pc>: the device remembers that you have read it, until the next update of this policy. </target>
       </segment>
     </unit>
@@ -3845,7 +2834,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:122,125</note>
       </notes>
       <segment>
-        <source> Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de portabilité et d&apos;opposition sur vos données. </source>
+        <source> Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, de portabilité et d’opposition sur vos données. </source>
         <target> In accordance with the GDPR, you have a right of access, rectification, erasure, portability and objection regarding your data. </target>
       </segment>
     </unit>
@@ -3908,7 +2897,7 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:102,105</note>
       </notes>
       <segment>
-        <source> Nous ne vendons ni ne louons vos données. Elles peuvent être traitées par des prestataires techniques de confiance (hébergement, paiement, envoi d&apos;emails), strictement pour fournir le service, et situés dans l&apos;Union européenne autant que possible. </source>
+        <source> Nous ne vendons ni ne louons vos données. Elles peuvent être traitées par des prestataires techniques de confiance (hébergement, paiement, envoi d’emails), strictement pour fournir le service, et situés dans l’Union européenne autant que possible. </source>
         <target> We neither sell nor rent your data. It may be processed by trusted technical providers (hosting, payment, email sending), strictly to deliver the service, and located within the European Union as much as possible. </target>
       </segment>
     </unit>
@@ -3926,8 +2915,8 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:37,41</note>
       </notes>
       <segment>
-        <source> La même exigence guide notre rapport à vos données que notre travail : <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">clarté et sobriété</pc>. On ne collecte que ce qui est utile, on l&apos;explique simplement, et on ne le partage pas pour de la publicité. </source>
-        <target> The same standard guides our relationship with your data as our work: <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">clarity and restraint</pc>. We only collect what is useful, we explain it simply, and we don&apos;t share it for advertising. </target>
+        <source> La même exigence guide notre rapport à vos données que notre travail : <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">clarté et sobriété</pc>. On ne collecte que ce qui est utile, on l’explique simplement, et on ne le partage pas pour de la publicité. </source>
+        <target> The same standard guides our relationship with your data as our work: <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">clarity and restraint</pc>. We only collect what is useful, we explain it simply, and we don’t share it for advertising. </target>
       </segment>
     </unit>
     <unit id="privacyPrincipeNote">
@@ -4061,13 +3050,13 @@
         <note category="location">src/app/features/annexes/privacy/privacy.component.html:64,67</note>
       </notes>
       <segment>
-        <source> Suivre vos apprentissages pendant et après une séance de cours, et garantir l&apos;intégrité d&apos;une évaluation. </source>
+        <source> Suivre vos apprentissages pendant et après une séance de cours, et garantir l’intégrité d’une évaluation. </source>
         <target> Follow your learning during and after a class session, and safeguard the integrity of an assessment. </target>
       </segment>
     </unit>
     <unit id="privacyUsageItem2">
       <segment>
-        <source>Vous envoyer le rapport d&apos;audit demandé.</source>
+        <source>Vous envoyer le rapport d’audit demandé.</source>
         <target>Send you the audit report you asked for.</target>
       </segment>
     </unit>
@@ -4105,15 +3094,6 @@
       <segment>
         <source>3. Usage des données</source>
         <target>3. Data use</target>
-      </segment>
-    </unit>
-    <unit id="profileBadge">
-      <notes>
-        <note category="location">src/app/features/profile/profile.component.html:19,22</note>
-      </notes>
-      <segment>
-        <source>Espace personnel</source>
-        <target>Personal space</target>
       </segment>
     </unit>
     <unit id="profileChangePasswordSub">
@@ -4166,7 +3146,7 @@
         <note category="location">src/app/features/profile/profile.component.html:486,488</note>
       </notes>
       <segment>
-        <source> Gérez votre accès à l&apos;écosystème Asili. </source>
+        <source> Gérez votre accès à l’écosystème Asili. </source>
         <target> Manage your access to the Asili ecosystem. </target>
       </segment>
     </unit>
@@ -4256,7 +3236,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:46,49</note>
       </notes>
       <segment>
-        <source>. L&apos;hébergement est assuré par un prestataire situé dans l&apos;Union européenne.</source>
+        <source>. L’hébergement est assuré par un prestataire situé dans l’Union européenne.</source>
         <target>. Hosting is provided by a provider located within the European Union.</target>
       </segment>
     </unit>
@@ -4283,7 +3263,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:55,58</note>
       </notes>
       <segment>
-        <source> Les présentes conditions régissent l&apos;utilisation du site et l&apos;accès aux prestations proposées : services de développement et de conseil, formations en ligne et ressources gratuites. </source>
+        <source> Les présentes conditions régissent l’utilisation du site et l’accès aux prestations proposées : services de développement et de conseil, formations en ligne et ressources gratuites. </source>
         <target> These terms govern the use of the site and access to the services offered: development and consulting services, online training and free resources. </target>
       </segment>
     </unit>
@@ -4310,7 +3290,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:95,98</note>
       </notes>
       <segment>
-        <source> Les formations premium sont réglées en paiement unique, sécurisé. L&apos;accès est ouvert dès confirmation du règlement et reste disponible sans limite de durée, sauf cas de force majeure. </source>
+        <source> Les formations premium sont réglées en paiement unique, sécurisé. L’accès est ouvert dès confirmation du règlement et reste disponible sans limite de durée, sauf cas de force majeure. </source>
         <target> Premium training is paid in a single, secure payment. Access is granted as soon as payment is confirmed and remains available indefinitely, except in cases of force majeure. </target>
       </segment>
     </unit>
@@ -4337,7 +3317,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:122,125</note>
       </notes>
       <segment>
-        <source> L&apos;ensemble des contenus du site — textes, visuels, code, supports de formation — est protégé par le droit de la propriété intellectuelle. Toute reproduction ou diffusion non autorisée est interdite. </source>
+        <source> L’ensemble des contenus du site — textes, visuels, code, supports de formation — est protégé par le droit de la propriété intellectuelle. Toute reproduction ou diffusion non autorisée est interdite. </source>
         <target> All the content on the site — text, visuals, code, training materials — is protected by intellectual property law. Any unauthorized reproduction or distribution is prohibited. </target>
       </segment>
     </unit>
@@ -4346,7 +3326,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:127,130</note>
       </notes>
       <segment>
-        <source> L&apos;accès à une formation vous confère un droit d&apos;usage personnel, et non un droit de revente ou de rediffusion. </source>
+        <source> L’accès à une formation vous confère un droit d’usage personnel, et non un droit de revente ou de rediffusion. </source>
         <target> Access to a training course grants you a personal right of use, not a right of resale or redistribution. </target>
       </segment>
     </unit>
@@ -4364,7 +3344,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:135,138</note>
       </notes>
       <segment>
-        <source> Asili Design met tout en œuvre pour fournir des contenus fiables et à jour. Les résultats d&apos;une formation ou d&apos;un audit dépendent toutefois de leur mise en application par chacun ; aucune garantie de résultat chiffré n&apos;est donnée. </source>
+        <source> Asili Design met tout en œuvre pour fournir des contenus fiables et à jour. Les résultats d’une formation ou d’un audit dépendent toutefois de leur mise en application par chacun ; aucune garantie de résultat chiffré n’est donnée. </source>
         <target> Asili Design does everything possible to provide reliable and up-to-date content. The results of a training course or an audit depend, however, on how each person applies them; no guarantee of a specific result is given. </target>
       </segment>
     </unit>
@@ -4373,7 +3353,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:141,144</note>
       </notes>
       <segment>
-        <source> Le site peut contenir des liens vers des ressources externes, sur lesquelles nous n&apos;exerçons aucun contrôle. </source>
+        <source> Le site peut contenir des liens vers des ressources externes, sur lesquelles nous n’exerçons aucun contrôle. </source>
         <target> The site may contain links to external resources, over which we have no control. </target>
       </segment>
     </unit>
@@ -4391,7 +3371,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:108,111</note>
       </notes>
       <segment>
-        <source> Conformément à la réglementation applicable, vous disposez d&apos;un délai de <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">14 jours</pc> pour vous rétracter d&apos;un achat de formation, sans avoir à vous justifier. </source>
+        <source> Conformément à la réglementation applicable, vous disposez d’un délai de <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">14 jours</pc> pour vous rétracter d’un achat de formation, sans avoir à vous justifier. </source>
         <target> In accordance with the applicable regulations, you have a period of <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">14 days</pc> to withdraw from a training purchase, without having to justify it. </target>
       </segment>
     </unit>
@@ -4418,7 +3398,7 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:68,71</note>
       </notes>
       <segment>
-        <source> Les <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">services</pc> (interventions, projets, accompagnement) font l&apos;objet d&apos;un cadrage et d&apos;un devis spécifiques, établis après échange. Aucun engagement n&apos;est pris sans accord écrit mutuel. </source>
+        <source> Les <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">services</pc> (interventions, projets, accompagnement) font l’objet d’un cadrage et d’un devis spécifiques, établis après échange. Aucun engagement n’est pris sans accord écrit mutuel. </source>
         <target> <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Services</pc> (engagements, projects, support) are subject to a specific scoping and quote, drawn up after discussion. No commitment is made without mutual written agreement. </target>
       </segment>
     </unit>
@@ -4436,13 +3416,13 @@
         <note category="location">src/app/features/annexes/terms/terms.component.html:79,81</note>
       </notes>
       <segment>
-        <source> L&apos;accès aux contenus est strictement personnel et non transférable. </source>
+        <source> L’accès aux contenus est strictement personnel et non transférable. </source>
         <target> Access to content is strictly personal and non-transferable. </target>
       </segment>
     </unit>
     <unit id="termsServicesItem2">
       <segment>
-        <source> Les ressources gratuites (formations, audit) sont fournies en l&apos;état, à titre informatif. </source>
+        <source> Les ressources gratuites (formations, audit) sont fournies en l’état, à titre informatif. </source>
         <target>Free resources (courses, audit) are provided as is, for information only.</target>
       </segment>
     </unit>
@@ -4473,15 +3453,6 @@
       <segment>
         <source>Éditeur du site</source>
         <target>Site publisher</target>
-      </segment>
-    </unit>
-    <unit id="legalTocHeading">
-      <notes>
-        <note category="location">src/app/features/annexes/legal/legal-page.component.html:12,14</note>
-      </notes>
-      <segment>
-        <source>Sommaire</source>
-        <target>Contents</target>
       </segment>
     </unit>
     <unit id="legalMetaLastUpdated">
@@ -4573,7 +3544,7 @@
       </segment>
     </unit>
     <unit id="notFoundCtaProjects">
-      <segment><source> Voir mes réalisations </source><target> View my work </target></segment>
+      <segment><source> Voir mes travaux </source><target>See my work</target></segment>
     </unit>
     <unit id="coursPrenom">
       <notes>
@@ -4858,7 +3829,7 @@
         <note category="meaning">presentateur.ouvertureEchec</note>
       </notes>
       <segment>
-        <source> La séance n&apos;a pas pu être ouverte. Vérifiez la connexion, puis réessayez. </source>
+        <source> La séance n’a pas pu être ouverte. Vérifiez la connexion, puis réessayez. </source>
         <target> The session could not be opened. Check the connection, then try again. </target>
       </segment>
     </unit>
@@ -4898,7 +3869,7 @@
         <note category="meaning">presentateur.derouleEchec</note>
       </notes>
       <segment>
-        <source> Le déroulé de la séance n&apos;a pas pu être chargé. </source>
+        <source> Le déroulé de la séance n’a pas pu être chargé. </source>
         <target> The course could not be loaded. </target>
       </segment>
     </unit>
@@ -4997,7 +3968,7 @@
       </notes>
       <segment>
         <source>Notes du formateur</source>
-        <target>Teacher&apos;s notes</target>
+        <target>Teacher’s notes</target>
       </segment>
     </unit>
     <unit id="presentateurReponses">
@@ -5027,7 +3998,7 @@
       </notes>
       <segment>
         <source>Je ne sais pas</source>
-        <target>Don&apos;t know</target>
+        <target>Don’t know</target>
       </segment>
     </unit>
     <unit id="presentateurSeuil">
@@ -5056,7 +4027,7 @@
         <note category="meaning">presentateur.sousLeSeuil</note>
       </notes>
       <segment>
-        <source> Sous le seuil : la classe n&apos;a pas encore compris. </source>
+        <source> Sous le seuil : la classe n’a pas encore compris. </source>
         <target> Below threshold: the class has not understood yet. </target>
       </segment>
     </unit>
@@ -5136,7 +4107,7 @@
         <note category="meaning">presentateur.echec</note>
       </notes>
       <segment>
-        <source> La dernière commande n&apos;est pas passée. Vérifiez la connexion, puis réessayez. </source>
+        <source> La dernière commande n’est pas passée. Vérifiez la connexion, puis réessayez. </source>
         <target> The last action did not go through. Check the connection, then try again. </target>
       </segment>
     </unit>
@@ -5156,7 +4127,7 @@
         <note category="meaning">scene.echec</note>
       </notes>
       <segment>
-        <source> La projection n&apos;a pas pu être affichée. </source>
+        <source> La projection n’a pas pu être affichée. </source>
         <target> The projection could not be displayed. </target>
       </segment>
     </unit>
@@ -5186,7 +4157,7 @@
         <note category="meaning">synthese.vide</note>
       </notes>
       <segment>
-        <source>Aucun participant n&apos;a rejoint cette séance.</source>
+        <source>Aucun participant n’a rejoint cette séance.</source>
         <target>No participant joined this session.</target>
       </segment>
     </unit>
@@ -5216,7 +4187,7 @@
         <note category="meaning">synthese.sansReponse</note>
       </notes>
       <segment>
-        <source> N&apos;a répondu à aucune question </source>
+        <source> N’a répondu à aucune question </source>
         <target> Did not answer any question </target>
       </segment>
     </unit>
@@ -5296,7 +4267,7 @@
         <note category="meaning">synthese.echec</note>
       </notes>
       <segment>
-        <source> La synthèse n&apos;a pas pu être lue. Rechargez la page, puis réessayez. </source>
+        <source> La synthèse n’a pas pu être lue. Rechargez la page, puis réessayez. </source>
         <target> The summary could not be read. Reload the page, then try again. </target>
       </segment>
     </unit>
@@ -5601,7 +4572,7 @@
         <note category="meaning">presentateur.repriseEchec</note>
       </notes>
       <segment>
-        <source> La séance n&apos;a pas pu être reprise. Vérifiez la connexion, puis réessayez. </source>
+        <source> La séance n’a pas pu être reprise. Vérifiez la connexion, puis réessayez. </source>
         <target> The session could not be resumed. Check the connection, then try again. </target>
       </segment>
     </unit>
@@ -5721,7 +4692,7 @@
         <note category="meaning">sessionRetry.message</note>
       </notes>
       <segment>
-        <source> La vérification de votre session n&apos;a pas abouti. Votre connexion est conservée : vérifiez le réseau, puis réessayez. </source>
+        <source> La vérification de votre session n’a pas abouti. Votre connexion est conservée : vérifiez le réseau, puis réessayez. </source>
         <target> Your session could not be verified. You are still signed in: check the network, then try again. </target>
       </segment>
     </unit>
@@ -6177,7 +5148,7 @@
       </notes>
       <segment>
         <source>L’avancement d’un étudiant est la part des questions du barème auxquelles il a répondu. <ph id="0" equiv="neSaitPas" disp="neSaitPas"/> ; une non-réponse vaut <ph id="1" equiv="pointsNonReponse" disp="regle.pointsNonReponse"/> point ; <ph id="2" equiv="libres" disp="libres"/>. Une question est problématique sous <ph id="3" equiv="seuilProbleme" disp="formaterPart(regle.seuilQuestionProbleme)"/> de réussite.</source>
-        <target>A student&apos;s progress is the share of the scored questions they answered. <ph id="0" equiv="neSaitPas" disp="neSaitPas"/>; a non-answer is worth <ph id="1" equiv="pointsNonReponse" disp="regle.pointsNonReponse"/> point; <ph id="2" equiv="libres" disp="libres"/>. A question is problematic below <ph id="3" equiv="seuilProbleme" disp="formaterPart(regle.seuilQuestionProbleme)"/> success.</target>
+        <target>A student’s progress is the share of the scored questions they answered. <ph id="0" equiv="neSaitPas" disp="neSaitPas"/>; a non-answer is worth <ph id="1" equiv="pointsNonReponse" disp="regle.pointsNonReponse"/> point; <ph id="2" equiv="libres" disp="libres"/>. A question is problematic below <ph id="3" equiv="seuilProbleme" disp="formaterPart(regle.seuilQuestionProbleme)"/> success.</target>
       </segment>
     </unit>
     <unit id="formations-list.b2.title">
@@ -7306,28 +6277,6 @@
         <target>View the site in French</target>
       </segment>
     </unit>
-    <unit id="navUserMenuLabel">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:207,208</note>
-        <note category="description">User dropdown label</note>
-        <note category="meaning">navbar.user.label</note>
-      </notes>
-      <segment>
-        <source>Menu utilisateur</source>
-        <target>User menu</target>
-      </segment>
-    </unit>
-    <unit id="navAuthLabel">
-      <notes>
-        <note category="location">src/app/shared/components/cadre/navbar/navbar.component.html:261,262</note>
-        <note category="description">Auth button label</note>
-        <note category="meaning">navbar.auth.label</note>
-      </notes>
-      <segment>
-        <source>Espace utilisateur</source>
-        <target>User area</target>
-      </segment>
-    </unit>
     <unit id="articleDetailLoading">
       <notes>
         <note category="location">src/app/features/articles/article-detail.component.html:3,5</note>
@@ -7369,17 +6318,8 @@
         <note category="location">src/app/features/articles/article-detail.component.html:17,19</note>
       </notes>
       <segment>
-        <source>← Tous les articles</source>
-        <target>← All articles</target>
-      </segment>
-    </unit>
-    <unit id="articleDetailReadingTime">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.html:24,25</note>
-      </notes>
-      <segment>
-        <source><ph id="0" equiv="INTERPOLATION" disp="{{ article.reading_time_minutes }}"/> min</source>
-        <target><ph id="0" equiv="INTERPOLATION" disp="{{ article.reading_time_minutes }}"/> min</target>
+        <source>Tous les articles</source>
+        <target>All articles</target>
       </segment>
     </unit>
     <unit id="articleDetailSources">
@@ -7401,15 +6341,6 @@
         <target>Start a conversation</target>
       </segment>
     </unit>
-    <unit id="articleDetailCtaKicker">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.ts:27</note>
-      </notes>
-      <segment>
-        <source>Un sujet à clarifier ?</source>
-        <target>A topic to clarify?</target>
-      </segment>
-    </unit>
     <unit id="articleDetailCtaTitle">
       <notes>
         <note category="location">src/app/features/articles/article-detail.component.ts:28</note>
@@ -7428,40 +6359,13 @@
         <target>Let’s talk about what this intelligence can change in your business.</target>
       </segment>
     </unit>
-    <unit id="articlesListMarque">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:11,12</note>
-      </notes>
-      <segment>
-        <source>Morning Brief</source>
-        <target>Morning Brief</target>
-      </segment>
-    </unit>
     <unit id="articlesListDevise">
       <notes>
         <note category="location">src/app/features/articles/articles-list.component.html:16,20</note>
       </notes>
       <segment>
-        <source> La veille IA de la nuit, triée, sourcée et expliquée chaque matin. </source>
-        <target> Last night’s AI news, sorted, sourced and explained every morning. </target>
-      </segment>
-    </unit>
-    <unit id="articlesListALaUne">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:31,32</note>
-      </notes>
-      <segment>
-        <source>À la une</source>
-        <target>Top story</target>
-      </segment>
-    </unit>
-    <unit id="articlesListLireLEdition">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:44,45</note>
-      </notes>
-      <segment>
-        <source>Lire l’édition</source>
-        <target>Read the edition</target>
+        <source>Lire, comprendre, décider : la veille IA de la nuit, triée, sourcée et expliquée chaque matin.</source>
+        <target>Read, understand, decide: overnight AI news, sorted, sourced and explained every morning.</target>
       </segment>
     </unit>
     <unit id="articlesListArchives">
@@ -7471,15 +6375,6 @@
       <segment>
         <source> Les éditions précédentes </source>
         <target> Past editions </target>
-      </segment>
-    </unit>
-    <unit id="articleDetailMarque">
-      <notes>
-        <note category="location">src/app/features/articles/article-detail.component.html:20,21</note>
-      </notes>
-      <segment>
-        <source>Morning Brief</source>
-        <target>Morning Brief</target>
       </segment>
     </unit>
     <unit id="articleDetailSommaire">
@@ -7516,15 +6411,6 @@
       <segment>
         <source>Une édition du Morning Brief : la veille IA de la nuit, triée, sourcée et expliquée.</source>
         <target>A Morning Brief edition: the overnight AI watch, sorted, sourced and explained.</target>
-      </segment>
-    </unit>
-    <unit id="articlesListSectionTitle">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.html:12,16</note>
-      </notes>
-      <segment>
-        <source>Lire, comprendre, décider.</source>
-        <target>Read, understand, decide.</target>
       </segment>
     </unit>
     <unit id="articlesListLoading">
@@ -7581,15 +6467,6 @@
         <target>Earlier editions</target>
       </segment>
     </unit>
-    <unit id="articlesListHeroKicker">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.ts:24</note>
-      </notes>
-      <segment>
-        <source>Articles · Morning-Brief</source>
-        <target>Articles · Morning-Brief</target>
-      </segment>
-    </unit>
     <unit id="articlesListHeroLead">
       <notes>
         <note category="location">src/app/features/articles/articles-list.component.ts:25</note>
@@ -7597,15 +6474,6 @@
       <segment>
         <source>Une veille sourcée, transformée en décisions et en pistes concrètes pour les équipes qui veulent utiliser l’IA sans perdre le fil.</source>
         <target>Sourced intelligence, turned into practical decisions for teams that want to use AI without losing the thread.</target>
-      </segment>
-    </unit>
-    <unit id="articlesListCtaKicker">
-      <notes>
-        <note category="location">src/app/features/articles/articles-list.component.ts:26</note>
-      </notes>
-      <segment>
-        <source>Une question concrète ?</source>
-        <target>A concrete question?</target>
       </segment>
     </unit>
     <unit id="articlesListCtaTitle">
@@ -9532,7 +8400,7 @@
       </notes>
       <segment>
         <source>Le sujet du jour</source>
-        <target>Today's story</target>
+        <target>Today’s story</target>
       </segment>
     </unit>
     <unit id="recitShot">
@@ -9816,8 +8684,8 @@
     </unit>
     <unit id="formations.titre">
       <segment>
-        <source>Formations</source>
-        <target>Courses</target>
+        <source>Apprendre</source>
+        <target>Learn</target>
       </segment>
     </unit>
     <unit id="formations.recherche">
@@ -9882,42 +8750,6 @@
       }" subFlows="17252123965533843"/> </target>
       </segment>
     </unit>
-    <unit id="navCtaParlerDeMonSite">
-      <segment>
-        <source>Parler de mon site</source>
-        <target>Talk about my website</target>
-      </segment>
-    </unit>
-    <unit id="formationsCompteesUne">
-      <segment>
-        <source>1 formation</source>
-        <target>1 course</target>
-      </segment>
-    </unit>
-    <unit id="formationsCompteesPlusieurs">
-      <segment>
-        <source><ph id="0" equiv="nombre" disp="nombre"/> formations</source>
-        <target><ph id="0" equiv="nombre" disp="nombre"/> courses</target>
-      </segment>
-    </unit>
-    <unit id="coursComptes">
-      <segment>
-        <source><ph id="0" equiv="nombre" disp="nombre"/> cours</source>
-        <target><ph id="0" equiv="nombre" disp="nombre"/> lessons</target>
-      </segment>
-    </unit>
-    <unit id="navFormationDigitaleDetail">
-      <segment>
-        <source>IA &amp; web pour les pros · <ph id="0" equiv="formations" disp="formationsComptees(LIENS_DE_LA_FAMILLE.digitale.length)"/></source>
-        <target>AI &amp; web for professionals · <ph id="0" equiv="formations" disp="formationsComptees(LIENS_DE_LA_FAMILLE.digitale.length)"/></target>
-      </segment>
-    </unit>
-    <unit id="navFormationCoursDetail">
-      <segment>
-        <source>BTS CG, en séance · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></source>
-        <target>BTS CG, in class · <ph id="0" equiv="cours" disp="coursComptes(LIENS_DE_LA_FAMILLE.cours.length)"/></target>
-      </segment>
-    </unit>
     <unit id="formations.digitale.titre">
       <segment>
         <source>Formation digitale</source>
@@ -9980,19 +8812,19 @@
     </unit>
     <unit id="realisationAtlanticbikeDefi">
       <segment>
-        <source>Les familles cherchaient un vélo pour leurs vacances, mais l&apos;offre et les disponibilités se demandaient encore par téléphone.</source>
+        <source>Les familles cherchaient un vélo pour leurs vacances, mais l’offre et les disponibilités se demandaient encore par téléphone.</source>
         <target>Families were looking for a bike for their holidays, but the offer and availability still had to be asked for over the phone.</target>
       </segment>
     </unit>
     <unit id="realisationAtlanticbikeConstruit">
       <segment>
-        <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l&apos;atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
+        <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l’atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
         <target>A clear website, a step-by-step booking request that works out its own price, and a back office for the fleet and the workshop. Old addresses are redirected to keep the pages already found on Google.</target>
       </segment>
     </unit>
     <unit id="realisationAtlanticbikeResultatRecit">
       <segment>
-        <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
+        <source>Le nouveau site est en ligne : la réservation s’y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
         <target>The new site is live: customers can book at any hour, and the old addresses lead to the new pages.</target>
       </segment>
     </unit>
@@ -10016,62 +8848,26 @@
     </unit>
     <unit id="realisationMariaDefi">
       <segment>
-        <source>Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu&apos;un seul site les mélange au point de ne plus rien dire.</source>
+        <source>Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu’un seul site les mélange au point de ne plus rien dire.</source>
         <target>Maria works in two professions, learning design and coaching, and feared a single website would blur them until it said nothing.</target>
       </segment>
     </unit>
     <unit id="realisationMariaConstruit">
       <segment>
-        <source>Un site en français, en anglais et en russe qui assume les deux métiers dès l&apos;accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.</source>
+        <source>Un site en français, en anglais et en russe qui assume les deux métiers dès l’accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.</source>
         <target>A website in French, English and Russian that embraces both professions from the home page, a path for each, a short self-assessment and booking for a discovery session.</target>
       </segment>
     </unit>
     <unit id="realisationMariaResultatRecit">
       <segment>
-        <source>Le site est en ligne : chaque visiteur voit d&apos;un coup d&apos;œil le métier qui le concerne et la prochaine étape.</source>
+        <source>Le site est en ligne : chaque visiteur voit d’un coup d’œil le métier qui le concerne et la prochaine étape.</source>
         <target>The website is live: every visitor sees at a glance the profession that concerns them and the next step.</target>
       </segment>
     </unit>
     <unit id="realisationMariaImageAlt">
       <segment>
         <source>Capture du site de Maria Naumenko</source>
-        <target>Screenshot of Maria Naumenko&apos;s website</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliSecteur">
-      <segment>
-        <source>Studio web</source>
-        <target>Web studio</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliResultat">
-      <segment>
-        <source>Site bilingue</source>
-        <target>Bilingual website</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliDefi">
-      <segment>
-        <source>Mon site parlait de technologies plutôt que de ce qu&apos;un artisan ou un commerçant gagne à être trouvé.</source>
-        <target>My website talked about technologies rather than what a craftsperson or a shop owner gains from being found.</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliConstruit">
-      <segment>
-        <source>Un récit centré sur une promesse claire, des réalisations rangées par famille, des formations séparées des cours, et des pages prérendues en français et en anglais pour s&apos;afficher vite.</source>
-        <target>A story built around a clear promise, work grouped by family, training separated from classroom courses, and pages prerendered in French and English to load fast.</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliResultatRecit">
-      <segment>
-        <source>Le site est en ligne et sert de démonstration : ce que je promets, il le fait.</source>
-        <target>The website is live and serves as a demonstration: what I promise, it does.</target>
-      </segment>
-    </unit>
-    <unit id="realisationAsiliImageAlt">
-      <segment>
-        <source>Capture du site asilidesign.fr</source>
-        <target>Screenshot of the asilidesign.fr website</target>
+        <target>Screenshot of Maria Naumenko’s website</target>
       </segment>
     </unit>
     <unit id="realisationChaisSecteur">
@@ -10094,13 +8890,13 @@
     </unit>
     <unit id="realisationChaisConstruit">
       <segment>
-        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d&apos;eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
+        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d’eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
         <target>A web tool and its mobile app: you draw your cellars and containers, build blends from the volumes available, and every movement of spirit is traced batch by batch, tasting notes included.</target>
       </segment>
     </unit>
     <unit id="realisationChaisResultatRecit">
       <segment>
-        <source>L&apos;outil est en production : chaque mouvement se retrouve lot par lot.</source>
+        <source>L’outil est en production : chaque mouvement se retrouve lot par lot.</source>
         <target>The tool is in production: every movement can be traced batch by batch.</target>
       </segment>
     </unit>
@@ -10125,12 +8921,12 @@
     <unit id="realisationIfsDefi">
       <segment>
         <source>Vérifier les accès de chaque élève et relancer les retardataires prenait du temps et laissait passer des oublis.</source>
-        <target>Checking each student&apos;s access and chasing latecomers took time and let things slip.</target>
+        <target>Checking each student’s access and chasing latecomers took time and let things slip.</target>
       </segment>
     </unit>
     <unit id="realisationIfsConstruit">
       <segment>
-        <source>Un parcours d&apos;arrivée en plusieurs étapes, des liens d&apos;invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.</source>
+        <source>Un parcours d’arrivée en plusieurs étapes, des liens d’invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.</source>
         <target>A multi-step onboarding path, signed invitation links, automatic reminders and a daily email summary.</target>
       </segment>
     </unit>
@@ -10160,7 +8956,7 @@
     </unit>
     <unit id="realisationZenfirstDefi">
       <segment>
-        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d&apos;en garder la cohérence.</source>
+        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d’en garder la cohérence.</source>
         <target>A profitability analysis mixes costs, financing and assumptions: a spreadsheet could no longer keep it consistent.</target>
       </segment>
     </unit>
@@ -10172,7 +8968,7 @@
     </unit>
     <unit id="realisationZenfirstResultatRecit">
       <segment>
-        <source>L&apos;outil montre d&apos;où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
+        <source>L’outil montre d’où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
         <target>The tool shows where each result comes from, and the calculation can evolve without starting over.</target>
       </segment>
     </unit>
@@ -10197,7 +8993,7 @@
     <unit id="realisationMorningDefi">
       <segment>
         <source>Suivre son secteur demandait de lire chaque jour des dizaines de sources qui se répétaient.</source>
-        <target>Keeping up with one&apos;s sector meant reading dozens of overlapping sources every day.</target>
+        <target>Keeping up with one’s sector meant reading dozens of overlapping sources every day.</target>
       </segment>
     </unit>
     <unit id="realisationMorningConstruit">
@@ -10214,13 +9010,13 @@
     </unit>
     <unit id="realisationMorningImageAlt">
       <segment>
-        <source>Capture d&apos;une édition de Morning-Brief</source>
+        <source>Capture d’une édition de Morning-Brief</source>
         <target>Screenshot of a Morning-Brief edition</target>
       </segment>
     </unit>
     <unit id="realisationFicheRetour">
       <segment>
-        <source>Toutes les réalisations</source>
+        <source>Tous les travaux</source>
         <target>All work</target>
       </segment>
     </unit>
@@ -10244,8 +9040,8 @@
     </unit>
     <unit id="realisationFicheSuivante">
       <segment>
-        <source>Constellation suivante</source>
-        <target>Next constellation</target>
+        <source>Projet suivant</source>
+        <target>Next project</target>
       </segment>
     </unit>
     <unit id="realisationFicheAppel">
@@ -10258,30 +9054,6 @@
       <segment>
         <source>Parler de mon site</source>
         <target>Talk about my website</target>
-      </segment>
-    </unit>
-    <unit id="homeHeroVoirMesRealisations">
-      <segment>
-        <source>Voir mes réalisations</source>
-        <target>See my work</target>
-      </segment>
-    </unit>
-    <unit id="homeHeroKicker">
-      <segment>
-        <source>Création de sites web · Bordeaux</source>
-        <target>Website creation · Bordeaux</target>
-      </segment>
-    </unit>
-    <unit id="homeHeroAccroche">
-      <segment>
-        <source>Je crée des sites pour artisans, commerces, cabinets et formateurs : clairs à lire, faciles à trouver, sur Google comme dans les réponses des IA, avant vos concurrents. Vous parlez de votre métier, je m’occupe du reste.</source>
-        <target>Websites for craftspeople, shops, practices and trainers: clear, easy to find, on Google and in AI answers, ahead of your competitors. You talk about your trade, I take care of the rest.</target>
-      </segment>
-    </unit>
-    <unit id="homeProblemeKicker">
-      <segment>
-        <source>Le problème</source>
-        <target>The problem</target>
       </segment>
     </unit>
     <unit id="homeProblemeTitre">
@@ -10308,64 +9080,10 @@
         <target>It doesn’t make the phone ring.</target>
       </segment>
     </unit>
-    <unit id="homeGuideKicker">
-      <segment>
-        <source>Votre guide</source>
-        <target>Your guide</target>
-      </segment>
-    </unit>
-    <unit id="homeGuideTitre">
-      <segment>
-        <source> Je suis Tim, et j’explique sans jargon. </source>
-        <target> I’m Tim, and I explain without jargon. </target>
-      </segment>
-    </unit>
-    <unit id="homeGuideTexte">
-      <segment>
-        <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. J’enseigne, donc j’explique sans jargon. Je traduis votre métier en un site que vos clients comprennent du premier coup. </source>
-        <target> Six years as a manager at Decathlon, then a trainer at Ipac and EPSI. I teach, so I explain without jargon. I turn your trade into a website your customers understand at first glance. </target>
-      </segment>
-    </unit>
-    <unit id="homeGuideLien">
-      <segment>
-        <source>À propos de mon parcours</source>
-        <target>About my background</target>
-      </segment>
-    </unit>
-    <unit id="homePlanKicker">
-      <segment>
-        <source>Le plan</source>
-        <target>The plan</target>
-      </segment>
-    </unit>
     <unit id="homePlanTitre">
       <segment>
         <source> Socle &amp; Élan : votre site en ligne, puis plus fort. </source>
         <target>Socle &amp; Élan: your website live, then stronger.</target>
-      </segment>
-    </unit>
-    <unit id="homeRealisationsTitre">
-      <segment>
-        <source> Des réalisations, pas des promesses. </source>
-        <target> Real work, not promises. </target>
-      </segment>
-    </unit>
-    <unit id="homeFormationKicker">
-      <segment>
-        <source>Formation</source>
-        <target>Training</target>
-      </segment>
-    </unit>
-    <unit id="homeFormationTitre">
-      <segment>
-        <source> Après la mise en ligne, je vous rends autonome. </source>
-        <target> After launch, I make you independent. </target>
-      </segment>
-    </unit>
-    <unit id="homeFaqKicker">
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
       </segment>
     </unit>
     <unit id="homeFaqTitre">
@@ -10374,27 +9092,9 @@
         <target>Your questions, before you start.</target>
       </segment>
     </unit>
-    <unit id="homeAppelKicker">
-      <segment>
-        <source>Votre site, maintenant</source>
-        <target>Your website, now</target>
-      </segment>
-    </unit>
-    <unit id="homeAppelTitre">
-      <segment>
-        <source>Parlons de votre site.</source>
-        <target>Let’s talk about your website.</target>
-      </segment>
-    </unit>
-    <unit id="homeAppelTexte">
-      <segment>
-        <source>Dites-moi en quelques lignes ce que vous faites et qui vous voulez toucher. Je vous réponds avec une proposition claire.</source>
-        <target>Tell me in a few lines what you do and who you want to reach. I’ll reply with a clear proposal.</target>
-      </segment>
-    </unit>
     <unit id="offrePrixPlancher">
       <segment>
-        <source>à partir de <ph id="0" equiv="montant" disp="montant"/> HT</source>
+        <source>à partir de <ph id="0" equiv="montant" disp="montant"/> HT</source>
         <target>from <ph id="0" equiv="montant" disp="montant"/> excl. VAT</target>
       </segment>
     </unit>
@@ -10442,8 +9142,8 @@
     </unit>
     <unit id="offreTitre">
       <segment>
-        <source>Créer mon site</source>
-        <target>Build my website</target>
+        <source>Créer un site</source>
+        <target>Build a website</target>
       </segment>
     </unit>
     <unit id="offreFormulesTitre">
@@ -10474,12 +9174,6 @@
       <segment>
         <source>Vous avez déjà un site ? Je regarde ce qui freine vos visites et vos appels, et je vous dis quoi corriger d’abord.</source>
         <target>Already have a website? I look at what holds back your visits and calls, and tell you what to fix first.</target>
-      </segment>
-    </unit>
-    <unit id="offreKicker">
-      <segment>
-        <source>Votre site, de A à Z</source>
-        <target>Your website, from A to Z</target>
       </segment>
     </unit>
     <unit id="offreAccroche">
@@ -10542,22 +9236,10 @@
         <target>Yes. I keep what works, rebuild the rest, and your visitors keep their bearings. The free diagnosis is a good place to start.</target>
       </segment>
     </unit>
-    <unit id="offreAppelKicker">
-      <segment>
-        <source>Prêt à vous lancer ?</source>
-        <target>Ready to start?</target>
-      </segment>
-    </unit>
     <unit id="offreAppelTitre">
       <segment>
         <source>Décrivez votre métier. Je vous réponds avec une proposition claire.</source>
         <target>Describe your trade. I’ll reply with a clear proposal.</target>
-      </segment>
-    </unit>
-    <unit id="diagnosticKicker">
-      <segment>
-        <source><ph id="0" equiv="nom" disp="nomCourtServi(&apos;/growth-audit&apos;)"/> · IA et relecture humaine, sous 24 h</source>
-        <target><ph id="0" equiv="nom" disp="nomCourtServi(&apos;/growth-audit&apos;)"/> · AI and human review, within 24 h</target>
       </segment>
     </unit>
     <unit id="contactFormBesoin">
@@ -10638,18 +9320,6 @@
         <target>A BTS course</target>
       </segment>
     </unit>
-    <unit id="homeHeroTitreDebut">
-      <segment>
-        <source>Votre métier mérite mieux qu’une page </source>
-        <target>Your trade deserves better than a page </target>
-      </segment>
-    </unit>
-    <unit id="homeHeroTitreAccent">
-      <segment>
-        <source>qu’on ne trouve pas</source>
-        <target>nobody can find</target>
-      </segment>
-    </unit>
     <unit id="projetsHeroTitreDebut">
       <segment>
         <source>Des projets</source>
@@ -10668,34 +9338,10 @@
         <target>a closer look</target>
       </segment>
     </unit>
-    <unit id="articlesListHeroTitreDebut">
-      <segment>
-        <source>Des idées qui servent</source>
-        <target>Ideas that serve</target>
-      </segment>
-    </unit>
-    <unit id="articlesListHeroTitreAccent">
-      <segment>
-        <source>le terrain</source>
-        <target>the field</target>
-      </segment>
-    </unit>
     <unit id="offreApercuTitre">
       <segment>
         <source> Des sites déjà en ligne. </source>
         <target> Websites already live. </target>
-      </segment>
-    </unit>
-    <unit id="offreMethodeKicker">
-      <segment>
-        <source>La méthode</source>
-        <target>The method</target>
-      </segment>
-    </unit>
-    <unit id="offreApercuKicker">
-      <segment>
-        <source>Déjà en ligne</source>
-        <target>Already live</target>
       </segment>
     </unit>
     <unit id="presentationHeroTitreDebut">
@@ -10754,7 +9400,7 @@
     </unit>
     <unit id="realisationMusaiumConstruit">
       <segment>
-        <source>Une app mobile qui reconnaît l&apos;œuvre à partir d&apos;une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l&apos;app aux visiteurs et aux musées.</source>
+        <source>Une app mobile qui reconnaît l’œuvre à partir d’une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l’app aux visiteurs et aux musées.</source>
         <target>A mobile app that recognises the artwork from a photo, talks about it with the visitor, by voice or in writing, in their language, and keeps a visit log. A showcase website presents the app to visitors and museums.</target>
       </segment>
     </unit>
@@ -10766,14 +9412,14 @@
     </unit>
     <unit id="realisationMusaiumImageAlt">
       <segment>
-        <source>Capture de l&apos;app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
+        <source>Capture de l’app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
         <target>Screenshot of the Musaium mobile app: home, a conversation about an artwork and a map of museums</target>
       </segment>
     </unit>
     <unit id="realisationPortailSecteur">
       <segment>
-        <source>Expertise comptable</source>
-        <target>Chartered accountancy</target>
+        <source>Conseil en gestion</source>
+        <target>Management consulting</target>
       </segment>
     </unit>
     <unit id="realisationPortailResultat">
@@ -10784,26 +9430,26 @@
     </unit>
     <unit id="realisationPortailDefi">
       <segment>
-        <source>L&apos;intranet du cabinet devait être refait pour accompagner chaque dossier client, de l&apos;entrée en relation au diagnostic de l&apos;entreprise.</source>
-        <target>The firm’s intranet had to be rebuilt to support every client file, from the first contact to the company diagnosis.</target>
+        <source>L’intranet du réseau devait être refait pour accompagner chaque dossier client, de l’entrée en relation au diagnostic de l’entreprise.</source>
+        <target>The network’s intranet had to be rebuilt to support every client file, from the first contact to the company diagnosis.</target>
       </segment>
     </unit>
     <unit id="realisationPortailConstruit">
       <segment>
-        <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l&apos;expert sinon, puis guide le diagnostic pas à pas.</source>
-        <target>A portal that brings together each client’s record, infers the legal form from public data when it is certain and leaves the question to the accountant otherwise, then guides the diagnosis step by step.</target>
+        <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l’expert sinon, puis guide le diagnostic pas à pas.</source>
+        <target>A portal that brings together each client’s record, infers the legal form from public data when it is certain and leaves the question to the expert otherwise, then guides the diagnosis step by step.</target>
       </segment>
     </unit>
     <unit id="realisationPortailResultatRecit">
       <segment>
-        <source>Le portail réunit chaque dossier au même endroit et laisse à l&apos;expert ce qui demande son jugement.</source>
-        <target>The portal brings every file together in one place and leaves the accountant what calls for their judgement.</target>
+        <source>Le portail réunit chaque dossier au même endroit et laisse à l’expert ce qui demande son jugement.</source>
+        <target>The portal brings every file together in one place and leaves the expert what calls for their judgement.</target>
       </segment>
     </unit>
     <unit id="realisationPortailImageAlt">
       <segment>
-        <source>Capture du portail d&apos;un cabinet comptable</source>
-        <target>Screenshot of an accountancy firm’s portal</target>
+        <source>Capture du portail d’un réseau d’experts en gestion</source>
+        <target>Screenshot of the portal of a network of management experts</target>
       </segment>
     </unit>
     <unit id="realisationSchemaSecteur">
@@ -10826,13 +9472,13 @@
     </unit>
     <unit id="realisationSchemaConstruit">
       <segment>
-        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l&apos;ensemble, le diagramme d&apos;un domaine pour travailler, et les notes des auteurs affichées plutôt qu&apos;ignorées. Le même schéma donne toujours le même rendu.</source>
+        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l’ensemble, le diagramme d’un domaine pour travailler, et les notes des auteurs affichées plutôt qu’ignorées. Le même schéma donne toujours le même rendu.</source>
         <target>A rendering at two depths: the map of domains to grasp the whole, the diagram of one domain to work in, and the authors’ notes shown rather than ignored. The same schema always gives the same rendering.</target>
       </segment>
     </unit>
     <unit id="realisationSchemaResultatRecit">
       <segment>
-        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l&apos;entoure est en construction.</source>
+        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l’entoure est en construction.</source>
         <target>The core of the rendering is written and checked by its tests; the product around it is under construction.</target>
       </segment>
     </unit>
@@ -10856,7 +9502,7 @@
     </unit>
     <unit id="realisationSlideDefi">
       <segment>
-        <source>Réutiliser les diapositives d&apos;un support de cours demandait des captures d&apos;écran, une par une.</source>
+        <source>Réutiliser les diapositives d’un support de cours demandait des captures d’écran, une par une.</source>
         <target>Reusing the slides of a course deck meant taking screenshots, one by one.</target>
       </segment>
     </unit>
@@ -10868,7 +9514,7 @@
     </unit>
     <unit id="realisationSlideResultatRecit">
       <segment>
-        <source>Un support entier devient une série d&apos;images prêtes à l&apos;emploi, et le code est ouvert à tous.</source>
+        <source>Un support entier devient une série d’images prêtes à l’emploi, et le code est ouvert à tous.</source>
         <target>A whole deck becomes a set of ready-to-use images, and the code is open to everyone.</target>
       </segment>
     </unit>
@@ -10892,25 +9538,25 @@
     </unit>
     <unit id="realisationOutillageDefi">
       <segment>
-        <source>Un assistant de code écrit vite, mais rien ne garantit que ce qu&apos;il annonce soit vrai.</source>
+        <source>Un assistant de code écrit vite, mais rien ne garantit que ce qu’il annonce soit vrai.</source>
         <target>A coding assistant writes fast, but nothing guarantees that what it announces is true.</target>
       </segment>
     </unit>
     <unit id="realisationOutillageConstruit">
       <segment>
-        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l&apos;ancien code, et un relecteur qui cherche le contre-exemple.</source>
+        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l’ancien code, et un relecteur qui cherche le contre-exemple.</source>
         <target>A set of rules and guards: a contract approved before the code, a test seen failing then passing, a counter-proof on the old code, and a reviewer who hunts for the counter-example.</target>
       </segment>
     </unit>
     <unit id="realisationOutillageResultatRecit">
       <segment>
-        <source>C&apos;est la méthode qui a construit ce site : chaque livraison annoncée s&apos;accompagne de sa preuve.</source>
+        <source>C’est la méthode qui a construit ce site : chaque livraison annoncée s’accompagne de sa preuve.</source>
         <target>It is the method that built this website: every announced delivery comes with its proof.</target>
       </segment>
     </unit>
     <unit id="realisationOutillageImageAlt">
       <segment>
-        <source>Capture d&apos;Outillage-Claude</source>
+        <source>Capture d’Outillage-Claude</source>
         <target>Screenshot of Outillage-Claude</target>
       </segment>
     </unit>
@@ -10928,19 +9574,19 @@
     </unit>
     <unit id="realisationFourmizzzDefi">
       <segment>
-        <source>Dans ce jeu de stratégie, chaque décision d&apos;alliance reposait sur des calculs faits à la main, longs et source d&apos;erreurs.</source>
+        <source>Dans ce jeu de stratégie, chaque décision d’alliance reposait sur des calculs faits à la main, longs et source d’erreurs.</source>
         <target>In this strategy game, every alliance decision relied on calculations done by hand, slow and error-prone.</target>
       </segment>
     </unit>
     <unit id="realisationFourmizzzConstruit">
       <segment>
-        <source>Une suite d&apos;outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l&apos;alliance.</source>
+        <source>Une suite d’outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l’alliance.</source>
         <target>A suite of tools that reads game reports, works out hunts and attacks, and shares the coordination of territory between alliance members.</target>
       </segment>
     </unit>
     <unit id="realisationFourmizzzResultatRecit">
       <segment>
-        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l&apos;alliance décide sur des chiffres justes.</source>
+        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l’alliance décide sur des chiffres justes.</source>
         <target>The calculation engine is checked to the exact figure against real reports: the alliance decides on accurate numbers.</target>
       </segment>
     </unit>
@@ -11116,12 +9762,6 @@
       <segment>
         <source>Un mois après, vos vraies visites disent quoi améliorer en premier, et je le fais.</source>
         <target>A month later, your real visits show what to improve first, and I do it.</target>
-      </segment>
-    </unit>
-    <unit id="auditFaqKicker">
-      <segment>
-        <source>Questions fréquentes</source>
-        <target>Frequently asked questions</target>
       </segment>
     </unit>
     <unit id="privacyCollecteAteliers">
@@ -16352,808 +14992,16 @@ I lean towards application A, but tell me which one best fits the job.</target>
         <target>When an AI contradicts an AI, in a code review</target>
       </segment>
     </unit>
-    <unit id="atlasEtoileLevee">
-      <segment>
-        <source><ph id="0" equiv="etoile" disp="etoile"/>, levée sur Bordeaux</source>
-        <target><ph id="0" equiv="etoile" disp="etoile"/>, above the Bordeaux horizon</target>
-      </segment>
-    </unit>
-    <unit id="atlasEtoileCouchee">
-      <segment>
-        <source><ph id="0" equiv="etoile" disp="etoile"/>, sous l’horizon de Bordeaux</source>
-        <target><ph id="0" equiv="etoile" disp="etoile"/>, below the Bordeaux horizon</target>
-      </segment>
-    </unit>
-    <unit id="atlasNom">
-      <segment>
-        <source>Les réalisations, une constellation chacune</source>
-        <target>The projects, one constellation each</target>
-      </segment>
-    </unit>
-    <unit id="atlasLegendeReleve">
-      <segment>
-        <source>Ciel de Bordeaux à <ph id="0" equiv="INTERPOLATION" disp="{{ releve.heures }}"/> h <ph id="1" equiv="INTERPOLATION_1" disp="{{ releve.minutes }}"/> : <ph id="2" equiv="INTERPOLATION_2" disp="{{ releve.levees }}"/> <ph id="3" equiv="ICU" disp="{releve.levees, plural, one {constellation levée} other {constellations levées}}" subFlows="8943569241069145271"/>, <ph id="4" equiv="INTERPOLATION_3" disp="{{ releve.couchees }}"/> sous l’horizon.</source>
-        <target>Bordeaux sky at <ph id="0" equiv="INTERPOLATION" disp="{{ releve.heures }}"/>:<ph id="1" equiv="INTERPOLATION_1" disp="{{ releve.minutes }}"/>: <ph id="2" equiv="INTERPOLATION_2" disp="{{ releve.levees }}"/> <ph id="3" equiv="ICU" disp="{releve.levees, plural, one {constellation levée} other {constellations levées}}" subFlows="8943569241069145271"/>, <ph id="4" equiv="INTERPOLATION_3" disp="{{ releve.couchees }}"/> below the horizon.</target>
-      </segment>
-    </unit>
-    <unit id="8943569241069145271">
-      <segment>
-        <source>{VAR_PLURAL, plural, one {constellation levée} other {constellations levées}}</source>
-        <target>{VAR_PLURAL, plural, one {constellation up} other {constellations up}}</target>
-      </segment>
-    </unit>
-    <unit id="atlasLegendeConsigne">
-      <segment>
-        <source>Chaque constellation est un projet : choisissez-en une.</source>
-        <target>Every constellation is a project: pick one.</target>
-      </segment>
-    </unit>
-    <unit id="atlasVoirLeProjet">
-      <segment>
-        <source>Voir le projet</source>
-        <target>View project</target>
-      </segment>
-    </unit>
-    <unit id="atlasHorizon">
-      <segment>
-        <source>Horizon de Bordeaux</source>
-        <target>Bordeaux horizon</target>
-      </segment>
-    </unit>
-    <unit id="atlasChoixDeLaVue">
-      <segment>
-        <source>Vue des réalisations</source>
-        <target>Projects view</target>
-      </segment>
-    </unit>
-    <unit id="atlasCiel">
-      <segment>
-        <source>Ciel</source>
-        <target>Sky</target>
-      </segment>
-    </unit>
-    <unit id="atlasListe">
-      <segment>
-        <source>Liste</source>
-        <target>List</target>
-      </segment>
-    </unit>
-    <unit id="privacyCookiesVue">
-      <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Vue des réalisations</pc> : le poste retient si vous préférez le ciel ou la liste, jusqu&apos;à ce que vous effaciez les données du site. </source>
-        <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Projects view</pc>: your device remembers whether you prefer the sky or the list, until you clear the site data. </target>
-      </segment>
-    </unit>
     <unit id="privacyCookiesProgression">
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Progression des formations</pc> : le poste garde l&apos;étape atteinte, vos réponses, vos décisions et le résultat de chaque critère, jamais le texte de vos ateliers, jusqu’à « Tout effacer », en bas du bilan de chaque formation. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Progression des formations</pc> : le poste garde l’étape atteinte, vos réponses, vos décisions et le résultat de chaque critère, jamais le texte de vos ateliers, jusqu’à « Tout effacer », en bas du bilan de chaque formation. </source>
         <target><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Course progress</pc>: your device keeps the step you reached, your answers, your decisions and the result of each criterion, never the text of your exercises, until you press “Clear everything”, at the bottom of each course summary.</target>
-      </segment>
-    </unit>
-    <unit id="constellationAigle">
-      <segment>
-        <source>constellation de l’Aigle</source>
-        <target>Aquila constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationBouvier">
-      <segment>
-        <source>constellation du Bouvier</source>
-        <target>Boötes constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationCocher">
-      <segment>
-        <source>constellation du Cocher</source>
-        <target>Auriga constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationCouronneBoreale">
-      <segment>
-        <source>constellation de la Couronne boréale</source>
-        <target>Corona Borealis constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationCassiopee">
-      <segment>
-        <source>constellation de Cassiopée</source>
-        <target>Cassiopeia constellation</target>
-      </segment>
-    </unit>
-    <unit id="etoileSchedar">
-      <segment>
-        <source>Schedar</source>
-        <target>Schedar</target>
-      </segment>
-    </unit>
-    <unit id="constellationCygne">
-      <segment>
-        <source>constellation du Cygne</source>
-        <target>Cygnus constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationDauphin">
-      <segment>
-        <source>constellation du Dauphin</source>
-        <target>Delphinus constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationGemeaux">
-      <segment>
-        <source>constellation des Gémeaux</source>
-        <target>Gemini constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationGrandeOurse">
-      <segment>
-        <source>constellation de la Grande Ourse</source>
-        <target>Ursa Major constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationLion">
-      <segment>
-        <source>constellation du Lion</source>
-        <target>Leo constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationLyre">
-      <segment>
-        <source>constellation de la Lyre</source>
-        <target>Lyra constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationOrion">
-      <segment>
-        <source>constellation d’Orion</source>
-        <target>Orion constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationPersee">
-      <segment>
-        <source>constellation de Persée</source>
-        <target>Perseus constellation</target>
-      </segment>
-    </unit>
-    <unit id="constellationTaureau">
-      <segment>
-        <source>constellation du Taureau</source>
-        <target>Taurus constellation</target>
-      </segment>
-    </unit>
-    <unit id="etoileAltair">
-      <segment>
-        <source>Altaïr</source>
-        <target>Altair</target>
-      </segment>
-    </unit>
-    <unit id="etoileArcturus">
-      <segment>
-        <source>Arcturus</source>
-        <target>Arcturus</target>
-      </segment>
-    </unit>
-    <unit id="etoileCapella">
-      <segment>
-        <source>Capella</source>
-        <target>Capella</target>
-      </segment>
-    </unit>
-    <unit id="etoileAlphecca">
-      <segment>
-        <source>Alphecca</source>
-        <target>Alphecca</target>
-      </segment>
-    </unit>
-    <unit id="etoileDeneb">
-      <segment>
-        <source>Deneb</source>
-        <target>Deneb</target>
-      </segment>
-    </unit>
-    <unit id="etoileRotanev">
-      <segment>
-        <source>Rotanev</source>
-        <target>Rotanev</target>
-      </segment>
-    </unit>
-    <unit id="etoilePollux">
-      <segment>
-        <source>Pollux</source>
-        <target>Pollux</target>
-      </segment>
-    </unit>
-    <unit id="etoileAlioth">
-      <segment>
-        <source>Alioth</source>
-        <target>Alioth</target>
-      </segment>
-    </unit>
-    <unit id="etoileRegulus">
-      <segment>
-        <source>Régulus</source>
-        <target>Regulus</target>
-      </segment>
-    </unit>
-    <unit id="etoileVega">
-      <segment>
-        <source>Véga</source>
-        <target>Vega</target>
-      </segment>
-    </unit>
-    <unit id="etoileRigel">
-      <segment>
-        <source>Rigel</source>
-        <target>Rigel</target>
-      </segment>
-    </unit>
-    <unit id="etoileMirfak">
-      <segment>
-        <source>Mirfak</source>
-        <target>Mirfak</target>
-      </segment>
-    </unit>
-    <unit id="etoileAldebaran">
-      <segment>
-        <source>Aldébaran</source>
-        <target>Aldebaran</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosTitre">
-      <segment>
-        <source>Calculez votre location</source>
-        <target>Price your rental</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosNombre">
-      <segment>
-        <source>Nombre de vélos</source>
-        <target>Number of bikes</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosDebut">
-      <segment>
-        <source>Début</source>
-        <target>Start</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosFin">
-      <segment>
-        <source>Fin</source>
-        <target>End</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosTotal">
-      <segment>
-        <source>Total</source>
-        <target>Total</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosDuree">
-      <segment>
-        <source>Durée</source>
-        <target>Duration</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosConsigne">
-      <segment>
-        <source>Chaque vélo coûte <ph id="0" equiv="prix" disp="enEuros(PRIX_PAR_JOUR, this.locale)"/> par jour. Le premier et le dernier jour comptent.</source>
-        <target>Each bike costs <ph id="0" equiv="prix" disp="enEuros(PRIX_PAR_JOUR, this.locale)"/> per day. The first and last days both count.</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosUnJour">
-      <segment>
-        <source>1 jour</source>
-        <target>1 day</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosJours">
-      <segment>
-        <source><ph id="0" equiv="jours" disp="jours"/> jours</source>
-        <target><ph id="0" equiv="jours" disp="jours"/> days</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosRefusNombre">
-      <segment>
-        <source>Choisissez de 1 à 10 vélos.</source>
-        <target>Choose from 1 to 10 bikes.</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosRefusDates">
-      <segment>
-        <source>Choisissez une date de début et une date de fin.</source>
-        <target>Choose a start date and an end date.</target>
-      </segment>
-    </unit>
-    <unit id="demoVelosRefusOrdre">
-      <segment>
-        <source>La fin doit suivre le début : choisissez une date plus tardive.</source>
-        <target>The end must come after the start: choose a later date.</target>
-      </segment>
-    </unit>
-    <unit id="demoMention">
-      <segment>
-        <source>Démonstration, données fictives</source>
-        <target>Demonstration, fictional data</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisTitre">
-      <segment>
-        <source>Composez un assemblage</source>
-        <target>Compose a blend</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisConsigne">
-      <segment>
-        <source>Le lot A contient 300 litres d&apos;eau-de-vie, le lot B en contient 200. Choisissez combien prendre dans chacun.</source>
-        <target>Lot A holds 300 litres of brandy, lot B holds 200. Choose how much to take from each.</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisLotA">
-      <segment>
-        <source>Lot A, en litres</source>
-        <target>Lot A, in litres</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisLotB">
-      <segment>
-        <source>Lot B, en litres</source>
-        <target>Lot B, in litres</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisVolume">
-      <segment>
-        <source>Volume assemblé</source>
-        <target>Blended volume</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisResteA">
-      <segment>
-        <source>Reste dans le lot A</source>
-        <target>Left in lot A</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisResteB">
-      <segment>
-        <source>Reste dans le lot B</source>
-        <target>Left in lot B</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisTrace">
-      <segment>
-        <source>Traçabilité</source>
-        <target>Traceability</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisProvenance">
-      <segment>
-        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L du lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L du lot B </source>
-        <target> <ph id="0" equiv="INTERPOLATION" disp="{{ assemblage.pris.A }}"/> L from lot A, <ph id="1" equiv="INTERPOLATION_1" disp="{{ assemblage.pris.B }}"/> L from lot B </target>
-      </segment>
-    </unit>
-    <unit id="demoChaisCuveA">
-      <segment>
-        <source>Lot A</source>
-        <target>Lot A</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisCuveB">
-      <segment>
-        <source>Lot B</source>
-        <target>Lot B</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisCuveAssemblage">
-      <segment>
-        <source>Assemblage</source>
-        <target>Blend</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisDeuxLots">
-      <segment>
-        <source>Prenez de l&apos;eau-de-vie dans les deux lots pour composer un assemblage.</source>
-        <target>Take brandy from both lots to compose a blend.</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisFormat">
-      <segment>
-        <source>Indiquez un volume en litres entiers, de 0 à <ph id="0" equiv="contenance" disp="contenance"/>.</source>
-        <target>Enter a volume in whole litres, from 0 to <ph id="0" equiv="contenance" disp="contenance"/>.</target>
-      </segment>
-    </unit>
-    <unit id="demoChaisDepassement">
-      <segment>
-        <source>Le lot <ph id="0" equiv="lot" disp="issue.lot"/> n&apos;a que <ph id="1" equiv="contenance" disp="contenance"/> L : prenez-en <ph id="2" equiv="contenance" disp="contenance"/> au plus.</source>
-        <target>Lot <ph id="0" equiv="lot" disp="issue.lot"/> only holds <ph id="1" equiv="contenance" disp="contenance"/> L: take <ph id="2" equiv="contenance" disp="contenance"/> at most.</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaTitre">
-      <segment>
-        <source>Trouvez votre point de départ</source>
-        <target>Find your starting point</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaConsigne">
-      <segment>
-        <source>Maria exerce deux métiers. Trois réponses suffisent pour savoir lequel vous concerne.</source>
-        <target>Maria has two professions. Three answers are enough to know which one is for you.</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaOrientation">
-      <segment>
-        <source>Votre orientation</source>
-        <target>Your direction</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaAttente">
-      <segment>
-        <source>Répondez aux trois questions pour voir votre orientation.</source>
-        <target>Answer the three questions to see your direction.</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaQui">
-      <segment>
-        <source>Qui doit progresser ?</source>
-        <target>Who needs to progress?</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaQuiEquipe">
-      <segment>
-        <source>Mon équipe</source>
-        <target>My team</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaQuiMoi">
-      <segment>
-        <source>Moi</source>
-        <target>Me</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaResultat">
-      <segment>
-        <source>Que voulez-vous obtenir ?</source>
-        <target>What do you want to achieve?</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaResultatEquipe">
-      <segment>
-        <source>Un savoir-faire partagé</source>
-        <target>Shared know-how</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaResultatCap">
-      <segment>
-        <source>Une décision plus claire</source>
-        <target>A clearer decision</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaCommencer">
-      <segment>
-        <source>Par quoi commencer ?</source>
-        <target>Where would you start?</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaCommencerEquipe">
-      <segment>
-        <source>Un programme à construire</source>
-        <target>A programme to design</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaCommencerCap">
-      <segment>
-        <source>Un échange en tête-à-tête</source>
-        <target>A one-to-one conversation</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaConception">
-      <segment>
-        <source>Conception de formations</source>
-        <target>Training design</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaConceptionSuite">
-      <segment>
-        <source>Votre équipe apprend ensemble, sur un programme construit pour elle.</source>
-        <target>Your team learns together, on a programme designed for them.</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaCoaching">
-      <segment>
-        <source>Coaching</source>
-        <target>Coaching</target>
-      </segment>
-    </unit>
-    <unit id="demoMariaCoachingSuite">
-      <segment>
-        <source>Vous avancez en tête-à-tête, à partir de votre situation.</source>
-        <target>You move forward one-to-one, starting from your own situation.</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumTitre">
-      <segment>
-        <source>Demandez l’histoire d’une œuvre</source>
-        <target>Ask for the story of an artwork</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumConsigne">
-      <segment>
-        <source>Choisissez une œuvre et une langue : l&apos;explication s&apos;adapte.</source>
-        <target>Choose an artwork and a language: the explanation adapts.</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumOeuvre">
-      <segment>
-        <source>Œuvre</source>
-        <target>Artwork</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumLangue">
-      <segment>
-        <source>Langue de l&apos;explication</source>
-        <target>Language of the explanation</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumVenus">
-      <segment>
-        <source>Vénus de Milo</source>
-        <target>Venus de Milo</target>
-      </segment>
-    </unit>
-    <unit id="demoMusaiumVictoire">
-      <segment>
-        <source>Victoire de Samothrace</source>
-        <target>Winged Victory of Samothrace</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaTitre">
-      <segment>
-        <source>Testez une activité</source>
-        <target>Test a business</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaConsigne">
-      <segment>
-        <source>Changez une hypothèse : le résultat et la marge se recalculent aussitôt.</source>
-        <target>Change an assumption: profit and margin are recalculated at once.</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaPrestations">
-      <segment>
-        <source>Nombre de prestations</source>
-        <target>Number of services</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaPrix">
-      <segment>
-        <source>Prix d&apos;une prestation, en euros</source>
-        <target>Price per service, in euros</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaCharges">
-      <segment>
-        <source>Charges, en euros</source>
-        <target>Costs, in euros</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaResultat">
-      <segment>
-        <source>Résultat</source>
-        <target>Profit</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaMarge">
-      <segment>
-        <source>Marge</source>
-        <target>Margin</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaSansVente">
-      <segment>
-        <source> Sans vente, la marge ne se calcule pas : ajoutez une prestation. </source>
-        <target> With no sales, the margin cannot be calculated: add a service. </target>
-      </segment>
-    </unit>
-    <unit id="demoRentaVentes">
-      <segment>
-        <source>Ventes</source>
-        <target>Sales</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaBarreCharges">
-      <segment>
-        <source>Charges</source>
-        <target>Costs</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaRefusPositif">
-      <segment>
-        <source>Indiquez un nombre positif.</source>
-        <target>Enter a positive number.</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaRefusEntier">
-      <segment>
-        <source>Indiquez un nombre entier de prestations.</source>
-        <target>Enter a whole number of services.</target>
-      </segment>
-    </unit>
-    <unit id="demoRentaRefusPrix">
-      <segment>
-        <source>Indiquez un prix d&apos;au moins <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</source>
-        <target>Enter a price of at least <ph id="0" equiv="minimum" disp="enEuros(1, this.locale)"/>.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationTraceeLe">
-      <segment>
-        <source>Tracée le <ph id="0" equiv="jour" disp="jour"/></source>
-        <target>Drawn on <ph id="0" equiv="jour" disp="jour"/></target>
-      </segment>
-    </unit>
-    <unit id="maConstellationPlacer">
-      <segment>
-        <source> La placer dans le ciel </source>
-        <target> Place it in the sky </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationInvitation">
-      <segment>
-        <source>Et si la prochaine portait votre nom ?</source>
-        <target>What if the next one carried your name?</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationDessiner">
-      <segment>
-        <source> Dessiner la mienne </source>
-        <target> Draw my own </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationPartagee">
-      <segment>
-        <source> Constellation partagée par un visiteur </source>
-        <target> Constellation shared by a visitor </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationTitre">
-      <segment>
-        <source>Votre constellation</source>
-        <target>Your constellation</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationConsigne">
-      <segment>
-        <source> Reliez au moins trois étoiles, puis donnez un nom à votre dessin. </source>
-        <target> Link at least three stars, then give your drawing a name. </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationNom">
-      <segment>
-        <source>Nom de votre constellation</source>
-        <target>Name of your constellation</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationCreer">
-      <segment>
-        <source> Créer ma constellation </source>
-        <target> Create my constellation </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationRetirer">
-      <segment>
-        <source> Retirer la dernière étoile </source>
-        <target> Remove the last star </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationLien">
-      <segment>
-        <source>Lien de votre constellation</source>
-        <target>Link to your constellation</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationTelecharger">
-      <segment>
-        <source> Télécharger l’image </source>
-        <target> Download the image </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationFermer">
-      <segment>
-        <source> Fermer </source>
-        <target> Close </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationUneDePlus">
-      <segment>
-        <source>Reliez une étoile de plus pour former une constellation.</source>
-        <target>Link one more star to form a constellation.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationDeuxDePlus">
-      <segment>
-        <source>Reliez deux étoiles de plus pour former une constellation.</source>
-        <target>Link two more stars to form a constellation.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationTrois">
-      <segment>
-        <source>Reliez trois étoiles pour former une constellation.</source>
-        <target>Link three stars to form a constellation.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationEtoile">
-      <segment>
-        <source>Étoile <ph id="0" equiv="numero" disp="numero"/></source>
-        <target>Star <ph id="0" equiv="numero" disp="numero"/></target>
-      </segment>
-    </unit>
-    <unit id="maConstellationDessin">
-      <segment>
-        <source>Dessin de la constellation <ph id="0" equiv="nom" disp="this.nom()"/></source>
-        <target>Drawing of the constellation <ph id="0" equiv="nom" disp="this.nom()"/></target>
-      </segment>
-    </unit>
-    <unit id="maConstellationCopier">
-      <segment>
-        <source>Copier le lien</source>
-        <target>Copy the link</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationCopie">
-      <segment>
-        <source>Lien copié</source>
-        <target>Link copied</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationIllisible">
-      <segment>
-        <source>Ce lien ne contient pas de constellation lisible.</source>
-        <target>This link does not contain a readable constellation.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationComplete">
-      <segment>
-        <source>Votre tracé est complet : donnez-lui un nom.</source>
-        <target>Your drawing is complete: give it a name.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationSansNom">
-      <segment>
-        <source>Donnez un nom à votre constellation.</source>
-        <target>Give your constellation a name.</target>
-      </segment>
-    </unit>
-    <unit id="sonCouper">
-      <segment>
-        <source>Couper le son</source>
-        <target>Turn sound off</target>
-      </segment>
-    </unit>
-    <unit id="sonActiver">
-      <segment>
-        <source>Activer le son</source>
-        <target>Turn sound on</target>
       </segment>
     </unit>
     <unit id="auditFormSubmitNote">
       <segment>
         <source>Analyse immédiate, relue par moi sous 24 h</source>
         <target>Instant analysis, reviewed by me within 24 h</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationPartager">
-      <segment>
-        <source> Partager </source>
-        <target> Share </target>
-      </segment>
-    </unit>
-    <unit id="maConstellationVersLeSite">
-      <segment>
-        <source>Et si on lui donnait un site ?</source>
-        <target>What if we gave it a website?</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationPartagerNom">
-      <segment>
-        <source>Partager <ph id="0" equiv="nom" disp="nom"/></source>
-        <target>Share <ph id="0" equiv="nom" disp="nom"/></target>
       </segment>
     </unit>
     <unit id="realisationFicheAppStore">
@@ -17274,24 +15122,6 @@ I lean towards application A, but tell me which one best fits the job.</target>
       <segment>
         <source>Les musées autour de soi</source>
         <target>The museums around you</target>
-      </segment>
-    </unit>
-    <unit id="contactCielComplet">
-      <segment>
-        <source>Votre Petite Ourse est complète : vous pouvez envoyer.</source>
-        <target>Your Little Dipper is complete: you can send it.</target>
-      </segment>
-    </unit>
-    <unit id="contactCielConsigne">
-      <segment>
-        <source>Chaque réponse allume une étoile de la Petite Ourse.</source>
-        <target>Each answer lights a star of the Little Dipper.</target>
-      </segment>
-    </unit>
-    <unit id="maConstellationRedessiner">
-      <segment>
-        <source>En faire une autre</source>
-        <target>Draw another</target>
       </segment>
     </unit>
     <unit id="auditStepOnePhrase">
@@ -18746,6 +16576,594 @@ All the tests should pass.</target>
       <segment>
         <source>Retour au site</source>
         <target>Back to the site</target>
+      </segment>
+    </unit>
+    <unit id="footerPlanDuSite">
+      <segment>
+        <source>Plan du site</source>
+        <target>Site map</target>
+      </segment>
+    </unit>
+    <unit id="lieuTitreLarge">
+      <segment>
+        <source>Le reflet exact|de votre métier.</source>
+        <target>The true reflection|of your craft.</target>
+      </segment>
+    </unit>
+    <unit id="lieuTitreEtroit">
+      <segment>
+        <source>Le reflet|exact de|votre métier.</source>
+        <target>The true|reflection of|your craft.</target>
+      </segment>
+    </unit>
+    <unit id="lieuNomDExemple">
+      <segment>
+        <source>Votre nom</source>
+        <target>Your name</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneUne">
+      <segment>
+        <source>La première</source>
+        <target>The first</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneUneTexte">
+      <segment>
+        <source>« Mets de côté les factures qui te paraissent anormales. »</source>
+        <target>“Set aside the invoices that look unusual to you.”</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneDeux">
+      <segment>
+        <source>La seconde</source>
+        <target>The second</target>
+      </segment>
+    </unit>
+    <unit id="lieuConsigneDeuxTexte">
+      <segment>
+        <source>« Mets de côté une facture de plus de 500 euros ou sans numéro de commande. »</source>
+        <target>“Set aside any invoice over 500 euros or without an order number.”</target>
+      </segment>
+    </unit>
+    <unit id="navMenuFermer">
+      <segment>
+        <source>Fermer</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="navMenuOuvrir">
+      <segment>
+        <source>Menu</source>
+        <target>Menu</target>
+      </segment>
+    </unit>
+    <unit id="navConnexion">
+      <segment>
+        <source>Connexion</source>
+        <target>Log in</target>
+      </segment>
+    </unit>
+    <unit id="homeOuverture">
+      <segment>
+        <source> Tim Moyence conçoit et développe des sites et des applications, à Bordeaux. Artisans, commerces, cabinets et formateurs : vous parlez de votre métier, je m’occupe du reste. </source>
+        <target>Tim Moyence designs and builds websites and apps in Bordeaux. Craftspeople, shops, practices and trainers: you talk about your trade, I take care of the rest.</target>
+      </segment>
+    </unit>
+    <unit id="homeDecouvrirLeProjet">
+      <segment>
+        <source>Découvrir le projet</source>
+        <target>Explore the project</target>
+      </segment>
+    </unit>
+    <unit id="homeSuiteTitre">
+      <segment>
+        <source>Et sous la surface</source>
+        <target>And beneath the surface</target>
+      </segment>
+    </unit>
+    <unit id="homePrixTexte">
+      <segment>
+        <source> Vous voyez votre site sur un lien privé avant la fin de la première semaine. </source>
+        <target>You see your site on a private link before the end of the first week.</target>
+      </segment>
+    </unit>
+    <unit id="homePrixLien">
+      <segment>
+        <source>Créer un site, étape par étape</source>
+        <target>Build a website, step by step</target>
+      </segment>
+    </unit>
+    <unit id="homeTimTitre">
+      <segment>
+        <source> J’écoute d’abord. Ensuite je dessine, j’écris et je développe. </source>
+        <target>I listen first. Then I design, write and build.</target>
+      </segment>
+    </unit>
+    <unit id="homeTimTexte">
+      <segment>
+        <source> Six ans manager chez Decathlon, puis développeur et formateur. Vous parlez à celui qui construit, du premier échange à la mise en ligne, et j’explique sans jargon. </source>
+        <target>Six years as a manager at Decathlon, then developer and trainer. You talk to the person who builds, from the first conversation to launch, and I explain things without jargon.</target>
+      </segment>
+    </unit>
+    <unit id="homeTimLien">
+      <segment>
+        <source>Le parcours de Tim</source>
+        <target>Tim’s background</target>
+      </segment>
+    </unit>
+    <unit id="homeNomTitre">
+      <segment>
+        <source>La prochaine place est libre.</source>
+        <target>The next spot is open.</target>
+      </segment>
+    </unit>
+    <unit id="homeNomConsigne">
+      <segment>
+        <source>Écrivez votre nom sur l’eau.</source>
+        <target>Write your name on the water.</target>
+      </segment>
+    </unit>
+    <unit id="homeNomLien">
+      <segment>
+        <source>Parler de mon projet</source>
+        <target>Talk about my project</target>
+      </segment>
+    </unit>
+    <unit id="homePhareAtlanticbike">
+      <segment>
+        <source>Réserver son vélo au bord du lac, à toute heure.</source>
+        <target>Book a bike by the lake, at any hour.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareMaria">
+      <segment>
+        <source>Deux métiers, trois langues, une seule personne.</source>
+        <target>Two professions, three languages, one person.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareChais">
+      <segment>
+        <source>Chaque mouvement d’eau-de-vie, suivi lot par lot.</source>
+        <target>Every movement of eau-de-vie, tracked batch by batch.</target>
+      </segment>
+    </unit>
+    <unit id="homePhareMusaium">
+      <segment>
+        <source>On photographie une œuvre. L’app en parle avec vous.</source>
+        <target>You photograph an artwork. The app talks about it with you.</target>
+      </segment>
+    </unit>
+    <unit id="homeTitre">
+      <segment>
+        <source>Le reflet exact de votre métier.</source>
+        <target>The true reflection of your craft.</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalDate">
+      <segment>
+        <source>Dans le journal, le</source>
+        <target>In the journal, on</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalTitre">
+      <segment>
+        <source> La veille IA de la nuit, triée chaque matin. </source>
+        <target>Overnight AI news, sorted every morning.</target>
+      </segment>
+    </unit>
+    <unit id="homeJournalLien">
+      <segment>
+        <source>Lire le journal</source>
+        <target>Read the journal</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceTitre">
+      <segment>
+        <source>J’enseigne aussi. Essayez.</source>
+        <target>I teach too. Try it.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceQuestion">
+      <segment>
+        <source> Une IA trie vos factures. Laquelle de ces deux règles pourrez-vous contrôler d’un coup d’œil ? </source>
+        <target>An AI sorts your invoices. Which of these two rules could you check at a glance?</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceExplication">
+      <segment>
+        <source>Écrivez une règle que vous pourriez appliquer vous-même, sans demander à l’IA ce qu’elle a compris.</source>
+        <target>Write a rule you could apply yourself, without asking the AI what it understood.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceEgalite">
+      <segment>
+        <source>Autant l’une que l’autre</source>
+        <target>Both equally</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceJuste">
+      <segment>
+        <source>Oui, la seconde.</source>
+        <target>Yes, the second one.</target>
+      </segment>
+    </unit>
+    <unit id="homeExerciceReponse">
+      <segment>
+        <source>La seconde.</source>
+        <target>The second one.</target>
+      </segment>
+    </unit>
+    <unit id="offrePrixEtDelai">
+      <segment>
+        <source><ph id="0" equiv="prix" disp="prixPlancher(locale, offre)"/>, <ph id="1" equiv="delai" disp="delaiDeMiseEnLigne(offre)"/>.</source>
+        <target><ph id="0" equiv="prix" disp="prixPlancher(locale, offre)"/>, <ph id="1" equiv="delai" disp="delaiDeMiseEnLigne(offre)"/>.</target>
+      </segment>
+    </unit>
+    <unit id="methodeVousRecevez">
+      <segment>
+        <source>Vous recevez :</source>
+        <target>You receive:</target>
+      </segment>
+    </unit>
+    <unit id="articlesListTitre">
+      <segment>
+        <source>Journal</source>
+        <target>Journal</target>
+      </segment>
+    </unit>
+    <unit id="articlesListIdees">
+      <segment>
+        <source> Des idées qui servent <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">le terrain</pc>. </source>
+        <target>Ideas that serve <pc id="0" equivStart="START_EMPHASISED_TEXT" equivEnd="CLOSE_EMPHASISED_TEXT" type="fmt" dispStart="&lt;em&gt;" dispEnd="&lt;/em&gt;">the field</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="termsProprieteScene">
+      <segment>
+        <source> Le moteur et les passants du quai sont sous licence MIT : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">licences de la scène 3D</pc>. </source>
+        <target>The engine and the passers-by on the quay are under the MIT licence: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">3D scene licences</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="avisTitre">
+      <segment>
+        <source>Ils ont travaillé avec moi.</source>
+        <target>They have worked with me.</target>
+      </segment>
+    </unit>
+    <unit id="avisTraduit">
+      <segment>
+        <source>Traduit du français</source>
+        <target>Translated from French</target>
+      </segment>
+    </unit>
+    <unit id="parcoursTerrain">
+      <segment>
+        <source>Le terrain</source>
+        <target>On the ground</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceAnnee">
+      <segment>
+        <source>2012–17</source>
+        <target>2012–17</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceTitre">
+      <segment>
+        <source>Restauration, puis Leroy Merlin</source>
+        <target>Restaurants, then Leroy Merlin</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceTexte">
+      <segment>
+        <source>Serveur, puis conseiller de vente : l’accueil, le conseil, les devis, et des clients à servir chaque jour.</source>
+        <target>Waiter, then sales adviser: welcoming people, giving advice, preparing quotes, and customers to serve every day.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceMots">
+      <segment>
+        <source>Service · Conseil · Devis</source>
+        <target>Service · Advice · Quotes</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesAnnee">
+      <segment>
+        <source>2015–20</source>
+        <target>2015–20</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesTitre">
+      <segment>
+        <source>BTS, puis master de management</source>
+        <target>Two-year diploma, then a master’s in management</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesTexte">
+      <segment>
+        <source>Management des unités commerciales, puis performance et stratégie commerciale, option entrepreneuriat.</source>
+        <target>Retail management, then performance and sales strategy, with a major in entrepreneurship.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesMots">
+      <segment>
+        <source>IDRAC · Talis Business School</source>
+        <target>IDRAC · Talis Business School</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonAnnee">
+      <segment>
+        <source>2017–23</source>
+        <target>2017–23</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonTitre">
+      <segment>
+        <source>Responsable de rayon chez Decathlon</source>
+        <target>Department manager at Decathlon</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonTexte">
+      <segment>
+        <source>Six ans à recruter, former et animer une équipe, suivre les chiffres, fixer les priorités et lancer le pôle seconde vie du magasin. La matière première de ma façon de cadrer un projet aujourd’hui.</source>
+        <target>Six years recruiting, training and leading a team, tracking the numbers, setting priorities and launching the store’s second-life section. The raw material of how I scope a project today.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonMots">
+      <segment>
+        <source>Équipe · Terrain · Chiffres</source>
+        <target>Team · Shop floor · Numbers</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBascule">
+      <segment>
+        <source>La bascule</source>
+        <target>The turn</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockAnnee">
+      <segment>
+        <source>2023</source>
+        <target>2023</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockTitre">
+      <segment>
+        <source>Le code, à l’école O’clock</source>
+        <target>Learning to code at O’clock</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockTexte">
+      <segment>
+        <source>Cinq mois intensifs pour passer du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées.</source>
+        <target>Five intensive months to move from management to development, with high standards from day one: a test before every change, automated releases.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockMots">
+      <segment>
+        <source>Exigence · Tests · Spécialité back</source>
+        <target>High standards · Tests · Back-end major</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevAnnee">
+      <segment>
+        <source>2024</source>
+        <target>2024</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevTitre">
+      <segment>
+        <source>Stage en IA chez Geev</source>
+        <target>AI internship at Geev</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevTexte">
+      <segment>
+        <source>Trois mois à construire des assistants de rédaction, à modérer des photos et à repérer les annonces en double, avec 90 % de précision.</source>
+        <target>Three months building writing assistants, moderating photos and spotting duplicate listings, with 90% accuracy.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevMots">
+      <segment>
+        <source>IA appliquée · Automatisation</source>
+        <target>Applied AI · Automation</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingAnnee">
+      <segment>
+        <source>2024–25</source>
+        <target>2024–25</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingTitre">
+      <segment>
+        <source>Alternance chez beecoming, bachelor à l’EPSI</source>
+        <target>Work-study at beecoming, bachelor’s degree at EPSI</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingTexte">
+      <segment>
+        <source>Développeur et responsable de projets : une app mobile créée de zéro pour suivre des chais de cognac, et 90 % de temps de chargement en moins. En parallèle, le bachelor en développement, option intelligence artificielle.</source>
+        <target>Developer and project lead: a mobile app built from scratch to track cognac cellars, and 90% less loading time. Alongside it, a bachelor’s degree in software development, majoring in artificial intelligence.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingMots">
+      <segment>
+        <source>App mobile · Projets · Diplôme</source>
+        <target>Mobile app · Projects · Degree</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacAnnee">
+      <segment>
+        <source>2024–26</source>
+        <target>2024–26</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacTitre">
+      <segment>
+        <source>Formateur à l’Ipac</source>
+        <target>Trainer at Ipac</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacTexte">
+      <segment>
+        <source>Management, mathématiques appliquées et informatique, enseignés en bachelor à de futurs professionnels des ressources humaines et du commerce.</source>
+        <target>Management, applied mathematics and computing, taught at bachelor’s level to future human resources and sales professionals.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacMots">
+      <segment>
+        <source>Formateur · Bachelor</source>
+        <target>Trainer · Bachelor’s level</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationAnnee">
+      <segment>
+        <source>2025</source>
+        <target>2025</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationTitre">
+      <segment>
+        <source>Certification en IA et data science</source>
+        <target>Certification in AI and data science</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationTexte">
+      <segment>
+        <source>Développeur en intelligence artificielle et data science, certifié en novembre 2025 par Réseau Compétences et Développement.</source>
+        <target>Artificial intelligence and data science developer, certified in November 2025 by Réseau Compétences et Développement.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationMots">
+      <segment>
+        <source>IA · Data science</source>
+        <target>AI · Data science</target>
+      </segment>
+    </unit>
+    <unit id="parcoursProduits">
+      <segment>
+        <source>Les produits</source>
+        <target>The products</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliAnnee">
+      <segment>
+        <source>2023 →</source>
+        <target>2023 →</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliTitre">
+      <segment>
+        <source>Asili Design</source>
+        <target>Asili Design</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliTexte">
+      <segment>
+        <source>Des sites, des outils métier et des automatisations pour des indépendants, des artisans et de jeunes entreprises. Mes premiers clients sont toujours mes clients.</source>
+        <target>Websites, business tools and automation for freelancers, craftspeople and young companies. My first clients are still my clients.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliMots">
+      <segment>
+        <source>Indépendant · Bordeaux et à distance</source>
+        <target>Freelance · Bordeaux and at a distance</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumAnnee">
+      <segment>
+        <source>2025</source>
+        <target>2025</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumTitre">
+      <segment>
+        <source>Une base commune, et Musaium</source>
+        <target>One shared base, and Musaium</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumTexte">
+      <segment>
+        <source>Un même socle fait tourner plusieurs outils en ligne : le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes. La même année commence Musaium, la visite de musée guidée par l’IA.</source>
+        <target>One shared base runs several online tools: the free diagnosis and the training courses, with personal accounts, respect for your data and free resources. The same year, Musaium begins: museum visits guided by AI.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumMots">
+      <segment>
+        <source>Plusieurs outils · En ligne · Musées · IA</source>
+        <target>Several tools · Online · Museums · AI</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionAnnee">
+      <segment>
+        <source>2026 →</source>
+        <target>2026 →</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionTitre">
+      <segment>
+        <source>Expert Gestion</source>
+        <target>Expert Gestion</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionTexte">
+      <segment>
+        <source>Responsable transformation digitale, IA et produits digitaux d’un réseau national d’experts en gestion : refonte des outils internes, espace en ligne pour les experts, IA dans le travail quotidien.</source>
+        <target>Head of digital transformation, AI and digital products for a national network of management experts: redesigned internal tools, an online space for the experts, AI in everyday work.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionMots">
+      <segment>
+        <source>Produit · Transformation · IA</source>
+        <target>Product · Transformation · AI</target>
+      </segment>
+    </unit>
+    <unit id="avisFillatreExtrait">
+      <segment>
+        <source>Tim a été irréprochable dans son travail, son sérieux, son engagement, et sa montée en compétence technique.</source>
+        <target>Tim was faultless in his work, his diligence, his commitment, and his growing technical skills.</target>
+      </segment>
+    </unit>
+    <unit id="avisFillatreLien">
+      <segment>
+        <source>CTO de Geev, mon responsable · avril 2025</source>
+        <target>CTO of Geev, my manager · April 2025</target>
+      </segment>
+    </unit>
+    <unit id="avisEstradeExtrait">
+      <segment>
+        <source>Il a cru en moi et m’a offert une opportunité dans un domaine que je ne connaissais pas […]</source>
+        <target>He believed in me and offered me an opportunity in a field I knew nothing about […]</target>
+      </segment>
+    </unit>
+    <unit id="avisEstradeLien">
+      <segment>
+        <source>Ancien collaborateur chez Decathlon · août 2023</source>
+        <target>Former team member at Decathlon · August 2023</target>
+      </segment>
+    </unit>
+    <unit id="rondeNom">
+      <segment>
+        <source>Les projets</source>
+        <target>The projects</target>
+      </segment>
+    </unit>
+    <unit id="rondeAvant">
+      <segment>
+        <source>Projet d’avant</source>
+        <target>Project before</target>
+      </segment>
+    </unit>
+    <unit id="rondeApres">
+      <segment>
+        <source>Projet d’après</source>
+        <target>Project after</target>
+      </segment>
+    </unit>
+    <unit id="rondeProjetSuivant">
+      <segment>
+        <source>Projet suivant, <ph id="0" equiv="titre" disp="titre"/></source>
+        <target>Next project, <ph id="0" equiv="titre" disp="titre"/></target>
       </segment>
     </unit>
   </file>

@@ -52,47 +52,57 @@ const LIEN_EXPIRE_OU_FAUX = 404;
   imports: [NewsletterFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="wrap lien-de-la-newsletter">
-      <h1>{{ page.titre }}</h1>
-      @switch (etat()) {
-        @case ('fait') {
-          <p role="status">{{ page.succes }}</p>
-        }
-        @case ('refuse') {
-          <p role="alert">{{ erreur() }}</p>
-          @if (page.reabonnement) {
-            <h2 i18n="@@newsletterLienSeReabonner">Se réabonner</h2>
-            <app-newsletter-form />
+    <header class="tete-de-nuit">
+      <div class="wrap">
+        <h1 class="h-xl">{{ page.titre }}</h1>
+      </div>
+    </header>
+    <div class="papier section-pad">
+      <div class="wrap lien-de-la-newsletter">
+        @switch (etat()) {
+          @case ('fait') {
+            <p role="status">{{ page.succes }}</p>
           }
-        }
-        @default {
-          @if (jeton === null) {
-            <p role="alert" i18n="@@newsletterLienIncomplet">
-              Ce lien est incomplet&nbsp;: ouvrez-le depuis l’email reçu.
-            </p>
-          } @else {
-            @if (etat() === 'panne') {
-              <p role="alert">{{ erreur() }}</p>
+          @case ('refuse') {
+            <p role="alert">{{ erreur() }}</p>
+            @if (page.reabonnement) {
+              <h2 i18n="@@newsletterLienSeReabonner">Se réabonner</h2>
+              <app-newsletter-form />
             }
-            <button
-              type="button"
-              class="rounded-full bg-scheme-accent px-6 py-3 text-sm font-semibold text-scheme-on-accent disabled:opacity-50"
-              [disabled]="etat() === 'envoi'"
-              (click)="agir()"
-            >
-              {{ page.bouton }}
-            </button>
+          }
+          @default {
+            @if (jeton === null) {
+              <p role="alert" i18n="@@newsletterLienIncomplet">
+                Ce lien est incomplet&nbsp;: ouvrez-le depuis l’email reçu.
+              </p>
+            } @else {
+              @if (etat() === 'panne') {
+                <p role="alert">{{ erreur() }}</p>
+              }
+              <button
+                type="button"
+                class="btn btn-teal"
+                [disabled]="etat() === 'envoi'"
+                (click)="agir()"
+              >
+                {{ page.bouton }}
+              </button>
+            }
           }
         }
-      }
-    </section>
+      </div>
+    </div>
   `,
   styles: `
+    :host {
+      display: block;
+    }
+
     .lien-de-la-newsletter {
       display: grid;
       gap: var(--s-4);
       justify-items: start;
-      padding-block: var(--s-6);
+      font-size: var(--corps);
     }
   `,
 })

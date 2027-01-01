@@ -26,8 +26,6 @@ export interface LegalTocItem {
 export class LegalPageComponent {
   private readonly locale = inject(LOCALE_ID);
 
-  readonly kicker = input.required<string>();
-
   readonly texte = input.required<keyof typeof VERSIONS_DES_TEXTES_LEGAUX>();
 
   readonly toc = input.required<readonly LegalTocItem[]>();

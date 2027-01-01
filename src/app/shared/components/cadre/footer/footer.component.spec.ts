@@ -1,13 +1,9 @@
+import { PAGES_DU_MENU } from '../../../../../testing/fixtures/pages-du-menu';
 import { pageMontee } from '../../../../../testing/page/montage-page';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
   const pied = pageMontee(FooterComponent);
-
-  const lienDeTravail = (libelle: string) =>
-    pied.composant.navColumns
-      .find((column) => column.heading === 'Travailler')
-      ?.links.find((link) => link.label === libelle);
 
   it('should create', () => {
     expect(pied.composant).toBeTruthy();
@@ -21,22 +17,12 @@ describe('FooterComponent', () => {
     expect(champs.length).toBe(2);
   });
 
-  it('should render all navigation columns and links', () => {
-    const columns = pied.racine.querySelectorAll('[data-testid="footer-column"]');
-    expect(columns.length).toBe(pied.composant.navColumns.length);
+  it('mène aux six pages du menu et au diagnostic', () => {
+    const liens = [...pied.racine.querySelectorAll('[data-testid="footer-column"] a')].map(
+      (lien) => [lien.textContent?.trim(), lien.getAttribute('href')],
+    );
 
-    pied.composant.navColumns.forEach((column, index) => {
-      const renderedLinks = columns[index].querySelectorAll('li');
-      expect(renderedLinks.length).toBe(column.links.length);
-    });
-  });
-
-  it('should point the « Réalisations » work link to /projets', () => {
-    expect(lienDeTravail('Réalisations')?.href).toBe('/projets');
-  });
-
-  it('should expose the free diagnostic link in the work column', () => {
-    expect(lienDeTravail('Diagnostic gratuit')?.href).toBe('/growth-audit');
+    expect(liens).toEqual([...PAGES_DU_MENU, ['Diagnostic gratuit', '/growth-audit']]);
   });
 
   it('should render a social link entry for each configured link', () => {

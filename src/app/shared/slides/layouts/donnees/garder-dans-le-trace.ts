@@ -13,6 +13,7 @@ export interface CadreDuTrace {
 export const ECART_LISIBLE_PX = 4;
 const ECART_EMPILE_PX = 2;
 const ECART_AUX_FORMES_PX = 3;
+const DEMI_CRAN_DU_RENDU_PX = 1 / 128;
 
 export function cadreDuTexte(texte: HTMLElement): Cadre {
   const plage = document.createRange();
@@ -26,7 +27,8 @@ export function cadreDuTrace(rendu: HTMLElement, selecteur: string): CadreDuTrac
     return undefined;
   }
   const cadre = trace.getBoundingClientRect();
-  return { cadre, echelle: trace.offsetWidth === 0 ? 1 : cadre.width / trace.offsetWidth };
+  const largeur = Number.parseFloat(getComputedStyle(trace).width) || 0;
+  return { cadre, echelle: largeur === 0 ? 1 : cadre.width / largeur };
 }
 
 export function decale(
@@ -48,9 +50,11 @@ export function reculDansLeTrace(cadre: Cadre, trace: CadreDuTrace | undefined):
   }
   const { cadre: limite, echelle } = trace;
   if (cadre.right > limite.right) {
-    return Math.floor((limite.right - cadre.right) / echelle);
+    return Math.floor((limite.right - cadre.right) / echelle + DEMI_CRAN_DU_RENDU_PX);
   }
-  return cadre.left < limite.left ? Math.ceil((limite.left - cadre.left) / echelle) : 0;
+  return cadre.left < limite.left
+    ? Math.ceil((limite.left - cadre.left) / echelle - DEMI_CRAN_DU_RENDU_PX)
+    : 0;
 }
 
 export function memesReculs<Cle>(

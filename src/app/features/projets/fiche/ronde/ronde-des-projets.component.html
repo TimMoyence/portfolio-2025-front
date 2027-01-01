@@ -1,0 +1,57 @@
+<section
+  #section
+  class="ronde"
+  [class.proche]="proche()"
+  aria-label="Les projets"
+  i18n-aria-label="Nom de la file de projets en bas d'une fiche@@rondeNom"
+>
+  <ul #file class="file">
+    @for (projet of projets(); track projet.slug; let rang = $index) {
+      <li [class.milieu]="rang === milieu()">
+        <a
+          #lien
+          [routerLink]="projet.lien"
+          [state]="{ deFicheEnFiche: true }"
+          [attr.aria-current]="projet.ouverte ? 'page' : null"
+          [attr.aria-label]="projet.annonce"
+          (click)="choisir($event, projet.ouverte)"
+          (focus)="centrerAuClavier($event, rang)"
+        >
+          <span class="nom">
+            @if (projet.annonce) {
+              <span class="annonce" i18n="@@realisationFicheSuivante">Projet suivant</span>
+            }
+            {{ projet.titre }}
+          </span>
+          <span #cadre class="cadre">
+            @if (!enScene()) {
+              <img [src]="projet.image" alt="" loading="lazy" decoding="async" />
+            }
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+  @if (animee()) {
+    <div class="commandes">
+      <button
+        type="button"
+        aria-label="Projet d’avant"
+        i18n-aria-label="@@rondeAvant"
+        [attr.aria-disabled]="rang() === 0"
+        (click)="avancer(-1)"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        aria-label="Projet d’après"
+        i18n-aria-label="@@rondeApres"
+        [attr.aria-disabled]="rang() === projets().length - 1"
+        (click)="avancer(1)"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  }
+</section>

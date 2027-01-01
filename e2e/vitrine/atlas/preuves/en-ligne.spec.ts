@@ -12,10 +12,10 @@ test.describe('PRE-1 · AtlanticBike est en ligne, partout où il se montre', ()
       await ouvrir(page, chemin);
       const zone =
         chemin === '/projets/atlanticbike'
-          ? page.locator('article.fiche')
-          : page.locator('.proj', { hasText: 'AtlanticBike' });
+          ? page.locator('article')
+          : page.locator('app-liste-de-projets li', { hasText: 'AtlanticBike' });
 
-      await expect(zone.getByText('En ligne', { exact: true })).toHaveCount(1);
+      await expect(zone.locator('.etiquettes')).toContainText('En ligne');
       await expect(zone).not.toContainText(/mise en ligne/i);
     });
   }
@@ -23,9 +23,9 @@ test.describe('PRE-1 · AtlanticBike est en ligne, partout où il se montre', ()
   test('PRE-1 · en anglais : « Live » et le nouveau récit', async ({ page }) => {
     exigerLaPorteSsr({ anglaise: true });
     await ouvrir(page, `${baseAnglaise}/en/projets/atlanticbike`);
-    const fiche = page.locator('article.fiche');
+    const fiche = page.locator('article');
 
-    await expect(fiche.getByText('Live', { exact: true })).toHaveCount(1);
+    await expect(fiche.locator('.etiquettes')).toContainText('Live');
     await expect(fiche).toContainText('The new site is live');
     await expect(fiche).not.toContainText(/in progress|rolled out/i);
     await expect(fiche.getByRole('link', { name: 'Visit the live site' })).toHaveAttribute(

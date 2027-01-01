@@ -1,27 +1,16 @@
+@use '../../styles-shared/mise-en-page/breakpoints' as bp;
+
 :host {
   display: block;
 }
 
-@media (min-width: 1024px) {
-  .ouverture {
-    --part-du-texte: 46%;
-    display: grid;
-  }
+.demande {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 7vw, 130px);
+  align-items: start;
 
-  .ouverture > * {
-    grid-area: 1 / 1;
-  }
-
-  .ouverture > section {
-    position: relative;
-    z-index: 2;
-    align-content: start;
-    width: 100%;
-    padding-top: var(--s-3);
-    pointer-events: none;
-  }
-
-  .ouverture > section > * {
-    pointer-events: auto;
+  @include bp.tablet {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

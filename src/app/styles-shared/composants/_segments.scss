@@ -1,5 +1,10 @@
 @mixin segment-actif {
   background: var(--givre);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+}
+
+@mixin choisi {
+  border-color: var(--text-strong);
+  background: var(--accent);
+  color: var(--on-accent);
 }

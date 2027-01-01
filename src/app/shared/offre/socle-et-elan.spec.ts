@@ -37,10 +37,9 @@ describe('VIT2-05 · la méthode Socle & Élan s écrit une seule fois et suit l
     ]);
   });
 
-  it('VIT2-05 · les étapes affichées numérotent les cinq phases de 01 à 05, sans rien en perdre', () => {
+  it('VIT2-05 · les étapes affichées reprennent les cinq phases, sans rien en perdre', () => {
     expect(etapesDeLaMethode()).toEqual(
-      phasesDeLaMethode().map(({ titre, phrase, livrable, duree }, rang) => ({
-        num: ['01', '02', '03', '04', '05'][rang],
+      phasesDeLaMethode().map(({ titre, phrase, livrable, duree }) => ({
         title: titre,
         desc: phrase,
         livrable,

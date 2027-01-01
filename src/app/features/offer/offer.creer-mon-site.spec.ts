@@ -32,11 +32,11 @@ describe('REC-08 · Créer mon site dit le prix, le délai et ce qui est inclus'
 
   const formules = () => Array.from(page.racine.querySelectorAll('.formule'));
 
-  it('REC-08 · la page a un seul titre : « Créer mon site »', () => {
+  it('REC-08 · la page a un seul titre : « Créer un site »', () => {
     const titres = page.racine.querySelectorAll('h1');
 
     expect(titres.length).toBe(1);
-    expect(texte(titres[0])).toBe('Créer mon site');
+    expect(texte(titres[0])).toBe('Créer un site');
   });
 
   it('REC-08 · trois formules : Site vitrine, Site + réservation, App mobile', () => {
@@ -49,7 +49,7 @@ describe('REC-08 · Créer mon site dit le prix, le délai et ce qui est inclus'
 
   it('REC-08 · le Site vitrine porte le prix et le délai de la constante, les autres sont sur devis', () => {
     const [vitrine, reservation, app] = formules().map((formule) =>
-      texte(formule.querySelector('.formule-prix')),
+      texte(formule.querySelector('.prix')),
     );
 
     expect(lisible(vitrine)).toContain(lisible(prixPlancher(locale())));
@@ -67,20 +67,20 @@ describe('REC-08 · Créer mon site dit le prix, le délai et ce qui est inclus'
   });
 
   it('REC-08 · le diagnostic gratuit mène à /growth-audit', () => {
-    const diagnostic = page.racine.querySelector('a.diagnostic');
+    const diagnostic = page.racine.querySelector('[aria-labelledby="diagnostic-titre"]');
 
-    expect(diagnostic?.getAttribute('href')).toBe('/growth-audit');
+    expect(diagnostic?.querySelector('a')?.getAttribute('href')).toBe('/growth-audit');
     expect(texte(diagnostic)).toContain('Diagnostic gratuit de votre site actuel');
   });
 
   it('REC-08 · la FAQ s ouvre sur prix, délai et après la mise en ligne', () => {
     const attendues = faqDuSite(locale());
     const faq = faqRendue(page.racine, attendues.length + 2);
-    const lues = Array.from(faq.querySelectorAll('.faq-item'))
+    const lues = Array.from(faq.querySelectorAll('details'))
       .slice(0, attendues.length)
       .map((item) => ({
-        question: texte(item.querySelector('.faq-q')),
-        reponse: lisible(texte(item.querySelector('.faq-a'))),
+        question: texte(item.querySelector('summary')),
+        reponse: lisible(texte(item.querySelector('p'))),
       }));
 
     expect(lues).toEqual(

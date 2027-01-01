@@ -1,5 +1,5 @@
 import { texteDe as texte } from '../../../testing/texte/textes-dom';
-import { METADONNEES_DU_SITE, nomCourtServi } from '../../core/seo/site-servi';
+import { METADONNEES_DU_SITE } from '../../core/seo/site-servi';
 import { fournirUnPortDuDiagnostic } from '../../../testing/factories/audit-request.factory';
 import { pageMontee } from '../../../testing/page/montage-page';
 import { GrowthAuditComponent } from './growth-audit.component';
@@ -16,12 +16,6 @@ describe('REC-08 · le diagnostic porte un seul nom', () => {
 
     expect(titres.length).toBe(1);
     expect(texte(titres[0])).toContain('Diagnostic gratuit');
-  });
-
-  it('REC-08 · le kicker reprend le nom du lien', () => {
-    const kicker = page.racine.querySelector('h1')?.previousElementSibling;
-
-    expect(texte(kicker).startsWith(nomCourtServi('/growth-audit'))).toBeTrue();
   });
 
   it('REC-08 · aucun texte de la page ne parle encore d audit', () => {

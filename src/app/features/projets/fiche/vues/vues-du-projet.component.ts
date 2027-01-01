@@ -20,7 +20,6 @@ export class VuesDuProjetComponent {
     const interieur = INTERIEURS[this.slug()];
     if (!interieur) return undefined;
     return {
-      teinte: interieur.teinte,
       vues: interieur.vues.map(({ dossier, format, largeurs, description, legende }) => ({
         format,
         description,

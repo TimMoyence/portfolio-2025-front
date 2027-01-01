@@ -1,23 +1,21 @@
 import { METADONNEES_DU_SITE } from '../../core/seo/site-servi';
 import {
-  carteDeRealisation,
   cheminDeLaFiche,
   cleSeoDeLaRealisation,
   familleDeLaRealisation,
-  projetDuCiel,
+  projetDeLaListe,
   REALISATIONS,
   type Realisation,
   realisationDuSlug,
-  realisationSuivante,
+  realisationsDesSlugs,
+  realisationsAutourDe,
   tientEnGrand,
   variantesDeLaCapture,
-  vignetteDeLaRealisation,
 } from './realisations.data';
 
 const realisation: Realisation = {
   slug: 'atelier-test',
   famille: 'apps',
-  constellation: 'Lyre',
   titre: 'Atelier test',
   description: 'Une description',
   etiquettes: [
@@ -27,49 +25,31 @@ const realisation: Realisation = {
   recit: { defi: 'Défi', construit: 'Construit', resultat: 'Résultat' },
   image: '/assets/images/projects/apps/atelier-test/627.webp',
   largeurDeLaCapture: 627,
+  hauteurDeLaCapture: 392,
   imageAlt: 'Capture',
 };
 
-describe('projetDuCiel', () => {
-  it('CPA-3 · porte le lien, le métier et la vignette du projet', () => {
-    expect(projetDuCiel(realisation)).toEqual({
-      slug: 'atelier-test',
+describe('projetDeLaListe', () => {
+  it('mène à sa fiche et nomme ses étiquettes', () => {
+    expect(projetDeLaListe(realisation)).toEqual({
       titre: 'Atelier test',
-      lien: '/projets/atelier-test',
-      constellation: 'Lyre',
-      taille: 'moyenne',
-      metier: 'Artisanat',
-      vignette: '/assets/images/projects/apps/atelier-test/360.webp',
-    });
-  });
-
-  it('CPA-2 · trois projets en grand, six entre les deux, les quatre outils en petit', () => {
-    const tailles = REALISATIONS.map((projet) => projetDuCiel(projet).taille);
-
-    expect(tailles.filter((taille) => taille === 'grande')).toHaveSize(3);
-    expect(tailles.filter((taille) => taille === 'moyenne')).toHaveSize(6);
-    expect(projetDuCiel({ ...realisation, famille: 'outils' }).taille).toBe('petite');
-    expect(tailles.filter((taille) => taille === 'petite')).toHaveSize(4);
-  });
-});
-
-describe('carteDeRealisation', () => {
-  it('mène à sa fiche et nomme sa capture', () => {
-    expect(carteDeRealisation(realisation)).toEqual({
-      title: 'Atelier test',
-      desc: 'Une description',
-      tags: [
-        { label: 'Artisanat', prod: false },
-        { label: 'Réservation en ligne', prod: true },
-      ],
+      description: 'Une description',
+      etiquettes: ['Artisanat', 'Réservation en ligne'],
       image: '/assets/images/projects/apps/atelier-test/627.webp',
       srcset: [360, 400, 480, 560, 627]
         .map((largeur) => `/assets/images/projects/apps/atelier-test/${largeur}.webp ${largeur}w`)
         .join(', '),
-      imageAlt: 'Capture',
-      href: '/projets/atelier-test',
-      vignette: 'realisation-atelier-test',
+      lien: '/projets/atelier-test',
     });
+  });
+});
+
+describe('realisationsDesSlugs', () => {
+  it('suit l ordre demandé, pas celui de la liste', () => {
+    expect(realisationsDesSlugs(['musaium', 'atlanticbike']).map(({ slug }) => slug)).toEqual([
+      'musaium',
+      'atlanticbike',
+    ]);
   });
 });
 
@@ -122,12 +102,11 @@ describe('variantesDeLaCapture', () => {
 });
 
 describe('les repères d une réalisation', () => {
-  it('dérivent du slug : chemin, clé de référencement et nom de transition', () => {
-    expect([
-      cheminDeLaFiche('musaium'),
-      cleSeoDeLaRealisation('musaium'),
-      vignetteDeLaRealisation('musaium'),
-    ]).toEqual(['projets/musaium', 'projet-musaium', 'realisation-musaium']);
+  it('dérivent du slug : chemin et clé de référencement', () => {
+    expect([cheminDeLaFiche('musaium'), cleSeoDeLaRealisation('musaium')]).toEqual([
+      'projets/musaium',
+      'projet-musaium',
+    ]);
   });
 
   it('retrouvent une réalisation par son slug exact, jamais par une autre casse', () => {
@@ -150,11 +129,11 @@ describe('les repères d une réalisation', () => {
   });
 });
 
-describe('realisationSuivante', () => {
+describe('realisationsAutourDe', () => {
   it('RYT-4 · mène chaque réalisation à celle qui la suit, et la dernière à la première', () => {
     const slugs = REALISATIONS.map(({ slug }) => slug);
 
-    expect(REALISATIONS.map((une) => realisationSuivante(une).slug)).toEqual([
+    expect(REALISATIONS.map(({ slug }) => realisationsAutourDe(slug)[2].slug)).toEqual([
       ...slugs.slice(1),
       slugs[0],
     ]);

@@ -3,38 +3,30 @@
 }
 
 .vues {
-  max-width: 1392px;
-  margin: 0 auto clamp(56px, 9vh, 112px);
-  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 56px);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--teinte) 46%, var(--night)),
-    color-mix(in srgb, var(--teinte) 14%, var(--night))
-  );
+  padding: clamp(44px, 7vh, 84px) var(--marge);
 }
 
 .vues h2 {
   margin: 0 0 clamp(20px, 3vw, 36px);
-  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.875rem);
 }
 
 .vues__rangee {
   display: flex;
-  justify-content: center;
-  gap: 24px;
+  gap: clamp(16px, 2.4vw, 40px);
 }
 
 .vues figure {
   --proportion: 0.4622;
   flex: var(--proportion) 1 0;
-  max-width: 300px;
+  max-width: 360px;
   min-width: 0;
   margin: 0;
 }
 
 .vues .ecran {
   --proportion: 1.6;
-  max-width: 1152px;
+  max-width: none;
 }
 
 .vues img {
@@ -43,7 +35,7 @@
   aspect-ratio: var(--proportion);
   object-fit: cover;
   object-position: top;
-  border-radius: 14px;
+  border-radius: 10px;
 }
 
 .vues figcaption {
@@ -51,12 +43,6 @@
   color: var(--text);
   font-size: 1rem;
   line-height: 1.4;
-}
-
-@media screen and (min-width: 1440px) {
-  .vues {
-    border-radius: var(--r-lg);
-  }
 }
 
 @media screen and (max-width: 860px) {

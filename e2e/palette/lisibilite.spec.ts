@@ -4,7 +4,7 @@ import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuf
 import { ouvrirEcranEtudiantB2 } from '../fixtures';
 import { sansContenu } from '../vitrine/ouvrir';
 import { COURS, instantaneDe, ouvrirLeLivret } from '../impression/livret-imprime';
-import { ouvrirEtParcourir } from '../sondes-de-style';
+import { ouvrirEtParcourir } from '../vitrine/sondes-de-style';
 import { BLANC_FROID } from './blanc-froid';
 import { installerLePupitre, ouvrirLePupitre } from './pupitre';
 

@@ -1,19 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { nomCourtServi } from '../../core/seo/site-servi';
-import { FiletDeSectionDirective } from '../../shared/directives/filet-de-section.directive';
 import { phasesDeLaMethode } from '../../shared/offre/socle-et-elan';
 import {
-  AsiliAiMethodComponent,
-  type AsiliAiMethodStep,
   type AsiliClosing,
   AsiliClosingComponent,
   AsiliHeroComponent,
-  type AsiliHeroMetaRow,
   type MorceauDeTitre,
-  AsiliSectionTeteComponent,
   PortraitComponent,
 } from '../../shared/sections';
+import { cheminDeLaFiche, realisationDuSlug } from '../projets/realisations.data';
 
 interface PresentationSkill {
   title: string;
@@ -21,32 +17,45 @@ interface PresentationSkill {
   stack: readonly string[];
 }
 
-interface PresentationMilestone {
-  year: string;
-  title: string;
-  descHtml: string;
-  tags: readonly string[];
+interface Jalon {
+  annee: string;
+  titre: string;
+  texte: string;
+  mots: string;
+  projet?: { nom: string; lien: string };
 }
+
+interface TempsDuParcours {
+  titre: string;
+  jalons: readonly Jalon[];
+}
+
+interface AvisSigne {
+  extrait: string;
+  auteur: string;
+  lien: string;
+}
+
+const jalon = (annee: string, titre: string, texte: string, mots: string, slug?: string): Jalon => {
+  const fiche = realisationDuSlug(slug);
+  return {
+    annee,
+    titre,
+    texte,
+    mots,
+    projet: fiche && { nom: fiche.titre, lien: `/${cheminDeLaFiche(fiche.slug)}` },
+  };
+};
 
 @Component({
   selector: 'app-presentation',
   standalone: true,
-  imports: [
-    RouterLink,
-    FiletDeSectionDirective,
-    AsiliHeroComponent,
-    AsiliAiMethodComponent,
-    AsiliSectionTeteComponent,
-    AsiliClosingComponent,
-    PortraitComponent,
-  ],
+  imports: [RouterLink, AsiliHeroComponent, AsiliClosingComponent, PortraitComponent],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PresentationComponent {
-  protected readonly heroKicker = $localize`:@@presentationHeroKicker:Le fondateur`;
-
   protected readonly titre: readonly MorceauDeTitre[] = [
     { texte: $localize`:@@presentationHeroTitreDebut:Votre site, pensé avec vous, ` },
     {
@@ -58,34 +67,32 @@ export class PresentationComponent {
 
   protected readonly heroLead = $localize`:@@presentationHeroLead:Je m’appelle Tim Moyence. Je crée des sites, des applications et des outils à Bordeaux, après six ans comme manager chez Decathlon. Artisans, commerces, petites entreprises\u00a0: vous m’expliquez votre métier, je le traduis en un outil simple, solide et fait pour durer.`;
 
-  protected readonly heroMeta: readonly AsiliHeroMetaRow[] = [
+  protected readonly reperes = [
     {
-      key: $localize`:@@presentationHeroMeta1Key:Basé à`,
-      value: $localize`:@@presentationHeroMeta1Value:Bordeaux · France`,
+      nom: $localize`:@@presentationHeroMeta1Key:Basé à`,
+      valeur: $localize`:@@presentationHeroMeta1Value:Bordeaux · France`,
     },
     {
-      key: $localize`:@@presentationHeroMeta2Key:Métier`,
-      value: $localize`:@@presentationHeroMeta2Value:Sites web · apps mobiles · outils sur mesure`,
+      nom: $localize`:@@presentationHeroMeta2Key:Métier`,
+      valeur: $localize`:@@presentationHeroMeta2Value:Sites web · apps mobiles · outils sur mesure`,
     },
     {
-      key: $localize`:@@presentationHeroMeta3Key:Méthode`,
-      value: phasesDeLaMethode()
+      nom: $localize`:@@presentationHeroMeta3Key:Méthode`,
+      valeur: phasesDeLaMethode()
         .map(({ titre }) => titre)
         .join(' · '),
     },
     {
-      key: $localize`:@@presentationHeroMeta4Key:Aussi`,
-      value: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac & EPSI`,
+      nom: $localize`:@@presentationHeroMeta4Key:Aussi`,
+      valeur: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac, 2024–2026`,
     },
     {
-      key: $localize`:@@presentationHeroMeta5Key:Disponibilité`,
-      value: $localize`:@@presentationHeroMeta5Value:Nouveaux projets · 2026`,
+      nom: $localize`:@@presentationHeroMeta5Key:Disponibilité`,
+      valeur: $localize`:@@presentationHeroMeta5Value:Ouvert aux nouveaux projets`,
     },
   ];
 
   protected readonly introSignature = $localize`:@@presentationIntroSignature:— Tim Moyence, Asili Design`;
-
-  protected readonly skillsKicker = $localize`:@@presentationSkillsKicker:Compétences & approche`;
 
   protected readonly skills: readonly PresentationSkill[] = [
     {
@@ -100,7 +107,7 @@ export class PresentationComponent {
     },
     {
       title: $localize`:@@presentationSkill2Title:IA utile & mesurée`,
-      desc: $localize`:@@presentationSkill2Desc:L'IA comme levier, pas comme gadget. J'intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
+      desc: $localize`:@@presentationSkill2Desc:L’IA comme levier, pas comme gadget. J’intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
       stack: [
         $localize`:@@presentationSkill2Stack1:Automatisations`,
         $localize`:@@presentationSkill2Stack2:Contrôle humain`,
@@ -118,97 +125,150 @@ export class PresentationComponent {
     },
   ];
 
-  protected readonly aiMethodKicker = $localize`:@@presentationAiMethodKicker:Ma manière de travailler avec l'IA`;
-
   protected readonly aiMethodLead = $localize`:@@presentationAiMethodLead:J’utilise l’IA comme une petite équipe d’assistants\u00a0: l’un fait, un autre relit, un troisième cherche l’erreur. Moi, je décide et je valide. Chaque changement est essayé avant d’être gardé, même sur mes projets personnels.`;
 
-  protected readonly aiMethodSteps: readonly AsiliAiMethodStep[] = [
+  protected readonly aiMethodSteps = [
     {
-      num: '01',
-      title: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
-      desc: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
+      titre: $localize`:@@presentationAiMethodStep1Title:Chacun sa tâche`,
+      phrase: $localize`:@@presentationAiMethodStep1Desc:Chaque assistant reçoit un travail précis, rien de plus.`,
     },
     {
-      num: '02',
-      title: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
-      desc: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
+      titre: $localize`:@@presentationAiMethodStep2Title:Une seconde lecture`,
+      phrase: $localize`:@@presentationAiMethodStep2Desc:Un autre assistant relit\u00a0; rien ne passe sans contrôle.`,
     },
     {
-      num: '03',
-      title: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
-      desc: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
+      titre: $localize`:@@presentationAiMethodStep3Title:La chasse à l’erreur`,
+      phrase: $localize`:@@presentationAiMethodStep3Desc:On cherche exprès à faire échouer le travail avant de le valider.`,
     },
     {
-      num: '04',
-      title: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
-      desc: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
+      titre: $localize`:@@presentationAiMethodStep4Title:L’essai d’abord`,
+      phrase: $localize`:@@presentationAiMethodStep4Desc:Chaque changement a son essai\u00a0; ce qui marchait doit marcher encore.`,
     },
   ];
 
   protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L’IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
-  protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
+  protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d’or — la même que dans mes formations`;
 
-  protected readonly timelineKicker = $localize`:@@presentationTimelineKicker:Le parcours`;
+  protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes travaux`;
 
-  protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes réalisations`;
-
-  protected readonly milestones: readonly PresentationMilestone[] = [
+  protected readonly frise: readonly TempsDuParcours[] = [
     {
-      year: $localize`:@@presentationMilestone4Year:2017–23`,
-      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
-      tags: [
-        $localize`:@@presentationMilestone4Tag1:Équipe`,
-        $localize`:@@presentationMilestone4Tag2:Terrain`,
+      titre: $localize`:@@parcoursTerrain:Le terrain`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursServiceAnnee:2012–17`,
+          $localize`:@@parcoursServiceTitre:Restauration, puis Leroy Merlin`,
+          $localize`:@@parcoursServiceTexte:Serveur, puis conseiller de vente\u00a0: l’accueil, le conseil, les devis, et des clients à servir chaque jour.`,
+          $localize`:@@parcoursServiceMots:Service · Conseil · Devis`,
+        ),
+        jalon(
+          $localize`:@@parcoursEtudesAnnee:2015–20`,
+          $localize`:@@parcoursEtudesTitre:BTS, puis master de management`,
+          $localize`:@@parcoursEtudesTexte:Management des unités commerciales, puis performance et stratégie commerciale, option entrepreneuriat.`,
+          $localize`:@@parcoursEtudesMots:IDRAC · Talis Business School`,
+        ),
+        jalon(
+          $localize`:@@parcoursDecathlonAnnee:2017–23`,
+          $localize`:@@parcoursDecathlonTitre:Responsable de rayon chez Decathlon`,
+          $localize`:@@parcoursDecathlonTexte:Six ans à recruter, former et animer une équipe, suivre les chiffres, fixer les priorités et lancer le pôle seconde vie du magasin. La matière première de ma façon de cadrer un projet aujourd’hui.`,
+          $localize`:@@parcoursDecathlonMots:Équipe · Terrain · Chiffres`,
+        ),
       ],
     },
     {
-      year: $localize`:@@presentationMilestone3Year:2023`,
-      title: $localize`:@@presentationMilestone3Title:Reconversion au code`,
-      descHtml: $localize`:@@presentationMilestone3Desc:Du management au développement, avec d’emblée une exigence forte\u00a0: un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.`,
-      tags: [
-        $localize`:@@presentationMilestone3Tag1:Exigence`,
-        $localize`:@@presentationMilestone3Tag2:Tests`,
-        $localize`:@@presentationMilestone3Tag3:Formateur`,
+      titre: $localize`:@@parcoursBascule:La bascule`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursOclockAnnee:2023`,
+          $localize`:@@parcoursOclockTitre:Le code, à l’école O’clock`,
+          $localize`:@@parcoursOclockTexte:Cinq mois intensifs pour passer du management au développement, avec d’emblée une exigence forte\u00a0: un test avant chaque changement, des mises en ligne automatisées.`,
+          $localize`:@@parcoursOclockMots:Exigence · Tests · Spécialité back`,
+        ),
+        jalon(
+          $localize`:@@parcoursGeevAnnee:2024`,
+          $localize`:@@parcoursGeevTitre:Stage en IA chez Geev`,
+          $localize`:@@parcoursGeevTexte:Trois mois à construire des assistants de rédaction, à modérer des photos et à repérer les annonces en double, avec 90\u00a0% de précision.`,
+          $localize`:@@parcoursGeevMots:IA appliquée · Automatisation`,
+        ),
+        jalon(
+          $localize`:@@parcoursBeecomingAnnee:2024–25`,
+          $localize`:@@parcoursBeecomingTitre:Alternance chez beecoming, bachelor à l’EPSI`,
+          $localize`:@@parcoursBeecomingTexte:Développeur et responsable de projets\u00a0: une app mobile créée de zéro pour suivre des chais de cognac, et 90\u00a0% de temps de chargement en moins. En parallèle, le bachelor en développement, option intelligence artificielle.`,
+          $localize`:@@parcoursBeecomingMots:App mobile · Projets · Diplôme`,
+          'gestion-de-chais',
+        ),
+        jalon(
+          $localize`:@@parcoursIpacAnnee:2024–26`,
+          $localize`:@@parcoursIpacTitre:Formateur à l’Ipac`,
+          $localize`:@@parcoursIpacTexte:Management, mathématiques appliquées et informatique, enseignés en bachelor à de futurs professionnels des ressources humaines et du commerce.`,
+          $localize`:@@parcoursIpacMots:Formateur · Bachelor`,
+        ),
+        jalon(
+          $localize`:@@parcoursCertificationAnnee:2025`,
+          $localize`:@@parcoursCertificationTitre:Certification en IA et data science`,
+          $localize`:@@parcoursCertificationTexte:Développeur en intelligence artificielle et data science, certifié en novembre 2025 par Réseau Compétences et Développement.`,
+          $localize`:@@parcoursCertificationMots:IA · Data science`,
+        ),
       ],
     },
     {
-      year: $localize`:@@presentationMilestone2Year:2025`,
-      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
-      tags: [
-        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
-        $localize`:@@presentationMilestone2Tag2:En ligne`,
+      titre: $localize`:@@parcoursProduits:Les produits`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursAsiliAnnee:2023 →`,
+          $localize`:@@parcoursAsiliTitre:Asili Design`,
+          $localize`:@@parcoursAsiliTexte:Des sites, des outils métier et des automatisations pour des indépendants, des artisans et de jeunes entreprises. Mes premiers clients sont toujours mes clients.`,
+          $localize`:@@parcoursAsiliMots:Indépendant · Bordeaux et à distance`,
+        ),
+        jalon(
+          $localize`:@@parcoursMusaiumAnnee:2025`,
+          $localize`:@@parcoursMusaiumTitre:Une base commune, et Musaium`,
+          $localize`:@@parcoursMusaiumTexte:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes. La même année commence Musaium, la visite de musée guidée par l’IA.`,
+          $localize`:@@parcoursMusaiumMots:Plusieurs outils · En ligne · Musées · IA`,
+          'musaium',
+        ),
+        jalon(
+          $localize`:@@parcoursExpertGestionAnnee:2026 →`,
+          $localize`:@@parcoursExpertGestionTitre:Expert Gestion`,
+          $localize`:@@parcoursExpertGestionTexte:Responsable transformation digitale, IA et produits digitaux d’un réseau national d’experts en gestion\u00a0: refonte des outils internes, espace en ligne pour les experts, IA dans le travail quotidien.`,
+          $localize`:@@parcoursExpertGestionMots:Produit · Transformation · IA`,
+          'portail-eg',
+        ),
       ],
     },
+  ];
+
+  protected readonly traduits = !inject(LOCALE_ID).startsWith('fr');
+
+  protected readonly avis: readonly AvisSigne[] = [
     {
-      year: $localize`:@@presentationMilestone1Year:2026 →`,
-      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
-      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
-      tags: [
-        $localize`:@@presentationMilestone1Tag2:Musées`,
-        $localize`:@@presentationMilestone1Tag3:IA`,
-      ],
+      extrait: $localize`:@@avisFillatreExtrait:Tim a été irréprochable dans son travail, son sérieux, son engagement, et sa montée en compétence technique.`,
+      auteur: 'Alexandre Fillatre',
+      lien: $localize`:@@avisFillatreLien:CTO de Geev, mon responsable · avril 2025`,
+    },
+    {
+      extrait: $localize`:@@avisEstradeExtrait:Il a cru en moi et m’a offert une opportunité dans un domaine que je ne connaissais pas […]`,
+      auteur: 'Bastien Estrade',
+      lien: $localize`:@@avisEstradeLien:Ancien collaborateur chez Decathlon · août 2023`,
     },
   ];
 
   protected readonly closing: AsiliClosing = {
     faq: {
-      kicker: $localize`:@@presentationFaqKicker:Questions fréquentes`,
       title: $localize`:@@presentationFaqTitle:Ce qu’on me demande souvent.`,
       items: [
         {
           question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens\u00a0?`,
-          reponse: $localize`:@@presentationFaq1A:Absolument — c'est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n'avez pas besoin de comprendre le code pour piloter un bon projet.`,
+          reponse: $localize`:@@presentationFaq1A:Absolument — c’est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n’avez pas besoin de comprendre le code pour piloter un bon projet.`,
         },
         {
           question: $localize`:@@presentationFaq2Q:Quels types de projets prenez-vous\u00a0?`,
-          reponse: $localize`:@@presentationFaq2A:Des interventions ciblées aux projets structurants, en passant par l'accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.`,
+          reponse: $localize`:@@presentationFaq2A:Des interventions ciblées aux projets structurants, en passant par l’accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.`,
         },
         {
-          question: $localize`:@@presentationFaq3Q:L'IA est-elle obligatoire dans vos projets\u00a0?`,
-          reponse: $localize`:@@presentationFaq3A:Jamais. L'IA est un levier parmi d'autres. Si elle apporte une valeur mesurable, on l'intègre proprement. Sinon, on s'en passe — la sobriété est une qualité.`,
+          question: $localize`:@@presentationFaq3Q:L’IA est-elle obligatoire dans vos projets\u00a0?`,
+          reponse: $localize`:@@presentationFaq3A:Jamais. L’IA est un levier parmi d’autres. Si elle apporte une valeur mesurable, on l’intègre proprement. Sinon, on s’en passe — la sobriété est une qualité.`,
         },
         {
           question: $localize`:@@presentationFaq4Q:Comment démarre-t-on\u00a0?`,
@@ -217,18 +277,15 @@ export class PresentationComponent {
       ],
     },
     cta: {
-      kicker: $localize`:@@presentationCtaKicker:On en parle\u00a0?`,
       title: $localize`:@@presentationCtaTitle:Votre projet mérite d’être clarifié avant d’être construit.`,
       actions: [
         {
           libelle: $localize`:@@presentationCtaPrimary:Démarrer la conversation`,
           lien: '/contact',
-          variante: 'principale',
         },
         {
           libelle: nomCourtServi('/offer'),
           lien: '/offer',
-          variante: 'secondaire',
         },
       ],
     },

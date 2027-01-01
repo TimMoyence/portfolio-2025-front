@@ -206,15 +206,13 @@ describe('ContactComponent', () => {
     });
   });
 
-  it('VIT2-02 · s ouvre sur le héros de la charte : « Parlons de votre site », sans image', () => {
+  it('VIT2-02 · s ouvre sur « Parlons de votre site » et le délai de réponse', () => {
     const heros = page.racine.querySelector('app-asili-hero');
 
-    expect(texteDe(heros?.querySelector('.kicker'))).toBe('Contact');
     expect(texteDe(heros?.querySelector('h1'))).toBe('Parlons de votre site');
-    expect(texteDe(heros?.querySelector('.lead'))).toBe(
+    expect(texteDe(heros?.querySelector('h1 + p'))).toBe(
       'Dites-moi ce que vous faites et ce dont vous avez besoin. Je vous réponds sous 48\u00a0h ouvrées avec une proposition claire.',
     );
-    expect(heros?.querySelector('img')).toBeNull();
   });
 
   it('chaque moyen de contact est un lien vers son adresse, dans l ouverture', () => {
@@ -345,7 +343,7 @@ describe('ContactComponent — demande d acces redirigee par le garde de role', 
   };
 
   it('nomme l espace formateur pour le role teacher', () => {
-    expect(messagePour('teacher')).toContain("l'espace formateur");
+    expect(messagePour('teacher')).toContain('l’espace formateur');
   });
 
   it('pre-remplit un sujet que la liste propose, pour que le select l affiche', async () => {
@@ -358,13 +356,13 @@ describe('ContactComponent — demande d acces redirigee par le garde de role', 
     const select = (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
       'select#besoin',
     );
-    expect(select?.selectedOptions[0]?.textContent?.trim()).toBe("Demande d'accès application");
+    expect(select?.selectedOptions[0]?.textContent?.trim()).toBe('Demande d’accès application');
   });
 
   it('nomme une application inconnue sans la presenter comme un atelier', () => {
     const message = messagePour('inconnue');
 
-    expect(message).toContain("l'application inconnue");
+    expect(message).toContain('l’application inconnue');
     expect(message).not.toContain('atelier');
   });
 });

@@ -84,7 +84,7 @@ function libellesDeLaSeance({ ecrans }: DerouleCours): LibellesDeLaSeance {
       }
       @if (vide()) {
         <p data-testid="synthese-vide" role="status" i18n="synthese.vide|@@syntheseVide">
-          Aucun participant n'a rejoint cette séance.
+          Aucun participant n’a rejoint cette séance.
         </p>
       } @else if (rapport() === null) {
         @if (!effacee() && !echec()) {
@@ -176,7 +176,7 @@ function libellesDeLaSeance({ ecrans }: DerouleCours): LibellesDeLaSeance {
                         data-testid="synthese-sans-reponse"
                         i18n="synthese.sansReponse|@@syntheseSansReponse"
                       >
-                        N'a répondu à aucune question
+                        N’a répondu à aucune question
                       </td>
                     } @else {
                       <td data-testid="synthese-avancement">
@@ -292,7 +292,7 @@ function libellesDeLaSeance({ ecrans }: DerouleCours): LibellesDeLaSeance {
         </p>
       } @else if (echec()) {
         <p data-testid="synthese-echec" role="alert" i18n="synthese.echec|@@syntheseEchec">
-          La synthèse n'a pas pu être lue. Rechargez la page, puis réessayez.
+          La synthèse n’a pas pu être lue. Rechargez la page, puis réessayez.
         </p>
       }
     </div>

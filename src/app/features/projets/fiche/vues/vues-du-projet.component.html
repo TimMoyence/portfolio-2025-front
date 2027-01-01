@@ -1,5 +1,5 @@
 @if (interieur(); as interieur) {
-  <section class="vues" [style.--teinte]="interieur.teinte">
+  <section class="vues">
     <h2 i18n="@@realisationFicheInterieur">À l’intérieur</h2>
     <div class="vues__rangee">
       @for (vue of interieur.vues; track vue.src) {

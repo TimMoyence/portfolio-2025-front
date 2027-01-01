@@ -10,36 +10,27 @@ describe('REC-01 · Asili Design se signe « Sites web & apps mobiles » partout
   describe('dans la navbar', () => {
     const navbar = navbarMontee();
 
-    const signature = (logo: Element | null): [string, string] => [
-      texte(logo?.querySelector('.asili-logo__name')),
-      texte(logo?.querySelector('.asili-logo__metier')),
-    ];
+    it('REC-01 · le nom mène à l accueil, et son intitulé dit le métier', () => {
+      const logo = navbar.racine.querySelector('a.asili-logo');
 
-    it('REC-01 · le logo porte le nom puis le métier', () => {
-      expect(signature(navbar.racine.querySelector('a.asili-logo'))).toEqual([
-        'Asili Design',
-        'Sites web & apps mobiles',
-      ]);
-    });
-
-    it('REC-01 · le tiroir mobile porte la même signature', () => {
-      navbar.composant.openMobileMenu();
-      navbar.fixture.detectChanges();
-
-      expect(signature(navbar.racine.querySelector('#mobile-nav a.asili-logo'))).toEqual([
-        'Asili Design',
-        'Sites web & apps mobiles',
-      ]);
+      expect(texte(logo)).toBe('Asili Design');
+      expect(logo?.getAttribute('href')).toBe('/');
+      expect(logo?.getAttribute('aria-label')).toContain('Sites web & apps mobiles');
     });
   });
 
   describe('dans le pied de page', () => {
     const pied = pageMontee(FooterComponent);
 
+    it('REC-01 · le logo porte le nom puis le métier', () => {
+      const logo = pied.racine.querySelector('a.asili-logo');
+
+      expect(texte(logo?.querySelector('.asili-logo__name'))).toBe('Asili Design');
+      expect(texte(logo?.querySelector('.asili-logo__metier'))).toBe('Sites web & apps mobiles');
+    });
+
     it('REC-01 · la ligne de copyright dit le métier', () => {
-      expect(texte(pied.racine)).toContain(
-        '© 2026 Asili Design — Sites web & apps mobiles · Bordeaux',
-      );
+      expect(texte(pied.racine)).toContain('© Asili Design — Sites web & apps mobiles · Bordeaux');
     });
   });
 

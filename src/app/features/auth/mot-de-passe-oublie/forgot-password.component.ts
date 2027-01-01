@@ -29,7 +29,7 @@ export class ForgotPasswordComponent extends FormulaireDeMotDePasse {
         refus: {
           400: $localize`:@@authForgotErreurAdresse:Cette adresse e-mail n’a pas été acceptée\u00a0: vérifiez-la et réessayez.`,
         },
-        repli: $localize`:auth.forgot.error.generic@@authForgotErrorGeneric:Impossible d'envoyer le lien pour le moment.`,
+        repli: $localize`:auth.forgot.error.generic@@authForgotErrorGeneric:Impossible d’envoyer le lien pour le moment.`,
       },
       () => {
         this.email = '';

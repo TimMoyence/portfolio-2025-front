@@ -48,6 +48,12 @@ describe('redirects', () => {
       expect(resolveRedirect('/en/Atelier/meteo/')).toBe('/en/projets');
     });
 
+    it('VID-2 · redirige la fiche du site lui-même vers /projets, locale préservée', () => {
+      expect(resolveRedirect('/projets/asilidesign')).toBe('/fr/projets');
+      expect(resolveRedirect('/fr/projets/asilidesign/')).toBe('/fr/projets');
+      expect(resolveRedirect('/en/projets/asilidesign')).toBe('/en/projets');
+    });
+
     it('redirige le module budget retire vers la racine localisee', () => {
       expect(resolveRedirect('/commonbudgetTM')).toBe('/fr/');
       expect(resolveRedirect('/fr/commonbudgetTM')).toBe('/fr/');

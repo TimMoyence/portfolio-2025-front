@@ -18,7 +18,7 @@ test.describe('PRE-2 · la fiche mène au vrai site', () => {
   for (const [slug, site] of SITES) {
     test(`PRE-2 · ${slug} : ${site}, dans un nouvel onglet, dès la tête`, async ({ page }) => {
       await ouvrir(page, `/projets/${slug}`);
-      const lien = page.locator('.fiche-tete').getByRole('link', { name: VOIR });
+      const lien = page.locator('.hero').getByRole('link', { name: VOIR });
 
       await expect(lien).toHaveAttribute('href', site);
       await expect(lien).toHaveAttribute('target', '_blank');
@@ -30,7 +30,7 @@ test.describe('PRE-2 · la fiche mène au vrai site', () => {
     test(`PRE-2 · ${slug} : aucun lien vers un site`, async ({ page }) => {
       await ouvrir(page, `/projets/${slug}`);
 
-      await expect(page.locator('a.fiche-appel')).toBeVisible();
+      await expect(page.locator('.suite-du-recit a[href*="/contact"]')).toBeVisible();
       await expect(page.getByRole('link', { name: VOIR })).toHaveCount(0);
     });
   }

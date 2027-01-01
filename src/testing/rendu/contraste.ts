@@ -29,7 +29,7 @@ function lineaire(canal: number): number {
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 }
 
-export function luminance([rouge, vert, bleu]: Canaux): number {
+function luminance([rouge, vert, bleu]: Canaux): number {
   return 0.2126 * lineaire(rouge) + 0.7152 * lineaire(vert) + 0.0722 * lineaire(bleu);
 }
 
@@ -40,9 +40,6 @@ export function rapportDeContraste(avant: string, arriere: string): number {
   );
   return (claire + 0.05) / (sombre + 0.05);
 }
-
-export const couleursDe = (texte: string): readonly string[] =>
-  texte.match(/rgba?\([^)]+\)/g) ?? [];
 
 export const alphaDe = (couleur: string): number => canauxDe(couleur)[3];
 

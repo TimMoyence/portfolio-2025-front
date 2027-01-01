@@ -113,6 +113,28 @@ describe('url-utils', () => {
       expect(demandeUnDocument('/fr/index.csr.html')).toBeTrue();
     });
 
+    it('LIC-1 · laisse au statique une page rangée dans les ressources, sous chaque langue', () => {
+      expect(demandeUnDocument('/assets/3d/licences.html')).toBeFalse();
+      expect(demandeUnDocument('/fr/assets/3d/licences.html')).toBeFalse();
+      expect(demandeUnDocument('/en/assets/3d/licences.html')).toBeFalse();
+      expect(demandeUnDocument('/fr/projets/assets/index.html')).toBeTrue();
+    });
+
+    for (const chemin of [
+      '/fr/assets/..%2findex.csr.html',
+      '/fr/assets/..%2fcontact%2findex.html',
+      '/fr/assets/..%2f..%2fen%2fcontact%2findex.html',
+      '/fr/assets/3d%2f..%2f..%2findex.csr.html',
+      '/fr/index.csr.html%2f.',
+      '/fr/contact%2findex.html%2f.',
+      '/fr/index.csr.html%2fx%2f..',
+      '/fr/assets/..%2findex.csr.html%2f.',
+    ]) {
+      it(`LIC-1 · ${chemin} reste un document, jamais une ressource`, () => {
+        expect(demandeUnDocument(chemin)).toBeTrue();
+      });
+    }
+
     it('laisse au statique les ressources et les chemins mal encodes', () => {
       expect(demandeUnDocument('/fr/main-abc.js')).toBeFalse();
       expect(demandeUnDocument('/assets/images/logo.webp')).toBeFalse();

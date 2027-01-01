@@ -15,7 +15,7 @@
     min-height: 8rem;
 
     &:focus-visible {
-      outline: 2px solid var(--accent, #4fb3a2);
+      outline: 2px solid var(--accent);
     }
   }
 }
@@ -29,7 +29,7 @@
 .slide-reflection__context {
   max-width: 50rem;
   margin: 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: 1.05rem;
   line-height: 1.55;
   text-align: center;
@@ -39,7 +39,7 @@
 .slide-reflection__modifier {
   align-self: center;
   padding: 0.75rem 2rem;
-  background: var(--accent, #4fb3a2);
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: var(--r-pill);
@@ -54,7 +54,7 @@
 
 .slide-reflection__apercu {
   margin: 0;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   font-size: 0.9rem;
   line-height: 1.5;
   text-align: center;
@@ -64,13 +64,13 @@
   min-height: 1.5rem;
   margin: 0;
   text-align: center;
-  color: #0f7b65;
+  color: #1f6a40;
   font-weight: 500;
 
   &[data-etat='attente_reseau'],
   &[data-etat='attente_limite'],
   &[data-etat='envoi'] {
-    color: var(--slide-text-muted);
+    color: var(--ink-mute);
   }
 
   &[data-etat='echec'],
@@ -84,15 +84,15 @@
   width: 100%;
   margin-top: 0.75rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  color: var(--ink-soft, #344152);
+  border-top: 1px solid var(--border);
+  color: var(--ink-soft);
   line-height: 1.55;
   text-align: left;
 }
 
 .slide-reflection__debrief summary {
   cursor: pointer;
-  color: var(--teal-deep);
+  color: var(--ink);
   font-weight: 700;
 }
 

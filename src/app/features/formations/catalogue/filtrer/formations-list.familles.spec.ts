@@ -79,7 +79,7 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
     it('REC-04 · reste le catalogue complet', () => {
       const racine = racineDe(page());
 
-      expect(titreDe(racine)).toBe('Formations');
+      expect(titreDe(racine)).toBe('Apprendre');
       expect(liensAffiches(racine).length).toBe(FORMATIONS.length);
     });
   });
@@ -92,7 +92,12 @@ describe('REC-04 · chaque famille de formation a sa page', () => {
       it(`REC-04 · la route sert le catalogue de la famille ${famille} sous sa clé SEO`, () => {
         const route = routes.find(({ path }) => path === `formations/${famille}`);
 
-        expect(route?.data).toEqual({ seoKey: `formations-${famille}`, famille });
+        expect(route?.data).toEqual({
+          seoKey: `formations-${famille}`,
+          lieu: 'apprendre',
+          fond: 'nuit',
+          famille,
+        });
         expect(route?.loadComponent).toBeDefined();
       });
 

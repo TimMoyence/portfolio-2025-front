@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { poserLHypothese } from '../formations/repondre-aux-hypotheses';
-import { creer, fenetre, ouvrirLaFenetre } from '../vitrine/atlas/visiteur/visiteur';
+
 import { debordement, ouvrir, sansContenu } from '../vitrine/ouvrir';
 import { test } from './navigateur-regle';
 
@@ -75,27 +75,6 @@ for (const [taille, largeur] of [
   });
 }
 
-for (const [taille, largeur] of [
-  [20, 320],
-  [24, 360],
-  [24, 390],
-] as const) {
-  test(`JUR-1 · navigateur à ${taille} px, écran de ${largeur} px : une constellation placée garde ses boutons à l écran`, async ({
-    enTexteDe,
-  }) => {
-    const { coupes, debord } = await enTexteDe(taille, async (page) => {
-      await page.setViewportSize({ width: largeur, height: 800 });
-      await ouvrirLaFenetre(page);
-      await creer(page, [3, 7, 12, 21], 'Le Voilier');
-      await fenetre(page).getByRole('button', { name: 'La placer dans le ciel' }).click();
-      await expect(page.getByRole('button', { name: 'Partager Le Voilier' })).toBeVisible();
-      return { ...(await boutonsCoupes(page)), debord: await debordement(page) };
-    });
-
-    expect({ coupes, debord: Math.max(0, debord) }).toEqual({ coupes: [], debord: 0 });
-  });
-}
-
 test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran', () => {
   for (const taille of [16, 20] as const) {
     for (const chemin of CHEMINS) {
@@ -119,23 +98,6 @@ test.describe('REM-4 · sur téléphone, menu et boutons restent dans l écran',
         ).toEqual([]);
       });
     }
-
-    test(`REM-4 · navigateur à ${taille} px : le métier sous le logo s affiche dès qu il tient`, async ({
-      enTexteDe,
-    }) => {
-      const affiches = await enTexteDe(taille, async (page) => {
-        await sansContenu(page);
-        await ouvrir(page, '/');
-        const lus = [];
-        for (const largeur of [320, 360, 640]) {
-          await page.setViewportSize({ width: largeur, height: 800 });
-          lus.push(await page.locator('.asili-nav__inner .asili-logo__metier').isVisible());
-        }
-        return lus;
-      });
-
-      expect(affiches).toEqual([false, taille === 16, true]);
-    });
   }
 
   test('REM-4 · au réglage normal, le bouton de l’hypothèse reste sur une ligne à 320 px', async ({

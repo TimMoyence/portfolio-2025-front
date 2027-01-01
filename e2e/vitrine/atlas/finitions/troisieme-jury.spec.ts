@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { atlas, ouvrirLeCiel } from '../accueil/atlas';
-import { creer, fenetre, ouvrirLaFenetre } from '../visiteur/visiteur';
+
 import { ouvrir, sansContenu } from '../../ouvrir';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -140,71 +139,5 @@ test.describe('JUR-3 · des mots simples et des titres soignés', () => {
     }
 
     expect(droites).toEqual([]);
-  });
-
-  test('JUR-3 · « Newsletter » a le style des autres titres du pied de page', async ({ page }) => {
-    await ouvrirLaPage(page, '/');
-    const styleDe = (selecteur: string) =>
-      page
-        .locator(selecteur)
-        .first()
-        .evaluate((element) => {
-          const { fontFamily, fontSize, textTransform, fontWeight } = getComputedStyle(element);
-          return { fontFamily, fontSize, textTransform, fontWeight };
-        });
-
-    expect(await styleDe('footer app-newsletter-form h2')).toEqual(
-      await styleDe('.asili-footer__heading'),
-    );
-  });
-});
-
-test.describe('JUR-4 · une constellation placée se partage et mène au contact', () => {
-  test('JUR-4 · son lien se retrouve, et la suite est proposée', async ({ page }) => {
-    await ouvrirLaFenetre(page);
-    await creer(page, [3, 7, 12, 21], 'Le Voilier');
-    const lien = await fenetre(page).getByLabel('Lien de votre constellation').inputValue();
-    await expect(
-      fenetre(page).getByRole('link', { name: 'Et si on lui donnait un site ?' }),
-    ).toHaveAttribute('href', /\/contact\?besoin=creer/);
-    await expect(page.getByRole('button', { name: /^Partager/ })).toHaveCount(0);
-    await fenetre(page).getByRole('button', { name: 'La placer dans le ciel' }).click();
-
-    await page.getByRole('button', { name: 'Partager Le Voilier' }).click();
-    await expect(fenetre(page).getByLabel('Lien de votre constellation')).toHaveValue(lien);
-    await expect(fenetre(page)).toContainText('Tracée le');
-  });
-});
-
-test.describe('JUR-5 · l aperçu d un projet se lit d un coup d œil', () => {
-  test.use({ viewport: { width: 1440, height: 813 } });
-
-  test('JUR-5 · les autres constellations s effacent, puis reviennent', async ({ page }) => {
-    await ouvrirLeCiel(page);
-    const opacite = (nom: string) =>
-      atlas(page)
-        .getByRole('listitem')
-        .filter({ hasText: nom })
-        .evaluate((element) => Number(getComputedStyle(element).opacity));
-    await atlas(page)
-      .getByRole('link', { name: /^Musaium/ })
-      .hover();
-
-    await expect.poll(() => opacite('Morning-Brief')).toBeLessThanOrEqual(0.35);
-    expect(await opacite('Musaium')).toBe(1);
-    await page.mouse.move(20, 400);
-    await expect.poll(() => opacite('Morning-Brief')).toBe(1);
-  });
-
-  test('JUR-5 · les vignettes sont là avant le premier survol', async ({ page }) => {
-    const vignettes: string[] = [];
-    page.on('response', (reponse) => {
-      if (reponse.url().endsWith('/360.webp')) vignettes.push(new URL(reponse.url()).pathname);
-    });
-    await ouvrirLeCiel(page);
-    await page.mouse.move(700, 300);
-
-    await expect.poll(() => new Set(vignettes).size).toBe(13);
-    expect(new Set(vignettes).size).toBe(13);
   });
 });

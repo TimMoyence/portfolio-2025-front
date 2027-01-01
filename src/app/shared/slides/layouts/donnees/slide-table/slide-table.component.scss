@@ -25,14 +25,14 @@
 .slide-table__note {
   max-width: var(--slide-texte-largeur-max, 90ch);
   margin: -1.35rem auto 1.5rem;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   line-height: 1.5;
   text-align: center;
 }
 
 .slide-table__note {
   margin: 1rem auto 0;
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   font-size: 0.92rem;
 }
 
@@ -49,9 +49,8 @@
 
 .slide-table__scroll {
   width: 100%;
-  border-radius: 1rem;
-  background: var(--slide-card-soft);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-radius: var(--r-sm);
+  background: var(--brume);
 
   table {
     width: 100%;
@@ -61,7 +60,7 @@
   }
 
   ::ng-deep thead {
-    background: var(--accent, #4fb3a2);
+    background: var(--accent);
     color: white;
 
     th {
@@ -84,7 +83,7 @@
       transition: background 0.15s;
 
       @include survol.survol {
-        background: rgba(var(--teal-rgb), 0.08);
+        background: rgba(var(--ink-rgb), 0.08);
       }
     }
 

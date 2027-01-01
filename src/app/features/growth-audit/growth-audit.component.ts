@@ -36,7 +36,6 @@ import { AsiliFaqComponent, AsiliHeroComponent, type MorceauDeTitre } from '../.
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
-import { nomCourtServi } from '../../core/seo/site-servi';
 import { COORDONNEES_DU_SITE } from '../../shared/data/coordonnees';
 import { readCheckboxChecked } from '../../shared/utils/dom-event.utils';
 import { zAuditRequestRequestDto } from '../../../../contrat/zod.gen';
@@ -118,8 +117,6 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   auditRecentCompletedUrls: string[] = [];
   auditSectionBadges: AuditSectionBadge[] = [];
 
-  protected readonly heroKicker = $localize`:Kicker du diagnostic@@diagnosticKicker:${nomCourtServi('/growth-audit')}:nom: · IA et relecture humaine, sous 24 h`;
-
   protected readonly heroTitre: readonly MorceauDeTitre[] = [
     {
       texte: $localize`:audit.hero.title@@auditHeroTitle:Diagnostic gratuit\u00a0: ce qui freine votre site, et quoi corriger d’abord`,
@@ -150,7 +147,6 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
   ];
 
   readonly faqTitle = $localize`:audit.faq.title@@auditFaqTitle:Questions fréquentes sur le diagnostic gratuit`;
-  readonly faqKicker = $localize`:@@auditFaqKicker:Questions fréquentes`;
   readonly faqItems: readonly QuestionDeFaq[] = [
     {
       question: $localize`:audit.faq.q1@@auditFaqQ1:Comment se déroule le diagnostic gratuit en 24 heures\u00a0?`,
@@ -190,9 +186,9 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
       $localize`:@@auditFormConfirmationEnvoyee:Vérifiez votre boîte e-mail\u00a0: le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable ${heures}:heures: heures.`,
     confirmee: $localize`:@@auditFormConfirmee:Adresse confirmée\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
     lienDeConfirmationRefuse: $localize`:@@auditFormLienDeConfirmationRefuse:Ce lien de confirmation est invalide ou a expiré\u00a0: refaites la demande de diagnostic.`,
-    error: $localize`:audit.form.error@@auditFormError:Impossible d'envoyer la demande. Réessayez dans un instant.`,
+    error: $localize`:audit.form.error@@auditFormError:Impossible d’envoyer la demande. Réessayez dans un instant.`,
     champsAVerifier: $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`,
-    rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J'accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
+    rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J’accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
     rgpdError: $localize`:audit.form.rgpdError@@auditFormRgpdError:Votre consentement est obligatoire pour lancer le diagnostic.`,
   };
 

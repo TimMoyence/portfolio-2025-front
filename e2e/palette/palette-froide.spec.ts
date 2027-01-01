@@ -4,10 +4,10 @@ import { FORMATIONS_EN_LIGNE } from '../../src/app/core/config/formations/format
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { teintesChaudes } from '../../src/testing/rendu/teintes-chaudes';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../sondes-de-style';
-import { ouvrirLeTiroirDeplie } from '../vitrine/ouvrir';
-import { BLANC_FROID, teintesDeLaPage } from './blanc-froid';
-import { NUIT, ouvrirLeMenuFormation } from './nuit';
+import { FICHES_DES_PROJETS, ouvrirEtParcourir } from '../vitrine/sondes-de-style';
+import { ouvrirLeTiroir } from '../vitrine/ouvrir';
+import { teintesDeLaPage } from './blanc-froid';
+import { NUIT } from './nuit';
 
 const ARTICLE = buildRecitDuMatin({ slug: 'recit-en-blanc-froid' });
 
@@ -100,16 +100,9 @@ test.describe('PAL-1 · le site est sur la nuit ou le blanc froid, sans beige ni
     await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
   });
 
-  test('PAL-1 · le texte posé sur l accent est blanc froid', async ({ page }) => {
-    await ouvrirEtParcourir(page, '/');
-
-    await expect(page.locator('main .btn-teal').first()).toHaveCSS('color', BLANC_FROID);
-  });
-
-  test('PAL-1 · menu Formation ouvert et bandeau de cookies affiché', async ({ page }) => {
+  test('PAL-1 · bandeau de cookies affiché', async ({ page }) => {
     await ouvrirEtParcourir(page, '/');
     await expect(page.locator('app-cookie-banner > *').first()).toBeVisible();
-    await ouvrirLeMenuFormation(page);
 
     expect(await teintesDeLaPage(page)).toEqual([]);
   });
@@ -119,7 +112,7 @@ test.describe('PAL-1 · le site est sur la nuit ou le blanc froid, sans beige ni
 
     test('PAL-1 · tiroir ouvert', async ({ page }) => {
       await page.goto('/');
-      await ouvrirLeTiroirDeplie(page);
+      await ouvrirLeTiroir(page);
 
       expect(await teintesDeLaPage(page)).toEqual([]);
     });

@@ -34,7 +34,6 @@ const ROUTES_EN = [
   '/en/presentation',
   '/en/privacy',
   '/en/projets',
-  '/en/projets/asilidesign',
   '/en/projets/atlanticbike',
   '/en/projets/fourmizzz-suite',
   '/en/projets/gestion-de-chais',

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { ouvrirEtParcourir } from '../../../sondes-de-style';
+import { ouvrirEtParcourir } from '../../sondes-de-style';
 import { PAGES_A_HEROS } from '../../../taille-du-texte/pages-a-heros';
 import { sansAnimationNiContenu } from '../../ouvrir';
 
 const PERSONNAGE = /\/assets\/images\/audit/;
-const PHOTO = "Tim Moyence, fondateur d'Asili Design";
+const PHOTO = 'Tim Moyence, fondateur d’Asili Design';
 
 sansAnimationNiContenu();
 
@@ -27,10 +27,9 @@ test.describe('NTE-3 · la vraie photo, jamais le personnage', () => {
     }
   }
 
-  test('NTE-3 · « Votre guide » et À propos montrent la photo de Tim', async ({ page }) => {
+  test('NTE-3 · l accueil et la page Tim montrent la photo de Tim', async ({ page }) => {
     await ouvrirEtParcourir(page, '/');
-    await expect(page.locator('.guide').getByRole('img', { name: PHOTO })).toBeVisible();
-    await expect(page.locator('.hero img')).toHaveCount(0);
+    await expect(page.locator('main').getByRole('img', { name: PHOTO })).toBeVisible();
 
     await ouvrirEtParcourir(page, '/presentation');
     await expect(page.getByRole('img', { name: PHOTO }).first()).toBeVisible();

@@ -83,20 +83,21 @@ function siteDe(url: string): string {
       flex-wrap: wrap;
       align-items: baseline;
       gap: 0 0.4rem;
-      color: var(--teal-deep);
-      font-size: 0.8125rem;
-      text-decoration: none;
+      color: var(--text-strong);
+      font-size: 0.9375rem;
+    }
+    .provenance__publication {
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
     }
     .provenance {
       @include survol.survol-ou-focus {
         .provenance__publication {
-          text-decoration: underline;
-          text-underline-offset: 3px;
+          text-decoration-thickness: 2px;
         }
       }
-    }
-    .provenance__publication {
-      font-weight: 600;
     }
     .provenance__site,
     .provenance__date {

@@ -131,11 +131,14 @@ test.describe('CON-3 · les coordonnées ne se répètent pas', () => {
 
 test.describe('CON-4 · le formulaire se lit sur un panneau opaque', () => {
   for (const width of [1440, 390]) {
-    test(`CON-4 · ${width} px : aucune étoile derrière les champs`, async ({ page }) => {
+    test(`CON-4 · ${width} px : le papier derrière les champs`, async ({ page }) => {
       await ouvrirLeContact(page, width, 900);
       const fond = await page
         .locator('form', { has: page.locator('#besoin') })
-        .evaluate((formulaire) => getComputedStyle(formulaire).backgroundColor);
+        .evaluate(
+          (formulaire) =>
+            getComputedStyle(formulaire.closest('.papier') ?? formulaire).backgroundColor,
+        );
 
       expect(alphaDe(fond)).toBe(1);
     });
@@ -146,7 +149,7 @@ test.describe('CON-5 · les questions fréquentes en titres légers', () => {
   test('CON-5 · chaque question garde la graisse de la charte', async ({ page }) => {
     await ouvrirLeContact(page, 1440, 900);
     const graisses = await page
-      .locator('main h3')
+      .locator('main summary')
       .evaluateAll((titres) => titres.map((titre) => getComputedStyle(titre).fontWeight));
 
     expect(graisses).toEqual(['400', '400', '400', '400']);

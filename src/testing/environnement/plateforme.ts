@@ -15,9 +15,3 @@ export function monterSurPlateforme<T>(
     providers: [{ provide: PLATFORM_ID, useValue: plateforme }, provideRouter([]), ...providers],
   }).createComponent(composant);
 }
-
-export function injecterSurPlateforme<T>(service: Type<T>, plateforme: PlateformeDeRendu): T {
-  return TestBed.configureTestingModule({
-    providers: [service, { provide: PLATFORM_ID, useValue: plateforme }],
-  }).inject(service);
-}

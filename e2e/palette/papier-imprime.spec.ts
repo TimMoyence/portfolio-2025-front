@@ -5,13 +5,7 @@ import { BLANC_FROID } from './blanc-froid';
 
 const VUES: readonly Vue[] = ['sujet', 'corrige'];
 
-const PAPIERS = [
-  BLANC_FROID,
-  'rgb(238, 243, 248)',
-  'rgb(225, 233, 241)',
-  'rgb(207, 218, 229)',
-  'rgb(253, 240, 204)',
-];
+const PAPIERS = [BLANC_FROID, 'rgb(224, 228, 230)', 'rgb(211, 217, 220)', 'rgb(253, 240, 204)'];
 
 const aplatsDePapier = (page: Page): Promise<readonly string[]> =>
   page.locator('.livret').evaluate((livret, papiers) => {

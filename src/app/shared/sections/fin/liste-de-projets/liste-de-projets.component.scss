@@ -1,0 +1,78 @@
+@use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../../../styles-shared/composants/survol';
+
+:host {
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid;
+  list-style: none;
+}
+
+li {
+  border-bottom: 1px solid;
+}
+
+a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: 4px 40px;
+  align-items: center;
+  padding-block: clamp(14px, 2.2vh, 26px);
+}
+
+h3 {
+  font-size: clamp(2.375rem, 4.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.etiquettes {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--text-mute);
+}
+
+img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+}
+
+@media (min-width: 861px) {
+  img {
+    grid-area: 1 / 2;
+    width: 100%;
+  }
+
+  @include survol.en-mouvement {
+    h3 {
+      transition: transform 0.45s var(--ease);
+    }
+
+    a {
+      @include survol.survol-ou-focus {
+        h3 {
+          transform: translateX(16px);
+        }
+      }
+    }
+  }
+}
+
+@include bp.tablet {
+  a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  img {
+    width: 100%;
+    margin-top: 14px;
+  }
+}

@@ -6,7 +6,7 @@ import {
 } from '../../contrat/zod.gen';
 import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { ouvrir, ouvrirLeTiroirDeplie } from '../vitrine/ouvrir';
+import { ouvrir, ouvrirLeTiroir } from '../vitrine/ouvrir';
 import { PAGES_A_HEROS, tailleDe } from './pages-a-heros';
 
 const ARTICLE = buildRecitDuMatin();
@@ -106,24 +106,24 @@ test.describe('REM-1 · chaque texte suit la taille du navigateur', () => {
 
   test('REM-1 · le tiroir du téléphone suit la taille du navigateur', async ({ page }) => {
     await ouvrirEn(page, TELEPHONE);
-    await ouvrirLeTiroirDeplie(page);
+    await ouvrirLeTiroir(page);
 
     expect((await textesQuiNeSuiventPas(page)).fautifs).toEqual([]);
   });
 
-  test('REM-1 · texte courant, surtitre et bouton : mêmes tailles au réglage normal, un quart de plus à 20 px', async ({
+  test('REM-1 · texte courant, menu et lien : mêmes tailles au réglage normal, un quart de plus à 20 px', async ({
     page,
   }) => {
     await ouvrirEn(page, ORDINATEUR);
     const relever = async (): Promise<number[]> => [
       await tailleDe(page, 'body'),
-      await tailleDe(page, '.hero .kicker'),
-      await tailleDe(page, '.hero-cta .btn'),
+      await tailleDe(page, '.asili-nav__link'),
+      await tailleDe(page, '.ouverture .lien'),
     ];
 
-    expect(await relever()).toEqual([17, 12, 15]);
+    expect(await relever()).toEqual([17, 16, 17]);
     await poserLaRacine(page, 20);
-    expect(await relever()).toEqual([21.25, 15, 18.75]);
+    expect(await relever()).toEqual([21.25, 20, 21.25]);
 
     await page.setViewportSize(TELEPHONE);
     expect(await tailleDe(page, 'body')).toBe(20);
@@ -133,24 +133,23 @@ test.describe('REM-1 · chaque texte suit la taille du navigateur', () => {
 
   test('REM-1 · entre ses bornes, un titre fluide ne rétrécit pas', async ({ page }) => {
     await ouvrirEn(page, { width: 1280, height: 720 });
-
-    expect(await tailleDe(page, '.projects-head__title')).toBe(64);
+    const auRepos = await tailleDe(page, '#suite-titre');
     await poserLaRacine(page, 20);
-    expect(await tailleDe(page, '.projects-head__title')).toBe(64);
+    expect(await tailleDe(page, '#suite-titre')).toBeGreaterThanOrEqual(auRepos);
 
     await page.setViewportSize(TRES_GRAND_ECRAN);
-    expect([await tailleDe(page, '.hero h1'), await tailleDe(page, '.hero .lead')]).toEqual([
-      100, 25,
-    ]);
+    expect([await tailleDe(page, '#suite-titre'), await tailleDe(page, '.ouverture .dit')]).toEqual(
+      [135, 25],
+    );
   });
 
-  test('REM-1 · le titre de la page introuvable passe de 36 à 45 px sur téléphone', async ({
+  test('REM-1 · le titre de la page introuvable grandit d un quart sur téléphone', async ({
     page,
   }) => {
     await ouvrirEn(page, TELEPHONE, '/adresse-inconnue');
 
-    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(36);
+    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(46);
     await poserLaRacine(page, 20);
-    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(45);
+    expect(await tailleDe(page, '[data-testid="not-found-title"]')).toBe(57.5);
   });
 });

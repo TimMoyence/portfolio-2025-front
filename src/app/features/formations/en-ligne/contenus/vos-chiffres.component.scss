@@ -2,7 +2,7 @@
 @use '../lecture';
 
 .chiffres {
-  @include lecture.carte;
+  @include lecture.filet;
   display: grid;
   gap: var(--s-3);
   margin-top: var(--s-4);
@@ -33,12 +33,7 @@
 
   input {
     @include forms.field-input;
-    min-height: 44px;
     margin-top: 0.4rem;
-
-    &:focus-visible {
-      @include forms.field-input-focus;
-    }
   }
 }
 

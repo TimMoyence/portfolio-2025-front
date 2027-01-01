@@ -22,8 +22,7 @@
   padding: 2.2rem 2.4rem;
   aspect-ratio: 210 / 297;
   background: #fff;
-  border: 1px solid var(--rule, #d5dfe8);
-  box-shadow: 0 1.2rem 2.5rem rgba(10, 18, 32, 0.12);
+  border: 1px solid var(--line);
   color: #1f1f1f;
   font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
   font-size: clamp(0.72rem, 1.3cqi, 0.95rem);
@@ -118,7 +117,7 @@
 }
 
 .slide-page__morceau[data-ton='accent'] {
-  color: #277465;
+  color: var(--eau);
 }
 
 .slide-page__morceau[data-ton='alert'] {
@@ -143,7 +142,7 @@
   width: var(--pastille);
   height: var(--pastille);
   border-radius: 50%;
-  background: var(--accent, #c2410c);
+  background: var(--accent);
   color: #fff;
   font-family: var(--font-body, system-ui, sans-serif);
   font-size: 0.75rem;

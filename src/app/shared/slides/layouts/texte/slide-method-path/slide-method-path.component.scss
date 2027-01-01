@@ -3,8 +3,8 @@
 @use '../../../../../styles-shared/composants/survol';
 
 @mixin etape-en-avant {
-  border-color: var(--border, rgba(var(--ink-rgb), 0.16));
-  background: #fff;
+  border-color: var(--border);
+  background: var(--brume);
   transform: translateX(0.2rem);
 }
 
@@ -36,7 +36,7 @@
     inset-block: 1.55rem;
     inset-inline-start: 1.1rem;
     width: 1px;
-    background: var(--border, rgba(var(--ink-rgb), 0.16));
+    background: var(--border);
   }
 }
 
@@ -52,7 +52,7 @@
   border: 1px solid transparent;
   border-radius: 0.85rem;
   background: transparent;
-  color: var(--text, #0a1220);
+  color: var(--text, var(--ink));
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -78,17 +78,16 @@
   border: 1px solid var(--border, rgba(var(--ink-rgb), 0.2));
   border-radius: 50%;
   background: var(--brume);
-  color: var(--teal-deep, #277465);
+  color: var(--ink);
   @include slide.police;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .is-current .slide-method-path__number {
-  border-color: var(--teal-deep);
-  background: var(--teal-deep);
-  color: #fff;
-  box-shadow: 0 0 0 0.3rem rgba(79, 179, 162, 0.14);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--givre);
 }
 
 .slide-method-path__step-copy {
@@ -100,7 +99,7 @@
   }
 
   small {
-    color: var(--slide-text-muted);
+    color: var(--ink-mute);
     font-size: 0.83rem;
     line-height: 1.35;
   }
@@ -111,16 +110,15 @@
   align-content: center;
   min-height: 22rem;
   padding: clamp(1.5rem, 4cqi, 3rem);
-  border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: var(--shadow-soft, 0 4px 12px rgba(0, 0, 0, 0.06));
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--givre);
   animation: method-detail-in 320ms ease both;
 }
 
 .slide-method-path__detail-kicker {
   margin: 0 0 0.75rem;
-  color: var(--teal-deep, #277465);
+  color: var(--ink);
   @include slide.police;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -134,7 +132,7 @@
 
 .slide-method-path__question {
   margin: 0.8rem 0 2rem;
-  color: var(--teal-deep, #277465);
+  color: var(--ink);
   font-size: clamp(1.05rem, 1.6cqi, 1.35rem);
   font-weight: 650;
   line-height: 1.35;
@@ -152,7 +150,7 @@
 }
 
 :is(.slide-method-path__detail, .slide-method-path__fiche) dt {
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -242,8 +240,8 @@
     align-content: start;
     align-items: center;
     padding: 1rem;
-    border: 1px solid var(--border, rgba(var(--ink-rgb), 0.16));
-    border-radius: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
 
     h3 {
       margin: 0;

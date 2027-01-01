@@ -37,10 +37,9 @@ import type { CorrectionAffichee } from './corrections-affichees';
       max-block-size: 27rem;
       box-sizing: border-box;
       padding: 1rem 1.25rem;
-      border-inline-start: 0.375rem solid var(--success, #2f7d4f);
+      border-inline-start: 0.375rem solid var(--success);
       border-radius: 0.75rem;
-      background: var(--brume, #eef3f8);
-      box-shadow: 0 0.5rem 1.5rem rgba(10, 18, 32, 0.18);
+      background: var(--brume);
     }
 
     .cours-correction__titre {

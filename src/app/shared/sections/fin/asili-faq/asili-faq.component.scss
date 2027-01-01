@@ -1,9 +1,53 @@
-@use '../../../../styles-shared/mise-en-page/heads' as heads;
+@use '../../../../styles-shared/mise-en-page/breakpoints' as bp;
+@use '../../../../styles-shared/mise-en-page/lecture';
 
 :host {
   display: block;
 }
 
-.sec-head.faq-head {
-  @include heads.section-head-centered;
+.questions {
+  @include lecture.colonnes(1.6fr, 18px);
+  align-items: start;
+}
+
+details {
+  border-bottom: 1px solid;
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+  font: 400 clamp(1.5rem, 2vw, 2rem) / 1.15 var(--font-display);
+  color: var(--text-strong);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: '+';
+  }
+}
+
+[open] summary::after {
+  content: '–';
+}
+
+p {
+  max-width: 40em;
+  padding: 0 40px 22px 0;
+}
+
+@include bp.tablet {
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  p {
+    padding-right: 0;
+  }
 }

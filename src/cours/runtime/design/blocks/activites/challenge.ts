@@ -43,16 +43,16 @@ export const challenge = `
 }
 
 :where(.fp-root) .fp-challenge__champ:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 
 :where(.fp-root) .fp-challenge__envoyer {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;

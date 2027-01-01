@@ -304,7 +304,7 @@ describe('FpNumeric', () => {
   });
 
   for (const { largeur, uniteALaLigne } of [
-    { largeur: '260px', uniteALaLigne: true },
+    { largeur: '196px', uniteALaLigne: true },
     { largeur: '600px', uniteALaLigne: false },
   ]) {
     it(`garde le champ et son unite dans une carte de ${largeur}, l unite ne passant a la ligne que faute de place`, () => {

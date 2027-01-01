@@ -39,16 +39,16 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__animation:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 0.25rem;
 }
 
 :where(.fp-root) .fp-plot__animation {
   justify-self: start;
   padding: var(--fp-s-2) var(--fp-s-3);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   cursor: pointer;
   font: inherit;
@@ -56,7 +56,7 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__animation:hover {
-  background: var(--fp-teal-ink);
+  background: var(--fp-ink-soft);
 }
 
 :where(.fp-root) .fp-plot__parametres {
@@ -65,7 +65,7 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__valeur {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
   font-weight: 600;
@@ -74,7 +74,7 @@ export const plot = `
 :where(.fp-root) .fp-plot__curseur {
   width: 100%;
   min-height: 2.75rem;
-  accent-color: var(--fp-teal-deep);
+  accent-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-plot__figure {
@@ -189,7 +189,7 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__vue {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -214,7 +214,7 @@ export const plot = `
 
 :where(.fp-root) .fp-plot__trace {
   fill: none;
-  stroke: var(--fp-teal-deep);
+  stroke: var(--fp-ink);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -226,7 +226,7 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__barre {
-  fill: var(--fp-teal-deep);
+  fill: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-plot__montant-barre {
@@ -246,22 +246,22 @@ export const plot = `
 :where(.fp-root) .fp-plot__prereglage {
   min-height: 2.75rem;
   padding: var(--fp-s-2) var(--fp-s-3);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
   background: var(--fp-surface);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
 }
 
 :where(.fp-root) .fp-plot__prereglage:hover {
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
 }
 
 :where(.fp-root) .fp-plot__prereglage:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 0.25rem;
 }
 
@@ -271,7 +271,7 @@ export const plot = `
 }
 
 :where(.fp-root) .fp-plot__chiffre-cle {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-mono);
   font-variant-ligatures: none;
 }
@@ -306,7 +306,7 @@ export const plot = `
 :where(.fp-root) .fp-plot__echantillon {
   display: inline-block;
   width: var(--fp-s-4);
-  border-top: 0.1875rem solid var(--fp-teal-deep);
+  border-top: 0.1875rem solid var(--fp-ink);
 }
 
 :where(.fp-root) .fp-plot__serie[data-trait='tirets'] .fp-plot__echantillon {
@@ -321,7 +321,7 @@ export const plot = `
 
 :where(.fp-root) .fp-plot__intitule {
   padding-bottom: var(--fp-s-2);
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-size: calc(0.85rem * var(--fp-echelle));
   font-weight: 700;
@@ -368,7 +368,7 @@ export const plot = `
 
 :where(.fp-root) .fp-plot__bouton-donnees {
   min-height: 2.75rem;
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-weight: 600;
   cursor: pointer;
 }

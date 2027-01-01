@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { FORMATIONS_EN_LIGNE } from '../../../src/app/core/config/formations/formations-en-ligne';
 import { ouvrirLaFormation } from '../../vitrine/ouvrir';
-import { rapportDeContraste } from '../../../src/testing/rendu/contraste';
-import { baseDe, fondsSur } from './contraste';
+import { poserSur, rapportDeContraste } from '../../../src/testing/rendu/contraste';
 
 test.describe('FIN-2 · le contour des champs se voit', () => {
   test.use({ viewport: { width: 1512, height: 900 } });
@@ -13,27 +12,26 @@ test.describe('FIN-2 · le contour des champs se voit', () => {
     }) => {
       await ouvrirLaFormation(page, slug);
 
-      const base = await baseDe(page);
       const champs = await page
         .locator('app-atelier textarea, .hypothese__option')
         .evaluateAll((elements) =>
           elements.map((element) => {
-            const fonds: string[] = [];
-            for (let porteur: Element | null = element; porteur; porteur = porteur.parentElement) {
-              const style = getComputedStyle(porteur);
-              fonds.push(style.backgroundImage, style.backgroundColor);
-            }
+            const papier = element.closest('.papier') ?? document.body;
             return {
               nom: element.className || element.tagName.toLowerCase(),
               contour: getComputedStyle(element).borderTopColor,
-              fonds: fonds.join(' '),
+              fonds: [
+                getComputedStyle(element).backgroundColor,
+                getComputedStyle(papier).backgroundColor,
+              ],
             };
           }),
         );
 
       expect(champs.length).toBeGreaterThan(0);
       for (const champ of champs) {
-        for (const fond of fondsSur(base, champ.fonds)) {
+        const [propre, papier] = champ.fonds;
+        for (const fond of [papier, poserSur(propre, papier)]) {
           expect(rapportDeContraste(champ.contour, fond), champ.nom).toBeGreaterThanOrEqual(3);
         }
       }

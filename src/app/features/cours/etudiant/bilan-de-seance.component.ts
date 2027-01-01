@@ -135,8 +135,7 @@ import { telechargerFichier } from '../../../shared/utils/telechargement.utils';
       gap: 0.35rem;
       padding: 1rem;
       border: 1px solid var(--line);
-      border-radius: var(--r);
-      background: #fff;
+      border-radius: var(--r-sm);
       overflow-wrap: anywhere;
     }
 
@@ -150,7 +149,7 @@ import { telechargerFichier } from '../../../shared/utils/telechargement.utils';
     }
 
     .student-bilan__mention {
-      color: var(--teal-ink);
+      color: var(--ink);
     }
   `,
 })

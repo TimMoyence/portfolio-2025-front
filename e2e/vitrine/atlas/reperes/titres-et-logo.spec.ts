@@ -30,7 +30,7 @@ for (const chemin of ['/', '/contact', '/terms', '/projets/musaium']) {
 
     expect(niveaux[0]).toBe(1);
     expect(sauts(niveaux)).toEqual([]);
-    await expect(pied.getByRole('heading', { level: 2, name: 'Travailler' })).toBeVisible();
+    await expect(pied.getByRole('navigation', { name: 'Plan du site' })).toBeVisible();
     for (const zone of [page.getByRole('navigation', { name: 'Navigation principale' }), pied]) {
       await expect(zone.locator('a.asili-logo')).toHaveAccessibleName(NOM_FRANCAIS);
     }
@@ -44,7 +44,7 @@ test("REP-2 · titres dans l'ordre et logo sous son nom affiché · tiroir du t�
   await ouvrir(page, '/');
   await ouvrirLeTiroir(page);
 
-  await expect(page.locator('#mobile-nav a.asili-logo')).toHaveAccessibleName(NOM_FRANCAIS);
+  await expect(page.locator('.asili-nav.ouvert a.asili-logo')).toHaveAccessibleName(NOM_FRANCAIS);
 });
 
 test("REP-2 · titres dans l'ordre et logo sous son nom affiché · anglais", async ({ page }) => {

@@ -9,8 +9,6 @@ import { LEGAL_PAGE_IMPORTS, type LegalTocItem } from '../legal/legal-page.compo
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrivacyComponent {
-  readonly kicker = $localize`:privacy.hero.kicker@@privacyHeroLabel:Vos données`;
-
   readonly toc: readonly LegalTocItem[] = [
     {
       anchor: 'principe',

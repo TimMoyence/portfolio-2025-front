@@ -35,6 +35,19 @@ test.describe('le serveur SSR interdit le reniflage de type sur toute réponse',
   }
 });
 
+test.describe('LIC-1 · le serveur construit sert les licences de la scène 3D', () => {
+  exigerLaPorteSsr();
+
+  for (const chemin of ['/assets', '/fr/assets', '/en/assets']) {
+    test(`LIC-1 · ${chemin}/3d/licences.html se lit`, async ({ request }) => {
+      const reponse = await request.get(`${baseSsr}${chemin}/3d/licences.html`);
+
+      expect(reponse.status()).toBe(200);
+      expect(await reponse.text()).toContain('Microsoft Rocketbox');
+    });
+  }
+});
+
 test.describe('IndexNow vérifie le site par le fichier de sa clé', () => {
   exigerLaPorteSsr();
 

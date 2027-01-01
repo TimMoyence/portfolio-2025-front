@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { baseAnglaise, exigerLaPorteSsr } from '../porte-ssr';
-import { ouvrirLeTiroirDeplie, sansContenu } from '../vitrine/ouvrir';
+import { ouvrirLeTiroir, sansContenu } from '../vitrine/ouvrir';
 
 const LANGUES = [
   { langue: 'fr', url: (chemin: string) => chemin },
@@ -52,7 +52,6 @@ const PAGES_DANS_LA_GRILLE = [
   '/growth-audit',
   '/presentation',
   '/formations',
-  '/terms',
 ].flatMap((chemin) => [1440, 390].map((largeur) => ({ chemin, largeur })));
 
 test.describe('VIT2-10 · chaque page tient dans la grille du menu', () => {
@@ -93,10 +92,14 @@ for (const { langue, url } of LANGUES) {
     }) => {
       await page.setViewportSize({ width: largeur, height: 900 });
       await ouvrir(page, langue, url('/'));
-      const champ = await boite(page, '.asili-footer__newsletter input[type="email"]');
-      const bouton = await boite(page, '.asili-footer__newsletter button[type="submit"]');
+      const ecart = await page.locator('.asili-footer__newsletter form').evaluate((form) => {
+        const [champ, bouton] = ['input[type="email"]', 'button[type="submit"]'].map(
+          (selecteur) => (form.querySelector(selecteur) as Element).getBoundingClientRect().top,
+        );
+        return Math.abs(champ - bouton);
+      });
 
-      expect(Math.abs(champ.y - bouton.y)).toBeLessThanOrEqual(1);
+      expect(ecart).toBeLessThanOrEqual(1);
     });
 
     test(`VIT2-04 · en ${largeur} px, le menu tient sur une ligne sans défilement horizontal (${langue})`, async ({
@@ -122,16 +125,14 @@ for (const { langue, url } of LANGUES) {
     });
   }
 
-  test(`VIT2-04 · à 360 × 640, le tiroir ouvert avec Formation dépliée ne déborde pas (${langue})`, async ({
-    page,
-  }) => {
+  test(`VIT2-04 · à 360 × 640, le menu ouvert ne déborde pas (${langue})`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await ouvrir(page, langue, url('/'));
-    await ouvrirLeTiroirDeplie(page);
+    await ouvrirLeTiroir(page);
 
     expect(
       await page
-        .locator('.asili-drawer')
+        .locator('.asili-nav__links')
         .evaluate((tiroir) => tiroir.scrollWidth - tiroir.clientWidth),
     ).toBe(0);
   });

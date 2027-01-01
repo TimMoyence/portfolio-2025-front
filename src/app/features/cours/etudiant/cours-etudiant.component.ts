@@ -583,7 +583,7 @@ function explicationsEnRetard(ecran: EcranContent, pilotage: PilotageEcran | und
         }
         @default {
           <form class="student-entry" data-testid="etudiant-entree" (submit)="soumettre($event)">
-            <div class="student-entry__intro">
+            <div class="student-entry__intro tete-de-nuit theme-night">
               <p class="student-entry__kicker" i18n="cours.entreeKicker|@@coursEntreeKicker">
                 Atelier · séance accompagnée
               </p>

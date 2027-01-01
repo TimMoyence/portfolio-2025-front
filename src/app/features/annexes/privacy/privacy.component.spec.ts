@@ -8,19 +8,19 @@ const DONNEES_NOMMEES: readonly (readonly [string, readonly string[]])[] = [
     'l adresse IP, le user-agent et le referer qu enregistrent le message de contact et la demande d audit',
     [
       'Données de contact\u00a0: les informations que vous nous transmettez via le formulaire.',
-      "Données techniques de la demande\u00a0: l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d'audit.",
+      'Données techniques de la demande\u00a0: l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d’audit.',
     ],
   ],
   [
     'ce que gardent le journal des connexions, sans l email en clair, et la surveillance des requêtes suspectes',
     [
-      "Données de sécurité\u00a0: à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l'adresse IP, le navigateur (user-agent) et une empreinte non réversible de l'email saisi, inscrits au journal du serveur\u00a0; l'adresse IP et le navigateur d'une requête jugée suspecte.",
+      'Données de sécurité\u00a0: à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l’adresse IP, le navigateur (user-agent) et une empreinte non réversible de l’email saisi, inscrits au journal du serveur\u00a0; l’adresse IP et le navigateur d’une requête jugée suspecte.',
     ],
   ],
   [
     'le journal d accès du serveur, qui couvre chaque requête de tout visiteur',
     [
-      "Journal d'accès\u00a0: pour chaque requête adressée au serveur, l'adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur.",
+      'Journal d’accès\u00a0: pour chaque requête adressée au serveur, l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur.',
     ],
   ],
   [
@@ -32,7 +32,7 @@ const DONNEES_NOMMEES: readonly (readonly [string, readonly string[]])[] = [
   [
     'les données des séances de cours, relevé des incidents compris',
     [
-      "Données des séances de cours\u00a0: le prénom, le nom et l'adresse email saisis pour rejoindre une séance\u00a0; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d'énigme, vos scores et votre progression par notion\u00a0; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance.",
+      'Données des séances de cours\u00a0: le prénom, le nom et l’adresse email saisis pour rejoindre une séance\u00a0; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d’énigme, vos scores et votre progression par notion\u00a0; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance.',
     ],
   ],
 ];
@@ -47,7 +47,7 @@ const FINALITES_NOMMEES: readonly (readonly [string, readonly string[]])[] = [
   [
     'le journal d accès et les données des séances',
     [
-      "Suivre vos apprentissages pendant et après une séance de cours, et garantir l'intégrité d'une évaluation.",
+      'Suivre vos apprentissages pendant et après une séance de cours, et garantir l’intégrité d’une évaluation.',
       'Faire fonctionner le serveur et diagnostiquer ses pannes.',
     ],
   ],
@@ -78,7 +78,7 @@ describe('PrivacyComponent', () => {
     const page = rendre();
 
     expect(texteNormalise(page.querySelector('#collecte'))).toContain(
-      "Mesure d'audience\u00a0: aucune pour l'instant, le site ne collecte aucune statistique de navigation.",
+      'Mesure d’audience\u00a0: aucune pour l’instant, le site ne collecte aucune statistique de navigation.',
     );
     expect(texteNormalise(page)).not.toContain('statistiques de navigation anonymisées');
     expect([...page.querySelectorAll('#usage li')].map(texteNormalise)).not.toContain(
@@ -89,7 +89,7 @@ describe('PrivacyComponent', () => {
 
   it('annonce l effacement des données techniques des demandes au bout de six mois', () => {
     expect(texteNormalise(rendre().querySelector('#conservation'))).toContain(
-      "L'adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d'audit sont effacés 6 mois après",
+      'L’adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d’audit sont effacés 6 mois après',
     );
   });
 
@@ -97,7 +97,7 @@ describe('PrivacyComponent', () => {
     const heures = DUREE_DE_CONSERVATION_DE_L_IDENTITE_MS / (60 * 60 * 1000);
 
     expect(texteNormalise(rendre().querySelector('#cookies'))).toContain(
-      `s'efface au plus tard ${heures} heures après votre dernière action`,
+      `s’efface au plus tard ${heures} heures après votre dernière action`,
     );
   });
 
@@ -108,8 +108,8 @@ describe('PrivacyComponent', () => {
     expect(releve.split(', ')).toEqual(Object.values(LIBELLES_DES_INCIDENTS));
   });
 
-  it('date la politique du jour où elle a nommé ces données', () => {
-    expect(rendre().textContent).toContain('Dernière mise à jour\u00a0: 25 décembre 2026');
+  it('date la politique du jour de son dernier changement', () => {
+    expect(rendre().textContent).toContain('Dernière mise à jour\u00a0: 31 décembre 2026');
   });
 
   it('nomme chaque cookie et stockage local du poste, sans choix à proposer', () => {
@@ -118,9 +118,8 @@ describe('PrivacyComponent', () => {
     expect([...(cookies?.querySelectorAll('li strong') ?? [])].map(texteNormalise)).toEqual([
       'Session du compte',
       'Séance de cours',
-      "Bandeau d'information",
+      'Bandeau d’information',
       'Progression des formations',
-      'Vue des réalisations',
     ]);
     expect(texteNormalise(cookies)).toContain('ils ne demandent donc pas votre consentement');
   });

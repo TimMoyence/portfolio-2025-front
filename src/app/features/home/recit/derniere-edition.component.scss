@@ -1,0 +1,26 @@
+@use '../../../styles-shared/composants/survol';
+
+.une {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.une h2 {
+  margin: 0;
+}
+
+p {
+  max-width: 36em;
+  font-size: var(--corps);
+}
+
+a.une {
+  @include survol.survol-ou-focus {
+    h2 {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+  }
+}

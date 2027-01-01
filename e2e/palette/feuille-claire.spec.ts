@@ -1,25 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
-import { zAuthResponseDto, zPublishedArticleResponseDto } from '../../contrat/zod.gen';
-import { buildRecitDuMatin } from '../../src/testing/factories/article.factory';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
-import { intercepterApi, MOCK_SESSION, servirJson, servirSansContenu } from '../fixtures';
-import { parcourir } from '../sondes-de-style';
+import { intercepterApi, ouvrirUneSession, servirSansContenu } from '../fixtures';
+import { parcourir } from '../vitrine/sondes-de-style';
 import { ouvrir } from '../vitrine/ouvrir';
 import { BLANC_FROID } from './blanc-froid';
 import { NUIT, basDuMenu, defilerA, fondA, fondsAuBordGauche } from './nuit';
 import { SESSION, SLUG, installerLePupitre, ouvrirLePupitre } from './pupitre';
 
-const ARTICLE = buildRecitDuMatin({ slug: 'recit-sur-la-feuille' });
-
-const PAGES_DE_LECTURE = [
-  `/articles/${ARTICLE.slug}`,
-  '/formations',
-  '/formations/cours',
-  '/formations/prompt-grand-public',
-  '/privacy',
-  '/terms',
-  '/login',
-];
+const PAGES_DE_LECTURE = ['/formations/prompt-grand-public'];
 
 const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
   await ouvrir(page, chemin);
@@ -28,61 +16,50 @@ const ouvrirEtParcourir = async (page: Page, chemin: string): Promise<void> => {
 
 const titre = (page: Page) => page.locator('main h1, main h2').first();
 
-const fondDuTitre = (page: Page): Promise<string> =>
-  page.locator('main').evaluate((main) => {
-    const fondOpaque = (e: Element | null): string => {
-      if (e === null) return 'aucun fond';
-      const fond = getComputedStyle(e).backgroundColor;
-      return fond.startsWith('rgb(') ? fond : fondOpaque(e.parentElement);
-    };
-    return fondOpaque(main.querySelector('h1') ?? main.querySelector('h2'));
-  });
+const hautDuPapier = (page: Page): Promise<number> =>
+  page.locator('main .papier').evaluate((papier) => papier.getBoundingClientRect().top);
 
 const auBas = (page: Page): Promise<void> =>
   page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
 
-const inchangee = async (page: Page): Promise<void> => {
+const surPapier = async (page: Page): Promise<void> => {
   await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
   expect(await fondsAuBordGauche(page, 700)).not.toContain(NUIT);
 };
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-test.describe('NTE-2 · la lecture sur une feuille claire', () => {
+test.describe('NTE-2 · la lecture sur papier clair', () => {
   test.describe('pages de lecture', () => {
     test.beforeEach(async ({ page }) => {
-      await intercepterApi(page, (route, chemin) => {
-        if (chemin.endsWith(`/articles/${ARTICLE.slug}`))
-          return servirJson(route, zPublishedArticleResponseDto, ARTICLE);
-        return servirSansContenu(route);
-      });
+      await intercepterApi(page, servirSansContenu);
     });
 
     for (const chemin of PAGES_DE_LECTURE) {
-      test(`NTE-2 · ${chemin} à 1440 px : feuille claire, nuit de part et d'autre`, async ({
+      test(`NTE-2 · ${chemin} à 1440 px : titre sur la nuit, papier sur toute la largeur`, async ({
         page,
       }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await ouvrirEtParcourir(page, chemin);
-        const milieu = (await basDuMenu(page)) + 200;
+        const lecture = (await hautDuPapier(page)) + 60;
 
         await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
-        expect(await fondDuTitre(page)).toBe(BLANC_FROID);
-        expect([await fondA(page, 3, milieu), await fondA(page, 1425, milieu)]).toEqual([
-          NUIT,
-          NUIT,
+        expect(await fondA(page, 3, (await basDuMenu(page)) + 40)).toBe(NUIT);
+        expect([await fondA(page, 3, lecture), await fondA(page, 1425, lecture)]).toEqual([
+          BLANC_FROID,
+          BLANC_FROID,
         ]);
         expect(await page.locator('app-root').evaluate(contrastesInsuffisants)).toEqual([]);
       });
 
-      test(`NTE-2 · ${chemin} à 390 px : feuille sur toute la largeur, nuit sous le menu et au pied`, async ({
+      test(`NTE-2 · ${chemin} à 390 px : papier sur toute la largeur, nuit sous le menu et au pied`, async ({
         page,
       }) => {
         await page.setViewportSize({ width: 390, height: 844 });
         await ouvrirEtParcourir(page, chemin);
-        const milieu = (await basDuMenu(page)) + 200;
+        const lecture = (await hautDuPapier(page)) + 60;
 
-        expect([await fondA(page, 1, milieu), await fondA(page, 388, milieu)]).toEqual([
+        expect([await fondA(page, 1, lecture), await fondA(page, 388, lecture)]).toEqual([
           BLANC_FROID,
           BLANC_FROID,
         ]);
@@ -93,53 +70,38 @@ test.describe('NTE-2 · la lecture sur une feuille claire', () => {
       });
     }
 
-    test('NTE-2 · /terms défilée de 30 px puis de 600 px : le menu reste clair sur nuit', async ({
+    test('NTE-2 · une formation défilée de 30 px puis de 900 px : le menu se lit sur la nuit puis sur le papier', async ({
       page,
     }) => {
-      await ouvrirEtParcourir(page, '/terms');
-      for (const y of [30, 600]) {
+      await ouvrirEtParcourir(page, '/formations/prompt-grand-public');
+      const menu = page.locator('nav.asili-nav');
+      for (const [y, surPapier] of [
+        [30, 0],
+        [900, 1],
+      ]) {
         await defilerA(page, y);
-        const fond = await page
-          .locator('nav.asili-nav')
-          .evaluate((menu) => getComputedStyle(menu).backgroundColor);
-        expect(fond, `${y} px`).not.toBe('rgba(0, 0, 0, 0)');
-        expect(await page.locator('nav.asili-nav').evaluate(contrastesInsuffisants)).toEqual([]);
+        await expect(page.locator('nav.asili-nav.sur-papier')).toHaveCount(surPapier);
+        expect(await menu.evaluate(contrastesInsuffisants), `${y} px`).toEqual([]);
       }
       await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
     });
-
-    test('NTE-2 · /articles : la tête reste dans la nuit, le journal est sur la feuille', async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await ouvrirEtParcourir(page, '/articles');
-
-      await expect(page.locator('html')).toHaveCSS('background-color', NUIT);
-      await expect(page.locator('.hero')).toHaveCSS('background-color', NUIT);
-      expect((await page.locator('.hero').boundingBox())?.width).toBeGreaterThan(1400);
-      const journal = page.locator('#articles-heading');
-      await journal.scrollIntoViewIfNeeded();
-      const boite = await journal.boundingBox();
-      const y = (boite?.y ?? 0) + (boite?.height ?? 0) / 2;
-      expect([await fondA(page, 3, y), await fondA(page, 720, y)]).toEqual([NUIT, BLANC_FROID]);
-      expect(await page.locator('main').evaluate(contrastesInsuffisants)).toEqual([]);
-    });
   });
 
-  test.describe('cours inchangés', () => {
-    test('NTE-2 · /formations/b1-01-proportions-pourcentages mène à la salle, restée claire', async ({
+  test.describe('cours sur papier', () => {
+    test('NTE-2 · /formations/b1-01-proportions-pourcentages mène à la salle : titre sur la nuit, champs sur papier', async ({
       page,
     }) => {
-      await intercepterApi(page, (route, chemin) =>
-        chemin.endsWith('/auth/refresh')
-          ? servirJson(route, zAuthResponseDto, MOCK_SESSION)
-          : servirSansContenu(route),
-      );
+      await ouvrirUneSession(page);
       await page.goto('/formations/b1-01-proportions-pourcentages');
       await expect(page).toHaveURL(/\/cours\/rejoindre\?cours=b1-01-proportions-pourcentages$/);
       await expect(titre(page)).toBeVisible();
 
-      await inchangee(page);
+      await expect(page.locator('html')).toHaveCSS('background-color', BLANC_FROID);
+      const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+      expect([await fondA(page, 3, height / 2), await fondA(page, width - 3, height / 2)]).toEqual([
+        NUIT,
+        BLANC_FROID,
+      ]);
     });
 
     test('NTE-2 · le pupitre et la synthèse : fond clair, menu foncé, pied de page clair', async ({
@@ -147,14 +109,14 @@ test.describe('NTE-2 · la lecture sur une feuille claire', () => {
     }) => {
       await installerLePupitre(page);
       await ouvrirLePupitre(page);
-      await inchangee(page);
+      await surPapier(page);
 
       await page.goto(`/cours/seance/${SESSION}/synthese`);
       await expect(titre(page)).toBeVisible();
-      await inchangee(page);
+      await surPapier(page);
       await expect(page.locator('.asili-nav .asili-logo__name').first()).toHaveCSS(
         'color',
-        'rgb(10, 18, 32)',
+        'rgb(16, 21, 26)',
       );
       await auBas(page);
       expect(await fondsAuBordGauche(page, 700)).toEqual([BLANC_FROID]);

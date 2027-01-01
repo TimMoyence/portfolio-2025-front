@@ -307,8 +307,8 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       flex-direction: column;
       overflow: hidden;
       transform-origin: 0 0;
-      color: var(--ink, #0a1220);
-      background: var(--givre, #f6f9fc);
+      color: var(--ink);
+      background: var(--givre);
     }
 
     .cours-toile__scene {
@@ -355,10 +355,10 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       display: inline-block;
       margin: 1rem 0 0;
       padding: 0.6rem 1.1rem;
-      border: 1px solid rgba(10, 18, 32, 0.16);
-      border-radius: 0.5rem;
-      color: var(--ink, #0a1220);
-      background: var(--paper, #ffffff);
+      border: 1px solid rgba(var(--ink-rgb), 0.16);
+      border-radius: var(--r-sm);
+      color: var(--ink);
+      background: var(--givre);
       font-family: inherit;
       font-size: 1rem;
       line-height: 1.3;
@@ -378,7 +378,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
     }
 
     .cours-piece-jointe-echec {
-      color: var(--fp-erreur, #9b2c1f);
+      color: var(--danger);
     }
 
     .cours-piece-jointe--lien {
@@ -388,7 +388,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
 
     .cours-piece-jointe--lien:hover,
     .cours-piece-jointe--lien:focus-visible {
-      border-color: var(--ink, #0a1220);
+      border-color: var(--ink);
     }
 
     .cours-piece-jointe span {
@@ -422,7 +422,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       gap: 0.5rem;
       box-sizing: border-box;
       padding: 1rem 1.5rem 1rem 1rem;
-      border-inline-start: 1px solid rgba(10, 18, 32, 0.12);
+      border-inline-start: 1px solid rgba(var(--ink-rgb), 0.12);
     }
 
     :host(.cours-presentation--renvoi-reduit) .cours-renvoi {
@@ -431,7 +431,7 @@ function debordementEnLargeur(contenu: HTMLElement): number {
 
     .cours-renvoi__legende {
       margin: 0;
-      color: #566476;
+      color: var(--ink-mute);
       font-size: 0.85rem;
       font-weight: 600;
     }
@@ -443,9 +443,9 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       min-block-size: 0;
       inline-size: 100%;
       overflow: hidden;
-      border: 1px solid rgba(10, 18, 32, 0.16);
+      border: 1px solid rgba(var(--ink-rgb), 0.16);
       border-radius: 0.5rem;
-      background: var(--givre, #f6f9fc);
+      background: var(--givre);
     }
 
     .cours-renvoi__toile {
@@ -521,17 +521,17 @@ function debordementEnLargeur(contenu: HTMLElement): number {
       inset-block-start: 0;
       min-block-size: 2.75rem;
       margin: 0.5rem 1rem 0;
-      border: 1px solid var(--teal-ink);
-      border-radius: 0.5rem;
-      background: #fff;
-      color: var(--teal-ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--r-sm);
+      background: var(--givre);
+      color: var(--ink);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
     }
 
     .cours-document:focus-visible {
-      outline: 3px solid var(--teal-ink);
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 

@@ -7,25 +7,26 @@ import { OfferComponent } from '../../../features/offer/offer.component';
 import { PresentationComponent } from '../../../features/presentation/presentation.component';
 import { RealisationComponent } from '../../../features/projets/fiche/realisation.component';
 import { ProjetsComponent } from '../../../features/projets/projets.component';
+import { nomCourt } from '../../../core/seo/noms-courts';
 import { METADONNEES_DU_SITE, nomCourtServi } from '../../../core/seo/site-servi';
 
 const LIBELLES: readonly (readonly [string, string, string, string])[] = [
-  ['offer', '/offer', nomCourtServi('/offer'), 'Build my website'],
+  ['offer', '/offer', nomCourtServi('/offer'), 'Build a website'],
   ['projets', '/projets', nomCourtServi('/projets'), 'Work'],
-  ['presentation', '/presentation', nomCourtServi('/presentation'), 'About'],
+  ['presentation', '/presentation', nomCourtServi('/presentation'), 'Tim'],
   ['growth-audit', '/growth-audit', nomCourtServi('/growth-audit'), 'Free diagnosis'],
 ];
 
 const PAGES: readonly (readonly [string, Type<unknown>, OptionsDeMontage<unknown>?])[] = [
   ['l accueil', HomeComponent],
-  ['Créer mon site', OfferComponent],
-  ['Réalisations', ProjetsComponent],
+  ['Créer un site', OfferComponent],
+  ['Travaux', ProjetsComponent],
   [
-    'une fiche réalisation',
+    'une fiche de projet',
     RealisationComponent,
     { avantRendu: (fixture) => fixture.componentRef.setInput('slug', 'atlanticbike') },
   ],
-  ['À propos', PresentationComponent],
+  ['Tim', PresentationComponent],
   ['la page introuvable', NotFoundComponent],
 ];
 
@@ -58,16 +59,19 @@ describe('REC-02 · un lien porte le mot de sa route, dans les pages comme dans 
     });
   }
 
-  it('REC-02 · le titre de chaque page du menu s ouvre sur le libellé de sa route, en français comme en anglais', () => {
-    const pages = METADONNEES_DU_SITE.pages;
-    const titres = LIBELLES.flatMap(([id, , fr, en]) => {
-      const locales = pages.find((entree) => entree.id === id)?.locales;
-      return [
-        [id, 'fr', locales?.['fr']?.title, fr],
-        [id, 'en', locales?.['en']?.title, en],
-      ];
+  it('REC-02 · chaque page du menu porte son libellé, en français comme en anglais', () => {
+    const noms = LIBELLES.map(([id]) => {
+      const page = METADONNEES_DU_SITE.pages.find((entree) => entree.id === id);
+      return page ? [nomCourt(page, 'fr'), nomCourt(page, 'en')] : [];
     });
 
-    expect(titres.filter(([, , titre, libelle]) => !titre?.startsWith(`${libelle} `))).toEqual([]);
+    expect(noms).toEqual(LIBELLES.map(([, , fr, en]) => [fr, en]));
+  });
+
+  it('REC-02 · la page des travaux s ouvre sur ce mot dans Google', () => {
+    const locales = METADONNEES_DU_SITE.pages.find(({ id }) => id === 'projets')?.locales;
+
+    expect(locales?.['fr'].title).toBe('Travaux — Sites web, apps & outils sur mesure');
+    expect(locales?.['en'].title).toMatch(/^Work /);
   });
 });

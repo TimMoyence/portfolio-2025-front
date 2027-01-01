@@ -55,8 +55,8 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       box-sizing: border-box;
       inline-size: 100%;
       block-size: 100dvh;
-      background: var(--givre, #f6f9fc);
-      color: var(--ink, #0a1220);
+      background: var(--givre);
+      color: var(--ink);
       overflow: hidden;
     }
 
@@ -82,7 +82,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-toolbar__eyebrow {
-      color: var(--teal-deep, #277465);
+      color: var(--ink);
       font-family: var(--font-mono, monospace);
       font-variant-ligatures: none;
       font-size: 0.68rem;
@@ -91,7 +91,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-toolbar__title {
-      color: var(--ink, #0a1220);
+      color: var(--ink);
       font-family: var(--font-display, Georgia, serif);
       font-size: clamp(1.4rem, 2.4vw, 2.2rem);
     }
@@ -106,10 +106,10 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       position: fixed;
       inset: auto 1rem 1rem auto;
       z-index: 10;
-      color: var(--ink-mute, #566476);
-      background: rgba(238, 243, 248, 0.9);
+      color: var(--ink-mute);
+      background: var(--brume);
       padding: 0.35rem 0.7rem;
-      border: 1px solid rgba(10, 18, 32, 0.12);
+      border: 1px solid rgba(var(--ink-rgb), 0.12);
       border-radius: 999px;
       backdrop-filter: blur(10px);
       font-family: var(--font-mono, monospace);
@@ -123,10 +123,10 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       inline-size: 2.5rem;
       block-size: 2.5rem;
       padding: 0;
-      border: 1px solid rgba(10, 18, 32, 0.16);
+      border: 1px solid rgba(var(--ink-rgb), 0.16);
       border-radius: 999px;
-      background: var(--brume, #eef3f8);
-      color: var(--teal-deep, #277465);
+      background: var(--brume);
+      color: var(--ink);
       font: inherit;
       font-size: 0;
       cursor: pointer;
@@ -140,8 +140,8 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
 
     .scene-fullscreen:hover,
     .scene-fullscreen:focus-visible {
-      border-color: var(--teal, #4fb3a2);
-      background: rgba(79, 179, 162, 0.14);
+      border-color: var(--ink);
+      background: rgba(var(--ink-rgb), 0.08);
     }
 
     .scene-canvas {
@@ -151,7 +151,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
       box-sizing: border-box;
       margin-inline: auto;
       padding: clamp(1rem, 3vw, 2.5rem);
-      background: var(--givre, #f6f9fc);
+      background: var(--givre);
       overflow: hidden;
     }
 
@@ -188,16 +188,16 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
     }
 
     .scene-flux[data-etat='connecte'] {
-      background-color: var(--success, #6cae3e);
+      background-color: var(--success);
     }
 
     .scene-flux[data-etat='reconnexion'] {
-      background-color: var(--warning, #e6884f);
+      background-color: var(--warning);
       opacity: 1;
     }
 
     .scene-flux[data-etat='refuse'] {
-      background-color: var(--danger, #a4402b);
+      background-color: var(--danger);
       opacity: 1;
     }
   `,
@@ -220,7 +220,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
           role="alert"
           i18n="scene.echec|@@sceneEchec"
         >
-          La projection n'a pas pu être affichée.
+          La projection n’a pas pu être affichée.
         </p>
       }
     }

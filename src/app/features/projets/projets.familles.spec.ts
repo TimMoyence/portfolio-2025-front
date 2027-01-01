@@ -1,19 +1,13 @@
 import { texteDe as texte } from '../../../testing/texte/textes-dom';
 import seoMetadata from '../../../assets/seo/seo-metadata.json';
 import { pageMontee } from '../../../testing/page/montage-page';
-import { HomeComponent } from '../home/home.component';
 import { ProjetsComponent } from './projets.component';
-import {
-  ETIQUETTE_EN_LIGNE,
-  FAMILLES_DE_REALISATIONS,
-  REALISATIONS,
-  vitrineDeLAccueil,
-} from './realisations.data';
+import { ETIQUETTE_EN_LIGNE, FAMILLES_DE_REALISATIONS, REALISATIONS } from './realisations.data';
 
 const titresDe = (zone: Element): string[] => [...zone.querySelectorAll('h3')].map(texte);
 
 const FAMILLES = [
-  ['Sites web', ['AtlanticBike', 'Maria Naumenko', 'asilidesign.fr']],
+  ['Sites web', ['AtlanticBike', 'Maria Naumenko']],
   ['Apps mobiles', ['Musaium']],
   [
     'Sur-mesure',
@@ -21,8 +15,6 @@ const FAMILLES = [
   ],
   ['Outils', ['Schema-Atlas', 'Slide-Shot', 'Outillage-Claude', 'Fourmizzz-Suite']],
 ] as const;
-
-const VITRINE = ['AtlanticBike', 'Maria Naumenko', 'Musaium'];
 
 describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et outils', () => {
   describe('la liste', () => {
@@ -63,43 +55,25 @@ describe('VIT2-08 · les réalisations se rangent en sites, apps, sur-mesure et 
       expect(ETIQUETTE_EN_LIGNE).toEqual({ libelle: 'En ligne', genre: 'resultat' });
       expect(enLigne.length).toBeGreaterThan(0);
     });
-
-    it('VIT2-08 · la vitrine de l accueil suit sa liste de trois réalisations', () => {
-      expect(vitrineDeLAccueil().map(({ titre }) => titre)).toEqual(VITRINE);
-    });
   });
 
   describe('/projets', () => {
     const page = pageMontee(ProjetsComponent);
 
     it('VIT2-08 · un titre de famille puis ses cartes, dans l ordre de la liste', () => {
-      const familles = [...page.racine.querySelectorAll('app-asili-projects-grid')].map(
-        (grille) => [texte(grille.querySelector('h2')), titresDe(grille)],
+      const familles = [...page.racine.querySelectorAll('[id^="famille-"]:has(h3)')].map(
+        (famille) => [texte(famille.querySelector('h2')), titresDe(famille)],
       );
 
-      expect(familles).toEqual(
-        FAMILLES.map(([titre, noms]) => [jasmine.stringMatching(`^${titre}`), [...noms]]),
-      );
+      expect(familles).toEqual(FAMILLES.map(([titre, noms]) => [titre, [...noms]]));
     });
 
     it('REC-10 · chaque carte mène à sa fiche', () => {
-      const liens = [...page.racine.querySelectorAll('a.proj-link')].map((lien) =>
+      const liens = [...page.racine.querySelectorAll('app-liste-de-projets a')].map((lien) =>
         lien.getAttribute('href'),
       );
 
       expect(liens).toEqual(REALISATIONS.map(({ slug }) => `/projets/${slug}`));
-    });
-  });
-
-  describe('l accueil', () => {
-    const accueil = pageMontee(HomeComponent);
-
-    it('VIT2-08 · six cartes en deux rangées pleines, et aucune carte hors de la liste', () => {
-      const grille = accueil.racine.querySelector('app-asili-projects-grid') as Element;
-
-      expect(titresDe(grille)).toEqual(VITRINE);
-      expect(texte(grille)).not.toContain('Audit de visibilité web');
-      expect(texte(grille)).not.toContain('Formations actionnables');
     });
   });
 

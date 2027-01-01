@@ -1,13 +1,11 @@
 <app-auth-shell>
   <div aside class="auth-aside-mid">
     @if (isTabActive('sign-up')) {
-      <span class="kicker" i18n="@@authAsideRegisterKicker">Bienvenue</span>
-      <h2 i18n="@@authAsideRegisterTitle">Un compte, <em>tout l'écosystème</em> Asili.</h2>
+      <h2 i18n="@@authAsideRegisterTitle">Un compte, <em>tout l’écosystème</em> Asili.</h2>
       <p i18n="@@authAsideRegisterSub">
         Créez votre espace pour accéder aux formations et à votre profil.
       </p>
     } @else {
-      <span class="kicker" i18n="@@authAsideLoginKicker">Bon retour</span>
       <h2 i18n="@@authAsideLoginTitle">Reprenez là où vous <em>vous étiez arrêté</em>.</h2>
       <p i18n="@@authAsideLoginSub">Accédez à vos formations et à votre espace personnel.</p>
     }
@@ -42,7 +40,7 @@
       [attr.tabindex]="isTabActive('sign-up') ? 0 : -1"
       (click)="selectTab('sign-up')"
     >
-      <span i18n="auth.tabs.signup|Signup tab label@@authTabSignup">S'inscrire</span>
+      <span i18n="auth.tabs.signup|Signup tab label@@authTabSignup">S’inscrire</span>
     </button>
   </div>
 
@@ -57,16 +55,10 @@
     >
       @if (onglet === 'log-in') {
         <h1 i18n="auth.login.title|Login panel heading@@authLoginTitle">Se connecter</h1>
-        <p class="sub" i18n="auth.login.lead|Login panel description@@authLoginLead">
-          Votre espace de croissance commence
-        </p>
       } @else {
         <h1 i18n="auth.signup.title|Signup panel heading@@authSignupTitle">
           Créer un <em>compte</em>
         </h1>
-        <p class="sub" i18n="auth.signup.lead|Signup panel description@@authSignupLead">
-          Un compte, tout l'écosystème Asili.
-        </p>
       }
 
       <button
@@ -132,12 +124,9 @@
         }
 
         @if (onglet === 'log-in') {
-          <div class="auth-row">
-            <span></span>
-            <a class="auth-link" routerLink="/forgot-password" i18n="@@authLoginForgotPassword"
-              >Mot de passe oublié&nbsp;?</a
-            >
-          </div>
+          <a class="auth-link" routerLink="/forgot-password" i18n="@@authLoginForgotPassword"
+            >Mot de passe oublié&nbsp;?</a
+          >
         } @else {
           <fieldset class="auth-field">
             <legend i18n="@@authLangueDesEmails">Langue des emails</legend>
@@ -162,14 +151,33 @@
               <span>Français</span>
             </label>
           </fieldset>
-          <label class="auth-check" style="margin-bottom: 22px">
-            <input type="checkbox" required name="acceptTerms" ngModel />
+          <label class="auth-check">
+            <input
+              type="checkbox"
+              required
+              name="acceptTerms"
+              ngModel
+              #conditions="ngModel"
+              [attr.aria-invalid]="(conditions.invalid && panneau.soumis) || null"
+              [attr.aria-describedby]="
+                conditions.invalid && panneau.soumis ? 'conditions-erreur' : null
+              "
+            />
             <span i18n="@@authAcceptTerms">
-              J'accepte les
+              J’accepte les
               <a routerLink="/terms" class="auth-link">conditions</a> &amp; la
               <a routerLink="/privacy" class="auth-link">confidentialité</a>
             </span>
           </label>
+          @if (conditions.invalid && panneau.soumis) {
+            <p
+              appFieldErrors
+              role="alert"
+              id="conditions-erreur"
+              class="auth-msg err"
+              [errors]="conditions.errors"
+            ></p>
+          }
         }
 
         <button

@@ -1,22 +1,25 @@
-<section class="pf-hero">
-  <div class="wrap">
-    @if (authState.user(); as user) {
+@if (authState.user(); as user) {
+  <header class="tete-de-nuit">
+    <div class="wrap">
       <div class="pf-top">
         <span class="pf-avatar" aria-hidden="true">{{
           initial(user.firstName, user.lastName, user.email)
         }}</span>
         <div class="pf-id">
-          <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+          <h1 class="h-xl">{{ user.firstName }} {{ user.lastName }}</h1>
           <div class="pf-mail">{{ user.email }}</div>
         </div>
-        <span class="pf-badge" i18n="@@profileBadge">Espace personnel</span>
       </div>
-
-      <div class="pf-grid">
-        <article class="pf-card">
-          <h2 class="pf-card-title" i18n="@@profileIdentityTitle">Informations personnelles</h2>
+    </div>
+  </header>
+  <div class="papier section-pad">
+    <div class="wrap">
+      <article class="pf-card">
+        <header>
+          <h2 class="h-lg" i18n="@@profileIdentityTitle">Informations personnelles</h2>
           <p class="ch-sub" i18n="@@profileIdentitySub">Vos coordonnées de compte.</p>
-
+        </header>
+        <div>
           @if (!isEditing()) {
             @for (ligne of lignesIdentite(user); track ligne.libelle) {
               <div class="pf-line">
@@ -158,15 +161,18 @@
           @if (editProfileError) {
             <p class="pf-msg err" role="alert" appDansLaVue>{{ editProfileError }}</p>
           }
-        </article>
+        </div>
+      </article>
 
-        @if (user.hasPassword !== true) {
-          <article class="pf-card">
-            <h2 class="pf-card-title" i18n="@@profileSetPasswordTitle">Définir un mot de passe</h2>
+      @if (user.hasPassword !== true) {
+        <article class="pf-card">
+          <header>
+            <h2 class="h-lg" i18n="@@profileSetPasswordTitle">Définir un mot de passe</h2>
             <p class="ch-sub" i18n="@@profileSetPasswordSub">
               Sécurisez votre compte avec un mot de passe.
             </p>
-
+          </header>
+          <div>
             <form
               #setPasswordForm="ngForm"
               (ngSubmit)="setPassword(setPasswordForm)"
@@ -220,17 +226,19 @@
                 <p class="pf-msg err" role="alert" appDansLaVue>{{ setPasswordError }}</p>
               }
             </form>
-          </article>
-        }
+          </div>
+        </article>
+      }
 
-        @if (user.hasPassword === true) {
-          <article class="pf-card">
-            <h2 class="pf-card-title" i18n="@@profileChangePasswordTitle">
-              Changer le mot de passe
-            </h2>
+      @if (user.hasPassword === true) {
+        <article class="pf-card">
+          <header>
+            <h2 class="h-lg" i18n="@@profileChangePasswordTitle">Changer le mot de passe</h2>
             <p class="ch-sub" i18n="@@profileChangePasswordSub">
               Mettez à jour votre mot de passe régulièrement.
             </p>
+          </header>
+          <div>
             @if (setPasswordSuccess) {
               <p class="pf-msg ok" role="status" appDansLaVue>{{ setPasswordSuccess }}</p>
             }
@@ -313,12 +321,16 @@
                 <p class="pf-msg err" role="alert" appDansLaVue>{{ changePasswordError }}</p>
               }
             </form>
-          </article>
-        }
+          </div>
+        </article>
+      }
 
-        <article class="pf-card full">
-          <h2 class="pf-card-title" i18n="@@profileSessionTitle">Préférences &amp; session</h2>
-          <p class="ch-sub" i18n="@@profileSessionSub">Gérez votre accès à l'écosystème Asili.</p>
+      <article class="pf-card">
+        <header>
+          <h2 class="h-lg" i18n="@@profileSessionTitle">Préférences &amp; session</h2>
+          <p class="ch-sub" i18n="@@profileSessionSub">Gérez votre accès à l’écosystème Asili.</p>
+        </header>
+        <div>
           @if (authState.hasRole('admin')) {
             <div class="pf-line">
               <div>
@@ -344,22 +356,21 @@
               Se déconnecter
             </button>
           </div>
-        </article>
-      </div>
-    }
+        </div>
+      </article>
+    </div>
   </div>
-
-  <ng-template #erreursDuChamp let-controle let-soumis="soumis" let-motDePasseNeuf="motDePasseNeuf">
-    @if (controle.invalid && (controle.touched || soumis)) {
-      <p
-        class="pf-msg err"
-        appFieldErrors
-        [errors]="controle.errors"
-        [phone]="controle.name === 'editPhone'"
-        [motDePasse]="motDePasseNeuf === true"
-      ></p>
-    } @else if (motDePasseNeuf === true) {
-      <p class="pf-note">{{ regleDUnMotDePasse }}</p>
-    }
-  </ng-template>
-</section>
+}
+<ng-template #erreursDuChamp let-controle let-soumis="soumis" let-motDePasseNeuf="motDePasseNeuf">
+  @if (controle.invalid && (controle.touched || soumis)) {
+    <p
+      class="pf-msg err"
+      appFieldErrors
+      [errors]="controle.errors"
+      [phone]="controle.name === 'editPhone'"
+      [motDePasse]="motDePasseNeuf === true"
+    ></p>
+  } @else if (motDePasseNeuf === true) {
+    <p class="pf-note">{{ regleDUnMotDePasse }}</p>
+  }
+</ng-template>

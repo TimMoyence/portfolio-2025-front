@@ -1,27 +1,12 @@
 <section class="section-pad">
-  <div class="wrap">
-    <div class="sec-head faq-head">
-      <div>
-        <span class="kicker">{{ kicker() }}</span>
-        <h2 class="h-lg">{{ title() }}</h2>
-      </div>
-    </div>
-    <div class="faq" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="wrap questions" itemscope itemtype="https://schema.org/FAQPage">
+    <h2 class="h-lg">{{ title() }}</h2>
+    <div>
       @for (item of items(); track item.question) {
-        <details
-          class="faq-item"
-          itemscope
-          itemprop="mainEntity"
-          itemtype="https://schema.org/Question"
-        >
-          <summary class="faq-q" itemprop="name">{{ item.question }}</summary>
-          <div
-            class="faq-a"
-            itemscope
-            itemprop="acceptedAnswer"
-            itemtype="https://schema.org/Answer"
-          >
-            <div class="faq-a-inner" itemprop="text">{{ item.reponse }}</div>
+        <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <summary itemprop="name">{{ item.question }}</summary>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">{{ item.reponse }}</p>
           </div>
         </details>
       }

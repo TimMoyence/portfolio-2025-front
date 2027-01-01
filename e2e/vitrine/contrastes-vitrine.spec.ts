@@ -2,7 +2,8 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 import { zContactResponseDto } from '../../contrat/zod.gen';
 import { contrastesInsuffisants } from '../../src/testing/texte/contrastes-insuffisants';
 import { intercepterApi, servirJson, servirRefus, servirSansContenu } from '../fixtures';
-import { FICHES_DES_PROJETS, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import { BLANC_FROID } from '../palette/blanc-froid';
+import { FICHES_DES_PROJETS, parcourir, survolsHorsHover, violationsAxe } from './sondes-de-style';
 import { ouvrir as ouvrirLaPage, sansContenu } from './ouvrir';
 
 const PAGES_VITRINE = [
@@ -20,10 +21,9 @@ const PAGES_VITRINE = [
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 const tealHorsAccent = (page: Page): Promise<string[]> =>
-  page.evaluate(() => {
+  page.evaluate((blancFroid) => {
     const AUTRES_TEALS = ['79, 179, 162', '108, 195, 180', '47, 127, 116', '28, 90, 80'];
     const ACCENT = '39, 116, 101';
-    const BLANC_FROID = 'rgb(246, 249, 252)';
     const canaux = (couleur: string): string =>
       /^rgba?\((\d+), (\d+), (\d+)/.exec(couleur)?.slice(1, 4).join(', ') ?? '';
     const ecarts: string[] = [];
@@ -42,12 +42,12 @@ const tealHorsAccent = (page: Page): Promise<string[]> =>
       if (action && AUTRES_TEALS.includes(fond)) {
         ecarts.push(`action ${nom} sur ${style.backgroundColor}`);
       }
-      if (action && fond === ACCENT && style.color !== BLANC_FROID) {
+      if (action && fond === ACCENT && style.color !== blancFroid) {
         ecarts.push(`action ${nom} en ${style.color} sur l accent`);
       }
     }
     return ecarts;
-  });
+  }, BLANC_FROID);
 
 const ouvrir = async (page: Page, chemin: string): Promise<void> => {
   await ouvrirLaPage(page, chemin);

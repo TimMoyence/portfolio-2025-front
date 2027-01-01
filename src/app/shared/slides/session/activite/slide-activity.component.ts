@@ -174,19 +174,19 @@ interface MontageActif extends MontageIdentifie {
       margin: 0;
       font-family: var(--font-display, Georgia, serif);
       font-size: 1.5rem;
-      color: var(--ink, #0a1220);
+      color: var(--ink);
     }
 
     .slide-activity__consigne,
     .slide-activity__mention {
       margin: 0;
-      color: #566476;
+      color: var(--ink-mute);
     }
 
     .slide-activity__message {
       max-width: 60ch;
       margin: 2rem auto;
-      color: #566476;
+      color: var(--ink-mute);
       text-align: center;
     }
 

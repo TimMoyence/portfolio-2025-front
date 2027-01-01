@@ -8,16 +8,12 @@ import {
   input,
 } from '@angular/core';
 import { variantesDeLargeur } from '../../../images/variantes-de-largeur';
-import {
-  LARGEUR_DU_CONTENEUR,
-  PLEINE_LARGEUR_SUR_TABLETTE,
-} from '../../fin/asili-projects-grid/asili-projects-grid.component';
 
 const DOSSIER = '/assets/images/portrait';
 
 const LARGEUR_NATURELLE = 1000;
 
-const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CONTENEUR} - 32px) * 0.425)`;
+const LARGEUR_DU_VISUEL = '(max-width: 860px) 90vw, min(41vw, 1000px)';
 
 @Component({
   selector: 'app-portrait',
@@ -25,7 +21,7 @@ const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CO
   template: `<img
     [src]="source"
     [attr.srcset]="variantes"
-    [attr.sizes]="largeurAffichee()"
+    [attr.sizes]="largeurAffichee"
     [alt]="description"
     width="1000"
     height="1145"
@@ -36,10 +32,10 @@ const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CO
   styles: `
     :host {
       display: block;
-      aspect-ratio: 4 / 5;
-      border-radius: var(--r-xl);
+      max-width: 1000px;
+      aspect-ratio: 1000 / 1145;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     img {
@@ -54,17 +50,17 @@ const LARGEUR_DU_VISUEL = `${PLEINE_LARGEUR_SUR_TABLETTE}, calc((${LARGEUR_DU_CO
 export class PortraitComponent implements OnInit {
   readonly priorite = input(false);
 
-  readonly largeurAffichee = input(LARGEUR_DU_VISUEL);
-
   private readonly document = inject(DOCUMENT);
 
   private readonly servi = isPlatformServer(inject(PLATFORM_ID));
+
+  protected readonly largeurAffichee = LARGEUR_DU_VISUEL;
 
   protected readonly source = `${DOSSIER}/${LARGEUR_NATURELLE}.webp`;
 
   protected readonly variantes = variantesDeLargeur(DOSSIER, LARGEUR_NATURELLE);
 
-  protected readonly description = $localize`:@@presentationPortraitAlt:Tim Moyence, fondateur d'Asili Design`;
+  protected readonly description = $localize`:@@presentationPortraitAlt:Tim Moyence, fondateur d’Asili Design`;
 
   ngOnInit(): void {
     if (!this.priorite() || !this.servi) return;
@@ -73,7 +69,7 @@ export class PortraitComponent implements OnInit {
     prechargement.setAttribute('as', 'image');
     prechargement.setAttribute('href', this.source);
     prechargement.setAttribute('imagesrcset', this.variantes);
-    prechargement.setAttribute('imagesizes', this.largeurAffichee());
+    prechargement.setAttribute('imagesizes', this.largeurAffichee);
     prechargement.setAttribute('fetchpriority', 'high');
     this.document.head.appendChild(prechargement);
   }

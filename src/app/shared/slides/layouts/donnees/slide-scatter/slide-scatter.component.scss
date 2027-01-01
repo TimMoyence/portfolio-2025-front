@@ -23,7 +23,7 @@ h2 {
 }
 
 .slide-scatter__plot {
-  --teinte: #277465;
+  --teinte: var(--eau);
   --graduations-y: clamp(2.8rem, 6cqi, 3.8rem);
   display: grid;
   grid-template-columns: var(--graduations-y) minmax(0, 1fr);
@@ -34,7 +34,7 @@ h2 {
 
 .slide-scatter__y-label,
 .slide-scatter__x-label {
-  color: var(--ink-soft, #344152);
+  color: var(--ink-soft);
   @include figure.libelle;
 }
 
@@ -56,7 +56,7 @@ h2 {
 
 .slide-scatter__y-axis {
   grid-row: 2;
-  border-right: 2px solid var(--ink-soft, #344152);
+  border-right: 2px solid var(--ink-soft);
 }
 
 .slide-scatter__area {
@@ -71,7 +71,7 @@ h2 {
 .slide-scatter__x-axis {
   grid-row: 3;
   grid-column: 2;
-  border-top: 2px solid var(--ink-soft, #344152);
+  border-top: 2px solid var(--ink-soft);
 }
 
 .slide-scatter__y-tick {
@@ -92,7 +92,7 @@ h2 {
   overflow: visible;
 
   line {
-    stroke: var(--gold-dark, #8a5e00);
+    stroke: #7a5300;
     stroke-width: 2.5;
   }
 }
@@ -139,8 +139,8 @@ h2 {
   bottom: 100%;
   left: 50%;
   margin-bottom: 0.25rem;
-  background-color: var(--givre, #f6f9fc);
-  color: var(--ink-soft, #344152);
+  background-color: var(--givre);
+  color: var(--ink-soft);
   transform: translateX(-50%);
   translate: var(--recul, 0px) 0;
 }
@@ -164,8 +164,8 @@ h2 {
   &::before {
     position: absolute;
     inset: 0;
-    border: 2.5px solid var(--ink, #0a1220);
-    background-color: var(--givre, #f6f9fc);
+    border: 2.5px solid var(--ink);
+    background-color: var(--givre);
     box-sizing: border-box;
     content: '';
     transform: rotate(45deg);
@@ -176,8 +176,8 @@ h2 {
   position: absolute;
   bottom: 100%;
   left: 100%;
-  background-color: var(--givre, #f6f9fc);
-  color: var(--ink, #0a1220);
+  background-color: var(--givre);
+  color: var(--ink);
   font-family: var(--font-display, Georgia, serif);
   font-size: 1.1rem;
   line-height: 1;
@@ -195,7 +195,7 @@ h2 {
 .slide-scatter__legend-line {
   width: 1.4rem;
   height: 2.5px;
-  background-color: var(--gold-dark, #8a5e00);
+  background-color: #7a5300;
 }
 
 .slide-scatter__data {
@@ -205,7 +205,7 @@ h2 {
 
 .slide-scatter__source {
   @include figure.source;
-  color: var(--slide-text-muted);
+  color: var(--ink-mute);
 }
 
 @container (min-height: 0px) {

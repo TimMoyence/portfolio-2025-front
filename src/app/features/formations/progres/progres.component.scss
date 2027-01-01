@@ -4,16 +4,10 @@
   display: grid;
   gap: var(--s-3);
   justify-items: start;
-  padding-block: clamp(3rem, 8vh, 5rem);
-
-  h1 {
-    @include lecture.titre-d-etape;
-  }
 }
 
 .progres__intro {
-  @include lecture.paragraphe;
-  max-width: 44rem;
+  margin-top: var(--s-3);
 }
 
 .progres__formation {
@@ -24,7 +18,8 @@
   border-top: 1px solid var(--border);
 
   h2 {
-    @include lecture.sous-titre;
+    font-size: clamp(1.5rem, 2.9vw, 2.625rem);
+    line-height: 1.05;
   }
 
   summary {

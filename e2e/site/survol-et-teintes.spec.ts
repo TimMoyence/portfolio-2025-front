@@ -10,7 +10,12 @@ import {
   servirJson,
   servirSansContenu,
 } from '../fixtures';
-import { ouvrirEtParcourir, parcourir, survolsHorsHover, violationsAxe } from '../sondes-de-style';
+import {
+  ouvrirEtParcourir,
+  parcourir,
+  survolsHorsHover,
+  violationsAxe,
+} from '../vitrine/sondes-de-style';
 import { surChaqueEtape } from '../formations/etapes/ouvrir-l-etape';
 import { attendreAngular } from '../vitrine/ouvrir';
 
@@ -126,29 +131,17 @@ test.describe('REC-16 · la navigation se lit à 4,5:1 dans chacun de ses états
     await intercepterApi(page, servir);
   });
 
-  test('REC-16 · la navbar défilée au-dessus de la bande d appel', async ({ page }) => {
+  test('REC-16 · la navbar défilée au-dessus du papier', async ({ page }) => {
     await page.goto('/');
     await parcourir(page);
     await page
-      .locator('.cta')
+      .locator('.papier')
       .first()
       .evaluate((bande) => {
         window.scrollTo(0, bande.getBoundingClientRect().top + window.scrollY - 10);
       });
     await expect(page.locator('app-navbar header, app-navbar nav').first()).toBeVisible();
 
-    expect(await violationsAxe(page, 'app-navbar')).toEqual([]);
-  });
-
-  test('REC-16 · le menu Formation ouvert', async ({ page }) => {
-    await page.goto('/');
-    const declencheur = page.locator('.asili-nav__links .asili-nav__trigger');
-    await declencheur.focus();
-    await page.keyboard.press('Enter');
-    await expect(declencheur).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('.asili-nav__links .asili-dropdown')).toHaveCSS('opacity', '1');
-
-    expect(await page.locator('app-navbar').evaluate(contrastesInsuffisants)).toEqual([]);
     expect(await violationsAxe(page, 'app-navbar')).toEqual([]);
   });
 
@@ -159,10 +152,10 @@ test.describe('REC-16 · la navigation se lit à 4,5:1 dans chacun de ses états
       await page.goto('/');
       await attendreAngular(page);
       await page.locator('.asili-burger').click();
-      await expect(page.locator('.asili-drawer')).toBeVisible();
+      await expect(page.locator('.asili-nav__links')).toBeVisible();
 
-      expect(await page.locator('.asili-drawer').evaluate(contrastesInsuffisants)).toEqual([]);
-      expect(await violationsAxe(page, '.asili-drawer')).toEqual([]);
+      expect(await page.locator('.asili-nav__links').evaluate(contrastesInsuffisants)).toEqual([]);
+      expect(await violationsAxe(page, '.asili-nav__links')).toEqual([]);
     });
   });
 });

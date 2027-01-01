@@ -1,7 +1,6 @@
 export const SLUGS_DES_REALISATIONS = [
   'atlanticbike',
   'maria-naumenko',
-  'asilidesign',
   'musaium',
   'gestion-de-chais',
   'ifs-academy',

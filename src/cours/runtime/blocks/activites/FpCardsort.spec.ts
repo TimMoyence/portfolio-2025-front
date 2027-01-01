@@ -5,6 +5,7 @@ import {
   noeudsOmbre,
   texteOmbre,
 } from '../../../../testing/briques/banc-de-brique';
+import { fondEffectif, rapportDeContraste } from '../../../../testing/rendu/contraste';
 import { classesEmises, classesOrphelines } from '../../../../testing/briques/classes-briques';
 import {
   buildCardsortPlan,
@@ -319,6 +320,16 @@ describe('FpCardsort', () => {
     expect(texteOmbre(hote, 'confusion')).toBe('Charge liée au volume');
     expect(texteOmbre(hote, 'decompte')).toBe('Cartes bien placées\u00a0: 1/6');
     expect(zoneDe(hote, MATIERES)).toBe(FIXE);
+  });
+
+  it('nomme la confusion d une carte mal placee a 4,5:1 sur sa zone', () => {
+    validerPuisRecevoirLeVerdict('Charge liée au volume');
+    const confusion = noeudOmbre<HTMLElement>(hote, 'confusion');
+    if (confusion === null) throw new Error('confusion absente');
+
+    expect(
+      rapportDeContraste(getComputedStyle(confusion).color, fondEffectif(confusion)),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 
   it('R7 · entoure de vert la carte bien placee et de rouge la carte mal placee', () => {

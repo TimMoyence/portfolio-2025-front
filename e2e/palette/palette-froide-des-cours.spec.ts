@@ -3,7 +3,8 @@ import { rapportDeContraste } from '../../src/testing/rendu/contraste';
 import { ecranB2, ouvrirEcranEtudiantB2 } from '../fixtures';
 import { COURS, ouvrirLeLivret, type Vue } from '../impression/livret-imprime';
 import { installerLePupitre, ouvrirLePupitre, SESSION, SLUG } from './pupitre';
-import { BLANC_FROID, exigerLeBlancFroid, teintesDeLaPage } from './blanc-froid';
+import { exigerLeBlancFroid, teintesDeLaPage } from './blanc-froid';
+import { NUIT } from './nuit';
 
 const AMBRE = 'rgb(253, 240, 204)';
 const OR = 'rgb(138, 95, 20)';
@@ -29,12 +30,14 @@ test.describe('PAL-2 · un cours est sur blanc froid, sans beige ni brun chaud',
     }
   }
 
-  test('PAL-2 · l entrée de séance : fond et rond d étape en blanc froid', async ({ page }) => {
+  test('PAL-2 · l entrée de séance : titre sur la nuit, champs en blanc froid', async ({
+    page,
+  }) => {
     await page.goto('/cours/rejoindre');
-    const rond = page.locator('.student-entry__steps li > span').first();
-    await expect(rond).toBeVisible();
+    const tete = page.locator('.student-entry__intro');
+    await expect(tete).toBeVisible();
 
-    await expect(rond).toHaveCSS('background-color', BLANC_FROID);
+    await expect(tete).toHaveCSS('background-color', NUIT);
     await exigerLeBlancFroid(page);
   });
 

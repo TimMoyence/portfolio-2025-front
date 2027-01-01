@@ -12,10 +12,10 @@ export const escape = `
 
 :where(.fp-root) .fp-escape__consigne {
   padding: var(--fp-s-2) var(--fp-s-3);
-  border-left: var(--fp-s-1) solid var(--fp-teal-deep);
+  border-left: var(--fp-s-1) solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-escape__progression {
@@ -72,7 +72,7 @@ export const escape = `
 }
 
 :where(.fp-root) .fp-escape__enigme[data-etat='ouverte'] {
-  border-left-color: var(--fp-teal-deep);
+  border-left-color: var(--fp-ink);
   background: var(--fp-surface);
 }
 
@@ -91,7 +91,7 @@ export const escape = `
 }
 
 :where(.fp-root) .fp-escape__nom {
-  color: var(--fp-teal-ink);
+  color: var(--fp-ink);
   font-family: var(--fp-font-sans);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -158,9 +158,9 @@ export const escape = `
 
 :where(.fp-root) .fp-escape__repondre {
   padding: var(--fp-s-2) var(--fp-s-4);
-  border: 1px solid var(--fp-teal-deep);
+  border: 1px solid var(--fp-ink);
   border-radius: var(--fp-r-pill);
-  background: var(--fp-teal-deep);
+  background: var(--fp-ink);
   color: var(--fp-givre);
   font-weight: 600;
   cursor: pointer;
@@ -208,8 +208,8 @@ export const escape = `
   padding: var(--fp-s-2) var(--fp-s-3);
   border: 1px solid var(--fp-confirme);
   border-radius: var(--fp-r);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-escape__annonce {

@@ -9,12 +9,12 @@ describe('FIC-1 · les vues d un projet', () => {
     expect(Object.keys(INTERIEURS).filter((slug) => !publies.includes(slug))).toEqual([]);
   });
 
-  it('FIC-1 · chaque projet en ligne se montre, sauf ce site, que le visiteur lit déjà', () => {
+  it('FIC-1 · chaque projet en ligne se montre', () => {
     const sansVue = REALISATIONS.filter(
       ({ slug, etiquettes }) => etiquettes.includes(ETIQUETTE_EN_LIGNE) && !INTERIEURS[slug],
     );
 
-    expect(sansVue.map(({ slug }) => slug)).toEqual(['asilidesign']);
+    expect(sansVue.map(({ slug }) => slug)).toEqual([]);
   });
 
   for (const [slug, interieur] of Object.entries(INTERIEURS)) {

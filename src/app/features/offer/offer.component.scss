@@ -1,131 +1,66 @@
 @use '../../styles-shared/mise-en-page/breakpoints' as bp;
-@use '../../styles-shared/mise-en-page/mono';
-@use '../../styles-shared/composants/survol';
-@use '../../styles-shared/composants/cartes';
+@use '../../styles-shared/mise-en-page/lecture';
+@use '../../styles-shared/composants/lists';
 
-.formules {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+:host {
+  display: block;
 }
 
 .formule {
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 14px;
-  @include cartes.carte-brume(clamp(24px, 3vw, 36px));
-
-  &:first-child {
-    border-color: var(--teal-deep);
-  }
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px clamp(32px, 7vw, 130px);
+  align-items: end;
+  padding-block: clamp(24px, 4vh, 48px);
+  border-top: 1px solid;
 
   h3 {
-    margin: 0;
-    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
-  }
-
-  .btn {
-    justify-self: start;
+    @include lecture.grand-titre;
   }
 }
 
-.formule-promesse {
-  margin: 0;
-  color: var(--text-mute);
+.prix {
+  margin-bottom: 8px;
+  font: 400 clamp(1.5rem, 2vw, 2rem) / 1.15 var(--font-display);
+  color: var(--text-strong);
 }
 
-.formule-prix {
-  @include mono.police;
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--accent-text);
-}
-
-.inclus-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--s-4);
-  align-items: baseline;
+.deux {
+  @include lecture.colonnes(1.6fr, 18px);
+  align-items: start;
 
   ul {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    @include lists.list-reset;
   }
 
   li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 8px var(--s-4);
+    gap: 8px 32px;
     align-items: baseline;
-    padding-block: 22px;
-    border-top: 1px solid var(--border);
+    padding-block: 20px;
+    border-bottom: 1px solid;
   }
 
   h3 {
-    margin: 0;
-    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    font-size: clamp(1.5rem, 2vw, 2rem);
     line-height: 1.15;
   }
-
-  p {
-    margin: 0;
-    color: var(--text-mute);
-  }
 }
 
-.diagnostic {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px var(--s-4);
-  align-items: center;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-strong);
-  text-decoration: none;
-
-  .arrow {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    font-size: 1.75rem;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--glow);
-    outline-offset: 4px;
-  }
-
-  @include survol.en-mouvement {
-    .arrow {
-      transition: transform 0.4s var(--ease);
-    }
-
-    @include survol.survol {
-      .arrow {
-        transform: translateX(6px);
-      }
-    }
-  }
-}
-
-.diagnostic-titre {
-  font-family: var(--font-display);
-  font-size: clamp(1.625rem, 3vw, 2.5rem);
-  line-height: 1.1;
-}
-
-.diagnostic-texte {
-  color: var(--text);
-  max-width: 60ch;
+.texte {
+  max-width: 34em;
+  font-size: var(--corps);
 }
 
 @include bp.tablet {
-  .formules,
-  .inclus-grille,
-  .inclus-grille li {
-    grid-template-columns: 1fr;
+  .formule,
+  .deux,
+  .deux li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formule:last-child {
+    padding-bottom: 0;
   }
 }

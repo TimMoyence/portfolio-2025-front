@@ -13,32 +13,22 @@ describe('PresentationComponent', () => {
     expect(titres).toEqual(['Votre site, pensé avec vous, prouvé avant d’être promis.']);
   });
 
-  it('VIT2-10 · la méta Méthode nomme les phases de Socle & Élan', () => {
-    const methode = [...compiled().querySelectorAll('.hero-meta-rows .row')].find(
-      (ligne) => texte(ligne.querySelector('.k')) === 'Méthode',
+  it('VIT2-10 · le repère Méthode nomme les phases de Socle & Élan', () => {
+    const methode = [...compiled().querySelectorAll('.reperes > div')].find(
+      (repere) => texte(repere.querySelector('dt')) === 'Méthode',
     );
 
-    expect(texte(methode?.querySelector('.v'))).toBe(
+    expect(texte(methode?.querySelector('dd'))).toBe(
       phasesDeLaMethode()
         .map(({ titre }) => titre)
         .join(' · '),
     );
   });
 
-  it('should compose the Asili sections (hero, méthode IA, bande CTA)', () => {
-    expect(compiled().querySelector('app-asili-hero')).not.toBeNull();
-    expect(compiled().querySelector('app-asili-ai-method')).not.toBeNull();
-    expect(compiled().querySelector('app-asili-cta-band')).not.toBeNull();
-  });
-
-  it('should render the three expertise skills', () => {
-    const skills = compiled().querySelectorAll('.skills-grid .skill');
-    expect(skills.length).toBe(3);
-  });
-
-  it('should render the career timeline milestones as an ordered list', () => {
-    const items = compiled().querySelectorAll('ol.timeline > li.tl-item');
-    expect(items.length).toBe(component()['milestones'].length);
+  it('chaque jalon du parcours se lit, dans l ordre', () => {
+    expect([...compiled().querySelectorAll('ol.parcours h4')].map(texte)).toEqual(
+      component()['frise'].flatMap(({ jalons }) => jalons.map(({ titre }) => titre)),
+    );
   });
 
   it('should render an SSR-safe FAQ with FAQPage microdata', () => {

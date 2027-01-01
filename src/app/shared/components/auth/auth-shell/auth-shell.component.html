@@ -1,15 +1,7 @@
 <div class="auth-split">
-  <aside class="auth-aside">
-    <a class="auth-logo" routerLink="/">
-      <span class="dot" aria-hidden="true"></span>Asili<small>design</small>
-    </a>
-    <ng-content select="[aside]" />
-    <div class="auth-aside-foot">
-      <span i18n="@@authAsideQuote">«&nbsp;Clarifier avant de construire&nbsp;»</span>
-    </div>
-  </aside>
+  <aside class="auth-aside"><ng-content select="[aside]" /></aside>
 
-  <div class="auth-main">
+  <div class="auth-main papier">
     <div class="auth-card">
       <ng-content />
     </div>

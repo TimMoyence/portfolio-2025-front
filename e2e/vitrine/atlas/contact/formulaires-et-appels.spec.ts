@@ -2,9 +2,6 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { rapportDeContraste } from '../../../../src/testing/rendu/contraste';
 import { baseAnglaise, exigerLaPorteSsr } from '../../../porte-ssr';
 import { ORDINATEUR, ouvrirALaTaille, sansAnimationNiContenu, TELEPHONE } from '../../ouvrir';
-import { boutonDuSon } from '../son/son';
-
-const NUIT_DES_CARTES = 'rgb(14, 20, 27)';
 
 const boite = async (cible: Locator) => (await cible.boundingBox())!;
 
@@ -28,13 +25,6 @@ const exigerLesLibellesAuDessus = async (page: Page, nombre: number): Promise<vo
   expect(Math.min(...ecarts)).toBeGreaterThanOrEqual(0);
   expect(Math.max(...ecarts)).toBeLessThanOrEqual(12);
 };
-
-const premierMotDeLaLegende = (page: Page): Promise<number> =>
-  page.locator('.atlas__legende').evaluate((legende) => {
-    const etendue = document.createRange();
-    etendue.selectNodeContents(legende);
-    return Math.min(...[...etendue.getClientRects()].map(({ left }) => left));
-  });
 
 const petitsTextes = (page: Page): Promise<string[]> =>
   page.locator('main').evaluate((main) => {
@@ -136,9 +126,12 @@ test('FOR-3 · au clavier : le contour du choix se voit à 3:1 au moins', async 
   const groupe = page.locator('main form fieldset > div');
   await expect(groupe.getByRole('checkbox')).toBeFocused();
   await expect(groupe).toHaveCSS('outline-style', 'solid');
-  const contour = await groupe.evaluate((element) => getComputedStyle(element).outlineColor);
+  const [contour, fond] = await groupe.evaluate((element) => [
+    getComputedStyle(element).outlineColor,
+    getComputedStyle(element.closest('.papier') as Element).backgroundColor,
+  ]);
 
-  expect(rapportDeContraste(contour, NUIT_DES_CARTES)).toBeGreaterThanOrEqual(3);
+  expect(rapportDeContraste(contour, fond)).toBeGreaterThanOrEqual(3);
 });
 
 for (const anglaise of [false, true]) {
@@ -158,12 +151,10 @@ for (const anglaise of [false, true]) {
         height,
       });
       const champ = await boite(page.locator('#websiteName'));
-      const titre = await boite(page.locator('h1'));
 
       expect(champ.y + champ.height).toBeLessThanOrEqual(
         (await boite(page.locator('.cookie-banner'))).y,
       );
-      expect(champ.x).toBeGreaterThanOrEqual(titre.x + titre.width);
     });
   }
 }
@@ -216,7 +207,7 @@ for (const [rendu, media] of [
   });
 }
 
-test('FOR-3 · le titre à côté du formulaire se sélectionne à la souris', async ({ page }) => {
+test('FOR-3 · le titre au-dessus du formulaire se sélectionne à la souris', async ({ page }) => {
   await ouvrirALaTaille(page, '/growth-audit', ORDINATEUR);
   const { x, y } = await boite(page.locator('h1'));
   await page.mouse.dblclick(x + 40, y + 40);
@@ -239,7 +230,7 @@ test.describe('FOR-2 · les conditions se lisent avant d être acceptées', () =
     await expect(page.locator('input[name="terms"]')).not.toBeChecked();
     await page
       .getByText('J’accepte les')
-      .or(page.getByText("J'accepte les"))
+      .or(page.getByText('J’accepte les'))
       .click({
         position: { x: 4, y: 8 },
       });
@@ -256,43 +247,16 @@ test.describe('FOR-2 · les conditions se lisent avant d être acceptées', () =
   });
 });
 
-test('FOR-4 · au téléphone, un bouton de contact au milieu de l accueil', async ({ page }) => {
+test('FOR-4 · au téléphone, un lien de contact au milieu de l accueil', async ({ page }) => {
   await ouvrirALaTaille(page, '/', TELEPHONE);
-  const appels = page.locator('main a.btn-teal[href$="/contact?besoin=creer"]');
+  const appels = page.locator('main a[href$="/contact?besoin=creer"]');
   await expect(appels).toHaveCount(3);
-  const plan = await boite(page.locator('app-socle-et-elan'));
-  const projets = await boite(page.locator('.projects-section'));
+  const papier = await boite(page.locator('.papier'));
   const { y, height } = await boite(appels.nth(1));
 
   expect(height).toBeGreaterThanOrEqual(44);
-  expect(y).toBeGreaterThan(plan.y + plan.height / 2);
-  expect(y + height).toBeLessThan(projets.y + 1);
-});
-
-for (const width of [1440, 1024]) {
-  test(`FOR-5 · ${width} px : le bouton du son dit ce qu il fait`, async ({ page }) => {
-    await ouvrirALaTaille(page, '/', { width, height: 800 });
-    const bouton = boutonDuSon(page);
-    await expect(bouton.getByText('Activer le son')).toBeVisible();
-    const son = await boite(bouton);
-    const surtitre = await boite(page.locator('.hero .kicker'));
-
-    expect(son.x).toBeGreaterThanOrEqual(surtitre.x + surtitre.width);
-    expect(son.x + son.width).toBeLessThanOrEqual(width);
-    expect(await premierMotDeLaLegende(page)).toBeGreaterThanOrEqual(son.x + son.width + 12);
-    await bouton.click();
-    await expect(bouton.getByText('Couper le son')).toBeVisible();
-  });
-}
-
-test('FOR-5 · en anglais à 1024 px, le bouton ne touche pas la légende du ciel', async ({
-  page,
-}) => {
-  exigerLaPorteSsr({ anglaise: true });
-  await ouvrirALaTaille(page, `${baseAnglaise}/en`, { width: 1024, height: 768 });
-  const son = await boite(boutonDuSon(page, /sound/i));
-
-  expect(await premierMotDeLaLegende(page)).toBeGreaterThanOrEqual(son.x + son.width + 12);
+  expect(y).toBeGreaterThan(papier.y);
+  expect(y + height).toBeLessThan(papier.y + papier.height);
 });
 
 for (const taille of [ORDINATEUR, TELEPHONE]) {
@@ -300,14 +264,14 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
     page,
   }) => {
     await ouvrirALaTaille(page, '/projets', taille);
-    const carte = page.locator('.proj').first();
+    const carte = page.locator('app-liste-de-projets li').first();
     const titre = carte.locator('h3');
     const tailleDe = (cible: Locator) =>
       cible.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
 
     expect(await tailleDe(titre)).toBeGreaterThanOrEqual(28);
-    expect(await tailleDe(carte.locator('.proj-body p'))).toBeGreaterThanOrEqual(16);
-    expect((await boite(titre)).y).toBeLessThan((await boite(carte.locator('.tag').first())).y);
+    expect(await tailleDe(carte.locator('.texte p').first())).toBeGreaterThanOrEqual(16);
+    expect((await boite(titre)).y).toBeLessThan((await boite(carte.locator('.etiquettes'))).y);
   });
 
   test(`FOR-6 · ${taille.width} px : aucun texte sous 12 px`, async ({ page }) => {
@@ -318,13 +282,3 @@ for (const taille of [ORDINATEUR, TELEPHONE]) {
     }
   });
 }
-
-test('FOR-6 · le texte secondaire de la nuit garde 70 % de blanc au moins', async ({ page }) => {
-  await ouvrirALaTaille(page, '/projets', ORDINATEUR);
-  const couleur = await page
-    .locator('.proj-body p')
-    .first()
-    .evaluate((element) => getComputedStyle(element).color);
-
-  expect(parseFloat(couleur.split(',')[3] ?? '1')).toBeGreaterThanOrEqual(0.7);
-});

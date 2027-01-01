@@ -11,7 +11,7 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
-  withViewTransitions,
+  withNavigationErrorHandler,
 } from '@angular/router';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
@@ -23,6 +23,7 @@ import { NewsletterHttpAdapter } from './core/adapters/newsletter-http.adapter';
 import { FormationsHttpAdapter } from './core/adapters/formations/formations-http.adapter';
 import { configurationDeLApplication } from './core/config/configuration-de-l-application';
 import { AdressesTolerantes } from './core/utils/adresses-tolerantes';
+import { rouvrirApresUnEchec } from './core/utils/rouvrir-apres-un-echec';
 import { authInterceptor } from './core/http/interceptors/auth.interceptor';
 import { adresseDuVisiteurInterceptor } from './core/http/interceptors/adresse-du-visiteur.interceptor';
 import { requestIdInterceptor } from './core/http/interceptors/request-id.interceptor';
@@ -32,20 +33,16 @@ import { AUDIT_REQUEST_PORT } from './core/ports/audit-request.port';
 import { CONTACT_PORT } from './core/ports/contact.port';
 import { FORMATIONS_PORT } from './core/ports/formations.port';
 import { NEWSLETTER_PORT } from './core/ports/newsletter.port';
-import { transitionDeVignette } from './features/projets/fiche/transition-de-vignette';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(
       routes,
       withComponentInputBinding(),
+      withNavigationErrorHandler((echec) => void rouvrirApresUnEchec(echec)),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
-      }),
-      withViewTransitions({
-        skipInitialTransition: true,
-        onViewTransitionCreated: transitionDeVignette,
       }),
     ),
     { provide: UrlSerializer, useClass: AdressesTolerantes },

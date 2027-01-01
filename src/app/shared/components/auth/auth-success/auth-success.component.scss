@@ -1,5 +1,16 @@
-@use '../../../../features/auth/auth-shared';
-
 :host {
   display: block;
+}
+
+.check {
+  margin-bottom: 20px;
+  color: var(--success);
+}
+
+.sub {
+  margin-top: 12px;
+}
+
+.btn {
+  margin-top: 26px;
 }

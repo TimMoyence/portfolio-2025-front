@@ -38,12 +38,12 @@ export const pulse = `
 
 :where(.fp-root) .fp-pulse__etat[aria-pressed='true'] {
   border-width: 3px;
-  border-color: var(--fp-teal-deep);
+  border-color: var(--fp-ink);
   font-weight: 700;
 }
 
 :where(.fp-root) .fp-pulse__etat:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 

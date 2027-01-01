@@ -28,10 +28,10 @@ const nomsDuFil = (chemin: string, langue: string): readonly string[] | undefine
   etapesDuFil(chemin, langue)?.map(({ name }) => name);
 
 describe('SEO-2 · SEO-3 · le fil d Ariane se déduit du chemin, nommé par le nom court de chaque page', () => {
-  it('SEO-3 · /fr/projets/atlanticbike : Accueil › Réalisations › AtlanticBike', () => {
+  it('SEO-3 · /fr/projets/atlanticbike : Accueil › Travaux › AtlanticBike', () => {
     expect(nomsDuFil('/projets/atlanticbike', 'fr')).toEqual([
       'Accueil',
-      'Réalisations',
+      'Travaux',
       'AtlanticBike',
     ]);
   });
@@ -46,7 +46,7 @@ describe('SEO-2 · SEO-3 · le fil d Ariane se déduit du chemin, nommé par le 
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Formations',
+        name: 'Apprendre',
         item: 'https://asilidesign.fr/fr/formations',
       },
       {
@@ -58,23 +58,23 @@ describe('SEO-2 · SEO-3 · le fil d Ariane se déduit du chemin, nommé par le 
     ] as unknown as readonly Etape[]);
   });
 
-  it('SEO-3 · /en/formations/automatiser-avec-ia : Home › Courses › Automate a task with AI without losing control', () => {
+  it('SEO-3 · /en/formations/automatiser-avec-ia : Home › Learn › Automate a task with AI without losing control', () => {
     expect(nomsDuFil('/formations/automatiser-avec-ia', 'en')).toEqual([
       'Home',
-      'Courses',
+      'Learn',
       'Automate a task with AI without losing control',
     ]);
   });
 
   it('SEO-3 · /fr/growth-audit et /fr/articles portent le nom court de la page, pas la tête de leur titre', () => {
     expect(nomsDuFil('/growth-audit', 'fr')).toEqual(['Accueil', 'Diagnostic gratuit']);
-    expect(nomsDuFil('/articles', 'fr')).toEqual(['Accueil', 'Articles']);
+    expect(nomsDuFil('/articles', 'fr')).toEqual(['Accueil', 'Journal']);
   });
 
-  it('SEO-3 · /en/presentation et /en/terms : Home › About, Home › Terms of use, sur des liens /en/', () => {
+  it('SEO-3 · /en/presentation et /en/terms : Home › Tim, Home › Terms of use, sur des liens /en/', () => {
     expect(etapesDuFil('/presentation', 'en')?.map(({ name, item }) => [name, item])).toEqual([
       ['Home', 'https://asilidesign.fr/en/'],
-      ['About', 'https://asilidesign.fr/en/presentation'],
+      ['Tim', 'https://asilidesign.fr/en/presentation'],
     ]);
     expect(nomsDuFil('/terms', 'en')).toEqual(['Home', 'Terms of use']);
   });

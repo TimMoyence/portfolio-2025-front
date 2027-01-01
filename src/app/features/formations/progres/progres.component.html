@@ -2,55 +2,61 @@
   ><ng-container i18n="@@progres.sansReponse">Pas encore de réponse</ng-container></ng-template
 >
 
-<div class="wrap progres">
-  <h1 i18n="@@progres.titre">Progrès des formations</h1>
-  <p class="progres__intro" i18n="@@progres.intro">
-    La part de réponses justes à la première hypothèse, puis au cas refait. Personne n’est
-    identifié.
-  </p>
+<header class="tete-de-nuit">
+  <div class="wrap">
+    <h1 class="h-xl" i18n="@@progres.titre">Progrès des formations</h1>
+    <p class="lead progres__intro" i18n="@@progres.intro">
+      La part de réponses justes à la première hypothèse, puis au cas refait. Personne n’est
+      identifié.
+    </p>
+  </div>
+</header>
 
-  @if (echec()) {
-    <p role="alert" i18n="@@progres.echec">Les progrès sont indisponibles. Réessayez.</p>
-    <button type="button" class="btn btn-teal" (click)="lire()" i18n="@@progres.reessayer">
-      Réessayer
-    </button>
-  } @else if (formations() === null) {
-    <p role="status" i18n="@@progres.lecture">Lecture des progrès…</p>
-  } @else {
-    @for (formation of formations(); track formation.slug) {
-      <section class="progres__formation">
-        <h2>{{ formation.titre }}</h2>
-        @if (formation.total) {
-          <p class="progres__total">{{ formation.total }}</p>
-        }
-        @if (formation.atelier) {
-          <p class="progres__atelier" i18n="@@progres.atelier">
-            Atelier&nbsp;: {{ formation.atelier }}
-          </p>
-        }
-        @if (!formation.total && !formation.atelier) {
-          <p><ng-container [ngTemplateOutlet]="sansReponse" /></p>
-        }
-        @if (formation.total) {
-          <details>
-            <summary i18n="@@progres.detail">Le détail par hypothèse</summary>
-            <dl class="progres__hypotheses">
-              @for (hypothese of formation.hypotheses; track hypothese.question) {
-                <div>
-                  <dt>{{ hypothese.nom }}</dt>
-                  <dd>
-                    @if (hypothese.total) {
-                      {{ hypothese.total }}
-                    } @else {
-                      <ng-container [ngTemplateOutlet]="sansReponse" />
-                    }
-                  </dd>
-                </div>
-              }
-            </dl>
-          </details>
-        }
-      </section>
+<div class="papier section-pad">
+  <div class="wrap progres">
+    @if (echec()) {
+      <p role="alert" i18n="@@progres.echec">Les progrès sont indisponibles. Réessayez.</p>
+      <button type="button" class="btn btn-teal" (click)="lire()" i18n="@@progres.reessayer">
+        Réessayer
+      </button>
+    } @else if (formations() === null) {
+      <p role="status" i18n="@@progres.lecture">Lecture des progrès…</p>
+    } @else {
+      @for (formation of formations(); track formation.slug) {
+        <section class="progres__formation">
+          <h2>{{ formation.titre }}</h2>
+          @if (formation.total) {
+            <p class="progres__total">{{ formation.total }}</p>
+          }
+          @if (formation.atelier) {
+            <p class="progres__atelier" i18n="@@progres.atelier">
+              Atelier&nbsp;: {{ formation.atelier }}
+            </p>
+          }
+          @if (!formation.total && !formation.atelier) {
+            <p><ng-container [ngTemplateOutlet]="sansReponse" /></p>
+          }
+          @if (formation.total) {
+            <details>
+              <summary i18n="@@progres.detail">Le détail par hypothèse</summary>
+              <dl class="progres__hypotheses">
+                @for (hypothese of formation.hypotheses; track hypothese.question) {
+                  <div>
+                    <dt>{{ hypothese.nom }}</dt>
+                    <dd>
+                      @if (hypothese.total) {
+                        {{ hypothese.total }}
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="sansReponse" />
+                      }
+                    </dd>
+                  </div>
+                }
+              </dl>
+            </details>
+          }
+        </section>
+      }
     }
-  }
+  </div>
 </div>

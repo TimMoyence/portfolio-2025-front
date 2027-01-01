@@ -19,6 +19,8 @@ import { zContactRequestDto } from '../../../../contrat/zod.gen';
 import type { ContactPort } from '../../core/ports/contact.port';
 import { CONTACT_PORT } from '../../core/ports/contact.port';
 import { BESOINS, type BesoinDeContact } from '../../shared/offre/besoins';
+import { NomDuVisiteur } from '../../shared/offre/nom-du-visiteur';
+import type { QuestionDeFaq } from '../../shared/offre/prix-et-delai';
 import { confirmationIntacte, handleFormSubmit } from '../../shared/utils/form-submit.utils';
 import type { Bornes } from '../../shared/utils/saisie/regles-de-saisie';
 import { bornesDu } from '../../shared/utils/saisie/regles-de-saisie';
@@ -26,13 +28,12 @@ import { telephoneFacultatif } from '../../shared/utils/telephone.utils';
 import { SvgIconComponent } from '../../shared/components/svg-icon.component';
 import { CONTACT_METHODS } from '../../shared/data/contact-methods';
 import { FieldErrorsComponent } from '../../shared/components/field-errors/field-errors.component';
-import { AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
+import { AsiliFaqComponent, AsiliHeroComponent, type MorceauDeTitre } from '../../shared/sections';
 import { BornesDeSaisieDirective } from '../../shared/directives/bornes-de-saisie.directive';
 import type { FormatDeContact } from '../../shared/directives/format-de-contact.directive';
 import { FormatDeContactDirective } from '../../shared/directives/format-de-contact.directive';
 import { DansLaVueDirective } from '../../shared/directives/dans-la-vue.directive';
 import { HoneypotDirective } from '../../shared/directives/honeypot.directive';
-import { EtoileParReponseComponent } from './etoile-par-reponse/etoile-par-reponse.component';
 
 const SAISIE_DE_CONTACT = zContactRequestDto.shape;
 
@@ -52,7 +53,7 @@ type ContactFormState = Omit<ContactRequestDto, 'terms' | 'subject'> & {
 
 const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
   id: DEMANDE_D_ACCES,
-  libelle: $localize`:contact.form.subject.access@@contactFormSubjectAccess:Demande d'accès application`,
+  libelle: $localize`:contact.form.subject.access@@contactFormSubjectAccess:Demande d’accès application`,
 };
 
 @Component({
@@ -64,12 +65,12 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
     RouterModule,
     FormsModule,
     AsiliHeroComponent,
+    AsiliFaqComponent,
     SvgIconComponent,
     FieldErrorsComponent,
     BornesDeSaisieDirective,
     FormatDeContactDirective,
     HoneypotDirective,
-    EtoileParReponseComponent,
   ],
   templateUrl: './contact.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -77,6 +78,8 @@ const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
 export class ContactComponent {
   isContactLoading: boolean = false;
   isContactSubmitted: boolean = false;
+  private readonly champsAVerifier = $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`;
+
   contactErrorMessage?: string;
   contactSuccessMessage?: string;
   private readonly langue = injecterLocaleDeLaPage();
@@ -84,8 +87,6 @@ export class ContactComponent {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly hote: ElementRef<HTMLElement> = inject(ElementRef);
   private debutDeSaisie = instantMonotone();
-
-  protected readonly heroKicker = $localize`:contact.hero.label@@contactHeroLabel:Contact`;
 
   protected readonly heroTitre: readonly MorceauDeTitre[] = [
     { texte: $localize`:contact.hero.title@@contactHeroTitle:Parlons de votre site` },
@@ -106,6 +107,27 @@ export class ContactComponent {
 
   protected readonly moyensDeContact = CONTACT_METHODS;
 
+  protected readonly faqTitre = $localize`:@@contactFaqHeading:Questions fréquentes avant de me contacter`;
+
+  protected readonly faq: readonly QuestionDeFaq[] = [
+    {
+      question: $localize`:@@contactFaq1Q:Sous quel délai ai-je une réponse\u00a0?`,
+      reponse: $localize`:@@contactFaq1A:Je réponds sous 48 h ouvrées, du lundi au vendredi. Les demandes reçues le week-end sont traitées le lundi matin. Pour le diagnostic gratuit, la première analyse arrive en quelques minutes et ma relecture sous 24 h.`,
+    },
+    {
+      question: $localize`:@@contactFaq2Q:Quels types de projets acceptez-vous\u00a0?`,
+      reponse: $localize`:@@contactFaq2A:Des sites web qui font appeler, des apps mobiles, des outils sur mesure quand un site ne suffit plus, et des formations pour rendre votre équipe autonome. Artisans, commerces, cabinets, formateurs et PME en priorité.`,
+    },
+    {
+      question: $localize`:@@contactFaq3Q:Intervenez-vous en présentiel à Bordeaux\u00a0?`,
+      reponse: $localize`:@@contactFaq3A:Oui, sur Bordeaux et la métropole pour des ateliers d’équipe ou des réunions de cadrage. Le reste se fait à distance, en visio. Pour une longue mission, je me déplace partout en France, sur devis.`,
+    },
+    {
+      question: $localize`:@@contactFaq4Q:Comment se déroule un premier contact\u00a0?`,
+      reponse: $localize`:@@contactFaq4A:Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d’appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.`,
+    },
+  ];
+
   private readonly defaultContactFormState: ContactFormState = {
     website: '',
     email: '',
@@ -121,7 +143,10 @@ export class ContactComponent {
     termsMethod: 'contact_form_checkbox',
   };
 
-  contactForm: ContactFormState = { ...this.defaultContactFormState };
+  contactForm: ContactFormState = {
+    ...this.defaultContactFormState,
+    ...inject(NomDuVisiteur).reprendre(),
+  };
 
   constructor() {
     inject(ActivatedRoute)
@@ -151,14 +176,14 @@ export class ContactComponent {
 
   private appLabel(normalizedApp: string): string {
     if (normalizedApp === 'teacher') {
-      return $localize`:contact.access.app.teacher@@contactAccessAppTeacher:l'espace formateur`;
+      return $localize`:contact.access.app.teacher@@contactAccessAppTeacher:l’espace formateur`;
     }
-    return $localize`:contact.access.app.generic@@contactAccessAppGeneric:l'application ${normalizedApp}:app:`;
+    return $localize`:contact.access.app.generic@@contactAccessAppGeneric:l’application ${normalizedApp}:app:`;
   }
 
   private buildAccessRequestMessage(app: string): string {
     const appLabel = this.appLabel(app.trim().toLowerCase());
-    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m'expliquer les modalités\u00a0? Merci.`;
+    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m’expliquer les modalités\u00a0? Merci.`;
   }
 
   protected readonly bornesDuMessage = bornesDu(SAISIE_DE_CONTACT.message);
@@ -206,14 +231,16 @@ export class ContactComponent {
     },
   ];
 
-  protected repondu(form: NgForm, nom: string): boolean {
-    return nom in form.controls && form.controls[nom].valid;
-  }
-
   protected enErreur(
     controle: { invalid: boolean | null; touched: boolean | null } | undefined,
   ): boolean {
     return !!controle?.invalid && (!!controle.touched || this.isContactSubmitted);
+  }
+
+  protected leverLeRefus(form: NgForm): void {
+    if (form.valid && this.contactErrorMessage === this.champsAVerifier) {
+      this.contactErrorMessage = undefined;
+    }
   }
 
   handleContactSubmit(form: NgForm): void {
@@ -225,7 +252,7 @@ export class ContactComponent {
     this.contactSuccessMessage = undefined;
 
     if (!form.valid || !this.contactForm.terms) {
-      this.contactErrorMessage = $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`;
+      this.contactErrorMessage = this.champsAVerifier;
       this.cdr.detectChanges();
       this.hote.nativeElement.querySelector<HTMLElement>('form [aria-invalid="true"]')?.focus();
       return;

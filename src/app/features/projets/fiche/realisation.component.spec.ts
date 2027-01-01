@@ -1,13 +1,6 @@
 import { METADONNEES_DU_SITE } from '../../../core/seo/site-servi';
 import { texteDe as texte } from '../../../../testing/texte/textes-dom';
-import { TestBed } from '@angular/core/testing';
-import {
-  type ActivatedRouteSnapshot,
-  provideRouter,
-  Router,
-  type ViewTransitionInfo,
-  withComponentInputBinding,
-} from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { buildRealisation as realisationDe } from '../../../../testing/factories/realisation.factory';
 import { setupTestBed } from '../../../../testing/setup-test-bed';
@@ -15,11 +8,9 @@ import { routes } from '../../../app.routes';
 import { NOM_DU_SITE } from '../../../core/seo/pages/nom-du-site';
 import { nomCourt } from '../../../core/seo/noms-courts';
 import { NotFoundComponent } from '../../annexes/not-found/not-found.component';
-import { ProjetsComponent } from '../projets.component';
-import { carteDeRealisation, REALISATIONS } from '../realisations.data';
+import { projetDeLaListe, REALISATIONS } from '../realisations.data';
 import { SLUGS_DES_REALISATIONS } from '../../../../testing/fixtures/slugs-des-realisations';
 import { RealisationComponent } from './realisation.component';
-import { joueLaTransition, transitionDeVignette } from './transition-de-vignette';
 
 const pages = METADONNEES_DU_SITE.pages;
 
@@ -62,7 +53,7 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
         expect(entree?.locales['en']?.description.length)
           .withContext(realisation.slug)
           .toBeGreaterThan(0);
-        expect(carteDeRealisation(realisation).desc)
+        expect(projetDeLaListe(realisation).description)
           .withContext(realisation.slug)
           .toBe(entree?.locales['fr']?.description ?? '');
       }
@@ -79,11 +70,11 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
       it(`REC-11 · /projets/${slug} suit défi, construit, résultat puis mène au contact avec le besoin ${besoin}`, async () => {
         const { harnais, page } = await ouvrir(`/projets/${slug}`);
         const realisation = realisationDe(slug);
-        const parties = [...page.querySelectorAll('section.fiche-partie')].map((partie) => [
+        const parties = [...page.querySelectorAll('.recit section')].map((partie) => [
           texte(partie.querySelector('h2')),
           texte(partie.querySelector('p')),
         ]);
-        const appel = page.querySelector('a.fiche-appel');
+        const appel = page.querySelector('.suite-du-recit a');
 
         expect(harnais.routeDebugElement?.componentInstance).toBeInstanceOf(RealisationComponent);
         expect(texte(page.querySelector('h1'))).toBe(realisation.titre);
@@ -105,7 +96,7 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
     ] as const) {
       it(`VIT2-08 · /projets/${slug} ${depot ? 'montre son code dans un nouvel onglet' : 'ne montre aucun code'}`, async () => {
         const { page } = await ouvrir(`/projets/${slug}`);
-        const lien = page.querySelector('a.fiche-depot');
+        const lien = page.querySelector('.suite-du-recit a[target="_blank"]');
 
         expect(
           lien && [
@@ -125,134 +116,5 @@ describe('REC-11 · une réalisation se raconte sur sa propre page', () => {
         expect(harnais.routeDebugElement?.componentInstance).toBeInstanceOf(NotFoundComponent);
       });
     }
-
-    it('REC-11 · une vignette de /projets mène à sa fiche en le signalant à la transition', async () => {
-      const { harnais, page } = await ouvrir('/projets');
-      const router = TestBed.inject(Router);
-      const vignette = page.querySelector<HTMLAnchorElement>(
-        'a.proj-link[href="/projets/musaium"]',
-      );
-      let etat: unknown;
-      const abonnement = router.events.subscribe(() => {
-        etat ??= router.getCurrentNavigation()?.extras.state;
-      });
-
-      expect(harnais.routeDebugElement?.componentInstance).toBeInstanceOf(ProjetsComponent);
-      vignette?.dispatchEvent(
-        new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }),
-      );
-      await harnais.fixture.whenStable();
-      abonnement.unsubscribe();
-
-      expect(router.url).toBe('/projets/musaium');
-      expect(etat).toEqual({ vignette: true });
-    });
-  });
-
-  describe('la transition', () => {
-    const base = {
-      depuis: '/projets',
-      vers: '/projets/musaium',
-      vignette: true,
-      retour: false,
-      mouvementReduit: false,
-    };
-
-    it('REC-11 · seul le clic sur une vignette, ou le retour depuis une fiche, joue la transition', () => {
-      expect(joueLaTransition(base)).toBeTrue();
-      expect(joueLaTransition({ ...base, depuis: '/', vers: '/projets/atlanticbike' })).toBeTrue();
-      expect(
-        joueLaTransition({
-          ...base,
-          depuis: '/projets/musaium',
-          vers: '/projets',
-          vignette: false,
-          retour: true,
-        }),
-      ).toBeTrue();
-      expect(joueLaTransition({ ...base, vignette: false })).toBeFalse();
-      expect(
-        joueLaTransition({ ...base, depuis: '/offer', vers: '/contact', vignette: false }),
-      ).toBeFalse();
-      expect(
-        joueLaTransition({
-          ...base,
-          depuis: '/projets/musaium',
-          vers: '/contact',
-          vignette: false,
-          retour: true,
-        }),
-      ).toBeFalse();
-      expect(joueLaTransition({ ...base, vers: '/projets/inconnu' })).toBeFalse();
-    });
-
-    it('REC-11 · sous « réduire les animations », aucune transition', () => {
-      expect(joueLaTransition({ ...base, mouvementReduit: true })).toBeFalse();
-      expect(
-        joueLaTransition({
-          ...base,
-          depuis: '/projets/musaium',
-          vers: '/projets',
-          vignette: false,
-          retour: true,
-          mouvementReduit: true,
-        }),
-      ).toBeFalse();
-    });
-
-    describe('créée par le routeur', () => {
-      const snapshot = (chemin: string) =>
-        ({
-          url: [],
-          firstChild: {
-            url: chemin
-              .split('/')
-              .filter(Boolean)
-              .map((path) => ({ path })),
-            firstChild: null,
-          },
-        }) as unknown as ActivatedRouteSnapshot;
-
-      function sautee(
-        navigation: { trigger: 'imperative' | 'popstate'; extras: { state?: object } },
-        depuis: string,
-        vers: string,
-      ): boolean {
-        const transition = {
-          ready: Promise.resolve(),
-          skipTransition: jasmine.createSpy('skipTransition'),
-        };
-        TestBed.resetTestingModule();
-        setupTestBed({
-          http: false,
-          providers: [{ provide: Router, useValue: { getCurrentNavigation: () => navigation } }],
-        });
-        TestBed.runInInjectionContext(() =>
-          transitionDeVignette({
-            transition: transition as unknown as ViewTransitionInfo['transition'],
-            from: snapshot(depuis),
-            to: snapshot(vers),
-          }),
-        );
-        return transition.skipTransition.calls.count() === 1;
-      }
-
-      it('REC-11 · la navigation /offer → /contact saute la transition', () => {
-        expect(sautee({ trigger: 'imperative', extras: {} }, '/offer', '/contact')).toBeTrue();
-      });
-
-      it('REC-11 · un popstate qui restaure l état { vignette: true } ne rejoue pas l agrandissement', () => {
-        const restauree = { trigger: 'popstate', extras: { state: { vignette: true } } } as const;
-
-        expect(sautee(restauree, '/projets', '/projets/musaium')).toBeTrue();
-        expect(sautee(restauree, '/', '/projets/atlanticbike')).toBeTrue();
-      });
-
-      it('REC-11 · tout popstate d une fiche vers une vitrine joue la transition inverse', () => {
-        expect(
-          sautee({ trigger: 'popstate', extras: {} }, '/projets/musaium', '/projets'),
-        ).toBeFalse();
-      });
-    });
   });
 });

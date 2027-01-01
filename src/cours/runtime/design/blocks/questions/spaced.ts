@@ -8,10 +8,10 @@ export const spaced = `
 
 :where(.fp-root) .fp-spaced__consigne {
   padding: var(--fp-s-2) var(--fp-s-3);
-  border-left: var(--fp-s-1) solid var(--fp-teal-deep);
+  border-left: var(--fp-s-1) solid var(--fp-ink);
   border-radius: var(--fp-r-sm);
-  background: var(--fp-confirme-fond);
-  color: var(--fp-confirme);
+  background: var(--fp-brume);
+  color: var(--fp-texte-fort);
 }
 
 :where(.fp-root) .fp-spaced__attente {
@@ -69,11 +69,11 @@ export const spaced = `
 }
 
 :where(.fp-root) .fp-spaced__option:hover {
-  border-color: var(--fp-teal-deep);
+  border-color: var(--fp-ink);
 }
 
 :where(.fp-root) .fp-spaced__option:focus-visible {
-  outline: 2px solid var(--fp-teal);
+  outline: 2px solid var(--fp-ink);
   outline-offset: 2px;
 }
 

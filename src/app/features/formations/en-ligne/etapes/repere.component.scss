@@ -12,9 +12,9 @@
 
 .avancement {
   display: block;
-  block-size: 3px;
+  block-size: 2px;
   margin-top: -2px;
-  background: var(--teal-deep);
+  background: var(--text-strong);
   position: relative;
 }
 
@@ -48,7 +48,7 @@
 
     @media (hover: hover) {
       &:hover {
-        color: var(--teal-deep);
+        color: var(--text-strong);
       }
     }
 

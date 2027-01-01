@@ -475,7 +475,7 @@ describe('GrowthAuditComponent', () => {
         'un back injoignable',
         new HttpErrorResponse({ status: 0, url: 'https://asilidesign.fr' }),
         0,
-        "Impossible d'envoyer la demande. Réessayez dans un instant.",
+        'Impossible d’envoyer la demande. Réessayez dans un instant.',
       ],
     ] as const) {
       it(`dit ${cas} par un message localisé et rend le bouton (${statut})`, () => {
