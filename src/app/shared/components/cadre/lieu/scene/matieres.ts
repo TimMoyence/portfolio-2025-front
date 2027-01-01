@@ -181,7 +181,7 @@ a*=smoothstep(1.2,4.,vD);gl_FragColor=vec4(loin(col,vD-8.),a);}`,
 
 export const motMat = (m: Texture): ShaderMaterial =>
   matiere(
-    'uniform sampler2D m;void main(){if(vP.y<0.)discard;float a=texture2D(m,vU).a*smoothstep(1.5,6.,vD);if(a<.004)discard;vec3 col=mix(vec3(1.),hor,.04+.1*(1.-vU.y));gl_FragColor=vec4(col,a);}',
+    'uniform sampler2D m;void main(){if(vP.y<0.)discard;float a=texture2D(m,vU).a*smoothstep(1.5,6.,vD);if(a<.004)discard;gl_FragColor=vec4(mix(vec3(1.),hor,.02),a);}',
     { m: { value: m } },
     { transparent: true, depthWrite: false },
   );

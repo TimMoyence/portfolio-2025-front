@@ -40,6 +40,7 @@ const PIXELS_AU_PLUS = 4_000_000;
 const ENTRE_DEUX_GOUTTES = 85;
 const INTRODUCTION_EN_REM = 9.2;
 const SANS_ATTENDRE = 1e4;
+const RATTRAPAGE_PAR_IMAGE = 0.25;
 const CENTRE = new Vector2();
 const RESERVE = '--au-dessus-du-bandeau';
 
@@ -232,7 +233,7 @@ class SceneEnMarche implements SceneDuLieu {
     this.aRedessiner = false;
     if (this.aMesurer) this.mesurer();
     if (this.stable && this.finesse.baisseApres(duree)) this.mesurer();
-    this.animer(calme ? 0 : Math.min(0.05, duree / 1000));
+    this.animer(calme ? 0 : Math.min(RATTRAPAGE_PAR_IMAGE, duree / 1000));
   }
 
   private animer(secondes: number): void {
