@@ -60,7 +60,7 @@ test.describe('PRV-5 · rien n est promis qui ne soit montré', () => {
     [
       'portail-eg',
       "Le portail réunit chaque dossier au même endroit et laisse à l'expert ce qui demande son jugement.",
-      'The portal brings every file together in one place and leaves the accountant what calls for their judgement.',
+      'The portal brings every file together in one place and leaves the expert what calls for their judgement.',
     ],
     [
       'zenfirst-renta',

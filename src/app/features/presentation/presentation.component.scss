@@ -42,27 +42,75 @@
 }
 
 .parcours,
+.avis,
 .ia {
   @include lists.list-reset;
 }
 
-.parcours {
-  margin-bottom: 26px;
+.temps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 8px clamp(32px, 7vw, 130px);
+  align-items: start;
+  margin-top: clamp(40px, 8vh, 96px);
 
+  > h3 {
+    position: sticky;
+    top: calc(var(--bas-de-l-entete) + 24px);
+    font-size: clamp(2rem, 3.6vw, 3.75rem);
+  }
+}
+
+.parcours {
   li {
-    @include lecture.rangee;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.9fr);
+    gap: 8px clamp(24px, 3.4vw, 64px);
+    padding-block: clamp(22px, 3.6vh, 42px);
+    border-top: 1px solid;
   }
 
-  h3 {
+  h4 {
     margin-bottom: 8px;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  p {
+    max-width: 38em;
   }
 }
 
 .tl-year {
-  font: 400 clamp(min(3.75rem, 25vw), 10vw, 10.5rem) / 0.86 var(--font-display);
-  letter-spacing: -0.03em;
+  font: 400 clamp(2.5rem, 4.3vw, 4.75rem) / 0.9 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--text-strong);
   white-space: nowrap;
+}
+
+.avis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(36px, 6vw, 110px);
+  margin-top: clamp(28px, 5vh, 56px);
+
+  q:lang(fr) {
+    quotes: '«\202f' '\202f»';
+  }
+
+  q {
+    display: block;
+    font: 400 clamp(1.75rem, 2.9vw, 2.875rem) / 1.12 var(--font-display);
+    color: var(--text-strong);
+  }
+}
+
+.auteur {
+  margin-top: 22px;
+
+  strong {
+    display: block;
+    color: var(--text-strong);
+  }
 }
 
 .mots {
@@ -107,8 +155,13 @@ blockquote {
 
 @include bp.tablet {
   .duo,
+  .temps,
   .parcours li,
   .skill {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .temps > h3 {
+    position: static;
   }
 }

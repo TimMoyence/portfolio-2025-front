@@ -36,11 +36,6 @@
     "presentationHeroMeta1Value": "coordonnee",
     "presentationIntroSignature": "source-citee",
     "presentationSkill2Stack3": "marque",
-    "presentationMilestone1Year": "nombre",
-    "presentationMilestone2Year": "nombre",
-    "presentationMilestone3Year": "nombre",
-    "presentationMilestone3Tag2": "sigle",
-    "presentationMilestone4Year": "nombre",
     "privacyDroitsItem1End": "ponctuation",
     "profileSessionLabel": "emprunt",
     "presentateurParticipants": "emprunt",
@@ -59,6 +54,20 @@
     "dev.tests-ecrits.unite": "emprunt",
     "preuve.icd.revoir.chiffre": "nombre",
     "panneauLectureRang": "placeholder",
-    "offrePrixEtDelai": "placeholder"
+    "offrePrixEtDelai": "placeholder",
+    "parcoursServiceAnnee": "nombre",
+    "parcoursEtudesAnnee": "nombre",
+    "parcoursDecathlonAnnee": "nombre",
+    "parcoursOclockAnnee": "nombre",
+    "parcoursGeevAnnee": "nombre",
+    "parcoursBeecomingAnnee": "nombre",
+    "parcoursIpacAnnee": "nombre",
+    "parcoursCertificationAnnee": "nombre",
+    "parcoursAsiliAnnee": "nombre",
+    "parcoursMusaiumAnnee": "nombre",
+    "parcoursExpertGestionAnnee": "nombre",
+    "parcoursEtudesMots": "marque",
+    "parcoursAsiliTitre": "marque",
+    "parcoursExpertGestionTitre": "marque"
   }
 }

@@ -12,12 +12,18 @@ import {
 sansAnimationNiContenu();
 
 test.describe('JQ-4 · le parcours se lit dans l ordre', () => {
-  test('JQ-4 · au téléphone : quatre jalons, du plus ancien au plus récent, sans débordement', async ({
+  test('JQ-4 · au téléphone : chaque temps va du plus ancien au plus récent, sans débordement', async ({
     page,
   }) => {
     await ouvrirALaTaille(page, '/presentation', TELEPHONE);
 
-    await expect(page.locator('.tl-year')).toHaveText([/2017/, /2023/, /2025/, /2026/]);
+    for (const [rang, annees] of [
+      [/^2012/, /^2015/, /^2017/],
+      [/^2023/, /^2024$/, /^2024–25/, /^2024–26/, /^2025/],
+      [/^2023/, /^2025/, /^2026/],
+    ].entries()) {
+      await expect(page.locator('.temps').nth(rang).locator('.tl-year')).toHaveText(annees);
+    }
     expect(await debordement(page)).toBeLessThanOrEqual(0);
   });
 });

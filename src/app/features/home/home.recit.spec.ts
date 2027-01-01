@@ -36,11 +36,11 @@ describe('l accueil', () => {
     ]);
   });
 
-  it('REC-06 · Tim : manager chez Decathlon, formateur Ipac & EPSI, sans jargon', () => {
+  it('REC-06 · Tim : manager chez Decathlon, développeur et formateur, sans jargon', () => {
     const tim = texte(page.racine.querySelector('[aria-labelledby="tim-titre"]'));
 
     expect(tim).toContain('Six ans manager chez Decathlon');
-    expect(tim).toContain('formateur à l’Ipac et à l’EPSI');
+    expect(tim).toContain('puis développeur et formateur');
     expect(tim).toContain('sans jargon');
   });
 

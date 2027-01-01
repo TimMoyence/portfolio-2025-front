@@ -1851,8 +1851,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:124</note>
       </notes>
       <segment>
-        <source>Formateur · Ipac &amp; EPSI</source>
-        <target>Trainer · Ipac &amp; EPSI</target>
+        <source>Formateur · Ipac, 2024–2026</source>
+        <target>Trainer · Ipac, 2024–2026</target>
       </segment>
     </unit>
     <unit id="presentationHeroMeta5Key">
@@ -1869,8 +1869,8 @@
         <note category="location">src/app/features/presentation/presentation.component.ts:128</note>
       </notes>
       <segment>
-        <source>Nouveaux projets · 2026</source>
-        <target>New projects · 2026</target>
+        <source>Ouvert aux nouveaux projets</source>
+        <target>Open to new projects</target>
       </segment>
     </unit>
     <unit id="presentationIntroSignature">
@@ -2090,171 +2090,6 @@
       <segment>
         <source>Voir mes travaux</source>
         <target>See my work</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:239</note>
-      </notes>
-      <segment>
-        <source>2026 →</source>
-        <target>2026 →</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:240</note>
-      </notes>
-      <segment>
-        <source>Asili Design &amp; projets actifs</source>
-        <target>Asili Design &amp; active projects</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Desc">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:241</note>
-      </notes>
-      <segment>
-        <source>Le studio sous sa forme actuelle, plus un chantier très actif : &lt;strong&gt;Musaium / InnovMind&lt;/strong&gt; (médiation culturelle IA pour musées).</source>
-        <target>The studio in its current form, plus one very active build: &lt;strong&gt;Musaium / InnovMind&lt;/strong&gt; (AI cultural mediation for museums).</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Tag2">
-      <segment>
-        <source>Musées</source>
-        <target>Museums</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone1Tag3">
-      <segment>
-        <source>IA</source>
-        <target>AI</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:249</note>
-      </notes>
-      <segment>
-        <source>2025</source>
-        <target>2025</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:250</note>
-      </notes>
-      <segment>
-        <source>Une base commune à plusieurs outils</source>
-        <target>One shared base for several tools</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Desc">
-      <segment>
-        <source>Un même socle fait tourner plusieurs outils en ligne : le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.</source>
-        <target>One shared base runs several online tools: the free diagnosis and the training courses, with personal accounts, respect for your data and free resources.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Tag1">
-      <segment>
-        <source>Plusieurs outils</source>
-        <target>Several tools</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone2Tag2">
-      <segment>
-        <source>En ligne</source>
-        <target>Online</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:258</note>
-      </notes>
-      <segment>
-        <source>2023</source>
-        <target>2023</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:259</note>
-      </notes>
-      <segment>
-        <source>Reconversion au code</source>
-        <target>Retraining into code</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Desc">
-      <segment>
-        <source>Du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.</source>
-        <target>From management to development, with high standards from day one: a test before every change, automated releases. Also a trainer at Ipac and EPSI.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag1">
-      <segment>
-        <source>Exigence</source>
-        <target>High standards</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag2">
-      <segment>
-        <source>Tests</source>
-        <target>Tests</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone3Tag3">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:264</note>
-      </notes>
-      <segment>
-        <source>Formateur</source>
-        <target>Trainer</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Year">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:268</note>
-      </notes>
-      <segment>
-        <source>2017–23</source>
-        <target>2017–23</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Title">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:269</note>
-      </notes>
-      <segment>
-        <source>Manager chez Decathlon</source>
-        <target>Manager at Decathlon</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Desc">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:270</note>
-      </notes>
-      <segment>
-        <source>Six ans sur le terrain : animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.</source>
-        <target>Six years on the ground: leading a team, setting priorities, deciding. The raw material of how I frame a project today.</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Tag1">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:272</note>
-      </notes>
-      <segment>
-        <source>Équipe</source>
-        <target>Team</target>
-      </segment>
-    </unit>
-    <unit id="presentationMilestone4Tag2">
-      <notes>
-        <note category="location">src/app/features/presentation/presentation.component.ts:273</note>
-      </notes>
-      <segment>
-        <source>Terrain</source>
-        <target>On the ground</target>
       </segment>
     </unit>
     <unit id="presentationFaqTitle">
@@ -9583,8 +9418,8 @@
     </unit>
     <unit id="realisationPortailSecteur">
       <segment>
-        <source>Expertise comptable</source>
-        <target>Chartered accountancy</target>
+        <source>Conseil en gestion</source>
+        <target>Management consulting</target>
       </segment>
     </unit>
     <unit id="realisationPortailResultat">
@@ -9595,26 +9430,26 @@
     </unit>
     <unit id="realisationPortailDefi">
       <segment>
-        <source>L&apos;intranet du cabinet devait être refait pour accompagner chaque dossier client, de l&apos;entrée en relation au diagnostic de l&apos;entreprise.</source>
-        <target>The firm’s intranet had to be rebuilt to support every client file, from the first contact to the company diagnosis.</target>
+        <source>L&apos;intranet du réseau devait être refait pour accompagner chaque dossier client, de l&apos;entrée en relation au diagnostic de l&apos;entreprise.</source>
+        <target>The network’s intranet had to be rebuilt to support every client file, from the first contact to the company diagnosis.</target>
       </segment>
     </unit>
     <unit id="realisationPortailConstruit">
       <segment>
         <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l&apos;expert sinon, puis guide le diagnostic pas à pas.</source>
-        <target>A portal that brings together each client’s record, infers the legal form from public data when it is certain and leaves the question to the accountant otherwise, then guides the diagnosis step by step.</target>
+        <target>A portal that brings together each client’s record, infers the legal form from public data when it is certain and leaves the question to the expert otherwise, then guides the diagnosis step by step.</target>
       </segment>
     </unit>
     <unit id="realisationPortailResultatRecit">
       <segment>
         <source>Le portail réunit chaque dossier au même endroit et laisse à l&apos;expert ce qui demande son jugement.</source>
-        <target>The portal brings every file together in one place and leaves the accountant what calls for their judgement.</target>
+        <target>The portal brings every file together in one place and leaves the expert what calls for their judgement.</target>
       </segment>
     </unit>
     <unit id="realisationPortailImageAlt">
       <segment>
-        <source>Capture du portail d&apos;un cabinet comptable</source>
-        <target>Screenshot of an accountancy firm’s portal</target>
+        <source>Capture du portail d&apos;un réseau d&apos;experts en gestion</source>
+        <target>Screenshot of the portal of a network of management experts</target>
       </segment>
     </unit>
     <unit id="realisationSchemaSecteur">
@@ -16847,8 +16682,8 @@ All the tests should pass.</target>
     </unit>
     <unit id="homeTimTexte">
       <segment>
-        <source> Six ans manager chez Decathlon, puis formateur à l’Ipac et à l’EPSI. Vous parlez à celui qui construit, du premier échange à la mise en ligne, et j’explique sans jargon. </source>
-        <target>Six years as a manager at Decathlon, then a trainer at Ipac and EPSI. You talk to the person who builds, from the first conversation to launch, and I explain things without jargon.</target>
+        <source> Six ans manager chez Decathlon, puis développeur et formateur. Vous parlez à celui qui construit, du premier échange à la mise en ligne, et j’explique sans jargon. </source>
+        <target>Six years as a manager at Decathlon, then developer and trainer. You talk to the person who builds, from the first conversation to launch, and I explain things without jargon.</target>
       </segment>
     </unit>
     <unit id="homeTimLien">
@@ -16987,6 +16822,324 @@ All the tests should pass.</target>
       <segment>
         <source> Le moteur et les passants du quai sont sous licence MIT : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">licences de la scène 3D</pc>. </source>
         <target>The engine and the passers-by on the quay are under the MIT licence: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="fmt" dispStart="&lt;a class=&quot;inl&quot; href=&quot;assets/3d/licences.html&quot;&gt;" dispEnd="&lt;/a&gt;">3D scene licences</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="avisTitre">
+      <segment>
+        <source>Ils ont travaillé avec moi.</source>
+        <target>They have worked with me.</target>
+      </segment>
+    </unit>
+    <unit id="avisTraduit">
+      <segment>
+        <source>Traduit du français</source>
+        <target>Translated from French</target>
+      </segment>
+    </unit>
+    <unit id="parcoursTerrain">
+      <segment>
+        <source>Le terrain</source>
+        <target>On the ground</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceAnnee">
+      <segment>
+        <source>2012–17</source>
+        <target>2012–17</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceTitre">
+      <segment>
+        <source>Restauration, puis Leroy Merlin</source>
+        <target>Restaurants, then Leroy Merlin</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceTexte">
+      <segment>
+        <source>Serveur, puis conseiller de vente : l’accueil, le conseil, les devis, et des clients à servir chaque jour.</source>
+        <target>Waiter, then sales adviser: welcoming people, giving advice, preparing quotes, and customers to serve every day.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursServiceMots">
+      <segment>
+        <source>Service · Conseil · Devis</source>
+        <target>Service · Advice · Quotes</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesAnnee">
+      <segment>
+        <source>2015–20</source>
+        <target>2015–20</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesTitre">
+      <segment>
+        <source>BTS, puis master de management</source>
+        <target>Two-year diploma, then a master’s in management</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesTexte">
+      <segment>
+        <source>Management des unités commerciales, puis performance et stratégie commerciale, option entrepreneuriat.</source>
+        <target>Retail management, then performance and sales strategy, with a major in entrepreneurship.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursEtudesMots">
+      <segment>
+        <source>IDRAC · Talis Business School</source>
+        <target>IDRAC · Talis Business School</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonAnnee">
+      <segment>
+        <source>2017–23</source>
+        <target>2017–23</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonTitre">
+      <segment>
+        <source>Responsable de rayon chez Decathlon</source>
+        <target>Department manager at Decathlon</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonTexte">
+      <segment>
+        <source>Six ans à recruter, former et animer une équipe, suivre les chiffres, fixer les priorités et lancer le pôle seconde vie du magasin. La matière première de ma façon de cadrer un projet aujourd’hui.</source>
+        <target>Six years recruiting, training and leading a team, tracking the numbers, setting priorities and launching the store’s second-life section. The raw material of how I scope a project today.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursDecathlonMots">
+      <segment>
+        <source>Équipe · Terrain · Chiffres</source>
+        <target>Team · Shop floor · Numbers</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBascule">
+      <segment>
+        <source>La bascule</source>
+        <target>The turn</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockAnnee">
+      <segment>
+        <source>2023</source>
+        <target>2023</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockTitre">
+      <segment>
+        <source>Le code, à l’école O’clock</source>
+        <target>Learning to code at O’clock</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockTexte">
+      <segment>
+        <source>Cinq mois intensifs pour passer du management au développement, avec d’emblée une exigence forte : un test avant chaque changement, des mises en ligne automatisées.</source>
+        <target>Five intensive months to move from management to development, with high standards from day one: a test before every change, automated releases.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursOclockMots">
+      <segment>
+        <source>Exigence · Tests · Spécialité back</source>
+        <target>High standards · Tests · Back-end major</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevAnnee">
+      <segment>
+        <source>2024</source>
+        <target>2024</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevTitre">
+      <segment>
+        <source>Stage en IA chez Geev</source>
+        <target>AI internship at Geev</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevTexte">
+      <segment>
+        <source>Trois mois à construire des assistants de rédaction, à modérer des photos et à repérer les annonces en double, avec 90 % de précision.</source>
+        <target>Three months building writing assistants, moderating photos and spotting duplicate listings, with 90% accuracy.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursGeevMots">
+      <segment>
+        <source>IA appliquée · Automatisation</source>
+        <target>Applied AI · Automation</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingAnnee">
+      <segment>
+        <source>2024–25</source>
+        <target>2024–25</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingTitre">
+      <segment>
+        <source>Alternance chez beecoming, bachelor à l’EPSI</source>
+        <target>Work-study at beecoming, bachelor’s degree at EPSI</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingTexte">
+      <segment>
+        <source>Développeur et responsable de projets : une app mobile créée de zéro pour suivre des chais de cognac, et 90 % de temps de chargement en moins. En parallèle, le bachelor en développement, option intelligence artificielle.</source>
+        <target>Developer and project lead: a mobile app built from scratch to track cognac cellars, and 90% less loading time. Alongside it, a bachelor’s degree in software development, majoring in artificial intelligence.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursBeecomingMots">
+      <segment>
+        <source>App mobile · Projets · Diplôme</source>
+        <target>Mobile app · Projects · Degree</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacAnnee">
+      <segment>
+        <source>2024–26</source>
+        <target>2024–26</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacTitre">
+      <segment>
+        <source>Formateur à l’Ipac</source>
+        <target>Trainer at Ipac</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacTexte">
+      <segment>
+        <source>Management, mathématiques appliquées et informatique, enseignés en bachelor à de futurs professionnels des ressources humaines et du commerce.</source>
+        <target>Management, applied mathematics and computing, taught at bachelor’s level to future human resources and sales professionals.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursIpacMots">
+      <segment>
+        <source>Formateur · Bachelor</source>
+        <target>Trainer · Bachelor’s level</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationAnnee">
+      <segment>
+        <source>2025</source>
+        <target>2025</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationTitre">
+      <segment>
+        <source>Certification en IA et data science</source>
+        <target>Certification in AI and data science</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationTexte">
+      <segment>
+        <source>Développeur en intelligence artificielle et data science, certifié en novembre 2025 par Réseau Compétences et Développement.</source>
+        <target>Artificial intelligence and data science developer, certified in November 2025 by Réseau Compétences et Développement.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursCertificationMots">
+      <segment>
+        <source>IA · Data science</source>
+        <target>AI · Data science</target>
+      </segment>
+    </unit>
+    <unit id="parcoursProduits">
+      <segment>
+        <source>Les produits</source>
+        <target>The products</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliAnnee">
+      <segment>
+        <source>2023 →</source>
+        <target>2023 →</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliTitre">
+      <segment>
+        <source>Asili Design</source>
+        <target>Asili Design</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliTexte">
+      <segment>
+        <source>Des sites, des outils métier et des automatisations pour des indépendants, des artisans et de jeunes entreprises. Mes premiers clients sont toujours mes clients.</source>
+        <target>Websites, business tools and automation for freelancers, craftspeople and young companies. My first clients are still my clients.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursAsiliMots">
+      <segment>
+        <source>Indépendant · Bordeaux et à distance</source>
+        <target>Freelance · Bordeaux and remote</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumAnnee">
+      <segment>
+        <source>2025</source>
+        <target>2025</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumTitre">
+      <segment>
+        <source>Une base commune, et Musaium</source>
+        <target>One shared base, and Musaium</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumTexte">
+      <segment>
+        <source>Un même socle fait tourner plusieurs outils en ligne : le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes. La même année commence Musaium, la visite de musée guidée par l’IA.</source>
+        <target>One shared base runs several online tools: the free diagnosis and the training courses, with personal accounts, respect for your data and free resources. The same year, Musaium begins: museum visits guided by AI.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursMusaiumMots">
+      <segment>
+        <source>Plusieurs outils · En ligne · Musées · IA</source>
+        <target>Several tools · Online · Museums · AI</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionAnnee">
+      <segment>
+        <source>2026 →</source>
+        <target>2026 →</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionTitre">
+      <segment>
+        <source>Expert Gestion</source>
+        <target>Expert Gestion</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionTexte">
+      <segment>
+        <source>Responsable transformation digitale, IA et produits digitaux d’un réseau national d’experts en gestion : refonte des outils internes, espace en ligne pour les experts, IA dans le travail quotidien.</source>
+        <target>Head of digital transformation, AI and digital products for a national network of management experts: redesigned internal tools, an online space for the experts, AI in everyday work.</target>
+      </segment>
+    </unit>
+    <unit id="parcoursExpertGestionMots">
+      <segment>
+        <source>Produit · Transformation · IA</source>
+        <target>Product · Transformation · AI</target>
+      </segment>
+    </unit>
+    <unit id="avisFillatreExtrait">
+      <segment>
+        <source>Tim a été irréprochable dans son travail, son sérieux, son engagement, et sa montée en compétence technique.</source>
+        <target>Tim was faultless in his work, his diligence, his commitment, and his growing technical skills.</target>
+      </segment>
+    </unit>
+    <unit id="avisFillatreLien">
+      <segment>
+        <source>CTO de Geev, mon responsable · avril 2025</source>
+        <target>CTO of Geev, my manager · April 2025</target>
+      </segment>
+    </unit>
+    <unit id="avisEstradeExtrait">
+      <segment>
+        <source>Il a cru en moi et m’a offert une opportunité dans un domaine que je ne connaissais pas […]</source>
+        <target>He believed in me and offered me an opportunity in a field I knew nothing about […]</target>
+      </segment>
+    </unit>
+    <unit id="avisEstradeLien">
+      <segment>
+        <source>Ancien collaborateur chez Decathlon · août 2023</source>
+        <target>Former team member at Decathlon · August 2023</target>
       </segment>
     </unit>
   </file>

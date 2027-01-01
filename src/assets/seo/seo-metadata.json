@@ -111,7 +111,7 @@
         },
         "person": {
           "jobTitle": "Créateur de sites web & formateur",
-          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur à l’Ipac et à l’EPSI. Je crée les sites des artisans, commerces, cabinets et formateurs : clairs, faciles à trouver et simples à faire vivre.",
+          "description": "Créateur de sites web freelance à Bordeaux. Six ans manager chez Decathlon, puis développeur et formateur. Je crée les sites des artisans, commerces, cabinets et formateurs : clairs, faciles à trouver et simples à faire vivre.",
           "knowsAbout": [
             "Création de sites web",
             "Applications mobiles",
@@ -128,7 +128,7 @@
         },
         "person": {
           "jobTitle": "Website creator & trainer",
-          "description": "Freelance website creator in Bordeaux. Six years as a manager at Decathlon, then developer and trainer at Ipac and EPSI. I build websites for craftspeople, shops, practices and trainers: clear, easy to find and simple to keep alive.",
+          "description": "Freelance website creator in Bordeaux. Six years as a manager at Decathlon, then developer and trainer. I build websites for craftspeople, shops, practices and trainers: clear, easy to find and simple to keep alive.",
           "knowsAbout": [
             "Website creation",
             "Mobile apps",
@@ -148,7 +148,7 @@
       "index": true,
       "changefreq": "weekly",
       "priority": 1,
-      "lastmod": "2026-12-31",
+      "lastmod": "2027-01-01",
       "locales": {
         "fr": {
           "title": "Asili Design — Création de sites web & apps mobiles à Bordeaux",
@@ -200,7 +200,7 @@
       "locales": {
         "fr": {
           "title": "À propos — Tim Moyence Portfolio",
-          "description": "Tim Moyence, créateur de sites web à Bordeaux : six ans manager chez Decathlon, formateur à l’Ipac et à l’EPSI. Des sites clairs et faciles à trouver pour artisans, commerces, cabinets et formateurs.",
+          "description": "Tim Moyence, créateur de sites web à Bordeaux : six ans manager chez Decathlon, puis développeur et formateur. Des sites clairs et faciles à trouver pour artisans, commerces, cabinets et formateurs.",
           "ogTitle": "À propos de Tim Moyence",
           "ogDescription": "Parcours, compétences et approche pour créer des expériences web modernes.",
           "jsonLd": {
@@ -215,7 +215,7 @@
         },
         "en": {
           "title": "About — Tim Moyence Portfolio",
-          "description": "Tim Moyence, website creator in Bordeaux: six years as a manager at Decathlon, trainer at Ipac and EPSI. Clear websites that are easy to find, for craftspeople, shops, practices and trainers.",
+          "description": "Tim Moyence, website creator in Bordeaux: six years as a manager at Decathlon, then developer and trainer. Clear websites that are easy to find, for craftspeople, shops, practices and trainers.",
           "ogTitle": "About Tim Moyence",
           "ogDescription": "Background, skills, and approach to building modern web experiences.",
           "jsonLd": {
@@ -388,11 +388,11 @@
       "locales": {
         "fr": {
           "title": "Portail-EG — Asili Design",
-          "description": "L'intranet d'un cabinet d'expertise comptable : la fiche de chaque client et le diagnostic de son entreprise, réunis dans un seul outil."
+          "description": "L'intranet d'un réseau national d'experts en gestion : la fiche de chaque client et le diagnostic de son entreprise, réunis dans un seul outil."
         },
         "en": {
           "title": "Portail-EG — Asili Design",
-          "description": "An accounting firm's intranet: each client's record and the diagnosis of their business, brought together in a single tool."
+          "description": "The intranet of a national network of management experts: each client's record and the diagnosis of their business, brought together in a single tool."
         }
       }
     },
@@ -588,7 +588,7 @@
       "index": true,
       "changefreq": "yearly",
       "priority": 0.6,
-      "lastmod": "2026-12-31",
+      "lastmod": "2027-01-01",
       "locales": {
         "fr": {
           "title": "Contact — Échanges et devis",

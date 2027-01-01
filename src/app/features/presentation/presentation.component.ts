@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { nomCourtServi } from '../../core/seo/site-servi';
 import { phasesDeLaMethode } from '../../shared/offre/socle-et-elan';
@@ -9,6 +9,7 @@ import {
   type MorceauDeTitre,
   PortraitComponent,
 } from '../../shared/sections';
+import { cheminDeLaFiche, realisationDuSlug } from '../projets/realisations.data';
 
 interface PresentationSkill {
   title: string;
@@ -16,12 +17,35 @@ interface PresentationSkill {
   stack: readonly string[];
 }
 
-interface PresentationMilestone {
-  year: string;
-  title: string;
-  descHtml: string;
-  tags: readonly string[];
+interface Jalon {
+  annee: string;
+  titre: string;
+  texte: string;
+  mots: string;
+  projet?: { nom: string; lien: string };
 }
+
+interface TempsDuParcours {
+  titre: string;
+  jalons: readonly Jalon[];
+}
+
+interface AvisSigne {
+  extrait: string;
+  auteur: string;
+  lien: string;
+}
+
+const jalon = (annee: string, titre: string, texte: string, mots: string, slug?: string): Jalon => {
+  const fiche = realisationDuSlug(slug);
+  return {
+    annee,
+    titre,
+    texte,
+    mots,
+    projet: fiche && { nom: fiche.titre, lien: `/${cheminDeLaFiche(fiche.slug)}` },
+  };
+};
 
 @Component({
   selector: 'app-presentation',
@@ -60,11 +84,11 @@ export class PresentationComponent {
     },
     {
       nom: $localize`:@@presentationHeroMeta4Key:Aussi`,
-      valeur: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac & EPSI`,
+      valeur: $localize`:@@presentationHeroMeta4Value:Formateur · Ipac, 2024–2026`,
     },
     {
       nom: $localize`:@@presentationHeroMeta5Key:Disponibilité`,
-      valeur: $localize`:@@presentationHeroMeta5Value:Nouveaux projets · 2026`,
+      valeur: $localize`:@@presentationHeroMeta5Value:Ouvert aux nouveaux projets`,
     },
   ];
 
@@ -128,43 +152,105 @@ export class PresentationComponent {
 
   protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes travaux`;
 
-  protected readonly milestones: readonly PresentationMilestone[] = [
+  protected readonly frise: readonly TempsDuParcours[] = [
     {
-      year: $localize`:@@presentationMilestone4Year:2017–23`,
-      title: $localize`:@@presentationMilestone4Title:Manager chez Decathlon`,
-      descHtml: $localize`:@@presentationMilestone4Desc:Six ans sur le terrain\u00a0: animer une équipe, fixer les priorités, décider. La matière première de ma façon de cadrer un projet aujourd’hui.`,
-      tags: [
-        $localize`:@@presentationMilestone4Tag1:Équipe`,
-        $localize`:@@presentationMilestone4Tag2:Terrain`,
+      titre: $localize`:@@parcoursTerrain:Le terrain`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursServiceAnnee:2012–17`,
+          $localize`:@@parcoursServiceTitre:Restauration, puis Leroy Merlin`,
+          $localize`:@@parcoursServiceTexte:Serveur, puis conseiller de vente\u00a0: l’accueil, le conseil, les devis, et des clients à servir chaque jour.`,
+          $localize`:@@parcoursServiceMots:Service · Conseil · Devis`,
+        ),
+        jalon(
+          $localize`:@@parcoursEtudesAnnee:2015–20`,
+          $localize`:@@parcoursEtudesTitre:BTS, puis master de management`,
+          $localize`:@@parcoursEtudesTexte:Management des unités commerciales, puis performance et stratégie commerciale, option entrepreneuriat.`,
+          $localize`:@@parcoursEtudesMots:IDRAC · Talis Business School`,
+        ),
+        jalon(
+          $localize`:@@parcoursDecathlonAnnee:2017–23`,
+          $localize`:@@parcoursDecathlonTitre:Responsable de rayon chez Decathlon`,
+          $localize`:@@parcoursDecathlonTexte:Six ans à recruter, former et animer une équipe, suivre les chiffres, fixer les priorités et lancer le pôle seconde vie du magasin. La matière première de ma façon de cadrer un projet aujourd’hui.`,
+          $localize`:@@parcoursDecathlonMots:Équipe · Terrain · Chiffres`,
+        ),
       ],
     },
     {
-      year: $localize`:@@presentationMilestone3Year:2023`,
-      title: $localize`:@@presentationMilestone3Title:Reconversion au code`,
-      descHtml: $localize`:@@presentationMilestone3Desc:Du management au développement, avec d’emblée une exigence forte\u00a0: un test avant chaque changement, des mises en ligne automatisées. Aussi formateur à l’Ipac et l’EPSI.`,
-      tags: [
-        $localize`:@@presentationMilestone3Tag1:Exigence`,
-        $localize`:@@presentationMilestone3Tag2:Tests`,
-        $localize`:@@presentationMilestone3Tag3:Formateur`,
+      titre: $localize`:@@parcoursBascule:La bascule`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursOclockAnnee:2023`,
+          $localize`:@@parcoursOclockTitre:Le code, à l’école O’clock`,
+          $localize`:@@parcoursOclockTexte:Cinq mois intensifs pour passer du management au développement, avec d’emblée une exigence forte\u00a0: un test avant chaque changement, des mises en ligne automatisées.`,
+          $localize`:@@parcoursOclockMots:Exigence · Tests · Spécialité back`,
+        ),
+        jalon(
+          $localize`:@@parcoursGeevAnnee:2024`,
+          $localize`:@@parcoursGeevTitre:Stage en IA chez Geev`,
+          $localize`:@@parcoursGeevTexte:Trois mois à construire des assistants de rédaction, à modérer des photos et à repérer les annonces en double, avec 90\u00a0% de précision.`,
+          $localize`:@@parcoursGeevMots:IA appliquée · Automatisation`,
+        ),
+        jalon(
+          $localize`:@@parcoursBeecomingAnnee:2024–25`,
+          $localize`:@@parcoursBeecomingTitre:Alternance chez beecoming, bachelor à l’EPSI`,
+          $localize`:@@parcoursBeecomingTexte:Développeur et responsable de projets\u00a0: une app mobile créée de zéro pour suivre des chais de cognac, et 90\u00a0% de temps de chargement en moins. En parallèle, le bachelor en développement, option intelligence artificielle.`,
+          $localize`:@@parcoursBeecomingMots:App mobile · Projets · Diplôme`,
+          'gestion-de-chais',
+        ),
+        jalon(
+          $localize`:@@parcoursIpacAnnee:2024–26`,
+          $localize`:@@parcoursIpacTitre:Formateur à l’Ipac`,
+          $localize`:@@parcoursIpacTexte:Management, mathématiques appliquées et informatique, enseignés en bachelor à de futurs professionnels des ressources humaines et du commerce.`,
+          $localize`:@@parcoursIpacMots:Formateur · Bachelor`,
+        ),
+        jalon(
+          $localize`:@@parcoursCertificationAnnee:2025`,
+          $localize`:@@parcoursCertificationTitre:Certification en IA et data science`,
+          $localize`:@@parcoursCertificationTexte:Développeur en intelligence artificielle et data science, certifié en novembre 2025 par Réseau Compétences et Développement.`,
+          $localize`:@@parcoursCertificationMots:IA · Data science`,
+        ),
       ],
     },
     {
-      year: $localize`:@@presentationMilestone2Year:2025`,
-      title: $localize`:@@presentationMilestone2Title:Une base commune à plusieurs outils`,
-      descHtml: $localize`:@@presentationMilestone2Desc:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes.`,
-      tags: [
-        $localize`:@@presentationMilestone2Tag1:Plusieurs outils`,
-        $localize`:@@presentationMilestone2Tag2:En ligne`,
+      titre: $localize`:@@parcoursProduits:Les produits`,
+      jalons: [
+        jalon(
+          $localize`:@@parcoursAsiliAnnee:2023 →`,
+          $localize`:@@parcoursAsiliTitre:Asili Design`,
+          $localize`:@@parcoursAsiliTexte:Des sites, des outils métier et des automatisations pour des indépendants, des artisans et de jeunes entreprises. Mes premiers clients sont toujours mes clients.`,
+          $localize`:@@parcoursAsiliMots:Indépendant · Bordeaux et à distance`,
+        ),
+        jalon(
+          $localize`:@@parcoursMusaiumAnnee:2025`,
+          $localize`:@@parcoursMusaiumTitre:Une base commune, et Musaium`,
+          $localize`:@@parcoursMusaiumTexte:Un même socle fait tourner plusieurs outils en ligne\u00a0: le diagnostic gratuit et les formations, avec comptes personnels, respect de vos données et ressources offertes. La même année commence Musaium, la visite de musée guidée par l’IA.`,
+          $localize`:@@parcoursMusaiumMots:Plusieurs outils · En ligne · Musées · IA`,
+          'musaium',
+        ),
+        jalon(
+          $localize`:@@parcoursExpertGestionAnnee:2026 →`,
+          $localize`:@@parcoursExpertGestionTitre:Expert Gestion`,
+          $localize`:@@parcoursExpertGestionTexte:Responsable transformation digitale, IA et produits digitaux d’un réseau national d’experts en gestion\u00a0: refonte des outils internes, espace en ligne pour les experts, IA dans le travail quotidien.`,
+          $localize`:@@parcoursExpertGestionMots:Produit · Transformation · IA`,
+          'portail-eg',
+        ),
       ],
     },
+  ];
+
+  protected readonly traduits = !inject(LOCALE_ID).startsWith('fr');
+
+  protected readonly avis: readonly AvisSigne[] = [
     {
-      year: $localize`:@@presentationMilestone1Year:2026 →`,
-      title: $localize`:@@presentationMilestone1Title:Asili Design & projets actifs`,
-      descHtml: $localize`:@@presentationMilestone1Desc:Le studio sous sa forme actuelle, plus un chantier très actif\u00a0: <strong>Musaium / InnovMind</strong> (médiation culturelle IA pour musées).`,
-      tags: [
-        $localize`:@@presentationMilestone1Tag2:Musées`,
-        $localize`:@@presentationMilestone1Tag3:IA`,
-      ],
+      extrait: $localize`:@@avisFillatreExtrait:Tim a été irréprochable dans son travail, son sérieux, son engagement, et sa montée en compétence technique.`,
+      auteur: 'Alexandre Fillatre',
+      lien: $localize`:@@avisFillatreLien:CTO de Geev, mon responsable · avril 2025`,
+    },
+    {
+      extrait: $localize`:@@avisEstradeExtrait:Il a cru en moi et m’a offert une opportunité dans un domaine que je ne connaissais pas […]`,
+      auteur: 'Bastien Estrade',
+      lien: $localize`:@@avisEstradeLien:Ancien collaborateur chez Decathlon · août 2023`,
     },
   ];
 

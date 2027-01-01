@@ -240,18 +240,18 @@ const ENTREES: readonly EntreeDeRealisation[] = [
     slug: 'portail-eg',
     famille: 'sur-mesure',
     etiquettes: [
-      secteur($localize`:@@realisationPortailSecteur:Expertise comptable`),
+      secteur($localize`:@@realisationPortailSecteur:Conseil en gestion`),
       resultat($localize`:@@realisationPortailResultat:Chaque dossier client au même endroit`),
     ],
     recit: {
-      defi: $localize`:@@realisationPortailDefi:L'intranet du cabinet devait être refait pour accompagner chaque dossier client, de l'entrée en relation au diagnostic de l'entreprise.`,
+      defi: $localize`:@@realisationPortailDefi:L'intranet du réseau devait être refait pour accompagner chaque dossier client, de l'entrée en relation au diagnostic de l'entreprise.`,
       construit: $localize`:@@realisationPortailConstruit:Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l'expert sinon, puis guide le diagnostic pas à pas.`,
       resultat: $localize`:@@realisationPortailResultatRecit:Le portail réunit chaque dossier au même endroit et laisse à l'expert ce qui demande son jugement.`,
     },
     largeurDeLaCapture: 1200,
     hauteurDeLaCapture: 750,
     dossierDeLaCapture: 'portail-eg-cadre',
-    imageAlt: $localize`:@@realisationPortailImageAlt:Capture du portail d'un cabinet comptable`,
+    imageAlt: $localize`:@@realisationPortailImageAlt:Capture du portail d'un réseau d'experts en gestion`,
   },
   {
     slug: 'schema-atlas',

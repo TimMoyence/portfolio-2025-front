@@ -37,10 +37,17 @@ test.describe('TIM-1 · la page Tim garde tout ce qu’elle dit', () => {
     );
   });
 
-  test('TIM-1 · quatre jalons de 2017 à 2026, quatre questions', async ({ page }) => {
+  test('TIM-1 · onze jalons de 2012 à 2026, quatre questions', async ({ page }) => {
     expect(await textesDe(enLecture(page).locator('.tl-year'))).toEqual([
+      '2012–17',
+      '2015–20',
       '2017–23',
       '2023',
+      '2024',
+      '2024–25',
+      '2024–26',
+      '2025',
+      '2023 →',
       '2025',
       '2026 →',
     ]);

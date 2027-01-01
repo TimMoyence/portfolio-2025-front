@@ -41,19 +41,46 @@
       <h2 id="parcours-titre" class="h-xl" i18n="@@presentationTimelineHeading">
         Quelques jalons,<br />racontés simplement.
       </h2>
-      <ol class="parcours">
-        @for (jalon of milestones; track jalon.title) {
+      @for (temps of frise; track temps.titre) {
+        <div class="temps">
+          <h3>{{ temps.titre }}</h3>
+          <ol class="parcours">
+            @for (jalon of temps.jalons; track jalon.titre) {
+              <li>
+                <span class="tl-year">{{ jalon.annee }}</span>
+                <div>
+                  <h4>{{ jalon.titre }}</h4>
+                  <p>{{ jalon.texte }}</p>
+                  <p class="mots">{{ jalon.mots }}</p>
+                  @if (jalon.projet; as projet) {
+                    <a class="lien" [routerLink]="projet.lien">{{ projet.nom }}</a>
+                  }
+                </div>
+              </li>
+            }
+          </ol>
+        </div>
+      }
+      <a class="lien" routerLink="/projets">{{ timelineHeadLink }}</a>
+    </div>
+  </section>
+
+  <section class="section-pad" aria-labelledby="avis-titre">
+    <div class="wrap">
+      <h2 id="avis-titre" class="h-lg" i18n="@@avisTitre">Ils ont travaillé avec moi.</h2>
+      <ul class="avis">
+        @for (un of avis; track un.auteur) {
           <li>
-            <span class="tl-year">{{ jalon.year }}</span>
-            <div>
-              <h3>{{ jalon.title }}</h3>
-              <p [innerHTML]="jalon.descHtml"></p>
-              <p class="mots">{{ jalon.tags.join(' · ') }}</p>
-            </div>
+            <q>{{ un.extrait }}</q>
+            <p class="auteur">
+              <strong>{{ un.auteur }}</strong> {{ un.lien }}
+            </p>
+            @if (traduits) {
+              <p class="mots" i18n="@@avisTraduit">Traduit du français</p>
+            }
           </li>
         }
-      </ol>
-      <a class="lien" routerLink="/projets">{{ timelineHeadLink }}</a>
+      </ul>
     </div>
   </section>
 

@@ -26,8 +26,8 @@ describe('PresentationComponent', () => {
   });
 
   it('chaque jalon du parcours se lit, dans l ordre', () => {
-    expect([...compiled().querySelectorAll('ol.parcours h3')].map(texte)).toEqual(
-      component()['milestones'].map(({ title }) => title),
+    expect([...compiled().querySelectorAll('ol.parcours h4')].map(texte)).toEqual(
+      component()['frise'].flatMap(({ jalons }) => jalons.map(({ titre }) => titre)),
     );
   });
 
