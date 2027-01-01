@@ -1,10 +1,13 @@
 import {
   type Cadre,
   cadreFixe,
+  cadreDuTrace,
   cadresParRang,
   cotesDuPoint,
+  decale,
   memesElements,
   pasQuiDegage,
+  reculDansLeTrace,
   seGenent,
   touchent,
 } from './garder-dans-le-trace';
@@ -42,6 +45,25 @@ describe('garder dans le tracé', () => {
     expect(seGenent(cadre(0, 0), cadre(0, 13), 1)).toBeFalse();
     expect(seGenent(cadre(0, 0), cadre(16, 0), 2)).toBeTrue();
   });
+
+  for (const zoom of [0.45, 1, 1.5]) {
+    it(`QP-18 · un libellé déjà reculé garde son recul à la mesure suivante, tracé à ${zoom}`, () => {
+      const rendu = document.createElement('div');
+      rendu.innerHTML = '<div class="trace" style="width:199.6px;height:10px"></div>';
+      rendu.style.cssText = `position:fixed;left:0;top:0;transform-origin:0 0;transform:scale(${zoom})`;
+      document.body.append(rendu);
+      const trace = cadreDuTrace(rendu, '.trace')!;
+      rendu.remove();
+      const bord = 199.6 * zoom;
+      const mesure = (recul: number) =>
+        reculDansLeTrace(
+          decale(cadre(bord + (recul - 4) * zoom, 0, 10 * zoom), -recul, trace),
+          trace,
+        );
+
+      expect([mesure(0), mesure(-6), mesure(-7)]).toEqual([-6, -6, -6]);
+    });
+  }
 
   it('QP-18 · une valeur touche une forme sous trois pixels d écart, à l échelle du tracé', () => {
     expect(touchent(cadre(0, 0), cadre(12, 0), 1)).toBeTrue();
