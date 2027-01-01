@@ -99,6 +99,27 @@ test.describe('QA-3 · rien ne se lit à travers le menu', () => {
       expect(await memeBandeSans(page, TITRE)).toBe(true);
     });
 
+    test(`QA-3 · en ${taille.width} px sur l’eau, le menu n’assombrit pas le papier qui arrive dessous`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(taille);
+      await ouvrirSurLaScene(page, '/contact');
+      const menu = page.locator('.asili-nav');
+      const bas = (await menu.boundingBox())!.height;
+      await page.locator('app-asili-hero').evaluate((tete, bas) => {
+        scrollTo({
+          top: scrollY + tete.getBoundingClientRect().bottom - bas - 2,
+          behavior: 'instant',
+        });
+      }, bas);
+      await expect(menu).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      const sousLeMenu = { x: 0, y: bas + 4, width: taille.width, height: 30 };
+      const avecLeMenu = await page.screenshot({ clip: sousLeMenu });
+      await menu.evaluate((element) => element.style.setProperty('visibility', 'hidden'));
+
+      expect(avecLeMenu.equals(await page.screenshot({ clip: sousLeMenu }))).toBe(true);
+    });
+
     test(`QA-3 · en ${taille.width} px sur l’eau, animations réduites, le menu prend un fond`, async ({
       page,
     }) => {
