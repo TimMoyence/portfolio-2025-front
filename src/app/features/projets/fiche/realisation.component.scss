@@ -1,5 +1,4 @@
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
-@use '../../../styles-shared/composants/survol';
 
 :host {
   display: block;
@@ -86,39 +85,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 32px;
-}
-
-.suivante {
-  display: grid;
-  gap: 24px;
-  margin-top: clamp(44px, 7vh, 84px);
-  padding: clamp(48px, 9vh, 110px) var(--marge);
-  background: var(--ink);
-  color: var(--givre);
-
-  @include survol.survol-ou-focus {
-    .suivante__titre {
-      font-style: italic;
-    }
-  }
-
-  &:focus-visible {
-    outline-color: var(--givre);
-    outline-offset: -6px;
-  }
-}
-
-.suivante__titre {
-  font: 400 clamp(3.375rem, 11vw, 12rem) / 0.94 var(--font-display);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-
-@media print {
-  .suivante {
-    background: none;
-    color: var(--text-strong);
-  }
 }
 
 @include bp.tablet {

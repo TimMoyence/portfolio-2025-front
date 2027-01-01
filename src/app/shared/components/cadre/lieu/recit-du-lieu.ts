@@ -1,8 +1,8 @@
 import { Injectable, signal } from '@angular/core';
-import type { SceneDuLieu, VueDuRecit } from './scene/contrat-de-la-scene';
+import type { PointDeVue, SceneDuLieu } from './scene/contrat-de-la-scene';
 
 export interface RecitEnCours {
-  readonly vue: () => VueDuRecit;
+  readonly vue: () => PointDeVue | null;
   readonly masque: () => boolean;
 }
 
@@ -13,4 +13,11 @@ export class RecitDuLieu {
   readonly scene = signal<SceneDuLieu | null>(null);
 
   enCours: RecitEnCours | null = null;
+
+  raconter(recit: RecitEnCours, fin: AbortSignal): void {
+    this.enCours = recit;
+    fin.addEventListener('abort', () => {
+      if (this.enCours === recit) this.enCours = null;
+    });
+  }
 }

@@ -34,13 +34,31 @@ export interface VueDuRecit {
   readonly lecture: number;
 }
 
-export type PointDeVue = VueDePage | VueDuRecit;
+export const RONDE = 'ronde';
+
+export interface PlaceDeLaRonde {
+  readonly cle: string;
+  readonly milieu: number;
+  readonly bas: number;
+  readonly largeur: number;
+  readonly hauteur: number;
+}
+
+export interface VueDeLaRonde extends VueDePage {
+  readonly fiche: string;
+  readonly places: readonly PlaceDeLaRonde[];
+}
+
+export type PointDeVue = VueDePage | VueDuRecit | VueDeLaRonde;
 
 export const estUnePage = (vue: PointDeVue): vue is VueDePage => 'page' in vue;
+
+export const estLaRonde = (vue: PointDeVue): vue is VueDeLaRonde => 'places' in vue;
 
 export interface ReglagesDeLaScene {
   readonly toile: HTMLCanvasElement;
   readonly projets: readonly ProjetEnScene[];
+  readonly ronde: readonly PodiumEnScene[];
   readonly textes: TextesDeLaScene;
   readonly calme: boolean;
   readonly pointDeVue: () => PointDeVue;

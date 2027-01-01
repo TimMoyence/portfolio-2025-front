@@ -56,10 +56,9 @@ test.describe('TRA-1 · les travaux se lisent par famille et s’enchaînent', (
       await page.goto(`/projets/${slug}`);
       await exigerLaLectureClaire(page);
 
-      await expect(enLecture(page).getByRole('link', { name: /^Projet suivant/ })).toHaveAttribute(
-        'href',
-        new RegExp(`/projets/${suivant}$`),
-      );
+      await expect(
+        page.locator('main').getByRole('link', { name: /^Projet suivant/ }),
+      ).toHaveAttribute('href', new RegExp(`/projets/${suivant}$`));
     });
   }
 });

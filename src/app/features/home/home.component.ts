@@ -149,14 +149,14 @@ export class HomeComponent {
   }
 
   private suivreLeDefilement(signal: AbortSignal): void {
-    const enCours: RecitEnCours = {
+    const recit: RecitEnCours = {
       vue: () => vueAuDefilement(this.chapitres, scrollY, innerHeight),
       masque: () => {
         const { top, bottom } = this.papier().nativeElement.getBoundingClientRect();
         return top <= 0 && bottom >= innerHeight;
       },
     };
-    this.recit.enCours = enCours;
+    this.recit.raconter(recit, signal);
     const taille = new ResizeObserver(() => this.mesurer());
     for (const { nativeElement } of [...this.vues(), this.papier()]) taille.observe(nativeElement);
     addEventListener('scroll', () => this.estomperLesTextes(), { passive: true, signal });
@@ -167,10 +167,7 @@ export class HomeComponent {
     addEventListener('keyup', tabuler, { signal });
     addEventListener('blur', () => (this.tabulation = false), { signal });
     addEventListener('focusin', (arrivee) => this.montrerLeChapitre(arrivee), { signal });
-    signal.addEventListener('abort', () => {
-      taille.disconnect();
-      if (this.recit.enCours === enCours) this.recit.enCours = null;
-    });
+    signal.addEventListener('abort', () => taille.disconnect());
   }
 
   private mesurer(): void {

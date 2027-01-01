@@ -5,7 +5,7 @@ const SURVOLS = [
   { chemin: '/', selecteur: 'main .choix button' },
   { chemin: '/', selecteur: 'app-liste-de-projets a' },
   { chemin: '/projets', selecteur: 'app-liste-de-projets a' },
-  { chemin: '/projets/musaium', selecteur: '.suivante' },
+  { chemin: '/projets/musaium', selecteur: 'app-ronde-des-projets .milieu a' },
   { chemin: '/formations', selecteur: '.formation' },
 ];
 

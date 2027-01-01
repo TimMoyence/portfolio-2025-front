@@ -8,7 +8,7 @@ import {
   type Realisation,
   realisationDuSlug,
   realisationsDesSlugs,
-  realisationSuivante,
+  realisationsAutourDe,
   tientEnGrand,
   variantesDeLaCapture,
 } from './realisations.data';
@@ -129,11 +129,11 @@ describe('les repères d une réalisation', () => {
   });
 });
 
-describe('realisationSuivante', () => {
+describe('realisationsAutourDe', () => {
   it('RYT-4 · mène chaque réalisation à celle qui la suit, et la dernière à la première', () => {
     const slugs = REALISATIONS.map(({ slug }) => slug);
 
-    expect(REALISATIONS.map((une) => realisationSuivante(une).slug)).toEqual([
+    expect(REALISATIONS.map(({ slug }) => realisationsAutourDe(slug)[2].slug)).toEqual([
       ...slugs.slice(1),
       slugs[0],
     ]);

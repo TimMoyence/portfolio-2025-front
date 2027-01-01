@@ -1,0 +1,167 @@
+@use '../../../../styles-shared/composants/lists';
+@use '../../../../styles-shared/composants/survol';
+@use '../../../../styles-shared/mise-en-page/lecture';
+
+:host {
+  display: block;
+}
+
+.ronde {
+  --ecran: clamp(13rem, 26vw, 34rem);
+  position: relative;
+  display: grid;
+  align-content: center;
+
+  @media (max-width: 47rem) {
+    --ecran: 66vw;
+  }
+  min-height: 100svh;
+  padding-block: var(--bas-de-l-entete) 12px;
+  color: #fff;
+}
+
+.file {
+  @include lists.list-reset;
+  display: flex;
+  gap: calc(var(--ecran) * 0.08);
+  padding: 12px calc(50% - var(--ecran) / 2);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.file li {
+  flex: none;
+  width: var(--ecran);
+  scroll-snap-align: center;
+}
+
+.file a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible .cadre {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+  }
+
+  @include survol.survol-ou-focus {
+    .nom {
+      font-style: italic;
+    }
+  }
+}
+
+.nom {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: clamp(7rem, 24vh, 15rem);
+  padding-bottom: clamp(20px, 4vh, 40px);
+  font: 400 1.375rem / 1 var(--font-display);
+  text-align: center;
+  pointer-events: none;
+}
+
+.milieu .nom {
+  @include lecture.titre-sur-l-eau;
+  margin-inline: calc((var(--ecran) - 92vw) / 2);
+  font-size: clamp(2.5rem, 6vw, 6rem);
+}
+
+.annonce {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.cadre {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  border-radius: 6px;
+}
+
+.cadre img {
+  max-width: 100%;
+  height: calc(var(--ecran) / 1.6);
+  border-radius: 6px;
+}
+
+@keyframes approche {
+  from,
+  to {
+    --image: block;
+  }
+}
+
+.ronde {
+  animation: approche linear;
+  animation-timeline: view(block -50%);
+}
+
+@media (scripting: enabled) {
+  .ronde:not(.proche) img {
+    display: var(--image, none);
+  }
+}
+
+.commandes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: calc(var(--ecran) / 1.6);
+  padding-top: clamp(36px, 9vh, 96px);
+}
+
+.commandes button {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgb(4 7 12 / 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+}
+
+@media print {
+  .ronde {
+    min-height: 0;
+    color: var(--text-strong);
+  }
+
+  .file {
+    flex-wrap: wrap;
+    padding: 0;
+  }
+
+  .nom,
+  .milieu .nom {
+    height: auto;
+    margin: 0;
+    font-size: 1.25rem;
+    color: inherit;
+    text-shadow: none;
+  }
+
+  .cadre,
+  .commandes {
+    display: none;
+  }
+}

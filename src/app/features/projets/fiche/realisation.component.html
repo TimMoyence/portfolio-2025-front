@@ -104,13 +104,8 @@
           }
         </div>
       </div>
-
-      @if (suivante(); as suivante) {
-        <a class="suivante" [routerLink]="suivante.lien" [state]="{ deFicheEnFiche: true }">
-          <span i18n="@@realisationFicheSuivante">Projet suivant</span>&ngsp;
-          <span class="suivante__titre">{{ suivante.titre }}</span>
-        </a>
-      }
     </div>
+
+    <app-ronde-des-projets [slug]="realisation.slug" (revenir)="remonter()" />
   </article>
 }

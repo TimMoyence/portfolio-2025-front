@@ -58,7 +58,7 @@ const textesAffiches = (page: Page): Promise<readonly TexteLu[]> =>
     return lus;
   });
 
-async function pixels(
+export async function pixels(
   page: Page,
   zones: readonly Pick<TexteLu, 'x' | 'y' | 'largeur' | 'hauteur'>[],
 ): Promise<readonly string[]> {

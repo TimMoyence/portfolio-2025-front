@@ -8,7 +8,13 @@ import {
   TextureLoader,
   type WebGLRenderer,
 } from 'three';
-import type { PodiumEnScene, ProjetEnScene, Sources, TextesDeLaScene } from './contrat-de-la-scene';
+import {
+  type PodiumEnScene,
+  type ProjetEnScene,
+  RONDE,
+  type Sources,
+  type TextesDeLaScene,
+} from './contrat-de-la-scene';
 import { ecranMat, feuilleMat, motMat, texteEnTexture } from './matieres';
 
 export const PAS = 23;
@@ -18,7 +24,7 @@ export const PROFONDEUR_DU_PODIUM = -PAS * 8.4;
 export const PROFONDEUR_DU_DUEL = -PAS * APPRENDRE;
 export const PROFONDEUR_DU_NOM = -PAS * FIN - 14;
 
-const HAUTEUR_D_ECRAN = 3.5;
+export const HAUTEUR_D_ECRAN = 3.5;
 const BORD = 0.045;
 const POLICE = '"Instrument Serif","Times New Roman",serif';
 
@@ -144,6 +150,10 @@ export class Stations {
     this.podiums.add(cle);
     const hauteur = hauteurDuPodium(ratio);
     this.dresserUnEcran(cle, sources, hauteur * ratio, hauteur, { z: PROFONDEUR_DU_PODIUM });
+  }
+
+  dresserPourLaRonde({ sources, ratio }: PodiumEnScene, pose: { x: number; z: number }): Station {
+    return this.dresserUnEcran(RONDE, sources, HAUTEUR_D_ECRAN * ratio, HAUTEUR_D_ECRAN, pose);
   }
 
   ecrire(repere: string, lignes: readonly string[], largeur: number, z: number): void {

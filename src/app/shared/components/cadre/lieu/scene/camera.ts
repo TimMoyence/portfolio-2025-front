@@ -7,7 +7,7 @@ import {
   type Stations,
 } from './stations';
 
-const HAUTEUR_DES_YEUX = 1.42;
+export const HAUTEUR_DES_YEUX = 1.42;
 const BAS_DU_TITRE = { auLoin: 0.554, parMetre: 2, air: 0.012 };
 
 export interface Pose {
@@ -36,6 +36,8 @@ const VUES: Readonly<Record<NomDeVue, Omit<Pose, 'lueur'>>> = {
   contact: { x: -3, y: 1.6, z: -146, tour: -0.3 },
   diagnostic: { x: 2, y: 1.8, z: -104, tour: -0.45 },
 };
+
+export const plongeeDe = ({ etroit }: Cadre): number => (etroit ? -0.035 : 0.035);
 
 const LEVEE_AU_TELEPHONE = 0.15;
 

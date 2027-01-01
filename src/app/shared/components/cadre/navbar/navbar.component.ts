@@ -20,6 +20,8 @@ import { cheminEnLocale } from '../../../../core/seo/pages/chemins';
 import { CHEMINS_DE_LA_NAVIGATION, nomCourtServi } from '../../../../core/seo/site-servi';
 import { AuthStateService } from '../../../../core/services/auth-state.service';
 
+const PASSE_SOUS_LE_MENU = '.hero-texte, .sous-le-menu section, .ronde .file, .ronde .commandes';
+
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -82,16 +84,14 @@ export class NavbarComponent {
   }
 
   private unTextePasseSousLeMenu(bas: number): boolean {
-    return [...this.document.querySelectorAll('.hero-texte, .sous-le-menu section')].some(
-      (texte) => {
-        const { top, bottom } = texte.getBoundingClientRect();
-        if (top >= bas || bottom <= 0) return false;
-        const style = getComputedStyle(texte);
-        return (
-          style.animationName === 'none' || style.getPropertyValue('--fondu-sous-le-menu') !== '1'
-        );
-      },
-    );
+    return [...this.document.querySelectorAll(PASSE_SOUS_LE_MENU)].some((texte) => {
+      const { top, bottom } = texte.getBoundingClientRect();
+      if (top >= bas || bottom <= 0) return false;
+      const style = getComputedStyle(texte);
+      return (
+        style.animationName === 'none' || style.getPropertyValue('--fondu-sous-le-menu') !== '1'
+      );
+    });
   }
 
   protected situerLeMenu(): void {

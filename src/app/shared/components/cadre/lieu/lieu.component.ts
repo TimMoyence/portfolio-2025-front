@@ -16,7 +16,7 @@ import {
 } from '@angular/core';
 import { prefereMouvementReduit } from '../../../../../cours/runtime/core/ecran/mouvement';
 import { teintesDuLieu } from './ambiances';
-import { peutMontrerLaTroisD, TEXTE_A_L_ETROIT } from './carte-graphique';
+import { peutMontrerLaTroisD, TEXTE_A_L_ETROIT } from './appareil/carte-graphique';
 import type { LieuOuvert } from './ouvrir-le-lieu';
 import { RecitDuLieu } from './recit-du-lieu';
 

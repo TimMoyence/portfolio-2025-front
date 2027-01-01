@@ -25,7 +25,9 @@ test.describe('VID-2 · les fiches gardent leurs faits, sans démo ni constellat
       const fiche = page.locator('main article');
 
       await expect(fiche.getByRole('heading', { level: 2 }).nth(2)).toBeVisible();
-      await expect(fiche.locator('input, select, textarea, button')).toHaveCount(0);
+      await expect(
+        fiche.locator(':is(input, select, textarea, button):not(app-ronde-des-projets *)'),
+      ).toHaveCount(0);
       await expect(fiche.getByText(/constellation/i)).toHaveCount(0);
     });
   }

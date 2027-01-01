@@ -10,19 +10,18 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { AsiliHeroComponent } from '../../../shared/sections';
 import {
-  cheminDeLaFiche,
   familleDeLaRealisation,
   realisationDuSlug,
-  realisationSuivante,
   tientEnGrand,
   variantesDeLaCapture,
 } from '../realisations.data';
+import { RondeDesProjetsComponent } from './ronde/ronde-des-projets.component';
 import { VuesDuProjetComponent } from './vues/vues-du-projet.component';
 
 @Component({
   selector: 'app-realisation',
   standalone: true,
-  imports: [RouterLink, AsiliHeroComponent, VuesDuProjetComponent],
+  imports: [RouterLink, AsiliHeroComponent, VuesDuProjetComponent, RondeDesProjetsComponent],
   templateUrl: './realisation.component.html',
   styleUrl: './realisation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,18 +36,12 @@ export class RealisationComponent {
     return realisation ? familleDeLaRealisation(realisation) : undefined;
   });
 
-  protected readonly suivante = computed(() => {
-    const realisation = this.realisation();
-    if (!realisation) return undefined;
-    const { slug, titre } = realisationSuivante(realisation);
-    return { titre, lien: `/${cheminDeLaFiche(slug)}` };
-  });
-
   protected readonly variantes = variantesDeLaCapture;
   protected readonly enGrand = tientEnGrand;
 
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   constructor() {
-    const hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const router = inject(Router);
     const navigation = router.getCurrentNavigation();
     const deFicheEnFiche =
@@ -56,8 +49,15 @@ export class RealisationComponent {
       navigation?.trigger === 'imperative' &&
       navigation.extras.state?.['deFicheEnFiche'] === true;
     if (!deFicheEnFiche) return;
-    afterNextRender(() => {
-      hote.querySelector('h1')?.focus({ preventScroll: true });
-    });
+    afterNextRender(() => this.annoncerLeTitre());
+  }
+
+  protected remonter(): void {
+    scrollTo({ top: 0, behavior: 'instant' });
+    this.annoncerLeTitre();
+  }
+
+  private annoncerLeTitre(): void {
+    this.hote.querySelector('h1')?.focus({ preventScroll: true });
   }
 }

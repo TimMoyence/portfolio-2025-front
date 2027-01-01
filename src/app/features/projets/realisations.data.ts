@@ -332,9 +332,11 @@ export function realisationDuSlug(slug: string | undefined): Realisation | undef
   return REALISATIONS.find((realisation) => realisation.slug === slug);
 }
 
-export function realisationSuivante({ slug }: Realisation): Realisation {
-  const rang = REALISATIONS.findIndex((realisation) => realisation.slug === slug);
-  return REALISATIONS[(rang + 1) % REALISATIONS.length];
+export function realisationsAutourDe(slug: string): readonly Realisation[] {
+  const precedente = REALISATIONS.findIndex((realisation) => realisation.slug === slug) - 1;
+  return REALISATIONS.map(
+    (_, rang) => REALISATIONS[(precedente + rang + REALISATIONS.length) % REALISATIONS.length],
+  );
 }
 
 export function familleDeLaRealisation({ famille }: Realisation): FamilleDeRealisations {
@@ -343,6 +345,9 @@ export function familleDeLaRealisation({ famille }: Realisation): FamilleDeReali
 
 export const realisationsDesSlugs = (slugs: readonly string[]): readonly Realisation[] =>
   slugs.flatMap((slug) => realisationDuSlug(slug) ?? []);
+
+export const apercuDe = (capture: CaptureDeRealisation, largeur = 480): string =>
+  `${adresseDeLaCapture(capture)}/${largeur}.webp`;
 
 export const variantesDeLaCapture = (capture: CaptureDeRealisation): string =>
   variantesDeLargeur(adresseDeLaCapture(capture), capture.largeurDeLaCapture);

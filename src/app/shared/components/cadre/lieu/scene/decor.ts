@@ -14,10 +14,12 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { Pose } from './camera';
+import { estLaRonde, estUnePage, type PointDeVue } from './contrat-de-la-scene';
 import { AMBIANCES, brumeMat, cielMat, eauMat, texteEnTexture, u, villeMat } from './matieres';
-import { QUAI } from './quai';
+import { QUAI } from './ville/quai';
 
 const GOUTTES = 14;
+const NUIT_TOMBEE = [0.7, 0.55, 0.32] as const;
 const LARGEUR_DU_TRACE = 1200;
 const TOITS = [
   'M0 90V84Q30 78 62 82V76h18v-5l9-6 9 6v5h26v-8h22l5-6h20l5 6v8h24v-6h16V48l3-3 6-42 6 42 3 3v24h20v-5l12-7 12 7v7h30v-9h26v5h16V50h5V38l5-20 5 20v12h12V38l5-20 5 20v12h5l22 8v10h14V36h2l5-14 5 14h2v32h18v-7h24l6-6h18l6 6v7h30v6h22v6h14V78H776v6h20v-8h30v-6h22v8h26v6h40V90zM590 90v-4a8 8 0 0 1 16 0v4zM610 90v-4a8 8 0 0 1 16 0v4zM630 90v-4a8 8 0 0 1 16 0v4zM650 90v-4a8 8 0 0 1 16 0v4zM670 90v-4a8 8 0 0 1 16 0v4zM690 90v-4a8 8 0 0 1 16 0v4zM710 90v-4a8 8 0 0 1 16 0v4zM730 90v-4a8 8 0 0 1 16 0v4zM750 90v-4a8 8 0 0 1 16 0v4z',
@@ -81,18 +83,20 @@ export class Decor {
     this.gouttes[this.prochaineGoutte].set(x, z, u.t.value);
   }
 
-  suivre(pose: Pose, camera: Camera, etroit: boolean, enPage: boolean): void {
+  suivre(pose: Pose, camera: Camera, etroit: boolean, vue: PointDeVue): void {
+    const nuit = estLaRonde(vue);
     const lueur = Math.min(AMBIANCES.length - 1, Math.max(0, pose.lueur));
     const rang = Math.min(AMBIANCES.length - 2, Math.floor(lueur));
     const part = lueur - rang;
     const [avant, apres] = [AMBIANCES[rang], AMBIANCES[rang + 1]];
     const fondre = (cible: Color, couche: 0 | 1 | 2): void => {
       cible.copy(avant[couche]).lerp(apres[couche], part);
+      if (nuit) cible.multiplyScalar(NUIT_TOMBEE[couche]);
     };
     fondre(u.haut.value, 0);
     fondre(u.mil.value, 1);
     fondre(u.hor.value, 2);
-    u.allume.value = avant[3] + (apres[3] - avant[3]) * part;
+    u.allume.value = nuit ? 1 : avant[3] + (apres[3] - avant[3]) * part;
 
     this.ciel.position.set(camera.position.x, 0, pose.z);
     this.ville.position.set(
@@ -101,7 +105,7 @@ export class Decor {
       pose.z - (etroit ? 118 : 135),
     );
     this.eau.position.set(pose.x, 0, pose.z);
-    const voile = enPage ? 0.16 : 0.12 + 0.75 * Math.sin(part * Math.PI);
+    const voile = estUnePage(vue) ? 0.16 : 0.12 + 0.75 * Math.sin(part * Math.PI);
     this.brumes.forEach((nappe, i) => {
       nappe.position.set(pose.x * 0.5, 1.7, pose.z - 7 - i * 5.5);
       nappe.material.uniforms['dense'].value = voile * (0.75 - i * 0.05);

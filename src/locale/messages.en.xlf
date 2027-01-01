@@ -17067,7 +17067,7 @@ All the tests should pass.</target>
     <unit id="parcoursAsiliMots">
       <segment>
         <source>Indépendant · Bordeaux et à distance</source>
-        <target>Freelance · Bordeaux and remote</target>
+        <target>Freelance · Bordeaux and at a distance</target>
       </segment>
     </unit>
     <unit id="parcoursMusaiumAnnee">
@@ -17140,6 +17140,30 @@ All the tests should pass.</target>
       <segment>
         <source>Ancien collaborateur chez Decathlon · août 2023</source>
         <target>Former team member at Decathlon · August 2023</target>
+      </segment>
+    </unit>
+    <unit id="rondeNom">
+      <segment>
+        <source>Les projets</source>
+        <target>The projects</target>
+      </segment>
+    </unit>
+    <unit id="rondeAvant">
+      <segment>
+        <source>Projet d’avant</source>
+        <target>Project before</target>
+      </segment>
+    </unit>
+    <unit id="rondeApres">
+      <segment>
+        <source>Projet d’après</source>
+        <target>Project after</target>
+      </segment>
+    </unit>
+    <unit id="rondeProjetSuivant">
+      <segment>
+        <source>Projet suivant, <ph id="0" equiv="titre" disp="titre"/></source>
+        <target>Next project, <ph id="0" equiv="titre" disp="titre"/></target>
       </segment>
     </unit>
   </file>

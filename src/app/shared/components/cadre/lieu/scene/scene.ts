@@ -10,24 +10,37 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { type Cadre, etapesDuRecit, leveeDeLImage, lisse, type Pose, poseDe } from './camera';
 import {
+  type Cadre,
+  etapesDuRecit,
+  leveeDeLImage,
+  lisse,
+  plongeeDe,
+  type Pose,
+  poseDe,
+} from './camera';
+import {
+  estLaRonde,
   estUnePage,
   type PointDeVue,
   type ReglagesDeLaScene,
+  RONDE,
   type SceneDuLieu,
 } from './contrat-de-la-scene';
 import { Decor } from './decor';
 import { u } from './matieres';
-import { reseauLent } from '../debit';
-import { Finesse } from '../finesse';
-import { amenerLesPassants, type Passants } from './passants';
-import { batirLeQuai } from './quai';
+import { reseauLent } from '../appareil/debit';
+import { Finesse } from '../appareil/finesse';
+import { amenerLesPassants, type Passants } from './ville/passants';
+import { batirLeQuai } from './ville/quai';
+import { Ronde } from './ronde';
 import { APPRENDRE, PAS, PROFONDEUR_DU_NOM, type Station, Stations } from './stations';
 
 const PIXELS_AU_PLUS = 4_000_000;
 const ENTRE_DEUX_GOUTTES = 85;
 const INTRODUCTION_EN_REM = 9.2;
+const SANS_ATTENDRE = 1e4;
+const CENTRE = new Vector2();
 const RESERVE = '--au-dessus-du-bandeau';
 
 const finesseDeDepart = (petit: boolean): number =>
@@ -45,6 +58,7 @@ class SceneEnMarche implements SceneDuLieu {
   private readonly quai = batirLeQuai(this.petit);
   private readonly decor: Decor;
   private readonly stations: Stations;
+  private readonly ronde: Ronde;
   private readonly rayon = new Raycaster();
   private readonly surface = new Plane(new Vector3(0, 1, 0), 0);
   private readonly fin = new AbortController();
@@ -54,8 +68,10 @@ class SceneEnMarche implements SceneDuLieu {
   private pose: Pose | null = null;
   private page: string | null = null;
   private cadre: Cadre = { etroit: false, tangente: 1, proportion: 1, introduction: 0 };
+  private taille = { largeur: innerWidth, hauteur: innerHeight };
   private etapes: ReturnType<typeof etapesDuRecit> = [];
   private levee = 0;
+  private enRonde = false;
   private nom = '';
   private consigne: number | null = null;
   private readonly finesse = new Finesse(finesseDeDepart(this.petit));
@@ -77,6 +93,7 @@ class SceneEnMarche implements SceneDuLieu {
     this.decor = new Decor(this.scene, this.rendu, this.petit);
     this.scene.add(this.quai.monde);
     this.stations = new Stations(this.scene, this.rendu, reglages.projets, reglages.textes.duel);
+    this.ronde = new Ronde(this.stations, reglages.ronde);
     this.stations.imageArrivee = () => this.reveiller();
   }
 
@@ -158,6 +175,7 @@ class SceneEnMarche implements SceneDuLieu {
     const largeur = toile.clientWidth || innerWidth;
     const hauteur = toile.clientHeight || innerHeight;
     const proportion = largeur / hauteur;
+    this.taille = { largeur, hauteur };
     for (const camera of [this.camera, this.sousLEau]) {
       camera.aspect = proportion;
       camera.updateProjectionMatrix();
@@ -234,18 +252,23 @@ class SceneEnMarche implements SceneDuLieu {
   private placer(secondes: number): Pose {
     const vue = this.reglages.pointDeVue();
     const pose = this.approcher(vue, secondes);
+    this.releverLImage(vue, secondes);
     for (const station of this.stations.toutes) this.lever(station, vue, pose, secondes);
     this.poserLesFeuilles(secondes);
-    this.orienter(pose, secondes);
-    this.releverLImage(vue, secondes);
-    this.decor.suivre(pose, this.camera, this.cadre.etroit, estUnePage(vue));
+    this.orienter(vue, pose, secondes);
+    this.enRonde = estLaRonde(vue);
+    this.decor.suivre(pose, this.camera, this.cadre.etroit, vue);
     return pose;
   }
 
   private releverLImage(vue: PointDeVue, secondes: number): void {
     const avant = this.levee;
-    const levee = this.tendre(avant, leveeDeLImage(vue, this.cadre), 3.2, secondes);
-    this.levee = levee < 0.0001 ? 0 : levee;
+    if (estLaRonde(vue)) this.levee = this.ronde.placer(vue, this.cadre, this.taille);
+    else {
+      const vitesse = this.enRonde ? SANS_ATTENDRE : 3.2;
+      const levee = this.tendre(avant, leveeDeLImage(vue, this.cadre), vitesse, secondes);
+      this.levee = levee < 0.0001 ? 0 : levee;
+    }
     if (this.levee === avant) return;
     const { proportion } = this.cadre;
     this.camera.setViewOffset(proportion, 1, 0, this.levee, proportion, 1);
@@ -254,7 +277,9 @@ class SceneEnMarche implements SceneDuLieu {
 
   private approcher(vue: PointDeVue, secondes: number): Pose {
     const { calme } = this.reglages;
-    const but = poseDe(vue, this.stations, this.etapes, this.cadre, calme);
+    const but = estLaRonde(vue)
+      ? this.ronde.poseDe(vue)
+      : poseDe(vue, this.stations, this.etapes, this.cadre, calme);
     const page = estUnePage(vue) ? vue.page : null;
     const avant = this.pose;
     const ecart = avant ? Math.abs(but.z - avant.z) : Infinity;
@@ -302,8 +327,7 @@ class SceneEnMarche implements SceneDuLieu {
     const enPage = estUnePage(vue);
     const voulue = this.hauteurVoulue(station, vue, pose);
     const avant = station.levee;
-    const suivie = typeof repere === 'number' && !enPage && !station.coulee;
-    const vitesse = suivie ? 9 : 3.4;
+    const vitesse = this.vitesseDeLevee(station, vue);
     station.levee = this.tendre(avant, voulue, vitesse, secondes);
     plan.visible = station.levee > 0.002;
     plan.position.y = hauteur / 2 + fond - (1 - station.levee) * (hauteur + 0.2);
@@ -315,7 +339,12 @@ class SceneEnMarche implements SceneDuLieu {
         plan.position.z,
       );
     }
-    this.demanderLImage(station, enPage ? voulue > 0 : null, pose.lueur);
+    if (repere !== RONDE) this.demanderLImage(station, enPage ? voulue > 0 : null, pose.lueur);
+  }
+
+  private vitesseDeLevee({ repere, coulee }: Station, vue: PointDeVue): number {
+    if ((repere === RONDE) !== estLaRonde(vue)) return SANS_ATTENDRE;
+    return typeof repere === 'number' && !estUnePage(vue) && !coulee ? 9 : 3.4;
   }
 
   private demanderLImage(station: Station, montree: boolean | null, lueur: number): void {
@@ -347,15 +376,16 @@ class SceneEnMarche implements SceneDuLieu {
     });
   }
 
-  private orienter(pose: Pose, secondes: number): void {
+  private orienter(vue: PointDeVue, pose: Pose, secondes: number): void {
     const { camera, sousLEau, regard, pointeur } = this;
     if (!this.reglages.calme) {
       regard.x = MathUtils.damp(regard.x, pointeur.x, 2.4, secondes);
       regard.y = MathUtils.damp(regard.y, pointeur.y, 2.4, secondes);
     }
-    camera.position.set(pose.x + regard.x * 0.22, pose.y + regard.y * 0.09, pose.z);
-    const plongee = this.cadre.etroit ? -0.035 : 0.035;
-    camera.rotation.set(plongee, pose.tour - regard.x * 0.014, 0, 'YXZ');
+    const { x, y } = estLaRonde(vue) ? CENTRE : regard;
+    camera.position.set(pose.x + x * 0.22, pose.y + y * 0.09, pose.z);
+    const plongee = plongeeDe(this.cadre);
+    camera.rotation.set(plongee, pose.tour - x * 0.014, 0, 'YXZ');
     sousLEau.position.set(camera.position.x, -camera.position.y, camera.position.z);
     sousLEau.rotation.set(-plongee, camera.rotation.y, 0, 'YXZ');
   }

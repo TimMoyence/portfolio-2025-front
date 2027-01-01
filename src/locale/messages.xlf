@@ -13250,7 +13250,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">73</context>
         </context-group>
         <note priority="1" from="description">Nom d&apos;exemple écrit sur l&apos;eau</note>
       </trans-unit>
@@ -14640,12 +14640,42 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
           <context context-type="linenumber">102,105</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="rondeNom" datatype="html">
+        <source>Les projets</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/ronde/ronde-des-projets.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+        <note priority="1" from="description">Nom de la file de projets en bas d&apos;une fiche</note>
+      </trans-unit>
       <trans-unit id="realisationFicheSuivante" datatype="html">
         <source>Projet suivant</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/projets/fiche/realisation.component.html</context>
-          <context context-type="linenumber">110,111</context>
+          <context context-type="sourcefile">src/app/features/projets/fiche/ronde/ronde-des-projets.component.html</context>
+          <context context-type="linenumber">22,24</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="rondeAvant" datatype="html">
+        <source>Projet d’avant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/ronde/ronde-des-projets.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="rondeApres" datatype="html">
+        <source>Projet d’après</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/ronde/ronde-des-projets.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="rondeProjetSuivant" datatype="html">
+        <source>Projet suivant, <x id="titre" equiv-text="titre"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/projets/fiche/ronde/ronde-des-projets.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <note priority="1" from="description">Lien vers la fiche suivante, avec son nom</note>
       </trans-unit>
       <trans-unit id="realisationFicheInterieur" datatype="html">
         <source>À l’intérieur</source>
@@ -15619,7 +15649,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Le reflet exact|de votre métier.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">65</context>
         </context-group>
         <note priority="1" from="description">Titre écrit sur l&apos;eau en écran large, une barre entre deux lignes</note>
       </trans-unit>
@@ -15627,7 +15657,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Le reflet|exact de|votre métier.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/lieu/ouvrir-le-lieu.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">69</context>
         </context-group>
         <note priority="1" from="description">Titre écrit sur l&apos;eau au téléphone, une barre entre deux lignes</note>
       </trans-unit>
@@ -15707,7 +15737,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <source>Voir le site en anglais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/navbar/navbar.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="authErrorRequired" datatype="html">

@@ -1,14 +1,20 @@
-import { REALISATIONS } from '../../../../features/projets/realisations.data';
+import {
+  apercuDe,
+  type Realisation,
+  REALISATIONS,
+} from '../../../../features/projets/realisations.data';
 import { ambianceDuLieu } from './ambiances';
 import { DUEL_DE_CONSIGNES } from './duel-de-consignes';
 import type { RecitEnCours } from './recit-du-lieu';
-import type {
-  PodiumEnScene,
-  PointDeVue,
-  ProjetEnScene,
-  SceneDuLieu,
-  Sources,
-  TextesDeLaScene,
+import {
+  estLaRonde,
+  estUnePage,
+  type PodiumEnScene,
+  type PointDeVue,
+  type ProjetEnScene,
+  type SceneDuLieu,
+  type Sources,
+  type TextesDeLaScene,
 } from './scene/contrat-de-la-scene';
 import { creerLaScene } from './scene/scene';
 
@@ -68,20 +74,29 @@ const TEXTES: TextesDeLaScene = {
   duel: DUEL_DE_CONSIGNES,
 };
 
-const podiumDe = (lieu: string): PodiumEnScene | null => {
-  if (PROJETS_EN_SCENE.some(({ cle }) => cle === lieu)) return null;
-  const realisation = REALISATIONS.find(({ slug }) => slug === lieu);
-  if (!realisation) return null;
-  const { image, largeurDeLaCapture, hauteurDeLaCapture } = realisation;
-  return {
-    cle: lieu,
-    sources: [`${image.slice(0, image.lastIndexOf('/'))}/${LARGEUR_D_APERCU}.webp`, image],
-    ratio: largeurDeLaCapture / hauteurDeLaCapture,
-  };
-};
+const podiumDe = (realisation: Realisation): PodiumEnScene => ({
+  cle: realisation.slug,
+  sources: [apercuDe(realisation), realisation.image],
+  ratio: realisation.largeurDeLaCapture / realisation.hauteurDeLaCapture,
+});
+
+const RONDE_EN_SCENE: readonly PodiumEnScene[] = REALISATIONS.map((realisation) => ({
+  ...podiumDe(realisation),
+  sources: [apercuDe(realisation), apercuDe(realisation, 800)],
+}));
+
+const PODIUMS: ReadonlyMap<string, PodiumEnScene> = new Map(
+  REALISATIONS.filter(({ slug }) => !PROJETS_EN_SCENE.some(({ cle }) => cle === slug)).map(
+    (realisation) => [realisation.slug, podiumDe(realisation)],
+  ),
+);
 
 const pointDeVueDe = (lieu: string, recit: RecitEnCours | null): PointDeVue => {
-  if (lieu === 'accueil') return recit?.vue() ?? { chapitre: 0, passage: 0, lecture: 0 };
+  const vue = recit?.vue() ?? null;
+  if (lieu === 'accueil') {
+    return vue && !estUnePage(vue) ? vue : { chapitre: 0, passage: 0, lecture: 0 };
+  }
+  if (vue && estLaRonde(vue) && vue.fiche === lieu) return vue;
   return { page: lieu, lueur: ambianceDuLieu(lieu) };
 };
 
@@ -112,6 +127,7 @@ export async function ouvrirLeLieu(
   const scene = await creerLaScene({
     toile,
     projets: PROJETS_EN_SCENE,
+    ronde: RONDE_EN_SCENE,
     textes: TEXTES,
     calme,
     pointDeVue: () => pointDeVueDe(dernier, recit()),
@@ -124,7 +140,7 @@ export async function ouvrirLeLieu(
     affiche = lieu;
     if (lieu === null) return;
     dernier = lieu;
-    const podium = podiumDe(lieu);
+    const podium = PODIUMS.get(lieu);
     if (podium) scene.dresserLePodium(podium);
     scene.reveiller();
   };
