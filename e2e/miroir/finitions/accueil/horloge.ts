@@ -1,4 +1,5 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page, ViewportSize } from '@playwright/test';
+import { ouvrirSurLaScene } from '../../lieu/scene';
 
 interface Horloge {
   images: number;
@@ -60,4 +61,22 @@ export async function avancer(page: Page, images: number, ecart: number): Promis
     { images, ecart },
   );
   await attendreLArret(page);
+}
+
+export async function allerAuChapitre(page: Page, chapitre: Locator): Promise<void> {
+  await chapitre.evaluate((element) => {
+    const { top, height } = element.getBoundingClientRect();
+    scrollTo({ top: top + scrollY + (height - innerHeight) / 2, behavior: 'instant' });
+  });
+  await avancer(page, 20, 250);
+}
+
+export async function ouvrirEnTenantLeTemps(
+  page: Page,
+  taille: ViewportSize,
+  chemin: string,
+): Promise<void> {
+  await page.setViewportSize(taille);
+  await tenirLeTemps(page);
+  await ouvrirSurLaScene(page, chemin);
 }

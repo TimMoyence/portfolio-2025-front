@@ -1,9 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { rapportDeContraste } from '../../../../src/testing/rendu/contraste';
 import { ORDINATEUR, TELEPHONE } from '../../../vitrine/ouvrir';
-import { ouvrirSurLaScene } from '../../lieu/scene';
 import { pixels, textesTropPales } from '../reseau/fond';
-import { avancer, tenirLeTemps } from './horloge';
+import { allerAuChapitre, avancer, ouvrirEnTenantLeTemps } from './horloge';
 
 const PORTABLE = { width: 1024, height: 768 };
 const PAGES = [
@@ -44,19 +43,21 @@ const menuTropPale = async (page: Page): Promise<readonly string[]> => {
   return fonds.filter((fond) => rapportDeContraste('rgb(255, 255, 255)', fond) < 4.5);
 };
 
+const illisibles = async (page: Page): Promise<readonly string[]> => [
+  ...(await textesTropPales(page)),
+  ...(await menuTropPale(page)),
+];
+
 for (const taille of [ORDINATEUR, PORTABLE, TELEPHONE]) {
   for (const chemin of PAGES) {
     test(`QA-9 · ${chemin} à ${taille.width} px, le titre et le menu se lisent sur le quai`, async ({
       page,
     }) => {
-      await page.setViewportSize(taille);
-      await tenirLeTemps(page);
-      await ouvrirSurLaScene(page, chemin);
+      await ouvrirEnTenantLeTemps(page, taille, chemin);
       await avancer(page, 16, 250);
 
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      expect(await textesTropPales(page)).toEqual([]);
-      expect(await menuTropPale(page)).toEqual([]);
+      expect(await illisibles(page)).toEqual([]);
     });
   }
 
@@ -64,20 +65,13 @@ for (const taille of [ORDINATEUR, PORTABLE, TELEPHONE]) {
     page,
   }) => {
     test.slow();
-    await page.setViewportSize(taille);
-    await tenirLeTemps(page);
-    await ouvrirSurLaScene(page, '/');
+    await ouvrirEnTenantLeTemps(page, taille, '/');
     const chapitres = page.locator('.projet, .nom');
     await expect(chapitres).toHaveCount(5);
     for (const chapitre of await chapitres.all()) {
-      await chapitre.evaluate((element) => {
-        const { top, height } = element.getBoundingClientRect();
-        scrollTo({ top: top + scrollY + (height - innerHeight) / 2, behavior: 'instant' });
-      });
-      await avancer(page, 20, 250);
+      await allerAuChapitre(page, chapitre);
 
-      expect(await textesTropPales(page)).toEqual([]);
-      expect(await menuTropPale(page)).toEqual([]);
+      expect(await illisibles(page)).toEqual([]);
     }
   });
 }
