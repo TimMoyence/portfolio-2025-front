@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ORDINATEUR, TELEPHONE } from '../../vitrine/ouvrir';
+import { attendreLArret, tenirLeTemps } from './accueil/horloge';
 import { ouvrirSurLaScene } from '../lieu/scene';
 
 const PRESQUE_BLANC = 185;
@@ -8,7 +9,7 @@ const lignesBlanches = async (
   page: Page,
   basDuTitre: number,
 ): Promise<{ premiere: number; derniere: number }> => {
-  const image = (await page.screenshot()).toString('base64');
+  const image = (await page.screenshot({ animations: 'disabled' })).toString('base64');
   return page.evaluate(
     async ({ image, seuil, bas }) => {
       const vue = await createImageBitmap(
@@ -33,33 +34,10 @@ const lignesBlanches = async (
   );
 };
 
-declare global {
-  interface Window {
-    imagesDeLaScene: number;
-  }
-}
-
 const ouvrirEtFiger = async (page: Page, images: number, ecart: number): Promise<void> => {
-  await page.addInitScript(
-    ({ images, ecart }) => {
-      const demander = window.requestAnimationFrame.bind(window);
-      let instant = 0;
-      window.imagesDeLaScene = 0;
-      window.requestAnimationFrame = (jouer) =>
-        demander(() => {
-          if (window.imagesDeLaScene >= images) return;
-          const avant = window.temoinDeLaScene.dessins;
-          instant = Math.max(instant + ecart, performance.now());
-          jouer(instant);
-          if (window.temoinDeLaScene.dessins > avant) window.imagesDeLaScene += 1;
-        });
-    },
-    { images, ecart },
-  );
+  await tenirLeTemps(page, images, ecart);
   await ouvrirSurLaScene(page, '/');
-  await page.waitForFunction((images) => window.imagesDeLaScene >= images, images, {
-    polling: 100,
-  });
+  await attendreLArret(page);
 };
 
 test.describe('QA-6 · le grand titre se lit jusqu’à sa dernière ligne', () => {

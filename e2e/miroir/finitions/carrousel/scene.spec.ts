@@ -9,6 +9,7 @@ import {
   ouvrirSurLaScene,
   positions,
 } from '../../lieu/scene';
+import { avancer, tenirLeTemps } from '../accueil/horloge';
 import { textesTropPales } from '../reseau/fond';
 import { allerALaRonde, apres, ouvrirLaRondeEnScene, ronde, slugAuMilieu } from './file';
 
@@ -81,9 +82,19 @@ const ressemblance = async (page: Page, slug: string, decalage: number): Promise
   );
 };
 
-const exigerLEcranSousLeLien = async (page: Page, slug: string): Promise<void> => {
+const exigerLEcranSousLeLien = async (
+  page: Page,
+  slug: string,
+  laisserVivre?: () => Promise<void>,
+): Promise<void> => {
   await expect
-    .poll(() => ressemblance(page, slug, 0), { timeout: 15_000, message: slug })
+    .poll(
+      async () => {
+        await laisserVivre?.();
+        return ressemblance(page, slug, 0);
+      },
+      { timeout: 15_000, message: slug },
+    )
     .toBeGreaterThan(0.8);
   const juste = await ressemblance(page, slug, 0);
   for (const decalage of [-6, 6]) {
@@ -96,10 +107,11 @@ for (const viewport of [ORDINATEUR, TELEPHONE]) {
     page,
   }) => {
     test.slow();
+    await tenirLeTemps(page);
     await ouvrirLaRondeEnScene(page, viewport);
-    await exigerLEcranSousLeLien(page, 'maria-naumenko');
+    await exigerLEcranSousLeLien(page, 'maria-naumenko', () => avancer(page, 4, 250));
     await page.evaluate(() => scrollBy({ top: -90, behavior: 'instant' }));
-    await exigerLEcranSousLeLien(page, 'maria-naumenko');
+    await exigerLEcranSousLeLien(page, 'maria-naumenko', () => avancer(page, 4, 250));
 
     expect(await textesTropPales(page)).toEqual([]);
     await expect(ronde(page).locator('img')).toHaveCount(0);

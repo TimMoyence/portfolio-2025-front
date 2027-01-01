@@ -45,6 +45,10 @@
 
 .lecon .fixe::before {
   height: 100%;
+
+  @media (min-width: 861px) {
+    @include lecture.voile(100%, 0.92);
+  }
 }
 
 .titre {
