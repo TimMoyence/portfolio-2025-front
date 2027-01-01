@@ -42,7 +42,7 @@ export class ProjetsComponent {
     { texte: '.' },
   ];
 
-  protected readonly heroLead = $localize`:@@projetsHeroLead:Chaque projet part d'un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.`;
+  protected readonly heroLead = $localize`:@@projetsHeroLead:Chaque projet part d’un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.`;
 
   protected readonly familles = FAMILLES_DE_REALISATIONS.map((famille) => ({
     ...famille,
@@ -63,11 +63,11 @@ export class ProjetsComponent {
     },
     {
       title: $localize`:@@projetsMethodStep3Title:Éprouver`,
-      desc: $localize`:@@projetsMethodStep3Desc:Confronter à l'usage, mesurer, ajuster.`,
+      desc: $localize`:@@projetsMethodStep3Desc:Confronter à l’usage, mesurer, ajuster.`,
     },
     {
       title: $localize`:@@projetsMethodStep4Title:Faire durer`,
-      desc: $localize`:@@projetsMethodStep4Desc:L'outil grandit avec vous.`,
+      desc: $localize`:@@projetsMethodStep4Desc:L’outil grandit avec vous.`,
     },
   ];
 

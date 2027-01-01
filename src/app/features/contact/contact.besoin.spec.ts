@@ -97,9 +97,9 @@ describe('REC-12 · le contact s ouvre sur le besoin du visiteur', () => {
   it('REC-12 · le lien d accès l emporte sur ?besoin= et préremplit le message', async () => {
     const composant = await ouvrir('/contact?reason=access&app=teacher&besoin=creer');
 
-    expect(besoinAffiche()).toBe("Demande d'accès application");
-    expect(optionsDuBesoin()).toEqual([...BESOINS, "Demande d'accès application"]);
-    expect(composant.contactForm.message).toContain("l'espace formateur");
+    expect(besoinAffiche()).toBe('Demande d’accès application');
+    expect(optionsDuBesoin()).toEqual([...BESOINS, 'Demande d’accès application']);
+    expect(composant.contactForm.message).toContain('l’espace formateur');
   });
 
   it('REC-12 · un nouveau ?besoin= change le besoin et garde le message saisi', async () => {

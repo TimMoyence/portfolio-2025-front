@@ -1,7 +1,7 @@
 <app-auth-shell>
   <div aside class="auth-aside-mid">
     @if (isTabActive('sign-up')) {
-      <h2 i18n="@@authAsideRegisterTitle">Un compte, <em>tout l'écosystème</em> Asili.</h2>
+      <h2 i18n="@@authAsideRegisterTitle">Un compte, <em>tout l’écosystème</em> Asili.</h2>
       <p i18n="@@authAsideRegisterSub">
         Créez votre espace pour accéder aux formations et à votre profil.
       </p>
@@ -40,7 +40,7 @@
       [attr.tabindex]="isTabActive('sign-up') ? 0 : -1"
       (click)="selectTab('sign-up')"
     >
-      <span i18n="auth.tabs.signup|Signup tab label@@authTabSignup">S'inscrire</span>
+      <span i18n="auth.tabs.signup|Signup tab label@@authTabSignup">S’inscrire</span>
     </button>
   </div>
 
@@ -164,7 +164,7 @@
               "
             />
             <span i18n="@@authAcceptTerms">
-              J'accepte les
+              J’accepte les
               <a routerLink="/terms" class="auth-link">conditions</a> &amp; la
               <a routerLink="/privacy" class="auth-link">confidentialité</a>
             </span>

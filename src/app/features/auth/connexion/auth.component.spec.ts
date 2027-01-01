@@ -397,7 +397,7 @@ describe('AuthComponent', () => {
 
       connecterParGoogle();
 
-      expect(component.loginErrorMessage).toBe("Échec de l'authentification Google.");
+      expect(component.loginErrorMessage).toBe('Échec de l’authentification Google.');
     });
 
     it('dit un refus de Google par le message localisé, jamais par le texte servi', async () => {
@@ -410,7 +410,7 @@ describe('AuthComponent', () => {
 
       connecterParGoogle();
 
-      expect(component.loginErrorMessage).toBe("Échec de l'authentification Google.");
+      expect(component.loginErrorMessage).toBe('Échec de l’authentification Google.');
     });
 
     async function echouerParGoogle(erreur: unknown, context: 'sign-up' | 'log-in'): Promise<void> {
@@ -425,7 +425,7 @@ describe('AuthComponent', () => {
         'sign-up',
       );
 
-      expect(component.signupErrorMessage).toBe("Échec de l'authentification Google.");
+      expect(component.signupErrorMessage).toBe('Échec de l’authentification Google.');
       expect(component.loginErrorMessage).toBeUndefined();
     });
 

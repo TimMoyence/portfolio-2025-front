@@ -319,7 +319,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
               role="alert"
               i18n="presentateur.ouvertureEchec|@@presentateurOuvertureEchec"
             >
-              La séance n'a pas pu être ouverte. Vérifiez la connexion, puis réessayez.
+              La séance n’a pas pu être ouverte. Vérifiez la connexion, puis réessayez.
             </p>
           }
         }
@@ -343,7 +343,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
               role="alert"
               i18n="presentateur.repriseEchec|@@presentateurRepriseEchec"
             >
-              La séance n'a pas pu être reprise. Vérifiez la connexion, puis réessayez.
+              La séance n’a pas pu être reprise. Vérifiez la connexion, puis réessayez.
             </p>
           }
           <button
@@ -415,7 +415,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
             role="alert"
             i18n="presentateur.derouleEchec|@@presentateurDerouleEchec"
           >
-            Le déroulé de la séance n'a pas pu être chargé.
+            Le déroulé de la séance n’a pas pu être chargé.
           </p>
           <button
             type="button"
@@ -696,7 +696,7 @@ const ECRAN_DE_RAPPEL = 'fp-spaced';
             role="alert"
             i18n="presentateur.echec|@@presentateurEchec"
           >
-            La dernière commande n'est pas passée. Vérifiez la connexion, puis réessayez.
+            La dernière commande n’est pas passée. Vérifiez la connexion, puis réessayez.
           </p>
         }
       }

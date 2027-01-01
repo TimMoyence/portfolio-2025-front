@@ -78,7 +78,7 @@ describe('VIT2-10 · l accueil montre le portrait de la page Tim, servi à sa la
     variantesDeLargeur('/assets/images/portrait', 1000),
     '1000',
     '1145',
-    "Tim Moyence, fondateur d'Asili Design",
+    'Tim Moyence, fondateur d’Asili Design',
   ];
   const pages: readonly {
     titre: string;

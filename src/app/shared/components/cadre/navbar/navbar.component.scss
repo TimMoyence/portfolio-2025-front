@@ -26,6 +26,15 @@
   background: none;
 }
 
+:host(.sur-l-eau) .asili-nav:not(.sur-pied, .sur-papier, .sur-du-texte, .ouvert)::before {
+  position: absolute;
+  inset: 0 0 -60%;
+  z-index: -1;
+  background: linear-gradient(rgb(4 7 12 / 0.62) 42%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
 .asili-nav.sur-papier {
   --contour-focus: var(--ink);
   background: var(--givre);

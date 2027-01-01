@@ -10,6 +10,7 @@
 
 .vue {
   position: relative;
+  overflow-x: clip;
 }
 
 .ouverture {
@@ -89,9 +90,12 @@
   }
 }
 
-.ouverture .dit,
-.nom .dit {
+.ouverture .dit {
   width: min(100%, 40rem);
+}
+
+.nom .dit {
+  width: min(100%, 52rem);
 }
 
 .lecon .dit {
@@ -100,6 +104,14 @@
 
 .projet .dit p {
   margin-top: 20px;
+}
+
+.projet .dit::before {
+  @include lecture.halo(-80% -65% -45%);
+}
+
+.nom .dit::before {
+  @include lecture.halo(-30% -15%);
 }
 
 .dit h2 {

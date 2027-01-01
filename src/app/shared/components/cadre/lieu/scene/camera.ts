@@ -74,7 +74,7 @@ export const etapesDuRecit = (stations: Stations, cadre: Cadre): readonly Etape[
     { x: 0, z: reculer(5.5, 7.9, Math.max(12.5, reculDuTitre(cadre))) },
     ...stations.projets.map((projet) => etapeDuProjet(projet, cadre)),
     { x: 0, z: PROFONDEUR_DU_DUEL + reculer(2.8, 6.1, 8.8) + (cadre.etroit ? 0.5 : 0) },
-    { x: 0, z: PROFONDEUR_DU_NOM + reculer(5.4, 7.2, 11) },
+    { x: 0, z: PROFONDEUR_DU_NOM + reculer(5.4, 9.4, 15) },
   ];
 };
 
@@ -84,12 +84,15 @@ const poseDuProjet = (projet: ProjetDresse, cadre: Cadre, lueur: number): Pose =
     Math.max(recul(largeur, cadre), 2.7 / cadre.tangente);
   const commun = { y: HAUTEUR_DES_YEUX, tour: 0, lueur };
   if (projet.trio) {
-    return { ...commun, x: projet.x - (etroit ? 0 : 2), z: projet.z + reculer(3.3) + 0.5 };
+    return {
+      ...commun,
+      x: projet.x - (etroit ? 0 : 2),
+      z: projet.z + reculer(etroit ? 3.3 : 4.9) + 0.5,
+    };
   }
-  const decalage = projet.cote > 0 ? 2 : 0.9;
   return {
     ...commun,
-    x: projet.x - (etroit ? 0 : decalage),
+    x: projet.x - (etroit ? 0 : 2),
     z: projet.z + reculer(etroit ? 3 : 4.3) + 1,
   };
 };
@@ -135,7 +138,9 @@ export const poseDe = (
     return {
       x: cadre.etroit ? 0 : -2.1,
       y: HAUTEUR_DES_YEUX,
-      z: PROFONDEUR_DU_PODIUM + Math.max(recul(3.1, cadre), 2.7 / cadre.tangente),
+      z:
+        PROFONDEUR_DU_PODIUM +
+        Math.max(recul(cadre.etroit ? 3.1 : 4.9, cadre), 2.7 / cadre.tangente),
       tour: 0,
       lueur: vue.lueur,
     };

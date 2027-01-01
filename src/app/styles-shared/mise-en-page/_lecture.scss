@@ -110,3 +110,17 @@
   );
   content: '';
 }
+
+@mixin halo($bords) {
+  position: absolute;
+  inset: $bords;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(4 7 12 / 0.68) 56%,
+    rgb(4 7 12 / 0.3) 78%,
+    transparent
+  );
+  content: '';
+  pointer-events: none;
+}

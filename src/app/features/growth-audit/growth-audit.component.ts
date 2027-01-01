@@ -186,9 +186,9 @@ export class GrowthAuditComponent implements OnInit, OnDestroy {
       $localize`:@@auditFormConfirmationEnvoyee:Vérifiez votre boîte e-mail\u00a0: le diagnostic démarre dès que vous ouvrez le lien de confirmation reçu, valable ${heures}:heures: heures.`,
     confirmee: $localize`:@@auditFormConfirmee:Adresse confirmée\u00a0! L’analyse est lancée, votre diagnostic relu arrive sous 24 h.`,
     lienDeConfirmationRefuse: $localize`:@@auditFormLienDeConfirmationRefuse:Ce lien de confirmation est invalide ou a expiré\u00a0: refaites la demande de diagnostic.`,
-    error: $localize`:audit.form.error@@auditFormError:Impossible d'envoyer la demande. Réessayez dans un instant.`,
+    error: $localize`:audit.form.error@@auditFormError:Impossible d’envoyer la demande. Réessayez dans un instant.`,
     champsAVerifier: $localize`:contact.form.error.invalid@@contactFormErrorInvalid:Merci de vérifier les champs en rouge.`,
-    rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J'accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
+    rgpdLabel: $localize`:audit.form.rgpdLabel@@auditFormRgpdLabel:J’accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir <a href="/fr/privacy" class="underline">politique de confidentialité</a>).`,
     rgpdError: $localize`:audit.form.rgpdError@@auditFormRgpdError:Votre consentement est obligatoire pour lancer le diagnostic.`,
   };
 

@@ -44,7 +44,7 @@ test.describe('PRV-5 · rien n est promis qui ne soit montré', () => {
   for (const [slug, fr, en] of [
     [
       'gestion-de-chais',
-      "L'outil est en production : chaque mouvement se retrouve lot par lot.",
+      'L’outil est en production : chaque mouvement se retrouve lot par lot.',
       'The tool is in production: every movement can be traced batch by batch.',
     ],
     [
@@ -54,17 +54,17 @@ test.describe('PRV-5 · rien n est promis qui ne soit montré', () => {
     ],
     [
       'atlanticbike',
-      "Le nouveau site est en ligne : la réservation s'y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.",
+      'Le nouveau site est en ligne : la réservation s’y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.',
       'The new site is live: customers can book at any hour, and the old addresses lead to the new pages.',
     ],
     [
       'portail-eg',
-      "Le portail réunit chaque dossier au même endroit et laisse à l'expert ce qui demande son jugement.",
+      'Le portail réunit chaque dossier au même endroit et laisse à l’expert ce qui demande son jugement.',
       'The portal brings every file together in one place and leaves the expert what calls for their judgement.',
     ],
     [
       'zenfirst-renta',
-      "L'outil montre d'où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.",
+      'L’outil montre d’où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.',
       'The tool shows where each result comes from, and the calculation can evolve without starting over.',
     ],
   ]) {

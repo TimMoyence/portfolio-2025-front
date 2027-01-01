@@ -7,6 +7,7 @@
 
 .hero {
   position: relative;
+  overflow-x: clip;
   display: flex;
   align-items: flex-end;
   min-height: 100svh;
@@ -29,13 +30,20 @@
 }
 
 .hero-texte {
+  position: relative;
   width: 100%;
   color: #fff;
+
+  @media (min-width: 861px) {
+    &::before {
+      @include lecture.halo(-90% 25% -45% -35%);
+    }
+  }
 }
 
 h1 {
   margin-left: -0.03em;
-  font-size: clamp(3.75rem, 9.4vw, 10.25rem);
+  font-size: var(--corps-du-titre, clamp(3.75rem, 9.4vw, 10.25rem));
   line-height: 0.94;
   letter-spacing: -0.02em;
   color: #fff;
@@ -45,6 +53,10 @@ h1 {
   &:focus {
     outline: none;
   }
+}
+
+:is(.hero--courte, .hero--longue) .hero-texte::before {
+  right: -5%;
 }
 
 .hero--longue h1 {
@@ -135,6 +147,14 @@ p {
     @include lecture.titre-etroit(4rem, 2.6875rem, 2.375rem);
   }
 
+  .hero-texte::before {
+    position: absolute;
+    inset: -3rem calc(-1 * var(--marge)) 0;
+    z-index: -1;
+    background: linear-gradient(transparent, rgb(4 7 12 / 0.5) 3rem);
+    content: '';
+  }
+
   .hero::before {
     height: 72%;
     background: linear-gradient(transparent, rgb(4 7 12 / 0.84) 62%);
@@ -147,7 +167,8 @@ p {
     mask: none;
   }
 
-  .hero::before {
+  .hero::before,
+  .hero-texte::before {
     display: none;
   }
 

@@ -1835,7 +1835,7 @@ describe('QP-08 · aucune brique révélée ne dépasse sa colonne à 390, sur t
 
   for (const { code, pupitre, publics } of COURS_MESURES) {
     it(
-      `QP-08 · ${code} · au téléphone, rien ne dépasse la carte et aucun mot n'est coupé : écran servi, option la plus longue choisie, puis corrigé révélé`,
+      `QP-08 · ${code} · au téléphone, rien ne dépasse la carte et aucun mot n’est coupé : écran servi, option la plus longue choisie, puis corrigé révélé`,
       async () => {
         const constater = (monte: EcranCadre): string[] => [
           ...horsDeLaCarteEnLargeur(monte),

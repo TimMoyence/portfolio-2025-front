@@ -230,7 +230,7 @@ test.describe('FOR-2 · les conditions se lisent avant d être acceptées', () =
     await expect(page.locator('input[name="terms"]')).not.toBeChecked();
     await page
       .getByText('J’accepte les')
-      .or(page.getByText("J'accepte les"))
+      .or(page.getByText('J’accepte les'))
       .click({
         position: { x: 4, y: 8 },
       });

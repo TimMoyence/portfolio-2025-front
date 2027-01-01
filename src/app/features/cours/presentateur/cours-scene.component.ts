@@ -220,7 +220,7 @@ function ecranProjete(ecran: EcranDeroule): EcranContent {
           role="alert"
           i18n="scene.echec|@@sceneEchec"
         >
-          La projection n'a pas pu être affichée.
+          La projection n’a pas pu être affichée.
         </p>
       }
     }

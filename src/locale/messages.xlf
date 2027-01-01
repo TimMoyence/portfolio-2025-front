@@ -324,24 +324,24 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundDescription" datatype="html">
-        <source> La page que vous cherchez a peut-être été déplacée, ou n&apos;a jamais existé. Mais les projets utiles, eux, continuent. </source>
+        <source> La page que vous cherchez a peut-être été déplacée, ou n’a jamais existé. Mais les projets utiles, eux, continuent. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
           <context context-type="linenumber">7,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundCta" datatype="html">
-        <source> Retour à l&apos;accueil <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;arrow&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <source>Retour à l’accueil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
-          <context context-type="linenumber">12,14</context>
+          <context context-type="linenumber">11,12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundCtaProjects" datatype="html">
         <source> Voir mes travaux </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/not-found/not-found.component.html</context>
-          <context context-type="linenumber">15,18</context>
+          <context context-type="linenumber">12,15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyHeroTitle" datatype="html">
@@ -359,7 +359,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPrincipeBody" datatype="html">
-        <source> La même exigence guide notre rapport à vos données que notre travail : <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>clarté et sobriété<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. On ne collecte que ce qui est utile, on l&apos;explique simplement, et on ne le partage pas pour de la publicité. </source>
+        <source> La même exigence guide notre rapport à vos données que notre travail : <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>clarté et sobriété<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. On ne collecte que ce qui est utile, on l’explique simplement, et on ne le partage pas pour de la publicité. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">8,12</context>
@@ -401,28 +401,28 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCollecteTechnique" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données techniques de la demande<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : l&apos;adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d&apos;audit. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données techniques de la demande<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), enregistrés avec chaque message de contact et chaque demande d’audit. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">32,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCollecteSecurite" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données de sécurité<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l&apos;adresse IP, le navigateur (user-agent) et une empreinte non réversible de l&apos;email saisi, inscrits au journal du serveur ; l&apos;adresse IP et le navigateur d&apos;une requête jugée suspecte. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données de sécurité<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : à chaque événement de connexion ou de sécurité de votre compte, réussi ou non, l’adresse IP, le navigateur (user-agent) et une empreinte non réversible de l’email saisi, inscrits au journal du serveur ; l’adresse IP et le navigateur d’une requête jugée suspecte. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">37,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCollecteJournal" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Journal d&apos;accès<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : pour chaque requête adressée au serveur, l&apos;adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Journal d’accès<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : pour chaque requête adressée au serveur, l’adresse IP, le navigateur (user-agent) et la page de provenance (referer), inscrits au journal du serveur. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">43,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCollecteSeances" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données des séances de cours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le prénom, le nom et l&apos;adresse email saisis pour rejoindre une séance ; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d&apos;énigme, vos scores et votre progression par notion ; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Données des séances de cours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le prénom, le nom et l’adresse email saisis pour rejoindre une séance ; vos réponses aux questions, avec leur durée, et aux sondages, vos productions, vos tentatives d’énigme, vos scores et votre progression par notion ; le relevé des incidents survenus pendant la séance (onglet masqué, fenêtre quittée, tentative de copier, tentative de coller, menu contextuel ouvert, raccourci bloqué, outils de développement soupçonnés, page quittée ou rechargée, réponse trop rapide), avec leur heure et leur contexte, que le formateur voit dans la synthèse de la séance. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">48,54</context>
@@ -436,7 +436,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCollecteItem3" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Mesure d&apos;audience<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : aucune pour l&apos;instant, le site ne collecte aucune statistique de navigation. Seule exception : les formations comptent, par jour et par question, les cas refaits et les réponses justes avant et après, sans savoir de qui il s’agit. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Mesure d’audience<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : aucune pour l’instant, le site ne collecte aucune statistique de navigation. Seule exception : les formations comptent, par jour et par question, les cas refaits et les réponses justes avant et après, sans savoir de qui il s’agit. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">61,64</context>
@@ -464,14 +464,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyUsageSeances" datatype="html">
-        <source> Suivre vos apprentissages pendant et après une séance de cours, et garantir l&apos;intégrité d&apos;une évaluation. </source>
+        <source> Suivre vos apprentissages pendant et après une séance de cours, et garantir l’intégrité d’une évaluation. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">75,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyUsageItem2" datatype="html">
-        <source>Vous envoyer le rapport d&apos;audit demandé.</source>
+        <source>Vous envoyer le rapport d’audit demandé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">78,79</context>
@@ -520,7 +520,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyBaseBody" datatype="html">
-        <source> Le traitement repose, selon les cas, sur l&apos;exécution d&apos;un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
+        <source> Le traitement repose, selon les cas, sur l’exécution d’un contrat (votre achat), votre consentement (newsletter), ou notre intérêt légitime (correction des ateliers, sécurité et bon fonctionnement du site). </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">101,105</context>
@@ -534,7 +534,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPartageBody" datatype="html">
-        <source> Nous ne vendons ni ne louons vos données. Elles peuvent être traitées par des prestataires techniques de confiance (hébergement, paiement, envoi d&apos;emails), strictement pour fournir le service, et situés dans l&apos;Union européenne autant que possible. </source>
+        <source> Nous ne vendons ni ne louons vos données. Elles peuvent être traitées par des prestataires techniques de confiance (hébergement, paiement, envoi d’emails), strictement pour fournir le service, et situés dans l’Union européenne autant que possible. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">110,114</context>
@@ -562,7 +562,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyConservationTechnique" datatype="html">
-        <source> L&apos;adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d&apos;audit sont effacés 6 mois après ; les sauvegardes de la base, gardées 6 mois au plus, peuvent les contenir jusque-là. Les journaux du serveur tournent et n&apos;en gardent que les dernières requêtes. </source>
+        <source> L’adresse IP, le navigateur et la page de provenance enregistrés avec un message de contact ou une demande d’audit sont effacés 6 mois après ; les sauvegardes de la base, gardées 6 mois au plus, peuvent les contenir jusque-là. Les journaux du serveur tournent et n’en gardent que les dernières requêtes. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">130,135</context>
@@ -576,7 +576,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyDroitsBody" datatype="html">
-        <source> Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de portabilité et d&apos;opposition sur vos données. </source>
+        <source> Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, de portabilité et d’opposition sur vos données. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">140,144</context>
@@ -646,35 +646,35 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCookiesBody" datatype="html">
-        <source> Ce site n&apos;utilise que des cookies et un stockage local strictement nécessaires à son fonctionnement. Aucun ne mesure votre audience ni ne sert à la publicité : ils ne demandent donc pas votre consentement. </source>
+        <source> Ce site n’utilise que des cookies et un stockage local strictement nécessaires à son fonctionnement. Aucun ne mesure votre audience ni ne sert à la publicité : ils ne demandent donc pas votre consentement. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">168,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCookiesSession" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Session du compte<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : un cookie sécurisé, illisible par les scripts, garde votre connexion à l&apos;espace formateur pendant 30 jours au plus. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Session du compte<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : un cookie sécurisé, illisible par les scripts, garde votre connexion à l’espace formateur pendant 30 jours au plus. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">174,176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCookiesSeance" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Séance de cours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste garde votre identité de séance (prénom, nom, e-mail et secret qui vous rend votre place), vos brouillons et les réponses en attente de réseau jusqu&apos;à la fin de la séance ; si vous quittez la page avant, votre identité s&apos;efface au plus tard 12 heures après votre dernière action. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Séance de cours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste garde votre identité de séance (prénom, nom, e-mail et secret qui vous rend votre place), vos brouillons et les réponses en attente de réseau jusqu’à la fin de la séance ; si vous quittez la page avant, votre identité s’efface au plus tard 12 heures après votre dernière action. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">178,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCookiesBandeau" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Bandeau d&apos;information<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste retient que vous l&apos;avez lu, jusqu&apos;à la prochaine mise à jour de cette politique. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Bandeau d’information<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste retient que vous l’avez lu, jusqu’à la prochaine mise à jour de cette politique. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">184,186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyCookiesProgression" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Progression des formations<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste garde l&apos;étape atteinte, vos réponses, vos décisions et le résultat de chaque critère, jamais le texte de vos ateliers, jusqu’à « Tout effacer », en bas du bilan de chaque formation. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Progression des formations<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : le poste garde l’étape atteinte, vos réponses, vos décisions et le résultat de chaque critère, jamais le texte de vos ateliers, jusqu’à « Tout effacer », en bas du bilan de chaque formation. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/privacy/privacy.component.html</context>
           <context context-type="linenumber">188,190</context>
@@ -788,7 +788,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsEditeurBody3" datatype="html">
-        <source>. L&apos;hébergement est assuré par un prestataire situé dans l&apos;Union européenne.</source>
+        <source>. L’hébergement est assuré par un prestataire situé dans l’Union européenne.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">16,19</context>
@@ -802,7 +802,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsObjetBody1" datatype="html">
-        <source> Les présentes conditions régissent l&apos;utilisation du site et l&apos;accès aux prestations proposées : services de développement et de conseil, formations en ligne et ressources gratuites. </source>
+        <source> Les présentes conditions régissent l’utilisation du site et l’accès aux prestations proposées : services de développement et de conseil, formations en ligne et ressources gratuites. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">24,27</context>
@@ -823,7 +823,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsServicesBody1" datatype="html">
-        <source> Les <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>services<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> (interventions, projets, accompagnement) font l&apos;objet d&apos;un cadrage et d&apos;un devis spécifiques, établis après échange. Aucun engagement n&apos;est pris sans accord écrit mutuel. </source>
+        <source> Les <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>services<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> (interventions, projets, accompagnement) font l’objet d’un cadrage et d’un devis spécifiques, établis après échange. Aucun engagement n’est pris sans accord écrit mutuel. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">37,40</context>
@@ -837,14 +837,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsServicesItem1" datatype="html">
-        <source> L&apos;accès aux contenus est strictement personnel et non transférable. </source>
+        <source> L’accès aux contenus est strictement personnel et non transférable. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">47,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="termsServicesItem2" datatype="html">
-        <source> Les ressources gratuites (formations, audit) sont fournies en l&apos;état, à titre informatif. </source>
+        <source> Les ressources gratuites (formations, audit) sont fournies en l’état, à titre informatif. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">50,53</context>
@@ -858,7 +858,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsPaiementBody1" datatype="html">
-        <source> Les formations premium sont réglées en paiement unique, sécurisé. L&apos;accès est ouvert dès confirmation du règlement et reste disponible sans limite de durée, sauf cas de force majeure. </source>
+        <source> Les formations premium sont réglées en paiement unique, sécurisé. L’accès est ouvert dès confirmation du règlement et reste disponible sans limite de durée, sauf cas de force majeure. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">58,61</context>
@@ -879,7 +879,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsRetractationBody" datatype="html">
-        <source> Conformément à la réglementation applicable, vous disposez d&apos;un délai de <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>14 jours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour vous rétracter d&apos;un achat de formation, sans avoir à vous justifier. </source>
+        <source> Conformément à la réglementation applicable, vous disposez d’un délai de <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>14 jours<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour vous rétracter d’un achat de formation, sans avoir à vous justifier. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">70,74</context>
@@ -900,14 +900,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsProprieteBody1" datatype="html">
-        <source> L&apos;ensemble des contenus du site — textes, visuels, code, supports de formation — est protégé par le droit de la propriété intellectuelle. Toute reproduction ou diffusion non autorisée est interdite. </source>
+        <source> L’ensemble des contenus du site — textes, visuels, code, supports de formation — est protégé par le droit de la propriété intellectuelle. Toute reproduction ou diffusion non autorisée est interdite. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">83,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="termsProprieteBody2" datatype="html">
-        <source> L&apos;accès à une formation vous confère un droit d&apos;usage personnel, et non un droit de revente ou de rediffusion. </source>
+        <source> L’accès à une formation vous confère un droit d’usage personnel, et non un droit de revente ou de rediffusion. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">88,91</context>
@@ -928,14 +928,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsResponsabiliteBody1" datatype="html">
-        <source> Asili Design met tout en œuvre pour fournir des contenus fiables et à jour. Les résultats d&apos;une formation ou d&apos;un audit dépendent toutefois de leur mise en application par chacun ; aucune garantie de résultat chiffré n&apos;est donnée. </source>
+        <source> Asili Design met tout en œuvre pour fournir des contenus fiables et à jour. Les résultats d’une formation ou d’un audit dépendent toutefois de leur mise en application par chacun ; aucune garantie de résultat chiffré n’est donnée. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">100,104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="termsResponsabiliteBody2" datatype="html">
-        <source> Le site peut contenir des liens vers des ressources externes, sur lesquelles nous n&apos;exerçons aucun contrôle. </source>
+        <source> Le site peut contenir des liens vers des ressources externes, sur lesquelles nous n’exerçons aucun contrôle. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/annexes/terms/terms.component.html</context>
           <context context-type="linenumber">105,110</context>
@@ -1427,7 +1427,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="authAsideRegisterTitle" datatype="html">
-        <source>Un compte, <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>tout l&apos;écosystème<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/> Asili.</source>
+        <source>Un compte, <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>tout l’écosystème<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/> Asili.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/connexion/auth.component.html</context>
           <context context-type="linenumber">4,5</context>
@@ -1471,7 +1471,7 @@
         <note priority="1" from="meaning">auth.tabs.login</note>
       </trans-unit>
       <trans-unit id="authTabSignup" datatype="html">
-        <source>S&apos;inscrire</source>
+        <source>S’inscrire</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/connexion/auth.component.html</context>
           <context context-type="linenumber">43,47</context>
@@ -1550,7 +1550,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="authAcceptTerms" datatype="html">
-        <source> J&apos;accepte les <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; class=&quot;auth-link&quot;&gt;"/>conditions<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> &amp; la <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/privacy&quot; class=&quot;auth-link&quot;&gt;"/>confidentialité<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <source> J’accepte les <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; class=&quot;auth-link&quot;&gt;"/>conditions<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> &amp; la <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/privacy&quot; class=&quot;auth-link&quot;&gt;"/>confidentialité<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/connexion/auth.component.html</context>
           <context context-type="linenumber">167,170</context>
@@ -1768,7 +1768,7 @@
         <note priority="1" from="meaning">auth.login.success</note>
       </trans-unit>
       <trans-unit id="authGoogleNotConfigured" datatype="html">
-        <source>L&apos;authentification Google n&apos;est pas configurée.</source>
+        <source>L’authentification Google n’est pas configurée.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/connexion/auth.component.ts</context>
           <context context-type="linenumber">323</context>
@@ -1784,7 +1784,7 @@
         <note priority="1" from="description">auth.google.loadError</note>
       </trans-unit>
       <trans-unit id="authGoogleError" datatype="html">
-        <source>Échec de l&apos;authentification Google.</source>
+        <source>Échec de l’authentification Google.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/connexion/auth.component.ts</context>
           <context context-type="linenumber">352</context>
@@ -1880,7 +1880,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="authForgotErrorGeneric" datatype="html">
-        <source>Impossible d&apos;envoyer le lien pour le moment.</source>
+        <source>Impossible d’envoyer le lien pour le moment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/auth/mot-de-passe-oublie/forgot-password.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2141,7 +2141,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormTerms" datatype="html">
-        <source>J&apos;accepte les <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;"/>conditions<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <source>J’accepte les <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;"/>conditions<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.html</context>
           <context context-type="linenumber">199,201</context>
@@ -2169,7 +2169,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactFormSubjectAccess" datatype="html">
-        <source>Demande d&apos;accès application</source>
+        <source>Demande d’accès application</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
           <context context-type="linenumber">56</context>
@@ -2309,14 +2309,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactFaq4A" datatype="html">
-        <source>Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d&apos;appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.</source>
+        <source>Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d’appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
           <context context-type="linenumber">127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactAccessAppTeacher" datatype="html">
-        <source>l&apos;espace formateur</source>
+        <source>l’espace formateur</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
           <context context-type="linenumber">179</context>
@@ -2324,7 +2324,7 @@
         <note priority="1" from="description">contact.access.app.teacher</note>
       </trans-unit>
       <trans-unit id="contactAccessAppGeneric" datatype="html">
-        <source>l&apos;application <x id="app" equiv-text="normalizedApp"/></source>
+        <source>l’application <x id="app" equiv-text="normalizedApp"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
           <context context-type="linenumber">181</context>
@@ -2332,7 +2332,7 @@
         <note priority="1" from="description">contact.access.app.generic</note>
       </trans-unit>
       <trans-unit id="contactAccessMessage" datatype="html">
-        <source>Bonjour Tim, je souhaite un accès à <x id="appLabel" equiv-text="appLabel"/> . Pouvez-vous m&apos;expliquer les modalités ? Merci.</source>
+        <source>Bonjour Tim, je souhaite un accès à <x id="appLabel" equiv-text="appLabel"/> . Pouvez-vous m’expliquer les modalités ? Merci.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/contact/contact.component.ts</context>
           <context context-type="linenumber">186</context>
@@ -2899,7 +2899,7 @@
         <note priority="1" from="meaning">synthese.mailNonParti</note>
       </trans-unit>
       <trans-unit id="syntheseVide" datatype="html">
-        <source> Aucun participant n&apos;a rejoint cette séance. </source>
+        <source> Aucun participant n’a rejoint cette séance. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts</context>
           <context context-type="linenumber">87,89</context>
@@ -2982,7 +2982,7 @@
         <note priority="1" from="meaning">synthese.avancement</note>
       </trans-unit>
       <trans-unit id="syntheseSansReponse" datatype="html">
-        <source> N&apos;a répondu à aucune question </source>
+        <source> N’a répondu à aucune question </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts</context>
           <context context-type="linenumber">179,181</context>
@@ -3062,7 +3062,7 @@
         <note priority="1" from="meaning">synthese.effacee</note>
       </trans-unit>
       <trans-unit id="syntheseEchec" datatype="html">
-        <source> La synthèse n&apos;a pas pu être lue. Rechargez la page, puis réessayez. </source>
+        <source> La synthèse n’a pas pu être lue. Rechargez la page, puis réessayez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/bilan/cours-synthese.component.ts</context>
           <context context-type="linenumber">295,299</context>
@@ -3330,7 +3330,7 @@
         <note priority="1" from="meaning">presentateur.ouvertureChargement</note>
       </trans-unit>
       <trans-unit id="presentateurOuvertureEchec" datatype="html">
-        <source> La séance n&apos;a pas pu être ouverte. Vérifiez la connexion, puis réessayez. </source>
+        <source> La séance n’a pas pu être ouverte. Vérifiez la connexion, puis réessayez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/cours-presentateur.component.ts</context>
           <context context-type="linenumber">322,327</context>
@@ -3346,7 +3346,7 @@
         <note priority="1" from="meaning">presentateur.repriseChargement</note>
       </trans-unit>
       <trans-unit id="presentateurRepriseEchec" datatype="html">
-        <source> La séance n&apos;a pas pu être reprise. Vérifiez la connexion, puis réessayez. </source>
+        <source> La séance n’a pas pu être reprise. Vérifiez la connexion, puis réessayez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/cours-presentateur.component.ts</context>
           <context context-type="linenumber">346,350</context>
@@ -3410,7 +3410,7 @@
         <note priority="1" from="meaning">presentateur.derouleChargement</note>
       </trans-unit>
       <trans-unit id="presentateurDerouleEchec" datatype="html">
-        <source> Le déroulé de la séance n&apos;a pas pu être chargé. </source>
+        <source> Le déroulé de la séance n’a pas pu être chargé. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/cours-presentateur.component.ts</context>
           <context context-type="linenumber">418,421</context>
@@ -3586,7 +3586,7 @@
         <note priority="1" from="meaning">presentateur.synthese</note>
       </trans-unit>
       <trans-unit id="presentateurEchec" datatype="html">
-        <source> La dernière commande n&apos;est pas passée. Vérifiez la connexion, puis réessayez. </source>
+        <source> La dernière commande n’est pas passée. Vérifiez la connexion, puis réessayez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/cours-presentateur.component.ts</context>
           <context context-type="linenumber">699,703</context>
@@ -3602,7 +3602,7 @@
         <note priority="1" from="meaning">scene.chargement</note>
       </trans-unit>
       <trans-unit id="sceneEchec" datatype="html">
-        <source> La projection n&apos;a pas pu être affichée. </source>
+        <source> La projection n’a pas pu être affichée. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/cours-scene.component.ts</context>
           <context context-type="linenumber">223,227</context>
@@ -4112,7 +4112,7 @@
         <note priority="1" from="meaning">presentateur.reponseAttendue</note>
       </trans-unit>
       <trans-unit id="presentateurSousLeSeuil" datatype="html">
-        <source> Sous le seuil : la classe n&apos;a pas encore compris. </source>
+        <source> Sous le seuil : la classe n’a pas encore compris. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/cours/presentateur/panneau/cours-panneau-question.component.ts</context>
           <context context-type="linenumber">119,123</context>
@@ -12887,7 +12887,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="auditFormError" datatype="html">
-        <source>Impossible d&apos;envoyer la demande. Réessayez dans un instant.</source>
+        <source>Impossible d’envoyer la demande. Réessayez dans un instant.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.ts</context>
           <context context-type="linenumber">189</context>
@@ -12895,7 +12895,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">audit.form.error</note>
       </trans-unit>
       <trans-unit id="auditFormRgpdLabel" datatype="html">
-        <source>J&apos;accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir &lt;a href=&quot;/fr/privacy&quot; class=&quot;underline&quot;&gt;politique de confidentialité&lt;/a&gt;).</source>
+        <source>J’accepte que mes coordonnées soient utilisées pour traiter ma demande de diagnostic (voir &lt;a href=&quot;/fr/privacy&quot; class=&quot;underline&quot;&gt;politique de confidentialité&lt;/a&gt;).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/growth-audit/growth-audit.component.ts</context>
           <context context-type="linenumber">191</context>
@@ -13479,21 +13479,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationIntroP1" datatype="html">
-        <source> J&apos;ai d&apos;abord managé des équipes pendant six ans chez Decathlon. Le terrain, les gens, les priorités. Puis je me suis reconverti au code — en gardant cette obsession : <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>comprendre le besoin réel avant de produire quoi que ce soit.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <source> J’ai d’abord managé des équipes pendant six ans chez Decathlon. Le terrain, les gens, les priorités. Puis je me suis reconverti au code — en gardant cette obsession : <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>comprendre le besoin réel avant de produire quoi que ce soit.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.html</context>
           <context context-type="linenumber">9,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="presentationIntroP2" datatype="html">
-        <source> Aujourd&apos;hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L&apos;IA m&apos;aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
+        <source> Aujourd’hui je crée des sites et des applications utilisés chaque jour par de vrais clients, avec la même exigence : un test avant chaque changement, rien en ligne sans relecture. L’IA m’aide à aller plus vite, au quotidien — jamais à la place du jugement. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.html</context>
           <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="presentationIntroP3" datatype="html">
-        <source> Je crois aux outils qui <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>durent<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, aux interfaces qu&apos;on comprend sans manuel, et à une relation humaine qui ne s&apos;arrête pas à la livraison. Mon passé de manager n&apos;a pas disparu : il guide chaque cadrage. </source>
+        <source> Je crois aux outils qui <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>durent<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, aux interfaces qu’on comprend sans manuel, et à une relation humaine qui ne s’arrête pas à la livraison. Mon passé de manager n’a pas disparu : il guide chaque cadrage. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.html</context>
           <context context-type="linenumber">19,21</context>
@@ -13675,7 +13675,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationSkill2Desc" datatype="html">
-        <source>L&apos;IA comme levier, pas comme gadget. J&apos;intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.</source>
+        <source>L’IA comme levier, pas comme gadget. J’intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">110</context>
@@ -13808,7 +13808,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationAiMethodRuleWho" datatype="html">
-        <source>La règle d&apos;or — la même que dans mes formations</source>
+        <source>La règle d’or — la même que dans mes formations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">151</context>
@@ -14193,7 +14193,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationFaq1A" datatype="html">
-        <source>Absolument — c&apos;est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n&apos;avez pas besoin de comprendre le code pour piloter un bon projet.</source>
+        <source>Absolument — c’est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n’avez pas besoin de comprendre le code pour piloter un bon projet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">263</context>
@@ -14207,21 +14207,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationFaq2A" datatype="html">
-        <source>Des interventions ciblées aux projets structurants, en passant par l&apos;accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.</source>
+        <source>Des interventions ciblées aux projets structurants, en passant par l’accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">267</context>
         </context-group>
       </trans-unit>
       <trans-unit id="presentationFaq3Q" datatype="html">
-        <source>L&apos;IA est-elle obligatoire dans vos projets ?</source>
+        <source>L’IA est-elle obligatoire dans vos projets ?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="presentationFaq3A" datatype="html">
-        <source>Jamais. L&apos;IA est un levier parmi d&apos;autres. Si elle apporte une valeur mesurable, on l&apos;intègre proprement. Sinon, on s&apos;en passe — la sobriété est une qualité.</source>
+        <source>Jamais. L’IA est un levier parmi d’autres. Si elle apporte une valeur mesurable, on l’intègre proprement. Sinon, on s’en passe — la sobriété est une qualité.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/presentation/presentation.component.ts</context>
           <context context-type="linenumber">271</context>
@@ -14446,7 +14446,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="profileSessionSub" datatype="html">
-        <source>Gérez votre accès à l&apos;écosystème Asili.</source>
+        <source>Gérez votre accès à l’écosystème Asili.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
           <context context-type="linenumber">331,333</context>
@@ -14863,7 +14863,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">Titre des réalisations, en accent</note>
       </trans-unit>
       <trans-unit id="projetsHeroLead" datatype="html">
-        <source>Chaque projet part d&apos;un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.</source>
+        <source>Chaque projet part d’un besoin réel et finit par un outil qui tient dans le temps. Voici des réalisations web, métier et IA construites sur des situations concrètes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/projets.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -14905,7 +14905,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="projetsMethodStep3Desc" datatype="html">
-        <source>Confronter à l&apos;usage, mesurer, ajuster.</source>
+        <source>Confronter à l’usage, mesurer, ajuster.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/projets.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -14919,7 +14919,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="projetsMethodStep4Desc" datatype="html">
-        <source>L&apos;outil grandit avec vous.</source>
+        <source>L’outil grandit avec vous.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/projets.component.ts</context>
           <context context-type="linenumber">70</context>
@@ -15005,21 +15005,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeDefi" datatype="html">
-        <source>Les familles cherchaient un vélo pour leurs vacances, mais l&apos;offre et les disponibilités se demandaient encore par téléphone.</source>
+        <source>Les familles cherchaient un vélo pour leurs vacances, mais l’offre et les disponibilités se demandaient encore par téléphone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeConstruit" datatype="html">
-        <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l&apos;atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
+        <source>Un site clair, une demande de réservation guidée pas à pas dont le prix se calcule tout seul, et un espace de gestion pour le parc et l’atelier. Les anciennes adresses sont redirigées pour garder les pages déjà trouvées sur Google.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationAtlanticbikeResultatRecit" datatype="html">
-        <source>Le nouveau site est en ligne : la réservation s&apos;y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
+        <source>Le nouveau site est en ligne : la réservation s’y fait à toute heure, et les anciennes adresses mènent aux nouvelles pages.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">121</context>
@@ -15047,21 +15047,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaDefi" datatype="html">
-        <source>Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu&apos;un seul site les mélange au point de ne plus rien dire.</source>
+        <source>Maria exerce deux métiers, la conception de formations et le coaching, et craignait qu’un seul site les mélange au point de ne plus rien dire.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaConstruit" datatype="html">
-        <source>Un site en français, en anglais et en russe qui assume les deux métiers dès l&apos;accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.</source>
+        <source>Un site en français, en anglais et en russe qui assume les deux métiers dès l’accueil, un parcours pour chacun, une auto-évaluation courte et la prise de rendez-vous pour une séance découverte.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMariaResultatRecit" datatype="html">
-        <source>Le site est en ligne : chaque visiteur voit d&apos;un coup d&apos;œil le métier qui le concerne et la prochaine étape.</source>
+        <source>Le site est en ligne : chaque visiteur voit d’un coup d’œil le métier qui le concerne et la prochaine étape.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">141</context>
@@ -15096,7 +15096,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumConstruit" datatype="html">
-        <source>Une app mobile qui reconnaît l&apos;œuvre à partir d&apos;une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l&apos;app aux visiteurs et aux musées.</source>
+        <source>Une app mobile qui reconnaît l’œuvre à partir d’une photo, en parle avec le visiteur, à la voix ou par écrit, dans sa langue, et garde un carnet de visite. Un site vitrine présente l’app aux visiteurs et aux musées.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">160</context>
@@ -15110,7 +15110,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMusaiumImageAlt" datatype="html">
-        <source>Capture de l&apos;app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
+        <source>Capture de l’app mobile Musaium : accueil, conversation sur une œuvre et carte des musées</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">167</context>
@@ -15138,14 +15138,14 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisConstruit" datatype="html">
-        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d&apos;eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
+        <source>Un outil web et son app mobile : on dessine ses chais et ses contenants, on compose les assemblages avec les volumes disponibles, et chaque mouvement d’eau-de-vie est tracé lot par lot, notes de dégustation comprises.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">179</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationChaisResultatRecit" datatype="html">
-        <source>L&apos;outil est en production : chaque mouvement se retrouve lot par lot.</source>
+        <source>L’outil est en production : chaque mouvement se retrouve lot par lot.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">180</context>
@@ -15180,7 +15180,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationIfsConstruit" datatype="html">
-        <source>Un parcours d&apos;arrivée en plusieurs étapes, des liens d&apos;invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.</source>
+        <source>Un parcours d’arrivée en plusieurs étapes, des liens d’invitation signés, des relances automatiques et un récapitulatif quotidien par e-mail.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">197</context>
@@ -15215,7 +15215,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstDefi" datatype="html">
-        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d&apos;en garder la cohérence.</source>
+        <source>Une analyse de rentabilité mêle charges, financements et hypothèses : un tableur ne permettait plus d’en garder la cohérence.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">213</context>
@@ -15229,7 +15229,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationZenfirstResultatRecit" datatype="html">
-        <source>L&apos;outil montre d&apos;où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
+        <source>L’outil montre d’où vient chaque résultat, et le calcul peut évoluer sans tout reprendre.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">215</context>
@@ -15278,7 +15278,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationMorningImageAlt" datatype="html">
-        <source>Capture d&apos;une édition de Morning-Brief</source>
+        <source>Capture d’une édition de Morning-Brief</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">237</context>
@@ -15299,28 +15299,28 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailDefi" datatype="html">
-        <source>L&apos;intranet du réseau devait être refait pour accompagner chaque dossier client, de l&apos;entrée en relation au diagnostic de l&apos;entreprise.</source>
+        <source>L’intranet du réseau devait être refait pour accompagner chaque dossier client, de l’entrée en relation au diagnostic de l’entreprise.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailConstruit" datatype="html">
-        <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l&apos;expert sinon, puis guide le diagnostic pas à pas.</source>
+        <source>Un portail qui reprend la fiche de chaque client, déduit sa forme juridique des données publiques quand elle est certaine et laisse la question à l’expert sinon, puis guide le diagnostic pas à pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailResultatRecit" datatype="html">
-        <source>Le portail réunit chaque dossier au même endroit et laisse à l&apos;expert ce qui demande son jugement.</source>
+        <source>Le portail réunit chaque dossier au même endroit et laisse à l’expert ce qui demande son jugement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationPortailImageAlt" datatype="html">
-        <source>Capture du portail d&apos;un réseau d&apos;experts en gestion</source>
+        <source>Capture du portail d’un réseau d’experts en gestion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">254</context>
@@ -15348,14 +15348,14 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaConstruit" datatype="html">
-        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l&apos;ensemble, le diagramme d&apos;un domaine pour travailler, et les notes des auteurs affichées plutôt qu&apos;ignorées. Le même schéma donne toujours le même rendu.</source>
+        <source>Un rendu en deux profondeurs : la carte des domaines pour comprendre l’ensemble, le diagramme d’un domaine pour travailler, et les notes des auteurs affichées plutôt qu’ignorées. Le même schéma donne toujours le même rendu.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSchemaResultatRecit" datatype="html">
-        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l&apos;entoure est en construction.</source>
+        <source>Le cœur du rendu est écrit et vérifié par ses tests ; le produit qui l’entoure est en construction.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">266</context>
@@ -15383,7 +15383,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideDefi" datatype="html">
-        <source>Réutiliser les diapositives d&apos;un support de cours demandait des captures d&apos;écran, une par une.</source>
+        <source>Réutiliser les diapositives d’un support de cours demandait des captures d’écran, une par une.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">280</context>
@@ -15397,7 +15397,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationSlideResultatRecit" datatype="html">
-        <source>Un support entier devient une série d&apos;images prêtes à l&apos;emploi, et le code est ouvert à tous.</source>
+        <source>Un support entier devient une série d’images prêtes à l’emploi, et le code est ouvert à tous.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">282</context>
@@ -15425,28 +15425,28 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageDefi" datatype="html">
-        <source>Un assistant de code écrit vite, mais rien ne garantit que ce qu&apos;il annonce soit vrai.</source>
+        <source>Un assistant de code écrit vite, mais rien ne garantit que ce qu’il annonce soit vrai.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageConstruit" datatype="html">
-        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l&apos;ancien code, et un relecteur qui cherche le contre-exemple.</source>
+        <source>Un ensemble de règles et de gardes : un contrat validé avant le code, un test vu en échec puis réussi, une contre-preuve sur l’ancien code, et un relecteur qui cherche le contre-exemple.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageResultatRecit" datatype="html">
-        <source>C&apos;est la méthode qui a construit ce site : chaque livraison annoncée s&apos;accompagne de sa preuve.</source>
+        <source>C’est la méthode qui a construit ce site : chaque livraison annoncée s’accompagne de sa preuve.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationOutillageImageAlt" datatype="html">
-        <source>Capture d&apos;Outillage-Claude</source>
+        <source>Capture d’Outillage-Claude</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">303</context>
@@ -15467,21 +15467,21 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzDefi" datatype="html">
-        <source>Dans ce jeu de stratégie, chaque décision d&apos;alliance reposait sur des calculs faits à la main, longs et source d&apos;erreurs.</source>
+        <source>Dans ce jeu de stratégie, chaque décision d’alliance reposait sur des calculs faits à la main, longs et source d’erreurs.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzConstruit" datatype="html">
-        <source>Une suite d&apos;outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l&apos;alliance.</source>
+        <source>Une suite d’outils qui lit les rapports de jeu, calcule chasses et attaques, et partage la coordination du terrain entre les membres de l’alliance.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="realisationFourmizzzResultatRecit" datatype="html">
-        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l&apos;alliance décide sur des chiffres justes.</source>
+        <source>Le moteur de calcul est vérifié au chiffre près sur de vrais rapports : l’alliance décide sur des chiffres justes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projets/realisations.data.ts</context>
           <context context-type="linenumber">316</context>
@@ -15517,7 +15517,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="sessionRetryMessage" datatype="html">
-        <source> La vérification de votre session n&apos;a pas abouti. Votre connexion est conservée : vérifiez le réseau, puis réessayez. </source>
+        <source> La vérification de votre session n’a pas abouti. Votre connexion est conservée : vérifiez le réseau, puis réessayez. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/auth/session-retry/session-retry.component.ts</context>
           <context context-type="linenumber">16,20</context>
@@ -15580,7 +15580,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="description">Nom de la liste de liens du pied de page</note>
       </trans-unit>
       <trans-unit id="footerBrandBaseline" datatype="html">
-        <source>« Asili » — la racine, l&apos;essentiel : des sites et des apps qui disent votre métier, et qu&apos;on trouve.</source>
+        <source>« Asili » — la racine, l’essentiel : des sites et des apps qui disent votre métier, et qu’on trouve.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
           <context context-type="linenumber">30</context>
@@ -15589,7 +15589,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         <note priority="1" from="meaning">footer.brand.baseline</note>
       </trans-unit>
       <trans-unit id="footerCopyrightAsili" datatype="html">
-        <source>© 2026 <x id="marque" equiv-text="NOM_DU_SITE"/> — Sites web &amp; apps mobiles · Bordeaux</source>
+        <source>© <x id="marque" equiv-text="NOM_DU_SITE"/> — Sites web &amp; apps mobiles · Bordeaux</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cadre/footer/footer.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -16193,7 +16193,7 @@ S’il te manque une information, pose-moi la question avant de répondre. N’i
         </context-group>
       </trans-unit>
       <trans-unit id="presentationPortraitAlt" datatype="html">
-        <source>Tim Moyence, fondateur d&apos;Asili Design</source>
+        <source>Tim Moyence, fondateur d’Asili Design</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/sections/tete/portrait/portrait.component.ts</context>
           <context context-type="linenumber">63</context>

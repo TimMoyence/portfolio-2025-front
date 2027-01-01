@@ -107,7 +107,7 @@ export class PresentationComponent {
     },
     {
       title: $localize`:@@presentationSkill2Title:IA utile & mesurée`,
-      desc: $localize`:@@presentationSkill2Desc:L'IA comme levier, pas comme gadget. J'intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
+      desc: $localize`:@@presentationSkill2Desc:L’IA comme levier, pas comme gadget. J’intègre des automatisations et des assistants qui font gagner du temps réel — sous contrôle humain, toujours.`,
       stack: [
         $localize`:@@presentationSkill2Stack1:Automatisations`,
         $localize`:@@presentationSkill2Stack2:Contrôle humain`,
@@ -148,7 +148,7 @@ export class PresentationComponent {
 
   protected readonly aiMethodRule = $localize`:@@presentationAiMethodRule:«\u00a0L’IA génère du contenu.<br/><em>Un expert génère des résultats.</em>\u00a0»`;
 
-  protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d'or — la même que dans mes formations`;
+  protected readonly aiMethodRuleWho = $localize`:@@presentationAiMethodRuleWho:La règle d’or — la même que dans mes formations`;
 
   protected readonly timelineHeadLink = $localize`:@@presentationTimelineHeadLink:Voir mes travaux`;
 
@@ -260,15 +260,15 @@ export class PresentationComponent {
       items: [
         {
           question: $localize`:@@presentationFaq1Q:Travaillez-vous avec des non-techniciens\u00a0?`,
-          reponse: $localize`:@@presentationFaq1A:Absolument — c'est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n'avez pas besoin de comprendre le code pour piloter un bon projet.`,
+          reponse: $localize`:@@presentationFaq1A:Absolument — c’est même mon terrain de prédilection. Je traduis le technique en décisions claires, sans jargon. Vous n’avez pas besoin de comprendre le code pour piloter un bon projet.`,
         },
         {
           question: $localize`:@@presentationFaq2Q:Quels types de projets prenez-vous\u00a0?`,
-          reponse: $localize`:@@presentationFaq2A:Des interventions ciblées aux projets structurants, en passant par l'accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.`,
+          reponse: $localize`:@@presentationFaq2A:Des interventions ciblées aux projets structurants, en passant par l’accompagnement dans la durée. Le périmètre est défini sur votre besoin réel, pas sur un catalogue figé.`,
         },
         {
-          question: $localize`:@@presentationFaq3Q:L'IA est-elle obligatoire dans vos projets\u00a0?`,
-          reponse: $localize`:@@presentationFaq3A:Jamais. L'IA est un levier parmi d'autres. Si elle apporte une valeur mesurable, on l'intègre proprement. Sinon, on s'en passe — la sobriété est une qualité.`,
+          question: $localize`:@@presentationFaq3Q:L’IA est-elle obligatoire dans vos projets\u00a0?`,
+          reponse: $localize`:@@presentationFaq3A:Jamais. L’IA est un levier parmi d’autres. Si elle apporte une valeur mesurable, on l’intègre proprement. Sinon, on s’en passe — la sobriété est une qualité.`,
         },
         {
           question: $localize`:@@presentationFaq4Q:Comment démarre-t-on\u00a0?`,

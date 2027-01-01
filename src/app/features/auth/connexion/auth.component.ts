@@ -320,7 +320,7 @@ export class AuthComponent {
     if (!clientId) {
       this.setGoogleError(
         context,
-        $localize`:auth.google.notConfigured@@authGoogleNotConfigured:L'authentification Google n'est pas configurée.`,
+        $localize`:auth.google.notConfigured@@authGoogleNotConfigured:L’authentification Google n’est pas configurée.`,
       );
       return;
     }
@@ -349,7 +349,7 @@ export class AuthComponent {
     context: AuthTab,
   ): void {
     handleFormSubmit(this.authService.googleAuth(response.credential), this.cdr, {
-      fallbackError: $localize`:auth.google.error@@authGoogleError:Échec de l'authentification Google.`,
+      fallbackError: $localize`:auth.google.error@@authGoogleError:Échec de l’authentification Google.`,
       onSuccess: (session) => this.ouvrirLaSession(session),
       onError: (message) => this.setGoogleError(context, message),
     });

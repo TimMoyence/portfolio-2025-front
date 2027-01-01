@@ -53,7 +53,7 @@ type ContactFormState = Omit<ContactRequestDto, 'terms' | 'subject'> & {
 
 const OPTION_DE_DEMANDE_D_ACCES: OptionDeBesoin = {
   id: DEMANDE_D_ACCES,
-  libelle: $localize`:contact.form.subject.access@@contactFormSubjectAccess:Demande d'accès application`,
+  libelle: $localize`:contact.form.subject.access@@contactFormSubjectAccess:Demande d’accès application`,
 };
 
 @Component({
@@ -124,7 +124,7 @@ export class ContactComponent {
     },
     {
       question: $localize`:@@contactFaq4Q:Comment se déroule un premier contact\u00a0?`,
-      reponse: $localize`:@@contactFaq4A:Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d'appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.`,
+      reponse: $localize`:@@contactFaq4A:Vous remplissez ce formulaire avec votre besoin. Je vous réponds sous 48 h ouvrées avec soit un devis direct (petit projet), soit une proposition d’appel découverte de 30 minutes gratuit pour cadrer le besoin et vous envoyer une estimation précise.`,
     },
   ];
 
@@ -176,14 +176,14 @@ export class ContactComponent {
 
   private appLabel(normalizedApp: string): string {
     if (normalizedApp === 'teacher') {
-      return $localize`:contact.access.app.teacher@@contactAccessAppTeacher:l'espace formateur`;
+      return $localize`:contact.access.app.teacher@@contactAccessAppTeacher:l’espace formateur`;
     }
-    return $localize`:contact.access.app.generic@@contactAccessAppGeneric:l'application ${normalizedApp}:app:`;
+    return $localize`:contact.access.app.generic@@contactAccessAppGeneric:l’application ${normalizedApp}:app:`;
   }
 
   private buildAccessRequestMessage(app: string): string {
     const appLabel = this.appLabel(app.trim().toLowerCase());
-    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m'expliquer les modalités\u00a0? Merci.`;
+    return $localize`:contact.access.message@@contactAccessMessage:Bonjour Tim, je souhaite un accès à ${appLabel}:appLabel: . Pouvez-vous m’expliquer les modalités\u00a0? Merci.`;
   }
 
   protected readonly bornesDuMessage = bornesDu(SAISIE_DE_CONTACT.message);

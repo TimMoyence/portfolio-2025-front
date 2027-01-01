@@ -107,6 +107,6 @@ test.describe('REF-1 · chaque adresse garde sa réponse et son référencement'
     const html = await (await request.get(`${baseSsr}/fr/projets`)).text();
 
     expect(html).toMatch(/<title[^>]*>Travaux — Sites web, apps &amp; outils sur mesure<\/title>/);
-    expect(html).toMatch(/property="og:title" content="Travaux d'Asili Design"/);
+    expect(html).toMatch(/property="og:title" content="Travaux d’Asili Design"/);
   });
 });

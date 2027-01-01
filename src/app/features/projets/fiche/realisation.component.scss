@@ -1,6 +1,7 @@
 @use '../../../styles-shared/mise-en-page/breakpoints' as bp;
 
 :host {
+  --corps-du-titre: clamp(3.5rem, 6.2vw, 7rem);
   display: block;
 }
 

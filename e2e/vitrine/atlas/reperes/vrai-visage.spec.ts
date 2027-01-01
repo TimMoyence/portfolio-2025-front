@@ -4,7 +4,7 @@ import { PAGES_A_HEROS } from '../../../taille-du-texte/pages-a-heros';
 import { sansAnimationNiContenu } from '../../ouvrir';
 
 const PERSONNAGE = /\/assets\/images\/audit/;
-const PHOTO = "Tim Moyence, fondateur d'Asili Design";
+const PHOTO = 'Tim Moyence, fondateur d’Asili Design';
 
 sansAnimationNiContenu();
 

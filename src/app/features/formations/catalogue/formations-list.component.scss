@@ -144,6 +144,11 @@
   small {
     font: 400 1rem / 1 var(--font-sans);
     letter-spacing: 0;
+
+    @media (max-width: 860px) {
+      display: block;
+      margin-top: 8px;
+    }
   }
 }
 

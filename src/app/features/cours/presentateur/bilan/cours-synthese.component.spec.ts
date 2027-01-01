@@ -421,7 +421,7 @@ describe('CoursSyntheseComponent', () => {
     const fixture = await monterLaSynthese(throwError(() => new Error('reseau coupe')));
 
     expect(textes(fixture, 'synthese-echec')).toEqual([
-      "La synthèse n'a pas pu être lue. Rechargez la page, puis réessayez.",
+      'La synthèse n’a pas pu être lue. Rechargez la page, puis réessayez.',
     ]);
     expect(textes(fixture, 'synthese-ligne')).toEqual([]);
   });

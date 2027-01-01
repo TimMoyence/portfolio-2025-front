@@ -60,7 +60,7 @@ export class PortraitComponent implements OnInit {
 
   protected readonly variantes = variantesDeLargeur(DOSSIER, LARGEUR_NATURELLE);
 
-  protected readonly description = $localize`:@@presentationPortraitAlt:Tim Moyence, fondateur d'Asili Design`;
+  protected readonly description = $localize`:@@presentationPortraitAlt:Tim Moyence, fondateur d’Asili Design`;
 
   ngOnInit(): void {
     if (!this.priorite() || !this.servi) return;

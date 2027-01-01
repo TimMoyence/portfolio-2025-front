@@ -58,8 +58,8 @@ test.describe('CON-1 · le contact garde ses champs, ses refus et sa confirmatio
   test('CON-1 · une demande d’accès arrive préremplie', async ({ page }) => {
     await ouvrirLeContact(page, '/contact?reason=access&app=teacher');
 
-    await expect(page.locator('#besoin option:checked')).toHaveText("Demande d'accès application");
-    await expect(page.locator('#message')).toHaveValue(/je souhaite un accès à l'espace formateur/);
+    await expect(page.locator('#besoin option:checked')).toHaveText('Demande d’accès application');
+    await expect(page.locator('#message')).toHaveValue(/je souhaite un accès à l’espace formateur/);
   });
 
   test('CON-1 · quatre questions fréquentes', async ({ page }) => {

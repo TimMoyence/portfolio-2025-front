@@ -30,9 +30,7 @@ describe('REC-01 · Asili Design se signe « Sites web & apps mobiles » partout
     });
 
     it('REC-01 · la ligne de copyright dit le métier', () => {
-      expect(texte(pied.racine)).toContain(
-        '© 2026 Asili Design — Sites web & apps mobiles · Bordeaux',
-      );
+      expect(texte(pied.racine)).toContain('© Asili Design — Sites web & apps mobiles · Bordeaux');
     });
   });
 
