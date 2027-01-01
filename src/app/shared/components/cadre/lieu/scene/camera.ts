@@ -1,6 +1,5 @@
 import { estUnePage, type NomDeVue, type PointDeVue, type VueDuRecit } from './contrat-de-la-scene';
 import {
-  APPRENDRE,
   PROFONDEUR_DU_DUEL,
   PROFONDEUR_DU_NOM,
   PROFONDEUR_DU_PODIUM,
@@ -28,14 +27,14 @@ export interface Cadre {
 
 type Etape = Pick<Pose, 'x' | 'z'>;
 
-const VUES: Readonly<Record<NomDeVue, Pose>> = {
-  travaux: { x: -4, y: 2, z: -28, tour: -0.5, lueur: 1 },
-  creer: { x: 3, y: 1.6, z: -62, tour: -0.62, lueur: 3 },
-  apprendre: { x: -5, y: 1.7, z: -128, tour: 0.12, lueur: APPRENDRE },
-  journal: { x: -2, y: 1.5, z: -84, tour: 0.3, lueur: 4 },
-  tim: { x: 5, y: 1.55, z: 8, tour: -0.42, lueur: 0 },
-  contact: { x: -3, y: 1.6, z: -146, tour: -0.3, lueur: 6 },
-  diagnostic: { x: 2, y: 1.8, z: -104, tour: -0.45, lueur: 2 },
+const VUES: Readonly<Record<NomDeVue, Omit<Pose, 'lueur'>>> = {
+  travaux: { x: -4, y: 2, z: -28, tour: -0.5 },
+  creer: { x: 3, y: 1.6, z: -62, tour: -0.62 },
+  apprendre: { x: -5, y: 1.7, z: -128, tour: 0.12 },
+  journal: { x: -2, y: 1.5, z: -84, tour: 0.3 },
+  tim: { x: 5, y: 1.55, z: 8, tour: -0.42 },
+  contact: { x: -3, y: 1.6, z: -146, tour: -0.3 },
+  diagnostic: { x: 2, y: 1.8, z: -104, tour: -0.45 },
 };
 
 const LEVEE_AU_TELEPHONE = 0.15;
@@ -77,11 +76,11 @@ export const etapesDuRecit = (stations: Stations, cadre: Cadre): readonly Etape[
   ];
 };
 
-const poseDuProjet = (projet: ProjetDresse, cadre: Cadre): Pose => {
+const poseDuProjet = (projet: ProjetDresse, cadre: Cadre, lueur: number): Pose => {
   const { etroit } = cadre;
   const reculer = (largeur: number): number =>
     Math.max(recul(largeur, cadre), 2.7 / cadre.tangente);
-  const commun = { y: HAUTEUR_DES_YEUX, tour: 0, lueur: projet.rang };
+  const commun = { y: HAUTEUR_DES_YEUX, tour: 0, lueur };
   if (projet.trio) {
     return { ...commun, x: projet.x - (etroit ? 0 : 2), z: projet.z + reculer(3.3) + 0.5 };
   }
@@ -129,7 +128,7 @@ export const poseDe = (
 ): Pose => {
   if (!estUnePage(vue)) return poseDuRecit(vue, etapes, cadre, calme);
   const projet = stations.projets.find(({ cle }) => cle === vue.page);
-  if (projet) return poseDuProjet(projet, cadre);
+  if (projet) return poseDuProjet(projet, cadre, vue.lueur);
   if (stations.aUnPodium(vue.page) || !(vue.page in VUES)) {
     return {
       x: cadre.etroit ? 0 : -2.1,
@@ -140,5 +139,5 @@ export const poseDe = (
     };
   }
   const pose = VUES[vue.page as NomDeVue];
-  return { ...pose, tour: pose.tour * (cadre.etroit ? 0.8 : 1) };
+  return { ...pose, lueur: vue.lueur, tour: pose.tour * (cadre.etroit ? 0.8 : 1) };
 };

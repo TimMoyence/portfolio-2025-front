@@ -16,6 +16,12 @@
   --gutter: var(--marge);
 }
 
+@media screen {
+  :host(:not(.sur-l-eau)) .asili-nav:not(.sur-pied, .sur-papier, .ouvert) {
+    background: var(--haut, var(--bg));
+  }
+}
+
 :host(.sur-l-eau) .asili-nav:not(.sur-pied, .sur-papier, .sur-du-texte, .ouvert) {
   background: none;
 }

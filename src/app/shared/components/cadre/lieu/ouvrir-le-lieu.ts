@@ -1,4 +1,5 @@
 import { REALISATIONS } from '../../../../features/projets/realisations.data';
+import { ambianceDuLieu } from './ambiances';
 import { DUEL_DE_CONSIGNES } from './duel-de-consignes';
 import type { RecitEnCours } from './recit-du-lieu';
 import type {
@@ -14,7 +15,6 @@ import { creerLaScene } from './scene/scene';
 const RACINE = '/assets/images/projects';
 const LARGEUR_D_APERCU = 480;
 const LARGEUR_EN_GRAND = 1600;
-const AMBIANCES_DES_FICHES = 5;
 
 const ecran = (dossier: string, grande = LARGEUR_EN_GRAND): Sources => [
   `${RACINE}/${dossier}/${LARGEUR_D_APERCU}.webp`,
@@ -82,8 +82,7 @@ const podiumDe = (lieu: string): PodiumEnScene | null => {
 
 const pointDeVueDe = (lieu: string, recit: RecitEnCours | null): PointDeVue => {
   if (lieu === 'accueil') return recit?.vue() ?? { chapitre: 0, passage: 0, lecture: 0 };
-  const rang = REALISATIONS.findIndex(({ slug }) => slug === lieu);
-  return { page: lieu, lueur: Math.max(0, rang) % AMBIANCES_DES_FICHES };
+  return { page: lieu, lueur: ambianceDuLieu(lieu) };
 };
 
 const policesDeLaScene = (): Promise<unknown> =>

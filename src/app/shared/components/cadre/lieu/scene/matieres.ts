@@ -12,22 +12,13 @@ import {
   Vector2,
   Vector3,
 } from 'three';
+import { TEINTES } from '../ambiances';
 
 ColorManagement.enabled = false;
 type Uniformes = Record<string, IUniform>;
 type Ambiance = readonly [haut: Color, milieu: Color, horizon: Color, lumieres: number];
 
 const c = (teinte: string): Color => new Color(teinte);
-
-const TEINTES: readonly (readonly [string, string, string, number])[] = [
-  ['#071022', '#24385a', '#f2a066', 0.75],
-  ['#0a2230', '#3f7180', '#ffdca6', 0.7],
-  ['#120f20', '#474277', '#e9c0d0', 0.85],
-  ['#0d0705', '#532a18', '#f7b45c', 1],
-  ['#04110f', '#1c4d49', '#c5e6cf', 1],
-  ['#142743', '#6b83a8', '#f6cdab', 0.4],
-  ['#0d1c33', '#43618a', '#f3b790', 0.55],
-];
 
 export const AMBIANCES: readonly Ambiance[] = TEINTES.map(([haut, milieu, horizon, lumieres]) => [
   c(haut),

@@ -54,6 +54,12 @@ export async function observerLaScene(page: Page): Promise<void> {
   });
 }
 
+export async function economiserLesDonnees(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+  });
+}
+
 export const dessins = (page: Page): Promise<number> =>
   page.evaluate(() => window.temoinDeLaScene.dessins);
 

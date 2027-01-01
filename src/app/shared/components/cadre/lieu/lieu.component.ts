@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   type ElementRef,
@@ -14,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { prefereMouvementReduit } from '../../../../../cours/runtime/core/ecran/mouvement';
+import { teintesDuLieu } from './ambiances';
 import { peutMontrerLaTroisD, TEXTE_A_L_ETROIT } from './carte-graphique';
 import type { LieuOuvert } from './ouvrir-le-lieu';
 import { RecitDuLieu } from './recit-du-lieu';
@@ -34,6 +36,22 @@ import { RecitDuLieu } from './recit-du-lieu';
         height: 100lvh;
         z-index: -1;
         pointer-events: none;
+        --nuit: #05080f;
+        --eau: 53%;
+        background: linear-gradient(
+          var(--haut) var(--bas-de-l-entete),
+          color-mix(in srgb, var(--milieu) 68%, var(--nuit)) calc(var(--eau) - 20%),
+          hsl(from var(--horizon) h s 29%) var(--eau),
+          hsl(from var(--horizon) h s 17%) calc(var(--eau) + 1%),
+          color-mix(in srgb, var(--milieu) 42%, var(--nuit)) calc(var(--eau) + 20%),
+          var(--haut)
+        );
+      }
+
+      @media (max-aspect-ratio: 17 / 20) {
+        :host {
+          --eau: 45%;
+        }
       }
 
       :host([hidden]) {
@@ -44,6 +62,17 @@ import { RecitDuLieu } from './recit-du-lieu';
         display: block;
         width: 100%;
         height: 100%;
+        opacity: 0;
+      }
+
+      :host([data-scene='prete']) canvas {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        canvas {
+          transition: opacity 0.7s;
+        }
       }
 
       @media print {
@@ -57,11 +86,16 @@ import { RecitDuLieu } from './recit-du-lieu';
     'aria-hidden': 'true',
     '[attr.data-scene]': 'etat()',
     '[hidden]': 'lieu() === null',
+    '[style.--haut]': 'teintes()[0]',
+    '[style.--milieu]': 'teintes()[1]',
+    '[style.--horizon]': 'teintes()[2]',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LieuComponent {
   readonly lieu = input.required<string | null>();
+
+  protected readonly teintes = computed(() => teintesDuLieu(this.lieu() ?? ''));
 
   private readonly recit = inject(RecitDuLieu);
 

@@ -19,6 +19,7 @@ import {
 } from './contrat-de-la-scene';
 import { Decor } from './decor';
 import { u } from './matieres';
+import { reseauLent } from '../debit';
 import { Finesse } from '../finesse';
 import { amenerLesPassants, type Passants } from './passants';
 import { batirLeQuai } from './quai';
@@ -139,8 +140,11 @@ class SceneEnMarche implements SceneDuLieu {
   }
 
   private async peupler(): Promise<void> {
+    const receptions = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
     try {
-      const passants = await amenerLesPassants(this.scene, this.rendu, this.camera, this.petit);
+      const passants = reseauLent(receptions)
+        ? null
+        : await amenerLesPassants(this.scene, this.rendu, this.camera, this.petit);
       if (!this.fin.signal.aborted) this.passants = passants;
     } catch {
       this.passants = null;

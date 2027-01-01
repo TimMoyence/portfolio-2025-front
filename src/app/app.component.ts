@@ -7,6 +7,7 @@ import { filter, map } from 'rxjs';
 import { AdresseAVerifierComponent } from './shared/components/auth/adresse-a-verifier/adresse-a-verifier.component';
 import { FooterComponent } from './shared/components/cadre/footer/footer.component';
 import { CookieBannerComponent } from './shared/components/cadre/cookie-banner/cookie-banner.component';
+import { teintesDuLieu } from './shared/components/cadre/lieu/ambiances';
 import { LieuComponent } from './shared/components/cadre/lieu/lieu.component';
 import { RecitDuLieu } from './shared/components/cadre/lieu/recit-du-lieu';
 import { NavbarComponent } from './shared/components/cadre/navbar/navbar.component';
@@ -52,7 +53,7 @@ const fondDeLaPage = (donnees: Data): FondDePage =>
     }
     <div [class.min-h-screen]="coquille()" [class.text-scheme-text]="coquille()">
       @if (coquille()) {
-        <app-navbar [class.sur-l-eau]="surLEau()"></app-navbar>
+        <app-navbar [class.sur-l-eau]="surLEau()" [style.--haut]="hautDuQuai()"></app-navbar>
       }
       <main id="main-content" role="main" tabindex="-1">
         <div [class.sous-le-menu]="coquille()">
@@ -105,6 +106,11 @@ export class AppComponent {
     this.pagesOuvertes.pipe(map((donnees) => (donnees['lieu'] as string | undefined) ?? null)),
     { initialValue: null },
   );
+
+  protected readonly hautDuQuai = computed(() => {
+    const lieu = this.lieu();
+    return lieu === null ? null : teintesDuLieu(lieu)[0];
+  });
 
   private readonly scene = inject(RecitDuLieu).etat;
 

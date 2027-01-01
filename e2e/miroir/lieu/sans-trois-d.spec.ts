@@ -4,6 +4,7 @@ import { erreursDe, ORDINATEUR, sansContenu } from '../../vitrine/ouvrir';
 import {
   attendreLaScene,
   contientLaTroisD,
+  economiserLesDonnees,
   modulesDeLaTroisD,
   observerLaScene,
   perdreLeContexte,
@@ -93,9 +94,7 @@ test.describe('LIEU-2 · sans la scène, toute la page se lit', () => {
 
   test('LIEU-2 · économie de données : jamais le module 3D', async ({ page }) => {
     await observerLaScene(page);
-    await page.addInitScript(() =>
-      Object.defineProperty(navigator, 'connection', { value: { saveData: true } }),
-    );
+    await economiserLesDonnees(page);
 
     expect(await modulesChargesAuRepli(page)).toEqual([]);
   });

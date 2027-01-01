@@ -1,5 +1,6 @@
 import { routes } from '../../../../../app.routes';
 import { REALISATIONS } from '../../../../../features/projets/realisations.data';
+import { ambianceDuLieu } from '../ambiances';
 import { type Cadre, etapesDuRecit, lisse, poseDe } from './camera';
 import type { ProjetDresse, Stations } from './stations';
 
@@ -41,16 +42,25 @@ describe('LIEU-1 · la caméra a un point de vue pour chaque page de la vitrine'
 
   it('LIEU-1 · la fiche d un projet se regarde de face, devant ses écrans', () => {
     for (const cadre of [LARGE, ETROIT]) {
-      for (const { cle, z, rang } of PROJETS) {
+      for (const { cle, z } of PROJETS) {
         const pose = poseEn(cle, cadre);
 
         expect(pose.tour).withContext(cle).toBe(0);
         expect(pose.z)
           .withContext(cle)
           .toBeGreaterThan(z + 1);
-        expect(pose.lueur).withContext(cle).toBe(rang);
+        expect(pose.lueur).withContext(cle).toBe(2);
       }
     }
+  });
+
+  it('RES-1 · la fiche d un projet du récit garde la lumière de son chapitre', () => {
+    const chapitres = ['atlanticbike', 'maria-naumenko', 'gestion-de-chais', 'musaium'];
+
+    expect(chapitres.map(ambianceDuLieu)).toEqual([1, 2, 3, 4]);
+    const pages = ['travaux', 'diagnostic', 'creer', 'journal', 'apprendre', 'contact', 'tim'];
+
+    expect(pages.map(ambianceDuLieu)).toEqual([1, 2, 3, 4, 5, 6, 0]);
   });
 
   it('LIEU-3 · en mouvement réduit, on passe d une étape à l autre sans glisser', () => {
